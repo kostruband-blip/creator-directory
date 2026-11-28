@@ -163,6 +163,17 @@ def logo_of(tool: dict) -> str:
     return tool.get("logo") or initials(tool["name"])
 
 
+def case_html(tool: dict, lang: str) -> str:
+    """Case plaque: a link when case_study is set, otherwise a plain callout (case_<lang> text only)."""
+    icon = '<span class="i i-play" aria-hidden="true"></span>'
+    if tool.get("case_study"):
+        return (f'<a class="case-link" href="{e(tool["case_study"])}" target="_blank" rel="noopener">'
+                f'{icon} {e(case_label(tool, lang))}</a>')
+    if tool.get(f"case_{lang}"):
+        return f'<p class="case-link case-link--static">{icon} {e(tool[f"case_{lang}"])}</p>'
+    return ""
+
+
 def case_label(tool: dict, lang: str) -> str:
     return tool.get(f"case_{lang}") or T[lang]["case"]
 
@@ -450,8 +461,7 @@ def render(tool: dict, tools: list[dict], lang: str, site: str, css_v: str) -> s
     if tool["url"] != tool.get("tg"):
         cls = "btn--gold" if tool.get("featured") else "btn--primary"
         actions.append(f'<a class="btn {cls}" href="{e(tool["url"])}" target="_blank" rel="{rel}">{e(d["visit"])} <span class="i i-arrow" aria-hidden="true"></span></a>')
-    case = (f'<a class="case-link" href="{e(tool["case_study"])}" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> {e(case_label(tool, lang))}</a>'
-            if tool.get("case_study") else "")
+    case = case_html(tool, lang)
 
     facts = [
         (d["f_cat"], ", ".join(f'<a href="{category_link(c, lang)}">{e(d["cat"][c])}</a>' for c in cats_of(tool))),
