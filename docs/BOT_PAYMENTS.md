@@ -289,7 +289,7 @@ async def start_paid(message: Message, command: CommandObject, state: FSMContext
 
 
 # ---------- Шаг 2: получили описание сервиса → кнопки оплаты ----------
-@router.message(Order.tool, F.text)
+@router.message(Order.tool, F.text, ~F.text.startswith("/"))
 async def got_tool(message: Message, state: FSMContext, bot: Bot):
     data = await state.get_data()
     plan, lang = data["plan"], data["lang"]
@@ -341,7 +341,7 @@ async def choose_payment(call: CallbackQuery, state: FSMContext, bot: Bot):
 
 
 # ---------- 💳 Получили email для счёта Payoneer ----------
-@router.message(Order.email, F.text)
+@router.message(Order.email, F.text, ~F.text.startswith("/"))
 async def got_email(message: Message, state: FSMContext, bot: Bot):
     data = await state.get_data()
     lang = data.get("lang", "en")
