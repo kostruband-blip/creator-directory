@@ -220,7 +220,7 @@ def details_html(tool: dict, lang: str) -> str:
             f'<article class="tier{cls}">{ribbon}<h3 class="tier__name">{e(pl["name"])}</h3>'
             f'<p class="tier__price">{e(pl["price"])} <span class="tier__note">{e(pl.get("note", ""))}</span></p>'
             f'<ul class="tier__list">{items}</ul>'
-            f'<a class="btn {btn} tier__cta" href="{e(url)}" target="_blank" rel="noopener">{e(pl["cta"])}</a></article>')
+            f'<a class="btn {btn} tier__cta" href="{e(pl.get("url") or url)}" target="_blank" rel="noopener">{e(pl["cta"])}</a></article>')
     out = []
     if steps:
         out.append(f"""
