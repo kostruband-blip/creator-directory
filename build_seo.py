@@ -68,8 +68,7 @@ def card_html(t: dict) -> str:
         cls = "btn--gold" if t.get("featured") else "btn--ghost"
         actions.append(f'<a class="btn {cls}" href="{e(t["url"])}" target="_blank" rel="{rel}">Visit website <span class="i i-arrow" aria-hidden="true"></span></a>')
     actions.append(f'<a class="btn btn--link" href="/tools/{e(t["id"])}/">Details</a>')
-    case = (f'<a class="case-link" href="{e(t["case_study"])}" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> {e(build_pages.case_label(t, "en"))}</a>'
-            if t.get("case_study") else "")
+    case = build_pages.case_html(t, "en")
     return (
         f'<article class="card{" card--featured" if t.get("featured") else ""}" id="{e(t["id"])}">'
         f'<div class="card__top"><div class="card__logo" aria-hidden="true">{e(build_pages.logo_of(t))}</div>'
