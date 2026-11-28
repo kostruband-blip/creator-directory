@@ -209,7 +209,7 @@ def coll_path(slug: str | None, lang: str) -> str:
 
 def matches(tool: dict, flt: tuple) -> bool:
     kind, val = flt
-    return tool["category"] == val if kind == "cat" else tool["pricing_type"] in val
+    return val in bp.cats_of(tool) if kind == "cat" else tool["pricing_type"] in val
 
 
 def items_for(coll: dict, tools: list[dict]) -> list[dict]:
@@ -253,11 +253,12 @@ def rank_card(t: dict, i: int, lang: str) -> str:
         pills.append(f'<span class="pill pill--featured"><span class="i i-star" aria-hidden="true"></span> {e(d["featured"])}</span>')
     if t.get(f"badge_{lang}"):
         pills.append(f'<span class="pill pill--badge">{e(t[f"badge_{lang}"])}</span>')
-    pills.append(f'<span class="pill">{e(d["cat"][t["category"]])}</span>')
+    for c in bp.cats_of(t):
+        pills.append(f'<span class="pill">{e(d["cat"][c])}</span>')
     pills.append(f'<span class="pill pill--{t["pricing_type"]}">{e(d["price"][t["pricing_type"]])}</span>')
     actions = [f'<a class="btn {"btn--gold" if hl else "btn--primary"}" href="{bp.page_path(t["id"], lang)}">{e(d["details"])}</a>']
     if t.get("tg"):
-        actions.append(f'<a class="btn btn--tg" href="{e(t["tg"])}" target="_blank" rel="noopener">{e(d["open_tg"])}</a>')
+        actions.append(f'<a class="btn btn--tg" href="{e(t["tg"])}" target="_blank" rel="noopener">{e(bp.tg_label(t, lang))}</a>')
     if t["url"] != t.get("tg"):
         actions.append(f'<a class="btn btn--ghost" href="{e(t["url"])}" target="_blank" rel="{bp.rel_for(t["url"])}">{e(d["visit"])} <span class="i i-arrow" aria-hidden="true"></span></a>')
     return (

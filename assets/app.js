@@ -23,7 +23,7 @@
       found: function (n, total) { return "Showing " + n + " of " + total + " tools"; },
       empty: "Nothing found. Try another keyword or reset the filters.",
       reset: "Reset filters",
-      visit: "Visit website", openTg: "Open in Telegram", featured: "Featured",
+      visit: "Visit website", openTg: "Open in Telegram", orderTg: "Order in Telegram", featured: "Featured",
       pricingLabel: "Price:", loadError: "Could not load the live catalog. Showing a cached version.",
       submitTitle: "Submit Your Tool",
       submitSub: "Get your AI tool or Telegram bot in front of thousands of YouTube, TikTok and Telegram creators. Choose a listing plan:",
@@ -42,7 +42,7 @@
       a2: "New tools are added every week. Paid Fast-Track listings are published within 24 hours.",
       q3: "Which tool should I start with for Shorts?",
       a3: "If you already have long YouTube videos, start with KoShorts AI Studio: it turns a link into ready 9:16 Shorts with subtitles right inside Telegram, and the first 10 videos are free.",
-      navCollections: "Collections", collectionsTitle: "Popular collections", collectionsAll: "All collections", ecoTitle: "Free tools for creators:",
+      navCollections: "Collections", collectionsTitle: "Popular collections", collectionsAll: "All collections", ecoTitle: "Our tools for creators:",
       footerRights: "All rights reserved.", poweredBy: "Powered by",
       caseStudy: "Live Case Study: 100% automated Shorts workflow", details: "Details"
     },
@@ -61,7 +61,7 @@
       found: function (n, total) { return "Показано " + n + " из " + total; },
       empty: "Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.",
       reset: "Сбросить фильтры",
-      visit: "Перейти на сайт", openTg: "Открыть в Telegram", featured: "Закреплено",
+      visit: "Перейти на сайт", openTg: "Открыть в Telegram", orderTg: "Заказать в Telegram", featured: "Закреплено",
       pricingLabel: "Цена:", loadError: "Не удалось загрузить актуальный каталог. Показана сохранённая версия.",
       submitTitle: "Добавить сервис",
       submitSub: "Покажите свой ИИ-сервис или Telegram-бота тысячам авторов YouTube, TikTok и Telegram. Выберите тариф размещения:",
@@ -80,7 +80,7 @@
       a2: "Новые сервисы добавляются каждую неделю. Платные заявки с ускоренной публикацией размещаются в течение 24 часов.",
       q3: "С какого инструмента начать делать Shorts?",
       a3: "Если у вас уже есть длинные видео на YouTube, начните с KoShorts AI Studio: он превращает ссылку в готовые Shorts 9:16 с субтитрами прямо в Telegram, а первые 10 видео бесплатны.",
-      navCollections: "Подборки", collectionsTitle: "Популярные подборки", collectionsAll: "Все подборки", ecoTitle: "Бесплатные инструменты для авторов:",
+      navCollections: "Подборки", collectionsTitle: "Популярные подборки", collectionsAll: "Все подборки", ecoTitle: "Наши инструменты для авторов:",
       footerRights: "Все права защищены.", poweredBy: "Работает на",
       caseStudy: "Живой кейс: Shorts на 100% на автомате", details: "Подробнее"
     },
@@ -99,7 +99,7 @@
       found: function (n, total) { return "Показано " + n + " з " + total; },
       empty: "Нічого не знайдено. Спробуйте інший запит або скиньте фільтри.",
       reset: "Скинути фільтри",
-      visit: "Перейти на сайт", openTg: "Відкрити в Telegram", featured: "Закріплено",
+      visit: "Перейти на сайт", openTg: "Відкрити в Telegram", orderTg: "Замовити в Telegram", featured: "Закріплено",
       pricingLabel: "Ціна:", loadError: "Не вдалося завантажити актуальний каталог. Показано збережену версію.",
       submitTitle: "Додати сервіс",
       submitSub: "Покажіть свій ШІ-сервіс або Telegram-бота тисячам авторів YouTube, TikTok і Telegram. Оберіть тариф розміщення:",
@@ -118,7 +118,7 @@
       a2: "Нові сервіси додаються щотижня. Платні заявки з прискореною публікацією розміщуються протягом 24 годин.",
       q3: "З якого інструмента почати робити Shorts?",
       a3: "Якщо у вас уже є довгі відео на YouTube, почніть із KoShorts AI Studio: він перетворює посилання на готові Shorts 9:16 із субтитрами просто в Telegram, а перші 10 відео безкоштовні.",
-      navCollections: "Добірки", collectionsTitle: "Популярні добірки", collectionsAll: "Усі добірки", ecoTitle: "Безкоштовні інструменти для авторів:",
+      navCollections: "Добірки", collectionsTitle: "Популярні добірки", collectionsAll: "Усі добірки", ecoTitle: "Наші інструменти для авторів:",
       footerRights: "Усі права захищені.", poweredBy: "Працює на",
       caseStudy: "Живий кейс: Shorts на 100% на автоматі", details: "Детальніше"
     }
@@ -198,6 +198,10 @@
     document.querySelectorAll(".lang__btn").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === state.lang));
     });
+    // Internal tool links in the footer (/tools/<id>/ + ru/ | uk/)
+    document.querySelectorAll("[data-tool]").forEach(function (a) {
+      a.setAttribute("href", toolPath(a.getAttribute("data-tool")));
+    });
     // Collection links (/best/<slug>/ + ru/ | uk/)
     document.querySelectorAll("[data-col]").forEach(function (a) {
       var slug = a.getAttribute("data-col");
@@ -213,7 +217,7 @@
     // Chip counts = what the grid will show for that category (pinned tools appear everywhere)
     var counts = { all: state.tools.length };
     CATS.forEach(function (c) {
-      counts[c] = state.tools.filter(function (x) { return x.pinned === true || x.category === c; }).length;
+      counts[c] = state.tools.filter(function (x) { return x.pinned === true || catsOf(x).indexOf(c) >= 0; }).length;
     });
 
     catBox.innerHTML = ["all"].concat(CATS).map(function (c) {
@@ -228,13 +232,18 @@
     }).join("");
   }
 
+  // Main category + optional extra_categories
+  function catsOf(x) {
+    return [x.category].concat((x.extra_categories || []).filter(function (c) { return c !== x.category && CATS.indexOf(c) >= 0; }));
+  }
+
   function normalize(s) { return String(s).toLowerCase().replace(/ё/g, "е"); }
 
   function matches(tool, words) {
     if (!words.length) return true;
     var hay = normalize([
       tool.name, tool.id, field(tool, "desc"), tool.desc_en, field(tool, "badge"),
-      (tool.tags || []).join(" "), t().cat[tool.category], tool.category
+      (tool.tags || []).join(" "), catsOf(tool).map(function (c) { return t().cat[c] + " " + c; }).join(" ")
     ].join(" "));
     return words.every(function (w) { return hay.indexOf(w) >= 0; });
   }
@@ -244,7 +253,7 @@
     return state.tools.filter(function (x) {
       // Pinned tools (KoShorts) ignore category/price filters and stay on top; search still applies
       if (x.pinned === true) return matches(x, words);
-      return (state.cat === "all" || x.category === state.cat) &&
+      return (state.cat === "all" || catsOf(x).indexOf(state.cat) >= 0) &&
         (state.price === "all" || x.pricing_type === state.price) &&
         matches(x, words);
     });
@@ -263,13 +272,13 @@
     var rel = isOwn ? "noopener" : "noopener nofollow";
     var html = '<article class="card' + (x.featured ? " card--featured" : "") + '" id="' + esc(x.id) + '">' +
       '<div class="card__top">' +
-        '<div class="card__logo" aria-hidden="true">' + esc(initials(x.name)) + "</div>" +
+        '<div class="card__logo" aria-hidden="true">' + esc(x.logo || initials(x.name)) + "</div>" +
         '<div class="card__head">' +
           '<h3 class="card__title"><a href="' + esc(toolPath(x.id)) + '">' + esc(x.name) + "</a></h3>" +
           '<div class="card__meta">' +
             (x.featured ? '<span class="pill pill--featured"><span class="i i-star" aria-hidden="true"></span> ' + esc(d.featured) + "</span>" : "") +
             (badge ? '<span class="pill pill--badge">' + esc(badge) + "</span>" : "") +
-            '<span class="pill">' + esc(d.cat[x.category]) + "</span>" +
+             catsOf(x).map(function (c) { return '<span class="pill">' + esc(d.cat[c]) + "</span>"; }).join("") +
             '<span class="pill pill--' + esc(x.pricing_type) + '">' + esc(d.price[x.pricing_type]) + "</span>" +
           "</div>" +
         "</div>" +
@@ -279,9 +288,9 @@
       '<div class="tags">' + (x.tags || []).map(function (tag) {
         return '<button type="button" class="tag" data-tag="' + esc(tag) + '">#' + esc(tag) + "</button>";
       }).join("") + "</div>" +
-      (x.case_study ? '<a class="case-link" href="' + esc(safeUrl(x.case_study)) + '" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> ' + esc(d.caseStudy) + "</a>" : "") +
+      (x.case_study ? '<a class="case-link" href="' + esc(safeUrl(x.case_study)) + '" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> ' + esc(field(x, "case") || d.caseStudy) + "</a>" : "") +
       '<div class="card__actions">' +
-        (x.tg ? '<a class="btn btn--tg" href="' + esc(safeUrl(x.tg)) + '" target="_blank" rel="noopener">' + esc(d.openTg) + "</a>" : "") +
+        (x.tg ? '<a class="btn btn--tg" href="' + esc(safeUrl(x.tg)) + '" target="_blank" rel="noopener">' + esc(x.tg_cta === "order" ? d.orderTg : d.openTg) + "</a>" : "") +
         (x.url !== x.tg ? '<a class="btn ' + (x.featured ? "btn--gold" : "btn--ghost") + '" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="' + rel + '">' + esc(d.visit) + ' <span class="i i-arrow" aria-hidden="true"></span></a>' : "") +
         '<a class="btn btn--link" href="' + esc(toolPath(x.id)) + '">' + esc(d.details) + "</a>" +
       "</div>" +
