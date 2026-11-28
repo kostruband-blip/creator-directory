@@ -57,21 +57,22 @@ def card_html(t: dict) -> str:
         meta.append('<span class="pill pill--featured"><span class="i i-star" aria-hidden="true"></span> Featured</span>')
     if t.get("badge_en"):
         meta.append(f'<span class="pill pill--badge">{e(t["badge_en"])}</span>')
-    meta.append(f'<span class="pill">{e(CAT_EN[t["category"]])}</span>')
+    for c in build_pages.cats_of(t):
+        meta.append(f'<span class="pill">{e(CAT_EN[c])}</span>')
     meta.append(f'<span class="pill pill--{e(t["pricing_type"])}">{e(PRICE_EN[t["pricing_type"]])}</span>')
     tags = "".join(f'<span class="tag">#{e(tag)}</span>' for tag in t["tags"])
     actions = []
     if t.get("tg"):
-        actions.append(f'<a class="btn btn--tg" href="{e(t["tg"])}" target="_blank" rel="noopener">Open in Telegram</a>')
+        actions.append(f'<a class="btn btn--tg" href="{e(t["tg"])}" target="_blank" rel="noopener">{e(build_pages.tg_label(t, "en"))}</a>')
     if t["url"] != t.get("tg"):
         cls = "btn--gold" if t.get("featured") else "btn--ghost"
         actions.append(f'<a class="btn {cls}" href="{e(t["url"])}" target="_blank" rel="{rel}">Visit website <span class="i i-arrow" aria-hidden="true"></span></a>')
     actions.append(f'<a class="btn btn--link" href="/tools/{e(t["id"])}/">Details</a>')
-    case = (f'<a class="case-link" href="{e(t["case_study"])}" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> Live Case Study: 100% automated Shorts workflow</a>'
+    case = (f'<a class="case-link" href="{e(t["case_study"])}" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> {e(build_pages.case_label(t, "en"))}</a>'
             if t.get("case_study") else "")
     return (
         f'<article class="card{" card--featured" if t.get("featured") else ""}" id="{e(t["id"])}">'
-        f'<div class="card__top"><div class="card__logo" aria-hidden="true">{e(initials(t["name"]))}</div>'
+        f'<div class="card__top"><div class="card__logo" aria-hidden="true">{e(build_pages.logo_of(t))}</div>'
         f'<div class="card__head"><h3 class="card__title"><a href="/tools/{e(t["id"])}/">{e(t["name"])}</a></h3>'
         f'<div class="card__meta">{"".join(meta)}</div></div></div>'
         f'<p class="card__desc">{e(t["desc_en"])}</p>'
@@ -201,9 +202,11 @@ def update_app_js() -> None:
 
 
 def ecosystem_block() -> str:
-    return "\n".join(
-        f'        <a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in build_pages.ECOSYSTEM
-    )
+    def link(n: str, u: str) -> str:
+        if u.startswith("/tools/"):  # internal page; app.js swaps in the /ru/ or /uk/ version
+            return f'        <a href="{e(u)}" data-tool="{e(u.strip("/").split("/")[1])}">{e(n)}</a>'
+        return f'        <a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>'
+    return "\n".join(link(n, u) for n, u in build_pages.ECOSYSTEM)
 
 
 def bust_asset_cache(text: str) -> str:

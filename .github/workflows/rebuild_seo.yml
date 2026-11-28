@@ -5,7 +5,7 @@ name: Rebuild site after manual edit
 on:
   push:
     branches: [main]
-    paths: ['tools.json', 'assets/**']
+    paths: ['tools.json', 'tool_details.json', 'assets/**']
   workflow_dispatch:
 
 permissions:

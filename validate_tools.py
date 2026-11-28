@@ -86,14 +86,17 @@ def validate_tool(tool: dict) -> list[str]:
         desc = tool.get(f"desc_{lang}")
         if not isinstance(price, str) or not (1 <= len(price) <= 80):
             errs.append(f"{tid}: pricing_{lang} must be 1-80 chars")
-        if not isinstance(desc, str) or not (40 <= len(desc) <= 420):
-            errs.append(f"{tid}: desc_{lang} must be 40-420 chars")
+        if not isinstance(desc, str) or not (40 <= len(desc) <= 460):
+            errs.append(f"{tid}: desc_{lang} must be 40-460 chars")
+        case = tool.get(f"case_{lang}")
+        if case is not None and (not isinstance(case, str) or not (1 <= len(case) <= 80)):
+            errs.append(f"{tid}: case_{lang} must be a string up to 80 chars")
         badge = tool.get(f"badge_{lang}")
         if badge is not None and (not isinstance(badge, str) or len(badge) > 32):
             errs.append(f"{tid}: badge_{lang} must be a string up to 32 chars")
 
     # English fields must never contain Cyrillic
-    for key in ("name", "desc_en", "pricing_en", "badge_en"):
+    for key in ("name", "desc_en", "pricing_en", "badge_en", "case_en"):
         if isinstance(tool.get(key), str) and CYRILLIC_RE.search(tool[key]):
             errs.append(f"{tid}: '{key}' contains Cyrillic characters")
     # RU / UK descriptions must actually be translated
@@ -118,6 +121,15 @@ def validate_tool(tool: dict) -> list[str]:
             errs.append(f"{tid}: tg must look like https://t.me/<bot>")
     if "case_study" in tool and (not isinstance(tool["case_study"], str) or not tool["case_study"].startswith("https://")):
         errs.append(f"{tid}: case_study must be an https:// URL")
+    extra = tool.get("extra_categories")
+    if extra is not None and (not isinstance(extra, list) or len(extra) > 2
+                              or any(c not in CATEGORIES or c == tool["category"] for c in extra)
+                              or len(set(extra)) != len(extra)):
+        errs.append(f"{tid}: extra_categories must be up to 2 other categories from {CATEGORIES}")
+    if "logo" in tool and (not isinstance(tool["logo"], str) or not re.fullmatch(r"[A-Z0-9]{1,3}", tool["logo"])):
+        errs.append(f"{tid}: logo must be 1-3 latin capitals or digits, e.g. CF")
+    if "tg_cta" in tool and tool["tg_cta"] not in ("open", "order"):
+        errs.append(f"{tid}: tg_cta must be 'open' or 'order'")
     if not isinstance(tool["added_at"], str) or not DATE_RE.match(tool["added_at"]):
         errs.append(f"{tid}: added_at must be YYYY-MM-DD")
     return errs
@@ -137,11 +149,12 @@ def validate_catalog(data: dict) -> list[str]:
             errs.append(f"{tid}: duplicate id")
         seen_ids.add(tid)
         if isinstance(tool.get("url"), str):
-            # Same domain is allowed for different product pages (e.g. site.app/ and site.app/thumbnails),
+            # Same domain is allowed for different product pages (e.g. site.app/, site.app/thumbnails, site.app/#pricing),
             # an identical domain + path is a duplicate.
             dom = normalize_domain(tool["url"])
             if not dom.startswith("t.me/"):
-                dom += urlparse(tool["url"].strip().lower()).path.rstrip("/")
+                pu = urlparse(tool["url"].strip().lower())
+                dom += pu.path.rstrip("/") + (f"#{pu.fragment}" if pu.fragment else "")
             if dom in seen_domains:
                 errs.append(f"{tid}: duplicate url {dom} (also {seen_domains[dom]})")
             seen_domains[dom] = tid

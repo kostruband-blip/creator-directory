@@ -297,3 +297,18 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
 }
 .promo--claim { border: 1px solid #2aabee; background: linear-gradient(135deg, rgba(42, 171, 238, .14), var(--surface) 60%); }
 .promo--claim .badge-embed { flex-basis: 100%; background: var(--bg); }
+/* Tool page extras (tool_details.json): how it works, numbers, plans */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); counter-reset: none; }
+.steps__item { display: flex; gap: 12px; align-items: flex-start; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.steps__item p { margin: 0; color: var(--muted); }
+.steps__num { flex: 0 0 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--primary); color: #fff; font-weight: 800; }
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.stat__num { margin: 0 0 4px; font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+.stat__text { margin: 0; color: var(--muted); }
+.tier__note { font-size: .9rem; font-weight: 500; color: var(--muted); }
+.plans .tiers { margin-top: 18px; }
+.promo--xsell { border: 1px solid var(--accent); background: linear-gradient(135deg, rgba(165, 168, 255, .14), var(--surface) 60%); }

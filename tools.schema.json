@@ -42,15 +42,23 @@
         "pricing_en":   { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^\\u0400-\\u04FF]*$" },
         "pricing_ru":   { "type": "string", "minLength": 1, "maxLength": 80 },
         "pricing_uk":   { "type": "string", "minLength": 1, "maxLength": 80 },
-        "desc_en":      { "type": "string", "minLength": 40, "maxLength": 420, "pattern": "^[^\\u0400-\\u04FF]*$" },
-        "desc_ru":      { "type": "string", "minLength": 40, "maxLength": 420 },
-        "desc_uk":      { "type": "string", "minLength": 40, "maxLength": 420 },
+        "desc_en":      { "type": "string", "minLength": 40, "maxLength": 460, "pattern": "^[^\\u0400-\\u04FF]*$" },
+        "desc_ru":      { "type": "string", "minLength": 40, "maxLength": 460 },
+        "desc_uk":      { "type": "string", "minLength": 40, "maxLength": 460 },
         "tags": {
           "type": "array", "minItems": 3, "maxItems": 7, "uniqueItems": true,
           "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9 ./+#-]{0,30}$" }
         },
         "url":          { "type": "string", "pattern": "^https://" },
         "tg":           { "type": "string", "pattern": "^https://t\\.me/[A-Za-z0-9_]{4,}" },
+        "extra_categories": { "type": "array", "maxItems": 2, "uniqueItems": true,
+                          "items": { "enum": ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram"] },
+                          "description": "Optional extra categories: the card also shows up under these filters" },
+        "logo":         { "type": "string", "pattern": "^[A-Z0-9]{1,3}$", "description": "Optional logo letters instead of auto initials" },
+        "tg_cta":       { "enum": ["open", "order"], "description": "Telegram button label: Open in Telegram (default) or Order in Telegram" },
+        "case_en":      { "type": "string", "maxLength": 80, "pattern": "^[^\\u0400-\\u04FF]*$" },
+        "case_ru":      { "type": "string", "maxLength": 80 },
+        "case_uk":      { "type": "string", "maxLength": 80 },
         "case_study":   { "type": "string", "pattern": "^https://", "description": "Optional link to a live case study (e.g. a YouTube channel)" },
         "added_at":     { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
       }

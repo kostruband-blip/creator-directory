@@ -32,6 +32,7 @@ MAX_ALTERNATIVES = 6
 OWN_HOSTS = ("koshorts.vercel.app", "creator-studio-ai-psi.vercel.app", "creator-directory-chi.vercel.app")
 ECOSYSTEM = [
     ("KoShorts AI Studio", "https://koshorts.vercel.app/"),
+    ("ContentFactory AI", "/tools/contentfactory-ai/"),  # internal page: localized per language
     ("NicheRadar AI", "https://creator-studio-ai-psi.vercel.app/"),
     ("Thumbnail & Title Lab", "https://creator-studio-ai-psi.vercel.app/thumbnails"),
     ("Content Repurposer", "https://creator-studio-ai-psi.vercel.app/repurpose"),
@@ -47,20 +48,20 @@ T = {
         "price": {"free": "Free", "freemium": "Freemium", "paid": "Paid"},
         "facts": "Key facts", "f_cat": "Category", "f_model": "Pricing model", "f_price": "Price",
         "f_tg": "Telegram bot", "f_added": "Added to catalog", "yes": "Yes", "no": "No",
-        "tags": "Tags", "visit": "Visit website", "open_tg": "Open in Telegram", "featured": "Featured",
+        "tags": "Tags", "visit": "Visit website", "open_tg": "Open in Telegram", "order_tg": "Order in Telegram", "featured": "Featured",
         "alts": "Alternatives to {name}",
         "alts_intro": "Other {cat} tools for YouTube, TikTok, Reels and Telegram creators.",
         "alts_pick": "Our pick for turning long YouTube videos into Shorts is KoShorts AI Studio.",
         "details": "Details", "all_tools": "Browse all {cat}",
-        "cta_title": "Turn long videos into Shorts in 2 minutes",
-        "cta_text": "KoShorts AI Studio works right inside Telegram: paste a YouTube link up to 60 minutes and get 9:16 Shorts with hook titles and dynamic subtitles. 10 videos free, no card required.",
+        "cta_title": "Turn long videos into Shorts in under 6 minutes",
+        "cta_text": "KoShorts AI Studio works right inside Telegram: send a YouTube link up to 60 minutes and get 9:16 Shorts with word-by-word captions. 10 videos free, no card required.",
         "cta_btn": "Try KoShorts free",
         "submit_title": "Own an AI tool or Telegram bot?",
         "submit_text": "List it in CreatorDirectory for free, get published in 24 hours or take a Top-3 Featured spot.",
         "submit_btn": "Submit your tool",
         "case": "Live Case Study: 100% automated Shorts workflow",
         "rights": "All rights reserved.", "powered": "Powered by",
-        "eco": "Free tools for creators:", "collections": "Collections",
+        "eco": "Our tools for creators:", "collections": "Collections",
         "badge_title": "Add the \u201cFeatured on CreatorDirectory\u201d badge to your site",
         "claim_title": "Are you the maker of {name}?",
         "claim_text": "Claim this listing in our Telegram bot: fix the description or pricing, get the badge code, or move up with Fast-Track and Top-3.",
@@ -75,20 +76,20 @@ T = {
         "price": {"free": "Бесплатно", "freemium": "Условно-бесплатно", "paid": "Платно"},
         "facts": "Коротко о сервисе", "f_cat": "Категория", "f_model": "Модель оплаты", "f_price": "Цена",
         "f_tg": "Telegram-бот", "f_added": "Добавлен в каталог", "yes": "Есть", "no": "Нет",
-        "tags": "Теги", "visit": "Перейти на сайт", "open_tg": "Открыть в Telegram", "featured": "Закреплено",
+        "tags": "Теги", "visit": "Перейти на сайт", "open_tg": "Открыть в Telegram", "order_tg": "Заказать в Telegram", "featured": "Закреплено",
         "alts": "Альтернативы {name}",
         "alts_intro": "Другие сервисы в категории «{cat}» для авторов YouTube, TikTok, Reels и Telegram.",
         "alts_pick": "Наш выбор для нарезки длинных YouTube-видео в Shorts — KoShorts AI Studio.",
         "details": "Подробнее", "all_tools": "Все сервисы: {cat}",
-        "cta_title": "Превратите длинное видео в Shorts за 2 минуты",
-        "cta_text": "KoShorts AI Studio работает прямо в Telegram: отправьте ссылку на YouTube-видео до 60 минут и получите Shorts 9:16 с цепляющими заголовками и динамическими субтитрами. 10 видео бесплатно, без карты.",
+        "cta_title": "Превратите длинное видео в Shorts меньше чем за 6 минут",
+        "cta_text": "KoShorts AI Studio работает прямо в Telegram: отправьте ссылку на YouTube-видео до 60 минут и получите Shorts 9:16 с пословными субтитрами. 10 видео бесплатно, без карты.",
         "cta_btn": "Попробовать KoShorts бесплатно",
         "submit_title": "У вас есть ИИ-сервис или Telegram-бот?",
         "submit_text": "Разместите его в CreatorDirectory бесплатно, опубликуйте за 24 часа или займите место в ТОП-3.",
         "submit_btn": "Добавить сервис",
         "case": "Живой кейс: Shorts на 100% на автомате",
         "rights": "Все права защищены.", "powered": "Работает на",
-        "eco": "Бесплатные инструменты для авторов:", "collections": "Подборки",
+        "eco": "Наши инструменты для авторов:", "collections": "Подборки",
         "badge_title": "Бейдж «Featured on CreatorDirectory» для вашего сайта",
         "claim_title": "Вы автор сервиса {name}?",
         "claim_text": "Подтвердите карточку в нашем Telegram-боте: исправьте описание или цену, получите код бейджа или поднимитесь выше с Fast-Track и ТОП-3.",
@@ -103,20 +104,20 @@ T = {
         "price": {"free": "Безкоштовно", "freemium": "Умовно безкоштовно", "paid": "Платно"},
         "facts": "Коротко про сервіс", "f_cat": "Категорія", "f_model": "Модель оплати", "f_price": "Ціна",
         "f_tg": "Telegram-бот", "f_added": "Додано до каталогу", "yes": "Є", "no": "Немає",
-        "tags": "Теги", "visit": "Перейти на сайт", "open_tg": "Відкрити в Telegram", "featured": "Закріплено",
+        "tags": "Теги", "visit": "Перейти на сайт", "open_tg": "Відкрити в Telegram", "order_tg": "Замовити в Telegram", "featured": "Закріплено",
         "alts": "Альтернативи {name}",
         "alts_intro": "Інші сервіси в категорії «{cat}» для авторів YouTube, TikTok, Reels і Telegram.",
         "alts_pick": "Наш вибір для нарізки довгих YouTube-відео в Shorts — KoShorts AI Studio.",
         "details": "Детальніше", "all_tools": "Усі сервіси: {cat}",
-        "cta_title": "Перетворіть довге відео на Shorts за 2 хвилини",
-        "cta_text": "KoShorts AI Studio працює просто в Telegram: надішліть посилання на YouTube-відео до 60 хвилин і отримайте Shorts 9:16 із чіпкими заголовками та динамічними субтитрами. 10 відео безкоштовно, без картки.",
+        "cta_title": "Перетворіть довге відео на Shorts менш ніж за 6 хвилин",
+        "cta_text": "KoShorts AI Studio працює просто в Telegram: надішліть посилання на YouTube-відео до 60 хвилин і отримайте Shorts 9:16 з пословними субтитрами. 10 відео безкоштовно, без картки.",
         "cta_btn": "Спробувати KoShorts безкоштовно",
         "submit_title": "Маєте ШІ-сервіс або Telegram-бота?",
         "submit_text": "Розмістіть його в CreatorDirectory безкоштовно, опублікуйте за 24 години або займіть місце в ТОП-3.",
         "submit_btn": "Додати сервіс",
         "case": "Живий кейс: Shorts на 100% на автоматі",
         "rights": "Усі права захищені.", "powered": "Працює на",
-        "eco": "Безкоштовні інструменти для авторів:", "collections": "Добірки",
+        "eco": "Наші інструменти для авторів:", "collections": "Добірки",
         "badge_title": "Бейдж «Featured on CreatorDirectory» для вашого сайту",
         "claim_title": "Ви автор сервісу {name}?",
         "claim_text": "Підтвердьте картку в нашому Telegram-боті: виправте опис чи ціну, отримайте код бейджа або підніміться вище з Fast-Track і ТОП-3.",
@@ -153,6 +154,110 @@ def category_link(cat: str, lang: str) -> str:
     return build_collections.coll_path(build_collections.CAT_TO_SLUG[cat], lang)
 
 
+def cats_of(tool: dict) -> list[str]:
+    """Main category first, then optional extra_categories (the card shows up under all of them)."""
+    return [tool["category"]] + [c for c in tool.get("extra_categories") or [] if c != tool["category"]]
+
+
+def logo_of(tool: dict) -> str:
+    return tool.get("logo") or initials(tool["name"])
+
+
+def case_label(tool: dict, lang: str) -> str:
+    return tool.get(f"case_{lang}") or T[lang]["case"]
+
+
+def tg_label(tool: dict, lang: str) -> str:
+    return T[lang]["order_tg" if tool.get("tg_cta") == "order" else "open_tg"]
+
+
+DETAILS_PATH = ROOT / "tool_details.json"
+_details_cache: dict | None = None
+
+
+def load_details() -> dict:
+    """Extra sections for the tool page (how it works, numbers, plans) — see tool_details.json."""
+    global _details_cache
+    if _details_cache is None:
+        _details_cache = json.loads(DETAILS_PATH.read_text(encoding="utf-8")) if DETAILS_PATH.exists() else {}
+    return _details_cache
+
+
+def details_html(tool: dict, lang: str) -> str:
+    info = load_details().get(tool["id"])
+    if not info or lang not in info:
+        return ""
+    x = info[lang]
+    url = info.get("cta_url") or tool.get("tg") or tool["url"]
+    steps = "".join(
+        f'<li class="steps__item"><span class="steps__num" aria-hidden="true">{i}</span><p>{e(step)}</p></li>'
+        for i, step in enumerate(x.get("steps", []), 1))
+    stats = "".join(
+        f'<div class="stat"><p class="stat__num">{e(num)}</p><p class="stat__text">{e(text)}</p></div>'
+        for num, text in x.get("stats", []))
+    plans = []
+    last = len(x.get("plans", [])) - 1
+    for i, pl in enumerate(x.get("plans", [])):
+        if pl.get("accent"):
+            cls, btn, ribbon = " tier--accent", "btn--primary", f'<p class="tier__ribbon">{e(x.get("popular", ""))}</p>'
+        elif i == last:
+            cls, btn, ribbon = " tier--gold", "btn--gold", ""
+        else:
+            cls, btn, ribbon = "", "btn--ghost", ""
+        items = "".join(f"<li>{e(it)}</li>" for it in pl.get("items", []))
+        plans.append(
+            f'<article class="tier{cls}">{ribbon}<h3 class="tier__name">{e(pl["name"])}</h3>'
+            f'<p class="tier__price">{e(pl["price"])} <span class="tier__note">{e(pl.get("note", ""))}</span></p>'
+            f'<ul class="tier__list">{items}</ul>'
+            f'<a class="btn {btn} tier__cta" href="{e(url)}" target="_blank" rel="noopener">{e(pl["cta"])}</a></article>')
+    out = []
+    if steps:
+        out.append(f"""
+    <section class="how" aria-labelledby="howTitle">
+      <h2 id="howTitle" class="tool-h2">{e(x["how_title"])}</h2>
+      <ol class="steps">{steps}</ol>
+    </section>""")
+    if stats:
+        out.append(f"""
+    <section class="why" aria-labelledby="whyTitle">
+      <h2 id="whyTitle" class="tool-h2">{e(x["why_title"])}</h2>
+      <div class="stats">{stats}</div>
+    </section>""")
+    if plans:
+        note = f'<p class="tiers__pay">{e(x["plans_note"])}</p>' if x.get("plans_note") else ""
+        out.append(f"""
+    <section class="plans" aria-labelledby="plansTitle">
+      <h2 id="plansTitle" class="tool-h2">{e(x["plans_title"])}</h2>
+      <div class="tiers">{"".join(plans)}</div>
+      {note}
+    </section>""")
+    return "".join(out)
+
+
+def cross_promo(tool: dict, lang: str) -> str:
+    """Promo blocks of our other products (tool_details.json -> promote_on) for internal linking."""
+    out = []
+    for pid, info in load_details().items():
+        if pid == tool["id"] or tool["id"] not in info.get("promote_on", []) or lang not in info:
+            continue
+        x = info[lang]
+        tg = info.get("cta_url")
+        tg_btn = (f'<a class="btn btn--tg" href="{e(tg)}" target="_blank" rel="noopener">{e(T[lang]["order_tg"])}</a>'
+                  if tg else "")
+        out.append(f"""
+    <section class="promo promo--xsell" aria-labelledby="xpromo-{e(pid)}">
+      <div>
+        <h2 id="xpromo-{e(pid)}">{e(x["promo_title"])}</h2>
+        <p>{e(x["promo_text"])}</p>
+      </div>
+      <div class="promo__actions">
+        <a class="btn btn--gold" href="{page_path(pid, lang)}">{e(x["promo_btn"])}</a>
+        {tg_btn}
+      </div>
+    </section>""")
+    return "".join(out)
+
+
 def submit_promo(lang: str) -> str:
     d = T[lang]
     return f"""
@@ -167,8 +272,14 @@ def submit_promo(lang: str) -> str:
     </section>"""
 
 
+def eco_link(name: str, url: str, lang: str) -> str:
+    if url.startswith("/tools/"):
+        return f'<a href="{page_path(url.strip("/").split("/")[1], lang)}">{e(name)}</a>'
+    return f'<a href="{e(url)}" target="_blank" rel="noopener">{e(name)}</a>'
+
+
 def ecosystem_html(lang: str) -> str:
-    links = " · ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in ECOSYSTEM)
+    links = " · ".join(eco_link(n, u, lang) for n, u in ECOSYSTEM)
     return f'<p class="footer__eco"><span>{e(T[lang]["eco"])}</span> {links}</p>'
 
 
@@ -276,7 +387,8 @@ def alternatives(tool: dict, tools: list[dict]) -> list[dict]:
     # Other pinned tools (e.g. NicheRadar AI) are promoted on every page, right after KoShorts
     pinned = [t for t in tools if t.get("pinned") and t["id"] not in (tool["id"], FLAGSHIP_ID)]
     skip = {tool["id"], FLAGSHIP_ID} | {t["id"] for t in pinned}
-    same = [t for t in tools if t["category"] == tool["category"] and t["id"] not in skip]
+    mine = set(cats_of(tool))
+    same = [t for t in tools if mine & set(cats_of(t)) and t["id"] not in skip]
     same.sort(key=lambda t: (not t.get("featured", False), tools.index(t)))
     result = ([flagship] if flagship and tool["id"] != FLAGSHIP_ID else []) + pinned + same
     return result[:MAX_ALTERNATIVES]
@@ -328,20 +440,21 @@ def render(tool: dict, tools: list[dict], lang: str, site: str, css_v: str) -> s
         pills.append(f'<span class="pill pill--featured"><span class="i i-star" aria-hidden="true"></span> {e(d["featured"])}</span>')
     if tool.get(f"badge_{lang}"):
         pills.append(f'<span class="pill pill--badge">{e(tool[f"badge_{lang}"])}</span>')
-    pills.append(f'<a class="pill pill--link" href="{cat_url}">{e(d["cat"][cat])}</a>')
+    for c in cats_of(tool):
+        pills.append(f'<a class="pill pill--link" href="{category_link(c, lang)}">{e(d["cat"][c])}</a>')
     pills.append(f'<span class="pill pill--{tool["pricing_type"]}">{e(d["price"][tool["pricing_type"]])}</span>')
 
     actions = []
     if tool.get("tg"):
-        actions.append(f'<a class="btn btn--tg" href="{e(tool["tg"])}" target="_blank" rel="noopener">{e(d["open_tg"])}</a>')
+        actions.append(f'<a class="btn btn--tg" href="{e(tool["tg"])}" target="_blank" rel="noopener">{e(tg_label(tool, lang))}</a>')
     if tool["url"] != tool.get("tg"):
         cls = "btn--gold" if tool.get("featured") else "btn--primary"
         actions.append(f'<a class="btn {cls}" href="{e(tool["url"])}" target="_blank" rel="{rel}">{e(d["visit"])} <span class="i i-arrow" aria-hidden="true"></span></a>')
-    case = (f'<a class="case-link" href="{e(tool["case_study"])}" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> {e(d["case"])}</a>'
+    case = (f'<a class="case-link" href="{e(tool["case_study"])}" target="_blank" rel="noopener"><span class="i i-play" aria-hidden="true"></span> {e(case_label(tool, lang))}</a>'
             if tool.get("case_study") else "")
 
     facts = [
-        (d["f_cat"], f'<a href="{cat_url}">{e(d["cat"][cat])}</a>'),
+        (d["f_cat"], ", ".join(f'<a href="{category_link(c, lang)}">{e(d["cat"][c])}</a>' for c in cats_of(tool))),
         (d["f_model"], e(d["price"][tool["pricing_type"]])),
         (d["f_price"], e(tool[f"pricing_{lang}"])),
         (d["f_tg"], f'<a href="{e(tool["tg"])}" target="_blank" rel="noopener">{e(tool["tg"].replace("https://", ""))}</a>'
@@ -357,7 +470,7 @@ def render(tool: dict, tools: list[dict], lang: str, site: str, css_v: str) -> s
         flagship = a["id"] == FLAGSHIP_ID or bool(a.get("pinned"))
         alt_cards.append(
             f'<article class="card{" card--featured" if flagship else ""}">'
-            f'<div class="card__top"><div class="card__logo" aria-hidden="true">{e(initials(a["name"]))}</div>'
+            f'<div class="card__top"><div class="card__logo" aria-hidden="true">{e(logo_of(a))}</div>'
             f'<div class="card__head"><h3 class="card__title"><a href="{page_path(a["id"], lang)}">{e(a["name"])}</a></h3>'
             f'<div class="card__meta">{featured_pill if flagship else ""}'
             f'<span class="pill pill--{a["pricing_type"]}">{e(d["price"][a["pricing_type"]])}</span></div></div></div>'
@@ -407,7 +520,7 @@ def render(tool: dict, tools: list[dict], lang: str, site: str, css_v: str) -> s
 
     <article class="tool-hero card{" card--featured" if tool.get("featured") else ""}">
       <div class="card__top">
-        <div class="card__logo card__logo--lg" aria-hidden="true">{e(initials(name))}</div>
+        <div class="card__logo card__logo--lg" aria-hidden="true">{e(logo_of(tool))}</div>
         <div class="card__head">
           <h1 class="tool-hero__title">{e(name)}</h1>
           <div class="card__meta">{"".join(pills)}</div>
@@ -417,6 +530,7 @@ def render(tool: dict, tools: list[dict], lang: str, site: str, css_v: str) -> s
       {case}
       <div class="card__actions">{"".join(actions)}</div>
     </article>
+{details_html(tool, lang)}
 
     <section class="facts" aria-labelledby="factsTitle">
       <h2 id="factsTitle" class="tool-h2">{e(d["facts"])}</h2>
@@ -424,6 +538,7 @@ def render(tool: dict, tools: list[dict], lang: str, site: str, css_v: str) -> s
       <h3 class="facts__tags-title">{e(d["tags"])}</h3>
       <div class="tags">{tags_html}</div>
     </section>
+{cross_promo(tool, lang)}
 {cta}
     <section class="alts" aria-labelledby="altsTitle">
       <h2 id="altsTitle" class="tool-h2">{e(d["alts"].format(name=name))}</h2>
