@@ -71,7 +71,7 @@ Choose an option 👇
 
 Выберите способ оплаты:
 💳 <b>Картой</b> — счёт Payoneer (Visa / Mastercard), нужен только email
-🪙 <b>Криптовалютой</b> — 59 USDT через @CryptoBot
+🪙 <b>Криптой</b> — $59 в USDT или TON через @CryptoBot
 ⭐ <b>Telegram Stars</b> — 3000 ⭐ прямо здесь
 ```
 
@@ -89,11 +89,11 @@ You'll need: a Google account (Drive), a YouTube channel, a GitHub account and T
 
 Choose how to pay:
 💳 <b>Card</b> — Payoneer invoice (Visa / Mastercard), just your email needed
-🪙 <b>Crypto</b> — 59 USDT via @CryptoBot
+🪙 <b>Crypto</b> — $59 in USDT or TON via @CryptoBot
 ⭐ <b>Telegram Stars</b> — 3000 ⭐ right here
 ```
 
-Кнопки: `💳 Картой` / `💳 Card` · `🪙 Крипта (USDT)` / `🪙 Crypto (USDT)` · `⭐ 3000 Stars` · `⬅️ Назад` / `⬅️ Back`
+Кнопки: `💳 Картой` / `💳 Card` · `🪙 Крипта (USDT / TON)` / `🪙 Crypto (USDT / TON)` · `⭐ 3000 Stars` · `⬅️ Назад` / `⬅️ Back`
 
 ### `factory_setup` — установка под ключ
 
@@ -140,7 +140,7 @@ To give you an exact price, send me in one message:
 | Прислал вопрос | Вопрос получен, отвечу здесь в течение 24 часов. | Got it, I'll reply here within 24 hours. |
 | DIY: нажал «Картой» | Напишите email, на который отправить счёт Payoneer на $59. | Please send the email address for your $59 Payoneer invoice. |
 | DIY: прислал email | Готово! Счёт на $59 придёт на <b>{email}</b>, обычно в течение нескольких часов. Комплект и инструкцию пришлю сюда после оплаты. | Done! A $59 invoice will be sent to <b>{email}</b>, usually within a few hours. I'll send the package and guide here after payment. |
-| DIY: нажал «Крипта» | Пришлю сюда ссылку на счёт @CryptoBot на 59 USDT, обычно в течение нескольких часов. | I'll send a @CryptoBot invoice for 59 USDT to this chat, usually within a few hours. |
+| DIY: нажал «Крипта» | Пришлю сюда ссылку на счёт @CryptoBot на $59 (USDT или TON), обычно в течение нескольких часов. | I'll send a @CryptoBot invoice for $59 (USDT or TON) to this chat, usually within a few hours. |
 | Оплатил Stars | Оплата получена, спасибо! ✅ Пришлю всё сюда в течение 24 часов. | Payment received, thank you! ✅ I'll send everything here within 24 hours. |
 
 ---
@@ -193,9 +193,9 @@ T = {
                 "Что понадобится: аккаунт Google (Диск), YouTube-канал, аккаунт GitHub и Telegram.\n\n"
                 "Выберите способ оплаты:\n"
                 "💳 <b>Картой</b> — счёт Payoneer (Visa / Mastercard), нужен только email\n"
-                "🪙 <b>Криптовалютой</b> — 59 USDT через @CryptoBot\n"
+                "🪙 <b>Криптой</b> — $59 в USDT или TON через @CryptoBot\n"
                 "⭐ <b>Telegram Stars</b> — 3000 ⭐ прямо здесь"),
-        "b_card": "💳 Картой", "b_crypto": "🪙 Крипта (USDT)", "b_stars": f"⭐ {DIY_STARS} Stars",
+        "b_card": "💳 Картой", "b_crypto": "🪙 Крипта (USDT / TON)", "b_stars": f"⭐ {DIY_STARS} Stars",
         "setup": ("🔑 <b>Установка под ключ — от $149 (разово)</b>\n\n"
                   "Что входит:\n• настраиваем всё на ваших аккаунтах\n"
                   "• подключаем Google Диск, YouTube и отчёты в Telegram\n• запускаем первый цикл вместе с вами\n\n"
@@ -210,7 +210,7 @@ T = {
         "bad_email": "Похоже, это не email. Попробуйте ещё раз, например: name@example.com",
         "email_ok": (f"Готово! Счёт на ${DIY_USD} придёт на <b>{{email}}</b>, обычно в течение нескольких часов. "
                      "Комплект и инструкцию пришлю сюда после оплаты."),
-        "crypto": f"Пришлю сюда ссылку на счёт @CryptoBot на {DIY_USD} USDT, обычно в течение нескольких часов.",
+        "crypto": f"Пришлю сюда ссылку на счёт @CryptoBot на ${DIY_USD} (USDT или TON), обычно в течение нескольких часов.",
         "inv_title": "ContentFactory AI: DIY", "inv_desc": "DIY-лицензия: скрипты, workflow и пошаговая инструкция.",
         "paid": "Оплата получена, спасибо! ✅ Пришлю всё сюда в течение 24 часов.",
         "text_only": "Пожалуйста, пришлите это текстом одним сообщением.",
@@ -232,9 +232,9 @@ T = {
                 "You'll need: a Google account (Drive), a YouTube channel, a GitHub account and Telegram.\n\n"
                 "Choose how to pay:\n"
                 "💳 <b>Card</b> — Payoneer invoice (Visa / Mastercard), just your email needed\n"
-                "🪙 <b>Crypto</b> — 59 USDT via @CryptoBot\n"
+                "🪙 <b>Crypto</b> — $59 in USDT or TON via @CryptoBot\n"
                 "⭐ <b>Telegram Stars</b> — 3000 ⭐ right here"),
-        "b_card": "💳 Card", "b_crypto": "🪙 Crypto (USDT)", "b_stars": f"⭐ {DIY_STARS} Stars",
+        "b_card": "💳 Card", "b_crypto": "🪙 Crypto (USDT / TON)", "b_stars": f"⭐ {DIY_STARS} Stars",
         "setup": ("🔑 <b>Turnkey setup — from $149 (one-time)</b>\n\n"
                   "What you get:\n• we set everything up on your accounts\n"
                   "• Google Drive, YouTube and Telegram reports connected\n• we run the first cycle together with you\n\n"
@@ -249,7 +249,7 @@ T = {
         "bad_email": "That doesn't look like an email. Please try again, e.g. name@example.com",
         "email_ok": (f"Done! A ${DIY_USD} invoice will be sent to <b>{{email}}</b>, usually within a few hours. "
                      "I'll send the package and guide here after payment."),
-        "crypto": f"I'll send a @CryptoBot invoice for {DIY_USD} USDT to this chat, usually within a few hours.",
+        "crypto": f"I'll send a @CryptoBot invoice for ${DIY_USD} (USDT or TON) to this chat, usually within a few hours.",
         "inv_title": "ContentFactory AI: DIY", "inv_desc": "DIY license: scripts, workflows and a step-by-step guide.",
         "paid": "Payment received, thank you! ✅ I'll send everything here within 24 hours.",
         "text_only": "Please send it as text in one message.",
@@ -379,7 +379,7 @@ async def diy_pay(call: CallbackQuery, state: FSMContext, bot: Bot):
         await call.message.answer(t["ask_email"])
     elif method == "crypto":
         await call.message.answer(t["crypto"])
-        await notify(bot, f"🪙 {who(call.from_user)} хочет оплатить DIY ContentFactory: <b>{DIY_USD} USDT</b>.\n"
+        await notify(bot, f"🪙 {who(call.from_user)} хочет оплатить DIY ContentFactory: <b>${DIY_USD} в USDT/TON</b>.\n"
                           f"Создайте счёт в @CryptoBot и отправьте:\n"
                           f"<code>/send {call.from_user.id} Счёт на оплату: ССЫЛКА</code>")
     elif method == "stars":

@@ -4,13 +4,13 @@
 
 | Кнопка на сайте | Ссылка | Цена |
 |---|---|---|
-| Fast-Track Review | `https://t.me/remtex_shorts_ai_bot?start=submit_fast19` | $19 · 790 грн · 1000 ⭐ · 19 USDT |
-| Top-3 Featured Spot | `https://t.me/remtex_shorts_ai_bot?start=submit_top49` | $49 · 1990 грн · 2500 ⭐ · 49 USDT |
+| Fast-Track Review | `https://t.me/remtex_shorts_ai_bot?start=submit_fast19` | $19 · 790 грн · 1000 ⭐ · $19 в USDT/TON |
+| Top-3 Featured Spot | `https://t.me/remtex_shorts_ai_bot?start=submit_top49` | $49 · 1990 грн · 2500 ⭐ · $49 в USDT/TON |
 
 Как проходит заказ:
 
 1. **Шаг 1.** Бот описывает тариф и просит прислать ссылку на сервис и пару предложений о нём.
-2. **Шаг 2.** Бот показывает три кнопки оплаты: 💳 картой (счёт Payoneer), 🪙 крипта (USDT), ⭐ Telegram Stars.
+2. **Шаг 2.** Бот показывает три кнопки оплаты: 💳 картой (счёт Payoneer), 🪙 крипта (USDT / TON), ⭐ Telegram Stars.
 3. **Шаг 3.** Оплата:
    - **Stars**: бот сразу выставляет счёт, и оплата проходит автоматически.
    - **Карта**: бот просит email, а вы вручную отправляете счёт через Payoneer → *Request a payment*.
@@ -113,11 +113,11 @@ Then I'll show you the payment options.
 <b>Шаг 2 из 2. Оплата — ${usd}.</b> Выберите удобный способ:
 
 💳 <b>Картой</b> — пришлём счёт Payoneer (Visa / Mastercard), нужен только email
-🪙 <b>Криптовалютой</b> — {usd} USDT через @CryptoBot
+🪙 <b>Криптой</b> — ${usd} в USDT или TON через @CryptoBot
 ⭐ <b>Telegram Stars</b> — {stars} ⭐ прямо здесь, в одно касание
 ```
 
-Кнопки: `💳 Картой` · `🪙 Крипта (USDT)` · `⭐ {stars} Stars`
+Кнопки: `💳 Картой` · `🪙 Крипта (USDT / TON)` · `⭐ {stars} Stars`
 
 **EN**
 
@@ -127,11 +127,11 @@ Thanks, your request is in ✅
 <b>Step 2 of 2. Payment — ${usd}.</b> Choose how you'd like to pay:
 
 💳 <b>Card</b> — we'll send a Payoneer invoice (Visa / Mastercard), just your email needed
-🪙 <b>Crypto</b> — {usd} USDT via @CryptoBot
+🪙 <b>Crypto</b> — ${usd} in USDT or TON via @CryptoBot
 ⭐ <b>Telegram Stars</b> — {stars} ⭐ right here, in one tap
 ```
 
-Кнопки: `💳 Card` · `🪙 Crypto (USDT)` · `⭐ {stars} Stars`
+Кнопки: `💳 Card` · `🪙 Crypto (USDT / TON)` · `⭐ {stars} Stars`
 
 ### После выбора способа
 
@@ -140,7 +140,7 @@ Thanks, your request is in ✅
 | 💳 нажал «Картой» | Напишите email, на который отправить счёт Payoneer на ${usd}. | Please send the email address for your ${usd} Payoneer invoice. |
 | 💳 прислал email | Готово! Счёт на ${usd} придёт на <b>{email}</b>, обычно в течение нескольких часов. Публикация — в течение 24 часов после оплаты. | Done! A ${usd} invoice will be sent to <b>{email}</b>, usually within a few hours. Your listing goes live within 24 hours after payment. |
 | 💳 email с ошибкой | Похоже, это не email. Попробуйте ещё раз, например: name@example.com | That doesn't look like an email. Please try again, e.g. name@example.com |
-| 🪙 нажал «Крипта» | Пришлю сюда ссылку на счёт @CryptoBot на {usd} USDT, обычно в течение нескольких часов. Оплатить можно из любого кошелька или с биржи. | I'll send a @CryptoBot invoice for {usd} USDT to this chat, usually within a few hours. You can pay from any wallet or exchange. |
+| 🪙 нажал «Крипта» | Пришлю сюда ссылку на счёт @CryptoBot на ${usd} (USDT или TON), обычно в течение нескольких часов. Оплатить можно из любого кошелька или с биржи. | I'll send a @CryptoBot invoice for ${usd} (USDT or TON) to this chat, usually within a few hours. You can pay from any wallet or exchange. |
 | ⭐ оплатил Stars | Оплата получена, спасибо! ⭐ Публикация — в течение 24 часов, ссылку на карточку пришлю сюда. | Payment received, thank you! ⭐ Your listing goes live within 24 hours — I'll send the link here. |
 | Публикация (вы шлёте через `/send`) | Готово 🎉 Ваш сервис в каталоге: {ссылка}. Код бейджа для сайта — на странице карточки. | Done 🎉 Your tool is live: {link}. The badge code is on your listing page. |
 
@@ -210,14 +210,14 @@ T = {
         "step2": ("Спасибо, заявка принята ✅\n\n"
                   "<b>Шаг 2 из 2. Оплата — ${usd}.</b> Выберите удобный способ:\n\n"
                   "💳 <b>Картой</b> — пришлём счёт Payoneer (Visa / Mastercard), нужен только email\n"
-                  "🪙 <b>Криптовалютой</b> — {usd} USDT через @CryptoBot\n"
+                  "🪙 <b>Криптой</b> — ${usd} в USDT или TON через @CryptoBot\n"
                   "⭐ <b>Telegram Stars</b> — {stars} ⭐ прямо здесь, в одно касание"),
-        "btn_card": "💳 Картой", "btn_crypto": "🪙 Крипта (USDT)", "btn_stars": "⭐ {stars} Stars",
+        "btn_card": "💳 Картой", "btn_crypto": "🪙 Крипта (USDT / TON)", "btn_stars": "⭐ {stars} Stars",
         "ask_email": "Напишите email, на который отправить счёт Payoneer на ${usd}.",
         "bad_email": "Похоже, это не email. Попробуйте ещё раз, например: name@example.com",
         "email_ok": ("Готово! Счёт на ${usd} придёт на <b>{email}</b>, обычно в течение нескольких часов. "
                      "Публикация — в течение 24 часов после оплаты."),
-        "crypto": ("Пришлю сюда ссылку на счёт @CryptoBot на {usd} USDT, обычно в течение нескольких часов. "
+        "crypto": ("Пришлю сюда ссылку на счёт @CryptoBot на ${usd} (USDT или TON), обычно в течение нескольких часов. "
                    "Оплатить можно из любого кошелька или с биржи."),
         "inv_desc": "{title} в каталоге CreatorDirectory. Публикация в течение 24 часов после оплаты.",
         "paid": "Оплата получена, спасибо! ⭐ Публикация — в течение 24 часов, ссылку на карточку пришлю сюда.",
@@ -237,14 +237,14 @@ T = {
         "step2": ("Thanks, your request is in ✅\n\n"
                   "<b>Step 2 of 2. Payment — ${usd}.</b> Choose how you'd like to pay:\n\n"
                   "💳 <b>Card</b> — we'll send a Payoneer invoice (Visa / Mastercard), just your email needed\n"
-                  "🪙 <b>Crypto</b> — {usd} USDT via @CryptoBot\n"
+                  "🪙 <b>Crypto</b> — ${usd} in USDT or TON via @CryptoBot\n"
                   "⭐ <b>Telegram Stars</b> — {stars} ⭐ right here, in one tap"),
-        "btn_card": "💳 Card", "btn_crypto": "🪙 Crypto (USDT)", "btn_stars": "⭐ {stars} Stars",
+        "btn_card": "💳 Card", "btn_crypto": "🪙 Crypto (USDT / TON)", "btn_stars": "⭐ {stars} Stars",
         "ask_email": "Please send the email address for your ${usd} Payoneer invoice.",
         "bad_email": "That doesn't look like an email. Please try again, e.g. name@example.com",
         "email_ok": ("Done! A ${usd} invoice will be sent to <b>{email}</b>, usually within a few hours. "
                      "Your listing goes live within 24 hours after payment."),
-        "crypto": ("I'll send a @CryptoBot invoice for {usd} USDT to this chat, usually within a few hours. "
+        "crypto": ("I'll send a @CryptoBot invoice for ${usd} (USDT or TON) to this chat, usually within a few hours. "
                    "You can pay from any wallet or exchange."),
         "inv_desc": "{title} on CreatorDirectory. Goes live within 24 hours after payment.",
         "paid": "Payment received, thank you! ⭐ Your listing goes live within 24 hours — I'll send the link here.",
@@ -325,7 +325,7 @@ async def choose_payment(call: CallbackQuery, state: FSMContext, bot: Bot):
 
     elif method == "crypto":
         await call.message.answer(t["crypto"].format(usd=p["usd"]))
-        await notify(bot, f"🪙 {who(call.from_user)} хочет оплатить <b>{p['usd']} USDT</b> ({p['title_ru']}).\n"
+        await notify(bot, f"🪙 {who(call.from_user)} хочет оплатить <b>${p['usd']} в USDT/TON</b> ({p['title_ru']}).\n"
                           f"Создайте счёт в @CryptoBot и отправьте ссылку:\n"
                           f"<code>/send {call.from_user.id} Счёт на оплату: ССЫЛКА</code>")
 
@@ -417,7 +417,7 @@ async def admin_refund(message: Message, command: CommandObject, bot: Bot):
 2. **⭐ Stars.** Вам приходит «⭐ Оплачено …». Публикуете карточку и отправляете ссылку:
    `/send 123456789 Готово 🎉 Ваш сервис в каталоге: https://creator-directory-chi.vercel.app/tools/<id>/`
 3. **💳 Карта.** В Payoneer откройте *Receive → Request a payment*, укажите email из уведомления и сумму $19 или $49. Когда деньги придут, публикуете карточку и отправляете ссылку через `/send`.
-4. **🪙 Крипта.** В @CryptoBot: *Crypto Pay → Счета → Создать счёт*, валюта USDT, сумма 19 или 49. Ссылку на счёт отправляете командой `/send <id> …`. Оплату видно в @CryptoBot.
+4. **🪙 Крипта.** В @CryptoBot: *Crypto Pay → Счета → Создать счёт*, валюта USDT или TON (как попросит покупатель), сумма на $19 или $49. Ссылку на счёт отправляете командой `/send <id> …`. Оплату видно в @CryptoBot.
 5. **Возврат Stars.** Скопируйте строку `/refund …` из уведомления об оплате и отправьте её боту.
 
 Что поменять в `tools.json` после оплаты (подробно — в [`ADD_TOOL.md`](ADD_TOOL.md)):
