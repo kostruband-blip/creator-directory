@@ -314,3 +314,22 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
 .promo--xsell { border: 1px solid var(--accent); background: linear-gradient(135deg, rgba(165, 168, 255, .14), var(--surface) 60%); }
 .case-link--static { margin: 0; cursor: default; }
 .case-link--static:hover { color: #ff8a8a; border-color: rgba(255, 138, 138, .45); }
+/* Crypto payment (@CryptoBot) */
+.tier__crypto { font-size: .92rem; }
+.tiers__paid { margin: 0 auto 18px; max-width: 680px; text-align: center; font-weight: 600; color: var(--free);
+  border: 1px solid rgba(126, 226, 168, .45); border-radius: 12px; padding: 12px 16px; background: rgba(126, 226, 168, .08); }
+.dlg { width: min(100% - 24px, 460px); padding: 0; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); }
+.dlg::backdrop { background: rgba(5, 7, 12, .72); }
+.dlg__form { display: flex; flex-direction: column; gap: 8px; padding: 22px; }
+.dlg__title { margin: 0; font-size: 1.3rem; }
+.dlg__plan { margin: 0 0 6px; color: var(--gold); font-weight: 700; }
+.dlg__label { font-weight: 600; font-size: .92rem; margin-top: 6px; }
+.dlg__input { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; }
+.dlg__input:focus-visible { outline: none; box-shadow: var(--focus); }
+.dlg__hint { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+.dlg__error { margin: 4px 0 0; color: #ffb3b3; font-size: .92rem; overflow-wrap: anywhere; }
+.dlg__error a { color: var(--accent); }
+.dlg__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.dlg__error.is-ok { color: var(--muted); }

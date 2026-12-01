@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/crypto_invoice.py": {
+      "maxDuration": 20,
+      "memory": 128,
+      "includeFiles": "api/_cryptopay.py"
+    },
+    "api/crypto_webhook.py": {
+      "maxDuration": 20,
+      "memory": 128,
+      "includeFiles": "api/_cryptopay.py"
+    }
+  },
   "rewrites": [
     {
       "source": "/ru",
