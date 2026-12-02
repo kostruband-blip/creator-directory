@@ -104,7 +104,7 @@
 Платные тарифы (`submit_fast19`, `submit_top49`) с оплатой картой через Payoneer, USDT и Telegram Stars — тексты ответов EN/RU и готовый код в [`docs/BOT_PAYMENTS.md`](docs/BOT_PAYMENTS.md).
 
 ContentFactory AI (`factory`, `factory_diy`, `factory_setup`): меню тарифов, оплата DIY, бриф на установку, вопросы — тексты и код в [`docs/BOT_FACTORY.md`](docs/BOT_FACTORY.md).
-- **Оплата криптой на сайте** (USDT / TON через @CryptoBot, функции `api/crypto_*.py`): настройка — [`docs/CRYPTO_PAY.md`](docs/CRYPTO_PAY.md).
+- **Оплата USDT прямо на сайте** (Crypto Pay API от @CryptoBot, функции `api/crypto_*.py`): настройка — [`docs/CRYPTO_PAY.md`](docs/CRYPTO_PAY.md).
 
 ## 3.1. Автопополнение
 
