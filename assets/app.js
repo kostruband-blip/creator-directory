@@ -35,15 +35,22 @@
       t3f1: "Pinned at the top of the home page and category", t3f2: "30 days of placement", t3f3: "Gold frame and Featured badge",
       tCta: "Submit via Telegram", tPopular: "Most popular",
       payNote: "Pay by card (Payoneer invoice), Telegram Stars or crypto — USDT / TON via @CryptoBot",
-      payCrypto: "Pay with crypto (USDT / TON)", cryptoTitle: "Pay with crypto",
-      cryptoUrlLabel: "Link to your tool or bot", cryptoContactLabel: "Your Telegram or email (optional)",
-      cryptoContactPh: "@username or name@example.com",
-      cryptoHint: "You will pay in @CryptoBot inside Telegram with USDT or TON. The price is fixed in US dollars.",
-      cryptoGo: "Go to payment", cryptoCancel: "Cancel", cryptoWait: "Creating invoice…",
-      cryptoBadUrl: "Please enter a link to your tool, for example https://your-tool.com",
-      cryptoUnavailable: "Crypto payment is temporarily unavailable. Please submit via Telegram and choose crypto there.",
-      cryptoOpened: "The invoice has opened in Telegram. If it did not, use this link:",
-      cryptoPlans: { fast19: "Fast-Track Review — $19", top49: "Top-3 Featured Spot — $49" },
+      payCrypto: "Pay with USDT on the site", cryptoTitle: "Submit and pay with USDT",
+      payMethods: "Payment:", payBot: "⭐ via the bot", payCryptoSite: "🪙 Crypto USDT (right on the site)",
+      fName: "Tool name", fUrl: "Website or bot link", fDesc: "Short description",
+      fDescHint: "20–460 characters: what it does and who it is for.", fCat: "Category", fEmail: "Email for questions",
+      fLang: "Description language", langEn: "English", langRu: "Russian", langUk: "Ukrainian",
+      cryptoHint: "You will pay in USDT via @CryptoBot. This page checks the payment automatically.",
+      cryptoGo: "Continue to payment", cryptoCancel: "Cancel", cryptoWait: "Creating invoice…",
+      errName: "Enter the tool name.", errUrl: "Enter a valid link, for example https://your-tool.com",
+      errDesc: "The description must be 20–460 characters long.", errCat: "Choose a category.", errEmail: "Enter a valid email.",
+      cryptoUnavailable: "Crypto payment is unavailable right now. Please submit via our Telegram bot:",
+      waitTitle: "Pay {amount} USDT", waitText: "The invoice opens in @CryptoBot in Telegram. Keep this page open: we check the payment every 5 seconds.",
+      payBtn: "Pay in @CryptoBot", payWeb: "or pay in the browser", waiting: "Waiting for payment…",
+      expired: "The invoice has expired. Create a new one, your answers are saved.", newInvoice: "Create a new invoice",
+      doneTitle: "Application received", doneText: "Thank you! Payment confirmed. Your tool will be published within 24 hours.",
+      doneEmail: "If we have questions, we will write to {email}.", doneClose: "Back to the catalog",
+      cryptoPlans: { fast19: "Fast-Track Review — 19 USDT", top49: "Top-3 Featured Spot — 49 USDT" },
       paidNote: "Thank you! Payment received. Your tool will be published within 24 hours. If you have questions, write to our Telegram bot.",
       faqTitle: "FAQ",
       q1: "How are tools selected?",
@@ -83,15 +90,22 @@
       t3f1: "Закрепление вверху главной страницы и категории", t3f2: "30 дней размещения", t3f3: "Золотая рамка и бейдж «Закреплено»",
       tCta: "Оставить заявку в Telegram", tPopular: "Самый популярный",
       payNote: "Оплата картой (счёт Payoneer), Telegram Stars или криптой — USDT / TON через @CryptoBot",
-      payCrypto: "Оплатить криптой (USDT / TON)", cryptoTitle: "Оплата криптой",
-      cryptoUrlLabel: "Ссылка на ваш сервис или бота", cryptoContactLabel: "Ваш Telegram или email (необязательно)",
-      cryptoContactPh: "@username или name@example.com",
-      cryptoHint: "Оплата проходит в @CryptoBot внутри Telegram, в USDT или TON. Цена зафиксирована в долларах.",
+      payCrypto: "Оплатить USDT на сайте", cryptoTitle: "Заявка с оплатой в USDT",
+      payMethods: "Оплата:", payBot: "⭐ через бота", payCryptoSite: "🪙 Crypto USDT (прямо на сайте)",
+      fName: "Название сервиса", fUrl: "Ссылка на сайт или бота", fDesc: "Короткое описание",
+      fDescHint: "20–460 символов: что делает сервис и для кого он.", fCat: "Категория", fEmail: "Email для связи",
+      fLang: "Язык описания", langEn: "Английский", langRu: "Русский", langUk: "Украинский",
+      cryptoHint: "Оплата в USDT через @CryptoBot. Страница сама проверит, что платёж прошёл.",
       cryptoGo: "Перейти к оплате", cryptoCancel: "Отмена", cryptoWait: "Создаём счёт…",
-      cryptoBadUrl: "Укажите ссылку на сервис, например https://your-tool.com",
-      cryptoUnavailable: "Оплата криптой временно недоступна. Оставьте заявку в Telegram и выберите там оплату криптой.",
-      cryptoOpened: "Счёт открылся в Telegram. Если нет — откройте его по ссылке:",
-      cryptoPlans: { fast19: "Ускоренная публикация — $19", top49: "Закрепление в ТОП-3 — $49" },
+      errName: "Укажите название сервиса.", errUrl: "Укажите ссылку, например https://your-tool.com",
+      errDesc: "Описание должно быть от 20 до 460 символов.", errCat: "Выберите категорию.", errEmail: "Укажите корректный email.",
+      cryptoUnavailable: "Оплата криптой сейчас недоступна. Оставьте заявку через нашего Telegram-бота:",
+      waitTitle: "Оплатите {amount} USDT", waitText: "Счёт откроется в @CryptoBot в Telegram. Не закрывайте эту страницу: мы проверяем оплату каждые 5 секунд.",
+      payBtn: "Оплатить в @CryptoBot", payWeb: "или оплатить в браузере", waiting: "Ждём оплату…",
+      expired: "Срок счёта истёк. Создайте новый, ваши ответы сохранены.", newInvoice: "Создать новый счёт",
+      doneTitle: "Заявка получена", doneText: "Спасибо! Оплата подтверждена. Публикация в течение 24 часов.",
+      doneEmail: "Если появятся вопросы, напишем на {email}.", doneClose: "Вернуться в каталог",
+      cryptoPlans: { fast19: "Ускоренная публикация — 19 USDT", top49: "Закрепление в ТОП-3 — 49 USDT" },
       paidNote: "Спасибо! Оплата получена. Ваш сервис появится в каталоге в течение 24 часов. Если есть вопросы, напишите нашему Telegram-боту.",
       faqTitle: "Частые вопросы",
       q1: "Как отбираются сервисы?",
@@ -131,15 +145,22 @@
       t3f1: "Закріплення вгорі головної сторінки та категорії", t3f2: "30 днів розміщення", t3f3: "Золота рамка та бейдж «Закріплено»",
       tCta: "Залишити заявку в Telegram", tPopular: "Найпопулярніший",
       payNote: "Оплата карткою (рахунок Payoneer), Telegram Stars або криптою — USDT / TON через @CryptoBot",
-      payCrypto: "Оплатити криптою (USDT / TON)", cryptoTitle: "Оплата криптою",
-      cryptoUrlLabel: "Посилання на ваш сервіс або бота", cryptoContactLabel: "Ваш Telegram або email (необов'язково)",
-      cryptoContactPh: "@username або name@example.com",
-      cryptoHint: "Оплата проходить у @CryptoBot у Telegram, в USDT або TON. Ціну зафіксовано в доларах.",
+      payCrypto: "Оплатити USDT на сайті", cryptoTitle: "Заявка з оплатою в USDT",
+      payMethods: "Оплата:", payBot: "⭐ через бота", payCryptoSite: "🪙 Crypto USDT (просто на сайті)",
+      fName: "Назва сервісу", fUrl: "Посилання на сайт або бота", fDesc: "Короткий опис",
+      fDescHint: "20–460 символів: що робить сервіс і для кого він.", fCat: "Категорія", fEmail: "Email для зв'язку",
+      fLang: "Мова опису", langEn: "Англійська", langRu: "Російська", langUk: "Українська",
+      cryptoHint: "Оплата в USDT через @CryptoBot. Сторінка сама перевірить, що платіж пройшов.",
       cryptoGo: "Перейти до оплати", cryptoCancel: "Скасувати", cryptoWait: "Створюємо рахунок…",
-      cryptoBadUrl: "Вкажіть посилання на сервіс, наприклад https://your-tool.com",
-      cryptoUnavailable: "Оплата криптою тимчасово недоступна. Залиште заявку в Telegram і виберіть там оплату криптою.",
-      cryptoOpened: "Рахунок відкрився в Telegram. Якщо ні — відкрийте його за посиланням:",
-      cryptoPlans: { fast19: "Прискорена публікація — $19", top49: "Закріплення в ТОП-3 — $49" },
+      errName: "Вкажіть назву сервісу.", errUrl: "Вкажіть посилання, наприклад https://your-tool.com",
+      errDesc: "Опис має містити від 20 до 460 символів.", errCat: "Виберіть категорію.", errEmail: "Вкажіть коректний email.",
+      cryptoUnavailable: "Оплата криптою зараз недоступна. Залиште заявку через нашого Telegram-бота:",
+      waitTitle: "Сплатіть {amount} USDT", waitText: "Рахунок відкриється в @CryptoBot у Telegram. Не закривайте цю сторінку: ми перевіряємо оплату кожні 5 секунд.",
+      payBtn: "Оплатити в @CryptoBot", payWeb: "або оплатити в браузері", waiting: "Чекаємо на оплату…",
+      expired: "Термін рахунку минув. Створіть новий, ваші відповіді збережено.", newInvoice: "Створити новий рахунок",
+      doneTitle: "Заявку отримано", doneText: "Дякуємо! Оплату підтверджено. Публікація протягом 24 годин.",
+      doneEmail: "Якщо виникнуть питання, напишемо на {email}.", doneClose: "Повернутися до каталогу",
+      cryptoPlans: { fast19: "Прискорена публікація — 19 USDT", top49: "Закріплення в ТОП-3 — 49 USDT" },
       paidNote: "Дякуємо! Оплату отримано. Ваш сервіс з'явиться в каталозі протягом 24 годин. Якщо є питання, напишіть нашому Telegram-боту.",
       faqTitle: "Часті запитання",
       q1: "Як відбираються сервіси?",
@@ -228,8 +249,7 @@
     document.querySelectorAll(".lang__btn").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === state.lang));
     });
-    var cp = document.getElementById("cryptoPlan");
-    if (cp && cp.getAttribute("data-plan")) cp.textContent = d.cryptoPlans[cp.getAttribute("data-plan")] || "";
+    if (typeof cryptoI18n === "function") cryptoI18n(d);
     // Internal tool links in the footer (/tools/<id>/ + ru/ | uk/)
     document.querySelectorAll("[data-tool]").forEach(function (a) {
       a.setAttribute("href", toolPath(a.getAttribute("data-tool")));
@@ -398,19 +418,43 @@
     renderAll();
   });
 
-  /* ---------- Crypto payment (@CryptoBot via /api/crypto_invoice) ---------- */
+  /* ---------- Crypto payment: USDT via Crypto Pay (@CryptoBot), right on the site ----------
+     GET  /api/crypto-submit          → { enabled }  (crypto UI stays hidden unless enabled)
+     POST /api/crypto-submit          → { invoice_id, pay_url }
+     GET  /api/crypto-status?invoice_id=…  every 5 s → { status: active | paid | expired } */
+  var BOT_SUBMIT = {
+    fast19: "https://t.me/remtex_shorts_ai_bot?start=submit_fast19",
+    top49: "https://t.me/remtex_shorts_ai_bot?start=submit_top49"
+  };
+  var POLL_MS = 5000;
   var dlg = document.getElementById("cryptoDlg");
   var cForm = document.getElementById("cryptoForm");
-  var cUrl = document.getElementById("cryptoUrl");
-  var cContact = document.getElementById("cryptoContact");
   var cErr = document.getElementById("cryptoError");
   var cBtn = document.getElementById("cryptoSubmit");
   var cPlan = document.getElementById("cryptoPlan");
-  var cOpener = null;
+  var cWait = document.getElementById("cryptoWaitPane");
+  var cDone = document.getElementById("cryptoDonePane");
+  var cOpener = null, pollTimer = null, pending = null, cryptoOn = false;
 
-  function cryptoError(msg, link, ok) {
-    cErr.textContent = msg;
-    cErr.classList.toggle("is-ok", !!ok);
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+  }
+  function cryptoI18n(d) {
+    var sel = document.getElementById("cfCat");
+    if (sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.value) o.textContent = d.cat[o.value]; });
+    if (cPlan && cPlan.getAttribute("data-plan")) cPlan.textContent = d.cryptoPlans[cPlan.getAttribute("data-plan")] || "";
+    if (pending) {
+      $("#cryptoWaitTitle").textContent = fmt(d.waitTitle, { amount: pending.amount });
+      $("#cryptoDoneEmail").textContent = fmt(d.doneEmail, { email: pending.email || "" });
+    }
+  }
+  function showPane(which) {
+    cForm.hidden = which !== "form"; cWait.hidden = which !== "wait"; cDone.hidden = which !== "done";
+    var focusEl = which === "form" ? $("#cfName") : which === "wait" ? $("#cryptoPay") : $("#cryptoDoneClose");
+    if (focusEl) setTimeout(function () { focusEl.focus(); }, 30);
+  }
+  function setError(msg, link) {
+    cErr.textContent = msg || "";
     if (link) {
       var a = document.createElement("a");
       a.href = link; a.target = "_blank"; a.rel = "noopener"; a.textContent = link.replace(/^https:\/\//, "");
@@ -418,62 +462,156 @@
     }
     cErr.hidden = !msg;
   }
-  function openCrypto(plan, opener) {
-    cOpener = opener || null;
-    cPlan.setAttribute("data-plan", plan);
-    cPlan.textContent = t().cryptoPlans[plan] || "";
-    cryptoError("");
-    cBtn.disabled = false; cBtn.textContent = t().cryptoGo;
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-    cUrl.focus();
+  function markField(id, bad) {
+    var el = document.getElementById(id); if (!el) return;
+    if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
   }
-  function closeCrypto() {
+  function openDlg(opener) {
+    cOpener = opener || null;
+    if (!dlg.open) { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); }
+  }
+  function closeDlg() {
     if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
     if (cOpener) cOpener.focus();
   }
+  function setCryptoVisible(on) {
+    cryptoOn = on;
+    document.querySelectorAll("[data-crypto], .tiers__method--crypto").forEach(function (el) { el.hidden = !on; });
+  }
+  function savePending(p) { safeStorage("cd_crypto", p ? JSON.stringify(p) : ""); }
+  function loadPending() {
+    try {
+      var p = JSON.parse(safeStorage("cd_crypto") || "null");
+      return p && p.id && p.exp > Date.now() ? p : null;
+    } catch (e) { return null; }
+  }
+  function stopPoll() { clearTimeout(pollTimer); pollTimer = null; }
+  function poll() {
+    stopPoll();
+    if (!pending) return;
+    fetch("/api/crypto-status?invoice_id=" + encodeURIComponent(pending.id), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!pending) return;
+        if (res && res.status === "paid") return paidDone();
+        if (res && res.status === "expired") {
+          $("#cryptoWaitStatus").textContent = t().expired;
+          $("#cryptoNew").hidden = false; $("#cryptoPay").hidden = true; $("#cryptoWeb").hidden = true;
+          savePending(null);
+          return;
+        }
+        pollTimer = setTimeout(poll, POLL_MS);
+      })
+      .catch(function () { pollTimer = setTimeout(poll, POLL_MS); });  // network hiccup: keep trying
+  }
+  function startWait(p) {
+    pending = p;
+    var d = t();
+    $("#cryptoWaitTitle").textContent = fmt(d.waitTitle, { amount: p.amount });
+    $("#cryptoWaitStatus").textContent = d.waiting;
+    var pay = $("#cryptoPay"); pay.href = p.pay; pay.hidden = false;
+    var web = $("#cryptoWeb"); web.hidden = !p.web; if (p.web) web.href = p.web;
+    $("#cryptoNew").hidden = true;
+    showPane("wait");
+    pollTimer = setTimeout(poll, POLL_MS);
+  }
+  function paidDone() {
+    stopPoll();
+    $("#cryptoDoneEmail").textContent = fmt(t().doneEmail, { email: pending && pending.email || "" });
+    savePending(null);
+    openDlg(cOpener);
+    showPane("done");
+    var pn = document.getElementById("paidNote"); if (pn) pn.hidden = false;
+  }
+  function openForm(plan, opener) {
+    if (pending && pending.plan === plan && loadPending()) { openDlg(opener); startWait(pending); return; }
+    pending = null; stopPoll();
+    cPlan.setAttribute("data-plan", plan);
+    cPlan.textContent = t().cryptoPlans[plan] || "";
+    var langSel = document.getElementById("cfLang"); if (langSel && !langSel.dataset.touched) langSel.value = state.lang;
+    setError(""); cBtn.disabled = false; cBtn.textContent = t().cryptoGo;
+    openDlg(opener);
+    showPane("form");
+  }
+  function validateForm() {
+    var d = t(), v = {
+      name: $("#cfName").value.trim(), url: $("#cfUrl").value.trim(), desc: $("#cfDesc").value.trim(),
+      cat: $("#cfCat").value, email: $("#cfEmail").value.trim(), lang: $("#cfLang").value
+    };
+    var checks = [
+      ["cfName", v.name.length >= 2, d.errName],
+      ["cfUrl", /^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}/i.test(v.url), d.errUrl],
+      ["cfDesc", v.desc.length >= 20 && v.desc.length <= 460, d.errDesc],
+      ["cfCat", CATS.indexOf(v.cat) >= 0, d.errCat],
+      ["cfEmail", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email), d.errEmail]
+    ];
+    var first = null;
+    checks.forEach(function (c) { markField(c[0], !c[1]); if (!c[1] && !first) first = c; });
+    return { values: v, first: first };
+  }
+  var SERVER_FIELD = { name: ["cfName", "errName"], url: ["cfUrl", "errUrl"], desc: ["cfDesc", "errDesc"], cat: ["cfCat", "errCat"], email: ["cfEmail", "errEmail"] };
+
   if (dlg && cForm) {
     document.querySelectorAll("[data-crypto]").forEach(function (b) {
-      b.addEventListener("click", function () { openCrypto(b.getAttribute("data-crypto"), b); });
+      b.addEventListener("click", function () { openForm(b.getAttribute("data-crypto"), b); });
     });
-    document.getElementById("cryptoCancel").addEventListener("click", closeCrypto);
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeCrypto(); });
+    $("#cryptoCancel").addEventListener("click", closeDlg);
+    $("#cryptoWaitClose").addEventListener("click", closeDlg);  // polling continues in the background
+    $("#cryptoDoneClose").addEventListener("click", function () { showPane("form"); closeDlg(); });
+    $("#cryptoNew").addEventListener("click", function () { pending = null; openForm(cPlan.getAttribute("data-plan"), cOpener); });
+    $("#cfLang").addEventListener("change", function () { this.dataset.touched = "1"; });
+    cForm.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid")) { markField(e.target.id, false); setError(""); } });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
     cForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var d = t();
-      var url = cUrl.value.trim();
-      if (!/^(https?:\/\/)?[^\s\/]+\.[^\s]{2,}/i.test(url)) { cryptoError(d.cryptoBadUrl); cUrl.focus(); return; }
-      cryptoError("");
-      cBtn.disabled = true; cBtn.textContent = d.cryptoWait;
-      fetch("/api/crypto_invoice", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: cPlan.getAttribute("data-plan"), url: url, contact: cContact.value.trim(), lang: state.lang })
-      })
+      var d = t(), plan = cPlan.getAttribute("data-plan"), chk = validateForm();
+      if (chk.first) { setError(chk.first[2]); document.getElementById(chk.first[0]).focus(); return; }
+      setError(""); cBtn.disabled = true; cBtn.textContent = d.cryptoWait;
+      var body = chk.values; body.plan = plan; body.ui = state.lang; body.website = $("#cfWebsite").value;
+      fetch("/api/crypto-submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: "http_" + r.status }; }); })
         .then(function (res) {
-          cBtn.disabled = false; cBtn.textContent = d.cryptoGo;
+          cBtn.disabled = false; cBtn.textContent = t().cryptoGo;
           if (res && res.ok && /^https:\/\//.test(res.pay_url || "")) {
-            cryptoError(d.cryptoOpened, res.pay_url, true);
-            window.location.href = res.pay_url;
-          } else if (res && res.error === "bad_url") {
-            cryptoError(d.cryptoBadUrl); cUrl.focus();
+            var p = { id: res.invoice_id, pay: res.pay_url, web: /^https:\/\//.test(res.web_url || "") ? res.web_url : "",
+                      plan: plan, amount: res.amount, email: body.email, exp: Date.now() + (res.expires_in || 3600) * 1000 };
+            savePending(p); startWait(p);
+          } else if (res && res.error === "invalid" && res.fields) {
+            var key = Object.keys(res.fields).filter(function (k) { return SERVER_FIELD[k]; })[0];
+            if (key) { markField(SERVER_FIELD[key][0], true); setError(t()[SERVER_FIELD[key][1]]); document.getElementById(SERVER_FIELD[key][0]).focus(); }
+            else setError(t().cryptoUnavailable, BOT_SUBMIT[plan]);
           } else {
-            cryptoError(d.cryptoUnavailable, BOT_SUBMIT[cPlan.getAttribute("data-plan")]);
+            if (res && res.error === "disabled") setCryptoVisible(false);
+            setError(t().cryptoUnavailable, BOT_SUBMIT[plan]);
           }
         })
         .catch(function () {
-          cBtn.disabled = false; cBtn.textContent = d.cryptoGo;
-          cryptoError(d.cryptoUnavailable, BOT_SUBMIT[cPlan.getAttribute("data-plan")]);
+          cBtn.disabled = false; cBtn.textContent = t().cryptoGo;
+          setError(t().cryptoUnavailable, BOT_SUBMIT[plan]);
         });
     });
+
+    setCryptoVisible(false);
   }
-  var BOT_SUBMIT = {
-    fast19: "https://t.me/remtex_shorts_ai_bot?start=submit_fast19",
-    top49: "https://t.me/remtex_shorts_ai_bot?start=submit_top49"
-  };
-  // Back from @CryptoBot after payment: /?paid=crypto#submit
-  if (new URLSearchParams(location.search).get("paid") === "crypto") {
-    var pn = document.getElementById("paidNote"); if (pn) pn.hidden = false;
+  function cryptoBoot() {
+    if (!dlg || !cForm) return;
+    // Show the crypto option only if the server has CRYPTO_TOKEN
+    fetch("/api/crypto-submit", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) { setCryptoVisible(!!(res && res.ok && res.enabled)); })
+      .catch(function () { setCryptoVisible(false); });
+
+    // Back from @CryptoBot ("?crypto=check") or a reload while an invoice is open: resume the check
+    var qs = new URLSearchParams(location.search);
+    var saved = loadPending();
+    if (saved && qs.get("crypto") === "check") {
+      cPlan.setAttribute("data-plan", saved.plan); cPlan.textContent = t().cryptoPlans[saved.plan] || "";
+      openDlg(null); startWait(saved); poll();
+    } else if (saved) {
+      pending = saved; cPlan.setAttribute("data-plan", saved.plan); pollTimer = setTimeout(poll, 1000);
+    } else if (qs.get("crypto") === "check" || qs.get("paid") === "crypto") {
+      var pn = document.getElementById("paidNote"); if (pn) pn.hidden = false;
+    }
   }
 
   /* ---------- Boot ---------- */
@@ -481,6 +619,7 @@
   readUrl();
   search.value = state.q;
   applyStaticI18n();
+  cryptoBoot();
 
   load().then(renderAll).catch(function (err) {
     // Fallback: keep the pre-rendered (SEO) cards that are already in the HTML.
