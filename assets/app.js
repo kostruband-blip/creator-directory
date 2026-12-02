@@ -38,6 +38,10 @@
       payCrypto: "Pay with USDT on the site", cryptoTitle: "Submit and pay with USDT",
       payMethods: "Payment:", payBot: "⭐ via the bot", payCryptoSite: "🪙 Crypto USDT (right on the site)",
       fName: "Tool name", fUrl: "Website or bot link", fDesc: "Short description",
+      phName: "e.g. AI Clipper — cuts YouTube videos into viral Shorts",
+      phUrl: "https://your-tool.com or https://t.me/your-bot",
+      phDesc: "e.g. An AI clipper that turns long YouTube videos into Shorts with subtitles. For vloggers and podcasters.",
+      phEmail: "name@example.com",
       fDescHint: "20–460 characters: what it does and who it is for.", fCat: "Category", fEmail: "Email for questions",
       fLang: "Description language", langEn: "English", langRu: "Russian", langUk: "Ukrainian",
       cryptoHint: "You will pay in USDT via @CryptoBot. This page checks the payment automatically.",
@@ -93,6 +97,10 @@
       payCrypto: "Оплатить USDT на сайте", cryptoTitle: "Заявка с оплатой в USDT",
       payMethods: "Оплата:", payBot: "⭐ через бота", payCryptoSite: "🪙 Crypto USDT (прямо на сайте)",
       fName: "Название сервиса", fUrl: "Ссылка на сайт или бота", fDesc: "Короткое описание",
+      phName: "Например: ИИ-клиппер — нарезает YouTube-видео на вирусные Shorts",
+      phUrl: "https://ваш-сервис.com или https://t.me/ваш-бот",
+      phDesc: "Например: ИИ-сервис нарезает длинные видео на Shorts с субтитрами. Подходит ютуберам и подкастерам.",
+      phEmail: "name@example.com",
       fDescHint: "20–460 символов: что делает сервис и для кого он.", fCat: "Категория", fEmail: "Email для связи",
       fLang: "Язык описания", langEn: "Английский", langRu: "Русский", langUk: "Украинский",
       cryptoHint: "Оплата в USDT через @CryptoBot. Страница сама проверит, что платёж прошёл.",
@@ -148,6 +156,10 @@
       payCrypto: "Оплатити USDT на сайті", cryptoTitle: "Заявка з оплатою в USDT",
       payMethods: "Оплата:", payBot: "⭐ через бота", payCryptoSite: "🪙 Crypto USDT (просто на сайті)",
       fName: "Назва сервісу", fUrl: "Посилання на сайт або бота", fDesc: "Короткий опис",
+      phName: "Наприклад: ШІ-кліппер — нарізає YouTube-відео на вірусні Shorts",
+      phUrl: "https://ваш-сервіс.com або https://t.me/ваш-бот",
+      phDesc: "Наприклад: ШІ-сервіс нарізає довгі відео на Shorts із субтитрами. Підходить ютуберам і подкастерам.",
+      phEmail: "name@example.com",
       fDescHint: "20–460 символів: що робить сервіс і для кого він.", fCat: "Категорія", fEmail: "Email для зв'язку",
       fLang: "Мова опису", langEn: "Англійська", langRu: "Російська", langUk: "Українська",
       cryptoHint: "Оплата в USDT через @CryptoBot. Сторінка сама перевірить, що платіж пройшов.",
@@ -440,6 +452,11 @@
     return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
   }
   function cryptoI18n(d) {
+    var ph = [["cfName", d.phName], ["cfUrl", d.phUrl], ["cfDesc", d.phDesc], ["cfEmail", d.phEmail]];
+    for (var i = 0; i < ph.length; i++) {
+      var el = document.getElementById(ph[i][0]);
+      if (el) el.setAttribute("placeholder", ph[i][1]);
+    }
     var sel = document.getElementById("cfCat");
     if (sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.value) o.textContent = d.cat[o.value]; });
     if (cPlan && cPlan.getAttribute("data-plan")) cPlan.textContent = d.cryptoPlans[cPlan.getAttribute("data-plan")] || "";
