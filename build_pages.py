@@ -341,6 +341,15 @@ def page_shell(*, lang: str, site: str, css_v: str, title: str, desc: str, path_
   <link rel="stylesheet" href="/assets/styles.css?v={css_v}" />
   <script type="application/ld+json">{jsonld}</script>
   <script>try{{localStorage.setItem("cd_lang","{lang}")}}catch(e){{}}</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+   ym(114825386, "init", {{ clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true }});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114825386" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
   <a class="skip-link" href="#main">{e(d["skip"])}</a>
