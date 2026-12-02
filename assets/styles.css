@@ -328,6 +328,7 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
 .dlg__input { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
   border-radius: 10px; padding: 10px 12px; }
 .dlg__input:focus-visible { outline: none; box-shadow: var(--focus); }
+.dlg__input::placeholder { color: #9aa3b5; opacity: 1; }  /* тот же тон, что .search__input::placeholder, контраст 6.6:1 */
 .dlg__hint { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
 .dlg__error { margin: 4px 0 0; color: #ffb3b3; font-size: .92rem; overflow-wrap: anywhere; }
 .dlg__error a { color: var(--accent); }
