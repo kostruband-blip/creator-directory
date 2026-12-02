@@ -274,11 +274,11 @@
     <form id="cryptoForm" class="dlg__form" novalidate>
       <h2 id="cryptoTitle" class="dlg__title" data-i18n="cryptoTitle">Submit and pay with USDT</h2>
       <p class="dlg__plan" id="cryptoPlan"></p>
-      <label class="dlg__label" for="cfName" data-i18n="fName">Tool name</label>
-      <input class="dlg__input" id="cfName" name="name" type="text" required minlength="2" maxlength="80" autocomplete="organization" placeholder="e.g. AI Clipper" />
-      <label class="dlg__label" for="cfUrl" data-i18n="fUrl">Website or bot link</label>
-      <input class="dlg__input" id="cfUrl" name="url" type="url" inputmode="url" autocomplete="url" required maxlength="300" placeholder="https://your-tool.com" />
-      <label class="dlg__label" for="cfDesc" data-i18n="fDesc">Short description</label>
+      <label class="dlg__label" for="cfName" data-i18n="fName">Your tool's name</label>
+      <input class="dlg__input" id="cfName" name="name" type="text" required minlength="2" maxlength="80" autocomplete="organization" placeholder="e.g. AI Clipper — Shorts from long videos" />
+      <label class="dlg__label" for="cfUrl" data-i18n="fUrl">Link to your website or Telegram bot</label>
+      <input class="dlg__input" id="cfUrl" name="url" type="url" inputmode="url" autocomplete="url" required maxlength="300" placeholder="https://your-tool.com or https://t.me/your_bot" />
+      <label class="dlg__label" for="cfDesc" data-i18n="fDesc">Short description of your tool</label>
       <textarea class="dlg__input dlg__textarea" id="cfDesc" name="desc" rows="3" required minlength="20" maxlength="460" aria-describedby="cfDescHint" placeholder="e.g. An AI clipper that turns long YouTube videos into Shorts with subtitles. For vloggers and podcasters."></textarea>
       <p class="dlg__hint dlg__hint--field" id="cfDescHint" data-i18n="fDescHint">20–460 characters: what it does and who it is for.</p>
       <div class="dlg__row">
@@ -302,8 +302,8 @@
           </select>
         </div>
       </div>
-      <label class="dlg__label" for="cfEmail" data-i18n="fEmail">Email for questions</label>
-      <input class="dlg__input" id="cfEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="name@example.com" />
+      <label class="dlg__label" for="cfEmail" data-i18n="fEmail">Your email for questions</label>
+      <input class="dlg__input" id="cfEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="name@example.com — we will reply here" />
       <div class="dlg__hp" aria-hidden="true"><label for="cfWebsite">Website</label><input id="cfWebsite" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
       <p class="dlg__hint" data-i18n="cryptoHint">You will pay in USDT via @CryptoBot. This page checks the payment automatically.</p>
       <p class="dlg__error" id="cryptoError" role="alert" hidden></p>
@@ -335,6 +335,6 @@
   <noscript>
     <style>.filters,.search,#stats,.tier__crypto{display:none}</style>
   </noscript>
-  <script src="/assets/app.js?v=5267e097ee" defer></script>
+  <script src="/assets/app.js?v=f74ba3312f" defer></script>
 </body>
 </html>

@@ -37,12 +37,12 @@
       payNote: "Pay by card (Payoneer invoice), Telegram Stars or crypto — USDT / TON via @CryptoBot",
       payCrypto: "Pay with USDT on the site", cryptoTitle: "Submit and pay with USDT",
       payMethods: "Payment:", payBot: "⭐ via the bot", payCryptoSite: "🪙 Crypto USDT (right on the site)",
-      fName: "Tool name", fUrl: "Website or bot link", fDesc: "Short description",
-      phName: "e.g. AI Clipper",
-      phUrl: "https://your-tool.com",
+      fName: "Your tool's name", fUrl: "Link to your website or Telegram bot", fDesc: "Short description of your tool",
+      phName: "e.g. AI Clipper — Shorts from long videos", phNameShort: "e.g. AI Clipper",
+      phUrl: "https://your-tool.com or https://t.me/your_bot", phUrlShort: "https://your-tool.com",
       phDesc: "e.g. An AI clipper that turns long YouTube videos into Shorts with subtitles. For vloggers and podcasters.",
-      phEmail: "name@example.com",
-      fDescHint: "20–460 characters: what it does and who it is for.", fCat: "Category", fEmail: "Email for questions",
+      phEmail: "name@example.com — we will reply here", phEmailShort: "name@example.com",
+      fDescHint: "20–460 characters: what it does and who it is for.", fCat: "Category", fEmail: "Your email for questions",
       fLang: "Description language", langEn: "English", langRu: "Russian", langUk: "Ukrainian",
       cryptoHint: "You will pay in USDT via @CryptoBot. This page checks the payment automatically.",
       cryptoGo: "Continue to payment", cryptoCancel: "Cancel", cryptoWait: "Creating invoice…",
@@ -96,12 +96,12 @@
       payNote: "Оплата картой (счёт Payoneer), Telegram Stars или криптой — USDT / TON через @CryptoBot",
       payCrypto: "Оплатить USDT на сайте", cryptoTitle: "Заявка с оплатой в USDT",
       payMethods: "Оплата:", payBot: "⭐ через бота", payCryptoSite: "🪙 Crypto USDT (прямо на сайте)",
-      fName: "Название сервиса", fUrl: "Ссылка на сайт или бота", fDesc: "Короткое описание",
-      phName: "Например: ИИ-клиппер",
-      phUrl: "https://ваш-сервис.com",
+      fName: "Название вашего сервиса", fUrl: "Ссылка на ваш сайт или Telegram-бота", fDesc: "Короткое описание вашего сервиса",
+      phName: "Например: ИИ-клиппер — Shorts из длинных видео", phNameShort: "Например: ИИ-клиппер",
+      phUrl: "https://ваш-сервис.com или https://t.me/ваш_бот", phUrlShort: "https://ваш-сервис.com",
       phDesc: "Например: ИИ-сервис нарезает длинные видео на Shorts с субтитрами. Подходит ютуберам и подкастерам.",
-      phEmail: "name@example.com",
-      fDescHint: "20–460 символов: что делает сервис и для кого он.", fCat: "Категория", fEmail: "Email для связи",
+      phEmail: "name@example.com — сюда ответим по заявке", phEmailShort: "name@example.com",
+      fDescHint: "20–460 символов: что делает сервис и для кого он.", fCat: "Категория", fEmail: "Ваш email для связи",
       fLang: "Язык описания", langEn: "Английский", langRu: "Русский", langUk: "Украинский",
       cryptoHint: "Оплата в USDT через @CryptoBot. Страница сама проверит, что платёж прошёл.",
       cryptoGo: "Перейти к оплате", cryptoCancel: "Отмена", cryptoWait: "Создаём счёт…",
@@ -155,12 +155,12 @@
       payNote: "Оплата карткою (рахунок Payoneer), Telegram Stars або криптою — USDT / TON через @CryptoBot",
       payCrypto: "Оплатити USDT на сайті", cryptoTitle: "Заявка з оплатою в USDT",
       payMethods: "Оплата:", payBot: "⭐ через бота", payCryptoSite: "🪙 Crypto USDT (просто на сайті)",
-      fName: "Назва сервісу", fUrl: "Посилання на сайт або бота", fDesc: "Короткий опис",
-      phName: "Наприклад: ШІ-кліппер",
-      phUrl: "https://ваш-сервіс.com",
+      fName: "Назва вашого сервісу", fUrl: "Посилання на ваш сайт або Telegram-бота", fDesc: "Короткий опис вашого сервісу",
+      phName: "Наприклад: ШІ-кліппер — Shorts із довгих відео", phNameShort: "Наприклад: ШІ-кліппер",
+      phUrl: "https://ваш-сервіс.com або https://t.me/ваш_бот", phUrlShort: "https://ваш-сервіс.com",
       phDesc: "Наприклад: ШІ-сервіс нарізає довгі відео на Shorts із субтитрами. Підходить ютуберам і подкастерам.",
-      phEmail: "name@example.com",
-      fDescHint: "20–460 символів: що робить сервіс і для кого він.", fCat: "Категорія", fEmail: "Email для зв'язку",
+      phEmail: "name@example.com — сюди відповімо щодо заявки", phEmailShort: "name@example.com",
+      fDescHint: "20–460 символів: що робить сервіс і для кого він.", fCat: "Категорія", fEmail: "Ваш email для зв'язку",
       fLang: "Мова опису", langEn: "Англійська", langRu: "Російська", langUk: "Українська",
       cryptoHint: "Оплата в USDT через @CryptoBot. Сторінка сама перевірить, що платіж пройшов.",
       cryptoGo: "Перейти до оплати", cryptoCancel: "Скасувати", cryptoWait: "Створюємо рахунок…",
@@ -452,11 +452,14 @@
     return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
   }
   function cryptoI18n(d) {
-    var ph = [["cfName", d.phName], ["cfUrl", d.phUrl], ["cfDesc", d.phDesc], ["cfEmail", d.phEmail]];
+    var ph = [["cfName", d.phName, d.phNameShort], ["cfUrl", d.phUrl, d.phUrlShort], ["cfDesc", d.phDesc], ["cfEmail", d.phEmail, d.phEmailShort]];
     for (var i = 0; i < ph.length; i++) {
       var el = document.getElementById(ph[i][0]);
-      if (el) el.setAttribute("placeholder", ph[i][1]);
+      if (!el) continue;
+      el.setAttribute("placeholder", ph[i][1]);
+      if (ph[i][2]) { el.setAttribute("data-ph-long", ph[i][1]); el.setAttribute("data-ph-short", ph[i][2]); }
     }
+    fitPlaceholders();
     var sel = document.getElementById("cfCat");
     if (sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.value) o.textContent = d.cat[o.value]; });
     if (cPlan && cPlan.getAttribute("data-plan")) cPlan.textContent = d.cryptoPlans[cPlan.getAttribute("data-plan")] || "";
@@ -486,7 +489,23 @@
   function openDlg(opener) {
     cOpener = opener || null;
     if (!dlg.open) { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); }
+    fitPlaceholders();
   }
+  // Single-line fields: show the long hint only if it fits the field width, otherwise the short one
+  var phCanvas = null;
+  function fitPlaceholders() {
+    document.querySelectorAll("#cryptoDlg [data-ph-long]").forEach(function (el) {
+      if (!el.clientWidth) return;  // dialog closed: measured again on open
+      var cs = getComputedStyle(el);
+      phCanvas = phCanvas || document.createElement("canvas").getContext("2d");
+      phCanvas.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      var room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+      var long = el.getAttribute("data-ph-long");
+      el.setAttribute("placeholder", phCanvas.measureText(long).width <= room ? long : el.getAttribute("data-ph-short"));
+    });
+  }
+  var phResize = null;
+  window.addEventListener("resize", function () { clearTimeout(phResize); phResize = setTimeout(fitPlaceholders, 100); });
   function closeDlg() {
     if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
     if (cOpener) cOpener.focus();
