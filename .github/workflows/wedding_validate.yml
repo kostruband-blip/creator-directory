@@ -1,0 +1,32 @@
+name: Validate WedWonders
+
+# Runs only when the wedding catalog changes. Checks vendors.json and that the generated pages are committed.
+on:
+  pull_request:
+    paths:
+      - 'wedding-directory/**'
+  push:
+    branches: [main]
+    paths:
+      - 'wedding-directory/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wedding-directory
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate vendors.json
+        run: python validate_vendors.py
+      - name: Check that generated pages are up to date
+        run: |
+          python build_site.py
+          git add -N . && git diff --exit-code -- . ':!**/__pycache__/**' || (echo "Run 'python build_site.py' in wedding-directory and commit the result" && exit 1)

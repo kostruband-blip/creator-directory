@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WedWonders vendors",
+  "type": "object",
+  "required": ["updated", "vendors"],
+  "properties": {
+    "updated": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "vendors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "cat", "country", "city", "url", "price", "price_level", "desc_en", "desc_ru", "desc_uk", "featured", "plan", "added_at"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+          "name": {"type": "string", "minLength": 2, "maxLength": 80},
+          "cat": {"enum": ["magnets", "shows", "guestbook", "booths", "live_art", "decor"]},
+          "country": {"type": "string", "description": "ISO 3166-1 alpha-2, or EU / INT"},
+          "city": {"type": "string", "maxLength": 80},
+          "url": {"type": "string", "pattern": "^https://"},
+          "price": {
+            "oneOf": [
+              {"type": "null"},
+              {"type": "object", "additionalProperties": false, "required": ["amount", "currency", "unit"],
+               "properties": {"amount": {"type": "number", "exclusiveMinimum": 0},
+                              "currency": {"enum": ["USD", "GBP", "EUR", "AUD", "AED", "UAH"]},
+                              "unit": {"enum": ["", "hour", "day", "item"]}}}
+            ]
+          },
+          "price_level": {"enum": [0, 1, 2, 3], "description": "0 = on request, 1 = $, 2 = $$, 3 = $$$"},
+          "desc_en": {"type": "string", "minLength": 20, "maxLength": 460},
+          "desc_ru": {"type": "string", "minLength": 20, "maxLength": 460},
+          "desc_uk": {"type": "string", "minLength": 20, "maxLength": 460},
+          "featured": {"type": "boolean"},
+          "plan": {"enum": ["free", "fast", "top"]},
+          "added_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+        }
+      }
+    }
+  }
+}
