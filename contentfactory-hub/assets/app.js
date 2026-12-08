@@ -21,7 +21,7 @@
   }
   function badges(t) {
     var out = "";
-    if (t.own) out += '<span class="badge badge--own">' + svg("star") + esc(T.own) + "</span>";
+    if (t.top) out += '<span class="badge badge--top">' + svg("star") + esc(T.own) + "</span>";
     if (t.api) out += '<span class="flag">' + svg("plug") + esc(T.apiBadge) + "</span>";
     if (t.oss) out += '<span class="flag flag--oss">' + svg("code") + esc(T.ossBadge) + "</span>";
     return out ? '<span class="flags">' + out + "</span>" : "";
@@ -29,7 +29,7 @@
   function card(t) {
     var href = CF.paths.tool + t.id + "/";
     var rel = t.own ? "noopener" : "noopener nofollow";
-    return '<article class="card' + (t.own ? " card--own" : "") + '" data-stage="' + t.stage + '">' +
+    return '<article class="card' + (t.top ? " card--top" : "") + '" data-stage="' + t.stage + '">' +
       '<div class="card__top"><a class="chip" href="' + CF.paths.stage + t.stage + '/">' + svg(CF.stageIcon[t.stage]) +
       esc(CF.stages[t.stage]) + "</a>" + badges(t) + "</div>" +
       '<h3 class="card__name"><a href="' + href + '">' + esc(t.name) + "</a></h3>" +
@@ -54,7 +54,8 @@
   }
   function render() {
     var list = CF.tools.filter(matches);
-    $("#grid").innerHTML = list.map(card).join("");
+    var label = list.length && list[0].top ? '<p class="grid__label">' + svg("star") + esc(T.leaders) + "</p>" : "";
+    $("#grid").innerHTML = label + list.map(card).join("");
     $("#found").textContent = T.found.replace("{n}", list.length).replace("{total}", CF.tools.length);
     $("#empty").hidden = list.length > 0;
     $$(".fchip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-stage") === state.stage)); });

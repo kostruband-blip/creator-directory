@@ -101,8 +101,8 @@ def price_text(t, lang, T):
 
 
 def sort_tools(tools):
-    """Pipeline order, then alphabetical. Our own products are not ranked above others."""
-    return sorted(tools, key=lambda t: (STAGES.index(t["stage"]), t["name"].lower()))
+    """Catalog picks (featured=true) pinned first, then pipeline order, then alphabetical."""
+    return sorted(tools, key=lambda t: (not t.get("featured"), STAGES.index(t["stage"]), t["name"].lower()))
 
 
 def asset_version(path):
@@ -197,8 +197,8 @@ class Site:
 
     def badges(self, t, T):
         out = ""
-        if t.get("own"):
-            out += '<span class="badge badge--own">%s%s</span>' % (icon("star", "ico ico--sm"), esc(T["own"]))
+        if t.get("featured"):
+            out += '<span class="badge badge--top">%s%s</span>' % (icon("star", "ico ico--sm"), esc(T["own"]))
         if t["api"]:
             out += '<span class="flag">%s%s</span>' % (icon("plug", "ico ico--sm"), esc(T["apiBadge"]))
         if t["oss"]:
@@ -217,11 +217,19 @@ class Site:
             '<div class="card__actions"><a class="btn btn--primary" href="%s" target="_blank" rel="%s">%s</a>'
             '<a class="btn btn--ghost" href="%s">%s</a></div>'
             '</article>'
-        ) % (" card--own" if t.get("own") else "", t["stage"], stage_path(t["stage"], lang), icon(STAGE_ICON[t["stage"]], "ico ico--sm"),
+        ) % (" card--top" if t.get("featured") else "", t["stage"], stage_path(t["stage"], lang), icon(STAGE_ICON[t["stage"]], "ico ico--sm"),
              esc(T["stages"][t["stage"]]["name"]), self.badges(t, T),
              heading, tool_path(t["id"], lang), esc(t["name"]), heading,
              esc(t["desc_" + lang]), esc(price_text(t, lang, T)),
              esc(t["url"]), rel, esc(T["visit"]), tool_path(t["id"], lang), esc(T["details"]))
+
+    def cards(self, ts, lang):
+        """Cards with a 'Catalog leaders' label above the pinned (featured) group."""
+        T = self.i18n[lang]
+        out = "".join(self.card(t, lang) for t in ts)
+        if ts and ts[0].get("featured"):
+            out = '<p class="grid__label">%s%s</p>' % (icon("star", "ico ico--sm"), esc(T["leaders"])) + out
+        return out
 
     def stage_tile(self, sid, lang, num=None, mini=False):
         T = self.i18n[lang]
@@ -330,7 +338,7 @@ class Site:
         p_opts = '<option value="all">%s</option>' % esc(T["allPrices"]) + "".join(
             '<option value="%s">%s (%d)</option>' % (k, esc(T["prices"][k]), sum(1 for t in tools if t["price"] == k))
             for k in PRICES if any(t["price"] == k for t in tools))
-        cards = "".join(self.card(t, lang) for t in tools)
+        cards = self.cards(tools, lang)
         plans = ""
         for p in T["plans"]:
             pop = p["id"] == "fast"
@@ -423,7 +431,7 @@ class Site:
             '</div></main>\n'
         ) % (icon(STAGE_ICON[sid]), i + 1, len(STAGES), esc(S["name"]), esc(S["intro"]),
              self.tip_box(lang, sid),
-             esc(T["toolsIn"]), len(ts), "".join(self.card(t, lang) for t in ts),
+             esc(T["toolsIn"]), len(ts), self.cards(ts, lang),
              esc(T["stacksTitle"]), "".join(self.stack_tile(s, lang, mini=True) for s in stacks),
              nav, esc(T["otherStages"]), others, home_path(lang), esc(T["back"]))
         body += self.footer(lang)
@@ -437,7 +445,7 @@ class Site:
         steps = ""
         ordered = []
         for i, sid in enumerate(STAGES):
-            ts = [self.by_id[x] for x in s["steps"][sid]]
+            ts = sorted((self.by_id[x] for x in s["steps"][sid]), key=lambda t: not t.get("featured"))
             ordered += ts
             steps += ('<section class="stack-step"><h3><span class="stage__num">%d</span>%s<a href="%s">%s</a></h3>'
                       '<div class="grid">%s</div></section>') % (
@@ -477,7 +485,7 @@ class Site:
             '<p class="back"><a class="btn btn--ghost" href="%s#tools">%s</a></p>'
             '</div></main>\n'
         ) % (icon(c["icon"]), esc(name), esc(c["intro_" + lang]), esc(T["toolsIn"]), len(ts),
-             "".join(self.card(t, lang) for t in ts), esc(T["collsTitle"]), others, home_path(lang), esc(T["back"]))
+             self.cards(ts, lang), esc(T["collsTitle"]), others, home_path(lang), esc(T["back"]))
         body += self.footer(lang)
         self.write(coll_path(c["id"], lang), self.head(lang, title, c["intro_" + lang], coll_path(c["id"], lang), alt, jsonld), body)
 
@@ -522,7 +530,6 @@ class Site:
         if t.get("tg"):
             tg = ' <a class="btn btn--ghost btn--lg" href="%s" target="_blank" rel="noopener">%s%s</a>' % (
                 esc(t["tg"]), icon("telegram", "ico ico--sm"), esc(T["openBot"]))
-        own = '<p class="own-note">%s%s</p>' % (icon("star", "ico ico--sm"), esc(T["disclosure"])) if t.get("own") else ""
         app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": t["name"], "url": t["url"],
                "description": desc, "applicationCategory": "MultimediaApplication", "operatingSystem": "Web",
                "isAccessibleForFree": t["price"] in ("free", "oss", "freemium", "commission")}
@@ -539,7 +546,7 @@ class Site:
             '<main><div class="container">' + self.crumbs(lang, [(stage_path(t["stage"], lang), S["name"]), (None, t["name"])]) +
             '<article class="vendor"><div class="vendor__main">'
             '<div class="card__top"><a class="chip" href="%s">%s%s</a>%s</div><h1 class="vendor__name">%s</h1>'
-            '<h2>%s</h2><p class="vendor__desc">%s</p>%s'
+            '<h2>%s</h2><p class="vendor__desc">%s</p>'
             '<p class="vendor__cta"><a class="btn btn--primary btn--lg" href="%s" target="_blank" rel="%s">%s %s</a>%s</p>'
             '<p class="vendor__note">%s</p></div>'
             '<aside class="vendor__side"><dl class="facts">'
@@ -551,7 +558,7 @@ class Site:
             '<p class="back"><a class="btn btn--ghost" href="%s#tools">%s</a></p>'
             '</div></main>\n'
         ) % (stage_path(t["stage"], lang), icon(STAGE_ICON[t["stage"]], "ico ico--sm"), esc(S["name"]), self.badges(t, T), esc(t["name"]),
-             esc(T["tAbout"]), esc(desc), own,
+             esc(T["tAbout"]), esc(desc),
              esc(t["url"]), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), tg, esc(T["tNote"]),
              esc(T["tStage"]), esc(S["name"]), esc(T["tPrice"]), esc(price_text(t, lang, T)),
              esc(T["tApi"]), esc(T["yes"] if t["api"] else T["no"]), esc(T["tOss"]), esc(T["yes"] if t["oss"] else T["no"]),
@@ -565,7 +572,7 @@ class Site:
         T = self.i18n[lang]
         data = {
             "lang": lang,
-            "t": {k: T[k] for k in ("found", "visit", "details", "own", "apiBadge", "ossBadge", "prices", "fHintGh", "fHintMail",
+            "t": {k: T[k] for k in ("found", "visit", "details", "own", "leaders", "apiBadge", "ossBadge", "prices", "fHintGh", "fHintMail",
                                     "errRequired", "errUrl", "errEmail", "fCopied", "fCopy", "plans")},
             "stages": {k: T["stages"][k]["name"] for k in STAGES},
             "stageIcon": STAGE_ICON,
@@ -574,6 +581,7 @@ class Site:
             "config": {"email": self.cfg.get("contact_email", ""), "issues": self.cfg.get("github_issues", "")},
             "tools": [{"id": t["id"], "name": t["name"], "stage": t["stage"], "price": t["price"],
                        "priceText": price_text(t, lang, T), "api": t["api"], "oss": t["oss"], "own": bool(t.get("own")),
+                       "top": bool(t.get("featured")),
                        "url": t["url"], "desc": t["desc_" + lang]} for t in self.all],
         }
         js = "/* generated by build_site.py - do not edit */\nwindow.CF=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"

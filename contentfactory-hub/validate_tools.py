@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 STAGES = ["ideas", "script", "voice", "visuals", "editing", "publish", "money"]
 PRICES = ["free", "oss", "freemium", "trial", "paid", "commission"]
 REQUIRED = ["id", "name", "url", "stage", "price", "api", "oss", "desc_en", "desc_ru", "desc_uk"]
-OPTIONAL = {"own", "price_en", "price_ru", "price_uk", "tg"}
+OPTIONAL = {"own", "featured", "price_en", "price_ru", "price_uk", "tg"}
 RULE_KEYS = {"stages", "prices", "api", "oss"}
 LANGS = ["en", "ru", "uk"]
 ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -107,8 +107,9 @@ def validate():
         for l in LANGS:
             if "price_" + l in t:
                 check_text(errors, where, "price_" + l, t["price_" + l], l, 4, 140)
-        if "own" in t and t["own"] is not True:
-            errors.append("%s: 'own' must be true or absent" % where)
+        for k in ("own", "featured"):
+            if k in t and t[k] is not True:
+                errors.append("%s: '%s' must be true or absent" % (where, k))
         if "tg" in t and not str(t["tg"]).startswith("https://t.me/"):
             errors.append("%s: tg must be a https://t.me/ link" % where)
 

@@ -234,8 +234,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 800; line-height: 1.2; lett
 .coll--guide .coll__ico { background: #fde2cc; color: var(--sun); }
 a.chip { text-decoration: none; }
 a.chip:hover { background: var(--accent); color: #fff; }
-.card--own { border-color: #f3cfb4; }
-.badge--own { background: var(--sun); color: #fff; }
+.card--top { border: 2px solid var(--sun); background: linear-gradient(180deg, var(--sun-soft), #fff 45%); box-shadow: 0 0 0 4px rgba(180, 70, 11, .08), var(--shadow); }
+.badge--top { background: var(--sun); color: #fff; }
 .flag--oss { background: #ebe9fb; color: #463aa8; }
 .flags { align-items: center; }
 .tipbox { display: flex; gap: 14px; margin: 18px auto 0; max-width: 900px; padding: 16px 20px; background: var(--sun-soft); border: 1px solid #f3cfb4; border-radius: var(--radius); }
@@ -267,3 +267,4 @@ a.chip:hover { background: var(--accent); color: #fff; }
 .vendor__main { align-self: start; }
 @media (max-width: 440px) { .header__inner { gap: 8px; } .logo { font-size: 1.02rem; gap: 6px; } .logo__mark { width: 22px; height: 22px; } .lang__btn { padding: 6px 8px; } }
 @media (max-width: 340px) { .logo span { display: none; } }
+.grid__label { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin: 0 0 -4px; font-weight: 700; color: var(--sun); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
