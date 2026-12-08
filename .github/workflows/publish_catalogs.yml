@@ -15,6 +15,10 @@ on:
         description: 'Only this folder (empty = every new catalog)'
         required: false
         default: ''
+      check:
+        description: 'Only check that the secrets work (creates nothing)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,6 +49,7 @@ jobs:
           YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
           GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
           ONLY_FOLDER: ${{ github.event.inputs.folder || '' }}
+          CHECK_ONLY: ${{ github.event.inputs.check || 'false' }}
         run: |
           export GITHUB_SHA="$(git rev-parse HEAD)"
           python .github/scripts/vercel_catalog.py
@@ -82,10 +87,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PUBLISHED: ${{ steps.publish.outputs.published }}
           STATUS: ${{ job.status }}
+          CHECK_ONLY: ${{ github.event.inputs.check || 'false' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
-          if [ "$STATUS" != "success" ]; then
+          if [ "$CHECK_ONLY" = "true" ]; then
+            TEXT="Проверка секретов автопубликации: $STATUS"
+          elif [ "$STATUS" != "success" ]; then
             TEXT="Публикация каталога не удалась: $RUN_URL"
           elif [ -n "$PUBLISHED" ]; then
             TEXT="Опубликованы каталоги:"

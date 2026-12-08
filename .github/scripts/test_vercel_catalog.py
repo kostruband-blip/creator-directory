@@ -42,6 +42,10 @@ class Fake(BaseHTTPRequestHandler):
         STATE["auth"].add(self.headers.get("Authorization"))
         path = self.path.split("?")[0]
         parts = path.strip("/").split("/")
+        if parts == ["v9", "projects"]:
+            return self.send(200, {"projects": list(STATE["projects"].values())})
+        if path == "/management/v1/counters":
+            return self.send(200, {"counters": [{"id": 777}]})
         if parts[:2] == ["v9", "projects"] and len(parts) == 3:
             p = STATE["projects"].get(parts[2])
             return self.send(200, p) if p else self.send(404, {"error": {"code": "not_found"}})
@@ -144,6 +148,14 @@ def main():
         r3 = subprocess.run([sys.executable, os.path.join(HERE, "vercel_catalog.py")], env=env3,
                             capture_output=True, text=True, timeout=60)
         assert r3.returncode == 1 and "VERCEL_TOKEN is missing" in r3.stdout, r3.stdout
+        # check-only mode creates nothing and reports both tokens
+        r4 = subprocess.run([sys.executable, os.path.join(HERE, "vercel_catalog.py")], env=dict(env, CHECK_ONLY="true"),
+                            capture_output=True, text=True, timeout=60)
+        assert r4.returncode == 0 and "VERCEL_TOKEN: OK" in r4.stdout and "YANDEX_METRIKA_TOKEN: OK" in r4.stdout, r4.stdout
+        assert not os.path.exists(os.path.join(tmp, "fresh", "x")) and json.load(open(os.path.join(tmp, "fresh", "site.json"))) == {"site_url": ""}
+        r5 = subprocess.run([sys.executable, os.path.join(HERE, "vercel_catalog.py")], env=dict(env, CHECK_ONLY="1", VERCEL_TOKEN=""),
+                            capture_output=True, text=True, timeout=60)
+        assert r5.returncode == 1 and "VERCEL_TOKEN: missing" in r5.stdout, r5.stdout
         print("OK: all checks passed")
     finally:
         srv.shutdown()

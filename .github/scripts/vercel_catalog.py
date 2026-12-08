@@ -263,7 +263,45 @@ def write_output(key, value):
             f.write("%s=%s\n" % (key, value))
 
 
+def check_secrets():
+    """CHECK_ONLY=1: verify the secrets without creating anything. Returns an exit code."""
+    ok = True
+    token = os.environ.get("VERCEL_TOKEN", "").strip()
+    if not token:
+        log("::error::VERCEL_TOKEN: missing")
+        ok = False
+    else:
+        v = Vercel(token, os.environ.get("VERCEL_TEAM_ID", "").strip())
+        try:
+            projects = v.call("GET", "/v9/projects", limit="100").get("projects", [])
+            names = sorted(p.get("name", "") for p in projects)
+            log("VERCEL_TOKEN: OK, the token sees %d project(s): %s" % (len(names), ", ".join(names)))
+            if "talenook" not in names:
+                log("::warning::VERCEL_TOKEN works but does not see 'talenook' - wrong Scope or VERCEL_TEAM_ID?")
+        except ApiError as e:
+            log("::error::VERCEL_TOKEN: rejected by Vercel (HTTP %s). %s" % (e.status, NO_ACCESS % e.status))
+            ok = False
+    mtok = os.environ.get("YANDEX_METRIKA_TOKEN", "").strip()
+    if not mtok:
+        log("YANDEX_METRIKA_TOKEN: not set (optional, counters will not be created automatically)")
+    else:
+        try:
+            data = request("GET", METRIKA_API + "/management/v1/counters?per_page=100", mtok, auth="OAuth")
+            ids = [str(c.get("id")) for c in data.get("counters", [])]
+            log("YANDEX_METRIKA_TOKEN: OK, the token sees %d counter(s): %s" % (len(ids), ", ".join(ids)))
+        except ApiError as e:
+            if e.status == 401:
+                log("::error::YANDEX_METRIKA_TOKEN: invalid or expired (HTTP 401)")
+                ok = False
+            else:
+                log("::warning::YANDEX_METRIKA_TOKEN: accepted but cannot list counters (HTTP %s); "
+                    "creating counters may still work if the app has metrika:write" % e.status)
+    return 0 if ok else 1
+
+
 def main():
+    if os.environ.get("CHECK_ONLY", "").strip().lower() in ("1", "true", "yes"):
+        return check_secrets()
     token = os.environ.get("VERCEL_TOKEN", "").strip()
     catalogs = find_catalogs(os.environ.get("ONLY_FOLDER", "").strip())
     if not catalogs:
