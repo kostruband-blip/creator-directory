@@ -1,0 +1,32 @@
+name: Validate TaleNook
+
+# Runs only when the kids fairy tale catalog changes. Checks tales.json and that the generated pages are committed.
+on:
+  pull_request:
+    paths:
+      - 'kids-directory/**'
+  push:
+    branches: [main]
+    paths:
+      - 'kids-directory/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kids-directory
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate tales.json
+        run: python validate_tales.py
+      - name: Check that generated pages are up to date
+        run: |
+          python build_site.py
+          git add -N . && git diff --exit-code -- . ':!**/__pycache__/**' || (echo "Run 'python build_site.py' in kids-directory and commit the result" && exit 1)
