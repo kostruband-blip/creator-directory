@@ -47,6 +47,8 @@ METRIKA_API = os.environ.get("METRIKA_API", "https://api-metrika.yandex.net").rs
 POLL = float(os.environ.get("POLL_SECONDS", "10"))
 DEPLOY_TIMEOUT = float(os.environ.get("DEPLOY_TIMEOUT", "900"))
 IGNORE_BUILD = "git diff --quiet HEAD^ HEAD -- ."
+NO_ACCESS = ("VERCEL_TOKEN is invalid, expired or has the wrong scope (HTTP %s). Create a token whose Scope is the "
+             "account that owns talenook/wedwonders; for a team scope also set the Actions variable VERCEL_TEAM_ID.")
 SKIP_DIRS = {".git", ".github", "node_modules", "api", "assets", "tools", "best", "docs"}
 
 
@@ -176,7 +178,12 @@ def find_catalogs(only=""):
 
 def find_or_create_project(v, folder, names, repo):
     for name in names:
-        existing = v.get_project(name)
+        try:
+            existing = v.get_project(name)
+        except ApiError as e:
+            if e.status in (401, 403):
+                raise SystemExit(NO_ACCESS % e.status)
+            raise
         if existing:
             if (existing.get("rootDirectory") or "") == folder:
                 log("  project '%s' already exists for this folder, reusing it" % name)
@@ -192,7 +199,7 @@ def find_or_create_project(v, folder, names, repo):
                 log("  cannot create '%s' (%s), trying the next name" % (name, e))
                 continue
             if e.status in (401, 403):
-                raise SystemExit("VERCEL_TOKEN is invalid or has no access (HTTP %s). Create a new token." % e.status)
+                raise SystemExit(NO_ACCESS % e.status)
             raise
     raise SystemExit("No free project name among: %s. Add other names to site.json 'vercel_names'." % ", ".join(names))
 
