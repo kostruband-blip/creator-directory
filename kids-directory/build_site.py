@@ -131,8 +131,11 @@ class Site:
         if self.cfg.get("metrika_id"):
             mid = esc(self.cfg["metrika_id"])
             metrika = ('<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};'
-                       'm[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})'
-                       '(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(%s,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});</script>') % mid
+                       'm[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}'
+                       'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})'
+                       '(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=%s","ym");'
+                       'ym(%s,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,'
+                       'url:location.href,accurateTrackBounce:true,trackLinks:true});</script>') % (mid, mid)
         return (
             '<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -472,6 +475,12 @@ class Site:
         self.sitemap()
         for d in ("best", "t", "ru", "uk"):
             shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+        if self.cfg.get("metrika_id"):
+            pixel = ('<noscript><div><img src="https://mc.yandex.ru/watch/%s" style="position:absolute; left:-9999px;" alt=""></div></noscript>\n'
+                     % esc(self.cfg["metrika_id"]))
+            for rel in self.files:
+                if rel.endswith(".html"):
+                    self.files[rel] = re.sub(r"(<body[^>]*>\n)", lambda mm: mm.group(1) + pixel, self.files[rel], count=1)
         for rel, content in self.files.items():
             path = os.path.join(ROOT, rel)
             os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
