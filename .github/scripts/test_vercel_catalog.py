@@ -20,6 +20,7 @@ STATE = {
     "patched": [],
     "metrika": [],
     "auth": set(),
+    "writes": [],
 }
 
 
@@ -42,7 +43,14 @@ class Fake(BaseHTTPRequestHandler):
         STATE["auth"].add(self.headers.get("Authorization"))
         path = self.path.split("?")[0]
         parts = path.strip("/").split("/")
+        team = "teamId=team_1" in self.path
+        if parts == ["v2", "teams"]:
+            return self.send(200, {"teams": [{"id": "team_0", "slug": "empty"}, {"id": "team_1", "slug": "kb"}]})
+        if parts[:2] == ["v9", "projects"] and len(parts) == 3 and parts[2] == "old":
+            return self.send(200, {"id": "prj_old", "name": "old"}) if team else self.send(404, {})
         if parts == ["v9", "projects"]:
+            if team:
+                return self.send(200, {"projects": list(STATE["projects"].values()) + [{"name": "old"}]})
             return self.send(200, {"projects": list(STATE["projects"].values())})
         if path == "/management/v1/counters":
             return self.send(200, {"counters": [{"id": 777}]})
@@ -58,6 +66,8 @@ class Fake(BaseHTTPRequestHandler):
 
     def do_POST(self):
         STATE["auth"].add(self.headers.get("Authorization"))
+        if not self.path.startswith("/management"):
+            STATE["writes"].append(self.path)
         path = self.path.split("?")[0]
         b = self.body()
         if path == "/v11/projects":
@@ -135,6 +145,7 @@ def main():
         assert "published=busy pets-directory" in open(out_file).read()
         assert STATE["patched"] and all(p == {"commandForIgnoringBuildStep": "git diff --quiet HEAD^ HEAD -- ."} for p in STATE["patched"])
         assert "Bearer vtok" in STATE["auth"]
+        assert all("teamId=team_1" in u for u in STATE["writes"]), STATE["writes"]
 
         # second run is a no-op
         r2 = subprocess.run([sys.executable, os.path.join(HERE, "vercel_catalog.py")], env=env,
@@ -151,7 +162,7 @@ def main():
         # check-only mode creates nothing and reports both tokens
         r4 = subprocess.run([sys.executable, os.path.join(HERE, "vercel_catalog.py")], env=dict(env, CHECK_ONLY="true"),
                             capture_output=True, text=True, timeout=60)
-        assert r4.returncode == 0 and "VERCEL_TOKEN: OK" in r4.stdout and "YANDEX_METRIKA_TOKEN: OK" in r4.stdout, r4.stdout
+        assert r4.returncode == 0 and "VERCEL_TOKEN: OK, scope=team_1" in r4.stdout and "YANDEX_METRIKA_TOKEN: OK" in r4.stdout, r4.stdout
         assert not os.path.exists(os.path.join(tmp, "fresh", "x")) and json.load(open(os.path.join(tmp, "fresh", "site.json"))) == {"site_url": ""}
         r5 = subprocess.run([sys.executable, os.path.join(HERE, "vercel_catalog.py")], env=dict(env, CHECK_ONLY="1", VERCEL_TOKEN=""),
                             capture_output=True, text=True, timeout=60)
