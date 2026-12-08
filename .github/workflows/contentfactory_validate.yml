@@ -1,0 +1,32 @@
+name: Validate ContentFactory Hub
+
+# Runs only when the ContentFactory Hub tools catalog changes. Checks tools.json, stacks.json and that the generated pages are committed.
+on:
+  pull_request:
+    paths:
+      - 'contentfactory-hub/**'
+  push:
+    branches: [main]
+    paths:
+      - 'contentfactory-hub/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contentfactory-hub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate data
+        run: python validate_tools.py
+      - name: Check that generated pages are up to date
+        run: |
+          python build_site.py
+          git add -N . && git diff --exit-code -- . ':!**/__pycache__/**' || (echo "Run 'python build_site.py' in contentfactory-hub and commit the result" && exit 1)
