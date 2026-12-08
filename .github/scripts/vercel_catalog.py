@@ -97,6 +97,32 @@ class Vercel:
     def call(self, method, path, body=None, **query):
         return request(method, self.url(path, **query), self.token, body)
 
+    def resolve_scope(self, known_projects):
+        """Without VERCEL_TEAM_ID: find the scope (personal or a team) that owns the existing catalogs."""
+        if self.team_id or not known_projects:
+            return self.team_id
+        probe = known_projects[0]
+
+        def owns_all():
+            return all(self.get_project(n) for n in known_projects)
+
+        if owns_all():
+            return ""
+        try:
+            teams = self.call("GET", "/v2/teams", limit="100").get("teams", [])
+        except ApiError as e:
+            log("  could not list teams (HTTP %s)" % e.status)
+            return ""
+        for t in teams:
+            self.team_id = t.get("id", "")
+            if self.team_id and owns_all():
+                log("  existing project '%s' lives in team '%s' (%s); using that scope"
+                    % (probe, t.get("slug") or t.get("name"), self.team_id))
+                return self.team_id
+        self.team_id = ""
+        log("  ::warning::existing project '%s' was not found in any scope the token can see" % probe)
+        return ""
+
     def get_project(self, name):
         try:
             return self.call("GET", "/v9/projects/" + urllib.parse.quote(name))
@@ -153,6 +179,20 @@ def candidates(folder, cfg):
         if n not in seen:
             seen.add(n)
             out.append(n)
+    return out
+
+
+def known_projects():
+    out = []
+    for name in sorted(os.listdir(ROOT)):
+        site = os.path.join(ROOT, name, "site.json")
+        if not name.startswith(".") and os.path.isfile(site):
+            try:
+                proj = json.load(open(site, encoding="utf-8")).get("vercel_project")
+            except ValueError:
+                proj = None
+            if proj:
+                out.append(proj)
     return out
 
 
@@ -273,11 +313,16 @@ def check_secrets():
     else:
         v = Vercel(token, os.environ.get("VERCEL_TEAM_ID", "").strip())
         try:
+            known = known_projects()
+            team = v.resolve_scope(known)
             projects = v.call("GET", "/v9/projects", limit="100").get("projects", [])
             names = sorted(p.get("name", "") for p in projects)
-            log("VERCEL_TOKEN: OK, the token sees %d project(s): %s" % (len(names), ", ".join(names)))
-            if "talenook" not in names:
-                log("::warning::VERCEL_TOKEN works but does not see 'talenook' - wrong Scope or VERCEL_TEAM_ID?")
+            log("::notice::VERCEL_TOKEN: OK, scope=%s, sees %d project(s): %s"
+                % (team or "personal", len(names), ", ".join(names)))
+            missing = [k for k in known if k not in names]
+            if missing:
+                log("::warning::VERCEL_TOKEN works but does not see %s - wrong token Scope?" % ", ".join(missing))
+                ok = False
         except ApiError as e:
             log("::error::VERCEL_TOKEN: rejected by Vercel (HTTP %s). %s" % (e.status, NO_ACCESS % e.status))
             ok = False
@@ -288,7 +333,7 @@ def check_secrets():
         try:
             data = request("GET", METRIKA_API + "/management/v1/counters?per_page=100", mtok, auth="OAuth")
             ids = [str(c.get("id")) for c in data.get("counters", [])]
-            log("YANDEX_METRIKA_TOKEN: OK, the token sees %d counter(s): %s" % (len(ids), ", ".join(ids)))
+            log("::notice::YANDEX_METRIKA_TOKEN: OK, the token sees %d counter(s): %s" % (len(ids), ", ".join(ids)))
         except ApiError as e:
             if e.status == 401:
                 log("::error::YANDEX_METRIKA_TOKEN: invalid or expired (HTTP 401)")
@@ -318,6 +363,7 @@ def main():
         log("::error::GITHUB_REPOSITORY, GITHUB_REPOSITORY_ID and GITHUB_SHA must be set (run inside GitHub Actions).")
         return 1
     v = Vercel(token, os.environ.get("VERCEL_TEAM_ID", "").strip())
+    v.resolve_scope(known_projects())
     metrika_token = os.environ.get("YANDEX_METRIKA_TOKEN", "").strip()
     published = []
     summary = ["| Folder | Vercel project | URL | Metrika |", "|---|---|---|---|"]
