@@ -37,6 +37,7 @@ Fields in `tales.json`:
 - `offline`: `true` if stories can be downloaded
 - `name` is the original name; `name_en` (Latin) is used on English pages
 - `featured` shows the "Editor's pick" badge; `plan` `fast` / `top` is for paid listings
+- `plan: "top"` (catalog leader) pins the card above everything else, in a frame with the "Catalog pick" badge. Own products, such as Moonlit Tales, use it too; paid $49 listings join the same group
 
 Listing applications open as GitHub issues with the `kids-resource` label (or an email if `contact_email` is set). Claim link for an existing card: `/<lang>/?apply=top&claim=<id>#add`.
 

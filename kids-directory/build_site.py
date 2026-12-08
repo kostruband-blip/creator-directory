@@ -94,7 +94,7 @@ def lang_list(t, T):
 
 
 def sort_tales(tales, lang):
-    return sorted(tales, key=lambda t: (not t.get("featured"), lang not in t["langs"], PLAN_RANK.get(t.get("plan", "free"), 2),
+    return sorted(tales, key=lambda t: (t.get("plan") != "top", not t.get("featured"), lang not in t["langs"], PLAN_RANK.get(t.get("plan", "free"), 2),
                                         TYPE_ORDER.index(t["type"]), t["name_en"].lower()))
 
 
