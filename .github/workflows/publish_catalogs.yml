@@ -1,0 +1,98 @@
+name: Publish new catalogs to Vercel
+
+# A new catalog = a top-level folder with site.json that has no "vercel_project" key yet.
+# For each one: create the Vercel project, deploy, pick a free *.vercel.app subdomain,
+# (optionally) create a Yandex Metrika counter, write the URL into site.json, rebuild pages, commit.
+# Needs secret VERCEL_TOKEN. Optional: secret YANDEX_METRIKA_TOKEN, variable VERCEL_TEAM_ID,
+# secrets TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID for a notification.
+on:
+  push:
+    branches: [main]
+    paths: ['*/site.json']
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'Only this folder (empty = every new catalog)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-catalogs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Create Vercel projects, deploy, pick subdomains
+        id: publish
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+          ONLY_FOLDER: ${{ github.event.inputs.folder || '' }}
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          python .github/scripts/vercel_catalog.py
+
+      - name: Validate and rebuild published catalogs
+        if: steps.publish.outputs.published != ''
+        env:
+          PUBLISHED: ${{ steps.publish.outputs.published }}
+        run: |
+          for d in $PUBLISHED; do
+            echo "== $d =="
+            ( cd "$d"
+              for v in validate_*.py; do [ -f "$v" ] && python "$v"; done
+              if [ -f build_site.py ]; then python build_site.py; fi
+              rm -rf __pycache__ )
+          done
+
+      - name: Commit and push
+        if: steps.publish.outputs.published != ''
+        env:
+          PUBLISHED: ${{ steps.publish.outputs.published }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .vercelignore $PUBLISHED
+          git diff --staged --quiet && { echo "Nothing to commit"; exit 0; }
+          git commit -m "chore: publish catalogs to Vercel: $PUBLISHED"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+
+      - name: Telegram notification
+        if: always() && steps.publish.outcome != 'skipped'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUBLISHED: ${{ steps.publish.outputs.published }}
+          STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          if [ "$STATUS" != "success" ]; then
+            TEXT="Публикация каталога не удалась: $RUN_URL"
+          elif [ -n "$PUBLISHED" ]; then
+            TEXT="Опубликованы каталоги:"
+            for d in $PUBLISHED; do TEXT="$TEXT
+          $d: $(python -c "import json;print(json.load(open('$d/site.json'))['site_url'])")"; done
+          else
+            exit 0
+          fi
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${TEXT}" || true
