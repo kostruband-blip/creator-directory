@@ -55,9 +55,9 @@
 1. Откройте [vercel.com/new](https://vercel.com/new) → **Import** репозитория `creator-directory`.
 2. Framework Preset: **Other**, Build Command и Output Directory оставьте пустыми → **Deploy**.
 
-Готово: каждый пуш в `main` (в том числе автокоммиты бота) автоматически публикуется. Если подключите свой домен, укажите его в переменной `SITE_URL` и выполните `python build_seo.py`.
+Готово. Деплоем управляет workflow `.github/workflows/vercel_deploy.yml` (нужен секрет `VERCEL_TOKEN`): автодеплой Vercel из Git выключен в `vercel.json` (`"git": {"deploymentEnabled": false}`), а workflow после каждого пуша в `main` выкладывает только те сайты, у которых изменились публикуемые файлы. Подробности — [docs/auto-publish-catalogs.md](docs/auto-publish-catalogs.md). Если подключите свой домен, укажите его в переменной `SITE_URL` и выполните `python build_seo.py`.
 
-> Коммиты автопополнения помечены `[skip ci]`: это не даёт запуститься другим workflow GitHub Actions. Vercel по умолчанию такие коммиты деплоит; не добавляйте *Ignored Build Step*, который пропускает `[skip ci]`, иначе новые сервисы не попадут на сайт.
+> Коммиты автопополнения помечены `[skip ci]`, поэтому событие push их не видит. Их выкладывает тот же `vercel_deploy.yml`: он запускается по завершении workflow, которые коммитят (`workflow_run`), и дополнительно раз в 2 часа. Не добавляйте в Vercel *Ignored Build Step*: проверку изменений уже делает workflow.
 
 ## 3. Google Search Console
 
