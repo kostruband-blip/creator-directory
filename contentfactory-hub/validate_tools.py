@@ -60,9 +60,14 @@ def check_text(errors, where, key, value, lang, min_len=40, max_len=320):
         errors.append("%s: %s has Russian-only letters" % (where, key))
 
 
-def validate():
+def validate(path=None):
+    """path: another tools.json to check (the weekly replenishment checks a draft); stacks etc. stay from ROOT."""
     errors = []
-    data = load("tools.json")
+    if path:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    else:
+        data = load("tools.json")
     if not DATE.match(str(data.get("updated", ""))):
         errors.append("tools.json: 'updated' must be YYYY-MM-DD")
     tools = data.get("tools")

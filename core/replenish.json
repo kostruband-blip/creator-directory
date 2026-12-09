@@ -1,0 +1,31 @@
+{
+  "_doc": "Weekly replenishment (core/replenish.py, .github/workflows/replenish.yml): Gemini suggests new entries for a live catalog, every link is opened and checked, the catalog validator runs, and a pull request waits for review. 'count' = new entries per week (5-10). 'countries' (WedWonders) are rotated: 'always' every week + 'per_week' more from the list. RU / BY and .ru / .by / .su sites are never added. The CreatorDirectory root catalog has its own script (auto_update_directory.py, workflow auto_update.yml, Mondays).",
+  "defaults": {
+    "count": 7,
+    "batch": 12,
+    "max_rounds": 5,
+    "blocked_tlds": [".ru", ".by", ".su"],
+    "blocked_countries": ["RU", "BY"]
+  },
+  "catalogs": {
+    "wedwonders": {
+      "folder": "wedding-directory",
+      "brand": "WedWonders",
+      "count": 8,
+      "countries": ["UA", "PL", "DE", "CZ", "MD", "KZ", "GE", "LT", "LV", "EE", "IL", "CY"],
+      "always": ["UA"],
+      "per_week": 3
+    },
+    "talenook": {
+      "folder": "kids-directory",
+      "brand": "TaleNook",
+      "count": 6,
+      "focus": "Prefer resources with Ukrainian-language content, then multilingual ones, then good English ones. Russian-language content only from publishers outside Russia and Belarus."
+    },
+    "hub": {
+      "folder": "contentfactory-hub",
+      "brand": "ContentFactory Hub",
+      "count": 7
+    }
+  }
+}

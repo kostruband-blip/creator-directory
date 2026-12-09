@@ -112,16 +112,16 @@ ContentFactory AI (`factory`, `factory_diy`, `factory_setup`): меню тари
 
 ## 3.1. Автопополнение
 
-- **Автоматически:** каждый понедельник в 10:00 UTC добавляются 3 новых сервиса.
-- **Вручную:** *Actions → Auto-expand directory → Run workflow*, параметры `count` (по умолчанию 3) и `target_category` (`any` или конкретная категория).
+- **Автоматически:** каждый понедельник в 10:00 UTC скрипт находит 6 новых сервисов и открывает **pull request** «Catalog update: CreatorDirectory +N». На сайт они попадают только после слияния.
+- **Вручную:** *Actions → Auto-expand directory → Run workflow*, параметры `count` (по умолчанию 6) и `target_category` (`any` или конкретная категория).
 
-Как работает скрипт: читает `tools.json` → собирает домены и названия (защита от дублей) → запрашивает у Gemini кандидатов (ротация ключей и моделей `gemini-flash-latest → gemini-3.8-flash → gemini-3.7-flash → gemini-pro-latest`, обход 429/503, пропуск недоступных моделей) → проверяет схему и то, что `url` отвечает HTTP < 400 → дописывает в конец каталога → пересобирает SEO-слой → шлёт отчёт в Telegram. Карусель моделей можно переопределить переменной окружения `GEMINI_MODELS`.
+Как работает скрипт: читает `tools.json` → собирает домены и названия (защита от дублей) → запрашивает у Gemini кандидатов через общее кольцо `core/gemini.py` (список моделей берётся из API, паузы при 429/404/5xx — без статического списка моделей) → проверяет схему и открывает каждую ссылку той же проверкой, что и фабрика каталогов (страница отвечает, это HTML, домен не припаркован, на странице есть название) → дописывает в конец каталога → пересобирает SEO-слой → шлёт отчёт в Telegram. Остальные каталоги пополняет «Catalog update (weekly)»: [docs/catalog-update.md](docs/catalog-update.md).
 
 Локально:
 
 ```bash
 export GEMINI_API_KEY=...
-python auto_update_directory.py --count 3 --category any --dry-run   # без записи
+python auto_update_directory.py --count 6 --category any --dry-run   # без записи
 python auto_update_directory.py --count 5 --category telegram
 ```
 

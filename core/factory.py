@@ -400,12 +400,18 @@ def clean_url(u):
 
 
 def name_tokens(name, url):
-    words = [w for w in re.findall(r"[a-z0-9]+", str(name).lower()) if len(w) >= 3 and w not in STOP]
+    words = [w for w in re.findall(r"[a-z0-9\u0430-\u044f\u0451\u0456\u0457\u0454\u0491]+", str(name).lower())
+             if len(w) >= 3 and w not in STOP]
     return words or [host_of(url).split(".")[0]]
 
 
 def check_url(url, name, timeout=20):
     """(ok, final_url, reason): the link answers, is HTML, is not parked and mentions the name."""
+    return open_page(url, name, timeout)[:3]
+
+
+def open_page(url, name, timeout=20):
+    """check_url + the page text (lowercase, first 400 kB): (ok, final_url, reason, body)."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*;q=0.8",
                                                "Accept-Language": "en,ru;q=0.8,uk;q=0.7"})
     try:
@@ -413,18 +419,18 @@ def check_url(url, name, timeout=20):
             final, ctype = r.geturl(), r.headers.get("Content-Type", "")
             body = r.read(400000).decode("utf-8", "replace").lower()
     except urllib.error.HTTPError as e:
-        return False, url, "HTTP %s" % e.code
+        return False, url, "HTTP %s" % e.code, ""
     except Exception as e:
-        return False, url, "no answer (%s)" % type(e).__name__
+        return False, url, "no answer (%s)" % type(e).__name__, ""
     if "html" not in ctype.lower():
-        return False, final, "not an HTML page"
+        return False, final, "not an HTML page", ""
     if any(p in body for p in PARKED):
-        return False, final, "parked / for sale"
+        return False, final, "parked / for sale", ""
     toks = name_tokens(name, url)
     hosts = (host_of(url) + " " + host_of(final)).replace("-", "")
     if not any(t in body or t in hosts for t in toks):
-        return False, final, "page does not mention %s" % name
-    return True, clean_url(final) or url, ""
+        return False, final, "page does not mention %s" % name, ""
+    return True, clean_url(final) or url, "", body
 
 
 def check_urls(cands, checker=check_url, workers=8):
