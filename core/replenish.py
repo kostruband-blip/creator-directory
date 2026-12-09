@@ -30,6 +30,7 @@ import json  # noqa: E402
 import re  # noqa: E402
 import subprocess  # noqa: E402
 import tempfile  # noqa: E402
+import unicodedata  # noqa: E402
 
 from core.factory import clean_url, open_page  # noqa: E402
 from core.importer import slugify  # noqa: E402
@@ -59,6 +60,56 @@ def ident(url):
         from urllib.parse import urlsplit
         return h + urlsplit(url).path.rstrip("/").lower()
     return h
+
+
+# the first big WedWonders run (Dec 9) showed it: Gemini invents many names and sites (75 of 80 rejected links did
+# not exist), and a made-up name can land on a real but unrelated site. So, on top of the factory check:
+#   * the NAME must be written in the page itself (a match in the domain alone is not enough);
+#   * a redirect to another site is accepted only if that site carries the name; error pages are rejected;
+#   * WedWonders: the page must mention weddings (in one of the languages of the target countries).
+ERROR_PATH = re.compile(r"(error|404|not[-_]?found|suspended|unavailable|parked)", re.I)
+WEDDING_WORDS = ("wedding", "bride", "bridal", "hochzeit", "braut", "свадьб", "невест", "весіл", "наречен",
+                 "wesel", "ślub", "slub", "svatb", "svateb", "nevěst", "vestuv", "jaunavedž", "pulm", "kāz", "kazas",
+                 "nunt", "mireas", "ქორწ", "חתונ", "כלה", "γάμ", "γαμ", "νύφ", "үйлену", "marriage")
+WORD = re.compile(r"[a-z0-9\u00df-\u024f\u0430-\u044f\u0451\u0456\u0457\u0454\u0491]+")
+
+
+def fold(s):
+    """lowercase without accents: "Klasą" -> "klasa", "Łódź" -> "lodz" (Gemini often drops them)."""
+    s = unicodedata.normalize("NFKD", str(s).lower().replace("ł", "l").replace("ß", "ss"))
+    return "".join(ch for ch in s if not unicodedata.combining(ch))
+
+
+def compact(s):
+    return "".join(WORD.findall(fold(s)))
+
+
+def name_in_text(names, body, flat=None):
+    """Is one of the names really written on the page? All its words, or the name glued together ("pinvideo360")."""
+    flat = flat if flat is not None else compact(body)
+    body = fold(body)
+    for n in names:
+        if not n:
+            continue
+        words = [w for w in WORD.findall(fold(n)) if len(w) >= 3]
+        c = compact(n)
+        if len(c) >= 4 and c in flat:
+            return True
+        if words and all(w in body for w in words):
+            return True
+    return False
+
+
+def same_site(url, final, names):
+    """A redirect to another host is fine when that host still carries the name or the old site's name."""
+    a, b = host_of(url).lower(), host_of(final).lower()
+    if a == b:
+        return True
+    label = a[4:] if a.startswith("www.") else a
+    label = label.split(".")[0]
+    if len(label) >= 3 and label in b:
+        return True
+    return any(len(w) >= 4 and w in b.replace("-", "") for n in names for w in WORD.findall(str(n).lower()))
 
 
 def log(msg):
@@ -268,6 +319,8 @@ Most needed categories for %s, in this order: %s.
 Rules: each vendor is a real business that offers this for weddings, with its OWN working website (https home page
 or service page). Not Instagram / Facebook / Telegram / TikTok pages, not marketplaces (Etsy, OLX, Prom, Allegro),
 not wedding directories. Never invent names, sites or prices. No vendors from Russia or Belarus, no .ru / .by sites.
+Only vendors whose exact website you really know: a shorter list is better than a guessed domain. Every site is opened
+and checked: it must exist, show the vendor's name and mention weddings.
 Different vendors must have different websites.
 Do NOT include (already listed): %s
 Do NOT use these websites: %s
@@ -342,6 +395,8 @@ Return JSON only: a list of objects with keys:
         return item.get("_local", "")
 
     def after_check(self, item, body):
+        if not any(w in body for w in WEDDING_WORDS) and not any(w in fold(body) for w in WEDDING_WORDS):
+            return "the page does not mention weddings"
         p = item["price"]
         if p and not price_on_page(p["amount"], body):
             # the price is not on the opened page: show "on request" instead of a guess
@@ -585,6 +640,16 @@ def run(ad, g, count, opener=open_page, dry_run=False):
         for it, (ok, final, why, body) in zip(cands, checks):
             if not ok:
                 rep["rejected"].append("%s (%s): %s" % (it["name"], it["url"], why))
+                continue
+            names = [ad.check_name(it) if hasattr(ad, "check_name") else it["name"], ad.local_name(it)]
+            if ERROR_PATH.search(final.split("?")[0].split("/", 3)[-1] if final.count("/") >= 3 else ""):
+                rep["rejected"].append("%s: ends on an error page (%s)" % (it["name"], final))
+                continue
+            if not same_site(it["url"], final, names):
+                rep["rejected"].append("%s: redirects to another site (%s)" % (it["name"], host_of(final)))
+                continue
+            if not name_in_text(names, body):
+                rep["rejected"].append("%s (%s): the name is not written on the page" % (it["name"], final))
                 continue
             fh, fkey = host_of(final), ident(final)
             if fkey != ident(it["url"]):
