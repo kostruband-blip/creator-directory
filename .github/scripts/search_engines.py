@@ -322,7 +322,8 @@ def yandex_html(uin: str) -> str:
 
 
 class Yandex:
-    def __init__(self, token: str):
+    def __init__(self, token: str, fallback: bool = False):
+        self.fallback = fallback
         self.h = {"Authorization": "OAuth " + token.strip()}
         self.uid = None
         self._hosts = None
@@ -422,10 +423,18 @@ def engines() -> list:
     else:
         print("Google: secret GOOGLE_SA_JSON is not set, skipped")
     ytok = os.environ.get("YANDEX_WEBMASTER_TOKEN", "").strip()
+    mtok = os.environ.get("YANDEX_METRIKA_TOKEN", "").strip()
     if ytok:
+        print("::notice::Яндекс.Вебмастер: используется секрет YANDEX_WEBMASTER_TOKEN")
         out.append(("Яндекс", Yandex(ytok)))
+    elif mtok:
+        # one OAuth app can hold Metrika and Webmaster rights; try the Metrika token before giving up
+        print("::notice::Яндекс.Вебмастер: YANDEX_WEBMASTER_TOKEN не задан, пробую YANDEX_METRIKA_TOKEN")
+        out.append(("Яндекс", Yandex(mtok, fallback=True)))
     else:
-        print("Yandex: secret YANDEX_WEBMASTER_TOKEN is not set, skipped")
+        print("::notice::Яндекс.Вебмастер: секрет YANDEX_WEBMASTER_TOKEN не задан — пропущено")
+    if not (sa or os.environ.get("GOOGLE_TEST_BEARER")):
+        print("::notice::Google: секрет GOOGLE_SA_JSON не задан — пропущено")
     return out
 
 
@@ -448,6 +457,11 @@ def run_engines(sites: list[dict], action: str, deadline: float = 0) -> None:
                 else:
                     eng.register(site, deadline)
             except Exception as exc:
+                denied = isinstance(exc, HttpError) and exc.status in (401, 403)
+                if denied and getattr(eng, "fallback", False):
+                    note("Яндекс: у токена YANDEX_METRIKA_TOKEN нет прав Вебмастера (HTTP %s). Нужен отдельный секрет "
+                         "YANDEX_WEBMASTER_TOKEN с webmaster:hostinfo + webmaster:verify (docs/search-engines.md)" % exc.status, warn=True)
+                    break
                 note("%s: %s — %s" % (site["name"], engine_name, explain(engine_name, exc)), warn=True)
                 if isinstance(exc, HttpError) and exc.status == 401:
                     break  # the same token fails for every site
