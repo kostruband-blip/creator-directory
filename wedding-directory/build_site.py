@@ -52,10 +52,10 @@ def fmt_price(p, lang, T):
     cur = p["currency"]
     if cur == "UAH":
         val = ("UAH " + num) if lang == "en" else (num + "\u00a0\u0433\u0440\u043d")
-    elif cur == "AED":
-        val = "AED " + num
-    else:
+    elif cur in SYMBOL:
         val = SYMBOL[cur] + num
+    else:  # AED, PLN, CZK, ...: the ISO code reads clearly in every language
+        val = cur + " " + num
     out = T["from"] + " " + val
     if p.get("unit"):
         out += " " + T["unit"][p["unit"]]
@@ -80,8 +80,23 @@ def vendor_path(vid, lang):
     return prefix(lang) + "/v/" + vid + "/"
 
 
-def sort_vendors(vendors, cat_order, plan):
+# RU / UK pages are read mostly in Ukraine and nearby countries: local vendors first, then the ones that work
+# online or ship everywhere (INT / EU), then the countries close to the RU / UK audience, then the rest.
+# Paid "top" / "fast" and featured cards still come first (that is what the placement plans promise). EN keeps
+# the plain order.
+LOCAL_FIRST = {"ru", "uk"}
+NEAR = {"PL", "MD", "CZ", "SK", "DE", "AT", "LT", "LV", "EE", "GE", "KZ", "AM", "AZ", "IL", "CY", "RO", "BG"}
+
+
+def local_rank(v):
+    c = v["country"]
+    return 0 if c == "UA" else 1 if c in ("INT", "EU") else 2 if c in NEAR else 3
+
+
+def sort_vendors(vendors, cat_order, plan, lang="en"):
+    local = lang in LOCAL_FIRST
     return sorted(vendors, key=lambda v: (not v.get("featured"), PLAN_RANK.get(plan(v), 2),
+                                          local_rank(v) if local else 0,
                                           cat_order.index(v["cat"]), v["name"].lower()))
 
 
@@ -98,6 +113,7 @@ class Site(BaseSite):
         self.cat_order = [c["id"] for c in self.cats]
         self.cat_by_id = {c["id"]: c for c in self.cats}
         self.vendors = sort_vendors(self.vendors, self.cat_order, self.money.plan)
+        self.by_lang = {l: sort_vendors(self.vendors, self.cat_order, self.money.plan, l) for l in LANGS}
 
     # ---------- shared pieces ----------
     def cat_name(self, cat, lang):
@@ -211,7 +227,7 @@ class Site(BaseSite):
             '<option value="%s">%s (%d)</option>' % (k, esc(T["country"].get(k, k)), sum(1 for v in self.vendors if v["country"] == k)) for k in all_c)
         p_opts = '<option value="all">%s</option>' % esc(T["allPrices"]) + "".join(
             '<option value="%s">%s</option>' % (k, esc(T["level"][k])) for k in ("1", "2", "3", "0"))
-        cards = "".join(self.card(v, lang) for v in self.vendors)
+        cards = "".join(self.card(v, lang) for v in self.by_lang[lang])
         plans = ""
         for p in T["plans"]:
             pop = p["id"] == "fast"
@@ -273,7 +289,7 @@ class Site(BaseSite):
     def idea(self, cat, lang):
         T = self.i18n[lang]
         cid = cat["id"]
-        vs = [v for v in self.vendors if v["cat"] == cid]
+        vs = [v for v in self.by_lang[lang] if v["cat"] == cid]
         alt = {l: idea_path(cid, l) for l in LANGS}
         name = cat["name_" + lang]
         title = T["iTitle"].replace("{cat}", name).replace("{n}", str(len(vs)))
@@ -315,7 +331,7 @@ class Site(BaseSite):
         where = place(v, lang, T)
         title = T["vTitle"].replace("{name}", v["name"]).replace("{cat}", cname).replace("{place}", where)
         desc = v["desc_" + lang]
-        same = [o for o in self.vendors if o["cat"] == v["cat"] and o["id"] != v["id"]]
+        same = [o for o in self.by_lang[lang] if o["cat"] == v["cat"] and o["id"] != v["id"]]
         same.sort(key=lambda o: (o["country"] != v["country"],))
         similar = "".join(self.card(o, lang) for o in same[:6])
         claim = self.claim_link(lang, v["id"])
@@ -375,7 +391,7 @@ class Site(BaseSite):
             "vendors": [{"id": v["id"], "name": v["name"], "cat": v["cat"], "country": v["country"], "city": city_l(v, T), "city0": v["city"],
                          "url": v["url"], "price": v["price"], "level": v["price_level"], "desc": v["desc_" + lang],
                          "featured": bool(v.get("featured")), "plan": self.money.plan(v), **self.money.data_fields(v)}
-                        for v in self.vendors],
+                        for v in self.by_lang[lang]],
         }
         return self.write_data_js(lang, data)
 

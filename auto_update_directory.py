@@ -4,8 +4,9 @@ Auto-expands tools.json with new real AI tools / Telegram bots for video creator
 
 Pipeline:
   1. read tools.json, collect existing domains + names (duplicate protection)
-  2. ask Gemini for candidates (key rotation + model carousel, 429/503 fallback)
-  3. validate schema, drop duplicates, check that url answers with HTTP < 400
+  2. ask Gemini for candidates via core/gemini.py (models read from the API, ring of key x model cells, pauses)
+  3. validate schema, drop duplicates, open every link (answers, HTML, not parked, mentions the name:
+     core/factory.py open_page - the same check as the catalog factory)
   4. append to tools.json, rebuild SEO layer (index.html prerender, sitemap.xml)
   5. send a report to Telegram
 
@@ -13,24 +14,22 @@ Standard library only — no pip install needed.
 
 Env:
   GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_3   at least one is required
-  GEMINI_MODELS        optional comma-separated override of the model carousel
-  COUNT                how many tools to add (default 3)
+  COUNT                how many tools to add (default 6)
   TARGET_CATEGORY      any | shorts | captions | dubbing | thumbnails | analytics | telegram
   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID                 optional report
   SITE_URL             used by build_seo.py
 
 CLI:
-  python auto_update_directory.py --count 3 --category any [--dry-run] [--no-notify]
+  python auto_update_directory.py --count 6 --category any [--dry-run] [--no-notify] [--no-outreach]
+The workflow (auto_update.yml) opens a pull request with the result; nothing is published before it is merged.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
-import random
 import re
 import sys
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -41,35 +40,15 @@ from validate_tools import (
     save_catalog, slugify, validate_catalog, validate_tool,
 )
 
-DEFAULT_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-pro-latest"]
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-RETRYABLE = {429, 500, 502, 503, 504}
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/130.0 Safari/537.36 CreatorDirectoryBot/1.0"
 )
-MAX_ROUNDS = 3
+MAX_ROUNDS = 4
 
 
 def log(msg: str) -> None:
     print(msg, flush=True)
-
-
-# --------------------------------------------------------------------------- Gemini
-
-class GeminiError(RuntimeError):
-    pass
-
-
-def gemini_keys() -> list[str]:
-    names = ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]
-    keys = [os.environ.get(n, "").strip() for n in names]
-    return [k for k in keys if k]
-
-
-def gemini_models() -> list[str]:
-    override = os.environ.get("GEMINI_MODELS", "").strip()
-    return [m.strip() for m in override.split(",") if m.strip()] if override else list(DEFAULT_MODELS)
 
 
 def _post_json(url: str, payload: dict, headers: dict, timeout: int = 90) -> tuple[int, str]:
@@ -86,58 +65,32 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: int = 90) -> tup
         return 0, str(err)
 
 
+# --------------------------------------------------------------------------- Gemini (core/gemini.py)
+
+class GeminiError(RuntimeError):
+    pass
+
+
+_GEMINI = None
+
+
+def gemini_keys() -> list[str]:
+    from core.gemini import keys_from_env
+    return keys_from_env()
+
+
 def ask_gemini(prompt: str) -> str:
-    """Rotate over models x keys. Skips dead models (404) and dead keys (401/403)."""
-    keys, models = gemini_keys(), gemini_models()
-    if not keys:
-        raise GeminiError("No GEMINI_API_KEY* environment variables set")
-
-    dead_keys: set[int] = set()
-    dead_models: set[str] = set()
-    payload = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
-    }
-
-    for rnd in range(3):
-        for model in models:
-            if model in dead_models:
-                continue
-            for ki, key in enumerate(keys):
-                if ki in dead_keys:
-                    continue
-                label = f"{model} / key#{ki + 1}"
-                status, body = _post_json(GEMINI_URL.format(model=model), payload, {"x-goog-api-key": key})
-                if status == 200:
-                    try:
-                        data = json.loads(body)
-                        parts = data["candidates"][0]["content"]["parts"]
-                        text = "".join(p.get("text", "") for p in parts)
-                        if text.strip():
-                            log(f"  gemini: OK via {label}")
-                            return text
-                        log(f"  gemini: empty answer from {label}")
-                    except (KeyError, IndexError, json.JSONDecodeError):
-                        log(f"  gemini: unexpected response from {label}: {body[:200]}")
-                    continue
-                if status in RETRYABLE or status == 0:
-                    wait = min(30, 2 ** rnd + random.random() * 2)
-                    log(f"  gemini: {status or 'network error'} on {label}, next in {wait:.1f}s")
-                    time.sleep(wait)
-                    continue
-                if status in (401, 403) or "API_KEY_INVALID" in body or "API key not valid" in body:
-                    log(f"  gemini: key#{ki + 1} rejected ({status}), disabling it")
-                    dead_keys.add(ki)
-                    continue
-                if status in (400, 404):
-                    log(f"  gemini: model {model} unavailable ({status}): {body[:160]}")
-                    dead_models.add(model)
-                    break
-                log(f"  gemini: HTTP {status} on {label}: {body[:160]}")
-        if len(dead_keys) == len(keys) or len(dead_models) == len(models):
-            break
-        time.sleep(5 * (rnd + 1))
-    raise GeminiError("All Gemini keys/models failed")
+    """One answer from the shared Gemini ring: no static model list, paused cells are skipped (core/gemini.py)."""
+    global _GEMINI
+    from core.gemini import Gemini
+    try:
+        if _GEMINI is None:
+            _GEMINI = Gemini()
+        text = _GEMINI.generate(prompt, temperature=0.7)
+        log(f"  gemini: OK via {_GEMINI.used[-1] if _GEMINI.used else '?'}")
+        return text
+    except Exception as err:  # core.gemini.GeminiError: no keys, every cell paused, no answer
+        raise GeminiError(str(err)) from err
 
 
 def build_prompt(n: int, category: str, exclude_names: list[str], exclude_domains: list[str]) -> str:
@@ -201,26 +154,11 @@ def parse_candidates(text: str) -> list[dict]:
 
 # --------------------------------------------------------------------------- URL checks
 
-def check_url(url: str, timeout: int = 15) -> tuple[bool, str]:
-    """True if the site answers with HTTP status < 400 (HEAD, then GET fallback)."""
-    last = ""
-    for method in ("HEAD", "GET"):
-        req = urllib.request.Request(url, method=method, headers={
-            "User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
-            "Accept-Language": "en-US,en;q=0.9",
-        })
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                if resp.status < 400:
-                    return True, f"{resp.status} {resp.geturl()}"
-                last = str(resp.status)
-        except urllib.error.HTTPError as err:
-            last = f"HTTP {err.code}"
-            if err.code < 400:
-                return True, last
-        except Exception as err:  # noqa: BLE001 - DNS errors, SSL errors, timeouts...
-            last = type(err).__name__ + ": " + str(err)[:80]
-    return False, last
+def check_url(url: str, name: str = "") -> tuple[bool, str]:
+    """The catalog factory check: the page answers, is HTML, is not parked / for sale and mentions the name."""
+    from core.factory import check_url as page_check
+    ok, final, why = page_check(url, name or url)
+    return ok, (final if ok else why)
 
 
 def check_tg(url: str) -> bool:
@@ -342,7 +280,7 @@ def run(count: int, category: str, dry_run: bool) -> tuple[list[dict], list[str]
             if errs:
                 rejected.append(f"{label}: schema - {errs[0]}")
                 continue
-            ok, info = check_url(tool["url"])
+            ok, info = check_url(tool["url"], tool["name"])
             if not ok:
                 rejected.append(f"{label}: url check failed ({info})")
                 continue
@@ -390,10 +328,12 @@ def report(added: list[dict], rejected: list[str], category: str, total_before: 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--count", type=int, default=int(os.environ.get("COUNT") or 3))
+    parser.add_argument("--count", type=int, default=int(os.environ.get("COUNT") or 6))
     parser.add_argument("--category", default=(os.environ.get("TARGET_CATEGORY") or "any").lower())
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-notify", action="store_true")
+    parser.add_argument("--no-outreach", action="store_true",
+                        help="do not prepare outreach now (the PR is not merged yet; Thursday's outreach run picks them up)")
     args = parser.parse_args()
 
     count = max(1, min(args.count, 20))
@@ -413,7 +353,7 @@ def main() -> int:
     if not args.no_notify and not args.dry_run:
         notify_telegram(text)
         # Semi-automatic outreach: contacts + ready message for every new tool -> your Telegram
-        if added:
+        if added and not args.no_outreach:
             try:
                 import outreach
                 outreach.cmd_prepare(argparse.Namespace(ids=",".join(t["id"] for t in added), next=None,

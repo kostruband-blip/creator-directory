@@ -1,0 +1,161 @@
+name: Catalog update (weekly)
+
+# Weekly replenishment of the live catalogs (core/replenish.py): Gemini (core/gemini.py ring) suggests 5-10 new
+# entries per catalog, every link is opened and checked, the catalog's own validator runs, the site is rebuilt and
+# a pull request waits for review. Nothing is published until a person merges it.
+#   every Thursday  -> WedWonders, TaleNook, ContentFactory Hub: one pull request each (skipped while the previous
+#                      update of that catalog is still waiting for review)
+#   manual run      -> one catalog or all; "count" (e.g. 50 for a first big WedWonders run); "countries"
+#                      (WedWonders: "all" or "PL,CZ"; empty = this week's rotation from core/replenish.json)
+# The CreatorDirectory root catalog has its own workflow: "Auto-expand directory" (auto_update.yml, Mondays).
+# Secrets: GEMINI_API_KEY (+ optional _2, _3), optional TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID.
+on:
+  schedule:
+    - cron: '17 9 * * 4'
+  workflow_dispatch:
+    inputs:
+      catalog:
+        description: 'Catalog'
+        type: choice
+        default: all
+        options: [all, wedwonders, talenook, hub]
+      count:
+        description: 'New entries per catalog (empty = core/replenish.json: 6-8)'
+        required: false
+        default: ''
+      countries:
+        description: 'WedWonders countries: "all" or e.g. "UA,PL,CZ" (empty = weekly rotation)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Only show the report, open no pull request'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-update
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        env:
+          CATALOG: ${{ github.event.inputs.catalog }}
+        run: |
+          case "$CATALOG" in
+            wedwonders|talenook|hub) echo "list=[\"$CATALOG\"]" >> "$GITHUB_OUTPUT" ;;
+            *) echo 'list=["wedwonders","talenook","hub"]' >> "$GITHUB_OUTPUT" ;;
+          esac
+
+  update:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1          # one Gemini ring for everybody: the catalogs take turns
+      matrix:
+        catalog: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gemini ring state (model list, pauses)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/gemini-ring.json
+          key: gemini-ring-${{ github.run_id }}-${{ matrix.catalog }}
+          restore-keys: gemini-ring-
+
+      - name: Previous update still waiting for review?
+        id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          CAT: ${{ matrix.catalog }}
+        run: |
+          BRAND=$(python -c "import json,sys;print(json.load(open('core/replenish.json'))['catalogs'][sys.argv[1]]['brand'])" "$CAT")
+          echo "brand=$BRAND" >> "$GITHUB_OUTPUT"
+          OPEN=$(gh pr list --state open --limit 100 --json title --jq ".[] | select(.title | startswith(\"Catalog update: $BRAND +\")) | .title" | wc -l)
+          echo "Open update pull requests for $BRAND: $OPEN"
+          if [ "$EVENT" = "schedule" ] && [ "$OPEN" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipped $BRAND: the previous update is still waiting for review. Merge or close it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Find, check and add new entries
+        id: gen
+        if: steps.queue.outputs.skip != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          CAT: ${{ matrix.catalog }}
+          COUNT: ${{ github.event.inputs.count }}
+          COUNTRIES: ${{ github.event.inputs.countries }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=""
+          case "$COUNT" in ''|*[!0-9]*) ;; *) ARGS="$ARGS --count $COUNT" ;; esac
+          [ "$DRY_RUN" = "true" ] && ARGS="$ARGS --dry-run"
+          python core/replenish.py "$CAT" --countries "$COUNTRIES" --report "$RUNNER_TEMP/report.md" $ARGS
+
+      - name: Open the pull request
+        id: pr
+        if: steps.gen.outputs.added != '' && steps.gen.outputs.added != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FOLDER: ${{ steps.gen.outputs.folder }}
+          BRAND: ${{ steps.gen.outputs.brand }}
+          ADDED: ${{ steps.gen.outputs.added }}
+          CAT: ${{ matrix.catalog }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BR="update/$CAT-${{ github.run_number }}"
+          git checkout -q -b "$BR"
+          git add -A "$FOLDER"
+          git commit -qm "Catalog update: $BRAND +$ADDED"
+          git push -q origin "$BR"
+          {
+            cat "$RUNNER_TEMP/report.md"
+            echo
+            echo "### Перед слиянием (5 минут)"
+            echo "1. Откройте 3-5 ссылок из таблицы выше: это настоящие сайты, и они делают то, что написано?"
+            echo "2. Прочитайте 2-3 описания на RU и UK (вкладка Files changed): правда, без рекламы, нормальный язык?"
+            echo "3. Не нравится запись — удалите её прямо в PR или закройте весь PR: на следующей неделе придут другие."
+            echo "4. Слить = опубликовать: сайт обновится при ближайшем деплое (каждые 2 часа)."
+            echo
+            echo "Ссылки, валидатор и сборка уже проверены в запуске: $RUN_URL"
+          } > "$RUNNER_TEMP/body.md"
+          if gh pr create --base main --head "$BR" --title "Catalog update: $BRAND +$ADDED ($(date -u +%Y-%m-%d))" --body-file "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/pr.txt"; then
+            echo "url=$(tail -1 "$RUNNER_TEMP/pr.txt")" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not open the pull request. Branch $BR is pushed: open the PR by hand."
+          fi
+
+      - name: Telegram
+        if: always() && steps.queue.outputs.skip != 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BRAND: ${{ steps.queue.outputs.brand }}
+          ADDED: ${{ steps.gen.outputs.added }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          TEXT="Обновление каталога $BRAND: +${ADDED:-0} на проверку
+          ${PR_URL:-$RUN_URL}"
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${TEXT}" || true
