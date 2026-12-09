@@ -15,7 +15,8 @@ CreatorDirectory (корень репозитория) пока живёт на 
 | `core/catalog.py` | **каталог без кода** (шаг 5): общий сборщик и валидатор для папок с `"engine": "core"` в `site.json` — см. [catalog-config.md](catalog-config.md) |
 | `core/assets/`, `core/defaults/i18n.json`, `core/icons.py` | общие `app.js`/`styles.css`, тексты интерфейса EN/RU/UK и набор иконок для каталогов без кода |
 | `core/example/` | образец каталога без кода (3 файла), основа для `python3 core/catalog.py --new <папка>` |
-| `core/test_catalog.py`, `core/test_catalog_js.js` | тесты общего сборщика и `app.js` (jsdom) |
+| `core/importer.py` | импорт позиций из CSV/TSV (Google Sheets, Excel) в каталог без кода — шаг 6, см. [catalog-config.md](catalog-config.md#импорт-из-таблицы-google-sheets--excel--csv) |
+| `core/test_catalog.py`, `core/test_catalog_js.js`, `core/test_importer.py` | тесты общего сборщика и `app.js` (jsdom) |
 | `monetization/` | данные монетизации, которые пишут боты (пока папки нет — монетизация выключена) |
 
 Каждый `build_site.py` теперь содержит только своё: вёрстку страниц, фильтры, JSON-LD своего типа. Общие куски берутся из ядра:
@@ -174,6 +175,6 @@ Webhook-функцию в репозиторий не кладём, пока н�
 3. ~~Ядро `core/` + слой монетизации~~ ✓
 4. ~~Тема и монетизация в `site.json`: цвета, `app.js` с партнёрскими ссылками, тарифы, кнопки оплаты, цены своих продуктов, AdSense, раскрытие~~ ✓
 5. ~~Поля и фильтры из конфигурации: новый каталог = папка без кода~~ ✓ — `core/catalog.py`, описание в [catalog-config.md](catalog-config.md)
-6. Импорт CSV + общий валидатор (никогда не менять существующие id/slug, дубли по домену, `--dry-run`).
+6. ~~Импорт CSV + общий валидатор (никогда не менять существующие id/slug, дубли по домену, `--dry-run`)~~ ✓ — `core/importer.py`, workflow «Import items», «URL guard»
 7. Workflow «Новый каталог» (Gemini → конфиг + реальные позиции → проверка ссылок → PR) и еженедельное пополнение.
 8. Перенос CreatorDirectory на ядро с сохранением адресов.
