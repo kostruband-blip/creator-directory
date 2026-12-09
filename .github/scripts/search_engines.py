@@ -62,19 +62,31 @@ class HttpError(Exception):
         self.body = body
 
 
-def http(method: str, url: str, body=None, headers: dict | None = None, timeout: float = 30):
+RETRY_5XX = [float(x) for x in os.environ.get("RETRY_5XX", "5,20").split(",") if x]
+
+
+def http(method: str, url: str, body=None, headers: dict | None = None, timeout: float = 60):
     data = json.dumps(body).encode("utf-8") if body is not None else None
+    if data is None and method in ("POST", "PUT", "PATCH"):
+        data = b""  # sends Content-Length: 0; without it some API gateways wait for a body and answer 504
     h = {"Accept": "application/json", "User-Agent": "catalog-search-engines/1.0"}
     h.update(headers or {})
-    if data is not None:
+    if body is not None:
         h["Content-Type"] = "application/json; charset=utf-8"
-    req = urllib.request.Request(url, data=data, method=method, headers=h)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8", "replace")
-            status = resp.status
-    except urllib.error.HTTPError as exc:
-        raise HttpError(exc.code, exc.read().decode("utf-8", "replace")) from None
+    for attempt in range(len(RETRY_5XX) + 1):
+        req = urllib.request.Request(url, data=data, method=method, headers=h)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8", "replace")
+                status = resp.status
+            break
+        except urllib.error.HTTPError as exc:
+            err = HttpError(exc.code, exc.read().decode("utf-8", "replace"))
+            if exc.code >= 500 and attempt < len(RETRY_5XX):
+                print("  %s %s -> HTTP %s, retry in %ss" % (method, url.split("?")[0], exc.code, RETRY_5XX[attempt]), flush=True)
+                time.sleep(RETRY_5XX[attempt])
+                continue
+            raise err from None
     text = raw.strip()
     if text.startswith("{") or text.startswith("["):
         try:
@@ -444,7 +456,7 @@ def explain(engine: str, exc: Exception) -> str:
             return "токен недействителен или истёк — получите новый (docs/search-engines.md)"
         if exc.status == 403:
             return "нет доступа (HTTP 403): проверьте, что API включены и у токена есть нужные права — %s" % exc.body[:160]
-        return "HTTP %s: %s" % (exc.status, exc.body[:200])
+        return "HTTP %s: %s" % (exc.status, exc.body[:200] or "(пустой ответ; сервис временно недоступен, повторю при следующем запуске)")
     return str(exc)[:200]
 
 
@@ -490,6 +502,10 @@ def finish() -> None:
     if path:
         with open(path, "a", encoding="utf-8") as fh:  # several commands share one report per run
             fh.write("".join(r + "\n" for r in REPORT))
+    if REPORT and os.environ.get("GITHUB_ACTIONS"):
+        # one annotation with the whole report: readable from the run page and the check-runs API
+        msg = "%0A".join(r.replace("%", "%25").replace("\r", "").replace("\n", " ") for r in REPORT)
+        print("::notice title=Итог шага::" + msg)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary and REPORT:
         with open(summary, "a", encoding="utf-8") as fh:
