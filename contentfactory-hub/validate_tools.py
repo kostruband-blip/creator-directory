@@ -11,6 +11,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.dirname(ROOT))  # repo root, for core/
+from core.monetize import MONEY_FIELDS, check_item  # noqa: E402
 STAGES = ["ideas", "script", "voice", "visuals", "editing", "publish", "money"]
 PRICES = ["free", "oss", "freemium", "trial", "paid", "commission"]
 REQUIRED = ["id", "name", "url", "stage", "price", "api", "oss", "desc_en", "desc_ru", "desc_uk"]
@@ -72,9 +74,10 @@ def validate():
         for k in REQUIRED:
             if k not in t:
                 errors.append("%s: missing '%s'" % (where, k))
-        extra = set(t) - set(REQUIRED) - OPTIONAL
+        extra = set(t) - set(REQUIRED) - OPTIONAL - MONEY_FIELDS
         if extra:
             errors.append("%s: unknown fields %s" % (where, sorted(extra)))
+        errors += check_item(t, where)
         if any(k not in t for k in REQUIRED):
             continue
         if not ID.match(t["id"]):

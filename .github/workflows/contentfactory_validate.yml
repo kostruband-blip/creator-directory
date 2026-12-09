@@ -5,10 +5,14 @@ on:
   pull_request:
     paths:
       - 'contentfactory-hub/**'
+      - 'core/**'
+      - 'monetization/**'
   push:
     branches: [main]
     paths:
       - 'contentfactory-hub/**'
+      - 'core/**'
+      - 'monetization/**'
 
 permissions:
   contents: read

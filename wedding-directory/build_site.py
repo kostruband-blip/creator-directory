@@ -9,18 +9,14 @@ Reads vendors.json + ideas.json + i18n.json + site.json and writes:
   sitemap.xml, robots.txt
 Run:  python build_site.py        (SITE_URL env overrides site.json)
 """
-import hashlib
-import html
-import json
 import os
-import re
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-LANGS = ["en", "ru", "uk"]
-HREFLANG = {"en": "en", "ru": "ru", "uk": "uk"}
-OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA"}
+sys.path.append(os.path.dirname(ROOT))  # repo root, for core/ (after ROOT: the root has its own validate_tools.py)
+from core.html import esc, icon_factory  # noqa: E402
+from core.site import LANGS, BaseSite, home_path, prefix  # noqa: E402
+
 PLAN_RANK = {"top": 0, "fast": 1, "free": 2}
 SYMBOL = {"USD": "$", "GBP": "\u00a3", "EUR": "\u20ac", "AUD": "A$"}
 
@@ -38,18 +34,7 @@ ICONS = {
 }
 
 
-def icon(name, cls="ico"):
-    return ('<svg class="%s" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
-            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>') % (cls, ICONS[name])
-
-
-def esc(s):
-    return html.escape(str(s), quote=True)
-
-
-def load(name):
-    with open(os.path.join(ROOT, name), encoding="utf-8") as f:
-        return json.load(f)
+icon = icon_factory(ICONS)
 
 
 def fmt_num(n, lang):
@@ -87,14 +72,6 @@ def city_l(v, T):
     return T.get("places", {}).get(v["city"], v["city"])
 
 
-def prefix(lang):
-    return "" if lang == "en" else "/" + lang
-
-
-def home_path(lang):
-    return prefix(lang) + "/"
-
-
 def idea_path(cat, lang):
     return prefix(lang) + "/ideas/" + cat + "/"
 
@@ -103,72 +80,33 @@ def vendor_path(vid, lang):
     return prefix(lang) + "/v/" + vid + "/"
 
 
-def sort_vendors(vendors, cat_order):
-    return sorted(vendors, key=lambda v: (not v.get("featured"), PLAN_RANK.get(v.get("plan", "free"), 2),
+def sort_vendors(vendors, cat_order, plan):
+    return sorted(vendors, key=lambda v: (not v.get("featured"), PLAN_RANK.get(plan(v), 2),
                                           cat_order.index(v["cat"]), v["name"].lower()))
 
 
-def asset_version(path):
-    with open(os.path.join(ROOT, path), "rb") as f:
-        return hashlib.sha1(f.read()).hexdigest()[:10]
+class Site(BaseSite):
+    THEME_COLOR = "#fbf6f2"
+    GENERATED_DIRS = ("ideas", "v", "ru", "uk")
+    DATA_VAR = "WD"
 
-
-class Site:
     def __init__(self):
-        self.vendors = load("vendors.json")["vendors"]
-        self.updated = load("vendors.json").get("updated", "")
-        self.cats = load("ideas.json")["categories"]
-        self.i18n = load("i18n.json")
-        self.cfg = load("site.json")
-        self.site_url = os.environ.get("SITE_URL", self.cfg["site_url"]).rstrip("/")
+        super().__init__(ROOT)
+        self.vendors = self.load("vendors.json")["vendors"]
+        self.updated = self.load("vendors.json").get("updated", "")
+        self.cats = self.load("ideas.json")["categories"]
         self.cat_order = [c["id"] for c in self.cats]
         self.cat_by_id = {c["id"]: c for c in self.cats}
-        self.vendors = sort_vendors(self.vendors, self.cat_order)
-        self.files = {}
+        self.vendors = sort_vendors(self.vendors, self.cat_order, self.money.plan)
 
     # ---------- shared pieces ----------
     def cat_name(self, cat, lang):
         return self.cat_by_id[cat]["name_" + lang]
 
-    def head(self, lang, title, desc, path, alt_paths, jsonld=None, noindex=False):
-        T = self.i18n[lang]
-        canon = self.site_url + path
-        alts = "".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (HREFLANG[l], self.site_url, alt_paths[l]) for l in LANGS)
-        alts += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (self.site_url, alt_paths["en"])
-        ld = ""
-        if jsonld:
-            ld = '<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")
-        metrika = ""
-        if self.cfg.get("metrika_id"):
-            mid = esc(self.cfg["metrika_id"])
-            metrika = ('<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};'
-                       'm[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}'
-                       'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})'
-                       '(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=%s","ym");'
-                       'ym(%s,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,'
-                       'url:location.href,accurateTrackBounce:true,trackLinks:true});</script>') % (mid, mid)
-        return (
-            '<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>%s</title>\n<meta name="description" content="%s">\n'
-            '%s'
-            '<link rel="canonical" href="%s">\n%s\n'
-            '<meta property="og:type" content="website"><meta property="og:site_name" content="%s">'
-            '<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
-            '<meta property="og:url" content="%s"><meta property="og:locale" content="%s">'
-            '<meta name="twitter:card" content="summary">\n'
-            '<meta name="theme-color" content="#fbf6f2">\n'
-            '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
-            '<link rel="stylesheet" href="/assets/styles.css?v=%s">\n%s%s\n</head>\n'
-        ) % (lang, esc(title), esc(desc), '<meta name="robots" content="noindex">\n' if noindex else "",
-             canon, alts, esc(T["brand"]), esc(title), esc(desc), canon, OG_LOCALE[lang],
-             asset_version("assets/styles.css"), ld, metrika)
-
     def header(self, lang, alt_paths):
         T = self.i18n[lang]
         h = home_path(lang)
-        langs = "".join('<a class="lang__btn" href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
-            alt_paths[l], l, l, ' aria-current="true"' if l == lang else "", {"en": "EN", "ru": "RU", "uk": "UA"}[l]) for l in LANGS)
+        langs = self.lang_switch(lang, alt_paths)
         return (
             '<a class="skip-link" href="%s#vendors">%s</a>\n'
             '<header class="header"><div class="container header__inner">'
@@ -185,18 +123,21 @@ class Site:
         links = " ".join('<a href="%s">%s</a>' % (idea_path(c["id"], lang), esc(c["name_" + lang])) for c in self.cats)
         return ('<footer class="footer"><div class="container">'
                 '<nav class="footer__ideas" aria-label="%s">%s</nav>'
-                '<p>%s</p><p class="footer__meta">%s: %s &middot; &copy; 2026 WedWonders</p>'
-                '</div></footer>\n') % (esc(T["navIdeas"]), links, esc(T["footer"]), esc(T["updated"]), esc(self.updated))
+                '<p>%s</p>%s<p class="footer__meta">%s: %s &middot; &copy; 2026 WedWonders</p>'
+                '</div></footer>\n') % (esc(T["navIdeas"]), links, esc(T["footer"]), self.affiliate_note(lang, self.vendors),
+                                        esc(T["updated"]), esc(self.updated))
 
     def card(self, v, lang, heading="h3"):
         T = self.i18n[lang]
         cat = self.cat_by_id[v["cat"]]
         cls = "card"
         badge = ""
-        if v.get("plan") == "top" or v.get("featured"):
+        plan = self.money.plan(v)
+        href, rel = self.money.outbound(v, "noopener nofollow")
+        if plan == "top" or v.get("featured"):
             cls += " card--top"
-            badge = '<span class="badge badge--top">%s</span>' % esc(T["top"] if v.get("plan") == "top" else T["featured"])
-        elif v.get("plan") == "fast":
+            badge = '<span class="badge badge--top">%s</span>' % esc(T["top"] if plan == "top" else T["featured"])
+        elif plan == "fast":
             badge = '<span class="badge badge--ok">%s%s</span>' % (icon("check", "ico ico--sm"), esc(T["verified"]))
         lvl = v["price_level"]
         lvl_html = '<span class="lvl" title="%s">%s</span>' % (esc(T["level"][str(lvl)]), "$" * lvl) if lvl else ""
@@ -207,14 +148,14 @@ class Site:
             '<p class="card__place">%s%s</p>'
             '<p class="card__desc">%s</p>'
             '<div class="card__foot"><span class="price">%s</span>%s</div>'
-            '<div class="card__actions"><a class="btn btn--primary" href="%s" target="_blank" rel="noopener nofollow">%s</a>'
+            '<div class="card__actions"><a class="btn btn--primary" href="%s" target="_blank" rel="%s">%s</a>'
             '<a class="btn btn--ghost" href="%s">%s</a></div>'
             '</article>'
         ) % (cls, v["cat"], v["country"], lvl, v["cat"], icon(cat["icon"], "ico ico--sm"), esc(cat["name_" + lang]), badge,
              heading, vendor_path(v["id"], lang), esc(v["name"]), heading,
              icon("pin", "ico ico--sm"), esc(place(v, lang, T)), esc(v["desc_" + lang]),
              esc(fmt_price(v["price"], lang, T)), lvl_html,
-             esc(v["url"]), esc(T["visit"]), vendor_path(v["id"], lang), esc(T["details"]))
+             esc(href), rel, esc(T["visit"]), vendor_path(v["id"], lang), esc(T["details"]))
 
     def apply_dialog(self, lang):
         T = self.i18n[lang]
@@ -325,7 +266,7 @@ class Site:
              esc(T["faqTitle"]), faq)
         body += self.apply_dialog(lang) + self.footer(lang)
         body += ('<script src="/assets/data-%s.js?v=%s"></script>\n<script src="/assets/app.js?v=%s"></script>\n</body>\n</html>\n') % (
-            lang, self.data_versions[lang], asset_version("assets/app.js"))
+            lang, self.data_versions[lang], self.asset_version("assets/app.js"))
         page = self.head(lang, T["title"], T["metaDesc"], home_path(lang), alt, jsonld) + body
         self.files[home_path(lang).lstrip("/") + "index.html"] = page
 
@@ -377,7 +318,8 @@ class Site:
         same = [o for o in self.vendors if o["cat"] == v["cat"] and o["id"] != v["id"]]
         same.sort(key=lambda o: (o["country"] != v["country"],))
         similar = "".join(self.card(o, lang) for o in same[:6])
-        claim = home_path(lang) + "?apply=free&claim=" + v["id"] + "#add"
+        claim = self.claim_link(lang, v["id"])
+        href, rel = self.money.outbound(v, "noopener nofollow")
         biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": v["name"], "url": v["url"],
                "description": v["desc_en"] if lang == "en" else desc,
                "address": {"@type": "PostalAddress", "addressCountry": v["country"] if len(v["country"]) == 2 and v["country"] != "EU" else None}}
@@ -399,11 +341,11 @@ class Site:
             '<span class="chip chip--%s">%s%s</span><h1 class="vendor__name">%s</h1>'
             '<p class="vendor__place">%s%s</p>'
             '<h2>%s</h2><p class="vendor__desc">%s</p>'
-            '<p><a class="btn btn--primary btn--lg" href="%s" target="_blank" rel="noopener nofollow">%s %s</a></p>'
+            '<p><a class="btn btn--primary btn--lg" href="%s" target="_blank" rel="%s">%s %s</a></p>'
             '<p class="vendor__note">%s</p></div>'
             '<aside class="vendor__side"><dl class="facts">'
             '<dt>%s</dt><dd><a href="%s">%s</a></dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl>'
-            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a></div></aside>'
+            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a>%s</div></aside>'
             '</article>'
             '<section class="section-in"><h2>%s</h2><div class="grid">%s</div></section>'
             '<p class="back"><a class="btn btn--ghost" href="%s">%s</a></p>'
@@ -412,10 +354,10 @@ class Site:
              v["cat"], icon(cat["icon"], "ico ico--sm"), esc(cname), esc(v["name"]),
              icon("pin", "ico ico--sm"), esc(where),
              esc(T["vAbout"]), esc(desc),
-             esc(v["url"]), esc(T["visit"]), icon("arrow", "ico ico--sm"), esc(T["vNote"]),
+             esc(href), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), esc(T["vNote"]),
              esc(T["vCat"]), idea_path(v["cat"], lang), esc(cname), esc(T["vLocation"]), esc(where),
              esc(T["vPrice"]), esc(fmt_price(v["price"], lang, T)),
-             esc(T["vClaim"]), esc(T["vClaimText"]), claim, esc(T["vUpgrade"]),
+             esc(T["vClaim"]), esc(T["vClaimText"]), claim, esc(T["vUpgrade"]), self.pay_buttons(v, lang),
              esc(T["vSimilar"]), similar, idea_path(v["cat"], lang), esc(T["vBack"]))
         body += self.footer(lang) + "</body>\n</html>\n"
         self.files[vendor_path(v["id"], lang).lstrip("/") + "index.html"] = self.head(lang, title, desc, vendor_path(v["id"], lang), alt, jsonld) + body
@@ -432,26 +374,16 @@ class Site:
             "config": {"email": self.cfg.get("contact_email", ""), "issues": self.cfg.get("github_issues", "")},
             "vendors": [{"id": v["id"], "name": v["name"], "cat": v["cat"], "country": v["country"], "city": city_l(v, T), "city0": v["city"],
                          "url": v["url"], "price": v["price"], "level": v["price_level"], "desc": v["desc_" + lang],
-                         "featured": bool(v.get("featured")), "plan": v.get("plan", "free")} for v in self.vendors],
+                         "featured": bool(v.get("featured")), "plan": self.money.plan(v), **self.money.data_fields(v)}
+                        for v in self.vendors],
         }
-        js = "/* generated by build_site.py - do not edit */\nwindow.WD=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
-        rel = "assets/data-%s.js" % lang
-        with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
-            f.write(js)
-        return hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
+        return self.write_data_js(lang, data)
 
     def sitemap(self):
-        urls = []
         groups = [{l: home_path(l) for l in LANGS}]
         groups += [{l: idea_path(c["id"], l) for l in LANGS} for c in self.cats]
         groups += [{l: vendor_path(v["id"], l) for l in LANGS} for v in self.vendors]
-        for g in groups:
-            alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (HREFLANG[l], self.site_url, g[l]) for l in LANGS)
-            for l in LANGS:
-                urls.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (self.site_url, g[l], self.updated, alts))
-        self.files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-                                     'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
-        self.files["robots.txt"] = "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % self.site_url
+        super().sitemap(groups, self.updated)
 
     def build(self):
         self.data_versions = {l: self.data_js(l) for l in LANGS}
@@ -462,21 +394,7 @@ class Site:
             for v in self.vendors:
                 self.vendor(v, l)
         self.sitemap()
-        # wipe generated dirs, then write everything
-        for d in ("ideas", "v", "ru", "uk"):
-            shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
-        if self.cfg.get("metrika_id"):
-            pixel = ('<noscript><div><img src="https://mc.yandex.ru/watch/%s" style="position:absolute; left:-9999px;" alt=""></div></noscript>\n'
-                     % esc(self.cfg["metrika_id"]))
-            for rel in self.files:
-                if rel.endswith(".html"):
-                    self.files[rel] = re.sub(r"(<body[^>]*>\n)", lambda mm: mm.group(1) + pixel, self.files[rel], count=1)
-        for rel, content in self.files.items():
-            path = os.path.join(ROOT, rel)
-            os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(content)
-        return len(self.files)
+        return self.write_files()
 
 
 def main():
@@ -489,8 +407,7 @@ def main():
     site = Site()
     n = site.build()
     # EN pages must stay 100% Latin
-    cyr = re.compile("[\u0400-\u04ff]")
-    bad = [k for k, v in site.files.items() if not k.startswith(("ru/", "uk/")) and k.endswith(".html") and cyr.search(v)]
+    bad = site.cyrillic_en_pages()
     if bad:
         print("Cyrillic found in EN pages:", bad[:5])
         sys.exit(1)

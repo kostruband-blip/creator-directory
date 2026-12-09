@@ -22,9 +22,19 @@
 
 ## Как вернуть (после перехода на Vercel Pro)
 
-Проще всего попросить агента: «верни платное размещение из PR #43». Вручную:
+**TaleNook, WedWonders, ContentFactory Hub — настройкой, без отката.** Все снятые тексты тарифов лежат в `i18n.json` (блок `"paid"`),
+цены своих продуктов — в `tools.json` (блок `"commercial"`). Добавьте в `site.json` каталога:
 
-1. Откатите PR: `git revert -m 1 <merge-коммит PR #43>`.
-2. Если git сообщит о конфликтах в сгенерированных страницах, оставьте любую версию и пересоберите:
-   `python build_seo.py`, затем `python build_site.py` в папках `kids-directory`, `wedding-directory`, `contentfactory-hub`.
+```json
+"monetization": {"enabled": true, "placements": {"enabled": true}, "own_prices": true}
+```
+
+и пересоберите (`python build_site.py`). Подробности и остальные настройки (партнёрские ссылки, кнопки оплаты, AdSense) — [docs/core.md](core.md).
+
+**CreatorDirectory (корень)** ещё не на ядре — для него откат. Проще всего попросить агента: «верни платное размещение CreatorDirectory из PR #43». Вручную:
+
+1. Откатите коммит паузы `731d023` (только он, не весь merge PR #43 — там же схема деплоя), не трогая каталоги и документацию:
+   `git revert -n 731d023`, затем `git checkout HEAD -- kids-directory wedding-directory contentfactory-hub docs README.md`, затем `git commit`.
+2. Если git сообщит о конфликтах в сгенерированных страницах, оставьте любую версию и пересоберите: `python build_seo.py`.
+   Проверьте, что в корневом `vercel.json` остался `"git": {"deploymentEnabled": false}`.
 3. Для оплаты USDT на сайте задайте в Vercel переменные из [`CRYPTO_PAY.md`](CRYPTO_PAY.md).

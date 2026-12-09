@@ -1,0 +1,37 @@
+name: Test catalog core
+
+# Offline tests of core/ (shared engine of the catalog sites): monetization logic, and builds of all three
+# catalogs with monetization off (must equal the committed pages) and on (affiliate links, paid placement).
+on:
+  pull_request:
+    paths:
+      - 'core/**'
+      - 'monetization/**'
+      - '*/build_site.py'
+      - '*/assets/app.js'
+      - '.github/scripts/placements.py'
+      - '.github/scripts/test_placements.py'
+      - '.github/workflows/core_test.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'core/**'
+      - 'monetization/**'
+      - '*/build_site.py'
+      - '*/assets/app.js'
+      - '.github/scripts/placements.py'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python core/test_core.py
+      - run: node core/test_app_js.js
+      - run: python .github/scripts/test_placements.py

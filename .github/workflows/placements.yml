@@ -1,0 +1,92 @@
+name: Paid placements
+
+# The only writer of monetization/placements.json (see .github/scripts/placements.py and docs/core.md).
+#   * manually: Actions -> Paid placements -> Run workflow (add / remove / expire);
+#   * from a payment webhook: POST /repos/{owner}/{repo}/dispatches
+#       {"event_type": "payment", "client_payload": {"catalog": "...", "item": "...", "plan": "top", "days": 30,
+#        "source": "wayforpay:ORDER"}}
+#     The webhook (a Vercel Function, needs Vercel Pro) must verify the provider signature BEFORE dispatching;
+#     this workflow trusts the payload because only a token with repo access can send it.
+#   * every day: expired placements are removed (nothing expired -> no commit).
+# Pages change only in catalogs whose site.json has paid placements on; "Deploy changed sites to Vercel"
+# runs after this workflow and deploys just those.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'add / remove / expire'
+        type: choice
+        options: [add, remove, expire]
+        default: add
+      catalog:
+        description: 'Catalog folder, e.g. wedding-directory'
+        required: false
+        default: ''
+      item:
+        description: 'Item id (the slug of its page)'
+        required: false
+        default: ''
+      plan:
+        description: 'top or fast'
+        type: choice
+        options: [top, fast]
+        default: top
+      days:
+        description: 'Days to add (paying again extends the current term)'
+        required: false
+        default: '30'
+  repository_dispatch:
+    types: [payment]
+  schedule:
+    - cron: '7 1 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: placements
+  cancel-in-progress: false
+
+jobs:
+  placements:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Update placements
+        id: run
+        env:
+          ACTION: ${{ github.event_name == 'schedule' && 'expire' || github.event_name == 'repository_dispatch' && 'add' || github.event.inputs.action }}
+          CATALOG: ${{ github.event.client_payload.catalog || github.event.inputs.catalog }}
+          ITEM: ${{ github.event.client_payload.item || github.event.inputs.item }}
+          PLAN: ${{ github.event.client_payload.plan || github.event.inputs.plan }}
+          DAYS: ${{ github.event.client_payload.days || github.event.inputs.days }}
+          SOURCE: ${{ github.event.client_payload.source || format('manual:{0}', github.actor) }}
+        run: python .github/scripts/placements.py
+      - name: Commit and push
+        if: steps.run.outputs.changed == 'true'
+        env:
+          SUMMARY: ${{ steps.run.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A monetization kids-directory wedding-directory contentfactory-hub
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: paid placements: $SUMMARY"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Notify Telegram
+        if: always() && (steps.run.outputs.changed == 'true' || failure())
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SUMMARY: ${{ steps.run.outputs.summary }}
+          STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          if [ "$STATUS" = "success" ]; then TEXT="Платные места: $SUMMARY"; else TEXT="Платные места: ошибка $RUN_URL"; fi
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${TEXT}" || true

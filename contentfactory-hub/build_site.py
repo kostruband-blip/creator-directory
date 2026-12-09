@@ -12,20 +12,16 @@ Reads tools.json + stacks.json + collections.json + i18n.json + site.json and wr
   sitemap.xml, robots.txt
 Run:  python build_site.py        (SITE_URL env overrides site.json)
 """
-import hashlib
-import html
-import json
 import os
-import re
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
+sys.path.append(os.path.dirname(ROOT))  # repo root, for core/ (after ROOT: the root has its own validate_tools.py)
+from core.html import esc, icon_factory  # noqa: E402
+from core.site import LANGS, BaseSite, home_path, prefix  # noqa: E402
 from validate_tools import PRICES, STAGES, matches, validate  # noqa: E402
 
-LANGS = ["en", "ru", "uk"]
-OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA"}
 GUIDE = "youtube-monetization-rules"
 STAGE_ICON = {"ideas": "bulb", "script": "pen", "voice": "mic", "visuals": "image", "editing": "scissors",
               "publish": "send", "money": "coin"}
@@ -54,26 +50,7 @@ ICONS = {
 }
 
 
-def icon(name, cls="ico"):
-    return ('<svg class="%s" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
-            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>') % (cls, ICONS[name])
-
-
-def esc(s):
-    return html.escape(str(s), quote=True)
-
-
-def load(name):
-    with open(os.path.join(ROOT, name), encoding="utf-8") as f:
-        return json.load(f)
-
-
-def prefix(lang):
-    return "" if lang == "en" else "/" + lang
-
-
-def home_path(lang):
-    return prefix(lang) + "/"
+icon = icon_factory(ICONS)
 
 
 def stage_path(sid, lang):
@@ -105,23 +82,19 @@ def sort_tools(tools):
     return sorted(tools, key=lambda t: (not t.get("featured"), STAGES.index(t["stage"]), t["name"].lower()))
 
 
-def asset_version(path):
-    with open(os.path.join(ROOT, path), "rb") as f:
-        return hashlib.sha1(f.read()).hexdigest()[:10]
+class Site(BaseSite):
+    THEME_COLOR = "#f4f7f6"
+    GENERATED_DIRS = ("stage", "stack", "best", "t", GUIDE, "ru", "uk")
+    DATA_VAR = "CF"
 
-
-class Site:
     def __init__(self):
-        data = load("tools.json")
-        self.all = sort_tools(data["tools"])
+        super().__init__(ROOT)
+        data = self.load("tools.json")
+        self.all = sort_tools([self.money.commercial(t) for t in data["tools"]])
         self.by_id = {t["id"]: t for t in self.all}
         self.updated = data.get("updated", "")
-        self.stacks = load("stacks.json")["stacks"]
-        self.colls = load("collections.json")["collections"]
-        self.i18n = load("i18n.json")
-        self.cfg = load("site.json")
-        self.site_url = os.environ.get("SITE_URL", self.cfg["site_url"]).rstrip("/")
-        self.files = {}
+        self.stacks = self.load("stacks.json")["stacks"]
+        self.colls = self.load("collections.json")["collections"]
 
     def stage_tools(self, sid):
         return [t for t in self.all if t["stage"] == sid]
@@ -133,43 +106,10 @@ class Site:
         return [s for s in self.stacks if any(tid in ids for ids in s["steps"].values())]
 
     # ---------- shared pieces ----------
-    def head(self, lang, title, desc, path, alt_paths, jsonld=None, og_type="website"):
-        T = self.i18n[lang]
-        canon = self.site_url + path
-        alts = "".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, self.site_url, alt_paths[l]) for l in LANGS)
-        alts += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (self.site_url, alt_paths["en"])
-        ld = ""
-        if jsonld:
-            ld = '<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")
-        metrika = ""
-        if self.cfg.get("metrika_id"):
-            mid = esc(self.cfg["metrika_id"])
-            metrika = ('<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};'
-                       'm[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}'
-                       'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})'
-                       '(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=%s","ym");'
-                       'ym(%s,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,'
-                       'url:location.href,accurateTrackBounce:true,trackLinks:true});</script>') % (mid, mid)
-        return (
-            '<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>%s</title>\n<meta name="description" content="%s">\n'
-            '<link rel="canonical" href="%s">\n%s\n'
-            '<meta property="og:type" content="%s"><meta property="og:site_name" content="%s">'
-            '<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
-            '<meta property="og:url" content="%s"><meta property="og:locale" content="%s">'
-            '<meta name="twitter:card" content="summary">\n'
-            '<meta name="theme-color" content="#f4f7f6">\n'
-            '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
-            '<link rel="stylesheet" href="/assets/styles.css?v=%s">\n%s%s\n</head>\n'
-        ) % (lang, esc(title), esc(desc), canon, alts, og_type, esc(T["brand"]), esc(title), esc(desc), canon, OG_LOCALE[lang],
-             asset_version("assets/styles.css"), ld, metrika)
-
     def header(self, lang, alt_paths):
         T = self.i18n[lang]
         h = home_path(lang)
-        langs = "".join('<a class="lang__btn" href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
-            alt_paths[l], l, l, ' aria-current="true"' if l == lang else "", {"en": "EN", "ru": "RU", "uk": "UA"}[l]) for l in LANGS)
+        langs = self.lang_switch(lang, alt_paths)
         return (
             '<a class="skip-link" href="%s#tools">%s</a>\n'
             '<header class="header"><div class="container header__inner">'
@@ -191,9 +131,10 @@ class Site:
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
-                '<p>%s</p><p class="footer__disc">%s</p><p class="footer__meta">%s: %s &middot; &copy; 2026 ContentFactory Hub</p>'
+                '<p>%s</p><p class="footer__disc">%s</p>%s<p class="footer__meta">%s: %s &middot; &copy; 2026 ContentFactory Hub</p>'
                 '</div></footer>\n') % (esc(T["navStages"]), links, esc(T["navStacks"]), links2, esc(T["collsTitle"]), links3,
-                                        esc(T["footer"]), esc(T["disclosure"]), esc(T["updated"]), esc(self.updated))
+                                        esc(T["footer"]), esc(T["disclosure"]), self.affiliate_note(lang, self.all),
+                                        esc(T["updated"]), esc(self.updated))
 
     def badges(self, t, T):
         out = ""
@@ -207,7 +148,7 @@ class Site:
 
     def card(self, t, lang, heading="h3"):
         T = self.i18n[lang]
-        rel = "noopener" if t.get("own") else "noopener nofollow"
+        href, rel = self.money.outbound(t, "noopener" if t.get("own") else "noopener nofollow")
         return (
             '<article class="card%s" data-stage="%s">'
             '<div class="card__top"><a class="chip" href="%s">%s%s</a>%s</div>'
@@ -221,7 +162,7 @@ class Site:
              esc(T["stages"][t["stage"]]["name"]), self.badges(t, T),
              heading, tool_path(t["id"], lang), esc(t["name"]), heading,
              esc(t["desc_" + lang]), esc(price_text(t, lang, T)),
-             esc(t["url"]), rel, esc(T["visit"]), tool_path(t["id"], lang), esc(T["details"]))
+             esc(href), rel, esc(T["visit"]), tool_path(t["id"], lang), esc(T["details"]))
 
     def cards(self, ts, lang):
         """Cards with a 'Catalog leaders' label above the pinned (featured) group."""
@@ -319,7 +260,7 @@ class Site:
 
     def scripts(self, lang):
         return ('<script src="/assets/data-%s.js?v=%s"></script>\n<script src="/assets/app.js?v=%s"></script>\n') % (
-            lang, self.data_versions[lang], asset_version("assets/app.js"))
+            lang, self.data_versions[lang], self.asset_version("assets/app.js"))
 
     def write(self, path, head, body):
         self.files[path.lstrip("/") + "index.html"] = head + body + "</body>\n</html>\n"
@@ -524,8 +465,8 @@ class Site:
         similar = [o for o in self.stage_tools(t["stage"]) if o["id"] != t["id"]][:6]
         stacks = self.stacks_with(t["id"])
         in_colls = [c for c in self.colls if matches(t, c["rule"])]
-        claim = home_path(lang) + "?apply=free&claim=" + t["id"] + "#add"
-        rel = "noopener" if t.get("own") else "noopener nofollow"
+        claim = self.claim_link(lang, t["id"])
+        href, rel = self.money.outbound(t, "noopener" if t.get("own") else "noopener nofollow")
         tg = ""
         if t.get("tg"):
             tg = ' <a class="btn btn--ghost btn--lg" href="%s" target="_blank" rel="noopener">%s%s</a>' % (
@@ -552,18 +493,18 @@ class Site:
             '<aside class="vendor__side"><dl class="facts">'
             '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl>'
             '%s'
-            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a></div></aside>'
+            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a>%s</div></aside>'
             '</article>%s'
             '<section class="section-in"><h2>%s</h2><div class="grid">%s</div></section>'
             '<p class="back"><a class="btn btn--ghost" href="%s#tools">%s</a></p>'
             '</div></main>\n'
         ) % (stage_path(t["stage"], lang), icon(STAGE_ICON[t["stage"]], "ico ico--sm"), esc(S["name"]), self.badges(t, T), esc(t["name"]),
              esc(T["tAbout"]), esc(desc),
-             esc(t["url"]), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), tg, esc(T["tNote"]),
+             esc(href), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), tg, esc(T["tNote"]),
              esc(T["tStage"]), esc(S["name"]), esc(T["tPrice"]), esc(price_text(t, lang, T)),
              esc(T["tApi"]), esc(T["yes"] if t["api"] else T["no"]), esc(T["tOss"]), esc(T["yes"] if t["oss"] else T["no"]),
              self.tip_box(lang, t["stage"]),
-             esc(T["tClaim"]), esc(T["tClaimText"]), claim, esc(T["tUpgrade"]),
+             esc(T["tClaim"]), esc(T["tClaimText"]), claim, esc(T["tUpgrade"]), "" if t.get("own") else self.pay_buttons(t, lang),
              extra, esc(T["tSimilar"]), "".join(self.card(o, lang) for o in similar), home_path(lang), esc(T["back"]))
         body += self.footer(lang)
         self.write(tool_path(t["id"], lang), self.head(lang, title, desc, tool_path(t["id"], lang), alt, jsonld), body)
@@ -582,27 +523,17 @@ class Site:
             "tools": [{"id": t["id"], "name": t["name"], "stage": t["stage"], "price": t["price"],
                        "priceText": price_text(t, lang, T), "api": t["api"], "oss": t["oss"], "own": bool(t.get("own")),
                        "top": bool(t.get("featured")),
-                       "url": t["url"], "desc": t["desc_" + lang]} for t in self.all],
+                       "url": t["url"], "desc": t["desc_" + lang], **self.money.data_fields(t)} for t in self.all],
         }
-        js = "/* generated by build_site.py - do not edit */\nwindow.CF=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
-        with open(os.path.join(ROOT, "assets/data-%s.js" % lang), "w", encoding="utf-8") as f:
-            f.write(js)
-        return hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
+        return self.write_data_js(lang, data)
 
     def sitemap(self):
-        urls = []
         groups = [{l: home_path(l) for l in LANGS}, {l: guide_path(l) for l in LANGS}]
         groups += [{l: stage_path(s, l) for l in LANGS} for s in STAGES]
         groups += [{l: stack_path(s["id"], l) for l in LANGS} for s in self.stacks]
         groups += [{l: coll_path(c["id"], l) for l in LANGS} for c in self.colls]
         groups += [{l: tool_path(t["id"], l) for l in LANGS} for t in self.all]
-        for g in groups:
-            alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, self.site_url, g[l]) for l in LANGS)
-            for l in LANGS:
-                urls.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (self.site_url, g[l], self.updated, alts))
-        self.files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-                                     'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
-        self.files["robots.txt"] = "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % self.site_url
+        super().sitemap(groups, self.updated)
 
     def build(self):
         self.data_versions = {l: self.data_js(l) for l in LANGS}
@@ -618,20 +549,7 @@ class Site:
             for t in self.all:
                 self.tool(t, l)
         self.sitemap()
-        for d in ("stage", "stack", "best", "t", GUIDE, "ru", "uk"):
-            shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
-        if self.cfg.get("metrika_id"):
-            pixel = ('<noscript><div><img src="https://mc.yandex.ru/watch/%s" style="position:absolute; left:-9999px;" alt=""></div></noscript>\n'
-                     % esc(self.cfg["metrika_id"]))
-            for rel in self.files:
-                if rel.endswith(".html"):
-                    self.files[rel] = re.sub(r"(<body[^>]*>\n)", lambda mm: mm.group(1) + pixel, self.files[rel], count=1)
-        for rel, content in self.files.items():
-            path = os.path.join(ROOT, rel)
-            os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(content)
-        return len(self.files)
+        return self.write_files()
 
 
 def main():
@@ -641,8 +559,7 @@ def main():
         sys.exit(1)
     site = Site()
     n = site.build()
-    cyr = re.compile("[\u0400-\u04ff]")
-    bad = [k for k, v in site.files.items() if not k.startswith(("ru/", "uk/")) and k.endswith(".html") and cyr.search(v)]
+    bad = site.cyrillic_en_pages()
     if bad:
         print("Cyrillic found in EN pages:", bad[:5])
         sys.exit(1)
