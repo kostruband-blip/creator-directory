@@ -1,0 +1,129 @@
+name: Search engines (IndexNow, Google, Yandex Webmaster)
+
+# IndexNow (Bing, Yandex, Seznam, Naver; DuckDuckGo and Yahoo use Bing) for every published catalog,
+# plus registration in Google Search Console and Yandex Webmaster when the secrets are set.
+# Guide with links: docs/search-engines.md
+#
+# push to main      -> ping IndexNow with the catalog pages that changed
+# manual run        -> verification files, registration, full IndexNow resubmit
+# every Monday      -> registration sweep (new catalogs, re-checks; idempotent)
+# publish_catalogs  -> starts a manual run after a new catalog goes live
+#
+# Optional secrets: GOOGLE_SA_JSON, GSC_OWNER_EMAIL, YANDEX_WEBMASTER_TOKEN
+# (a missing secret skips that engine), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID for the report.
+on:
+  push:
+    branches: [main]
+    paths: ['*/index.html', '*/**/index.html', '*/sitemap.xml']
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'Only this catalog folder (empty = all; "." = CreatorDirectory root)'
+        required: false
+        default: ''
+      register:
+        description: 'Register in Google Search Console and Yandex Webmaster'
+        type: boolean
+        default: true
+      all:
+        description: 'Send every page of every catalog to IndexNow'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-engines-${{ github.event_name == 'push' && 'ping' || 'register' }}
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the Vercel deploy
+        run: sleep 120
+      - name: Submit changed pages to IndexNow
+        run: python .github/scripts/search_engines.py indexnow --since "${{ github.event.before }}"
+
+  register:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_GOOGLE: ${{ secrets.GOOGLE_SA_JSON != '' }}
+      GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+      GSC_OWNER_EMAIL: ${{ secrets.GSC_OWNER_EMAIL }}
+      YANDEX_WEBMASTER_TOKEN: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
+      FOLDER: ${{ github.event.inputs.folder || '' }}
+      DO_REGISTER: ${{ github.event_name == 'schedule' || github.event.inputs.register == 'true' }}
+      REPORT_FILE: ${{ github.workspace }}/../search-report.txt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Google auth library
+        if: env.HAS_GOOGLE == 'true' && env.DO_REGISTER == 'true'
+        run: pip install -q google-auth requests
+
+      - name: Create IndexNow keys and verification files
+        id: prep
+        run: |
+          if [ "$DO_REGISTER" = "true" ]; then
+            python .github/scripts/search_engines.py prepare --folder "$FOLDER"
+          else
+            python .github/scripts/search_engines.py prepare --keys-only --folder "$FOLDER"
+          fi
+
+      - name: Commit new files
+        if: steps.prep.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet && { echo "Nothing to commit"; exit 0; }
+          git commit -m "chore: search engine keys and verification files"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+
+      - name: Verify sites, add owner and sitemaps
+        if: env.DO_REGISTER == 'true'
+        run: python .github/scripts/search_engines.py register --folder "$FOLDER" --wait 600
+
+      - name: Send every page to IndexNow
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.all == 'true'
+        run: |
+          if [ "${{ steps.prep.outputs.changed }}" = "true" ]; then sleep 90; fi
+          python .github/scripts/search_engines.py indexnow --all --folder "$FOLDER"
+
+      - name: Telegram report
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          BODY="$(cat "$REPORT_FILE" 2>/dev/null)"
+          [ -z "$BODY" ] && [ "$STATUS" = "success" ] && exit 0
+          TEXT="Поисковики ($STATUS):
+          $BODY
+          $RUN_URL"
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${TEXT}" || true

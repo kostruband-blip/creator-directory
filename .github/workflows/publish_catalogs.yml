@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # start search_engines.yml for the new catalog
 
 concurrency:
   group: publish-catalogs
@@ -79,6 +80,12 @@ jobs:
           git commit -m "chore: publish catalogs to Vercel: $PUBLISHED"
           for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1
+
+      - name: Register new catalogs in search engines
+        if: steps.publish.outputs.published != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run search_engines.yml --ref main -f all=true -f register=true || echo "::warning::could not start search_engines.yml"
 
       - name: Telegram notification
         if: always() && steps.publish.outcome != 'skipped'

@@ -33,6 +33,7 @@ Workflow `.github/workflows/publish_catalogs.yml` публикует новые 
 6. Запускает `validate_*.py` и `build_site.py` в папке, коммитит в main → Vercel передеплоит с правильными canonical и sitemap.
 7. Ставит проекту «Ignored Build Step», чтобы он не пересобирался от чужих коммитов.
 8. Шлёт уведомление в Telegram (если заданы `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`).
+9. Запускает `search_engines.yml`: ключ IndexNow, регистрация в Google Search Console и Яндекс.Вебмастере (если заданы секреты), отправка всех страниц в IndexNow. Подробно: [search-engines.md](search-engines.md).
 
 Повторный запуск безопасен: уже опубликованные каталоги пропускаются, проект с той же папкой переиспользуется.
 
