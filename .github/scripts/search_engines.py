@@ -56,10 +56,11 @@ def note(msg: str, warn: bool = False) -> None:
 
 
 class HttpError(Exception):
-    def __init__(self, status: int, body: str):
+    def __init__(self, status: int, body: str, where: str = ""):
         super().__init__("HTTP %s: %s" % (status, body[:300]))
         self.status = status
         self.body = body
+        self.where = where  # "POST /verification" etc., for the report
 
 
 RETRY_5XX = [float(x) for x in os.environ.get("RETRY_5XX", "5,20").split(",") if x]
@@ -81,7 +82,8 @@ def http(method: str, url: str, body=None, headers: dict | None = None, timeout:
                 status = resp.status
             break
         except urllib.error.HTTPError as exc:
-            err = HttpError(exc.code, exc.read().decode("utf-8", "replace"))
+            tail = "/".join(urlparse(url).path.rstrip("/").split("/")[-1:])
+            err = HttpError(exc.code, exc.read().decode("utf-8", "replace"), "%s …/%s" % (method, tail))
             if exc.code >= 500 and attempt < len(RETRY_5XX):
                 print("  %s %s -> HTTP %s, retry in %ss" % (method, url.split("?")[0], exc.code, RETRY_5XX[attempt]), flush=True)
                 time.sleep(RETRY_5XX[attempt])
@@ -398,15 +400,24 @@ class Yandex:
                 note("%s: Яндекс — файл %s ещё не на сайте, проверка будет при следующем запуске" % (site["name"], name), warn=True)
                 return
             if v.get("verification_state") != "IN_PROGRESS":
-                self.call("POST", self.path(hid, "/verification?verification_type=HTML_FILE"))
-            state = "IN_PROGRESS"
+                try:
+                    self.call("POST", self.path(hid, "/verification?verification_type=HTML_FILE"))
+                except HttpError as exc:
+                    if exc.status < 500:
+                        raise
+                    # the check may still run on Yandex's side after a gateway timeout: look at the state below
+                    print("  verification request: HTTP %s, checking the state anyway" % exc.status, flush=True)
+            v = {}
             for _ in range(12):
-                state = self.verification(hid).get("verification_state")
-                if state != "IN_PROGRESS":
+                v = self.verification(hid)
+                if v.get("verification_state") not in ("IN_PROGRESS", "NONE"):
                     break
                 time.sleep(min(POLL, 10))
+            state = v.get("verification_state")
             if state != "VERIFIED":
-                note("%s: Яндекс — проверка прав: %s, повторю при следующем запуске" % (site["name"], state), warn=True)
+                fail = v.get("fail_info") or {}
+                why = " (%s: %s)" % (fail.get("reason", ""), fail.get("message", "")) if fail else ""
+                note("%s: Яндекс — проверка прав: %s%s, повторю при следующем запуске" % (site["name"], state, why), warn=True)
                 return
             note("%s: Яндекс — права подтверждены" % site["name"])
         sitemap = site["url"] + "/sitemap.xml"
@@ -456,7 +467,7 @@ def explain(engine: str, exc: Exception) -> str:
             return "токен недействителен или истёк — получите новый (docs/search-engines.md)"
         if exc.status == 403:
             return "нет доступа (HTTP 403): проверьте, что API включены и у токена есть нужные права — %s" % exc.body[:160]
-        return "HTTP %s: %s" % (exc.status, exc.body[:200] or "(пустой ответ; сервис временно недоступен, повторю при следующем запуске)")
+        return "HTTP %s на %s: %s" % (exc.status, exc.where, exc.body[:200] or "(пустой ответ; сервис временно недоступен, повторю при следующем запуске)")
     return str(exc)[:200]
 
 
