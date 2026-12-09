@@ -22,9 +22,11 @@ next run deploys it as soon as the limit has room.
 
 Daily limit (Hobby: 100 deployments per 24 hours for the whole account, every project and repository together):
 before deploying, the script lists every deployment the account created in the last 24 hours and reports how many
-slots are used, which projects used them and when the next slot frees up. While the limit is full it does not ask
-Vercel to deploy at all (a refused request must never be able to extend the block), and after the first refusal in
-a run it stops trying the other projects too. If the list cannot be read, it falls back to simply trying.
+are used, which projects and sources (git = Git integration of any repository, previews and cancelled builds
+included) used them and when the next slot frees up by that count. It still tries to deploy: Vercel's own counting
+for API deployments does not always match the list (observed: Git deployments keep going through while API ones are
+refused), and a refused request creates no deployment, so trying costs nothing. The limit is per account, so after
+the first refusal in a run the other projects are deferred without another request.
 
 Environment:
   VERCEL_TOKEN          required
@@ -300,16 +302,15 @@ def main():
 
     started, report, failed, deferred, failed_before = {}, [], [], [], []
     limit = int(os.environ.get("DAILY_LIMIT", "") or 100)
-    budget, free_at, counted_free = None, None, None  # None = unknown (the list could not be read)
+    blocked, free_at, counted_free = False, None, None  # counted_free None = the list could not be read
     limit_line = ""
     now_ms = int(time.time() * 1000)
     try:
-        used, budget, free_at, by_project, by_source = quota(recent_deployments(v, now_ms), limit)
-        counted_free = budget
+        used, counted_free, free_at, by_project, by_source = quota(recent_deployments(v, now_ms), limit)
         line = "лимит Vercel: за 24 ч создано %d из %d деплоев аккаунта" % (used, limit)
         if used:
             line += " (по проектам: %s; источники: %s)" % (top(by_project), top(by_source))
-        line += "; свободно %d" % budget if budget else "; лимит занят, место освободится %s" % fmt_time(free_at)
+        line += "; свободно %d" % counted_free if counted_free else "; по подсчёту лимит занят, место освободится %s" % fmt_time(free_at)
         log(line)
         limit_line = line
     except ApiError as e:
@@ -350,17 +351,16 @@ def main():
                     failed_before.append(name)
                 continue
         log("  deploy: " + reason)
-        if budget is not None and budget <= 0:
-            when = " — место освободится %s" % fmt_time(free_at) if free_at else ""
-            msg = "отложен — дневной лимит Vercel занят%s; в Vercel не обращался, повторю при следующем запуске" % when
+        if blocked:
+            when = " — по подсчёту место освободится %s" % fmt_time(free_at) if free_at else ""
+            msg = ("отложен — Vercel уже отказал в этом запуске (лимит на весь аккаунт)%s; повторно не обращался, "
+                   "повторю при следующем запуске" % when)
             log("  ::warning::%s: %s" % (name, msg))
             deferred.append(name)
             report.append("%s: %s" % (name, msg))
             continue
         if dry:
             report.append("%s: будет задеплоен — %s" % (name, reason))
-            if budget is not None:
-                budget -= 1
             continue
         try:
             clear_ignore_step(v, project)
@@ -374,14 +374,12 @@ def main():
                     note = (" (по подсчёту было свободно %d из %d — значит, Vercel считает лимит иначе, "
                             "например учитывает отклонённые попытки)" % (counted_free, limit))
                 report.append("%s: отложен — лимит Vercel%s, повторю при следующем запуске" % (name, note))
-                budget, free_at = 0, None  # the limit is per account: do not knock again in this run
+                blocked = True  # the limit is per account: do not knock again in this run
                 continue
             log("::error::%s: Vercel API error: %s" % (name, e))
             failed.append(name)
             report.append("%s: ошибка API — %s" % (name, str(e)[:200]))
             continue
-        if budget is not None:
-            budget -= 1
         dep_id = dep.get("id") or dep.get("uid")
         log("  started deployment %s" % dep_id)
         started[name] = dep_id

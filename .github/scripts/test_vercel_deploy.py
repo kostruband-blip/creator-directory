@@ -224,13 +224,13 @@ def main():
         assert "not in the history" in r.stdout and "no READY production deployment" in r.stdout, r.stdout
 
         # 6. the daily limit refuses the first project -> deferred, exit 0, and no more requests in this run
-        #    (the limit is per account); the refusal is reported as a mismatch with the counted free slots
+        #    (the limit is per account); a refusal while the count shows free slots is reported as a mismatch
         reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head}, limited={"creator-directory"})
         r = run(env)
         assert r.returncode == 0, r.stdout + r.stderr
         assert STATE["deploys"] == [] and STATE["attempts"] == ["creator-directory"], STATE["attempts"]
         assert "creator-directory: отложен — лимит Vercel (по подсчёту было свободно 100 из 100" in r.stdout, r.stdout
-        assert "talenook: отложен — дневной лимит Vercel занят; в Vercel не обращался" in r.stdout, r.stdout
+        assert "talenook: отложен — Vercel уже отказал в этом запуске" in r.stdout, r.stdout
 
         # 6b. HEAD already failed to build for talenook / is building for wedwonders -> no automatic retry
         reset({"prj_root": head, "prj_kids": c1, "prj_wed": "f" * 40})
@@ -247,31 +247,30 @@ def main():
         assert r.returncode == 0 and STATE["deploys"] == [] and STATE["patched"] == [], r.stdout
         assert "creator-directory: будет задеплоен" in r.stdout and "talenook: будет задеплоен" in r.stdout, r.stdout
 
-        # 9. the limit is full (150 deployments in 24 h over 2 pages, plus older ones outside the window):
-        #    nothing is requested from Vercel, the report says who used the slots and when one frees up
-        reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head})
+        # 9. the count is over the limit (150 in 24 h over 2 pages, older ones outside the window ignored):
+        #    the report says who used the slots and when one frees up; one probe request, refused -> the rest wait
+        reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head}, limited={"creator-directory", "talenook"})
         STATE["recent"] = (fake_recent(120) + fake_recent(30, "creator-directory", "api-trigger-git-deploy", 300)
                            + fake_recent(5, "old", start_min=-120))
         r = run(env)
         assert r.returncode == 0, r.stdout + r.stderr
-        assert STATE["attempts"] == [] and STATE["list_calls"] >= 2, (STATE["attempts"], STATE["list_calls"])
+        assert STATE["attempts"] == ["creator-directory"] and STATE["list_calls"] >= 2, (STATE["attempts"], STATE["list_calls"])
         assert "за 24 ч создано 150 из 100" in r.stdout, r.stdout
-        assert "по проектам: lunnye-skazki 120, creator-directory 30" in r.stdout, r.stdout
+        assert "по проектам: lunnye-skazki 120, creator-directory 30;" in r.stdout, r.stdout
         assert "источники: git 120, api-trigger-git-deploy 30" in r.stdout, r.stdout
-        assert "лимит занят, место освободится" in r.stdout and " UTC" in r.stdout, r.stdout
-        assert "creator-directory: отложен — дневной лимит Vercel занят — место освободится" in r.stdout, r.stdout
-        assert "talenook: отложен" in r.stdout and "old" not in r.stdout.split("по проектам:")[1].split(";")[0], r.stdout
+        assert "по подсчёту лимит занят, место освободится" in r.stdout and " UTC" in r.stdout, r.stdout
+        assert "creator-directory: отложен — лимит Vercel, повторю" in r.stdout, r.stdout  # no mismatch note
+        assert "talenook: отложен — Vercel уже отказал в этом запуске (лимит на весь аккаунт) — по подсчёту место" in r.stdout
         # the slot that frees first: with 150 used, the 51st oldest must leave the window
-        dep = vercel_deploy.quota(STATE["recent"][:150], 100)
-        assert dep[0] == 150 and dep[1] == 0 and dep[2] == sorted(d["created"] for d in STATE["recent"][:150])[50] + 86400000
+        q = vercel_deploy.quota(STATE["recent"][:150], 100)
+        assert q[0] == 150 and q[1] == 0 and q[2] == sorted(d["created"] for d in STATE["recent"][:150])[50] + 86400000
 
-        # 10. one slot left, two projects to deploy -> the first goes out, the second waits without a request
+        # 10. the count says full but Vercel accepts (its API counting differs) -> deployed anyway
         reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head})
-        STATE["recent"] = fake_recent(99)
+        STATE["recent"] = fake_recent(100)
         r = run(env)
         assert r.returncode == 0, r.stdout + r.stderr
-        assert STATE["attempts"] == ["creator-directory"] and STATE["deploys"] == [("creator-directory", head)], r.stdout
-        assert "свободно 1" in r.stdout and "talenook: отложен — дневной лимит Vercel занят" in r.stdout, r.stdout
+        assert sorted(STATE["deploys"]) == [("creator-directory", head), ("talenook", head)], r.stdout
 
         # 11. the list cannot be read -> warning, deploys go on as before
         reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head})
@@ -280,13 +279,6 @@ def main():
         assert r.returncode == 0, r.stdout + r.stderr
         assert sorted(STATE["attempts"]) == ["creator-directory", "talenook"], STATE["attempts"]
         assert "не удалось посчитать деплои за 24 ч (HTTP 500)" in r.stdout, r.stdout
-
-        # 12. dry run with the limit full: reports the wait, deploys nothing
-        reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head})
-        STATE["recent"] = fake_recent(100)
-        r = run(env, DRY_RUN="1")
-        assert r.returncode == 0 and STATE["attempts"] == [], r.stdout
-        assert "creator-directory: отложен — дневной лимит Vercel занят" in r.stdout, r.stdout
 
         # 8. no token -> clear error
         r = run(env, VERCEL_TOKEN="")
