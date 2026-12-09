@@ -7,6 +7,7 @@ on:
       - '.github/scripts/**'
       - '.github/workflows/publish_catalogs*.yml'
       - '.github/workflows/search_engines.yml'
+      - '.github/workflows/vercel_deploy.yml'
 
 permissions:
   contents: read
@@ -21,3 +22,4 @@ jobs:
           python-version: '3.12'
       - run: python .github/scripts/test_vercel_catalog.py
       - run: python .github/scripts/test_search_engines.py
+      - run: python .github/scripts/test_vercel_deploy.py

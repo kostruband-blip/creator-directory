@@ -101,7 +101,9 @@
   /* ---------- listing application ---------- */
   var dlg = $("#applyDlg");
   function openApply(plan, claimId) {
-    if (plan) $("#fPlan").value = plan;
+    var sel = $("#fPlan");
+    if (plan && sel.querySelector('option[value="' + plan + '"]')) sel.value = plan;
+    else sel.selectedIndex = 0;
     $("#fClaim").value = claimId || "";
     if (claimId) {
       var t = TN.tales.filter(function (x) { return x.id === claimId; })[0];

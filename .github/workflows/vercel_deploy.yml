@@ -1,0 +1,77 @@
+name: Deploy changed sites to Vercel
+
+# Vercel's own Git deployments are off ("git": {"deploymentEnabled": false} in every vercel.json): a push used to
+# start a deployment in ALL projects, and on Hobby every one of them counts toward 100 deployments per day.
+# This workflow deploys only the projects whose published files changed since their live deployment
+# (see .github/scripts/vercel_deploy.py). It is safe to run any time: nothing changed -> nothing deployed.
+#
+# Triggers:
+#   * push to main (merged PRs, manual edits);
+#   * after the workflows that commit to main with the bot token (their pushes do not start workflows);
+#   * every 2 hours as a safety net: a deployment refused by the daily limit is retried automatically;
+#   * manually: Actions -> Deploy changed sites to Vercel -> Run workflow.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows:
+      - Auto-expand directory
+      - Rebuild site after manual edit
+      - Publish new catalogs to Vercel
+      - Search engines (IndexNow, Google, Yandex Webmaster)
+    types: [completed]
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Deploy even without changes: project or folder names separated by commas, or "all"'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Only show what would be deployed'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0   # the live commit of each project can be far back in the history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Deploy projects with changed files
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
+          ROOT_PROJECT: ${{ vars.VERCEL_ROOT_PROJECT || 'creator-directory' }}
+          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+          FORCE: ${{ github.event.inputs.force || '' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python .github/scripts/vercel_deploy.py
+
+      - name: Telegram notification on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=Деплой на Vercel не удался: ${RUN_URL}" || true

@@ -1,36 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
-    "deploymentEnabled": {
-      "arena/**": false
-    }
-  },
-  "functions": {
-    "api/crypto_submit.py": {
-      "maxDuration": 20,
-      "memory": 128,
-      "includeFiles": "api/_cryptopay.py"
-    },
-    "api/crypto_status.py": {
-      "maxDuration": 20,
-      "memory": 128,
-      "includeFiles": "api/_cryptopay.py"
-    },
-    "api/crypto_webhook.py": {
-      "maxDuration": 20,
-      "memory": 128,
-      "includeFiles": "api/_cryptopay.py"
-    }
+    "deploymentEnabled": false
   },
   "rewrites": [
-    {
-      "source": "/api/crypto-submit",
-      "destination": "/api/crypto_submit"
-    },
-    {
-      "source": "/api/crypto-status",
-      "destination": "/api/crypto_status"
-    },
     {
       "source": "/ru",
       "destination": "/index.html"

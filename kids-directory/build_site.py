@@ -280,7 +280,7 @@ class Site:
                 " tier--pop" if pop else "", '<span class="tier__pop">%s</span>' % esc(T["popular"]) if pop else "",
                 esc(p["name"]), esc(p["price"]),
                 "".join("<li>%s%s</li>" % (icon("check", "ico ico--sm"), esc(f)) for f in p["features"]),
-                "btn--primary" if pop else "btn--ghost", p["id"], esc(T["apply"]))
+                "btn--primary" if pop or len(T["plans"]) == 1 else "btn--ghost", p["id"], esc(T["apply"]))
         faq = "".join('<details class="faq__item"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in T["faq"])
         jsonld = [
             {"@context": "https://schema.org", "@type": "WebSite", "name": "TaleNook", "url": self.site_url + home_path(lang),
@@ -313,7 +313,7 @@ class Site:
             '<div class="empty" id="empty" hidden><p>%s</p><button type="button" class="btn btn--ghost" id="resetBtn">%s</button></div>'
             '</div></section>'
             '<section id="add" class="section"><div class="container">'
-            '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="tiers">%s</div>'
+            '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="tiers%s">%s</div>'
             '<p class="paynote">%s</p></div></section>'
             '<section id="faq" class="section section--alt"><div class="container container--narrow">'
             '<h2 class="section__title">%s</h2><div class="faq">%s</div></div></section>'
@@ -326,7 +326,7 @@ class Site:
              esc(T["noAds"]), esc(T["offline"]),
              esc(T["found"].replace("{n}", str(n)).replace("{total}", str(n))), cards,
              esc(T["empty"]), esc(T["reset"]),
-             esc(T["addTitle"]), esc(T["addSub"]), plans, esc(T["payNote"]),
+             esc(T["addTitle"]), esc(T["addSub"]), " tiers--single" if len(T["plans"]) == 1 else "", plans, esc(T["payNote"]),
              esc(T["faqTitle"]), faq)
         body += self.apply_dialog(lang) + self.footer(lang)
         body += ('<script src="/assets/data-%s.js?v=%s"></script>\n<script src="/assets/app.js?v=%s"></script>\n</body>\n</html>\n') % (
@@ -377,7 +377,7 @@ class Site:
         others.sort(key=lambda o: (-len(langs & set(o["langs"])), o["type"] != t["type"]))
         similar = "".join(self.card(o, lang) for o in others[:6])
         in_colls = [c for c in self.colls if matches(t, c["rule"])]
-        claim = home_path(lang) + "?apply=top&claim=" + t["id"] + "#add"
+        claim = home_path(lang) + "?apply=free&claim=" + t["id"] + "#add"
         ads = {True: T["adsYes"], False: T["adsNo"], None: T["adsUnknown"]}[t["ads"]]
         orig = ""
         if lang == "en" and t["name"] != t["name_en"]:
