@@ -53,7 +53,8 @@ ITEM_OPTIONAL = {"name_ru", "name_uk", "featured", "plan", "own", "added_at"} | 
 RESERVED_PATHS = {"assets", "best", "ru", "uk", "api"}
 REQUIRED_TEXTS = ["brand", "title", "metaDesc", "heroTitle", "heroSub", "footer"]
 SITE_KEYS = {"engine", "site_url", "vercel_project", "vercel_names", "metrika_id", "contact_email", "github_issues",
-             "issue_label", "logo_icon", "items", "fields", "collections", "theme", "monetization", "schema_type", "title"}
+             "issue_label", "logo_icon", "items", "fields", "collections", "theme", "monetization", "schema_type", "title",
+             "noindex", "factory"}
 PLAN_RANK = {"top": 0, "fast": 1, "free": 2}
 icon = icon_factory(ICONS)
 
@@ -133,6 +134,10 @@ def validate(root):
         errors.append("site.json: unknown keys %s" % sorted(extra))
     if not str(cfg.get("site_url", "")).startswith("https://"):
         errors.append("site.json: site_url must start with https://")
+    if not isinstance(cfg.get("noindex", False), bool):
+        errors.append("site.json: noindex must be true/false")
+    if not isinstance(cfg.get("factory", {}), dict):
+        errors.append("site.json: factory must be an object (written by core/factory.py)")
     if cfg.get("logo_icon", "star") not in ICONS:
         errors.append("site.json: logo_icon must be one of %s" % sorted(ICONS))
     if not ID.match(str(it["path"])) or it["path"] in RESERVED_PATHS:
@@ -347,6 +352,11 @@ class CatalogSite(BaseSite):
         self.all = sorted((self.money.commercial(x) for x in data["items"]), key=lambda x: (
             self.money.plan(x) != "top", not x.get("featured"), PLAN_RANK.get(self.money.plan(x), 2), x["name"].lower()))
         self.folder = os.path.basename(os.path.normpath(root))
+
+    def head(self, *args, **kw):
+        """site.json "noindex": true (day-60 review, core/review.py) -> every page asks search engines not to index it."""
+        kw["noindex"] = kw.get("noindex") or self.cfg.get("noindex") is True
+        return super().head(*args, **kw)
 
     def load_core(self, rel):
         return load_json(os.path.join(CORE, rel))

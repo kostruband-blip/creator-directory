@@ -16,7 +16,8 @@ CreatorDirectory (корень репозитория) пока живёт на 
 | `core/assets/`, `core/defaults/i18n.json`, `core/icons.py` | общие `app.js`/`styles.css`, тексты интерфейса EN/RU/UK и набор иконок для каталогов без кода |
 | `core/example/` | образец каталога без кода (3 файла), основа для `python3 core/catalog.py --new <папка>` |
 | `core/importer.py` | импорт позиций из CSV/TSV (Google Sheets, Excel) в каталог без кода — шаг 6, см. [catalog-config.md](catalog-config.md#импорт-из-таблицы-google-sheets--excel--csv) |
-| `core/test_catalog.py`, `core/test_catalog_js.js`, `core/test_importer.py` | тесты общего сборщика и `app.js` (jsdom) |
+| `core/factory.py`, `core/gemini.py`, `core/review.py`, `core/factory/` | фабрика каталогов (шаг 7): Gemini пишет черновик каталога, оценка на 60/90 день по Search Console, см. [catalog-factory.md](catalog-factory.md) |
+| `core/test_catalog.py`, `core/test_catalog_js.js`, `core/test_importer.py`, `core/test_factory.py` | тесты общего сборщика и `app.js` (jsdom) |
 | `monetization/` | данные монетизации, которые пишут боты (пока папки нет — монетизация выключена) |
 
 Каждый `build_site.py` теперь содержит только своё: вёрстку страниц, фильтры, JSON-LD своего типа. Общие куски берутся из ядра:
@@ -176,5 +177,5 @@ Webhook-функцию в репозиторий не кладём, пока н�
 4. ~~Тема и монетизация в `site.json`: цвета, `app.js` с партнёрскими ссылками, тарифы, кнопки оплаты, цены своих продуктов, AdSense, раскрытие~~ ✓
 5. ~~Поля и фильтры из конфигурации: новый каталог = папка без кода~~ ✓ — `core/catalog.py`, описание в [catalog-config.md](catalog-config.md)
 6. ~~Импорт CSV + общий валидатор (никогда не менять существующие id/slug, дубли по домену, `--dry-run`)~~ ✓ — `core/importer.py`, workflow «Import items», «URL guard»
-7. Workflow «Новый каталог» (Gemini → конфиг + реальные позиции → проверка ссылок → PR) и еженедельное пополнение.
+7. ~~Workflow «Новый каталог» (Gemini → конфиг + реальные позиции → проверка ссылок → PR) и оценка на 60/90 день~~ ✓ — `core/factory.py`, `core/gemini.py`, `core/review.py`, workflows «New catalog» и «Catalog review», см. [catalog-factory.md](catalog-factory.md)
 8. Перенос CreatorDirectory на ядро с сохранением адресов.

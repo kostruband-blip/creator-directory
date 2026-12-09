@@ -1,0 +1,152 @@
+name: New catalog
+
+# Catalog factory (step 7): Gemini drafts a complete config-driven catalog, every link is opened and checked,
+# the catalog validator runs, and a pull request is opened. Nothing is published until a person merges it
+# (plan: 1-2 catalogs per week); then "Publish new catalogs to Vercel" publishes it and registers it in Google / Yandex.
+#   every day       -> next topic from core/factory/topics.txt, else a topic suggested by Gemini (score 3/5+);
+#                      skipped while "max_open_prs" factory pull requests wait for review (core/factory/config.json)
+#   manual run      -> your topic; "force" ignores a low score / overlap; "dry_run" only shows the report
+# Secrets: GEMINI_API_KEY (+ _2, _3 from other Google projects: rings of 10+ cells), optional TELEGRAM_*.
+# Guide: docs/catalog-factory.md
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Topic in English, e.g. "Animal shelters and pet adoption platforms" (empty = next from the list)'
+        required: false
+        default: ''
+      folder:
+        description: 'Folder / address, e.g. pet-adoption (empty = chosen automatically)'
+        required: false
+        default: ''
+      force:
+        description: 'Create even with a low topic score or an overlap'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Only show the report, open no pull request'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: new-catalog
+  cancel-in-progress: false
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gemini ring state (model list, pauses)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/gemini-ring.json
+          key: gemini-ring-${{ github.run_id }}
+          restore-keys: gemini-ring-
+
+      - name: Pull requests waiting for review, topics already tried
+        id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          gh pr list --state all --limit 300 --json title,state \
+            --jq '.[] | select(.title | startswith("New catalog:")) | [.state, .title] | @tsv' > "$RUNNER_TEMP/prs.tsv" || true
+          # "New catalog: Brand (folder) - topic" -> folder and topic are both "already tried"
+          sed -E 's/^[A-Z]+\tNew catalog: //' "$RUNNER_TEMP/prs.tsv" | sed -E 's/^[^(]*\(([a-z0-9-]+)\)( - )?/\1\n/' > "$RUNNER_TEMP/exclude.txt"
+          OPEN=$(grep -c '^OPEN' "$RUNNER_TEMP/prs.tsv" || true)
+          MAX=$(python -c "import json;print(json.load(open('core/factory/config.json'))['max_open_prs'])")
+          echo "Open factory pull requests: $OPEN (max $MAX)"
+          if [ "$EVENT" = "schedule" ] && [ "$OPEN" -ge "$MAX" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipped: $OPEN catalogs are waiting for review (max $MAX). Merge or close some of them." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Generate the catalog
+        id: gen
+        if: steps.queue.outputs.skip != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          TOPIC: ${{ github.event.inputs.topic }}
+          FOLDER: ${{ github.event.inputs.folder }}
+          FORCE: ${{ github.event.inputs.force }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=""
+          [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
+          [ "$DRY_RUN" = "true" ] && ARGS="$ARGS --dry-run"
+          python core/factory.py new --topic "$TOPIC" --folder "$FOLDER" \
+            --exclude-file "$RUNNER_TEMP/exclude.txt" --report "$RUNNER_TEMP/report.md" $ARGS
+
+      - name: Open the pull request
+        id: pr
+        if: steps.gen.outputs.created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FOLDER: ${{ steps.gen.outputs.folder }}
+          BRAND: ${{ steps.gen.outputs.brand }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TOPIC=$(python -c "import json;print(json.load(open('$FOLDER/site.json'))['factory']['topic'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BR="factory/$FOLDER-${{ github.run_number }}"
+          git checkout -q -b "$BR"
+          git add -A "$FOLDER"
+          git commit -qm "New catalog: $BRAND ($FOLDER)"
+          git push -q origin "$BR"
+          {
+            cat "$RUNNER_TEMP/report.md"
+            echo
+            echo "### Перед слиянием (5 минут)"
+            echo "1. Откройте 5 случайных ссылок из \`$FOLDER/items.json\`: это настоящие сайты по теме?"
+            echo "2. Прочитайте 3 описания на RU и UK: правда, без рекламы, нормальный язык?"
+            echo "3. Тема не повторяет уже опубликованный каталог?"
+            echo "4. Слить = опубликовать: «Publish new catalogs to Vercel» создаст сайт и зарегистрирует его в Google/Яндекс."
+            echo "   План — 1-2 каталога в неделю. Не подходит — закройте PR: тема больше не будет предложена."
+            echo
+            echo "Запуск: $RUN_URL"
+          } > "$RUNNER_TEMP/body.md"
+          if gh pr create --base main --head "$BR" --title "New catalog: $BRAND ($FOLDER) - $TOPIC" --body-file "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/pr.txt"; then
+            echo "url=$(tail -1 "$RUNNER_TEMP/pr.txt")" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not open the pull request (Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull requests). Branch $BR is pushed: open the PR by hand."
+          fi
+
+      - name: Telegram
+        if: always() && steps.queue.outputs.skip != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CREATED: ${{ steps.gen.outputs.created }}
+          BRAND: ${{ steps.gen.outputs.brand }}
+          SCORE: ${{ steps.gen.outputs.score }}
+          ITEMS: ${{ steps.gen.outputs.items }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          if [ "$CREATED" = "true" ]; then
+            TEXT="Новый каталог на проверку: $BRAND (оценка темы $SCORE/5, позиций $ITEMS)
+          ${PR_URL:-$RUN_URL}"
+          else
+            TEXT="Новый каталог не создан ($STATUS): $(grep -m1 'Reason' "$RUNNER_TEMP/report.md" 2>/dev/null | sed 's/\*//g')
+          $RUN_URL"
+          fi
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${TEXT}" || true
