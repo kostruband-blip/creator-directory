@@ -347,7 +347,7 @@ class Site:
                 " tier--pop" if pop else "", '<span class="tier__pop">%s</span>' % esc(T["popular"]) if pop else "",
                 esc(p["name"]), esc(p["price"]),
                 "".join("<li>%s%s</li>" % (icon("check", "ico ico--sm"), esc(f)) for f in p["features"]),
-                "btn--primary" if pop else "btn--ghost", p["id"], esc(T["apply"]))
+                "btn--primary" if pop or len(T["plans"]) == 1 else "btn--ghost", p["id"], esc(T["apply"]))
         faq = "".join('<details class="faq__item"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in T["faq"])
         G = T["guide"]
         colls = "".join(self.coll_tile(c, lang) for c in self.colls) + self.guide_tile(lang)
@@ -385,7 +385,7 @@ class Site:
             '<div class="colls colls--mini colls--after">%s</div>'
             '</div></section>'
             '<section id="add" class="section section--alt"><div class="container">'
-            '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="tiers">%s</div>'
+            '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="tiers%s">%s</div>'
             '<p class="paynote">%s</p></div></section>'
             '<section id="faq" class="section"><div class="container container--narrow">'
             '<h2 class="section__title">%s</h2><div class="faq">%s</div></div></section>'
@@ -399,7 +399,7 @@ class Site:
              esc(T["filterPrice"]), p_opts, esc(T["apiOnly"]), esc(T["ossOnly"]),
              esc(T["found"].replace("{n}", str(n)).replace("{total}", str(n))), cards,
              esc(T["empty"]), esc(T["reset"]), colls,
-             esc(T["addTitle"]), esc(T["addSub"]), plans, esc(T["payNote"]),
+             esc(T["addTitle"]), esc(T["addSub"]), " tiers--single" if len(T["plans"]) == 1 else "", plans, esc(T["payNote"]),
              esc(T["faqTitle"]), faq)
         body += self.apply_dialog(lang) + self.footer(lang) + self.scripts(lang)
         self.write(home_path(lang), self.head(lang, T["title"], T["metaDesc"].replace("{n}", str(n)), home_path(lang), alt, jsonld), body)
@@ -524,7 +524,7 @@ class Site:
         similar = [o for o in self.stage_tools(t["stage"]) if o["id"] != t["id"]][:6]
         stacks = self.stacks_with(t["id"])
         in_colls = [c for c in self.colls if matches(t, c["rule"])]
-        claim = home_path(lang) + "?apply=top&claim=" + t["id"] + "#add"
+        claim = home_path(lang) + "?apply=free&claim=" + t["id"] + "#add"
         rel = "noopener" if t.get("own") else "noopener nofollow"
         tg = ""
         if t.get("tg"):

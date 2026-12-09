@@ -6,7 +6,7 @@
 - 🌐 3 языка: **EN** (по умолчанию, без кириллицы) · **RU** · **UA** — переключатель в шапке, URL `/`, `/ru`, `/uk`
 - 🔎 Живой поиск по названию, описанию и тегам, фильтры по 6 категориям и модели оплаты, состояние в URL (`?cat=shorts&price=free&q=...`)
 - 🥇 Закреплённые карточки (`featured: true`) с золотой рамкой; KoShorts AI Studio (`pinned: true`) всегда №1 при любом фильтре категории и цены
-- 💰 Блок монетизации: Free / Fast-Track $19 / Top-3 $49 → заявка в [@remtex_shorts_ai_bot](https://t.me/remtex_shorts_ai_bot)
+- 💰 Платное размещение **на паузе**, пока сайты на Vercel Hobby: сейчас только бесплатная заявка в [@remtex_shorts_ai_bot](https://t.me/remtex_shorts_ai_bot). Что снято и как вернуть — [`docs/monetization-paused.md`](docs/monetization-paused.md)
 - 📈 SEO: пререндер карточек в HTML, JSON-LD (`ItemList` + `SoftwareApplication`), hreflang, `sitemap.xml`, `robots.txt`, OG-картинка
 - 📄 Отдельная страница на каждый сервис × 3 языка: `/tools/<id>/`, `/tools/<id>/ru/`, `/tools/<id>/uk/` — «цены, возможности и альтернативы», KoShorts первым в альтернативах
 - 🎯 Метки для бота: тарифы `?start=submit_free` / `submit_fast19` / `submit_top49`, промо-блок на странице сервиса `?start=cd_<id>`
@@ -100,6 +100,8 @@
 Локально: `python outreach.py prepare --ids klap,munch --dry-run` — только показать сообщения; `python outreach.py badges --dry-run`.
 
 Кнопка **«Это мой сервис»** на страницах сервисов ведёт в бот с параметром `claim_<id>`. Как обработать его в боте — тексты и готовый код в [`docs/BOT_CLAIM.md`](docs/BOT_CLAIM.md).
+
+> На сайте платные тарифы сейчас скрыты — см. [`docs/monetization-paused.md`](docs/monetization-paused.md). Тексты ниже нужны боту и пригодятся после возврата.
 
 Платные тарифы (`submit_fast19`, `submit_top49`) с оплатой картой через Payoneer, USDT и Telegram Stars — тексты ответов EN/RU и готовый код в [`docs/BOT_PAYMENTS.md`](docs/BOT_PAYMENTS.md).
 

@@ -178,6 +178,7 @@ a:hover { color: #c7c9ff; }
 .section-title { font-size: clamp(1.4rem, 3.5vw, 2rem); margin: 0 0 8px; text-align: center; }
 .section-sub { color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 28px; }
 .tiers { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: stretch; }
+.tiers--single { max-width: 420px; margin: 0 auto; }
 .tiers__pay { color: var(--muted); text-align: center; font-size: .95rem; margin: 20px auto 0; max-width: 680px; }
 .tier {
   position: relative; display: flex; flex-direction: column; gap: 10px;
