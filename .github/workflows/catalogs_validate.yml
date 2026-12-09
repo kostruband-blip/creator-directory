@@ -1,0 +1,38 @@
+name: Validate config-driven catalogs
+
+# Every top-level folder whose site.json has "engine": "core" (a catalog without code, see docs/catalog-config.md):
+# validate site.json / items.json / i18n.json, rebuild with core/catalog.py and require the committed pages to match.
+on:
+  pull_request:
+    paths:
+      - '*/site.json'
+      - '*/items.json'
+      - '*/i18n.json'
+      - 'core/**'
+      - '.github/workflows/catalogs_validate.yml'
+  push:
+    branches: [main]
+    paths:
+      - '*/site.json'
+      - '*/items.json'
+      - '*/i18n.json'
+      - 'core/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and build
+        run: python core/catalog.py --all
+      - name: Committed pages are up to date
+        run: |
+          git add -N .
+          git diff --exit-code -- . ':!**/__pycache__/**' || {
+            echo "Run 'python3 core/catalog.py --all' and commit the result"; exit 1; }

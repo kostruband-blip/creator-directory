@@ -95,6 +95,20 @@ def main():
         grid = home[home.index('id="grid"'):]
         check("card--top" not in grid[:grid.index("</article>")] or "big-mirror-balls" not in grid[:grid.index("</article>")],
               "wedding rebuilt without the paid card")
+        # config-driven catalog (no build_site.py): rebuilt with core/catalog.py
+        demo = os.path.join(tmp, "demo-catalog")
+        shutil.copytree(os.path.join(REPO, "core", "example"), demo)
+        with open(os.path.join(demo, "site.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+        cfg["monetization"] = {"enabled": True, "profile": "paid"}
+        with open(os.path.join(demo, "site.json"), "w", encoding="utf-8") as f:
+            json.dump(cfg, f)
+        r, out = run(tmp, "add", "--catalog", "demo-catalog", "--item", "edx", "--today", "2026-12-27", "--days", "30")
+        check(r.returncode == 0 and "demo-catalog: rebuilt" in out["summary"], "config-driven catalog rebuilt: " + r.stdout + r.stderr)
+        home = open(os.path.join(demo, "index.html"), encoding="utf-8").read()
+        grid = home[home.index('id="grid"'):]
+        check("/t/edx/" in grid[:grid.index("</article>")] and "card--top" in grid[:grid.index("</article>")],
+              "config-driven catalog: paid item first with the top card")
         print("OK: placements add/extend/expire/remove, validation, rebuild only where placements are on")
     finally:
         shutil.rmtree(tmp)

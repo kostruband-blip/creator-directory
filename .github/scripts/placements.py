@@ -14,7 +14,7 @@ Usage:
   placements.py expire [--today 2026-12-10]
 Arguments can also come from env (ACTION, CATALOG, ITEM, PLAN, DAYS, SOURCE, TODAY) for GitHub Actions.
 
-After a change the affected catalogs are rebuilt (python build_site.py) - only those whose site.json has paid
+After a change the affected catalogs are rebuilt (build_site.py or core/catalog.py) - only those whose site.json has paid
 placements switched on; for the others the entry is stored but no page changes (a warning says so).
 Writes "changed=true|false" and "summary=..." to $GITHUB_OUTPUT.
 """
@@ -80,7 +80,10 @@ def rebuild(catalogs, notes):
         if not Monetization(catalog_cfg(cat), cat).placements_on:
             notes.append("%s: paid placements are off in site.json - saved, pages not changed" % cat)
             continue
-        r = subprocess.run([sys.executable, "build_site.py"], cwd=os.path.join(REPO, cat), capture_output=True, text=True)
+        folder = os.path.join(REPO, cat)
+        cmd = ["build_site.py"] if os.path.isfile(os.path.join(folder, "build_site.py")) else \
+            [os.path.join(REPO, "core", "catalog.py"), "."]  # config-driven catalog (site.json "engine": "core")
+        r = subprocess.run([sys.executable] + cmd, cwd=folder, capture_output=True, text=True)
         if r.returncode != 0:
             raise SystemExit("%s: build failed\n%s%s" % (cat, r.stdout, r.stderr))
         notes.append("%s: rebuilt" % cat)
