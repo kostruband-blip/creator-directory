@@ -427,7 +427,11 @@ class Yandex:
                 self.call("POST", self.path(hid, "/user-added-sitemaps"), {"url": sitemap})
                 note("%s: Яндекс — отправлена карта сайта" % site["name"])
             except HttpError as exc:
-                if exc.status != 409:  # 409 = already added
+                if exc.status >= 500:
+                    # Yandex switched the Sitemap tool to read-only (Dec 2026) and asks to list sitemaps in
+                    # robots.txt, which every catalog already does. Not worth a warning every week.
+                    print("  %s: Yandex sitemap API unavailable (HTTP %s); robots.txt has the sitemap" % (site["name"], exc.status))
+                elif exc.status != 409:  # 409 = already added
                     raise
 
 
