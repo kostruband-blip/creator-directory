@@ -10,6 +10,19 @@ from core.monetize import Monetization
 
 LANGS = ["en", "ru", "uk"]
 CYRILLIC = re.compile("[\u0400-\u04ff]")
+# Blocks every catalog template marks with the same classes; removed when submissions are off (profile "passive").
+SUBMISSION_BLOCKS = [
+    re.compile(r'<a class="nav__cta" href="[^"]*#add">[^<]*</a>'),
+    re.compile(r'<section id="add" class="section[^"]*">.*?</section>', re.S),
+    re.compile(r'<dialog id="applyDlg".*?</dialog>\n?', re.S),
+    re.compile(r'<div class="claim">.*?</a>(?:<div class="claim__pay">.*?</div>)?</div>', re.S),
+]
+
+
+def strip_submissions(page):
+    for rx in SUBMISSION_BLOCKS:
+        page = rx.sub("", page)
+    return page
 
 
 def prefix(lang):
@@ -126,6 +139,10 @@ class BaseSite:
         """Wipe generated folders, add the Metrika <noscript> pixel after <body>, write self.files."""
         for d in self.GENERATED_DIRS:
             shutil.rmtree(os.path.join(self.root, d), ignore_errors=True)
+        if not self.money.submissions:
+            for rel in self.files:
+                if rel.endswith(".html"):
+                    self.files[rel] = strip_submissions(self.files[rel])
         if self.cfg.get("metrika_id"):
             pixel = metrika_pixel(self.cfg["metrika_id"])
             for rel in self.files:

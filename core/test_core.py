@@ -16,7 +16,7 @@ import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from core.monetize import AFFILIATE_REL, Monetization, host_of  # noqa: E402
+from core.monetize import AFFILIATE_REL, Monetization, host_of, resolve  # noqa: E402
 
 CATALOGS = ["kids-directory", "wedding-directory", "contentfactory-hub"]
 
@@ -75,6 +75,35 @@ def unit_tests():
     check(m.plan({"id": "own", "plan": "top", "featured": True}) == "top", "pinned leader keeps top")
     check(m.pay_link("top", "vendor 1") == "https://pay.example/top?ref=wed%3Avendor%201", "pay link ref is url-encoded")
     check(m.pay_link("fast", "x") is None, "no link for a plan without a pay template")
+    # profiles: explicit keys win, nested dicts merged one level deep
+    check(resolve({"enabled": True}) == {"enabled": True}, "no profile -> unchanged")
+    r = resolve({"enabled": True, "profile": "passive", "adsense": {"client": "ca-pub-1234567890123456"}})
+    check(r["adsense"] == {"enabled": True, "client": "ca-pub-1234567890123456"} and r["affiliate"]["enabled"]
+          and r["submissions"] is False and "placements" not in r, "passive profile")
+    check(resolve({"profile": "passive", "adsense": {"enabled": False}})["adsense"]["enabled"] is False, "explicit key wins")
+    check(resolve({"profile": "paid"})["placements"]["enabled"] and "adsense" not in resolve({"profile": "paid"}), "paid profile")
+    try:
+        resolve({"profile": "nope"})
+        check(False, "unknown profile must fail")
+    except ValueError:
+        pass
+    pas = Monetization({"monetization": {"enabled": True, "profile": "passive"}}, "wed", d)
+    check(not pas.submissions and not pas.placements_on and pas.affiliate_url({"url": "https://elevenlabs.io/"}), "passive object")
+    check(Monetization({}, "wed", d).submissions and Monetization({"monetization": {"profile": "passive"}}, "wed", d).submissions,
+          "submissions stay on while monetization is off")
+    sk = Monetization({"monetization": {"enabled": True, "auto_links": {"provider": "skimlinks", "id": "123456X7890"}}}, "wed", d)
+    check(sk.adsense_head() == '<script async src="https://s.skimresources.com/js/123456X7890.skimlinks.js"></script>'
+          and sk.uses_affiliates([{"url": "https://x.dev/"}]), "skimlinks script + disclosure")
+    check("vglnk={key:\"%s\"}" % ("a" * 32) in Monetization({"monetization": {"enabled": True, "auto_links": {
+        "provider": "sovrn", "id": "a" * 32}}}, "wed", d).adsense_head(), "sovrn script")
+    check(Monetization({"monetization": {"auto_links": {"provider": "skimlinks", "id": "1X1"}}}, "wed", d).adsense_head() == "",
+          "auto links off with the master switch")
+    for bad in ({"provider": "x", "id": "1"}, {"provider": "skimlinks", "id": "1\"><script>"}, {"provider": "sovrn", "id": "zz"}):
+        try:
+            Monetization({"monetization": {"enabled": True, "auto_links": bad}}, "wed", d)
+            check(False, "bad auto_links must fail: %s" % bad)
+        except ValueError:
+            pass
     shutil.rmtree(d)
     print("unit tests: OK")
 
@@ -151,6 +180,7 @@ def build_tests():
         check(top["plan"] == "top" and data["vendors"][0]["id"] == "big-mirror-balls", "wedding data-en.js: plan top, first")
         print("monetization on: affiliate links, rel=sponsored, paid top placement, data-*.js fields: OK")
         full_tests(tmp)
+        profile_tests(tmp)
     finally:
         shutil.rmtree(tmp)
 
@@ -223,6 +253,54 @@ def full_tests(tmp):
         diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
         check(not diff, "%s: back to off must give the committed pages, differs: %s" % (cat, diff[:5]))
     print("everything on (paid texts, pay buttons, own prices, AdSense, theme, disclosure) and back off: OK")
+
+
+SUBMISSION_MARKS = ('id="applyDlg"', 'id="add"', 'class="nav__cta"', 'class="claim"', "?apply=", "#add")
+
+
+def profile_tests(tmp):
+    """profile "passive": ads + affiliate, no way to contact us; profile "paid": the form and paid plans."""
+    write_json(os.path.join(tmp, "monetization", "affiliates.json"), {"links": [
+        {"domain": "elevenlabs.io", "url": "https://try.elevenlabs.io/TEST"}]})
+    passive = {"enabled": True, "profile": "passive", "adsense": {"client": "ca-pub-1234567890123456"},
+               "auto_links": {"provider": "skimlinks", "id": "123456X7890"}}
+    for cat in CATALOGS:
+        set_cfg(tmp, cat, passive)
+        build(tmp, cat)
+        root = os.path.join(tmp, cat)
+        pages = [os.path.join(dp, f) for dp, _, fn in os.walk(root) for f in fn
+                 if f.endswith(".html") and not f.startswith(("google", "yandex_"))]  # verification files untouched
+        for path in pages:
+            page = read(path)
+            left = [m for m in SUBMISSION_MARKS if m in page]
+            check(not left, "%s passive: %s still has %s" % (cat, os.path.relpath(path, tmp), left))
+            check("adsbygoogle.js?client=ca-pub-1234567890123456" in page, "%s passive: AdSense on %s" % (cat, path))
+        check(os.path.exists(os.path.join(root, "ads.txt")), cat + ": passive writes ads.txt")
+        home = read(os.path.join(root, "index.html"))
+        check("123456X7890.skimlinks.js" in home and 'class="footer__disc"' in home, cat + ": passive auto links + disclosure")
+        check(home.count("</section>") == home.count("<section"), cat + ": passive keeps the HTML balanced")
+    hub = read(os.path.join(tmp, "contentfactory-hub", "t", "elevenlabs", "index.html"))
+    check('href="https://try.elevenlabs.io/TEST"' in hub, "hub passive: affiliate link")
+    # paid profile: form, paid tiers, top plan in the claim link; AdSense only when asked for
+    set_cfg(tmp, "wedding-directory", {"enabled": True, "profile": "paid",
+                                       "placements": {"plans": {"top": {"pay": "https://pay.example/top?ref={ref}"}}}})
+    build(tmp, "wedding-directory")
+    wed = os.path.join(tmp, "wedding-directory")
+    home = read(os.path.join(wed, "index.html"))
+    check('id="applyDlg"' in home and 'id="add"' in home and "adsbygoogle" not in home, "wedding paid: form, no ads")
+    check(not os.path.exists(os.path.join(wed, "ads.txt")), "wedding paid: no ads.txt")
+    page = read(os.path.join(wed, "v", "the-print-bar", "index.html"))
+    check("apply=top" in page and 'href="https://pay.example/top?ref=wedding-directory%3Athe-print-bar"' in page,
+          "wedding paid: claim preselects top + pay button")
+    for cat in CATALOGS:
+        shutil.copy(os.path.join(REPO, cat, "site.json"), os.path.join(tmp, cat, "site.json"))
+    shutil.rmtree(os.path.join(tmp, "monetization"))
+    for cat in CATALOGS:
+        build(tmp, cat)
+        a, b = tree(os.path.join(REPO, cat)), tree(os.path.join(tmp, cat))
+        diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+        check(not diff, "%s: back to off after profiles, differs: %s" % (cat, diff[:5]))
+    print("profiles: passive (ads + affiliate, no submissions) and paid (form + pay buttons): OK")
 
 
 if __name__ == "__main__":

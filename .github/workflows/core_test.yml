@@ -9,6 +9,8 @@ on:
       - 'monetization/**'
       - '*/build_site.py'
       - '*/assets/app.js'
+      - '.github/scripts/placements.py'
+      - '.github/scripts/test_placements.py'
       - '.github/workflows/core_test.yml'
   push:
     branches: [main]
@@ -17,6 +19,7 @@ on:
       - 'monetization/**'
       - '*/build_site.py'
       - '*/assets/app.js'
+      - '.github/scripts/placements.py'
 
 permissions:
   contents: read
@@ -31,3 +34,4 @@ jobs:
           python-version: '3.12'
       - run: python core/test_core.py
       - run: node core/test_app_js.js
+      - run: python .github/scripts/test_placements.py

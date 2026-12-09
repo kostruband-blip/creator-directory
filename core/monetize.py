@@ -14,8 +14,17 @@ Turning it on later (Vercel Pro) is configuration, not code:
       "placements": {"enabled": true,        # paid plans: texts from i18n "paid", plans from monetization/placements.json
                      "plans": {"top": {"pay": "https://secure.wayforpay.com/...?ref={ref}"}}},
       "own_prices": true,                    # own products show prices/links from their "commercial" block
-      "adsense": {"enabled": true, "client": "ca-pub-1234567890123456"}   # Auto ads script + ads.txt
+      "adsense": {"enabled": true, "client": "ca-pub-1234567890123456"},  # Auto ads script + ads.txt
+      "submissions": false,                  # no "Add listing" / claim / form at all: nobody writes to us
+      "auto_links": {"provider": "skimlinks", "id": "123456X1234567"}   # or {"provider": "sovrn", "id": "<32 hex key>"}
     }
+  "auto_links" loads the network's script, which turns links to its merchants into affiliate links in the browser
+  (Skimlinks / Sovrn Commerce, ex-VigLink). Links from affiliates.json stay as they are; the disclosure line is shown
+  on every page because any outbound link may become an affiliate one.
+
+  Profiles (explicit keys above win over the profile):
+    "profile": "passive"  -> affiliate + AdSense, no submissions, no paid plans: no contact with people at all
+    "profile": "paid"     -> affiliate + paid placements (form, pay buttons, top cards); AdSense only if set
 
   i18n.json, per language
     "paid": {"plans": [...free, fast, top...], "payNote": "...", ...}   # replaces the same keys while placements are on
@@ -51,6 +60,32 @@ PAID_PLANS = ("top", "fast")
 MONEY_FIELDS = {"affiliate_url", "affiliate", "commercial"}
 COMMERCIAL_KEYS = {"price_en", "price_ru", "price_uk", "url"}
 ADSENSE_CLIENT = re.compile(r"^ca-pub-\d{10,20}$")
+AUTO_LINKS = {  # provider -> (id format, <head> snippet)
+    "skimlinks": (re.compile(r"^\d{3,10}X\d{3,10}$"),
+                  '<script async src="https://s.skimresources.com/js/%s.skimlinks.js"></script>'),
+    "sovrn": (re.compile(r"^[0-9a-f]{32}$"),
+              '<script>var vglnk={key:"%s"};</script><script async src="https://cdn.viglink.com/api/vglnk.js"></script>'),
+}
+PROFILES = {
+    "passive": {"affiliate": {"enabled": True}, "adsense": {"enabled": True}, "submissions": False},
+    "paid": {"affiliate": {"enabled": True}, "placements": {"enabled": True}},
+}
+
+
+def resolve(m):
+    """site.json "monetization" with its profile applied; explicit keys win (dicts are merged one level deep)."""
+    m = dict(m or {})
+    profile = m.get("profile")
+    if profile is None:
+        return m
+    if profile not in PROFILES:
+        raise ValueError("site.json monetization.profile must be one of %s" % sorted(PROFILES))
+    out = {}
+    for k, v in PROFILES[profile].items():
+        out[k] = dict(v) if isinstance(v, dict) else v
+    for k, v in m.items():
+        out[k] = dict(out[k], **v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
 
 
 def check_item(item, where):
@@ -86,7 +121,7 @@ def _load(path, default):
 class Monetization:
     def __init__(self, cfg, catalog, data_dir=DATA_DIR):
         """cfg: the catalog's site.json; catalog: its folder name, e.g. "wedding-directory"."""
-        m = cfg.get("monetization") or {}
+        m = resolve(cfg.get("monetization"))
         self.catalog = catalog
         self.enabled = bool(m.get("enabled"))
         aff = m.get("affiliate") or {}
@@ -95,10 +130,20 @@ class Monetization:
         self.placements_on = self.enabled and bool(pl.get("enabled"))
         self.plans = pl.get("plans") or {}
         self.own_prices_on = self.enabled and bool(m.get("own_prices"))
+        self.submissions = not (self.enabled and m.get("submissions") is False)
         ads = m.get("adsense") or {}
         self.adsense_client = ads.get("client", "") if self.enabled and ads.get("enabled") else ""
         if self.adsense_client and not ADSENSE_CLIENT.match(self.adsense_client):
             raise ValueError("site.json monetization.adsense.client must look like ca-pub-1234567890123456")
+        auto = m.get("auto_links") or {}
+        self.auto_links = ""
+        if self.enabled and auto:
+            fmt, snippet = AUTO_LINKS.get(auto.get("provider"), (None, None))
+            if not fmt:
+                raise ValueError("site.json monetization.auto_links.provider must be one of %s" % sorted(AUTO_LINKS))
+            if not fmt.match(str(auto.get("id", ""))):
+                raise ValueError("site.json monetization.auto_links.id has the wrong format for %s" % auto["provider"])
+            self.auto_links = snippet % auto["id"]
         self.links = {}
         if self.affiliate_on:
             for row in _load(os.path.join(data_dir, "affiliates.json"), {}).get("links", []):
@@ -134,9 +179,10 @@ class Monetization:
 
     # ---------- ads ----------
     def adsense_head(self):
+        """Everything monetization adds to <head>: AdSense Auto ads and the auto-affiliate script."""
         if not self.adsense_client:
-            return ""
-        return ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" '
+            return self.auto_links
+        return self.auto_links + ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" '
                 'crossorigin="anonymous"></script>' % self.adsense_client)
 
     def ads_txt(self):
@@ -173,7 +219,7 @@ class Monetization:
 
     def uses_affiliates(self, items):
         """True if any of these items links through an affiliate URL: show the disclosure line."""
-        return any(self.affiliate_url(i) for i in items)
+        return bool(self.auto_links) or any(self.affiliate_url(i) for i in items)
 
     # ---------- paid placement ----------
     def plan(self, item):
