@@ -94,6 +94,7 @@ class Fake(BaseHTTPRequestHandler):
         if p.startswith("/y/user/7/hosts/"):
             hid, _, tail = unquote(p[len("/y/user/7/hosts/"):]).partition("/")
             if tail == "verification?verification_type=HTML_FILE":
+                assert self.headers.get("Content-Length") == "0", "POST without body must send Content-Length: 0"
                 uin = "uin" + str(abs(hash(hid)) % 1000)
                 url = next(u for u, h in S["y_hosts"].items() if h == hid)
                 ok = self.site_file(url + "/yandex_%s.html" % uin) or ""
