@@ -129,7 +129,7 @@ class Fake(BaseHTTPRequestHandler):
 
 def run(args, **env):
     e = dict(os.environ, REPO_ROOT=REPO, POLL_SECONDS="0.2", INDEXNOW_RETRY_WAIT="0", **env)
-    for k in ("GOOGLE_SA_JSON", "GSC_OWNER_EMAIL", "YANDEX_WEBMASTER_TOKEN", "GOOGLE_TEST_BEARER", "GITHUB_OUTPUT"):
+    for k in ("GOOGLE_SA_JSON", "GSC_OWNER_EMAIL", "YANDEX_WEBMASTER_TOKEN", "YANDEX_METRIKA_TOKEN", "GOOGLE_TEST_BEARER", "GITHUB_OUTPUT"):
         if k not in env:
             e.pop(k, None)
     r = subprocess.run([sys.executable, os.path.join(HERE, "search_engines.py")] + args, env=e,
@@ -202,6 +202,17 @@ def main():
     os.remove(report)
     out = run(["register", "--wait", "1"], REPORT_FILE=report, **dict(env, YANDEX_WEBMASTER_TOKEN="bad"))
     assert open(report).read().count("токен недействителен") == 1, open(report).read()
+
+    # 7. fallback: a Metrika-only token is reported once with a clear hint
+    os.remove(report)
+    run(["register", "--wait", "1"], REPORT_FILE=report, **dict(env, YANDEX_METRIKA_TOKEN="metrika-only"))
+    txt = open(report).read()
+    assert txt.count("нет прав Вебмастера") == 1, txt
+
+    # 8. fallback: a Metrika token that also has Webmaster rights works
+    os.remove(report)
+    run(["register", "--wait", "1"], REPORT_FILE=report, **dict(env, YANDEX_METRIKA_TOKEN="test-yandex"))
+    assert "⚠️" not in open(report).read(), open(report).read()
 
     srv.shutdown()
     shutil.rmtree(REPO, ignore_errors=True)

@@ -96,6 +96,10 @@ Workflow [`search_engines.yml`](https://github.com/kostruband-blip/creator-direc
 
 Понадобится аккаунт Яндекса. Удобнее тот же, где Метрика.
 
+> Если секрета `YANDEX_WEBMASTER_TOKEN` нет, workflow пробует токен Метрики `YANDEX_METRIKA_TOKEN`.
+> Он подойдёт, только если при его получении в приложении были отмечены права Вебмастера. Иначе в отчёте будет
+> «у токена YANDEX_METRIKA_TOKEN нет прав Вебмастера», и нужно сделать шаги ниже.
+
 ### Шаг 1. Создайте приложение
 
 1. Откройте **[oauth.yandex.ru/client/new](https://oauth.yandex.ru/client/new)** и войдите в Яндекс.
