@@ -55,3 +55,9 @@ Actions → «Publish new catalogs to Vercel» → Run workflow (поле `folde
 ```
 python .github/scripts/test_vercel_catalog.py
 ```
+
+## Лимит Vercel Hobby: 100 деплоев в сутки на весь аккаунт
+
+Лимит общий для всех проектов аккаунта, включая `lunnye-skazki`. В него входят и превью, и сборки, отменённые Ignored Build Step.
+Поэтому в `vercel.json` каждого проекта стоит `"git": {"deploymentEnabled": {"arena/**": false}}`:
+ветки агентов (`arena/...`) не создают превью, деплоится только `main`. Новым каталогам это правило дописывает `vercel_catalog.py`.

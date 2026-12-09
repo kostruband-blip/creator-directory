@@ -296,6 +296,19 @@ def ensure_vercelignore(folder):
         log("  added %s to the root .vercelignore" % entry)
 
 
+def ensure_git_config(folder):
+    """Agent branches (arena/...) must not create preview deployments: on Hobby every deployment,
+    even one cancelled by the Ignored Build Step, counts toward the 100-per-day account limit."""
+    path = os.path.join(ROOT, folder, "vercel.json")
+    cfg = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"$schema": "https://openapi.vercel.sh/vercel.json"}
+    enabled = cfg.setdefault("git", {}).setdefault("deploymentEnabled", {})
+    if isinstance(enabled, dict) and enabled.get("arena/**") is not False:
+        enabled["arena/**"] = False
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
+        log("  %s/vercel.json: no preview deployments for arena/** branches" % folder)
+
+
 def write_output(key, value):
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
@@ -393,6 +406,7 @@ def main():
             json.dump(cfg, f, ensure_ascii=False, indent=2)
             f.write("\n")
         ensure_vercelignore(folder)
+        ensure_git_config(folder)
         published.append(folder)
         summary.append("| %s | %s | %s | %s |" % (folder, project["name"], cfg["site_url"], cfg.get("metrika_id") or "-"))
         log("  DONE: %s -> %s" % (folder, cfg["site_url"]))
