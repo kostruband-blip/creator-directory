@@ -72,7 +72,11 @@ def lang_list(t, T):
 
 
 def sort_tales(tales, lang, plan):
+    # "Catalog pick" (top) cards keep their order from tales.json (Лунные сказки first, then Маленький Герой);
+    # everything else: type, then name
+    order = {t["id"]: i for i, t in enumerate(tales)}
     return sorted(tales, key=lambda t: (plan(t) != "top", not t.get("featured"), lang not in t["langs"], PLAN_RANK.get(plan(t), 2),
+                                        order[t["id"]] if plan(t) == "top" else 0,
                                         TYPE_ORDER.index(t["type"]), t["name_en"].lower()))
 
 

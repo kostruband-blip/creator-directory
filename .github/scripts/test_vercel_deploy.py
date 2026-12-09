@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -32,8 +33,20 @@ def reset(live, ignore_step=None, limited=()):
         "latest": {},                 # project id -> (sha, state) of the newest production deployment
         "limited": set(limited),      # project names refused with 429
         "deploys": [],                # (project name, sha)
+        "attempts": [],               # every POST /v13/deployments, refused ones too
         "patched": [],
+        "recent": [],                 # account deployments for the 24-hour limit list
+        "list_error": False,
+        "list_calls": 0,
     })
+
+
+def fake_recent(n, project="lunnye-skazki", source="git", start_min=60):
+    """n deployments, one a minute, the oldest start_min minutes after the 24-hour window opened."""
+    now = int(time.time() * 1000)
+    t0 = now - 24 * 3600 * 1000 + start_min * 60 * 1000
+    return [{"uid": "dpl_%s_%d" % (project, i), "name": project, "created": t0 + i * 60000, "source": source}
+            for i in range(n)]
 
 
 class Fake(BaseHTTPRequestHandler):
@@ -58,6 +71,16 @@ class Fake(BaseHTTPRequestHandler):
         if parts[:2] == ["v9", "projects"] and len(parts) == 3:
             p = STATE["projects"].get(parts[2])
             return self.send(200, p) if p else self.send(404, {"error": {"code": "not_found"}})
+        if url.path == "/v6/deployments" and "projectId" not in q:  # account list for the daily limit
+            STATE["list_calls"] += 1
+            if STATE["list_error"]:
+                return self.send(500, {"error": {"code": "internal"}})
+            since, until, limit = int(q["since"]), int(q.get("until") or 1 << 62), int(q["limit"])
+            rows = sorted((d for d in STATE["recent"] if since <= d["created"] <= until),  # until inclusive, like
+                          key=lambda d: -d["created"])                                    # a careless API
+            page = rows[:limit]
+            nxt = page[-1]["created"] if len(rows) > limit else None
+            return self.send(200, {"deployments": page, "pagination": {"count": len(page), "next": nxt}})
         if url.path == "/v6/deployments":
             assert q["target"] == "production" and q["limit"] == "1", q
             if "state" not in q:
@@ -74,6 +97,7 @@ class Fake(BaseHTTPRequestHandler):
         b = self.body()
         if self.path.split("?")[0] == "/v13/deployments":
             assert b["target"] == "production" and b["gitSource"]["repoId"] == 42 and b["gitSource"]["ref"] == "main"
+            STATE["attempts"].append(b["name"])
             if b["name"] in STATE["limited"]:
                 return self.send(429, {"error": {"code": "rate_limited",
                                                  "message": "Resource is limited - try again in 24 hours"}})
@@ -199,12 +223,14 @@ def main():
         assert sorted(STATE["deploys"]) == sorted([("creator-directory", head), ("talenook", head), ("wedwonders", head)])
         assert "not in the history" in r.stdout and "no READY production deployment" in r.stdout, r.stdout
 
-        # 6. the daily limit refuses one project -> deferred, exit 0, the others go on
+        # 6. the daily limit refuses the first project -> deferred, exit 0, and no more requests in this run
+        #    (the limit is per account); a refusal while the count shows free slots is reported as a mismatch
         reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head}, limited={"creator-directory"})
         r = run(env)
         assert r.returncode == 0, r.stdout + r.stderr
-        assert STATE["deploys"] == [("talenook", head)], STATE["deploys"]
-        assert "creator-directory: отложен" in r.stdout, r.stdout
+        assert STATE["deploys"] == [] and STATE["attempts"] == ["creator-directory"], STATE["attempts"]
+        assert "creator-directory: отложен — лимит Vercel (по подсчёту было свободно 100 из 100" in r.stdout, r.stdout
+        assert "talenook: отложен — Vercel уже отказал в этом запуске" in r.stdout, r.stdout
 
         # 6b. HEAD already failed to build for talenook / is building for wedwonders -> no automatic retry
         reset({"prj_root": head, "prj_kids": c1, "prj_wed": "f" * 40})
@@ -220,6 +246,39 @@ def main():
         r = run(env, DRY_RUN="true")
         assert r.returncode == 0 and STATE["deploys"] == [] and STATE["patched"] == [], r.stdout
         assert "creator-directory: будет задеплоен" in r.stdout and "talenook: будет задеплоен" in r.stdout, r.stdout
+
+        # 9. the count is over the limit (150 in 24 h over 2 pages, older ones outside the window ignored):
+        #    the report says who used the slots and when one frees up; one probe request, refused -> the rest wait
+        reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head}, limited={"creator-directory", "talenook"})
+        STATE["recent"] = (fake_recent(120) + fake_recent(30, "creator-directory", "api-trigger-git-deploy", 300)
+                           + fake_recent(5, "old", start_min=-120))
+        r = run(env)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert STATE["attempts"] == ["creator-directory"] and STATE["list_calls"] >= 2, (STATE["attempts"], STATE["list_calls"])
+        assert "за 24 ч создано 150 из 100" in r.stdout, r.stdout
+        assert "по проектам: lunnye-skazki 120, creator-directory 30;" in r.stdout, r.stdout
+        assert "источники: git 120, api-trigger-git-deploy 30" in r.stdout, r.stdout
+        assert "по подсчёту лимит занят, место освободится" in r.stdout and " UTC" in r.stdout, r.stdout
+        assert "creator-directory: отложен — лимит Vercel, повторю" in r.stdout, r.stdout  # no mismatch note
+        assert "talenook: отложен — Vercel уже отказал в этом запуске (лимит на весь аккаунт) — по подсчёту место" in r.stdout
+        # the slot that frees first: with 150 used, the 51st oldest must leave the window
+        q = vercel_deploy.quota(STATE["recent"][:150], 100)
+        assert q[0] == 150 and q[1] == 0 and q[2] == sorted(d["created"] for d in STATE["recent"][:150])[50] + 86400000
+
+        # 10. the count says full but Vercel accepts (its API counting differs) -> deployed anyway
+        reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head})
+        STATE["recent"] = fake_recent(100)
+        r = run(env)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert sorted(STATE["deploys"]) == [("creator-directory", head), ("talenook", head)], r.stdout
+
+        # 11. the list cannot be read -> warning, deploys go on as before
+        reset({"prj_root": c1, "prj_kids": c1, "prj_wed": head})
+        STATE["list_error"] = True
+        r = run(env)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert sorted(STATE["attempts"]) == ["creator-directory", "talenook"], STATE["attempts"]
+        assert "не удалось посчитать деплои за 24 ч (HTTP 500)" in r.stdout, r.stdout
 
         # 8. no token -> clear error
         r = run(env, VERCEL_TOKEN="")

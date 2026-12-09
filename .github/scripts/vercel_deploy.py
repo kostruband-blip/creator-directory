@@ -20,6 +20,14 @@ The comparison is against what is really live, so the script is idempotent: run 
 commits and on a schedule. A deployment refused by the daily limit is reported as "deferred" (exit code 0); the
 next run deploys it as soon as the limit has room.
 
+Daily limit (Hobby: 100 deployments per 24 hours for the whole account, every project and repository together):
+before deploying, the script lists every deployment the account created in the last 24 hours and reports how many
+are used, which projects and sources (git = Git integration of any repository, previews and cancelled builds
+included) used them and when the next slot frees up by that count. It still tries to deploy: Vercel's own counting
+for API deployments does not always match the list (observed: Git deployments keep going through while API ones are
+refused), and a refused request creates no deployment, so trying costs nothing. The limit is per account, so after
+the first refusal in a run the other projects are deferred without another request.
+
 Environment:
   VERCEL_TOKEN          required
   VERCEL_TEAM_ID        optional (team scope)
@@ -27,11 +35,13 @@ Environment:
   ROOT_PROJECT          Vercel project of the repository root (default: creator-directory)
   FORCE                 comma-separated project or folder names to deploy even without changes, or "all"
   DRY_RUN               1/true: only report what would be deployed
+  DAILY_LIMIT           deployments per 24 hours of the account (default 100 = Vercel Hobby)
   WAIT                  1/true (default): wait until the started deployments finish
   REPO_ROOT / VERCEL_API / POLL_SECONDS / DEPLOY_TIMEOUT   overrides (used by tests)
 
 Exit code: 0 = done (including deferred by the limit), 1 = an error or a failed deployment.
 """
+import datetime
 import fnmatch
 import json
 import os
@@ -46,6 +56,7 @@ ROOT = os.path.abspath(os.environ.get("REPO_ROOT", os.path.join(os.path.dirname(
 POLL = float(os.environ.get("POLL_SECONDS", "10"))
 DEPLOY_TIMEOUT = float(os.environ.get("DEPLOY_TIMEOUT", "900"))
 TRUE = ("1", "true", "yes", "on")
+DAY_MS = 24 * 3600 * 1000
 
 
 def log(msg=""):
@@ -160,6 +171,65 @@ def changed_files(since, head):
     return [f for f in r.stdout.splitlines() if f], ""
 
 
+# ---------- daily limit ----------
+
+def created_ms(d):
+    return int(d.get("created") or d.get("createdAt") or 0)
+
+
+def recent_deployments(v, now_ms):
+    """Every deployment of the account (all projects, states and sources) created in the last 24 hours."""
+    since = now_ms - DAY_MS
+    out, seen, until = [], set(), None
+    for _ in range(30):  # 30 pages x 100 - far above any daily limit
+        query = {"since": str(since), "limit": "100"}
+        if until:
+            query["until"] = str(until)
+        data = v.call("GET", "/v6/deployments", **query)
+        new = 0
+        for d in data.get("deployments") or []:
+            uid = d.get("uid") or d.get("id") or "%s@%s" % (d.get("name"), created_ms(d))
+            if uid in seen or created_ms(d) < since:
+                continue
+            seen.add(uid)
+            out.append(d)
+            new += 1
+        nxt = (data.get("pagination") or {}).get("next")
+        if not new or not nxt:
+            break
+        until = nxt
+    return out
+
+
+def quota(deps, limit):
+    """(used, free, free_at_ms or None, {project: count}, {source: count}) for a rolling 24-hour limit."""
+    created = sorted(created_ms(d) for d in deps)
+    used = len(created)
+    free_at = created[used - limit] + DAY_MS if used >= limit else None  # when the count drops below the limit
+    by_project, by_source = {}, {}
+    for d in deps:
+        by_project[d.get("name") or "?"] = by_project.get(d.get("name") or "?", 0) + 1
+        src = d.get("source") or "?"
+        by_source[src] = by_source.get(src, 0) + 1
+    return used, max(0, limit - used), free_at, by_project, by_source
+
+
+def fmt_time(ms):
+    t = datetime.datetime.fromtimestamp(ms / 1000, datetime.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        kyiv = t.astimezone(ZoneInfo("Europe/Kyiv")).strftime("%H:%M")
+        return "%s UTC (%s по Киеву)" % (t.strftime("%d.%m %H:%M"), kyiv)
+    except Exception:  # no tz database: UTC only
+        return t.strftime("%d.%m %H:%M UTC")
+
+
+def top(counts, n=6):
+    items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    rest = sum(c for _, c in items[n:])
+    return ", ".join("%s %d" % kv for kv in items[:n]) + (", прочие %d" % rest if rest else "")
+
+
 def is_limit_error(e):
     text = str(e).lower()
     return e.status in (402, 429) or "rate limit" in text or "rate_limit" in text or ("limit" in text and "deploy" in text)
@@ -231,6 +301,21 @@ def main():
     log("HEAD %s%s" % (head[:7], " (dry run)" if dry else ""))
 
     started, report, failed, deferred, failed_before = {}, [], [], [], []
+    limit = int(os.environ.get("DAILY_LIMIT", "") or 100)
+    blocked, free_at, counted_free = False, None, None  # counted_free None = the list could not be read
+    limit_line = ""
+    now_ms = int(time.time() * 1000)
+    try:
+        used, counted_free, free_at, by_project, by_source = quota(recent_deployments(v, now_ms), limit)
+        line = "лимит Vercel: за 24 ч создано %d из %d деплоев аккаунта" % (used, limit)
+        if used:
+            line += " (по проектам: %s; источники: %s)" % (top(by_project), top(by_source))
+        line += "; свободно %d" % counted_free if counted_free else "; по подсчёту лимит занят, место освободится %s" % fmt_time(free_at)
+        log(line)
+        limit_line = line
+    except ApiError as e:
+        log("  ::warning::could not list the account's deployments (%s); trying without the limit check" % e)
+        limit_line = "лимит Vercel: не удалось посчитать деплои за 24 ч (HTTP %s) — пробую без проверки" % e.status
     for name, folder, owns in project_list():
         where = folder + "/" if folder else "корень репозитория"
         log("== %s (%s) ==" % (name, where))
@@ -266,6 +351,14 @@ def main():
                     failed_before.append(name)
                 continue
         log("  deploy: " + reason)
+        if blocked:
+            when = " — по подсчёту место освободится %s" % fmt_time(free_at) if free_at else ""
+            msg = ("отложен — Vercel уже отказал в этом запуске (лимит на весь аккаунт)%s; повторно не обращался, "
+                   "повторю при следующем запуске" % when)
+            log("  ::warning::%s: %s" % (name, msg))
+            deferred.append(name)
+            report.append("%s: %s" % (name, msg))
+            continue
         if dry:
             report.append("%s: будет задеплоен — %s" % (name, reason))
             continue
@@ -276,7 +369,12 @@ def main():
             if is_limit_error(e):
                 log("  ::warning::%s: refused by the Vercel limit, will retry on the next run (%s)" % (name, e))
                 deferred.append(name)
-                report.append("%s: отложен — лимит Vercel, повторю при следующем запуске" % name)
+                note = ""
+                if counted_free:
+                    note = (" (по подсчёту было свободно %d из %d — значит, Vercel считает лимит иначе, "
+                            "например учитывает отклонённые попытки)" % (counted_free, limit))
+                report.append("%s: отложен — лимит Vercel%s, повторю при следующем запуске" % (name, note))
+                blocked = True  # the limit is per account: do not knock again in this run
                 continue
             log("::error::%s: Vercel API error: %s" % (name, e))
             failed.append(name)
@@ -296,6 +394,8 @@ def main():
 
     if not report:
         report.append("изменений для публикации нет — ни одного деплоя")
+    if limit_line:
+        report.append(limit_line)
     notice(report)
     if deferred:
         log("Deferred by the daily limit: %s" % ", ".join(deferred))
