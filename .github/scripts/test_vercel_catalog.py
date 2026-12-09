@@ -143,7 +143,10 @@ def main():
         assert old == {"site_url": "https://old.vercel.app", "vercel_project": "old"}
         assert open(os.path.join(tmp, ".vercelignore")).read().splitlines() == ["/old", "/busy", "/pets-directory"]
         assert "published=busy pets-directory" in open(out_file).read()
-        assert STATE["patched"] and all(p == {"commandForIgnoringBuildStep": "git diff --quiet HEAD^ HEAD -- ."} for p in STATE["patched"])
+        assert STATE["patched"] == [], STATE["patched"]  # no Ignored Build Step any more
+        for folder in ("pets-directory", "busy"):
+            vj = json.load(open(os.path.join(tmp, folder, "vercel.json")))
+            assert list(vj) == ["$schema", "git"] and vj["git"] == {"deploymentEnabled": False}, vj
         assert "Bearer vtok" in STATE["auth"]
         assert all("teamId=team_1" in u for u in STATE["writes"]), STATE["writes"]
 

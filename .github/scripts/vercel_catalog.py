@@ -12,8 +12,9 @@ A "catalog" is any top-level folder with a site.json file. A catalog that has no
   5. writes site_url / vercel_project / metrika_id back into site.json and adds the folder
      to the root .vercelignore, so the CreatorDirectory project does not publish it.
 
-The workflow then rebuilds the catalog pages and commits the result; that push makes Vercel
-redeploy the catalog with correct canonical URLs and sitemap.
+The workflow then rebuilds the catalog pages and commits the result; vercel_deploy.yml (started after this
+workflow) redeploys the catalog with correct canonical URLs and sitemap. Vercel's own Git deployments are off
+("git": {"deploymentEnabled": false} in the catalog's vercel.json), see vercel_deploy.py.
 
 Candidate names come from site.json "vercel_names" (optional list). Without it they are
 derived from the folder name: kids-directory -> kids, kids-catalog, kids-site, kids-hub, ...
@@ -46,7 +47,6 @@ API = os.environ.get("VERCEL_API", "https://api.vercel.com").rstrip("/")
 METRIKA_API = os.environ.get("METRIKA_API", "https://api-metrika.yandex.net").rstrip("/")
 POLL = float(os.environ.get("POLL_SECONDS", "10"))
 DEPLOY_TIMEOUT = float(os.environ.get("DEPLOY_TIMEOUT", "900"))
-IGNORE_BUILD = "git diff --quiet HEAD^ HEAD -- ."
 NO_ACCESS = ("VERCEL_TOKEN is invalid, expired or has the wrong scope (HTTP %s). Create a token whose Scope is the "
              "account that owns talenook/wedwonders; for a team scope also set the Actions variable VERCEL_TEAM_ID.")
 SKIP_DIRS = {".git", ".github", "node_modules", "api", "assets", "tools", "best", "docs"}
@@ -297,16 +297,18 @@ def ensure_vercelignore(folder):
 
 
 def ensure_git_config(folder):
-    """Agent branches (arena/...) must not create preview deployments: on Hobby every deployment,
-    even one cancelled by the Ignored Build Step, counts toward the 100-per-day account limit."""
+    """Vercel must not deploy on Git pushes: on Hobby every deployment, even one cancelled by the Ignored
+    Build Step, counts toward the 100-per-day account limit. vercel_deploy.yml deploys only what changed."""
     path = os.path.join(ROOT, folder, "vercel.json")
     cfg = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"$schema": "https://openapi.vercel.sh/vercel.json"}
-    enabled = cfg.setdefault("git", {}).setdefault("deploymentEnabled", {})
-    if isinstance(enabled, dict) and enabled.get("arena/**") is not False:
-        enabled["arena/**"] = False
+    git_cfg = cfg.setdefault("git", {})
+    if git_cfg.get("deploymentEnabled") is not False:
+        git_cfg["deploymentEnabled"] = False
+        if list(cfg)[0] == "$schema" and list(cfg).index("git") != 1:  # keep "git" right after "$schema"
+            cfg = {"$schema": cfg["$schema"], "git": git_cfg, **{k: v for k, v in cfg.items() if k not in ("$schema", "git")}}
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
-        log("  %s/vercel.json: no preview deployments for arena/** branches" % folder)
+        log("  %s/vercel.json: Git deployments off (vercel_deploy.yml deploys changed catalogs)" % folder)
 
 
 def write_output(key, value):
@@ -389,11 +391,6 @@ def main():
         log("  started deployment %s" % (dep.get("id") or dep.get("uid")))
         wait_ready(v, dep)
         domain = pick_domain(v, project["id"], [project["name"]] + [n for n in names if n != project["name"]])
-        try:
-            v.patch_project(project["id"], {"commandForIgnoringBuildStep": IGNORE_BUILD})
-            log("  builds will be skipped when a commit does not touch %s/" % folder)
-        except ApiError as e:
-            log("  ::warning::could not set the ignored build step: %s" % e)
         if metrika_token and not cfg.get("metrika_id"):
             try:
                 cfg["metrika_id"] = create_metrika(metrika_token, cfg.get("title") or project["name"], domain)
