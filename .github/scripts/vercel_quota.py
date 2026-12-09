@@ -73,6 +73,13 @@ def main():
     ok = sorted((d.get("createdAt") or 0) for d in deps if (d.get("state") or d.get("readyState")) != "ERROR")
     if len(ok) >= LIMIT:
         lines.append("Если ERROR не считаются: первое свободное %s по Киеву." % kyiv(ok[len(ok) - LIMIT] + WINDOW_MS))
+    lines.append("Источники: " + ", ".join("%s %d" % kv for kv in Counter(d.get("source") or "?" for d in deps).most_common()))
+    recent = [d for d in deps if (d.get("createdAt") or d.get("created") or 0) >= now - 6 * 3600 * 1000]
+    if recent:
+        # who keeps creating deployments right now: project / state / target / source
+        rows = Counter("%s %s %s %s" % (d.get("name", "?"), d.get("state") or d.get("readyState") or "?",
+                                        d.get("target") or "preview", d.get("source") or "?") for d in recent)
+        lines.append("За последние 6 ч (%d): " % len(recent) + ", ".join("%s ×%d" % kv for kv in rows.most_common(12)))
     hours = Counter(kyiv(t)[:8] + "00" for t in times)
     lines.append("По часам: " + ", ".join("%s %d" % kv for kv in sorted(hours.items())))
     if n >= LIMIT:
