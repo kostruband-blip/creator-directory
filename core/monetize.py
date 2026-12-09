@@ -1,0 +1,123 @@
+"""Monetization layer: affiliate links, paid placements, payment links.
+
+Everything here is OFF by default. While the sites run on Vercel Hobby (personal, non-commercial use only)
+site.json has no "monetization" block, so:
+  * every outbound link is the item's own URL with the catalog's usual rel (byte-identical output);
+  * a card shows the plan written in the data file (today that is only the pinned catalog leader).
+
+Turning it on later (Vercel Pro) is configuration, not code:
+
+  site.json
+    "monetization": {
+      "enabled": true,                       # master switch for this catalog
+      "affiliate": {"enabled": true},        # swap item URLs for affiliate URLs from monetization/affiliates.json
+      "placements": {"enabled": true,        # read paid plans from monetization/placements.json
+                     "plans": {"top": {"pay": "https://secure.wayforpay.com/...?ref={ref}"}}}
+    }
+
+Data files (repo root, never published to Vercel; written by bots, reviewed in git):
+
+  monetization/affiliates.json   {"links": [{"domain": "elevenlabs.io", "url": "https://try.elevenlabs.io/abc",
+                                              "network": "partnerstack", "checked": "2026-12-09"}]}
+      Filled by a sync job from the affiliate networks' APIs (only programs we were APPROVED for) and by hand.
+      Matching is by host: "app.elevenlabs.io" matches "elevenlabs.io"; "www." is ignored.
+      An item can override: "affiliate_url": "https://..." (manual link) or "affiliate": false (never wrap).
+      Own products ("own": true) are never wrapped.
+
+  monetization/placements.json   {"as_of": "2026-12-10", "placements": [{"catalog": "wedding-directory",
+                                  "id": "vendor_123", "plan": "top", "until": "2027-01-10", "source": "wayforpay:ORDER"}]}
+      Written by the payment sync job (it polls the payment provider's API; no webhook server needed).
+      An entry counts while until >= as_of. The build never reads the clock, so the same commit always
+      builds the same pages; the sync job moves "as_of" forward and drops expired entries.
+"""
+import json
+import os
+from urllib.parse import quote, urlsplit
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(REPO, "monetization")
+AFFILIATE_REL = "sponsored nofollow noopener"
+PAID_PLANS = ("top", "fast")
+
+
+def host_of(url):
+    host = (urlsplit(url).hostname or "").lower().rstrip(".")
+    return host[4:] if host.startswith("www.") else host
+
+
+def _load(path, default):
+    if not os.path.isfile(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+class Monetization:
+    def __init__(self, cfg, catalog, data_dir=DATA_DIR):
+        """cfg: the catalog's site.json; catalog: its folder name, e.g. "wedding-directory"."""
+        m = cfg.get("monetization") or {}
+        self.catalog = catalog
+        self.enabled = bool(m.get("enabled"))
+        aff = m.get("affiliate") or {}
+        pl = m.get("placements") or {}
+        self.affiliate_on = self.enabled and bool(aff.get("enabled"))
+        self.placements_on = self.enabled and bool(pl.get("enabled"))
+        self.plans = pl.get("plans") or {}
+        self.links = {}
+        if self.affiliate_on:
+            for row in _load(os.path.join(data_dir, "affiliates.json"), {}).get("links", []):
+                if row.get("domain") and row.get("url"):
+                    self.links[row["domain"].lower().lstrip(".")] = row["url"]
+        self.paid = {}
+        if self.placements_on:
+            data = _load(os.path.join(data_dir, "placements.json"), {})
+            as_of = data.get("as_of", "")
+            for row in data.get("placements", []):
+                if row.get("catalog") == catalog and row.get("plan") in PAID_PLANS and row.get("until", "") >= as_of:
+                    self.paid[row["id"]] = row["plan"]
+
+    # ---------- outbound links ----------
+    def affiliate_url(self, item):
+        if not self.affiliate_on or item.get("affiliate") is False or item.get("own"):
+            return None
+        if item.get("affiliate_url"):
+            return item["affiliate_url"]
+        host = host_of(item.get("url", ""))
+        labels = host.split(".")
+        for i in range(len(labels) - 1):  # app.x.com -> x.com, never the bare TLD
+            hit = self.links.get(".".join(labels[i:]))
+            if hit:
+                return hit
+        return None
+
+    def outbound(self, item, rel):
+        """(href, rel) for the item's main "Visit" link. rel is the catalog's plain rel, used when no affiliate link applies."""
+        aff = self.affiliate_url(item)
+        if aff:
+            return aff, AFFILIATE_REL
+        return item["url"], rel
+
+    def data_fields(self, item):
+        """Extra keys for assets/data-<lang>.js so app.js can render the same link. Empty while nothing applies,
+        which keeps the data files unchanged; app.js must use `t.go || t.url` and `t.rel || <default>`."""
+        aff = self.affiliate_url(item)
+        return {"go": aff, "rel": AFFILIATE_REL} if aff else {}
+
+    def uses_affiliates(self, items):
+        """True if any of these items links through an affiliate URL: show the disclosure line."""
+        return any(self.affiliate_url(i) for i in items)
+
+    # ---------- paid placement ----------
+    def plan(self, item):
+        """Plan shown on the card. Paid plans come only from placements.json while placements are on;
+        while they are off the data file decides (the pinned leader keeps its "top")."""
+        if self.placements_on:
+            return self.paid.get(item["id"], "top" if item.get("featured") and item.get("plan") == "top" else "free")
+        return item.get("plan", "free")
+
+    def pay_link(self, plan, item_id):
+        """Payment link for a plan with {ref} = "<catalog>:<item id>", so the sync job knows what was paid for."""
+        tpl = (self.plans.get(plan) or {}).get("pay")
+        if not (self.placements_on and tpl):
+            return None
+        return tpl.replace("{ref}", quote("%s:%s" % (self.catalog, item_id), safe=""))

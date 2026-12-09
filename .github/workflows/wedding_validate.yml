@@ -5,10 +5,14 @@ on:
   pull_request:
     paths:
       - 'wedding-directory/**'
+      - 'core/**'
+      - 'monetization/**'
   push:
     branches: [main]
     paths:
       - 'wedding-directory/**'
+      - 'core/**'
+      - 'monetization/**'
 
 permissions:
   contents: read
