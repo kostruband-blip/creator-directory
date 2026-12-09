@@ -18,6 +18,8 @@
           "country": {"type": "string", "description": "ISO 3166-1 alpha-2, or EU / INT"},
           "city": {"type": "string", "maxLength": 80},
           "url": {"type": "string", "pattern": "^https://"},
+          "affiliate_url": {"type": "string", "pattern": "^https://", "description": "manual affiliate link (core/monetize.py)"},
+          "affiliate": {"const": false, "description": "never replace this vendor's link with an affiliate link"},
           "price": {
             "oneOf": [
               {"type": "null"},

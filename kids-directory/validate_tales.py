@@ -6,6 +6,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.dirname(ROOT))  # repo root, for core/
+from core.monetize import MONEY_FIELDS, check_item  # noqa: E402
 TYPES = {"app", "audio", "website", "youtube", "telegram", "podcast"}
 AGES = ["0-3", "3-5", "5-7", "7-10"]
 LANGS = {"en", "ru", "uk", "multi"}
@@ -68,9 +70,10 @@ def validate(path=None):
         missing = [k for k in REQUIRED if k not in v]
         for k in missing:
             errors.append("%s: missing '%s'" % (where, k))
-        extra = set(v) - set(REQUIRED)
+        extra = set(v) - set(REQUIRED) - MONEY_FIELDS
         if extra:
             errors.append("%s: unknown fields %s" % (where, sorted(extra)))
+        errors += check_item(v, where)
         if missing:
             continue
         if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", v["id"]):

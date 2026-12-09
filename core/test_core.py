@@ -150,8 +150,79 @@ def build_tests():
         top = [v for v in data["vendors"] if v["id"] == "big-mirror-balls"][0]
         check(top["plan"] == "top" and data["vendors"][0]["id"] == "big-mirror-balls", "wedding data-en.js: plan top, first")
         print("monetization on: affiliate links, rel=sponsored, paid top placement, data-*.js fields: OK")
+        full_tests(tmp)
     finally:
         shutil.rmtree(tmp)
+
+
+FULL = {"enabled": True, "affiliate": {"enabled": True}, "own_prices": True,
+        "placements": {"enabled": True, "plans": {"top": {"pay": "https://pay.example/top?ref={ref}"},
+                                                  "fast": {"pay": "https://pay.example/fast?ref={ref}"}}},
+        "adsense": {"enabled": True, "client": "ca-pub-1234567890123456"}}
+THEME = {"color": "#123456", "vars": {"--accent": "#2f6f5e", "--accent-hover": "#245a4c"}}
+
+
+def set_cfg(repo, cat, monetization=None, theme=None):
+    p = os.path.join(repo, cat, "site.json")
+    cfg = json.loads(read(p))
+    for k, v in (("monetization", monetization), ("theme", theme)):
+        if v is None:
+            cfg.pop(k, None)
+        else:
+            cfg[k] = v
+    write_json(p, cfg)
+
+
+def full_tests(tmp):
+    """Everything on (step 4): paid plan texts, pay buttons, own prices, AdSense, theme, affiliate disclosure."""
+    for cat in CATALOGS:
+        set_cfg(tmp, cat, FULL, THEME)
+        build(tmp, cat)
+        root = os.path.join(tmp, cat)
+        home = read(os.path.join(root, "index.html"))
+        check('<meta name="theme-color" content="#123456">' in home, cat + ": theme color from site.json")
+        check("<style>:root{--accent:#2f6f5e;--accent-hover:#245a4c}</style>" in home, cat + ": theme CSS variables")
+        check("adsbygoogle.js?client=ca-pub-1234567890123456" in home, cat + ": AdSense script")
+        check(read(os.path.join(root, "ads.txt")) == "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n", cat + ": ads.txt")
+        check(home.count('class="tier') >= 3 and "tiers--single" not in home, cat + ": free + paid tiers on the home page")
+        i18n = json.loads(read(os.path.join(root, "i18n.json")))
+        check(i18n["en"]["paid"]["payNote"].split("(")[0].strip()[:30] in home, cat + ": paid payNote text")
+        data = read(os.path.join(root, "assets", "data-en.js"))
+        check('"id":"top"' in data and '"paid":{"plans"' not in data, cat + ": data-en.js has the paid plans, not the raw 'paid' block")
+        for l in ("en", "ru", "uk"):
+            check(i18n[l]["affiliateNote"] not in read(os.path.join(root, (l + "/" if l != "en" else "") + "index.html")) or cat != "kids-directory",
+                  "kids: no affiliate links -> no disclosure line")
+    # wedding: one affiliate vendor (printbarut.com from the earlier test data) -> disclosure; pay buttons on vendor pages
+    wed = os.path.join(tmp, "wedding-directory")
+    home = read(os.path.join(wed, "index.html"))
+    check(json.loads(read(os.path.join(wed, "i18n.json")))["en"]["affiliateNote"] in home, "wedding: affiliate disclosure in the footer")
+    page = read(os.path.join(wed, "v", "the-print-bar", "index.html"))
+    check('href="/?apply=top&amp;claim=the-print-bar#add"' in page or 'href="/?apply=top&claim=the-print-bar#add"' in page, "wedding: claim link preselects top")
+    check('href="https://pay.example/top?ref=wedding-directory%3Athe-print-bar"' in page, "wedding: top pay button with ref")
+    check('href="https://pay.example/fast?ref=wedding-directory%3Athe-print-bar"' in page, "wedding: fast pay button with ref")
+    # hub: own products show their commercial prices/links, never pay buttons or affiliate links
+    hub = os.path.join(tmp, "contentfactory-hub")
+    page = read(os.path.join(hub, "t", "koshorts", "index.html"))
+    check("Creator $9 or Studio $29" in page and "claim__pay" not in page, "hub: KoShorts price restored, no pay buttons on own product")
+    page = read(os.path.join(hub, "t", "contentfactory-ai", "index.html"))
+    check('href="https://koshorts.vercel.app/#pricing"' in page, "hub: own product commercial url")
+    check("claim__pay" in read(os.path.join(hub, "t", "elevenlabs", "index.html")), "hub: pay buttons on third-party tools")
+    # kids: the pinned leader keeps "top" while paid placements are on
+    kids = read(os.path.join(tmp, "kids-directory", "index.html"))
+    grid = kids[kids.index('id="grid"'):]
+    check(grid.index("/t/lunnye-skazki/") < grid.index("/t/storynory/"), "kids: pinned leader stays first")
+    # switching AdSense off removes ads.txt; switching everything off restores the committed pages
+    for cat in CATALOGS:
+        shutil.copy(os.path.join(REPO, cat, "site.json"), os.path.join(tmp, cat, "site.json"))
+        build(tmp, cat)
+        check(not os.path.exists(os.path.join(tmp, cat, "ads.txt")), cat + ": ads.txt removed when AdSense is off")
+    shutil.rmtree(os.path.join(tmp, "monetization"))
+    for cat in CATALOGS:
+        build(tmp, cat)
+        a, b = tree(os.path.join(REPO, cat)), tree(os.path.join(tmp, cat))
+        diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+        check(not diff, "%s: back to off must give the committed pages, differs: %s" % (cat, diff[:5]))
+    print("everything on (paid texts, pay buttons, own prices, AdSense, theme, disclosure) and back off: OK")
 
 
 if __name__ == "__main__":

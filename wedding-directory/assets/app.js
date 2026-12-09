@@ -53,7 +53,7 @@
       '<p class="card__place">' + svg("pin") + esc(place(v)) + "</p>" +
       '<p class="card__desc">' + esc(v.desc) + "</p>" +
       '<div class="card__foot"><span class="price">' + esc(fmtPrice(v.price)) + "</span>" + lvl + "</div>" +
-      '<div class="card__actions"><a class="btn btn--primary" href="' + esc(v.url) + '" target="_blank" rel="noopener nofollow">' + esc(T.visit) + "</a>" +
+      '<div class="card__actions"><a class="btn btn--primary" href="' + esc(v.go || v.url) + '" target="_blank" rel="' + esc(v.rel || "noopener nofollow") + '">' + esc(T.visit) + "</a>" +
       '<a class="btn btn--ghost" href="' + href + '">' + esc(T.details) + "</a></div></article>";
   }
   function norm(s) { return String(s || "").toLowerCase(); }

@@ -123,8 +123,9 @@ class Site(BaseSite):
         links = " ".join('<a href="%s">%s</a>' % (idea_path(c["id"], lang), esc(c["name_" + lang])) for c in self.cats)
         return ('<footer class="footer"><div class="container">'
                 '<nav class="footer__ideas" aria-label="%s">%s</nav>'
-                '<p>%s</p><p class="footer__meta">%s: %s &middot; &copy; 2026 WedWonders</p>'
-                '</div></footer>\n') % (esc(T["navIdeas"]), links, esc(T["footer"]), esc(T["updated"]), esc(self.updated))
+                '<p>%s</p>%s<p class="footer__meta">%s: %s &middot; &copy; 2026 WedWonders</p>'
+                '</div></footer>\n') % (esc(T["navIdeas"]), links, esc(T["footer"]), self.affiliate_note(lang, self.vendors),
+                                        esc(T["updated"]), esc(self.updated))
 
     def card(self, v, lang, heading="h3"):
         T = self.i18n[lang]
@@ -317,7 +318,7 @@ class Site(BaseSite):
         same = [o for o in self.vendors if o["cat"] == v["cat"] and o["id"] != v["id"]]
         same.sort(key=lambda o: (o["country"] != v["country"],))
         similar = "".join(self.card(o, lang) for o in same[:6])
-        claim = home_path(lang) + "?apply=free&claim=" + v["id"] + "#add"
+        claim = self.claim_link(lang, v["id"])
         href, rel = self.money.outbound(v, "noopener nofollow")
         biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": v["name"], "url": v["url"],
                "description": v["desc_en"] if lang == "en" else desc,
@@ -344,7 +345,7 @@ class Site(BaseSite):
             '<p class="vendor__note">%s</p></div>'
             '<aside class="vendor__side"><dl class="facts">'
             '<dt>%s</dt><dd><a href="%s">%s</a></dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl>'
-            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a></div></aside>'
+            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a>%s</div></aside>'
             '</article>'
             '<section class="section-in"><h2>%s</h2><div class="grid">%s</div></section>'
             '<p class="back"><a class="btn btn--ghost" href="%s">%s</a></p>'
@@ -356,7 +357,7 @@ class Site(BaseSite):
              esc(href), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), esc(T["vNote"]),
              esc(T["vCat"]), idea_path(v["cat"], lang), esc(cname), esc(T["vLocation"]), esc(where),
              esc(T["vPrice"]), esc(fmt_price(v["price"], lang, T)),
-             esc(T["vClaim"]), esc(T["vClaimText"]), claim, esc(T["vUpgrade"]),
+             esc(T["vClaim"]), esc(T["vClaimText"]), claim, esc(T["vUpgrade"]), self.pay_buttons(v, lang),
              esc(T["vSimilar"]), similar, idea_path(v["cat"], lang), esc(T["vBack"]))
         body += self.footer(lang) + "</body>\n</html>\n"
         self.files[vendor_path(v["id"], lang).lstrip("/") + "index.html"] = self.head(lang, title, desc, vendor_path(v["id"], lang), alt, jsonld) + body

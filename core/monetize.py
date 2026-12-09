@@ -11,9 +11,18 @@ Turning it on later (Vercel Pro) is configuration, not code:
     "monetization": {
       "enabled": true,                       # master switch for this catalog
       "affiliate": {"enabled": true},        # swap item URLs for affiliate URLs from monetization/affiliates.json
-      "placements": {"enabled": true,        # read paid plans from monetization/placements.json
-                     "plans": {"top": {"pay": "https://secure.wayforpay.com/...?ref={ref}"}}}
+      "placements": {"enabled": true,        # paid plans: texts from i18n "paid", plans from monetization/placements.json
+                     "plans": {"top": {"pay": "https://secure.wayforpay.com/...?ref={ref}"}}},
+      "own_prices": true,                    # own products show prices/links from their "commercial" block
+      "adsense": {"enabled": true, "client": "ca-pub-1234567890123456"}   # Auto ads script + ads.txt
     }
+
+  i18n.json, per language
+    "paid": {"plans": [...free, fast, top...], "payNote": "...", ...}   # replaces the same keys while placements are on
+    "affiliateNote": "Some links are affiliate links..."               # footer line, shown only if a page set uses one
+
+  item fields (allowed by every validator, see check_item)
+    "affiliate_url": "https://..."  "affiliate": false  "commercial": {"price_en": "...", "price_ru": "...", "price_uk": "...", "url": "..."}
 
 Data files (repo root, never published to Vercel; written by bots, reviewed in git):
 
@@ -32,12 +41,34 @@ Data files (repo root, never published to Vercel; written by bots, reviewed in g
 """
 import json
 import os
+import re
 from urllib.parse import quote, urlsplit
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(REPO, "monetization")
 AFFILIATE_REL = "sponsored nofollow noopener"
 PAID_PLANS = ("top", "fast")
+MONEY_FIELDS = {"affiliate_url", "affiliate", "commercial"}
+COMMERCIAL_KEYS = {"price_en", "price_ru", "price_uk", "url"}
+ADSENSE_CLIENT = re.compile(r"^ca-pub-\d{10,20}$")
+
+
+def check_item(item, where):
+    """Errors for the monetization fields of one catalog item (validators call this; the fields are optional)."""
+    errors = []
+    if "affiliate_url" in item and not str(item["affiliate_url"]).startswith("https://"):
+        errors.append("%s: affiliate_url must start with https://" % where)
+    if "affiliate" in item and item["affiliate"] is not False:
+        errors.append("%s: affiliate can only be false (opt-out); use affiliate_url for a manual link" % where)
+    if "commercial" in item:
+        c = item["commercial"]
+        if not isinstance(c, dict) or not c or set(c) - COMMERCIAL_KEYS:
+            errors.append("%s: commercial must be an object with keys from %s" % (where, sorted(COMMERCIAL_KEYS)))
+        elif "url" in c and not str(c["url"]).startswith("https://"):
+            errors.append("%s: commercial.url must start with https://" % where)
+        elif not item.get("own"):
+            errors.append("%s: commercial is only for own products (own: true)" % where)
+    return errors
 
 
 def host_of(url):
@@ -63,6 +94,11 @@ class Monetization:
         self.affiliate_on = self.enabled and bool(aff.get("enabled"))
         self.placements_on = self.enabled and bool(pl.get("enabled"))
         self.plans = pl.get("plans") or {}
+        self.own_prices_on = self.enabled and bool(m.get("own_prices"))
+        ads = m.get("adsense") or {}
+        self.adsense_client = ads.get("client", "") if self.enabled and ads.get("enabled") else ""
+        if self.adsense_client and not ADSENSE_CLIENT.match(self.adsense_client):
+            raise ValueError("site.json monetization.adsense.client must look like ca-pub-1234567890123456")
         self.links = {}
         if self.affiliate_on:
             for row in _load(os.path.join(data_dir, "affiliates.json"), {}).get("links", []):
@@ -75,6 +111,38 @@ class Monetization:
             for row in data.get("placements", []):
                 if row.get("catalog") == catalog and row.get("plan") in PAID_PLANS and row.get("until", "") >= as_of:
                     self.paid[row["id"]] = row["plan"]
+
+    # ---------- texts and own products ----------
+    def texts(self, T):
+        """i18n for one language: the "paid" block replaces the same keys while placements are on; never leaks otherwise."""
+        T = dict(T)
+        paid = T.pop("paid", None) or {}
+        if self.placements_on:
+            T.update(paid)
+        return T
+
+    def commercial(self, item):
+        """Own product with its prices/links restored from "commercial" while own_prices is on."""
+        if self.own_prices_on and item.get("own") and item.get("commercial"):
+            item = dict(item, **item["commercial"])
+        return item
+
+    @property
+    def claim_plan(self):
+        """Plan preselected by the "Is this your listing?" link."""
+        return "top" if self.placements_on else "free"
+
+    # ---------- ads ----------
+    def adsense_head(self):
+        if not self.adsense_client:
+            return ""
+        return ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" '
+                'crossorigin="anonymous"></script>' % self.adsense_client)
+
+    def ads_txt(self):
+        if not self.adsense_client:
+            return None
+        return "google.com, %s, DIRECT, f08c47fec0942fa0\n" % self.adsense_client.replace("ca-pub-", "pub-")
 
     # ---------- outbound links ----------
     def affiliate_url(self, item):

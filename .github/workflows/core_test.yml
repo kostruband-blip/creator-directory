@@ -8,6 +8,7 @@ on:
       - 'core/**'
       - 'monetization/**'
       - '*/build_site.py'
+      - '*/assets/app.js'
       - '.github/workflows/core_test.yml'
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - 'core/**'
       - 'monetization/**'
       - '*/build_site.py'
+      - '*/assets/app.js'
 
 permissions:
   contents: read
@@ -28,3 +30,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python core/test_core.py
+      - run: node core/test_app_js.js

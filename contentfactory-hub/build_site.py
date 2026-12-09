@@ -90,7 +90,7 @@ class Site(BaseSite):
     def __init__(self):
         super().__init__(ROOT)
         data = self.load("tools.json")
-        self.all = sort_tools(data["tools"])
+        self.all = sort_tools([self.money.commercial(t) for t in data["tools"]])
         self.by_id = {t["id"]: t for t in self.all}
         self.updated = data.get("updated", "")
         self.stacks = self.load("stacks.json")["stacks"]
@@ -131,9 +131,10 @@ class Site(BaseSite):
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
-                '<p>%s</p><p class="footer__disc">%s</p><p class="footer__meta">%s: %s &middot; &copy; 2026 ContentFactory Hub</p>'
+                '<p>%s</p><p class="footer__disc">%s</p>%s<p class="footer__meta">%s: %s &middot; &copy; 2026 ContentFactory Hub</p>'
                 '</div></footer>\n') % (esc(T["navStages"]), links, esc(T["navStacks"]), links2, esc(T["collsTitle"]), links3,
-                                        esc(T["footer"]), esc(T["disclosure"]), esc(T["updated"]), esc(self.updated))
+                                        esc(T["footer"]), esc(T["disclosure"]), self.affiliate_note(lang, self.all),
+                                        esc(T["updated"]), esc(self.updated))
 
     def badges(self, t, T):
         out = ""
@@ -464,7 +465,7 @@ class Site(BaseSite):
         similar = [o for o in self.stage_tools(t["stage"]) if o["id"] != t["id"]][:6]
         stacks = self.stacks_with(t["id"])
         in_colls = [c for c in self.colls if matches(t, c["rule"])]
-        claim = home_path(lang) + "?apply=free&claim=" + t["id"] + "#add"
+        claim = self.claim_link(lang, t["id"])
         href, rel = self.money.outbound(t, "noopener" if t.get("own") else "noopener nofollow")
         tg = ""
         if t.get("tg"):
@@ -492,7 +493,7 @@ class Site(BaseSite):
             '<aside class="vendor__side"><dl class="facts">'
             '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl>'
             '%s'
-            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a></div></aside>'
+            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a>%s</div></aside>'
             '</article>%s'
             '<section class="section-in"><h2>%s</h2><div class="grid">%s</div></section>'
             '<p class="back"><a class="btn btn--ghost" href="%s#tools">%s</a></p>'
@@ -503,7 +504,7 @@ class Site(BaseSite):
              esc(T["tStage"]), esc(S["name"]), esc(T["tPrice"]), esc(price_text(t, lang, T)),
              esc(T["tApi"]), esc(T["yes"] if t["api"] else T["no"]), esc(T["tOss"]), esc(T["yes"] if t["oss"] else T["no"]),
              self.tip_box(lang, t["stage"]),
-             esc(T["tClaim"]), esc(T["tClaimText"]), claim, esc(T["tUpgrade"]),
+             esc(T["tClaim"]), esc(T["tClaimText"]), claim, esc(T["tUpgrade"]), "" if t.get("own") else self.pay_buttons(t, lang),
              extra, esc(T["tSimilar"]), "".join(self.card(o, lang) for o in similar), home_path(lang), esc(T["back"]))
         body += self.footer(lang)
         self.write(tool_path(t["id"], lang), self.head(lang, title, desc, tool_path(t["id"], lang), alt, jsonld), body)

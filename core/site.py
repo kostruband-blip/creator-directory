@@ -32,6 +32,13 @@ class BaseSite:
         self.i18n = self.load("i18n.json")
         self.site_url = os.environ.get("SITE_URL", self.cfg["site_url"]).rstrip("/")
         self.money = Monetization(self.cfg, os.path.basename(os.path.normpath(root)))
+        self.i18n = {l: self.money.texts(T) for l, T in self.i18n.items()}
+        theme = self.cfg.get("theme") or {}
+        self.theme_color = theme.get("color") or self.THEME_COLOR
+        self.theme_vars = theme.get("vars") or {}
+        for k, v in self.theme_vars.items():
+            if not re.match(r"^--[a-z0-9-]+$", k) or not re.match(r"^[#a-zA-Z0-9(),.%\s-]+$", str(v)):
+                raise ValueError("site.json theme.vars: bad CSS variable %s: %s" % (k, v))
         self.files = {}
 
     # ---------- files ----------
@@ -68,11 +75,36 @@ class BaseSite:
             '<meta name="twitter:card" content="summary">\n'
             '<meta name="theme-color" content="%s">\n'
             '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
-            '<link rel="stylesheet" href="/assets/styles.css?v=%s">\n%s%s\n</head>\n'
+            '<link rel="stylesheet" href="/assets/styles.css?v=%s">\n%s%s%s%s\n</head>\n'
         ) % (lang, esc(title), esc(desc), '<meta name="robots" content="noindex">\n' if noindex else "",
              canon, alts, og_type, esc(T["brand"]), esc(title), esc(desc), canon, OG_LOCALE[lang],
-             self.THEME_COLOR, self.asset_version("assets/styles.css"), jsonld_script(jsonld),
-             metrika_script(self.cfg.get("metrika_id")))
+             esc(self.theme_color), self.asset_version("assets/styles.css"), self.theme_style(), jsonld_script(jsonld),
+             metrika_script(self.cfg.get("metrika_id")), self.money.adsense_head())
+
+    def theme_style(self):
+        """site.json "theme": {"vars": {"--accent": "#2f6f5e"}} overrides the stylesheet's CSS variables."""
+        if not self.theme_vars:
+            return ""
+        return "<style>:root{%s}</style>\n" % ";".join("%s:%s" % (k, v) for k, v in sorted(self.theme_vars.items()))
+
+    # ---------- monetization pieces ----------
+    def claim_link(self, lang, item_id):
+        return home_path(lang) + "?apply=" + self.money.claim_plan + "&claim=" + item_id + "#add"
+
+    def pay_buttons(self, item, lang):
+        """Direct payment links for the paid plans of this item (item page, "Is this your listing?" box)."""
+        out = ""
+        for p in self.i18n[lang].get("plans", []):
+            url = self.money.pay_link(p["id"], item["id"])
+            if url:
+                out += '<a class="btn btn--primary" href="%s" target="_blank" rel="nofollow noopener">%s &middot; %s</a>' % (
+                    esc(url), esc(p["name"]), esc(p["price"]))
+        return '<div class="claim__pay">%s</div>' % out if out else ""
+
+    def affiliate_note(self, lang, items):
+        if not self.money.uses_affiliates(items):
+            return ""
+        return '<p class="footer__disc">%s</p>' % esc(self.i18n[lang]["affiliateNote"])
 
     def lang_switch(self, lang, alt_paths):
         return "".join('<a class="lang__btn" href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
@@ -99,6 +131,11 @@ class BaseSite:
             for rel in self.files:
                 if rel.endswith(".html"):
                     self.files[rel] = re.sub(r"(<body[^>]*>\n)", lambda mm: mm.group(1) + pixel, self.files[rel], count=1)
+        ads = self.money.ads_txt()
+        if ads:
+            self.files["ads.txt"] = ads
+        elif os.path.isfile(os.path.join(self.root, "ads.txt")):
+            os.remove(os.path.join(self.root, "ads.txt"))  # AdSense switched off: no stale ads.txt
         for rel, content in self.files.items():
             path = os.path.join(self.root, rel)
             os.makedirs(os.path.dirname(path) or self.root, exist_ok=True)

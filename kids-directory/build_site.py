@@ -113,8 +113,9 @@ class Site(BaseSite):
         links = " ".join('<a href="%s">%s</a>' % (coll_path(c["id"], lang), esc(c["name_" + lang])) for c in self.colls)
         return ('<footer class="footer"><div class="container">'
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
-                '<p>%s</p><p class="footer__meta">%s: %s &middot; &copy; 2026 TaleNook</p>'
-                '</div></footer>\n') % (esc(T["navBest"]), links, esc(T["footer"]), esc(T["updated"]), esc(self.updated))
+                '<p>%s</p>%s<p class="footer__meta">%s: %s &middot; &copy; 2026 TaleNook</p>'
+                '</div></footer>\n') % (esc(T["navBest"]), links, esc(T["footer"]), self.affiliate_note(lang, self.all),
+                                        esc(T["updated"]), esc(self.updated))
 
     def flags(self, t, T):
         out = ""
@@ -320,7 +321,7 @@ class Site(BaseSite):
         others.sort(key=lambda o: (-len(langs & set(o["langs"])), o["type"] != t["type"]))
         similar = "".join(self.card(o, lang) for o in others[:6])
         in_colls = [c for c in self.colls if matches(t, c["rule"])]
-        claim = home_path(lang) + "?apply=free&claim=" + t["id"] + "#add"
+        claim = self.claim_link(lang, t["id"])
         href, rel = self.money.outbound(t, "noopener nofollow")
         ads = {True: T["adsYes"], False: T["adsNo"], None: T["adsUnknown"]}[t["ads"]]
         orig = ""
@@ -351,7 +352,7 @@ class Site(BaseSite):
             '<aside class="vendor__side"><dl class="facts">'
             '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd>'
             '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl>'
-            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a></div></aside>'
+            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a>%s</div></aside>'
             '</article>%s'
             '<section class="section-in"><h2>%s</h2><div class="grid">%s</div></section>'
             '<p class="back"><a class="btn btn--ghost" href="%s#tales">%s</a></p>'
@@ -365,7 +366,7 @@ class Site(BaseSite):
              esc(T["tPrice"]), esc(t["price_" + lang]), esc(T["tAds"]), esc(ads),
              esc(T["tOffline"]), esc(T["offlineYes"] if t["offline"] else T["offlineNo"]),
              esc(T["tPlatforms"]), esc(", ".join(T["platforms"][p] for p in t["platforms"])),
-             esc(T["tClaim"]), esc(T["tClaimText"]), claim, esc(T["tUpgrade"]),
+             esc(T["tClaim"]), esc(T["tClaimText"]), claim, esc(T["tUpgrade"]), self.pay_buttons(t, lang),
              colls_html, esc(T["tSimilar"]), similar, home_path(lang), esc(T["tBack"]))
         body += self.footer(lang) + "</body>\n</html>\n"
         self.files[tale_path(t["id"], lang).lstrip("/") + "index.html"] = self.head(lang, title, desc, tale_path(t["id"], lang), alt, jsonld) + body
