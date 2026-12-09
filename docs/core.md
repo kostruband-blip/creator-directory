@@ -1,7 +1,7 @@
 # Ядро каталогов (`core/`) и слой монетизации
 
-Ядро — общий движок трёх каталогов: TaleNook (`kids-directory`), WedWonders (`wedding-directory`) и ContentFactory Hub (`contentfactory-hub`).
-CreatorDirectory (корень репозитория) пока живёт на своих скриптах, его перенос — последний шаг плана.
+Ядро — общий движок всех каталогов: TaleNook (`kids-directory`), WedWonders (`wedding-directory`), ContentFactory Hub (`contentfactory-hub`)
+и CreatorDirectory (корень репозитория, `build_site.py`, шаг 8 — см. раздел «CreatorDirectory на ядре» ниже).
 
 ## Что где лежит
 
@@ -178,4 +178,36 @@ Webhook-функцию в репозиторий не кладём, пока н�
 5. ~~Поля и фильтры из конфигурации: новый каталог = папка без кода~~ ✓ — `core/catalog.py`, описание в [catalog-config.md](catalog-config.md)
 6. ~~Импорт CSV + общий валидатор (никогда не менять существующие id/slug, дубли по домену, `--dry-run`)~~ ✓ — `core/importer.py`, workflow «Import items», «URL guard»
 7. ~~Workflow «Новый каталог» (Gemini → конфиг + реальные позиции → проверка ссылок → PR) и оценка на 60/90 день~~ ✓ — `core/factory.py`, `core/gemini.py`, `core/review.py`, workflows «New catalog» и «Catalog review», см. [catalog-factory.md](catalog-factory.md)
-8. Перенос CreatorDirectory на ядро с сохранением адресов.
+8. ~~Перенос CreatorDirectory на ядро с сохранением адресов~~ ✓ — `build_site.py` в корне, см. ниже
+
+## CreatorDirectory на ядре (шаг 8)
+
+CreatorDirectory остался в корне репозитория и на тех же адресах: `/`, `/ru`, `/uk`, `/tools/<id>/` (+ `ru/`, `uk/`),
+`/best/` и `/best/<slug>/` (+ `ru/`, `uk/`). Язык в адресе — **суффикс** (`/tools/<id>/ru/`), а не префикс, как у
+каталогов на `core/catalog.py`, поэтому сайт не переведён на `catalog.py`: его `Site(BaseSite)` в `build_site.py`
+сам строит пути, а от ядра берёт всё общее — чтение `site.json`/`i18n.json`, `SITE_URL`, цвет темы и весь слой
+монетизации (`core/monetize.py`).
+
+| Файл в корне | Что в нём |
+|---|---|
+| `build_site.py` | сборка: блоки `index.html`, страницы сервисов и подборок, `sitemap.xml`, `robots.txt`, `ads.txt` |
+| `build_seo.py` | то же под старым именем (на него ссылаются workflows, `auto_update_directory.py`, README) |
+| `site.json` | адрес сайта, Метрика, флагман, бот, свои домены, «Экосистема» в подвале; сюда же добавляется блок `"monetization"` |
+| `i18n.json` | тексты страниц (`page`) и подборок (`coll`) на EN/RU/UA |
+| `collections.json` | подборки `/best/<slug>/`: фильтр по категории или цене и тексты на 3 языках |
+| `tools.json`, `tool_details.json` | данные, как и раньше |
+
+`site.json`, `i18n.json` и `collections.json` в корне не публикуются (`.vercelignore`). Сборка без блока `"monetization"`
+даёт те же страницы байт в байт (это проверяет `core/test_root_site.py` и workflow «Validate catalog»).
+
+Когда монетизация включена (тот же блок, что у других каталогов, имя каталога в `monetization/placements.json` —
+`creator-directory`):
+* кнопки «Перейти на сайт» на страницах сервисов, в подборках и в карточках главной ведут на партнёрские ссылки
+  с `rel="sponsored nofollow noopener"`; свои продукты не оборачиваются никогда;
+* платные Top / Fast-Track идут сразу после закреплённых своих продуктов, с плашкой «Топ»; в блоке «Это ваш сервис?»
+  появляются кнопки оплаты со ссылкой `{ref}` = `creator-directory:<id>`;
+* в `<head>` — AdSense / автопартнёрка, в подвале — строка о партнёрских ссылках, рядом с сайтом — `ads.txt`;
+* профиль `passive` (`submissions: false`) убирает «Это ваш сервис?», «Добавить сервис» и пункт меню «Submit».
+Главная рисуется `assets/app.js` из публичного `/tools.json`, который не меняется: партнёрские ссылки и тарифы
+сборка передаёт в `window.CD_MONEY` внутри блока `<!-- MONEY:START -->` в `index.html` (только пока монетизация включена).
+Ручное или webhook-размещение: workflow «Paid placements», каталог `creator-directory`.

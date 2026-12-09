@@ -23,7 +23,7 @@
       found: function (n, total) { return "Showing " + n + " of " + total + " tools"; },
       empty: "Nothing found. Try another keyword or reset the filters.",
       reset: "Reset filters",
-      visit: "Visit website", openTg: "Open in Telegram", orderTg: "Details in Telegram", featured: "Featured",
+      visit: "Visit website", openTg: "Open in Telegram", orderTg: "Details in Telegram", featured: "Featured", plan: { top: "Top", fast: "Fast-Track" },
       pricingLabel: "Price:", loadError: "Could not load the live catalog. Showing a cached version.",
       submitTitle: "Submit Your Tool",
       submitSub: "Get your AI tool or Telegram bot in front of YouTube, TikTok and Telegram creators. Listing is free.",
@@ -56,7 +56,7 @@
       found: function (n, total) { return "Показано " + n + " из " + total; },
       empty: "Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.",
       reset: "Сбросить фильтры",
-      visit: "Перейти на сайт", openTg: "Открыть в Telegram", orderTg: "Подробнее в Telegram", featured: "Закреплено",
+      visit: "Перейти на сайт", openTg: "Открыть в Telegram", orderTg: "Подробнее в Telegram", featured: "Закреплено", plan: { top: "Топ", fast: "Fast-Track" },
       pricingLabel: "Цена:", loadError: "Не удалось загрузить актуальный каталог. Показана сохранённая версия.",
       submitTitle: "Добавить сервис",
       submitSub: "Покажите свой ИИ-сервис или Telegram-бота авторам YouTube, TikTok и Telegram. Размещение бесплатное.",
@@ -89,7 +89,7 @@
       found: function (n, total) { return "Показано " + n + " з " + total; },
       empty: "Нічого не знайдено. Спробуйте інший запит або скиньте фільтри.",
       reset: "Скинути фільтри",
-      visit: "Перейти на сайт", openTg: "Відкрити в Telegram", orderTg: "Детальніше в Telegram", featured: "Закріплено",
+      visit: "Перейти на сайт", openTg: "Відкрити в Telegram", orderTg: "Детальніше в Telegram", featured: "Закріплено", plan: { top: "Топ", fast: "Fast-Track" },
       pricingLabel: "Ціна:", loadError: "Не вдалося завантажити актуальний каталог. Показано збережену версію.",
       submitTitle: "Додати сервіс",
       submitSub: "Покажіть свій ШІ-сервіс або Telegram-бота авторам YouTube, TikTok і Telegram. Розміщення безкоштовне.",
@@ -255,6 +255,7 @@
     var badge = field(x, "badge");
     var isOwn = /(koshorts|creator-studio-ai-psi|creator-directory-chi)\.vercel\.app/.test(x.url);
     var rel = isOwn ? "noopener" : "noopener nofollow";
+    var m = money(x);  // affiliate link / paid plan - only while monetization is on (build_site.py)
     var html = '<article class="card' + (x.featured ? " card--featured" : "") + '" id="' + esc(x.id) + '">' +
       '<div class="card__top">' +
         '<div class="card__logo" aria-hidden="true">' + esc(x.logo || initials(x.name)) + "</div>" +
@@ -262,6 +263,7 @@
           '<h3 class="card__title"><a href="' + esc(toolPath(x.id)) + '">' + esc(x.name) + "</a></h3>" +
           '<div class="card__meta">' +
             (x.featured ? '<span class="pill pill--featured"><span class="i i-star" aria-hidden="true"></span> ' + esc(d.featured) + "</span>" : "") +
+            (m.plan && d.plan[m.plan] ? '<span class="pill pill--badge pill--' + esc(m.plan) + '">' + esc(d.plan[m.plan]) + "</span>" : "") +
             (badge ? '<span class="pill pill--badge">' + esc(badge) + "</span>" : "") +
              catsOf(x).map(function (c) { return '<span class="pill">' + esc(d.cat[c]) + "</span>"; }).join("") +
             '<span class="pill pill--' + esc(x.pricing_type) + '">' + esc(d.price[x.pricing_type]) + "</span>" +
@@ -277,7 +279,7 @@
         : field(x, "case") ? '<p class="case-link case-link--static"><span class="i i-play" aria-hidden="true"></span> ' + esc(field(x, "case")) + "</p>" : "") +
       '<div class="card__actions">' +
         (x.tg ? '<a class="btn btn--tg" href="' + esc(safeUrl(x.tg)) + '" target="_blank" rel="noopener">' + esc(x.tg_cta === "order" ? d.orderTg : d.openTg) + "</a>" : "") +
-        (x.url !== x.tg ? '<a class="btn ' + (x.featured ? "btn--gold" : "btn--ghost") + '" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="' + rel + '">' + esc(d.visit) + ' <span class="i i-arrow" aria-hidden="true"></span></a>' : "") +
+        (x.url !== x.tg ? '<a class="btn ' + (x.featured ? "btn--gold" : "btn--ghost") + '" href="' + esc(safeUrl(m.go || x.url)) + '" target="_blank" rel="' + esc(m.rel || rel) + '">' + esc(d.visit) + ' <span class="i i-arrow" aria-hidden="true"></span></a>' : "") +
         '<a class="btn btn--link" href="' + esc(toolPath(x.id)) + '">' + esc(d.details) + "</a>" +
       "</div>" +
     "</article>";
@@ -299,11 +301,23 @@
   }
 
   /* ---------- Data ---------- */
+  // window.CD_MONEY = {id: {go, rel, plan}} is written into index.html by build_site.py only while
+  // monetization is on (affiliate links, paid Top / Fast-Track placements); otherwise every lookup is empty.
+  function money(x) {
+    var all = window.CD_MONEY || {};
+    return Object.prototype.hasOwnProperty.call(all, x.id) ? all[x.id] : {};
+  }
+  var PLAN_RANK = { top: 0, fast: 1 };
+  function planRank(x) {
+    var p = money(x).plan;
+    return p in PLAN_RANK ? PLAN_RANK[p] : 2;
+  }
+
   function sortTools(list) {
-    // Featured first (keeps file order inside each group => KoShorts stays #1)
+    // Our pinned tools, then paid Top / Fast-Track, then featured; file order inside each group => KoShorts stays #1
     return list.map(function (x, i) { return { x: x, i: i }; })
       .sort(function (a, b) {
-        return (b.x.pinned === true) - (a.x.pinned === true) ||
+        return (b.x.pinned === true) - (a.x.pinned === true) || planRank(a.x) - planRank(b.x) ||
           (b.x.featured === true) - (a.x.featured === true) || a.i - b.i;
       })
       .map(function (o) { return o.x; });

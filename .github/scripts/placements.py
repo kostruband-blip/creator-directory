@@ -50,8 +50,15 @@ def save(data):
         f.write("\n")
 
 
+ROOT_CATALOG = "creator-directory"  # CreatorDirectory lives in the repository root (build_site.py there)
+
+
+def catalog_dir(catalog):
+    return REPO if catalog == ROOT_CATALOG else os.path.join(REPO, catalog)
+
+
 def catalog_cfg(catalog):
-    path = os.path.join(REPO, catalog, "site.json")
+    path = os.path.join(catalog_dir(catalog), "site.json")
     if not ID.match(catalog or "") or not os.path.isfile(path):
         raise SystemExit("unknown catalog '%s' (a folder with site.json)" % catalog)
     with open(path, encoding="utf-8") as f:
@@ -60,9 +67,9 @@ def catalog_cfg(catalog):
 
 def item_exists(catalog, item):
     """Any top-level list of objects with this id and a url in the catalog's JSON files (tales/vendors/tools...)."""
-    folder = os.path.join(REPO, catalog)
+    folder = catalog_dir(catalog)
     for name in sorted(os.listdir(folder)):
-        if not name.endswith(".json") or name in ("site.json", "i18n.json", "vercel.json"):
+        if not name.endswith(".json") or name in ("site.json", "i18n.json", "vercel.json", "collections.json"):
             continue
         try:
             with open(os.path.join(folder, name), encoding="utf-8") as f:
@@ -80,7 +87,7 @@ def rebuild(catalogs, notes):
         if not Monetization(catalog_cfg(cat), cat).placements_on:
             notes.append("%s: paid placements are off in site.json - saved, pages not changed" % cat)
             continue
-        folder = os.path.join(REPO, cat)
+        folder = catalog_dir(cat)
         cmd = ["build_site.py"] if os.path.isfile(os.path.join(folder, "build_site.py")) else \
             [os.path.join(REPO, "core", "catalog.py"), "."]  # config-driven catalog (site.json "engine": "core")
         r = subprocess.run([sys.executable] + cmd, cwd=folder, capture_output=True, text=True)

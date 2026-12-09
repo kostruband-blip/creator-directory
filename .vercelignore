@@ -11,6 +11,10 @@ outreach.json
 # Shared catalog engine and monetization data (affiliate links, paid placements): build-time only.
 /core
 /monetization
+# CreatorDirectory (root) build config - read by build_site.py only.
+/site.json
+/i18n.json
+/collections.json
 # Paid listings are paused (Vercel Hobby = non-commercial use only): the USDT payment functions are not deployed.
 # See docs/monetization-paused.md for how to turn them back on.
 /api/crypto_*.py
