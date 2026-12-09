@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.dirname(ROOT))  # repo root, for core/
 from core.monetize import MONEY_FIELDS, check_item  # noqa: E402
 CATS = {"magnets", "shows", "guestbook", "booths", "live_art", "decor"}
-CURRENCIES = {"USD", "GBP", "EUR", "AUD", "AED", "UAH"}
+CURRENCIES = {"USD", "GBP", "EUR", "AUD", "AED", "UAH", "PLN", "CZK", "MDL", "KZT", "GEL", "ILS"}
 UNITS = {"", "hour", "day", "item"}
 REQUIRED = ["id", "name", "cat", "country", "city", "url", "price", "price_level",
             "desc_en", "desc_ru", "desc_uk", "featured", "plan", "added_at"]

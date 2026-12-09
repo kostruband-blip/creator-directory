@@ -29,8 +29,8 @@
     var num = fmtNum(p.amount), val;
     var sym = { USD: "$", GBP: "\u00a3", EUR: "\u20ac", AUD: "A$" };
     if (p.currency === "UAH") val = WD.lang === "en" ? "UAH " + num : num + "\u00a0\u0433\u0440\u043d";
-    else if (p.currency === "AED") val = "AED " + num;
-    else val = sym[p.currency] + num;
+    else if (sym[p.currency]) val = sym[p.currency] + num;
+    else val = p.currency + " " + num;
     return T.from + " " + val + (p.unit ? " " + T.unit[p.unit] : "");
   }
   function place(v) {
