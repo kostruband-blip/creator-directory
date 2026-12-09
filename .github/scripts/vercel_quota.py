@@ -65,7 +65,16 @@ def main():
     by_target = Counter((d.get("target") or "preview") for d in deps)
     lines = ["Сейчас %s (Киев). За последние 24 ч развёртываний: %d из %d." % (kyiv(now), n, LIMIT),
              "По проектам: " + ", ".join("%s %d" % kv for kv in by_project.most_common()),
-             "Production %d, превью %d." % (by_target.get("production", 0), n - by_target.get("production", 0))]
+             "Production %d, превью %d." % (by_target.get("production", 0), n - by_target.get("production", 0)),
+             "Статусы: " + ", ".join("%s %d" % kv for kv in Counter((d.get("state") or d.get("readyState") or "?") for d in deps).most_common())]
+    errs = sorted((d.get("createdAt") or 0) for d in deps if (d.get("state") or d.get("readyState")) == "ERROR")
+    if errs:
+        lines.append("ERROR: первая %s, последняя %s (Киев)." % (kyiv(errs[0]), kyiv(errs[-1])))
+    ok = sorted((d.get("createdAt") or 0) for d in deps if (d.get("state") or d.get("readyState")) != "ERROR")
+    if len(ok) >= LIMIT:
+        lines.append("Если ERROR не считаются: первое свободное %s по Киеву." % kyiv(ok[len(ok) - LIMIT] + WINDOW_MS))
+    hours = Counter(kyiv(t)[:8] + "00" for t in times)
+    lines.append("По часам: " + ", ".join("%s %d" % kv for kv in sorted(hours.items())))
     if n >= LIMIT:
         # rolling window: the k-th oldest deployment leaves the window 24 h after it was created
         first = times[n - LIMIT] + WINDOW_MS
