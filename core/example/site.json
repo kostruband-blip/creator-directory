@@ -1,0 +1,101 @@
+{
+  "engine": "core",
+  "site_url": "https://example-catalog.vercel.app",
+  "vercel_names": [
+    "learnfree-catalog"
+  ],
+  "contact_email": "",
+  "github_issues": "https://github.com/kostruband-blip/creator-directory/issues/new",
+  "issue_label": "example-catalog",
+  "logo_icon": "book",
+  "schema_type": "WebSite",
+  "items": {
+    "file": "items.json",
+    "path": "t"
+  },
+  "fields": [
+    {
+      "id": "type",
+      "kind": "enum",
+      "values": [
+        "courses",
+        "app",
+        "video",
+        "practice"
+      ],
+      "filter": "chips",
+      "icons": {
+        "courses": "book",
+        "app": "app",
+        "video": "youtube",
+        "practice": "code"
+      }
+    },
+    {
+      "id": "subjects",
+      "kind": "tags",
+      "values": [
+        "coding",
+        "languages",
+        "math",
+        "science",
+        "business"
+      ],
+      "filter": "select",
+      "card": true,
+      "icon": "layers"
+    },
+    {
+      "id": "pricing",
+      "kind": "enum",
+      "values": [
+        "free",
+        "freemium"
+      ],
+      "filter": "select"
+    },
+    {
+      "id": "certificate",
+      "kind": "flag",
+      "filter": "toggle",
+      "card": true,
+      "icon": "star"
+    },
+    {
+      "id": "price",
+      "kind": "text",
+      "card": true
+    }
+  ],
+  "collections": [
+    {
+      "id": "learn-to-code-free",
+      "icon": "code",
+      "rule": {
+        "subjects": "coding"
+      }
+    },
+    {
+      "id": "with-certificate",
+      "icon": "star",
+      "rule": {
+        "certificate": true
+      }
+    },
+    {
+      "id": "completely-free",
+      "icon": "heart",
+      "rule": {
+        "pricing": "free"
+      }
+    }
+  ],
+  "theme": {
+    "color": "#f4f8f6",
+    "vars": {
+      "--accent": "#1f6f54",
+      "--accent-hover": "#17573f",
+      "--accent-soft": "#e3f2ec"
+    }
+  }
+}

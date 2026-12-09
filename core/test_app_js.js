@@ -30,4 +30,45 @@ for (const [dir, v] of [["kids-directory", "TN"], ["wedding-directory", "WD"], [
   console.log(dir, ok1 && ok2 ? "OK" : "FAIL (affiliate=" + ok1 + ", plain=" + ok2 + ")");
   if (!(ok1 && ok2)) failed++;
 }
+
+// CreatorDirectory (repository root): the home grid comes from /tools.json; affiliate links and paid plans arrive in
+// window.CD_MONEY (written into index.html by build_site.py only while monetization is on).
+{
+  const app = fs.readFileSync(path.join(REPO, "assets/app.js"), "utf8");
+  const v = app.indexOf("var I18N = {"), open = app.indexOf("{", v);
+  let depth = 0, end = open;
+  for (; end < app.length; end++) {
+    if (app[end] === "{") depth++;
+    else if (app[end] === "}" && --depth === 0) break;
+  }
+  const i18n = app.slice(v, end + 1) + ";";
+  const fns = ["esc", "toolPath", "safeUrl", "t", "field", "catsOf", "initials", "money", "planRank", "sortTools", "card"]
+    .map(n => extract(app, n)).join("\n");
+  const tools = JSON.parse(fs.readFileSync(path.join(REPO, "tools.json"), "utf8")).tools;
+  const paid = tools[tools.length - 1], plain = tools[tools.length - 2];
+  const run = (money) => {
+    const ctx = { window: { CD_MONEY: money }, tools, out: null }; vm.createContext(ctx);
+    vm.runInContext("var state = { lang: 'en' }; var CATS = ['shorts', 'captions', 'dubbing', 'thumbnails', 'analytics', 'telegram']; var PLAN_RANK = { top: 0, fast: 1 };\n" + i18n + "\n" + fns +
+      "\nvar s = sortTools(tools); out = { order: s.map(function (x) { return x.id; }), cards: s.map(card) };", ctx);
+    return ctx.out;
+  };
+  let ok = true;
+  try {
+    const off = run(undefined);
+    const firstPlain = off.order.findIndex(id => !tools.find(x => x.id === id).pinned);
+    const cardOf = (r, id) => r.cards[r.order.indexOf(id)];
+    const on = run({ [paid.id]: { go: "https://aff.example/p", rel: "sponsored nofollow noopener", plan: "top" } });
+    const checks = {
+      "off: plain link": cardOf(off, plain.id).includes('href="' + plain.url + '" target="_blank" rel="noopener nofollow"'),
+      "off: no plan pill": !off.cards.join("").includes("pill--top"),
+      "on: affiliate link": cardOf(on, paid.id).includes('href="https://aff.example/p" target="_blank" rel="sponsored nofollow noopener"'),
+      "on: Top pill": cardOf(on, paid.id).includes('pill--top">Top<'),
+      "on: paid tool right after pinned": on.order[firstPlain] === paid.id,
+      "on: other tools unchanged": cardOf(on, plain.id) === cardOf(off, plain.id),
+    };
+    for (const [k, val] of Object.entries(checks)) if (!val) { console.log("creator-directory FAIL", k); ok = false; }
+  } catch (e) { console.log("creator-directory ERROR", e.message); ok = false; }
+  console.log("creator-directory", ok ? "OK" : "FAIL");
+  if (!ok) failed++;
+}
 process.exit(failed ? 1 : 0);

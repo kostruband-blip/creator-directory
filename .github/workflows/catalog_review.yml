@@ -1,0 +1,80 @@
+name: Catalog review
+
+# Day 60 / day 90 review of the catalogs by Google Search Console data (step 7, core/review.py).
+# Factory catalogs (site.json "factory") with fewer than day60_min_impressions on day 60 are switched to noindex
+# through a pull request; on day 90 the report recommends merging or removing the weak ones (a person decides).
+# Hand-made catalogs and CreatorDirectory are only reported. Without Search Console data nothing is changed.
+# Secrets: GOOGLE_SA_JSON (the service account that registered the sites), optional TELEGRAM_*.
+on:
+  schedule:
+    - cron: '41 6 * * 1'   # every Monday
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: 'Open a pull request with noindex for day-60 failures'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HAS_GOOGLE: ${{ secrets.GOOGLE_SA_JSON != '' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Google auth library
+        if: env.HAS_GOOGLE == 'true'
+        run: pip install -q google-auth requests
+      - name: Review
+        id: rev
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          OPEN_PR: ${{ github.event_name == 'schedule' || github.event.inputs.open_pr == 'true' }}
+        run: |
+          ARGS=""
+          [ "$OPEN_PR" = "true" ] && ARGS="--apply"
+          python core/review.py $ARGS --report "$RUNNER_TEMP/review.md"
+      - name: Pull request with noindex
+        if: steps.rev.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FOLDERS: ${{ steps.rev.outputs.folders }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BR="review/noindex-${{ github.run_number }}"
+          git checkout -q -b "$BR"
+          git add -A $FOLDERS
+          git commit -qm "Catalog review: noindex $FOLDERS"
+          git push -q origin "$BR"
+          gh pr create --base main --head "$BR" --title "Catalog review: noindex $FOLDERS" --body-file "$RUNNER_TEMP/review.md" \
+            || echo "::warning::Could not open the pull request; branch $BR is pushed."
+      - name: Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          LINES=$(grep -E 'noindex|merge|Speed|Switched' "$RUNNER_TEMP/review.md" 2>/dev/null | grep -v '^| \[creator' | head -12 | sed -E 's/\[([^]]*)\]\([^)]*\)/\1/g')
+          TEXT="Обзор каталогов (Search Console):
+          ${LINES:-нет изменений}
+          $RUN_URL"
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${TEXT}" || true

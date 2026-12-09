@@ -1,7 +1,8 @@
 name: Test catalog core
 
 # Offline tests of core/ (shared engine of the catalog sites): monetization logic, and builds of all three
-# catalogs with monetization off (must equal the committed pages) and on (affiliate links, paid placement).
+# catalogs + CreatorDirectory (repository root) with monetization off (must equal the committed pages) and on (affiliate links, paid placement),
+# and the config-driven catalog engine (core/catalog.py) on core/example.
 on:
   pull_request:
     paths:
@@ -9,8 +10,16 @@ on:
       - 'monetization/**'
       - '*/build_site.py'
       - '*/assets/app.js'
+      - 'build_site.py'
+      - 'build_seo.py'
+      - 'assets/app.js'
+      - 'site.json'
+      - 'i18n.json'
+      - 'collections.json'
       - '.github/scripts/placements.py'
       - '.github/scripts/test_placements.py'
+      - '.github/scripts/url_guard.py'
+      - '.github/scripts/test_url_guard.py'
       - '.github/workflows/core_test.yml'
   push:
     branches: [main]
@@ -19,6 +28,12 @@ on:
       - 'monetization/**'
       - '*/build_site.py'
       - '*/assets/app.js'
+      - 'build_site.py'
+      - 'build_seo.py'
+      - 'assets/app.js'
+      - 'site.json'
+      - 'i18n.json'
+      - 'collections.json'
       - '.github/scripts/placements.py'
 
 permissions:
@@ -33,5 +48,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python core/test_core.py
+      - run: python core/test_root_site.py
       - run: node core/test_app_js.js
       - run: python .github/scripts/test_placements.py
+      - run: python .github/scripts/test_url_guard.py
+      - run: python core/test_importer.py
+      - run: python core/test_factory.py
+      - name: Install jsdom for the app.js browser test
+        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@24
+      - name: Config-driven catalog engine (core/catalog.py + core/assets/app.js)
+        env:
+          NODE_PATH: ${{ runner.temp }}/jsdom/node_modules
+        run: python core/test_catalog.py

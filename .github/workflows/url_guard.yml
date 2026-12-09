@@ -1,0 +1,26 @@
+name: URL guard
+
+# A pull request must not delete a published page (ids/slugs are addresses known to Google and visitors)
+# unless the project's vercel.json redirects the old address. See .github/scripts/url_guard.py.
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - '**/vercel.json'
+      - 'vercel.json'
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: No published page disappears without a redirect
+        run: python .github/scripts/url_guard.py "origin/${{ github.base_ref }}"

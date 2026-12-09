@@ -1,0 +1,89 @@
+name: Import items
+
+# Import a table (CSV / TSV, e.g. a Google Sheet published as CSV) into a config-driven catalog
+# (site.json "engine": "core"). See core/importer.py and docs/catalog-config.md.
+#   1. dry run (default): only the report - what would be added / updated / skipped, and every error;
+#   2. real run: items.json is updated, the catalog is rebuilt and a pull request is opened for review
+#      (or, with target=main, committed straight to main).
+# Existing ids are never changed; nothing is written if any row is invalid.
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'Catalog folder, e.g. pet-shelters'
+        required: true
+      source:
+        description: 'https:// link to the CSV (Google Sheets: File -> Share -> Publish to web -> CSV)'
+        required: true
+      update:
+        description: 'Also update items that are already in the catalog (only non-empty cells)'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Only show the report, change nothing'
+        type: boolean
+        default: true
+      target:
+        description: 'Where the result goes'
+        type: choice
+        options: [pull_request, main]
+        default: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: import-${{ github.event.inputs.folder }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Import
+        id: imp
+        env:
+          FOLDER: ${{ github.event.inputs.folder }}
+          SOURCE: ${{ github.event.inputs.source }}
+          UPDATE: ${{ github.event.inputs.update }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          case "$FOLDER" in *[!a-z0-9-]*|"") echo "::error::folder must be lowercase-with-dashes"; exit 1;; esac
+          ARGS=""
+          [ "$UPDATE" = "true" ] && ARGS="$ARGS --update"
+          [ "$DRY_RUN" = "true" ] && ARGS="$ARGS --dry-run"
+          python core/importer.py "$FOLDER" "$SOURCE" $ARGS
+      - name: Rebuild the catalog
+        if: steps.imp.outputs.written == 'true'
+        env:
+          FOLDER: ${{ github.event.inputs.folder }}
+        run: python core/catalog.py "$FOLDER"
+      - name: Pull request or commit
+        if: steps.imp.outputs.written == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FOLDER: ${{ github.event.inputs.folder }}
+          TARGET: ${{ github.event.inputs.target }}
+          ADDED: ${{ steps.imp.outputs.added }}
+          UPDATED: ${{ steps.imp.outputs.updated }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$FOLDER"
+          MSG="data: import into $FOLDER (+$ADDED new, $UPDATED updated)"
+          git commit -qm "$MSG"
+          if [ "$TARGET" = "main" ]; then
+            for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+            exit 1
+          fi
+          BR="import/$FOLDER-${{ github.run_number }}"
+          git push -q origin "HEAD:refs/heads/$BR"
+          gh pr create --base main --head "$BR" --title "$MSG" \
+            --body "Imported by the Import items workflow: $RUN_URL (the report is in the run summary). Check the new cards, then merge. Checks do not start on pull requests opened by the bot: the import already validated and rebuilt the catalog." \
+            || echo "::warning::Could not open the pull request (Settings -> Actions -> General -> allow GitHub Actions to create pull requests). The branch $BR is pushed: open the PR by hand."

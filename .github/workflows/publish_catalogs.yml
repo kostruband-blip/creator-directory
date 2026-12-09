@@ -64,7 +64,9 @@ jobs:
             echo "== $d =="
             ( cd "$d"
               for v in validate_*.py; do [ -f "$v" ] && python "$v"; done
-              if [ -f build_site.py ]; then python build_site.py; fi
+              if [ -f build_site.py ]; then python build_site.py
+              elif grep -q '"engine": *"core"' site.json; then python ../core/catalog.py .  # config-driven catalog
+              fi
               rm -rf __pycache__ )
           done
 
