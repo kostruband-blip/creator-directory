@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          for u in https://talenook.vercel.app/ru/t/nukadeti https://talenook.vercel.app/ru/t/nukadeti/ https://talenook.vercel.app/ua https://talenook.vercel.app/ua/ https://talenook.vercel.app/ua/t/abuk/ https://kiddolearn-online.vercel.app/ua/; do
+          for u in https://creator-directory-chi.vercel.app/ua https://creator-directory-chi.vercel.app/ua/ https://talenook.vercel.app/ru/t/nukadeti https://talenook.vercel.app/ru/t/nukadeti/ https://talenook.vercel.app/ua https://talenook.vercel.app/ua/ https://talenook.vercel.app/ua/t/abuk/ https://kiddolearn-online.vercel.app/ua/; do
             r=$(curl -sS -o /dev/null -D /tmp/h -w "%{http_code}" "$u"); l=$(grep -i '^location' /tmp/h | tr -d '\r'); e=$(grep -i '^x-vercel-error\|^age\|^x-vercel-cache' /tmp/h | tr -d '\r' | tr '\n' ' ')
             echo "::notice title=live::$u -> $r $l $e"
           done
