@@ -1,0 +1,17 @@
+name: Skazki live check (read-only)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in https://wonderpath-app.vercel.app/ https://wonderpath-app.vercel.app/ru https://wonderpath-quest.vercel.app/ https://little-quest-hero.vercel.app/ https://sonny-shepot.vercel.app/; do
+            r=$(curl -sS -o /tmp/b -D /tmp/h -w "%{http_code}" "$u"); l=$(grep -i '^location' /tmp/h | tr -d '\r'); e=$(grep -i '^x-vercel-error' /tmp/h | tr -d '\r')
+            echo "::notice title=live::$u -> $r $l $e mcyandex=$(grep -o 'mc.yandex' /tmp/b | wc -l) ksrc=$(grep -o 'k.src=r' /tmp/b | wc -l)"
+          done
