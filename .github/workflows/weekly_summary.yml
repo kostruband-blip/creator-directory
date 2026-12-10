@@ -1,0 +1,45 @@
+name: Weekly site summary (Telegram)
+
+# Every Monday: visits, sources, outbound clicks (Yandex Metrika), Google Search Console, Yandex Webmaster and a
+# check that every site opens, for the last 7 days against the week before (.github/scripts/weekly_summary.py).
+# Sent privately to Telegram: a short message plus the full report as a .txt file.
+# The repository is public, so the numbers are never printed to the log.
+# Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (required); YANDEX_METRIKA_TOKEN, GOOGLE_SA_JSON,
+# YANDEX_WEBMASTER_TOKEN (each optional, a missing one is skipped).
+# Timetable: cron-job.org, Monday 09:07 Kyiv (docs/cron-job.md). A manual run sends the summary right away.
+on:
+  workflow_dispatch:
+    inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/weekly_summary.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-summary
+  cancel-in-progress: false
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q google-auth requests
+      - name: Collect and send
+        env:
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          YANDEX_WEBMASTER_TOKEN: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python .github/scripts/weekly_summary.py
