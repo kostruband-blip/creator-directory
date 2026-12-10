@@ -1,0 +1,19 @@
+name: TaleNook live check (read-only)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          b=$(curl -sS https://talenook.vercel.app/ru/)
+          echo "::notice title=live::ru index: wonderpath=$(echo "$b" | grep -c wonderpath-quest) nukadeti=$(echo "$b" | grep -c nukadeti) top_cards=$(echo "$b" | grep -o 'card card--top' | wc -l)"
+          for u in https://talenook.vercel.app/ru/t/wonderpath/ https://talenook.vercel.app/ru/t/nukadeti/ https://talenook.vercel.app/t/skaska/ https://talenook.vercel.app/uk/t/audiobaby/; do
+            r=$(curl -sS -o /dev/null -D /tmp/h -w "%{http_code}" "$u"); l=$(grep -i '^location' /tmp/h | tr -d '\r')
+            echo "::notice title=live::$u -> $r $l"
+          done
