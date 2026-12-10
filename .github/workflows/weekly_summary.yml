@@ -14,9 +14,6 @@ on:
         description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
         type: boolean
         default: false
-  push:
-    branches: ['arena/d874f39b-creator-directory']
-    paths: ['.github/workflows/weekly_summary.yml']
 
 permissions:
   contents: read
