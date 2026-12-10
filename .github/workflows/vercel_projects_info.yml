@@ -19,6 +19,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: HTTP check of the Skazki sites
+        run: |
+          for u in https://lunnye-skazki.vercel.app/ https://sonny-shepot.vercel.app/ https://little-quest-hero.vercel.app/ https://wonderpath-app.vercel.app/ https://wonderpath-quest.vercel.app/; do
+            r=$(curl -sS -o /tmp/b -w "%{http_code} %{size_download}" -D /tmp/h "$u" || echo fail)
+            e=$(grep -i '^x-vercel-error' /tmp/h | tr -d '\r' || true)
+            t=$(grep -o '<title>[^<]*' /tmp/b | head -1 | cut -c8-60)
+            echo "::notice title=http::$u -> $r $e title=$t"
+          done
       - name: Read deployments and events
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
