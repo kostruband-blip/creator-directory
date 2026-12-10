@@ -1,0 +1,42 @@
+name: Vercel projects info (read-only)
+
+# Temporary read-only check: prints rootDirectory / framework / Ignored Build Step / Git link of the given projects.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read projects
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, ".github/scripts")
+          from vercel_catalog import Vercel, ApiError
+          v = Vercel(os.environ["VERCEL_TOKEN"].strip(), os.environ.get("VERCEL_TEAM_ID", "").strip())
+          for name in ["sonny-shepot", "little-quest-hero", "lunnye-skazki", "wonderpath", "wonderpath-quest"]:
+              try:
+                  p = v.call("GET", "/v9/projects/" + name)
+              except ApiError as e:
+                  print("::warning::%s: HTTP %s" % (name, e.status)); continue
+              link = p.get("link") or {}
+              print("::notice::%s | root=%r | framework=%r | ignore=%r | git=%s %s/%s | node=%s | sso=%s" % (
+                  name, p.get("rootDirectory"), p.get("framework"), p.get("commandForIgnoringBuildStep"),
+                  link.get("type"), link.get("org"), link.get("repo"), p.get("nodeVersion"),
+                  (p.get("ssoProtection") or {}).get("deploymentType")))
+          PY
