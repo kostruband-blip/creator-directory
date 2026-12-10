@@ -10,7 +10,7 @@ on:
     paths: ['.github/workflows/traffic_report.yml', '.github/scripts/traffic_report.py']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   report:
@@ -38,6 +38,13 @@ jobs:
           tar czf - report.md report.json | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:key.txt -out enc/report.tgz.enc
           openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in key.txt -out enc/key.enc
           rm -f key.txt report.md report.json
+      - name: Save the encrypted report to this working branch
+        if: github.ref_name != 'main'
+        run: |
+          mkdir -p traffic-report && cp "$RUNNER_TEMP"/enc/* traffic-report/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add traffic-report && git commit -qm "Traffic report (encrypted) $(date -u +%F)" && git push -q origin HEAD:"$GITHUB_REF_NAME"
       - uses: actions/upload-artifact@v4
         with:
           name: traffic-report-encrypted
