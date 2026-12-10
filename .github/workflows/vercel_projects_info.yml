@@ -1,0 +1,46 @@
+name: Skazki sites check (read-only)
+
+# Temporary read-only check: HTTP status of the Skazki sites and domains of the WonderPath projects.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: HTTP check
+        run: |
+          for u in https://lunnye-skazki.vercel.app/ https://sonny-shepot.vercel.app/ https://little-quest-hero.vercel.app/ https://wonderpath-app.vercel.app/ https://wonderpath-quest.vercel.app/ https://wonderpath-quest.vercel.app/ru; do
+            r=$(curl -sS -o /tmp/b -w "%{http_code} %{size_download}" -D /tmp/h "$u" || echo fail)
+            e=$(grep -i '^x-vercel-error' /tmp/h | tr -d '\r' || true)
+            l=$(grep -i '^location' /tmp/h | tr -d '\r' || true)
+            m=$(grep -c 'mc.yandex' /tmp/b || true)
+            t=$(grep -o '<title>[^<]*' /tmp/b | head -1 | cut -c8-70)
+            echo "::notice title=http::$u -> $r $e $l metrika=$m title=$t"
+          done
+      - name: Domains of the WonderPath projects
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, ".github/scripts")
+          from vercel_catalog import Vercel
+          v = Vercel(os.environ["VERCEL_TOKEN"].strip(), os.environ.get("VERCEL_TEAM_ID", "").strip())
+          for name in ["wonderpath", "wonderpath-quest", "little-quest-hero"]:
+              d = v.call("GET", "/v9/projects/%s/domains" % name).get("domains", [])
+              print("::notice title=domains::%s -> %s" % (name, "; ".join("%s redirect=%s %s branch=%s" % (
+                  x.get("name"), x.get("redirect"), x.get("redirectStatusCode"), x.get("gitBranch")) for x in d)))
+          PY
