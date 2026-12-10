@@ -9,11 +9,14 @@ name: Catalog update (weekly)
 #                      (WedWonders: "all" or "PL,CZ"; empty = this week's rotation from core/replenish.json)
 # The CreatorDirectory root catalog has its own workflow: "Auto-expand directory" (auto_update.yml, Mondays).
 # Secrets: GEMINI_API_KEY (+ optional _2, _3), optional TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID.
+# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
 on:
-  schedule:
-    - cron: '17 9 * * 4'
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
       catalog:
         description: 'Catalog'
         type: choice
@@ -81,13 +84,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          SCHEDULED: ${{ github.event.inputs.scheduled }}
           CAT: ${{ matrix.catalog }}
         run: |
           BRAND=$(python -c "import json,sys;print(json.load(open('core/replenish.json'))['catalogs'][sys.argv[1]]['brand'])" "$CAT")
           echo "brand=$BRAND" >> "$GITHUB_OUTPUT"
           OPEN=$(gh pr list --state open --limit 100 --json title --jq ".[] | select(.title | startswith(\"Catalog update: $BRAND +\")) | .title" | wc -l)
           echo "Open update pull requests for $BRAND: $OPEN"
-          if [ "$EVENT" = "schedule" ] && [ "$OPEN" -gt 0 ]; then
+          if { [ "$EVENT" = "schedule" ] || [ "$SCHEDULED" = "true" ]; } && [ "$OPEN" -gt 0 ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Skipped $BRAND: the previous update is still waiting for review. Merge or close it." >> "$GITHUB_STEP_SUMMARY"
           fi

@@ -10,6 +10,7 @@ name: Deploy changed sites to Vercel
 #   * after the workflows that commit to main with the bot token (their pushes do not start workflows);
 #   * every 2 hours as a safety net: a deployment refused by the daily limit is retried automatically;
 #   * manually: Actions -> Deploy changed sites to Vercel -> Run workflow.
+# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
 on:
   push:
     branches: [main]
@@ -21,10 +22,12 @@ on:
       - Search engines (IndexNow, Google, Yandex Webmaster)
       - Paid placements
     types: [completed]
-  schedule:
-    - cron: '23 */2 * * *'
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
       force:
         description: 'Deploy even without changes: project or folder names separated by commas, or "all"'
         required: false

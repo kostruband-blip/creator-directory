@@ -5,11 +5,14 @@ name: Catalog review
 # through a pull request; on day 90 the report recommends merging or removing the weak ones (a person decides).
 # Hand-made catalogs and CreatorDirectory are only reported. Without Search Console data nothing is changed.
 # Secrets: GOOGLE_SA_JSON (the service account that registered the sites), optional TELEGRAM_*.
+# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
 on:
-  schedule:
-    - cron: '41 6 * * 1'   # every Monday
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
       open_pr:
         description: 'Open a pull request with noindex for day-60 failures'
         type: boolean
@@ -44,7 +47,7 @@ jobs:
         id: rev
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-          OPEN_PR: ${{ github.event_name == 'schedule' || github.event.inputs.open_pr == 'true' }}
+          OPEN_PR: ${{ github.event_name == 'schedule' || github.event.inputs.scheduled == 'true' || github.event.inputs.open_pr == 'true' }}
         run: |
           ARGS=""
           [ "$OPEN_PR" = "true" ] && ARGS="--apply"
