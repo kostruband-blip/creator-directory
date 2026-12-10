@@ -183,6 +183,7 @@ def test_tales():
     root = copy_repo(["kids-directory"])
     try:
         ad = R.make("talenook", TODAY, repo=root)
+        before = len(json.load(open(ad.path, encoding="utf-8"))["tales"])
         rep = R.run(ad, FakeGemini(), 6, opener=fake_open)
         names = [x["name"] for x in rep["added"]]
         ok(names == ["Казкар", "Kazky Channel", "Kazky TG"], "tales added %s" % names)
@@ -190,7 +191,7 @@ def test_tales():
         new = next(x for x in rep["added"] if x["name"] == "Казкар")
         ok(new["id"] == "kazkar" and new["plan"] == "free" and new["added_at"] == TODAY, "tale fields")
         data = json.load(open(ad.path, encoding="utf-8"))
-        ok(len(data["tales"]) == 48 and data["tales"][-1]["id"] == "kazky-tg", "tales.json saved")
+        ok(len(data["tales"]) == before + 3 and data["tales"][-1]["id"] == "kazky-tg", "tales.json saved")
         site = open(os.path.join(root, "kids-directory", "uk", "index.html"), encoding="utf-8").read()
         ok("Казкар" in site or "kazkar" in site, "site rebuilt with the new tale")
     finally:

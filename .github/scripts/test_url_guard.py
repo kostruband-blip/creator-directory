@@ -44,10 +44,11 @@ def main():
     sys.path.insert(0, HERE)
     import url_guard
     rx = url_guard.source_regex
-    check(rx("/t/old").match("/t/old/") and rx("/t/old").match("/t/old"), "exact source, with or without slash")
-    check(rx("/:lang(ru|uk)?/t/old").match("/ru/t/old/") and rx("/:lang(ru|uk)?/t/old").match("/t/old/"), "optional lang")
-    check(not rx("/:lang(ru|uk)?/t/old").match("/de/t/old/"), "lang group limits values")
-    check(rx("/t/:slug*").match("/t/a/b/") and rx("/ua/:path*").match("/ua/x/"), "wildcards")
+    check(rx("/t/old/").match("/t/old/") and not rx("/t/old").match("/t/old/"), "strict trailing slash, like Vercel")
+    check(rx("/:lang(ru|uk)?/t/old/").match("/ru/t/old/") and rx("/:lang(ru|uk)?/t/old/").match("/t/old/"), "optional lang")
+    check(not rx("/:lang(ru|uk)?/t/old/").match("/de/t/old/"), "lang group limits values")
+    check(rx("/t/:slug*/").match("/t/a/b/") and rx("/ua/:path+/").match("/ua/x/y/"), "wildcards")
+    check(not rx("/ua/:path*").match("/ua/x/") and not rx("/ua/:path+/").match("/ua/"), "wildcards are strict too")
     check(rx("/old/(.*)").match("/old/x/y/") and not rx("/t/old").match("/t/older/"), "regex group; no prefix match")
 
     root = tempfile.mkdtemp()
@@ -59,7 +60,7 @@ def main():
     write(root, "tools/a/index.html", "a")
     write(root, "docs/x.html", "ignored")
     write(root, "cat/site.json", json.dumps({"site_url": "https://c.example", "vercel_project": "cat"}))
-    write(root, "cat/vercel.json", json.dumps({"redirects": []}))
+    write(root, "cat/vercel.json", json.dumps({"trailingSlash": True, "redirects": []}))
     for p in ("index.html", "t/one/index.html", "t/two/index.html", "ru/t/one/index.html", "uk/t/one/index.html",
               "google0123abcd.html"):
         write(root, "cat/" + p, p)
@@ -79,13 +80,21 @@ def main():
     check(code == 1 and out.count("would become 404") == 3, "3 language pages of a removed item: " + out)
     check("docs/x.html" not in out and "/t/x/" not in out, "ignored files / unpublished catalogs do not count: " + out)
 
-    write(root, "cat/vercel.json", json.dumps({"redirects": [{"source": "/t/one", "destination": "/t/two/", "permanent": True}]}))
+    write(root, "cat/vercel.json", json.dumps({"trailingSlash": True, "redirects": [
+        {"source": "/:lang(ru|uk)?/t/one", "destination": "/:lang/t/two/", "permanent": True}]}))
+    sh(root, "git", "commit", "-qam", "redirect without slash")
+    code, out = guard(root)
+    check(code == 1 and out.count("would become 404") == 3 and '"source": "/t/one/"' in out,
+          "trailingSlash true: a source without the final slash never fires on Vercel: " + out)
+
+    write(root, "cat/vercel.json", json.dumps({"trailingSlash": True, "redirects": [
+        {"source": "/t/one/", "destination": "/t/two/", "permanent": True}]}))
     sh(root, "git", "commit", "-qam", "redirect en")
     code, out = guard(root)
     check(code == 1 and out.count("would become 404") == 2 and "/ru/t/one/" in out, "only EN redirected: " + out)
 
-    write(root, "cat/vercel.json", json.dumps({"redirects": [
-        {"source": "/:lang(ru|uk)?/t/one", "destination": "/:lang/t/two/", "permanent": True}]}))
+    write(root, "cat/vercel.json", json.dumps({"trailingSlash": True, "redirects": [
+        {"source": "/:lang(ru|uk)?/t/one/", "destination": "/:lang/t/two/", "permanent": True}]}))
     sh(root, "git", "commit", "-qam", "redirect all")
     code, out = guard(root)
     check(code == 0, "all languages redirected: " + out)

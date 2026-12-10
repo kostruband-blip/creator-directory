@@ -6,13 +6,13 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/ua",
+      "source": "/ua/",
       "destination": "/uk/",
       "permanent": true
     },
     {
-      "source": "/ua/:path*",
-      "destination": "/uk/:path*",
+      "source": "/ua/:path+/",
+      "destination": "/uk/:path+/",
       "permanent": true
     }
   ],
