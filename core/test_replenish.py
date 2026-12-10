@@ -57,6 +57,8 @@ class FakeGemini:
                 vendor("Remember Again", "https://remember.com.ua/other/"),
                 vendor("Dead Link", "https://dead.example.com/"),
                 vendor("Fourth Good", "https://fourth.example.com/", city="Lviv"),
+                vendor("Night Sky Pyro", "https://nowedding.example.com/", cat="shows"),
+                vendor("Moved Away", "https://elsewhere.example.com/"),
                 vendor("Cyrillic City", "https://cyr-city.example.com/", city="Київ"),
             ]
         if "fairy tales" in prompt:
@@ -89,7 +91,11 @@ def fake_open(url, name):
         return False, url, "HTTP 404", ""
     if "fotomagnit" in url and name == "Foto Magnit":
         return False, url, "page does not mention Foto Magnit", ""
-    return True, url, "", "<html>%s ... від 2 500 грн</html>" % name.lower()
+    if "nowedding" in url:
+        return True, url, "", "<html>%s fireworks for new year</html>" % name.lower()
+    if "elsewhere" in url:
+        return True, "https://www.kvytky.org/error.php", "", "<html>%s весілля</html>" % name.lower()
+    return True, url, "", "<html>%s ... весілля від 2 500 грн</html>" % name.lower()
 
 
 def copy_repo(folders):
@@ -133,6 +139,8 @@ def test_wedding():
         ok(rep["added"][3]["city"] == "", "a city written in Cyrillic is left out")
         rej = " ".join(rep["rejected"])
         ok("Insta Only" in rej and "Ru Site" in rej and "Dead Link" in rej, "rejected: %s" % rej)
+        ok("Night Sky Pyro: the page does not mention weddings" in rej, "a page without weddings is rejected")
+        ok("Moved Away: ends on an error page" in rej, "a redirect to an error page is rejected")
         drop = " ".join(rep["dropped"])
         ok("Moscow Magnets" in drop and "Bad Ukrainian" in drop, "dropped: %s" % drop)
         ok("Remember Again" not in rej + drop and "Remember Again" not in names, "known site skipped")
@@ -188,6 +196,17 @@ def test_tales():
     finally:
         shutil.rmtree(root)
     print("OK talenook: Cyrillic names + Latin name_en, channel links only for channel types")
+
+
+def test_strict_checks():
+    ok(R.name_in_text(["Fotobudka z Klasa"], "<p>Fotobudka z Klasą</p>"), "accents ignored")
+    ok(R.name_in_text(["Pin Video 360"], "<title>PIN-VIDEO 360</title>"), "words of the name")
+    ok(R.name_in_text(["Foto Magnit", "Фото Магніт"], "<h1>фото магніт</h1>"), "local name")
+    ok(not R.name_in_text(["Art Studio"], "<p>art and design</p>"), "every word of the name is needed")
+    ok(not R.same_site("https://flashbox.com.ua/", "https://www.kvytky.org/", ["Flashbox"]), "another site")
+    ok(R.same_site("https://farba.kiev.ua/", "https://farba.ua/", ["Farba"]), "same brand, new domain")
+    ok(not R.name_in_text(["Pyro Show"], "<p>fireworks</p>"), "name only in the domain is not enough")
+    print("OK strict checks: name written on the page, redirects to other sites, accents")
 
 
 def test_hub():
@@ -270,6 +289,7 @@ def test_root_auto_update():
 
 if __name__ == "__main__":
     test_helpers()
+    test_strict_checks()
     test_wedding()
     test_tales()
     test_hub()
