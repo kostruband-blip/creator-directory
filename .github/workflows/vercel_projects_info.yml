@@ -1,0 +1,17 @@
+name: TaleNook live check (read-only)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in https://talenook.vercel.app/ru/t/nukadeti https://talenook.vercel.app/ru/t/nukadeti/ https://talenook.vercel.app/ua https://talenook.vercel.app/ua/ https://talenook.vercel.app/ua/t/abuk/ https://kiddolearn-online.vercel.app/ua/; do
+            r=$(curl -sS -o /dev/null -D /tmp/h -w "%{http_code}" "$u"); l=$(grep -i '^location' /tmp/h | tr -d '\r'); e=$(grep -i '^x-vercel-error\|^age\|^x-vercel-cache' /tmp/h | tr -d '\r' | tr '\n' ' ')
+            echo "::notice title=live::$u -> $r $l $e"
+          done
