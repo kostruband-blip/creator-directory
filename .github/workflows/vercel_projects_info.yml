@@ -1,0 +1,58 @@
+name: Vercel deployment events (read-only)
+
+# Temporary read-only check: latest deployments of a project and the build events of the newest one.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read deployments and events
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
+        run: |
+          python - <<'PY'
+          import os, sys, datetime
+          sys.path.insert(0, ".github/scripts")
+          from vercel_catalog import Vercel, ApiError
+          v = Vercel(os.environ["VERCEL_TOKEN"].strip(), os.environ.get("VERCEL_TEAM_ID", "").strip())
+          p = v.call("GET", "/v9/projects/wonderpath-quest")
+          ts = lambda ms: datetime.datetime.utcfromtimestamp((ms or 0) / 1000).strftime("%H:%M:%S")
+          deps = v.call("GET", "/v6/deployments", projectId=p["id"], limit="5").get("deployments", [])
+          lines = []
+          for d in deps:
+              lines.append("%s %s %s target=%s created=%s building=%s ready=%s src=%s sha=%s" % (
+                  d.get("uid"), d.get("state") or d.get("readyState"), d.get("url"), d.get("target"),
+                  ts(d.get("created")), ts(d.get("buildingAt")), ts(d.get("ready")), d.get("source"),
+                  ((d.get("meta") or {}).get("githubCommitSha") or "")[:7]))
+          print("::notice title=deployments::" + " || ".join(lines))
+          if deps:
+              uid = deps[0]["uid"]
+              full = v.call("GET", "/v13/deployments/" + uid)
+              print("::notice title=deployment::%s errorCode=%s errorMessage=%s errorStep=%s projectSettings=%s" % (
+                  uid, full.get("errorCode"), full.get("errorMessage"), full.get("errorStep"), full.get("projectSettings")))
+              ev = v.call("GET", "/v3/deployments/%s/events" % uid, builds="1", limit="-1")
+              ev = ev if isinstance(ev, list) else ev.get("events", [])
+              txt = [((e.get("payload") or {}).get("text") or e.get("text") or "").rstrip() for e in ev]
+              txt = [t.replace("\n", " ") for t in txt if t][-60:]
+              chunk, n = "", 0
+              for t in txt:
+                  if len(chunk) + len(t) > 2500:
+                      n += 1; print("::warning title=events %d::%s" % (n, chunk)); chunk = ""
+                  chunk += t + " ⏎ "
+              if chunk:
+                  n += 1; print("::warning title=events %d::%s" % (n, chunk))
+          PY
