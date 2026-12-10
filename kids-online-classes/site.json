@@ -1,0 +1,106 @@
+{
+  "engine": "core",
+  "site_url": "https://kids-online-classes.vercel.app",
+  "vercel_names": [
+    "kiddolearn-online",
+    "kids-online-classes",
+    "kids-online-classes-catalog"
+  ],
+  "contact_email": "",
+  "github_issues": "https://github.com/kostruband-blip/creator-directory/issues/new",
+  "issue_label": "kids-online-classes",
+  "logo_icon": "sparkles",
+  "schema_type": "WebSite",
+  "items": {
+    "file": "items.json",
+    "path": "t"
+  },
+  "fields": [
+    {
+      "id": "subject",
+      "kind": "enum",
+      "values": [
+        "english",
+        "coding",
+        "math",
+        "chess",
+        "art"
+      ],
+      "filter": "chips",
+      "icons": {
+        "english": "globe",
+        "coding": "code",
+        "math": "layers",
+        "chess": "shield",
+        "art": "sparkles"
+      }
+    },
+    {
+      "id": "learning_lang",
+      "kind": "enum",
+      "values": [
+        "ukrainian",
+        "english-lang",
+        "bilingual"
+      ],
+      "filter": "select",
+      "card": true
+    }
+  ],
+  "collections": [
+    {
+      "id": "ukrainian-schools",
+      "icon": "heart",
+      "rule": {
+        "learning_lang": "ukrainian"
+      }
+    },
+    {
+      "id": "coding-future",
+      "icon": "code",
+      "rule": {
+        "subject": "coding"
+      }
+    },
+    {
+      "id": "math-logic",
+      "icon": "layers",
+      "rule": {
+        "subject": "math"
+      }
+    },
+    {
+      "id": "english-path",
+      "icon": "globe",
+      "rule": {
+        "subject": "english"
+      }
+    }
+  ],
+  "theme": {
+    "color": "#f4f6f9",
+    "vars": {
+      "--accent": "#1a4d8c",
+      "--accent-hover": "#153e70",
+      "--accent-soft": "#e4eaf1"
+    }
+  },
+  "factory": {
+    "created": "2026-12-10",
+    "topic": "Online classes for kids: English, coding, math and chess, including Ukrainian-language schools",
+    "score": 5,
+    "criteria": {
+      "demand": true,
+      "entities": true,
+      "evergreen": true,
+      "monetization": true,
+      "low_risk": true
+    },
+    "reasons": "There is a massive and growing market for remote education across English, Russian, and Ukrainian speakers, with hundreds of established schools and platforms. Most of these services offer affiliate programs or referral bonuses, making the niche highly profitable. It is distinct from the existing kids-directory, which focuses on entertainment and storytelling rather than structured academic classes.",
+    "models": [
+      "gemini-3-flash-preview",
+      "gemini-3.6-flash",
+      "gemini-flash-lite-latest"
+    ]
+  }
+}
