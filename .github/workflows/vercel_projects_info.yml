@@ -1,0 +1,23 @@
+name: Metrika live check (read-only)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - env:
+          MT: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+        run: |
+          for pair in wonderpath-quest:114992821 little-quest-hero:114979154; do
+            s=${pair%%:*}; id=${pair##*:}; u=https://$s.vercel.app/
+            r=$(curl -sS -o /tmp/b -D /tmp/h -w "%{http_code}" "$u"); e=$(grep -i '^x-vercel-error' /tmp/h | tr -d '\r')
+            google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=15000 --dump-dom "$u" > /tmp/dom 2>/dev/null || true
+            dom=$(grep -o 'src="https://mc.yandex.ru/metrika/tag.js[^"]*"' /tmp/dom | head -1)
+            c=$(curl -sS -H "Authorization: OAuth $MT" "https://api-metrika.yandex.net/management/v1/counter/$id" | python3 -c "import json,sys;d=json.load(sys.stdin).get('counter',{});print(d.get('code_status'),d.get('site'),d.get('status'))" 2>&1 | head -c 200)
+            echo "::notice title=live::$s -> $r $e tagjs=$(grep -c 'metrika/tag.js' /tmp/b) ksrc=$(grep -c 'k.src=r' /tmp/b) id=$(grep -c "$id" /tmp/b) browser_script=[${dom:-none}] counter=[$c]"
+          done
