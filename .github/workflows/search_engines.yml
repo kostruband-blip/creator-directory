@@ -11,14 +11,17 @@ name: Search engines (IndexNow, Google, Yandex Webmaster)
 #
 # Optional secrets: GOOGLE_SA_JSON, GSC_OWNER_EMAIL, YANDEX_WEBMASTER_TOKEN
 # (a missing secret skips that engine), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID for the report.
+# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
 on:
   push:
     branches: [main]
     paths: ['*/index.html', '*/**/index.html', '*/sitemap.xml']
-  schedule:
-    - cron: '17 5 * * 1'
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
       folder:
         description: 'Only this catalog folder (empty = all; "." = CreatorDirectory root)'
         required: false
@@ -68,7 +71,7 @@ jobs:
       YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}  # used only if it also has Webmaster rights
       SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
       FOLDER: ${{ github.event.inputs.folder || '' }}
-      DO_REGISTER: ${{ github.event_name == 'schedule' || github.event.inputs.register == 'true' }}
+      DO_REGISTER: ${{ github.event_name == 'schedule' || github.event.inputs.scheduled == 'true' || github.event.inputs.register == 'true' }}
       REPORT_FILE: ${{ github.workspace }}/../search-report.txt
     steps:
       - uses: actions/checkout@v4
@@ -107,7 +110,7 @@ jobs:
         run: python .github/scripts/search_engines.py register --folder "$FOLDER" --wait 600
 
       - name: Send every page to IndexNow
-        if: github.event_name == 'workflow_dispatch' && github.event.inputs.all == 'true'
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.all == 'true' && github.event.inputs.scheduled != 'true'
         run: |
           if [ "${{ steps.prep.outputs.changed }}" = "true" ]; then sleep 90; fi
           python .github/scripts/search_engines.py indexnow --all --folder "$FOLDER"

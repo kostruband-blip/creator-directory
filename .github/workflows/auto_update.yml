@@ -5,11 +5,14 @@ name: Auto-expand directory
 # and a pull request waits for review. Merging it publishes the tools (Vercel deploy, IndexNow ping on push);
 # outreach cards for them are prepared by "Outreach to tool makers" on Thursday.
 # The other catalogs are updated by "Catalog update (weekly)" (replenish.yml).
+# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
 on:
-  schedule:
-    - cron: '0 10 * * 1'   # every Monday at 10:00 UTC
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
       count:
         description: 'How many new tools to add in this run'
         required: false
@@ -61,10 +64,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          SCHEDULED: ${{ github.event.inputs.scheduled }}
         run: |
           OPEN=$(gh pr list --state open --limit 100 --json title --jq '.[] | select(.title | startswith("Catalog update: CreatorDirectory +")) | .title' | wc -l)
           echo "Open update pull requests: $OPEN"
-          if [ "$EVENT" = "schedule" ] && [ "$OPEN" -gt 0 ]; then
+          if { [ "$EVENT" = "schedule" ] || [ "$SCHEDULED" = "true" ]; } && [ "$OPEN" -gt 0 ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Skipped: the previous CreatorDirectory update is still waiting for review." >> "$GITHUB_STEP_SUMMARY"
           fi

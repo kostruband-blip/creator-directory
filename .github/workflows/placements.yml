@@ -10,9 +10,14 @@ name: Paid placements
 #   * every day: expired placements are removed (nothing expired -> no commit).
 # Pages change only in catalogs whose site.json has paid placements on; "Deploy changed sites to Vercel"
 # runs after this workflow and deploys just those.
+# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
 on:
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
       action:
         description: 'add / remove / expire'
         type: choice
@@ -37,8 +42,6 @@ on:
         default: '30'
   repository_dispatch:
     types: [payment]
-  schedule:
-    - cron: '7 1 * * *'
 
 permissions:
   contents: write
@@ -58,7 +61,7 @@ jobs:
       - name: Update placements
         id: run
         env:
-          ACTION: ${{ github.event_name == 'schedule' && 'expire' || github.event_name == 'repository_dispatch' && 'add' || github.event.inputs.action }}
+          ACTION: ${{ (github.event_name == 'schedule' || github.event.inputs.scheduled == 'true') && 'expire' || github.event_name == 'repository_dispatch' && 'add' || github.event.inputs.action }}
           CATALOG: ${{ github.event.client_payload.catalog || github.event.inputs.catalog }}
           ITEM: ${{ github.event.client_payload.item || github.event.inputs.item }}
           PLAN: ${{ github.event.client_payload.plan || github.event.inputs.plan }}

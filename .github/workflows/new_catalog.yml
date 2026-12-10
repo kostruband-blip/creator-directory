@@ -8,11 +8,14 @@ name: New catalog
 #   manual run      -> your topic; "force" ignores a low score / overlap; "dry_run" only shows the report
 # Secrets: GEMINI_API_KEY (+ _2, _3 from other Google projects: rings of 10+ cells), optional TELEGRAM_*.
 # Guide: docs/catalog-factory.md
+# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
 on:
-  schedule:
-    - cron: '23 6 * * *'
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
       topic:
         description: 'Topic in English, e.g. "Animal shelters and pet adoption platforms" (empty = next from the list)'
         required: false
@@ -61,6 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          SCHEDULED: ${{ github.event.inputs.scheduled }}
         run: |
           gh pr list --state all --limit 300 --json title,state \
             --jq '.[] | select(.title | startswith("New catalog:")) | [.state, .title] | @tsv' > "$RUNNER_TEMP/prs.tsv" || true
@@ -69,7 +73,7 @@ jobs:
           OPEN=$(grep -c '^OPEN' "$RUNNER_TEMP/prs.tsv" || true)
           MAX=$(python -c "import json;print(json.load(open('core/factory/config.json'))['max_open_prs'])")
           echo "Open factory pull requests: $OPEN (max $MAX)"
-          if [ "$EVENT" = "schedule" ] && [ "$OPEN" -ge "$MAX" ]; then
+          if { [ "$EVENT" = "schedule" ] || [ "$SCHEDULED" = "true" ]; } && [ "$OPEN" -ge "$MAX" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Skipped: $OPEN catalogs are waiting for review (max $MAX). Merge or close some of them." >> "$GITHUB_STEP_SUMMARY"
           fi
