@@ -1,0 +1,18 @@
+name: Redirect live check 2 (read-only)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in https://wedwonders.vercel.app/ua/ https://contentfactoryhub.vercel.app/ua/ https://kiddolearn-online.vercel.app/ua/ https://creator-directory-chi.vercel.app/ua/ https://creator-directory-chi.vercel.app/ua; do
+            r=$(curl -sS -o /dev/null -D /tmp/h -w "%{http_code}" "$u"); l=$(grep -i '^location' /tmp/h | tr -d '\r'); e=$(grep -i '^x-vercel-error' /tmp/h | tr -d '\r')
+            f=$(curl -sS -L -o /dev/null -w "%{http_code} %{url_effective}" "$u")
+            echo "::notice title=live::$u -> $r $l $e | final $f"
+          done
