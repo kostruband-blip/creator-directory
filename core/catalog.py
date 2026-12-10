@@ -740,8 +740,9 @@ VERCEL_JSON = {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "git": {"deploymentEnabled": False},
     "trailingSlash": True,
-    "redirects": [{"source": "/ua", "destination": "/uk/", "permanent": True},
-                  {"source": "/ua/:path*", "destination": "/uk/:path*", "permanent": True}],
+    # trailingSlash runs before redirects (/ua -> /ua/), so sources must end with "/" or they never fire.
+    "redirects": [{"source": "/ua/", "destination": "/uk/", "permanent": True},
+                  {"source": "/ua/:path+/", "destination": "/uk/:path+/", "permanent": True}],
     "headers": [
         {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
         {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"},
