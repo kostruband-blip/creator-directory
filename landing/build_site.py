@@ -85,11 +85,11 @@ html,body{margin:0;background:#0c0d18;color:#eef0ff;font-family:system-ui,-apple
 a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .langs{position:absolute;top:50%;right:14px;transform:translateY(-50%);display:flex;gap:6px;z-index:5}
-.yt{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;min-height:72px;padding:12px 190px;background:linear-gradient(90deg,#1d0c12,#2a0f16 50%,#1d0c12);border-bottom:1px solid #3a1b24}
-.yt-text{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:600}
+.yt{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;min-height:104px;padding:18px 190px;background:linear-gradient(90deg,#1d0c12,#2a0f16 50%,#1d0c12);border-bottom:1px solid #3a1b24}
+.yt-text{display:flex;align-items:center;gap:12px;margin:0;font-size:21px;font-weight:700}
 .yt-ico{flex:none}
-.yt-actions{display:flex;gap:8px}
-.yt-btn,.yt-sub{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.yt-actions{display:flex;gap:10px}
+.yt-btn,.yt-sub{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
 .yt-btn{background:#ff0033;color:#fff}
 .yt-sub{border:1px solid #eef0ff;color:#eef0ff}
 .yt-btn:hover,.yt-sub:hover{filter:brightness(1.12)}
@@ -136,7 +136,7 @@ a{color:inherit}
 .also a{display:inline-flex;align-items:center;min-height:44px;color:#a8adcf;text-decoration:none}
 .also a:hover{color:#eef0ff;text-decoration:underline}
 @media (max-width:1100px){
- .yt{justify-content:flex-start;padding:12px 190px 12px 20px}
+ .yt{justify-content:flex-start;padding:16px 190px 16px 20px}
 }
 @media (max-width:900px){
  .half{padding:28px 24px 64px}
@@ -148,10 +148,10 @@ a{color:inherit}
  .half p{display:none}
 }
 @media (max-width:640px){
- .yt{display:grid;grid-template-columns:1fr auto;grid-template-areas:"text langs" "act act";gap:10px;padding:10px 14px;min-height:0}
- .yt-text{grid-area:text;font-size:14px;gap:8px}
+ .yt{display:grid;grid-template-columns:1fr auto;grid-template-areas:"text langs" "act act";gap:12px;padding:14px 14px 16px;min-height:0}
+ .yt-text{grid-area:text;font-size:17px;gap:10px}
  .yt-actions{grid-area:act}
- .yt-btn,.yt-sub{padding:0 12px;font-size:14px}
+ .yt-btn,.yt-sub{min-height:50px;padding:0 12px;font-size:15px}
  .yt-btn{flex:1;min-width:0}
  .langs{grid-area:langs;position:static;transform:none}
  .langs a{min-width:40px;padding:0 9px}
@@ -196,7 +196,7 @@ def langs_nav(lang, page, label):
     return '<nav class="langs" aria-label="%s">%s</nav>' % (esc(label), "".join(links))
 
 
-PLAY = ('<svg class="yt-ico" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true">'
+PLAY = ('<svg class="yt-ico" viewBox="0 0 28 20" width="38" height="27" aria-hidden="true">'
         '<rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>')
 
 
