@@ -151,7 +151,8 @@ a{color:inherit}
  .yt{display:grid;grid-template-columns:1fr auto;grid-template-areas:"text langs" "act act";gap:10px;padding:10px 14px;min-height:0}
  .yt-text{grid-area:text;font-size:14px;gap:8px}
  .yt-actions{grid-area:act}
- .yt-btn{flex:1}
+ .yt-btn,.yt-sub{padding:0 12px;font-size:14px}
+ .yt-btn{flex:1;min-width:0}
  .langs{grid-area:langs;position:static;transform:none}
  .langs a{min-width:40px;padding:0 9px}
  .split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
