@@ -1,0 +1,24 @@
+name: Landing facts check (read-only)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in https://creator-studio-ai-psi.vercel.app/ https://sonny-shepot.vercel.app/ https://wedwonders.vercel.app/ https://lunnye-skazki.vercel.app/ https://t.me/remtex_shorts_ai_bot; do
+            r=$(curl -sS -o /tmp/b -D /tmp/h -w "%{http_code}" "$u"); e=$(grep -i '^x-vercel-error' /tmp/h | tr -d '\r'); t=$(grep -o '<title>[^<]*' /tmp/b | head -1 | cut -c8-90)
+            echo "::notice title=site::$u -> $r $e title=[$t]"
+          done
+      - run: |
+          out=""
+          for n in remtex remtex-hub remtex-links remtex-studio kostru kostru-hub; do
+            r=$(curl -sS -o /dev/null -D /tmp/h -w "%{http_code}" "https://$n.vercel.app/"); e=$(grep -i '^x-vercel-error' /tmp/h | tr -d '\r' | cut -d' ' -f2)
+            out="$out $n=$r${e:+/$e}"
+          done
+          echo "::notice title=names::$out"
