@@ -62,6 +62,7 @@ def main():
     products = [p for s in c["sections"].values() for g in s["groups"] for p in g["products"]]
     allowed = {B.tagged(p["url"], k) for k, s in c["sections"].items() for g in s["groups"] for p in g["products"] if p["url"]}
     allowed |= {c["youtube"]["url"], c["youtube"]["subscribe_url"]}
+    allowed |= {B.tagged(p["request_url"], k) for k, s in c["sections"].items() for g in s["groups"] for p in g["products"] if p.get("request_url")}
     for rel_path in PAGES:
         path = os.path.join(HERE, rel_path)
         check(os.path.isfile(path), "page exists: " + rel_path)
@@ -97,6 +98,7 @@ def main():
     tools_ru = open(os.path.join(HERE, "tools.html"), encoding="utf-8").read()
     bare = B.card({"name": "X", "color": "#336699", "url": "", "status": "on_request", "caption": {"ru": "x"}}, "ru", c["ui"]["ru"], "tools")
     check("По запросу" in bare and "<a " not in bare, "product without any link: «По запросу», no button")
+    check('href="https://t.me/remtex_shorts_ai_bot?start=scheduler"' in tools_ru, "Scheduler request opens the bot with start=scheduler")
     check("Запросить в Telegram" in tools_ru and "По запросу" not in tools_ru, "YouTube Scheduler has a request button (ru)")
     check("https://t.me/remtex_shorts_ai_bot" in tools_ru and "utm_source" not in tools_ru.split("t.me/remtex_shorts_ai_bot")[1][:5],
           "Telegram link without utm tags")
