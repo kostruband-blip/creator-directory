@@ -1,0 +1,67 @@
+name: Domain history check (temporary)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - run: |
+          cat > /tmp/h.py <<'PY'
+          import json, re, time, urllib.request, urllib.error
+          D = """koshorts.com koshorts.app koshorts.io koshorts.net koshortshub.com talenook.app talenook.org talenook.net
+          wedwonders.app wedwonders.net wedwonders.org remtex.app remtex.net creatordirectory.io creatortools.directory creatorhub.tools
+          talenookkids.com familywonders.org familywonders.app familywonders.net wonderfamily.org familynook.org familypicks.org
+          kinwonders.com familywondershub.com wondernook.org nookwonders.com familynookhub.com wedandkids.com wedtokids.com
+          vowstokids.com fromvowstokids.com ringstorattles.com kidsandvows.com wondernestly.com
+          shortsdirectory.com creatorsdir.com tubetools.org creatortoolbox.org kidwonders.org wonderkids.org talewonders.org
+          familytales.org weddingwonders.org familywonder.org familyfinds.net storynook.org kidsnook.org
+          creatorstack.org youtubetools.org shortstools.org creatorsguide.org creatorkit.org""".split()
+          RDAP = {"com": "https://rdap.verisign.com/com/v1/domain/%s", "net": "https://rdap.verisign.com/net/v1/domain/%s",
+                  "org": "https://rdap.publicinterestregistry.org/rdap/domain/%s", "app": "https://pubapi.registry.google/rdap/domain/%s"}
+          def get(u, t=40):
+              req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (domain history check)"})
+              try:
+                  with urllib.request.urlopen(req, timeout=t) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, b""
+              except Exception:
+                  return 0, b""
+          rows = []
+          for d in D:
+              tld = d.rsplit(".", 1)[1]
+              code, _ = get(RDAP.get(tld, "https://rdap.org/domain/%s") % d, 20)
+              free = {200: "busy", 404: "FREE"}.get(code, "?%s" % code)
+              # yearly captures of the home page with HTTP 200
+              st, body = get("https://web.archive.org/cdx/search/cdx?url=%s&output=json&fl=timestamp,statuscode&filter=statuscode:200&collapse=timestamp:4" % d, 60)
+              years, last = [], None
+              try:
+                  data = json.loads(body or b"[]")[1:]
+                  years = [r[0][:4] for r in data]
+                  last = data[-1][0] if data else None
+              except Exception:
+                  years = ["?cdx%s" % st]
+              # how many URLs the site had (a rough size signal)
+              st2, body2 = get("https://web.archive.org/cdx/search/cdx?url=%s/*&output=json&fl=original&collapse=urlkey&filter=statuscode:200&limit=400" % d, 60)
+              try:
+                  pages = max(0, len(json.loads(body2 or b"[]")) - 1)
+              except Exception:
+                  pages = -1
+              title = ""
+              if last:
+                  st3, html = get("https://web.archive.org/web/%sid_/http://%s/" % (last, d), 60)
+                  m = re.search(rb"<title[^>]*>(.*?)</title>", html or b"", re.S | re.I)
+                  if m:
+                      title = re.sub(r"\s+", " ", m.group(1).decode("utf-8", "replace")).strip()[:70]
+              yrs = ("%s-%s(%d)" % (years[0], years[-1], len(years))) if years and not years[0].startswith("?") else (years[0] if years else "none")
+              rows.append("%s %s hist=%s pages=%s title=%s" % (d, free, yrs, pages, title.replace(";", ",").replace("::", ":")))
+              time.sleep(2)
+          for i in range(0, len(rows), 6):
+              print("::notice title=h%02d::%s" % (i // 6, " ; ".join(rows[i:i + 6])))
+          PY
+          python3 /tmp/h.py
