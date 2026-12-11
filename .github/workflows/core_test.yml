@@ -22,6 +22,7 @@ on:
       - '.github/scripts/test_url_guard.py'
       - '.github/scripts/weekly_summary.py'
       - '.github/scripts/test_weekly_summary.py'
+      - 'landing/**'
       - '.github/workflows/core_test.yml'
   push:
     branches: [main]
@@ -55,6 +56,7 @@ jobs:
       - run: python .github/scripts/test_placements.py
       - run: python .github/scripts/test_url_guard.py
       - run: python .github/scripts/test_weekly_summary.py
+      - run: python landing/test_landing.py
       - run: python core/test_importer.py
       - run: python core/test_factory.py
       - run: python core/test_replenish.py

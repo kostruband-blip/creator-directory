@@ -52,6 +52,8 @@ NAMES = {
     "sonny-shepot.vercel.app": "Сонный Шёпот",
     "little-quest-hero.vercel.app": "Маленький Герой",
     "wonderpath-quest.vercel.app": "Тропа Чудес",
+    "koshorts-hub.vercel.app": "Лендинг (профиль TikTok)",
+    "remtex-hub.vercel.app": "Лендинг (профиль TikTok)",
 }
 
 

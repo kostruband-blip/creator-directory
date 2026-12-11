@@ -1,0 +1,51 @@
+name: Landing browser check (temporary)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/p" puppeteer-core@23 >/dev/null
+      - run: |
+          (cd landing && python3 -m http.server 8080 >/dev/null 2>&1 &) ; sleep 2
+          cat > "$RUNNER_TEMP/p/check.js" <<'JS'
+          const puppeteer = require('puppeteer-core');
+          const fs = require('fs');
+          (async () => {
+            const b = await puppeteer.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox']});
+            const pages = ['', 'kids', 'tools', 'wedding'].flatMap(n => ['', 'uk/', 'en/'].map(l => l + (n || 'index') + '.html'));
+            const out = []; fs.mkdirSync('tmp-shots', {recursive: true});
+            for (const w of [390, 1440]) {
+              for (const p of pages) {
+                const pg = await b.newPage();
+                await pg.setViewport({width: w, height: w === 390 ? 844 : 900, deviceScaleFactor: 1});
+                const ext = [];
+                pg.on('request', r => { if (!r.url().startsWith('http://localhost:8080/') && !r.url().startsWith('data:')) ext.push(r.url()); });
+                await pg.goto('http://localhost:8080/' + p, {waitUntil: 'networkidle0'});
+                const r = await pg.evaluate(() => {
+                  const sw = document.documentElement.scrollWidth, iw = window.innerWidth;
+                  const small = [...document.querySelectorAll('a, .btn')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.height < 44); })
+                    .filter(e => !e.closest('.half') || e.classList.contains('half')).map(e => (e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height));
+                  const halves = [...document.querySelectorAll('.half')].map(e => { const b = e.getBoundingClientRect(); return Math.round(b.width) + 'x' + Math.round(b.height) + '@' + Math.round(b.top); });
+                  return {overflow: sw > iw, sw, iw, small: small.slice(0, 5), halves};
+                });
+                out.push(`${w} ${p}: overflow=${r.overflow}(${r.sw}/${r.iw}) ext=${ext.length} small=[${r.small}] halves=[${r.halves}]`);
+                if (['index.html', 'kids.html', 'tools.html'].includes(p)) await pg.screenshot({path: `tmp-shots/${w}-${p.replace('.html', '')}.png`, fullPage: w === 390 && p !== 'index.html'});
+                await pg.close();
+              }
+            }
+            fs.writeFileSync('tmp-shots/report.txt', out.join('\n') + '\n');
+            await b.close();
+          })();
+          JS
+          NODE_PATH="$RUNNER_TEMP/p/node_modules" node "$RUNNER_TEMP/p/check.js"
+          while read -r l; do echo "::notice title=b::$l"; done < <(grep -E "overflow=true|ext=[1-9]|small=\[[^]]" tmp-shots/report.txt | head -9)
+          echo "::notice title=sum::$(wc -l < tmp-shots/report.txt) checks; $(grep -c 'overflow=false ext=0 small=\[\]' tmp-shots/report.txt) clean"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp-shots && git commit -qm "Temporary landing screenshots" && git push -q origin HEAD:${GITHUB_REF_NAME}
