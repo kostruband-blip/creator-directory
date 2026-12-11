@@ -1,0 +1,21 @@
+name: Landing live check (temporary)
+on:
+  push:
+    branches: ['arena/d874f39b-creator-directory']
+    paths: ['.github/workflows/vercel_projects_info.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          B=https://koshorts-hub.vercel.app; out=""
+          for l in "" uk/ en/; do for p in "" kids.html tools.html wedding.html; do
+            c=$(curl -s -o /tmp/x -w '%{http_code}' "$B/$l$p"); m=$(grep -c 115020328 /tmp/x); cn=$(grep -o 'rel="canonical" href="[^"]*"' /tmp/x | head -1 | sed 's/.*href=//'); yt=$(grep -c 'youtube.com/@rem-tex' /tmp/x)
+            out="$out /$l$p:$c m$m yt$yt $cn;"
+          done; done
+          echo "::notice title=live::$out"
+          for u in $B/sitemap.xml $B/robots.txt $B/nope https://creator-directory-chi.vercel.app/; do out2="$out2 $u:$(curl -s -o /dev/null -w '%{http_code}' $u)"; done
+          echo "::notice title=other::$out2"
