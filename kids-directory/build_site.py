@@ -156,7 +156,7 @@ class Site(BaseSite):
              heading, tale_path(t["id"], lang), esc(display_name(t, lang)), heading,
              icon("smile", "ico ico--sm"), esc(age_range(t, T)), icon("globe", "ico ico--sm"), esc(lang_list(t, T)),
              esc(t["desc_" + lang]), esc(t["price_" + lang]), self.flags(t, T),
-             esc(href), rel, esc(T["visit"]), tale_path(t["id"], lang), esc(T["details"]))
+             esc(href), rel, esc(self.money.visit_label(t, lang, T["visit"])), tale_path(t["id"], lang), esc(T["details"]))
 
     def coll_tile(self, c, lang, mini=False):
         T = self.i18n[lang]
@@ -332,7 +332,7 @@ class Site(BaseSite):
         if lang == "en" and t["name"] != t["name_en"]:
             orig = '<p class="card__orig" lang="%s">%s</p>' % ("uk" if "uk" in t["langs"] else "ru", esc(t["name"]))
         lo, hi = AGES[min(AGES.index(a) for a in t["ages"])], AGES[max(AGES.index(a) for a in t["ages"])]
-        work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": name, "url": t["url"],
+        work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": name, "url": t["url"] or self.site_url + tale_path(t["id"], lang),
                 "description": desc, "inLanguage": [l for l in sorted(t["langs"], key=LANG_ORDER.index) if l != "multi"],
                 "isAccessibleForFree": t["pricing"] != "paid",
                 "audience": {"@type": "PeopleAudience", "suggestedMinAge": int(lo.split("-")[0]), "suggestedMaxAge": int(hi.split("-")[1])}}
@@ -365,7 +365,7 @@ class Site(BaseSite):
              icon(TYPE_ICON[t["type"]], "ico ico--sm"), esc(tname), esc(name), orig,
              icon("smile", "ico ico--sm"), esc(ages), esc(lang_list(t, T)),
              esc(T["tAbout"]), esc(desc),
-             esc(href), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), esc(T["tNote"]),
+             esc(href), rel, esc(self.money.visit_label(t, lang, T["visit"])), icon("arrow", "ico ico--sm"), esc(T["tNote"]),
              esc(T["tType"]), esc(tname), esc(T["tAge"]), esc(ages), esc(T["tLang"]), esc(lang_list(t, T)),
              esc(T["tPrice"]), esc(t["price_" + lang]), esc(T["tAds"]), esc(ads),
              esc(T["tOffline"]), esc(T["offlineYes"] if t["offline"] else T["offlineNo"]),
@@ -392,7 +392,7 @@ class Site(BaseSite):
                        "type": t["type"], "ages": t["ages"], "agesText": age_range(t, T), "langs": t["langs"],
                        "pricing": t["pricing"], "price": t["price_" + lang], "ads": t["ads"], "offline": t["offline"],
                        "url": t["url"], "desc": t["desc_" + lang], "featured": bool(t.get("featured")), "plan": self.money.plan(t),
-                       **self.money.data_fields(t)}
+                       **self.money.data_fields(t, lang)}
                       for t in self.sorted[lang]],
         }
         data["icons"] = dict(sorted(data["icons"].items()))

@@ -23,7 +23,7 @@
       found: function (n, total) { return "Showing " + n + " of " + total + " tools"; },
       empty: "Nothing found. Try another keyword or reset the filters.",
       reset: "Reset filters",
-      visit: "Visit website", openTg: "Open in Telegram", orderTg: "Details in Telegram", featured: "Featured", plan: { top: "Top", fast: "Fast-Track" },
+      visit: "Visit website", request: "Request on Telegram", openTg: "Open in Telegram", orderTg: "Details in Telegram", featured: "Featured", plan: { top: "Top", fast: "Fast-Track" },
       pricingLabel: "Price:", loadError: "Could not load the live catalog. Showing a cached version.",
       submitTitle: "Submit Your Tool",
       submitSub: "Get your AI tool or Telegram bot in front of YouTube, TikTok and Telegram creators. Listing is free.",
@@ -56,7 +56,7 @@
       found: function (n, total) { return "Показано " + n + " из " + total; },
       empty: "Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.",
       reset: "Сбросить фильтры",
-      visit: "Перейти на сайт", openTg: "Открыть в Telegram", orderTg: "Подробнее в Telegram", featured: "Закреплено", plan: { top: "Топ", fast: "Fast-Track" },
+      visit: "Перейти на сайт", request: "Запросить в Telegram", openTg: "Открыть в Telegram", orderTg: "Подробнее в Telegram", featured: "Закреплено", plan: { top: "Топ", fast: "Fast-Track" },
       pricingLabel: "Цена:", loadError: "Не удалось загрузить актуальный каталог. Показана сохранённая версия.",
       submitTitle: "Добавить сервис",
       submitSub: "Покажите свой ИИ-сервис или Telegram-бота авторам YouTube, TikTok и Telegram. Размещение бесплатное.",
@@ -89,7 +89,7 @@
       found: function (n, total) { return "Показано " + n + " з " + total; },
       empty: "Нічого не знайдено. Спробуйте інший запит або скиньте фільтри.",
       reset: "Скинути фільтри",
-      visit: "Перейти на сайт", openTg: "Відкрити в Telegram", orderTg: "Детальніше в Telegram", featured: "Закріплено", plan: { top: "Топ", fast: "Fast-Track" },
+      visit: "Перейти на сайт", request: "Запитати в Telegram", openTg: "Відкрити в Telegram", orderTg: "Детальніше в Telegram", featured: "Закріплено", plan: { top: "Топ", fast: "Fast-Track" },
       pricingLabel: "Ціна:", loadError: "Не вдалося завантажити актуальний каталог. Показано збережену версію.",
       submitTitle: "Додати сервіс",
       submitSub: "Покажіть свій ШІ-сервіс або Telegram-бота авторам YouTube, TikTok і Telegram. Розміщення безкоштовне.",
@@ -279,7 +279,7 @@
         : field(x, "case") ? '<p class="case-link case-link--static"><span class="i i-play" aria-hidden="true"></span> ' + esc(field(x, "case")) + "</p>" : "") +
       '<div class="card__actions">' +
         (x.tg ? '<a class="btn btn--tg" href="' + esc(safeUrl(x.tg)) + '" target="_blank" rel="noopener">' + esc(x.tg_cta === "order" ? d.orderTg : d.openTg) + "</a>" : "") +
-        (x.url !== x.tg ? '<a class="btn ' + (x.featured ? "btn--gold" : "btn--ghost") + '" href="' + esc(safeUrl(m.go || x.url)) + '" target="_blank" rel="' + esc(m.rel || rel) + '">' + esc(d.visit) + ' <span class="i i-arrow" aria-hidden="true"></span></a>' : "") +
+        ((x.url ? x.url !== x.tg : !x.tg) ? '<a class="btn ' + (x.featured ? "btn--gold" : "btn--ghost") + '" href="' + esc(safeUrl(m.go || x.url)) + '" target="_blank" rel="' + esc(m.rel || rel) + '">' + esc(m.req ? d.request : d.visit) + ' <span class="i i-arrow" aria-hidden="true"></span></a>' : "") +
         '<a class="btn btn--link" href="' + esc(toolPath(x.id)) + '">' + esc(d.details) + "</a>" +
       "</div>" +
     "</article>";

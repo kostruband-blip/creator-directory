@@ -17,7 +17,7 @@
           "cat": {"enum": ["magnets", "shows", "guestbook", "booths", "live_art", "decor"]},
           "country": {"type": "string", "description": "ISO 3166-1 alpha-2, or EU / INT"},
           "city": {"type": "string", "maxLength": 80},
-          "url": {"type": "string", "pattern": "^https://"},
+          "url": {"type": "string", "pattern": "^(https://|$)", "description": "empty = on request: the card offers Request on Telegram"},
           "affiliate_url": {"type": "string", "pattern": "^https://", "description": "manual affiliate link (core/monetize.py)"},
           "affiliate": {"const": false, "description": "never replace this vendor's link with an affiliate link"},
           "price": {

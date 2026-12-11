@@ -35,7 +35,7 @@
       '<h3 class="card__name"><a href="' + href + '">' + esc(t.name) + "</a></h3>" +
       '<p class="card__desc">' + esc(t.desc) + "</p>" +
       '<div class="card__foot"><span class="price">' + esc(t.priceText) + "</span></div>" +
-      '<div class="card__actions"><a class="btn btn--primary" href="' + esc(t.go || t.url) + '" target="_blank" rel="' + esc(rel) + '">' + esc(T.visit) + "</a>" +
+      '<div class="card__actions"><a class="btn btn--primary" href="' + esc(t.go || t.url) + '" target="_blank" rel="' + esc(rel) + '">' + esc(t.req || T.visit) + "</a>" +
       '<a class="btn btn--ghost" href="' + href + '">' + esc(T.details) + "</a></div></article>";
   }
   function norm(s) { return String(s || "").toLowerCase().replace(/\u0451/g, "\u0435"); }
@@ -46,7 +46,7 @@
     if (state.oss && !t.oss) return false;
     if (state.q) {
       var hay = norm([t.name, t.desc, CF.stages[t.stage], t.priceText, T.prices[t.price], t.api ? "api" : "",
-        t.oss ? "open source github" : "", t.url.replace(/^https:\/\/(www\.)?/, "")].join(" "));
+        t.oss ? "open source github" : "", (t.url || "").replace(/^https:\/\/(www\.)?/, "")].join(" "));
       var words = norm(state.q).split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
     }

@@ -140,6 +140,12 @@ class Site(BaseSite):
         """(href, rel) of the "Visit website" link: the affiliate link while monetization is on, else the tool URL."""
         return self.money.outbound(dict(t, own=True) if self.is_own(t["url"]) else t, self.rel_for(t["url"]))
 
+    @staticmethod
+    def has_visit(t: dict) -> bool:
+        """Show the main site button: a link that is not the Telegram one, or no link and no Telegram button at all
+        ("url": "" = on request: the button opens the request bot, core/monetize.py)."""
+        return t["url"] != t.get("tg") if t["url"] else not t.get("tg")
+
     def plan(self, t: dict) -> str:
         return self.money.plan(t)
 
@@ -390,7 +396,7 @@ class Site(BaseSite):
                 "@context": "https://schema.org",
                 "@type": "SoftwareApplication",
                 "name": tool["name"],
-                "url": tool["url"],
+                "url": tool["url"] or site + page_path(tool["id"], lang),
                 "description": tool[f"desc_{lang}"],
                 "applicationCategory": "MultimediaApplication",
                 "operatingSystem": "Web, Telegram" if tool.get("tg") else "Web",
@@ -440,10 +446,10 @@ class Site(BaseSite):
         actions = []
         if tool.get("tg"):
             actions.append(f'<a class="btn btn--tg" href="{e(tool["tg"])}" target="_blank" rel="noopener">{e(self.tg_label(tool, lang))}</a>')
-        if tool["url"] != tool.get("tg"):
+        if self.has_visit(tool):
             cls = "btn--gold" if tool.get("featured") else "btn--primary"
             href, rel = self.visit(tool)
-            actions.append(f'<a class="btn {cls}" href="{e(href)}" target="_blank" rel="{rel}">{e(d["visit"])} <span class="i i-arrow" aria-hidden="true"></span></a>')
+            actions.append(f'<a class="btn {cls}" href="{e(href)}" target="_blank" rel="{rel}">{e(self.money.visit_label(tool, lang, d["visit"]))} <span class="i i-arrow" aria-hidden="true"></span></a>')
         case = self.case_html(tool, lang)
 
         facts = [
@@ -607,9 +613,9 @@ class Site(BaseSite):
         actions = [f'<a class="btn {"btn--gold" if hl else "btn--primary"}" href="{page_path(t["id"], lang)}">{e(d["details"])}</a>']
         if t.get("tg"):
             actions.append(f'<a class="btn btn--tg" href="{e(t["tg"])}" target="_blank" rel="noopener">{e(self.tg_label(t, lang))}</a>')
-        if t["url"] != t.get("tg"):
+        if self.has_visit(t):
             href, rel = self.visit(t)
-            actions.append(f'<a class="btn btn--ghost" href="{e(href)}" target="_blank" rel="{rel}">{e(d["visit"])} <span class="i i-arrow" aria-hidden="true"></span></a>')
+            actions.append(f'<a class="btn btn--ghost" href="{e(href)}" target="_blank" rel="{rel}">{e(self.money.visit_label(t, lang, d["visit"]))} <span class="i i-arrow" aria-hidden="true"></span></a>')
         return (
             f'<li class="rank__item"><article class="card{" card--featured" if hl else ""}" id="{e(t["id"])}">'
             f'<div class="card__top"><div class="rank__num" aria-hidden="true">{i}</div>'
@@ -713,10 +719,10 @@ class Site(BaseSite):
         actions = []
         if t.get("tg"):
             actions.append(f'<a class="btn btn--tg" href="{e(t["tg"])}" target="_blank" rel="noopener">{e(self.tg_label(t, "en"))}</a>')
-        if t["url"] != t.get("tg"):
+        if self.has_visit(t):
             cls = "btn--gold" if t.get("featured") else "btn--ghost"
             href, rel = self.visit(t)
-            actions.append(f'<a class="btn {cls}" href="{e(href)}" target="_blank" rel="{rel}">Visit website <span class="i i-arrow" aria-hidden="true"></span></a>')
+            actions.append(f'<a class="btn {cls}" href="{e(href)}" target="_blank" rel="{rel}">{e(self.money.visit_label(t, "en", "Visit website"))} <span class="i i-arrow" aria-hidden="true"></span></a>')
         actions.append(f'<a class="btn btn--link" href="/tools/{e(t["id"])}/">Details</a>')
         case = self.case_html(t, "en")
         return (
@@ -758,7 +764,7 @@ class Site(BaseSite):
                         "item": {
                             "@type": "SoftwareApplication",
                             "name": t["name"],
-                            "url": t["url"],
+                            "url": t["url"] or f"{site}/#{t['id']}",
                             "description": t["desc_en"],
                             "applicationCategory": "MultimediaApplication",
                             "operatingSystem": "Web, Telegram" if t.get("tg") else "Web",
@@ -816,6 +822,8 @@ class Site(BaseSite):
             row = {}
             if href != t["url"]:
                 row.update(go=href, rel=rel)
+            if self.money.is_request(t):
+                row["req"] = 1  # app.js: "Request on Telegram" instead of "Visit website"
             if self.plan(t) in PAID_PLANS:
                 row["plan"] = self.plan(t)
             if row:

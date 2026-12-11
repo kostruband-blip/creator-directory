@@ -162,7 +162,7 @@ class Site(BaseSite):
              esc(T["stages"][t["stage"]]["name"]), self.badges(t, T),
              heading, tool_path(t["id"], lang), esc(t["name"]), heading,
              esc(t["desc_" + lang]), esc(price_text(t, lang, T)),
-             esc(href), rel, esc(T["visit"]), tool_path(t["id"], lang), esc(T["details"]))
+             esc(href), rel, esc(self.money.visit_label(t, lang, T["visit"])), tool_path(t["id"], lang), esc(T["details"]))
 
     def cards(self, ts, lang):
         """Cards with a 'Catalog leaders' label above the pinned (featured) group."""
@@ -471,7 +471,7 @@ class Site(BaseSite):
         if t.get("tg"):
             tg = ' <a class="btn btn--ghost btn--lg" href="%s" target="_blank" rel="noopener">%s%s</a>' % (
                 esc(t["tg"]), icon("telegram", "ico ico--sm"), esc(T["openBot"]))
-        app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": t["name"], "url": t["url"],
+        app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": t["name"], "url": t["url"] or self.site_url + tool_path(t["id"], lang),
                "description": desc, "applicationCategory": "MultimediaApplication", "operatingSystem": "Web",
                "isAccessibleForFree": t["price"] in ("free", "oss", "freemium", "commission")}
         jsonld = [app, self.breadcrumb_ld(lang, [(stage_path(t["stage"], lang), S["name"]), (tool_path(t["id"], lang), t["name"])])]
@@ -500,7 +500,7 @@ class Site(BaseSite):
             '</div></main>\n'
         ) % (stage_path(t["stage"], lang), icon(STAGE_ICON[t["stage"]], "ico ico--sm"), esc(S["name"]), self.badges(t, T), esc(t["name"]),
              esc(T["tAbout"]), esc(desc),
-             esc(href), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), tg, esc(T["tNote"]),
+             esc(href), rel, esc(self.money.visit_label(t, lang, T["visit"])), icon("arrow", "ico ico--sm"), tg, esc(T["tNote"]),
              esc(T["tStage"]), esc(S["name"]), esc(T["tPrice"]), esc(price_text(t, lang, T)),
              esc(T["tApi"]), esc(T["yes"] if t["api"] else T["no"]), esc(T["tOss"]), esc(T["yes"] if t["oss"] else T["no"]),
              self.tip_box(lang, t["stage"]),
@@ -523,7 +523,7 @@ class Site(BaseSite):
             "tools": [{"id": t["id"], "name": t["name"], "stage": t["stage"], "price": t["price"],
                        "priceText": price_text(t, lang, T), "api": t["api"], "oss": t["oss"], "own": bool(t.get("own")),
                        "top": bool(t.get("featured")),
-                       "url": t["url"], "desc": t["desc_" + lang], **self.money.data_fields(t)} for t in self.all],
+                       "url": t["url"], "desc": t["desc_" + lang], **self.money.data_fields(t, lang)} for t in self.all],
         }
         return self.write_data_js(lang, data)
 
