@@ -68,7 +68,7 @@
       '<p class="card__desc">' + esc(x.desc) + "</p>" +
       (price || flags ? '<div class="card__foot">' + price + (flags ? '<span class="flags">' + flags + "</span>" : "") + "</div>" : "") +
       '<div class="card__actions"><a class="btn btn--primary" href="' + esc(x.go || x.url) + '" target="_blank" rel="' +
-      esc(x.rel || "noopener nofollow") + '">' + esc(T.visit) + "</a>" +
+      esc(x.rel || "noopener nofollow") + '">' + esc(x.req || T.visit) + "</a>" +
       '<a class="btn btn--ghost" href="' + href + '">' + esc(T.details) + "</a></div></article>";
   }
   function norm(s) { return String(s || "").toLowerCase().replace(/\u0451/g, "\u0435"); }
@@ -81,7 +81,7 @@
       if (f.kind === "tags" && (v || []).indexOf(state[k]) < 0) return false;
     }
     if (state.q) {
-      var parts = [x.name, x.alt, x.desc, x.url.replace(/^https:\/\/(www\.)?/, "")];
+      var parts = [x.name, x.alt, x.desc, (x.url || "").replace(/^https:\/\/(www\.)?/, "")];
       C.fields.forEach(function (f) { parts.push(text(f, x)); });
       var hay = norm(parts.join(" ")), words = norm(state.q).split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;

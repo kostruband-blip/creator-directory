@@ -46,7 +46,7 @@ def validate(path=None):
         if v["id"] in seen_id:
             errors.append("%s: duplicate id" % where)
         seen_id.add(v["id"])
-        if v["url"] in seen_url:
+        if v["url"] and v["url"] in seen_url:  # "url": "" = no link yet: the card offers "Request on Telegram" (core/monetize.py)
             errors.append("%s: duplicate url" % where)
         seen_url.add(v["url"])
         if v["cat"] not in CATS:
@@ -57,7 +57,7 @@ def validate(path=None):
                     errors.append("%s: city '%s' has no %s translation in i18n.json places" % (where, v["city"], lg))
         if v["country"] not in countries:
             errors.append("%s: country '%s' has no translation in i18n.json" % (where, v["country"]))
-        if not str(v["url"]).startswith("https://"):
+        if v["url"] and not str(v["url"]).startswith("https://"):
             errors.append("%s: url must start with https://" % where)
         p = v["price"]
         if p is not None:

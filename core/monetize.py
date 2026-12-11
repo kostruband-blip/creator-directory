@@ -59,6 +59,12 @@ AFFILIATE_REL = "sponsored nofollow noopener"
 PAID_PLANS = ("top", "fast")
 MONEY_FIELDS = {"affiliate_url", "affiliate", "commercial"}
 COMMERCIAL_KEYS = {"price_en", "price_ru", "price_uk", "url"}
+# An entry without a link ("url": "") is offered "on request": its main button opens this Telegram bot instead of a dead
+# end. The bot gets /start req-<entry id>, so it can tell which entry the visitor asked about. site.json "request_url"
+# overrides the address; a t.me address that already has a query is used as it is.
+REQUEST_URL = "https://t.me/remtex_shorts_ai_bot"
+REQUEST_REL = "noopener"
+REQUEST_LABEL = {"en": "Request on Telegram", "ru": "Запросить в Telegram", "uk": "Запитати в Telegram"}
 ADSENSE_CLIENT = re.compile(r"^ca-pub-\d{10,20}$")
 AUTO_LINKS = {  # provider -> (id format, <head> snippet)
     "skimlinks": (re.compile(r"^\d{3,10}X\d{3,10}$"),
@@ -123,6 +129,7 @@ class Monetization:
         """cfg: the catalog's site.json; catalog: its folder name, e.g. "wedding-directory"."""
         m = resolve(cfg.get("monetization"))
         self.catalog = catalog
+        self.request_url = str(cfg.get("request_url") or REQUEST_URL)
         self.enabled = bool(m.get("enabled"))
         aff = m.get("affiliate") or {}
         pl = m.get("placements") or {}
@@ -204,16 +211,38 @@ class Monetization:
                 return hit
         return None
 
+    # ---------- entries without a link: "request on Telegram" ----------
+    @staticmethod
+    def is_request(item):
+        """True for an entry without a link: it is offered on request."""
+        return not str(item.get("url") or "").strip()
+
+    def request_link(self, item):
+        base = self.request_url
+        if urlsplit(base).hostname in ("t.me", "telegram.me") and not urlsplit(base).query:
+            start = re.sub(r"[^A-Za-z0-9_-]", "", "req-" + str(item.get("id", "")))[:64]
+            return base.rstrip("/") + "?start=" + start
+        return base
+
+    def visit_label(self, item, lang, visit):
+        """Text of the main button: the catalog's "Visit" text, or "Request on Telegram" for an entry without a link."""
+        return REQUEST_LABEL.get(lang, REQUEST_LABEL["en"]) if self.is_request(item) else visit
+
     def outbound(self, item, rel):
-        """(href, rel) for the item's main "Visit" link. rel is the catalog's plain rel, used when no affiliate link applies."""
+        """(href, rel) for the item's main "Visit" link. rel is the catalog's plain rel, used when no affiliate link applies.
+        An entry without a link gets the Telegram request link."""
+        if self.is_request(item):
+            return self.request_link(item), REQUEST_REL
         aff = self.affiliate_url(item)
         if aff:
             return aff, AFFILIATE_REL
         return item["url"], rel
 
-    def data_fields(self, item):
+    def data_fields(self, item, lang="en"):
         """Extra keys for assets/data-<lang>.js so app.js can render the same link. Empty while nothing applies,
         which keeps the data files unchanged; app.js must use `t.go || t.url` and `t.rel || <default>`."""
+        if self.is_request(item):  # "req" = the button text; app.js shows it instead of "Visit"
+            return {"go": self.request_link(item), "rel": REQUEST_REL, "req": self.visit_label(item, lang, "")}
         aff = self.affiliate_url(item)
         return {"go": aff, "rel": AFFILIATE_REL} if aff else {}
 

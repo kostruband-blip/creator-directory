@@ -114,7 +114,8 @@ def validate_tool(tool: dict) -> list[str]:
             if not isinstance(tag, str) or not TAG_RE.match(tag):
                 errs.append(f"{tid}: bad tag {tag!r} (lowercase latin, up to 31 chars)")
 
-    if not isinstance(tool["url"], str) or not tool["url"].startswith("https://") or not urlparse(tool["url"]).netloc:
+    # "url": "" = no link yet: the card offers "Request on Telegram" (core/monetize.py)
+    if not isinstance(tool["url"], str) or tool["url"] and (not tool["url"].startswith("https://") or not urlparse(tool["url"]).netloc):
         errs.append(f"{tid}: url must be an absolute https:// URL")
     if "tg" in tool and tool["tg"] not in (None, ""):
         if not isinstance(tool["tg"], str) or not TG_RE.match(tool["tg"]):
@@ -148,7 +149,7 @@ def validate_catalog(data: dict) -> list[str]:
         if tid in seen_ids:
             errs.append(f"{tid}: duplicate id")
         seen_ids.add(tid)
-        if isinstance(tool.get("url"), str):
+        if isinstance(tool.get("url"), str) and tool["url"]:
             # Same domain is allowed for different product pages (e.g. site.app/, site.app/thumbnails, site.app/#pricing),
             # an identical domain + path is a duplicate.
             dom = normalize_domain(tool["url"])

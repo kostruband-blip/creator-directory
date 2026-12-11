@@ -90,10 +90,10 @@ def validate(path=None):
         if t["id"] in ids:
             errors.append("%s: duplicate id" % where)
         ids.add(t["id"])
-        if not t["url"].startswith("https://"):
+        if t["url"] and not t["url"].startswith("https://"):  # "url": "" = no link yet: the card offers "Request on Telegram" (core/monetize.py)
             errors.append("%s: url must start with https://" % where)
         key = t["url"].rstrip("/").lower()
-        if key in urls and not t.get("own"):
+        if key and key in urls and not t.get("own"):
             errors.append("%s: same url as %s" % (where, urls[key]))
         urls.setdefault(key, t["id"])
         if t["stage"] not in STAGES:

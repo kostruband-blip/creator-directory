@@ -54,7 +54,7 @@ RESERVED_PATHS = {"assets", "best", "ru", "uk", "api"}
 REQUIRED_TEXTS = ["brand", "title", "metaDesc", "heroTitle", "heroSub", "footer"]
 SITE_KEYS = {"engine", "site_url", "vercel_project", "vercel_names", "metrika_id", "contact_email", "github_issues",
              "issue_label", "logo_icon", "items", "fields", "collections", "theme", "monetization", "schema_type", "title",
-             "noindex", "factory"}
+             "noindex", "factory", "request_url"}
 PLAN_RANK = {"top": 0, "fast": 1, "free": 2}
 icon = icon_factory(ICONS)
 
@@ -234,7 +234,10 @@ def validate(root):
     before_items = len(errors)
     for i, v in enumerate(items):
         where = "item #%d (%s)" % (i + 1, v.get("id", "?"))
-        missing = [k for k in ("id", "name", "url", "desc_en", "desc_ru", "desc_uk") if not str(v.get(k, "")).strip()]
+        # "url": "" = no link yet: the card offers "Request on Telegram" (core/monetize.py)
+        missing = [k for k in ("id", "name", "desc_en", "desc_ru", "desc_uk") if not str(v.get(k, "")).strip()]
+        if not isinstance(v.get("url"), str):
+            missing.append("url")
         if missing:
             errors.append("%s: missing %s" % (where, missing))
             continue
@@ -247,11 +250,11 @@ def validate(root):
         if v["id"] in seen_id:
             errors.append("%s: duplicate id" % where)
         seen_id.add(v["id"])
-        url = str(v["url"]).rstrip("/").lower()
-        if url in seen_url:
+        url = str(v["url"]).strip().rstrip("/").lower()
+        if url and url in seen_url:
             errors.append("%s: duplicate url" % where)
         seen_url.add(url)
-        if not str(v["url"]).startswith("https://"):
+        if url and not str(v["url"]).startswith("https://"):
             errors.append("%s: url must start with https://" % where)
         if CYRILLIC.search(v["name"] + v["desc_en"]):
             errors.append("%s: name and desc_en are shown on English pages and must not contain Cyrillic "
@@ -444,7 +447,7 @@ class CatalogSite(BaseSite):
              '<p class="card__meta">%s</p>' % meta if meta else "",
              esc(x["desc_" + lang]),
              '<div class="card__foot">%s%s</div>' % (price, '<span class="flags">%s</span>' % flags if flags else "") if price or flags else "",
-             esc(href), rel, esc(T["visit"]), self.item_path(x["id"], lang), esc(T["details"]))
+             esc(href), rel, esc(self.money.visit_label(x, lang, T["visit"])), self.item_path(x["id"], lang), esc(T["details"]))
 
     def coll_tile(self, c, lang, mini=False):
         T = self.i18n[lang]
@@ -635,7 +638,7 @@ class CatalogSite(BaseSite):
             ol = "uk" if x.get("name_uk") else "ru"
             orig = '<p class="card__orig" lang="%s">%s</p>' % (ol, esc(x["name_" + ol]))
         work = {"@context": "https://schema.org", "@type": self.cfg.get("schema_type", "CreativeWork"), "name": name,
-                "url": x["url"], "description": desc}
+                "url": x["url"] or self.site_url + path, "description": desc}
         body = (
             '<body class="page-item">\n' + self.header(lang, alt) +
             '<main><div class="container">%s'
@@ -650,7 +653,7 @@ class CatalogSite(BaseSite):
             '<p class="back"><a class="btn btn--ghost" href="%s#items">%s</a></p>'
             '</div></main>\n'
         ) % (self.crumbs(lang, name, ("#items", T["navItems"])), self.chip(x, lang), esc(name), orig,
-             esc(T["tAbout"]), esc(desc), esc(href), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), esc(T["tNote"]),
+             esc(T["tAbout"]), esc(desc), esc(href), rel, esc(self.money.visit_label(x, lang, T["visit"])), icon("arrow", "ico ico--sm"), esc(T["tNote"]),
              '<dl class="facts">%s</dl>' % facts if facts else "",
              esc(T["tClaim"]), esc(T["tClaimText"]), self.claim_link(lang, x["id"]), esc(T["tUpgrade"]), self.pay_buttons(x, lang),
              '<section class="section-in"><h2>%s</h2><div class="colls colls--mini">%s</div></section>' % (
@@ -688,7 +691,7 @@ class CatalogSite(BaseSite):
             alt = " ".join(sorted({x["name"], x.get("name_ru", ""), x.get("name_uk", "")} - {name_of(x, lang), ""}))
             items.append(dict({"id": x["id"], "name": name_of(x, lang), "alt": alt, "url": x["url"], "desc": x["desc_" + lang],
                                "featured": bool(x.get("featured")), "plan": self.money.plan(x), "f": vals},
-                              **self.money.data_fields(x)))
+                              **self.money.data_fields(x, lang)))
         data = {
             "lang": lang, "brand": T["brand"],
             "t": {k: T[k] for k in ("found", "visit", "details", "featured", "top", "verified", "fHintGh", "fHintMail",

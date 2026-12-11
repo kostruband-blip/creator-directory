@@ -275,7 +275,7 @@ def send_telegram(text: str) -> bool:
 # --------------------------------------------------------------------------- commands
 
 def is_own(tool: dict) -> bool:
-    return any(h in tool["url"] for h in OWN_HOSTS)
+    return not tool["url"] or any(h in tool["url"] for h in OWN_HOSTS)  # no link: nobody to write to
 
 
 def pick(tools: list[dict], state: dict, args) -> list[dict]:

@@ -171,7 +171,7 @@ class Site(BaseSite):
              heading, vendor_path(v["id"], lang), esc(v["name"]), heading,
              icon("pin", "ico ico--sm"), esc(place(v, lang, T)), esc(v["desc_" + lang]),
              esc(fmt_price(v["price"], lang, T)), lvl_html,
-             esc(href), rel, esc(T["visit"]), vendor_path(v["id"], lang), esc(T["details"]))
+             esc(href), rel, esc(self.money.visit_label(v, lang, T["visit"])), vendor_path(v["id"], lang), esc(T["details"]))
 
     def apply_dialog(self, lang):
         T = self.i18n[lang]
@@ -336,7 +336,7 @@ class Site(BaseSite):
         similar = "".join(self.card(o, lang) for o in same[:6])
         claim = self.claim_link(lang, v["id"])
         href, rel = self.money.outbound(v, "noopener nofollow")
-        biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": v["name"], "url": v["url"],
+        biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": v["name"], "url": v["url"] or self.site_url + vendor_path(v["id"], lang),
                "description": v["desc_en"] if lang == "en" else desc,
                "address": {"@type": "PostalAddress", "addressCountry": v["country"] if len(v["country"]) == 2 and v["country"] != "EU" else None}}
         if v["city"]:
@@ -370,7 +370,7 @@ class Site(BaseSite):
              v["cat"], icon(cat["icon"], "ico ico--sm"), esc(cname), esc(v["name"]),
              icon("pin", "ico ico--sm"), esc(where),
              esc(T["vAbout"]), esc(desc),
-             esc(href), rel, esc(T["visit"]), icon("arrow", "ico ico--sm"), esc(T["vNote"]),
+             esc(href), rel, esc(self.money.visit_label(v, lang, T["visit"])), icon("arrow", "ico ico--sm"), esc(T["vNote"]),
              esc(T["vCat"]), idea_path(v["cat"], lang), esc(cname), esc(T["vLocation"]), esc(where),
              esc(T["vPrice"]), esc(fmt_price(v["price"], lang, T)),
              esc(T["vClaim"]), esc(T["vClaimText"]), claim, esc(T["vUpgrade"]), self.pay_buttons(v, lang),
@@ -390,7 +390,7 @@ class Site(BaseSite):
             "config": {"email": self.cfg.get("contact_email", ""), "issues": self.cfg.get("github_issues", "")},
             "vendors": [{"id": v["id"], "name": v["name"], "cat": v["cat"], "country": v["country"], "city": city_l(v, T), "city0": v["city"],
                          "url": v["url"], "price": v["price"], "level": v["price_level"], "desc": v["desc_" + lang],
-                         "featured": bool(v.get("featured")), "plan": self.money.plan(v), **self.money.data_fields(v)}
+                         "featured": bool(v.get("featured")), "plan": self.money.plan(v), **self.money.data_fields(v, lang)}
                         for v in self.by_lang[lang]],
         }
         return self.write_data_js(lang, data)
