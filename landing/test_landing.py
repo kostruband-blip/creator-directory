@@ -69,8 +69,10 @@ def main():
         visible = " ".join(pg.text + pg.attrs_text)
         check(not re.search(r"\bAI\b", visible) and "ИИ" not in visible, "no AI / ИИ in visible text: " + rel_path)
         check("t.me" not in visible and "remtex_shorts" not in visible, "bot address is not printed: " + rel_path)
+        metrika_pixel = "https://mc.yandex.ru/watch/%s" % cfg.get("metrika_id")  # the only allowed outside request
         for s in pg.srcs:
-            check(s.startswith("data:") or not re.match(r"^(https?:)?//", s), "no external file requests: %s %s" % (rel_path, s))
+            check(s.startswith("data:") or s == metrika_pixel or not re.match(r"^(https?:)?//", s),
+                  "no external file requests: %s %s" % (rel_path, s))
         for a in pg.links:
             href = a["href"]
             if re.match(r"^https?://", href):
@@ -93,7 +95,9 @@ def main():
     check('href="index.html"' in uk_tools and 'href="../tools.html"' in uk_tools and 'href="../en/tools.html"' in uk_tools and "← Усі напрямки" in uk_tools,
           "uk section links back and across languages")
     tools_ru = open(os.path.join(HERE, "tools.html"), encoding="utf-8").read()
-    check("YouTube Scheduler" in tools_ru and "По запросу" in tools_ru, "product without a link: «По запросу», no button")
+    bare = B.card({"name": "X", "color": "#336699", "url": "", "status": "on_request", "caption": {"ru": "x"}}, "ru", c["ui"]["ru"], "tools")
+    check("По запросу" in bare and "<a " not in bare, "product without any link: «По запросу», no button")
+    check("Запросить в Telegram" in tools_ru and "По запросу" not in tools_ru, "YouTube Scheduler has a request button (ru)")
     check("https://t.me/remtex_shorts_ai_bot" in tools_ru and "utm_source" not in tools_ru.split("t.me/remtex_shorts_ai_bot")[1][:5],
           "Telegram link without utm tags")
     kids_ru = open(os.path.join(HERE, "kids.html"), encoding="utf-8").read()
