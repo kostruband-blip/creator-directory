@@ -19,7 +19,15 @@ jobs:
                    remtex.com remtex.app remtex.net kostru.com \
                    creatortools.directory shortstools.com creatorhub.tools kidsnook.com \
                    creatornook.com nookhub.com talenookkids.com; do
-            c=$(curl -s -L -o /dev/null -w '%{http_code}' --max-time 20 "https://rdap.org/domain/$d")
+            tld=${d##*.}
+            case $tld in
+              com|net) u="https://rdap.verisign.com/$tld/v1/domain/$d";;
+              app|dev) u="https://pubapi.registry.google/rdap/domain/$d";;
+              org) u="https://rdap.publicinterestregistry.org/rdap/domain/$d";;
+              *) u="https://rdap.org/domain/$d";;
+            esac
+            c=$(curl -s -L -o /dev/null -w '%{http_code}' --max-time 20 "$u" || true)
+            [ "$c" = "000" ] || [ -z "$c" ] && c=$(curl -s -L -o /dev/null -w '%{http_code}' --max-time 20 "https://rdap.org/domain/$d" || true)
             case $c in 200) s=busy;; 404) s=FREE;; *) s="?$c";; esac
             out="$out $d:$s;"
             sleep 1
