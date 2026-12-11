@@ -18,7 +18,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 from core.monetize import AFFILIATE_REL, Monetization, host_of, resolve  # noqa: E402
 
-CATALOGS = ["kids-directory", "wedding-directory", "contentfactory-hub"]
+CATALOGS = ["kids-directory", "wedding-directory"]  # ContentFactory Hub moved into the root (core/test_root_site.py)
 
 
 def check(cond, msg):
@@ -150,23 +150,12 @@ def build_tests():
             {"domain": "printbarut.com", "url": "https://aff.example/printbar"}]})
         write_json(os.path.join(tmp, "monetization", "placements.json"), {"as_of": "2026-12-10", "placements": [
             {"catalog": "wedding-directory", "id": "big-mirror-balls", "plan": "top", "until": "2027-01-10"}]})
-        for cat in ("wedding-directory", "contentfactory-hub"):
+        for cat in ("wedding-directory",):
             p = os.path.join(tmp, cat, "site.json")
             cfg = json.loads(read(p))
             cfg["monetization"] = {"enabled": True, "affiliate": {"enabled": True}, "placements": {"enabled": True}}
             write_json(p, cfg)
             build(tmp, cat)
-
-        hub = os.path.join(tmp, "contentfactory-hub")
-        page = read(os.path.join(hub, "t", "elevenlabs", "index.html"))
-        check('href="https://try.elevenlabs.io/TEST" target="_blank" rel="%s"' % AFFILIATE_REL in page, "hub tool page: affiliate CTA")
-        check('"url": "https://elevenlabs.io/"' in page, "JSON-LD keeps the real URL")
-        home = read(os.path.join(hub, "index.html"))
-        check('href="https://try.elevenlabs.io/TEST"' in home, "hub home card: affiliate link")
-        check("should-not-be-used" not in home, "hub: own products are not wrapped")
-        data = read(os.path.join(hub, "assets", "data-en.js"))
-        check('"url":"https://elevenlabs.io/","desc"' in data and '"go":"https://try.elevenlabs.io/TEST","rel":"%s"' % AFFILIATE_REL in data,
-              "hub data-en.js: url kept, go/rel added")
 
         wed = os.path.join(tmp, "wedding-directory")
         home = read(os.path.join(wed, "index.html"))
@@ -230,13 +219,6 @@ def full_tests(tmp):
     check('href="/?apply=top&amp;claim=the-print-bar#add"' in page or 'href="/?apply=top&claim=the-print-bar#add"' in page, "wedding: claim link preselects top")
     check('href="https://pay.example/top?ref=wedding-directory%3Athe-print-bar"' in page, "wedding: top pay button with ref")
     check('href="https://pay.example/fast?ref=wedding-directory%3Athe-print-bar"' in page, "wedding: fast pay button with ref")
-    # hub: own products show their commercial prices/links, never pay buttons or affiliate links
-    hub = os.path.join(tmp, "contentfactory-hub")
-    page = read(os.path.join(hub, "t", "koshorts", "index.html"))
-    check("Creator $9 or Studio $29" in page and "claim__pay" not in page, "hub: KoShorts price restored, no pay buttons on own product")
-    page = read(os.path.join(hub, "t", "contentfactory-ai", "index.html"))
-    check('href="https://koshorts.vercel.app/#pricing"' in page, "hub: own product commercial url")
-    check("claim__pay" in read(os.path.join(hub, "t", "elevenlabs", "index.html")), "hub: pay buttons on third-party tools")
     # kids: the pinned leader keeps "top" while paid placements are on
     kids = read(os.path.join(tmp, "kids-directory", "index.html"))
     grid = kids[kids.index('id="grid"'):]
@@ -279,8 +261,6 @@ def profile_tests(tmp):
         home = read(os.path.join(root, "index.html"))
         check("123456X7890.skimlinks.js" in home and 'class="footer__disc"' in home, cat + ": passive auto links + disclosure")
         check(home.count("</section>") == home.count("<section"), cat + ": passive keeps the HTML balanced")
-    hub = read(os.path.join(tmp, "contentfactory-hub", "t", "elevenlabs", "index.html"))
-    check('href="https://try.elevenlabs.io/TEST"' in hub, "hub passive: affiliate link")
     # paid profile: form, paid tiers, top plan in the claim link; AdSense only when asked for
     set_cfg(tmp, "wedding-directory", {"enabled": True, "profile": "paid",
                                        "placements": {"plans": {"top": {"pay": "https://pay.example/top?ref={ref}"}}}})

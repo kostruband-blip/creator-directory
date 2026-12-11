@@ -12,7 +12,7 @@ function extract(src, name) {
     else if (src[k] === "}" && --depth === 0) return src.slice(i, k + 1);
   }
 }
-for (const [dir, v] of [["kids-directory", "TN"], ["wedding-directory", "WD"], ["contentfactory-hub", "CF"]]) {
+for (const [dir, v] of [["kids-directory", "TN"], ["wedding-directory", "WD"]]) {
   const ctx = { window: {} }; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(REPO, dir, "assets/data-en.js"), "utf8"), ctx);
   const app = fs.readFileSync(path.join(REPO, dir, "assets/app.js"), "utf8");
@@ -52,7 +52,7 @@ for (const [dir, v] of [["kids-directory", "TN"], ["wedding-directory", "WD"], [
   const paid = tools[tools.length - 1], plain = tools[tools.length - 2];
   const run = (money, list) => {
     const ctx = { window: { CD_MONEY: money }, tools: list || tools, out: null }; vm.createContext(ctx);
-    vm.runInContext("var state = { lang: 'en' }; var CATS = ['shorts', 'captions', 'dubbing', 'thumbnails', 'analytics', 'telegram']; var PLAN_RANK = { top: 0, fast: 1 };\n" + i18n + "\n" + fns +
+    vm.runInContext("var state = { lang: 'en' }; var CATS = ['shorts', 'captions', 'dubbing', 'thumbnails', 'analytics', 'telegram', 'ideas', 'script', 'visuals', 'editing', 'publish', 'money']; var PLAN_RANK = { top: 0, fast: 1 };\n" + i18n + "\n" + fns +
       "\nvar s = sortTools(tools); out = { order: s.map(function (x) { return x.id; }), cards: s.map(card) };", ctx);
     return ctx.out;
   };

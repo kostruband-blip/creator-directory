@@ -3,7 +3,7 @@ name: Catalog update (weekly)
 # Weekly replenishment of the live catalogs (core/replenish.py): Gemini (core/gemini.py ring) suggests 5-10 new
 # entries per catalog, every link is opened and checked, the catalog's own validator runs, the site is rebuilt and
 # a pull request waits for review. Nothing is published until a person merges it.
-#   every Thursday  -> WedWonders, TaleNook, ContentFactory Hub: one pull request each (skipped while the previous
+#   every Thursday  -> WedWonders, TaleNook: one pull request each (skipped while the previous
 #                      update of that catalog is still waiting for review)
 #   manual run      -> one catalog or all; "count" (e.g. 50 for a first big WedWonders run); "countries"
 #                      (WedWonders: "all" or "PL,CZ"; empty = this week's rotation from core/replenish.json)
@@ -21,7 +21,7 @@ on:
         description: 'Catalog'
         type: choice
         default: all
-        options: [all, wedwonders, talenook, hub]
+        options: [all, wedwonders, talenook]
       count:
         description: 'New entries per catalog (empty = core/replenish.json: 6-8)'
         required: false
@@ -54,8 +54,8 @@ jobs:
           CATALOG: ${{ github.event.inputs.catalog }}
         run: |
           case "$CATALOG" in
-            wedwonders|talenook|hub) echo "list=[\"$CATALOG\"]" >> "$GITHUB_OUTPUT" ;;
-            *) echo 'list=["wedwonders","talenook","hub"]' >> "$GITHUB_OUTPUT" ;;
+            wedwonders|talenook) echo "list=[\"$CATALOG\"]" >> "$GITHUB_OUTPUT" ;;
+            *) echo 'list=["wedwonders","talenook"]' >> "$GITHUB_OUTPUT" ;;
           esac
 
   update:

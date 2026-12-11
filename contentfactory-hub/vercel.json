@@ -6,26 +6,347 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://creator-directory-chi.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/",
+      "destination": "https://creator-directory-chi.vercel.app/ru",
+      "permanent": true
+    },
+    {
+      "source": "/uk/",
+      "destination": "https://creator-directory-chi.vercel.app/uk",
+      "permanent": true
+    },
+    {
       "source": "/ua/",
-      "destination": "/uk/",
+      "destination": "https://creator-directory-chi.vercel.app/uk",
+      "permanent": true
+    },
+    {
+      "source": "/t/murf/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/murf-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/t/resemble/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/resemble-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/t/leonardo/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/leonardo-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/t/koshorts/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/koshorts-ai-studio/",
+      "permanent": true
+    },
+    {
+      "source": "/t/autoshorts/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/autoshorts-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/t/opusclip/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/opus-clip/",
+      "permanent": true
+    },
+    {
+      "source": "/t/vizard/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/vizard-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/t/boosty/",
+      "destination": "https://creator-directory-chi.vercel.app/best/creator-monetization-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/t/:id/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/stage/ideas/",
+      "destination": "https://creator-directory-chi.vercel.app/best/video-ideas-niche-research/",
+      "permanent": true
+    },
+    {
+      "source": "/stage/script/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-script-writers/",
+      "permanent": true
+    },
+    {
+      "source": "/stage/voice/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-dubbing-voiceover/",
+      "permanent": true
+    },
+    {
+      "source": "/stage/visuals/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-video-image-generators/",
+      "permanent": true
+    },
+    {
+      "source": "/stage/editing/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-video-editors/",
+      "permanent": true
+    },
+    {
+      "source": "/stage/publish/",
+      "destination": "https://creator-directory-chi.vercel.app/best/video-scheduling-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/stage/money/",
+      "destination": "https://creator-directory-chi.vercel.app/best/creator-monetization-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/stack/:id/",
+      "destination": "https://creator-directory-chi.vercel.app/stacks/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/best/free-tools/",
+      "destination": "https://creator-directory-chi.vercel.app/best/free-ai-tools-for-creators/",
+      "permanent": true
+    },
+    {
+      "source": "/best/open-source/",
+      "destination": "https://creator-directory-chi.vercel.app/best/open-source-ai-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/best/api-automation/",
+      "destination": "https://creator-directory-chi.vercel.app/best/api-automation-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/youtube-monetization-rules/",
+      "destination": "https://creator-directory-chi.vercel.app/youtube-monetization-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/murf/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/murf-ai/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/resemble/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/resemble-ai/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/leonardo/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/leonardo-ai/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/koshorts/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/koshorts-ai-studio/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/autoshorts/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/autoshorts-ai/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/opusclip/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/opus-clip/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/vizard/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/vizard-ai/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/boosty/",
+      "destination": "https://creator-directory-chi.vercel.app/best/creator-monetization-tools/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/:id/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/:id/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stage/ideas/",
+      "destination": "https://creator-directory-chi.vercel.app/best/video-ideas-niche-research/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stage/script/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-script-writers/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stage/voice/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-dubbing-voiceover/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stage/visuals/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-video-image-generators/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stage/editing/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-video-editors/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stage/publish/",
+      "destination": "https://creator-directory-chi.vercel.app/best/video-scheduling-automation/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stage/money/",
+      "destination": "https://creator-directory-chi.vercel.app/best/creator-monetization-tools/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/stack/:id/",
+      "destination": "https://creator-directory-chi.vercel.app/stacks/:id/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/best/free-tools/",
+      "destination": "https://creator-directory-chi.vercel.app/best/free-ai-tools-for-creators/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/best/open-source/",
+      "destination": "https://creator-directory-chi.vercel.app/best/open-source-ai-tools/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/best/api-automation/",
+      "destination": "https://creator-directory-chi.vercel.app/best/api-automation-tools/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/youtube-monetization-rules/",
+      "destination": "https://creator-directory-chi.vercel.app/youtube-monetization-rules/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/murf/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/murf-ai/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/resemble/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/resemble-ai/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/leonardo/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/leonardo-ai/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/koshorts/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/koshorts-ai-studio/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/autoshorts/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/autoshorts-ai/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/opusclip/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/opus-clip/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/vizard/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/vizard-ai/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/boosty/",
+      "destination": "https://creator-directory-chi.vercel.app/best/creator-monetization-tools/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/:id/",
+      "destination": "https://creator-directory-chi.vercel.app/tools/:id/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stage/ideas/",
+      "destination": "https://creator-directory-chi.vercel.app/best/video-ideas-niche-research/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stage/script/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-script-writers/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stage/voice/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-dubbing-voiceover/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stage/visuals/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-video-image-generators/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stage/editing/",
+      "destination": "https://creator-directory-chi.vercel.app/best/ai-video-editors/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stage/publish/",
+      "destination": "https://creator-directory-chi.vercel.app/best/video-scheduling-automation/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stage/money/",
+      "destination": "https://creator-directory-chi.vercel.app/best/creator-monetization-tools/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/stack/:id/",
+      "destination": "https://creator-directory-chi.vercel.app/stacks/:id/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/best/free-tools/",
+      "destination": "https://creator-directory-chi.vercel.app/best/free-ai-tools-for-creators/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/best/open-source/",
+      "destination": "https://creator-directory-chi.vercel.app/best/open-source-ai-tools/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/best/api-automation/",
+      "destination": "https://creator-directory-chi.vercel.app/best/api-automation-tools/uk/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/youtube-monetization-rules/",
+      "destination": "https://creator-directory-chi.vercel.app/youtube-monetization-rules/uk/",
       "permanent": true
     },
     {
       "source": "/ua/:path+/",
-      "destination": "/uk/:path+/",
+      "destination": "https://creator-directory-chi.vercel.app/uk/:path+/",
       "permanent": true
     }
   ],
   "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
     {
       "source": "/(.*)",
       "headers": [
@@ -36,10 +357,6 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
         }
       ]
     }

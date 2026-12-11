@@ -19,6 +19,12 @@
 | Превью (`thumbnails`) | `"id": "canva"` |
 | Аналитика (`analytics`) | `"id": "vidiq"` |
 | Telegram (`telegram`) | `"id": "tgstat"` |
+| Идеи и ниша (`ideas`) | `"id": "nexlev"` |
+| Сценарии (`script`) | `"id": "chatgpt"` |
+| ИИ-видео и изображения (`visuals`) | `"id": "runway"` |
+| Монтаж видео (`editing`) | `"id": "davinci-resolve"` |
+| Публикация и автоматизация (`publish`) | `"id": "buffer"` |
+| Монетизация (`money`) | `"id": "impact"` |
 
 ## Шаблон
 
@@ -47,7 +53,7 @@
 | Поле | Правило |
 | --- | --- |
 | `id` | уникальный, только `a-z`, `0-9` и дефис: `my-tool-name` |
-| `category` | `shorts` · `captions` · `dubbing` · `thumbnails` · `analytics` · `telegram` |
+| `category` | `shorts` · `captions` · `dubbing` · `thumbnails` · `analytics` · `telegram` · `ideas` · `script` · `visuals` · `editing` · `publish` · `money` |
 | `featured` | `true` — золотая рамка и место вверху (платный Top-3), иначе `false` |
 | `pricing_type` | `free` · `freemium` · `paid` (по нему работает фильтр цены) |
 | `pricing_*` | до 80 символов |
@@ -69,6 +75,7 @@
 
 | Поле | Что делает |
 |---|---|
+| `api` / `oss` | Необязательно: `true`, если у сервиса есть открытый API / открытый код (подборки «API и автоматизация», «Open source») |
 | `extra_categories` | Дополнительные категории, например `["telegram"]`: карточка показывается и в этих фильтрах и подборках |
 | `logo` | Буквы в иконке вместо автоматических, например `"CF"` (1–3 латинские заглавные) |
 | `tg_cta` | `"order"` — кнопка Telegram называется «Заказать в Telegram» вместо «Открыть в Telegram» |

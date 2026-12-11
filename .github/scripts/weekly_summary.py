@@ -348,10 +348,11 @@ def repo_sites():
         p = os.path.join(ROOT, d, "site.json")
         if os.path.isfile(p):
             try:
-                u = json.load(open(p, encoding="utf-8")).get("site_url")
+                cfg = json.load(open(p, encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            if u:
+            u = cfg.get("site_url")
+            if u and not cfg.get("moved_to"):  # a moved catalog only answers with redirects (e.g. ContentFactory Hub)
                 out.add(host(u))
     return out
 

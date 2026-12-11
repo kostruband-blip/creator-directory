@@ -4,10 +4,9 @@
 
 | Каталог | Когда | Сколько | Что делает |
 |---|---|---|---|
-| CreatorDirectory (корень, `tools.json`) | понедельник 12:00 по Киеву | 6 | [Auto-expand directory](https://github.com/kostruband-blip/creator-directory/actions/workflows/auto_update.yml) |
+| CreatorDirectory (корень, `tools.json`, теперь и бывший ContentFactory Hub) | понедельник 12:00 по Киеву | 10 | [Auto-expand directory](https://github.com/kostruband-blip/creator-directory/actions/workflows/auto_update.yml) |
 | WedWonders (`wedding-directory/`) | четверг 11:17 по Киеву | 8 | [Catalog update (weekly)](https://github.com/kostruband-blip/creator-directory/actions/workflows/replenish.yml) |
 | TaleNook (`kids-directory/`) | четверг, сразу после WedWonders | 6 | то же |
-| ContentFactory Hub (`contentfactory-hub/`) | четверг, следом | 7 | то же |
 
 Время задаёт [cron-job.org](https://cron-job.org) (см. [docs/cron-job.md](cron-job.md)): встроенное расписание GitHub не срабатывало.
 

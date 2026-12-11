@@ -15,7 +15,8 @@ Standard library only — no pip install needed.
 Env:
   GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_3   at least one is required
   COUNT                how many tools to add (default 6)
-  TARGET_CATEGORY      any | shorts | captions | dubbing | thumbnails | analytics | telegram
+  TARGET_CATEGORY      any | shorts | captions | dubbing | thumbnails | analytics | telegram |
+                       ideas | script | visuals | editing | publish | money
   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID                 optional report
   SITE_URL             used by build_seo.py
 
@@ -112,7 +113,14 @@ Category meanings:
 - thumbnails: thumbnail / cover generation, image editing for thumbnails, A/B tests
 - analytics: YouTube / TikTok / Instagram analytics, SEO, research, scheduling with analytics
 - telegram: Telegram bots and services for channel owners (analytics, ads, posting, monetization)
+- ideas: video ideas, niche and trend research, keyword research for YouTube
+- script: AI writing assistants for research, outlines, hooks, scripts, translation and editing
+- visuals: AI video and image generators, stock footage, images and music libraries for b-roll
+- editing: video editors and script-to-video generators (assemble voice, visuals and captions)
+- publish: scheduling, cross-posting and pipeline automation (n8n, Make, Zapier style tools, content tables)
+- money: monetization platforms: affiliate networks, sponsorship marketplaces, memberships, tips, digital products
 {cat_rule}
+Never include products or companies from Russia or Belarus, and never sites on .ru, .by or .su domains.
 
 Exclude these names: {json.dumps(exclude_names, ensure_ascii=False)}
 Exclude these domains: {json.dumps(exclude_domains)}
@@ -132,6 +140,10 @@ Output ONLY a JSON array. Each item must have exactly these keys:
   "url": "https://official-site",
   "tg": "https://t.me/BotName or empty string if there is no official Telegram bot"
 }}"""
+
+
+# never added: Russian / Belarusian sites (the products themselves are excluded in the prompt)
+BLOCKED_TLDS = (".ru", ".by", ".su", ".xn--p1ai")
 
 
 def parse_candidates(text: str) -> list[dict]:
@@ -273,6 +285,9 @@ def run(count: int, category: str, dry_run: bool) -> tuple[list[dict], list[str]
                 rejected.append(f"{label}: no https url")
                 continue
             dom = normalize_domain(tool["url"])
+            if dom.split("/")[0].endswith(BLOCKED_TLDS):
+                rejected.append(f"{label}: blocked domain ({dom})")
+                continue
             if dom in domains or normalize_name(tool["name"]) in names:
                 rejected.append(f"{label}: duplicate ({dom})")
                 continue

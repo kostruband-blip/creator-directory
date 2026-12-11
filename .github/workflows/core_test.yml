@@ -1,6 +1,6 @@
 name: Test catalog core
 
-# Offline tests of core/ (shared engine of the catalog sites): monetization logic, and builds of all three
+# Offline tests of core/ (shared engine of the catalog sites): monetization logic, and builds of the own-generator
 # catalogs + CreatorDirectory (repository root) with monetization off (must equal the committed pages) and on (affiliate links, paid placement),
 # and the config-driven catalog engine (core/catalog.py) on core/example.
 on:
@@ -16,6 +16,9 @@ on:
       - 'site.json'
       - 'i18n.json'
       - 'collections.json'
+      - 'stacks.json'
+      - 'tools.json'
+      - 'contentfactory-hub/**'
       - '.github/scripts/placements.py'
       - '.github/scripts/test_placements.py'
       - '.github/scripts/url_guard.py'
@@ -55,6 +58,8 @@ jobs:
           python-version: '3.12'
       - run: python core/test_core.py
       - run: python core/test_root_site.py
+      - name: ContentFactory Hub moved into CreatorDirectory - every old address lands on a real page
+        run: python core/test_moved_hub.py
       - run: node core/test_app_js.js
       - name: Entries without a link get the Telegram request button in every catalog
         run: python core/test_request_button.py

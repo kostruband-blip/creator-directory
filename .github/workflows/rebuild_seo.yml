@@ -5,7 +5,7 @@ name: Rebuild site after manual edit
 on:
   push:
     branches: [main]
-    paths: ['tools.json', 'tool_details.json', 'assets/**', 'site.json', 'i18n.json', 'collections.json', 'build_site.py', 'monetization/**']
+    paths: ['tools.json', 'tool_details.json', 'assets/**', 'site.json', 'i18n.json', 'collections.json', 'stacks.json', 'build_site.py', 'monetization/**']
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html sitemap.xml robots.txt tools/ best/ assets/app.js
+          git add -A index.html sitemap.xml robots.txt tools/ best/ stacks/ youtube-monetization-rules/ assets/app.js
           # ads.txt exists only while AdSense is on in site.json (monetization); removed again when it is off
           if [ -e ads.txt ] || git ls-files --error-unmatch ads.txt >/dev/null 2>&1; then git add -A ads.txt; fi
           git diff --staged --quiet || (git commit -m "chore: rebuild SEO layer [skip ci]" && git push)

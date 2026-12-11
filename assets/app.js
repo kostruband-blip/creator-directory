@@ -3,22 +3,24 @@
   "use strict";
 
   var LANGS = ["en", "ru", "uk"];
-  var CATS = ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram"];
+  var CATS = ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram",
+    "ideas", "script", "visuals", "editing", "publish", "money"];
   var PRICES = ["all", "free", "freemium", "paid"];
 
   /* ---------- Translations (EN must stay 100% Latin) ---------- */
   var I18N = {
     en: {
       htmlTitle: "CreatorDirectory - Best AI Tools and Telegram Bots for YouTube, TikTok, Reels and Telegram Creators",
-      metaDesc: "Curated directory of the best AI tools and Telegram bots for video creators: Shorts clippers, auto captions, AI dubbing, thumbnails, analytics and Telegram channel growth. Free, freemium and paid.",
+      metaDesc: "Curated directory of AI tools and Telegram bots for video creators: video ideas, scripts, AI voice, AI video, editing, Shorts clippers, captions, thumbnails, publishing, analytics and monetization. Free, freemium and paid.",
       skip: "Skip to catalog",
-      navCatalog: "Catalog", navSubmit: "Submit Tool",
+      navCatalog: "Catalog", navStacks: "Stacks", navSubmit: "Submit Tool",
       heroTitle: "Best AI Tools and Telegram Bots for Video Creators",
-      heroSub: "A curated catalog for YouTube, TikTok, Reels and Telegram creators: Shorts clippers, captions, AI dubbing, thumbnails, analytics and channel growth.",
+      heroSub: "A curated catalog for YouTube, TikTok, Reels and Telegram creators: from video ideas and scripts to AI voice, video, Shorts, captions, thumbnails, publishing and monetization.",
       searchLabel: "Search tools", searchPh: "Search by name, description or tag...",
       catalogTitle: "Tool catalog", filterCategory: "Category", filterPrice: "Pricing",
       catAll: "All tools",
-      cat: { shorts: "Shorts & Clips", captions: "Captions", dubbing: "AI Dubbing & Voice", thumbnails: "Thumbnails", analytics: "Analytics", telegram: "Telegram Tools" },
+      cat: { shorts: "Shorts & Clips", captions: "Captions", dubbing: "AI Dubbing & Voice", thumbnails: "Thumbnails", analytics: "Analytics", telegram: "Telegram Tools",
+        ideas: "Ideas & Niche", script: "Scripts", visuals: "AI Video & Images", editing: "Video Editing", publish: "Publishing & Automation", money: "Monetization" },
       price: { all: "All prices", free: "Free", freemium: "Freemium", paid: "Paid" },
       found: function (n, total) { return "Showing " + n + " of " + total + " tools"; },
       empty: "Nothing found. Try another keyword or reset the filters.",
@@ -43,15 +45,16 @@
     },
     ru: {
       htmlTitle: "CreatorDirectory — лучшие ИИ-инструменты и Telegram-боты для авторов YouTube, TikTok, Reels и Telegram",
-      metaDesc: "Каталог лучших ИИ-инструментов и Telegram-ботов для видеоавторов: нарезка Shorts, автосубтитры, ИИ-дубляж, превью, аналитика и рост Telegram-каналов. Бесплатные, условно-бесплатные и платные сервисы.",
+      metaDesc: "Каталог ИИ-инструментов и Telegram-ботов для видеоавторов: идеи, сценарии, ИИ-голос, ИИ-видео, монтаж, нарезка Shorts, субтитры, превью, публикация, аналитика и монетизация. Бесплатные, условно-бесплатные и платные сервисы.",
       skip: "Перейти к каталогу",
-      navCatalog: "Каталог", navSubmit: "Добавить сервис",
+      navCatalog: "Каталог", navStacks: "Стеки", navSubmit: "Добавить сервис",
       heroTitle: "Лучшие ИИ-инструменты и Telegram-боты для видеоавторов",
-      heroSub: "Отобранный каталог для авторов YouTube, TikTok, Reels и Telegram: нарезка Shorts, субтитры, ИИ-дубляж, превью, аналитика и рост каналов.",
+      heroSub: "Отобранный каталог для авторов YouTube, TikTok, Reels и Telegram: от идей и сценария до ИИ-голоса, видео, Shorts, субтитров, превью, публикации и монетизации.",
       searchLabel: "Поиск сервисов", searchPh: "Поиск по названию, описанию или тегу…",
       catalogTitle: "Каталог сервисов", filterCategory: "Категория", filterPrice: "Стоимость",
       catAll: "Все сервисы",
-      cat: { shorts: "Shorts и клипы", captions: "Субтитры", dubbing: "ИИ-дубляж и голос", thumbnails: "Превью", analytics: "Аналитика", telegram: "Инструменты Telegram" },
+      cat: { shorts: "Shorts и клипы", captions: "Субтитры", dubbing: "ИИ-дубляж и голос", thumbnails: "Превью", analytics: "Аналитика", telegram: "Инструменты Telegram",
+        ideas: "Идеи и ниша", script: "Сценарии", visuals: "ИИ-видео и изображения", editing: "Монтаж видео", publish: "Публикация и автоматизация", money: "Монетизация" },
       price: { all: "Любая цена", free: "Бесплатно", freemium: "Условно-бесплатно", paid: "Платно" },
       found: function (n, total) { return "Показано " + n + " из " + total; },
       empty: "Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.",
@@ -76,15 +79,16 @@
     },
     uk: {
       htmlTitle: "CreatorDirectory — найкращі ШІ-інструменти та Telegram-боти для авторів YouTube, TikTok, Reels і Telegram",
-      metaDesc: "Каталог найкращих ШІ-інструментів і Telegram-ботів для відеоавторів: нарізка Shorts, автосубтитри, ШІ-дубляж, прев'ю, аналітика та зростання Telegram-каналів. Безкоштовні, умовно безкоштовні та платні сервіси.",
+      metaDesc: "Каталог ШІ-інструментів і Telegram-ботів для відеоавторів: ідеї, сценарії, ШІ-голос, ШІ-відео, монтаж, нарізка Shorts, субтитри, прев'ю, публікація, аналітика та монетизація. Безкоштовні, умовно безкоштовні та платні сервіси.",
       skip: "Перейти до каталогу",
-      navCatalog: "Каталог", navSubmit: "Додати сервіс",
+      navCatalog: "Каталог", navStacks: "Стеки", navSubmit: "Додати сервіс",
       heroTitle: "Найкращі ШІ-інструменти та Telegram-боти для відеоавторів",
-      heroSub: "Добірний каталог для авторів YouTube, TikTok, Reels і Telegram: нарізка Shorts, субтитри, ШІ-дубляж, прев'ю, аналітика та зростання каналів.",
+      heroSub: "Добірний каталог для авторів YouTube, TikTok, Reels і Telegram: від ідей і сценарію до ШІ-голосу, відео, Shorts, субтитрів, прев'ю, публікації та монетизації.",
       searchLabel: "Пошук сервісів", searchPh: "Пошук за назвою, описом або тегом…",
       catalogTitle: "Каталог сервісів", filterCategory: "Категорія", filterPrice: "Вартість",
       catAll: "Усі сервіси",
-      cat: { shorts: "Shorts і кліпи", captions: "Субтитри", dubbing: "ШІ-дубляж і голос", thumbnails: "Прев'ю", analytics: "Аналітика", telegram: "Інструменти Telegram" },
+      cat: { shorts: "Shorts і кліпи", captions: "Субтитри", dubbing: "ШІ-дубляж і голос", thumbnails: "Прев'ю", analytics: "Аналітика", telegram: "Інструменти Telegram",
+        ideas: "Ідеї та ніша", script: "Сценарії", visuals: "ШІ-відео та зображення", editing: "Монтаж відео", publish: "Публікація та автоматизація", money: "Монетизація" },
       price: { all: "Будь-яка ціна", free: "Безкоштовно", freemium: "Умовно безкоштовно", paid: "Платно" },
       found: function (n, total) { return "Показано " + n + " з " + total; },
       empty: "Нічого не знайдено. Спробуйте інший запит або скиньте фільтри.",
@@ -126,7 +130,7 @@
   function t() { return I18N[state.lang]; }
 
   /* COLLECTIONS:START */
-  var COLLECTION_LABELS = {"en": {"ai-shorts-clippers": "AI Shorts clippers", "ai-subtitle-generators": "AI subtitle generators", "ai-dubbing-voiceover": "AI dubbing & voiceover", "ai-youtube-thumbnails": "AI YouTube thumbnails", "youtube-analytics-seo": "YouTube analytics & SEO", "telegram-channel-tools": "Telegram channel tools", "free-ai-tools-for-creators": "Free AI tools for creators"}, "ru": {"ai-shorts-clippers": "Нарезка Shorts нейросетью", "ai-subtitle-generators": "Субтитры нейросетью", "ai-dubbing-voiceover": "ИИ-озвучка и дубляж", "ai-youtube-thumbnails": "Нейросети для обложек YouTube", "youtube-analytics-seo": "Аналитика и SEO для YouTube", "telegram-channel-tools": "Боты для Telegram-каналов", "free-ai-tools-for-creators": "Бесплатные нейросети для авторов"}, "uk": {"ai-shorts-clippers": "Нарізка Shorts нейромережею", "ai-subtitle-generators": "Субтитри нейромережею", "ai-dubbing-voiceover": "ШІ-озвучення та дубляж", "ai-youtube-thumbnails": "Нейромережі для обкладинок YouTube", "youtube-analytics-seo": "Аналітика та SEO для YouTube", "telegram-channel-tools": "Боти для Telegram-каналів", "free-ai-tools-for-creators": "Безкоштовні нейромережі для авторів"}};
+  var COLLECTION_LABELS = {"en": {"ai-shorts-clippers": "AI Shorts clippers", "ai-subtitle-generators": "AI subtitle generators", "ai-dubbing-voiceover": "AI dubbing & voiceover", "ai-youtube-thumbnails": "AI YouTube thumbnails", "youtube-analytics-seo": "YouTube analytics & SEO", "telegram-channel-tools": "Telegram channel tools", "video-ideas-niche-research": "Video ideas & niche research", "ai-script-writers": "AI script writers", "ai-video-image-generators": "AI video & image generators", "ai-video-editors": "AI video editors", "video-scheduling-automation": "Scheduling & automation", "creator-monetization-tools": "Creator monetization", "free-ai-tools-for-creators": "Free AI tools for creators", "open-source-ai-tools": "Open-source tools", "api-automation-tools": "Tools with an API"}, "ru": {"ai-shorts-clippers": "Нарезка Shorts нейросетью", "ai-subtitle-generators": "Субтитры нейросетью", "ai-dubbing-voiceover": "ИИ-озвучка и дубляж", "ai-youtube-thumbnails": "Нейросети для обложек YouTube", "youtube-analytics-seo": "Аналитика и SEO для YouTube", "telegram-channel-tools": "Боты для Telegram-каналов", "video-ideas-niche-research": "Идеи для видео и поиск ниши", "ai-script-writers": "ИИ для сценариев", "ai-video-image-generators": "Генераторы ИИ-видео и картинок", "ai-video-editors": "ИИ-видеоредакторы", "video-scheduling-automation": "Планирование и автоматизация", "creator-monetization-tools": "Монетизация для авторов", "free-ai-tools-for-creators": "Бесплатные нейросети для авторов", "open-source-ai-tools": "Инструменты с открытым кодом", "api-automation-tools": "Сервисы с API"}, "uk": {"ai-shorts-clippers": "Нарізка Shorts нейромережею", "ai-subtitle-generators": "Субтитри нейромережею", "ai-dubbing-voiceover": "ШІ-озвучення та дубляж", "ai-youtube-thumbnails": "Нейромережі для обкладинок YouTube", "youtube-analytics-seo": "Аналітика та SEO для YouTube", "telegram-channel-tools": "Боти для Telegram-каналів", "video-ideas-niche-research": "Ідеї для відео та пошук ніші", "ai-script-writers": "ШІ для сценаріїв", "ai-video-image-generators": "Генератори ШІ-відео та зображень", "ai-video-editors": "ШІ-відеоредактори", "video-scheduling-automation": "Планування та автоматизація", "creator-monetization-tools": "Монетизація для авторів", "free-ai-tools-for-creators": "Безкоштовні нейромережі для авторів", "open-source-ai-tools": "Інструменти з відкритим кодом", "api-automation-tools": "Сервіси з API"}};
   /* COLLECTIONS:END */
   function field(tool, base) { return tool[base + "_" + state.lang] || tool[base + "_en"] || ""; }
 
@@ -186,6 +190,10 @@
     // Internal tool links in the footer (/tools/<id>/ + ru/ | uk/)
     document.querySelectorAll("[data-tool]").forEach(function (a) {
       a.setAttribute("href", toolPath(a.getAttribute("data-tool")));
+    });
+    // Stacks link (/stacks/ + ru/ | uk/)
+    document.querySelectorAll("[data-stacks]").forEach(function (a) {
+      a.setAttribute("href", "/stacks/" + (state.lang === "en" ? "" : state.lang + "/"));
     });
     // Collection links (/best/<slug>/ + ru/ | uk/)
     document.querySelectorAll("[data-col]").forEach(function (a) {

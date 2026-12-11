@@ -25,14 +25,14 @@
 
 **Short description, до 160 символов (158):**
 ```
-Curated catalog of 60+ AI tools and Telegram bots for YouTube, TikTok, Reels and Telegram creators: Shorts clippers, captions, dubbing, thumbnails, analytics.
+Curated catalog of 140+ AI tools and Telegram bots for YouTube, TikTok, Reels and Telegram creators: from video ideas and scripts to AI voice, AI video, editing, Shorts clippers, captions, thumbnails, publishing, analytics and monetization.
 ```
 
 **Long description (EN):**
 ```
 CreatorDirectory is a free, curated catalog of the best AI tools and Telegram bots for video creators on YouTube, TikTok, Instagram Reels and Telegram.
 
-Find the right tool in seconds: live search by name, description and tags, 6 categories (Shorts & clips, captions, AI dubbing & voice, thumbnails, analytics, Telegram tools) and a pricing filter (free, freemium, paid). Every tool has its own page with pricing, key facts and alternatives.
+Find the right tool in seconds: live search by name, description and tags, 12 categories (ideas & niche, scripts, AI dubbing & voice, AI video & images, video editing, Shorts & clips, captions, thumbnails, publishing & automation, analytics, monetization, Telegram tools), ready-made tool stacks and a pricing filter (free, freemium, paid). Every tool has its own page with pricing, key facts and alternatives.
 
 The catalog is available in English, Russian and Ukrainian and grows every week with new, verified tools. Tool makers can submit their product for free or get a Fast-Track review and a Top-3 Featured spot.
 

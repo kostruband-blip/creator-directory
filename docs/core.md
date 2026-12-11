@@ -1,6 +1,6 @@
 # Ядро каталогов (`core/`) и слой монетизации
 
-Ядро — общий движок всех каталогов: TaleNook (`kids-directory`), WedWonders (`wedding-directory`), ContentFactory Hub (`contentfactory-hub`)
+Ядро — общий движок всех каталогов: TaleNook (`kids-directory`), WedWonders (`wedding-directory`), ContentFactory Hub (`contentfactory-hub`, в декабре 2026 переехал в CreatorDirectory, в папке остались только перенаправления)
 и CreatorDirectory (корень репозитория, `build_site.py`, шаг 8 — см. раздел «CreatorDirectory на ядре» ниже).
 
 ## Что где лежит
