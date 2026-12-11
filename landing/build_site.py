@@ -126,6 +126,12 @@ a{color:inherit}
 .also a{display:inline-flex;align-items:center;min-height:44px;color:#a8adcf;text-decoration:none}
 .also a:hover{color:#eef0ff;text-decoration:underline}
 @media (max-width:900px){
+ .half{padding:72px 24px 64px}
+ .half p{font-size:15px}
+ .points li{font-size:15px}
+ .chips{display:none}
+}
+@media (max-width:640px){
  .split{grid-template-columns:1fr}
  .half{min-height:50vh;min-height:50svh;padding:22px 20px}
  .kids{padding-top:70px}
