@@ -8,60 +8,67 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part:
+          - "koshorts.com koshorts.app koshorts.io koshorts.net koshortshub.com creatordirectory.io creatortools.directory creatorhub.tools shortsdirectory.com"
+          - "talenook.app talenook.org talenook.net talenookkids.com storynook.org kidsnook.org familytales.org talewonders.org kidwonders.org"
+          - "familywonders.org familywonders.app familywonders.net wonderfamily.org familywonder.org familywondershub.com kinwonders.com wonderkids.org weddingwonders.org"
+          - "familynook.org familypicks.org wondernook.org nookwonders.com familynookhub.com familyfinds.net wondernestly.com wedwonders.app wedwonders.org"
+          - "wedandkids.com wedtokids.com vowstokids.com fromvowstokids.com ringstorattles.com kidsandvows.com wedwonders.net remtex.app remtex.net"
+          - "creatorsdir.com tubetools.org creatortoolbox.org creatorstack.org youtubetools.org shortstools.org creatorsguide.org creatorkit.org"
     steps:
-      - run: |
+      - env:
+          PART: ${{ matrix.part }}
+        run: |
           cat > /tmp/h.py <<'PY'
-          import json, re, time, urllib.request, urllib.error
-          D = """koshorts.com koshorts.app koshorts.io koshorts.net koshortshub.com talenook.app talenook.org talenook.net
-          wedwonders.app wedwonders.net wedwonders.org remtex.app remtex.net creatordirectory.io creatortools.directory creatorhub.tools
-          talenookkids.com familywonders.org familywonders.app familywonders.net wonderfamily.org familynook.org familypicks.org
-          kinwonders.com familywondershub.com wondernook.org nookwonders.com familynookhub.com wedandkids.com wedtokids.com
-          vowstokids.com fromvowstokids.com ringstorattles.com kidsandvows.com wondernestly.com
-          shortsdirectory.com creatorsdir.com tubetools.org creatortoolbox.org kidwonders.org wonderkids.org talewonders.org
-          familytales.org weddingwonders.org familywonder.org familyfinds.net storynook.org kidsnook.org
-          creatorstack.org youtubetools.org shortstools.org creatorsguide.org creatorkit.org""".split()
+          import json, os, re, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
           RDAP = {"com": "https://rdap.verisign.com/com/v1/domain/%s", "net": "https://rdap.verisign.com/net/v1/domain/%s",
                   "org": "https://rdap.publicinterestregistry.org/rdap/domain/%s", "app": "https://pubapi.registry.google/rdap/domain/%s"}
-          def get(u, t=40):
+          def get(u, t=25):
               req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (domain history check)"})
               try:
                   with urllib.request.urlopen(req, timeout=t) as r:
-                      return r.status, r.read()
+                      return r.status, r.read(400000)
               except urllib.error.HTTPError as e:
                   return e.code, b""
               except Exception:
                   return 0, b""
-          rows = []
-          for d in D:
+          def one(d):
               tld = d.rsplit(".", 1)[1]
-              code, _ = get(RDAP.get(tld, "https://rdap.org/domain/%s") % d, 20)
+              code, _ = get(RDAP.get(tld, "https://rdap.org/domain/%s") % d, 15)
               free = {200: "busy", 404: "FREE"}.get(code, "?%s" % code)
-              # yearly captures of the home page with HTTP 200
-              st, body = get("https://web.archive.org/cdx/search/cdx?url=%s&output=json&fl=timestamp,statuscode&filter=statuscode:200&collapse=timestamp:4" % d, 60)
-              years, last = [], None
-              try:
-                  data = json.loads(body or b"[]")[1:]
-                  years = [r[0][:4] for r in data]
-                  last = data[-1][0] if data else None
-              except Exception:
-                  years = ["?cdx%s" % st]
-              # how many URLs the site had (a rough size signal)
-              st2, body2 = get("https://web.archive.org/cdx/search/cdx?url=%s/*&output=json&fl=original&collapse=urlkey&filter=statuscode:200&limit=400" % d, 60)
+              yrs, pages, title = "none", 0, ""
+              for attempt in range(2):
+                  st, body = get("https://web.archive.org/cdx/search/cdx?url=%s&output=json&fl=timestamp&filter=statuscode:200&collapse=timestamp:4" % d)
+                  if st == 200:
+                      break
+              if st != 200:
+                  return "%s %s hist=?cdx%s" % (d, free, st)
+              data = json.loads(body or b"[]")[1:]
+              if not data:
+                  return "%s %s hist=none" % (d, free)
+              years = [r[0][:4] for r in data]
+              yrs = "%s-%s(%d yrs)" % (years[0], years[-1], len(years))
+              st2, body2 = get("https://web.archive.org/cdx/search/cdx?url=%s/*&output=json&fl=original&collapse=urlkey&filter=statuscode:200&limit=300" % d)
               try:
                   pages = max(0, len(json.loads(body2 or b"[]")) - 1)
               except Exception:
                   pages = -1
-              title = ""
-              if last:
-                  st3, html = get("https://web.archive.org/web/%sid_/http://%s/" % (last, d), 60)
+              titles = []
+              for ts in (data[0][0], data[-1][0]):  # first and last capture
+                  st3, html = get("https://web.archive.org/web/%sid_/http://%s/" % (ts, d))
                   m = re.search(rb"<title[^>]*>(.*?)</title>", html or b"", re.S | re.I)
-                  if m:
-                      title = re.sub(r"\s+", " ", m.group(1).decode("utf-8", "replace")).strip()[:70]
-              yrs = ("%s-%s(%d)" % (years[0], years[-1], len(years))) if years and not years[0].startswith("?") else (years[0] if years else "none")
-              rows.append("%s %s hist=%s pages=%s title=%s" % (d, free, yrs, pages, title.replace(";", ",").replace("::", ":")))
-              time.sleep(2)
-          for i in range(0, len(rows), 6):
-              print("::notice title=h%02d::%s" % (i // 6, " ; ".join(rows[i:i + 6])))
+                  titles.append(re.sub(r"\s+", " ", m.group(1).decode("utf-8", "replace")).strip()[:60] if m else "-")
+              t = " | ".join(titles).replace(";", ",").replace("::", ":")
+              return "%s %s hist=%s urls=%s titles=%s" % (d, free, yrs, pages, t)
+          doms = os.environ["PART"].split()
+          with ThreadPoolExecutor(3) as ex:
+              res = list(ex.map(one, doms))
+          for i in range(0, len(res), 3):
+              print("::notice title=h::%s" % " ;; ".join(res[i:i + 3]), flush=True)
           PY
           python3 /tmp/h.py
