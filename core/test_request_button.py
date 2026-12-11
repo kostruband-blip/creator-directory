@@ -7,7 +7,7 @@ In a temp copy of the repository one entry of each catalog loses its link. Then:
     that opens https://t.me/remtex_shorts_ai_bot?start=req-<entry id> (rel="noopener", no affiliate wrapping);
   - no page carries an empty href or "url": "" in its JSON-LD;
   - the data for app.js marks the entry ("req"), so the filtered cards show the same button.
-Covered: CreatorDirectory (root), WedWonders, TaleNook, ContentFactory Hub and the config-driven core catalogs.
+Covered: CreatorDirectory (root, ContentFactory Hub moved into it), WedWonders, TaleNook and the config-driven core catalogs.
 """
 import glob
 import json
@@ -101,10 +101,9 @@ def main():
         row = json.loads(money.group(1)).get(iid, {}) if money else {}
         check(row == {"go": BOT + iid, "rel": "noopener", "req": 1}, "root: window.CD_MONEY marks the entry for app.js")
 
-        # WedWonders, TaleNook, ContentFactory Hub: own generators + validators
+        # WedWonders, TaleNook: own generators + validators
         for folder, data, key, validator in (("wedding-directory", "vendors.json", "vendors", "validate_vendors.py"),
-                                             ("kids-directory", "tales.json", "tales", "validate_tales.py"),
-                                             ("contentfactory-hub", "tools.json", "tools", "validate_tools.py")):
+                                             ("kids-directory", "tales.json", "tales", "validate_tales.py")):
             cwd = os.path.join(repo, folder)
             iid = drop_link(os.path.join(cwd, data), key, lambda x: not x.get("own") and not x.get("featured"))
             code, out = run(cwd, validator)

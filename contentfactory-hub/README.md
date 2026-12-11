@@ -1,19 +1,19 @@
-# ContentFactory Hub
+# ContentFactory Hub → moved into CreatorDirectory
 
-Catalog of AI tools for faceless YouTube / Shorts / TikTok channels and content automation, sorted by pipeline stage
-(ideas → script → voice → visuals → editing → publishing → monetization), in English, Russian and Ukrainian.
+In December 2026 ContentFactory Hub (https://contentfactoryhub.vercel.app) became part of
+CreatorDirectory (https://creator-directory-chi.vercel.app, the repository root):
 
-- `tools.json` — the tools (`stage`, `price`: free | oss | freemium | trial | paid | commission, `api`, `oss`, `desc_en/ru/uk`;
-  optional `featured` = catalog leader: pinned to the top of every list in a framed card with the "Catalog pick" badge (our products and paid $49 Leader placements), `own` = our product (no nofollow), `price_en/ru/uk`, `tg`).
-- `stacks.json` — ready-made stacks, one list of tool ids per stage.
-- `collections.json` — rule-based collections (free, open source, API).
-- `i18n.json` — UI texts, stage intros, monetization notes and the YouTube monetization rules guide.
-- `site.json` — URL, Vercel name candidates and Metrika id (filled in automatically by the publish workflow).
+| Old address | New address |
+|---|---|
+| `/t/<id>/` (+ `ru/`, `uk/`) | `/tools/<id>/` (+ `ru/`, `uk/`) |
+| `/stage/<stage>/` | the matching category collection `/best/<slug>/` |
+| `/stack/<id>/` | `/stacks/<id>/` |
+| `/best/free-tools/`, `/best/open-source/`, `/best/api-automation/` | `/best/free-ai-tools-for-creators/`, `/best/open-source-ai-tools/`, `/best/api-automation-tools/` |
+| `/youtube-monetization-rules/` | the same path |
 
-Edit the data, then run:
+This folder now only publishes the permanent (301/308) redirects in `vercel.json`, the search-engine
+verification files, `robots.txt`, the IndexNow key and the old `sitemap.xml` (so crawlers revisit
+the old addresses and pick up the redirects).
 
-```
-python validate_tools.py && python build_site.py
-```
-
-and commit the generated pages. `research/make_tools.py` created the first `tools.json`; do not re-run it after manual edits.
+**Do not delete the folder or the Vercel project `contentfactoryhub`**: the old addresses would turn into 404s.
+`core/test_moved_hub.py` checks that every address of the old sitemap lands on a real CreatorDirectory page.

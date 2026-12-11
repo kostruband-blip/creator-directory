@@ -4,7 +4,7 @@
 Статический сайт без сборщиков (HTML + CSS + vanilla JS), хостинг — бесплатный Vercel, автопополнение — GitHub Actions + Gemini.
 
 - 🌐 3 языка: **EN** (по умолчанию, без кириллицы) · **RU** · **UA** — переключатель в шапке, URL `/`, `/ru`, `/uk`
-- 🔎 Живой поиск по названию, описанию и тегам, фильтры по 6 категориям и модели оплаты, состояние в URL (`?cat=shorts&price=free&q=...`)
+- 🔎 Живой поиск по названию, описанию и тегам, фильтры по 12 категориям (от идей и сценария до публикации и монетизации) и модели оплаты; готовые стеки сервисов и гид по правилам монетизации YouTube (перенесены из ContentFactory Hub), состояние в URL (`?cat=shorts&price=free&q=...`)
 - 🥇 Закреплённые карточки (`featured: true`) с золотой рамкой; KoShorts AI Studio (`pinned: true`) всегда №1 при любом фильтре категории и цены
 - 💰 Платное размещение **на паузе**, пока сайты на Vercel Hobby: сейчас только бесплатная заявка в [@remtex_shorts_ai_bot](https://t.me/remtex_shorts_ai_bot). Что снято и как вернуть — [`docs/monetization-paused.md`](docs/monetization-paused.md)
 - 📈 SEO: пререндер карточек в HTML, JSON-LD (`ItemList` + `SoftwareApplication`), hreflang, `sitemap.xml`, `robots.txt`, OG-картинка

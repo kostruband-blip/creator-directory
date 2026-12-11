@@ -16,7 +16,7 @@ on:
       count:
         description: 'How many new tools to add in this run'
         required: false
-        default: '6'
+        default: '10'
       target_category:
         description: 'Category to expand'
         required: false
@@ -30,6 +30,12 @@ on:
           - thumbnails
           - analytics
           - telegram
+          - ideas
+          - script
+          - visuals
+          - editing
+          - publish
+          - money
 
 permissions:
   contents: write
@@ -85,7 +91,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
-          COUNT: ${{ github.event.inputs.count || '6' }}
+          COUNT: ${{ github.event.inputs.count || '10' }}
           TARGET_CATEGORY: ${{ github.event.inputs.target_category || 'any' }}
         run: python auto_update_directory.py --no-outreach
 
@@ -98,7 +104,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          git add -A tools.json index.html sitemap.xml robots.txt tools/ best/
+          git add -A tools.json index.html sitemap.xml robots.txt tools/ best/ stacks/ youtube-monetization-rules/ assets/app.js
           if git diff --staged --quiet; then echo "No new tools this time"; exit 0; fi
           N=$(git diff --staged -U0 tools.json | grep -c '^+ *"added_at"' || true)
           git config user.name "github-actions[bot]"

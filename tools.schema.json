@@ -11,7 +11,7 @@
     "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "categories": {
       "type": "array",
-      "items": { "enum": ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram"] },
+      "items": { "enum": ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram", "ideas", "script", "visuals", "editing", "publish", "money"] },
       "uniqueItems": true
     },
     "tools": {
@@ -32,7 +32,7 @@
       "properties": {
         "id":           { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 60 },
         "name":         { "type": "string", "minLength": 1, "maxLength": 80 },
-        "category":     { "enum": ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram"] },
+        "category":     { "enum": ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram", "ideas", "script", "visuals", "editing", "publish", "money"] },
         "featured":     { "type": "boolean" },
         "pinned":       { "type": "boolean", "description": "Shown first under every category and price filter (flagship / sponsor slot)" },
         "badge_en":     { "type": "string", "maxLength": 32, "pattern": "^[^\\u0400-\\u04FF]*$" },
@@ -50,9 +50,11 @@
           "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9 ./+#-]{0,30}$" }
         },
         "url":          { "type": "string", "pattern": "^(https://|$)", "description": "Empty = on request: the card offers Request on Telegram" },
+        "api":          { "type": "boolean", "description": "Has a public API (collection api-automation-tools)" },
+        "oss":          { "type": "boolean", "description": "Open source (collection open-source-ai-tools)" },
         "tg":           { "type": "string", "pattern": "^https://t\\.me/[A-Za-z0-9_]{4,}" },
         "extra_categories": { "type": "array", "maxItems": 2, "uniqueItems": true,
-                          "items": { "enum": ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram"] },
+                          "items": { "enum": ["shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram", "ideas", "script", "visuals", "editing", "publish", "money"] },
                           "description": "Optional extra categories: the card also shows up under these filters" },
         "logo":         { "type": "string", "pattern": "^[A-Z0-9]{1,3}$", "description": "Optional logo letters instead of auto initials" },
         "tg_cta":       { "enum": ["open", "order"], "description": "Telegram button label: Open in Telegram (default) or Order in Telegram" },

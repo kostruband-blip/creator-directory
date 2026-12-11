@@ -8,13 +8,22 @@
     "dubbing",
     "thumbnails",
     "analytics",
-    "telegram"
+    "telegram",
+    "ideas",
+    "script",
+    "visuals",
+    "editing",
+    "publish",
+    "money"
   ],
   "tools": [
     {
       "id": "koshorts-ai-studio",
       "name": "KoShorts AI Studio",
       "category": "shorts",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": true,
       "pinned": true,
       "badge_en": "Editor's Choice",
@@ -45,6 +54,9 @@
       "id": "nicheradar-ai",
       "name": "NicheRadar AI",
       "category": "analytics",
+      "extra_categories": [
+        "ideas"
+      ],
       "featured": true,
       "pinned": true,
       "badge_en": "Free Tool",
@@ -72,6 +84,9 @@
       "id": "thumbnail-title-lab",
       "name": "Thumbnail & Title Lab",
       "category": "thumbnails",
+      "extra_categories": [
+        "visuals"
+      ],
       "featured": true,
       "pinned": true,
       "badge_en": "Free Tool",
@@ -100,7 +115,8 @@
       "logo": "CF",
       "category": "shorts",
       "extra_categories": [
-        "telegram"
+        "telegram",
+        "publish"
       ],
       "featured": true,
       "pinned": true,
@@ -135,6 +151,9 @@
       "id": "opus-clip",
       "name": "OpusClip",
       "category": "shorts",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "badge_en": "Popular",
       "badge_ru": "Популярное",
@@ -160,6 +179,9 @@
       "id": "vizard-ai",
       "name": "Vizard.ai",
       "category": "shorts",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free plan; paid plans from about $15/mo",
@@ -288,6 +310,9 @@
       "id": "descript",
       "name": "Descript",
       "category": "shorts",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free plan; paid plans from about $16/mo",
@@ -352,6 +377,9 @@
       "id": "submagic",
       "name": "Submagic",
       "category": "captions",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "badge_en": "Trending",
       "badge_ru": "В тренде",
@@ -398,6 +426,9 @@
       "id": "capcut",
       "name": "CapCut",
       "category": "captions",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "badge_en": "Best Free",
       "badge_ru": "Лучшее бесплатное",
@@ -423,6 +454,9 @@
       "id": "veed",
       "name": "VEED",
       "category": "captions",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free plan with watermark; paid plans",
@@ -589,12 +623,16 @@
         "localization"
       ],
       "url": "https://elevenlabs.io/",
-      "added_at": "2026-11-25"
+      "added_at": "2026-11-25",
+      "api": true
     },
     {
       "id": "heygen",
       "name": "HeyGen",
       "category": "dubbing",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free plan; paid plans available",
@@ -610,7 +648,8 @@
         "faceless"
       ],
       "url": "https://www.heygen.com/",
-      "added_at": "2026-11-25"
+      "added_at": "2026-11-25",
+      "api": true
     },
     {
       "id": "rask-ai",
@@ -715,7 +754,8 @@
         "explainer"
       ],
       "url": "https://murf.ai/",
-      "added_at": "2026-11-25"
+      "added_at": "2026-11-25",
+      "api": true
     },
     {
       "id": "synthesia",
@@ -778,12 +818,16 @@
         "deepfake detection"
       ],
       "url": "https://www.resemble.ai/",
-      "added_at": "2026-11-25"
+      "added_at": "2026-11-25",
+      "api": true
     },
     {
       "id": "canva",
       "name": "Canva",
       "category": "thumbnails",
+      "extra_categories": [
+        "visuals"
+      ],
       "featured": false,
       "badge_en": "Best Free",
       "badge_ru": "Лучшее бесплатное",
@@ -808,6 +852,9 @@
       "id": "pikzels",
       "name": "Pikzels",
       "category": "thumbnails",
+      "extra_categories": [
+        "visuals"
+      ],
       "featured": false,
       "pricing_type": "paid",
       "pricing_en": "Paid plans",
@@ -850,6 +897,9 @@
       "id": "midjourney",
       "name": "Midjourney",
       "category": "thumbnails",
+      "extra_categories": [
+        "visuals"
+      ],
       "featured": false,
       "pricing_type": "paid",
       "pricing_en": "Subscription from about $10/mo",
@@ -871,6 +921,9 @@
       "id": "ideogram",
       "name": "Ideogram",
       "category": "thumbnails",
+      "extra_categories": [
+        "visuals"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free daily credits; paid plans",
@@ -886,12 +939,16 @@
         "thumbnails"
       ],
       "url": "https://ideogram.ai/",
-      "added_at": "2026-11-25"
+      "added_at": "2026-11-25",
+      "api": true
     },
     {
       "id": "leonardo-ai",
       "name": "Leonardo.Ai",
       "category": "thumbnails",
+      "extra_categories": [
+        "visuals"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free daily tokens; paid plans",
@@ -907,7 +964,8 @@
         "canvas"
       ],
       "url": "https://leonardo.ai/",
-      "added_at": "2026-11-25"
+      "added_at": "2026-11-25",
+      "api": true
     },
     {
       "id": "photoroom",
@@ -997,6 +1055,9 @@
       "id": "vidiq",
       "name": "vidIQ",
       "category": "analytics",
+      "extra_categories": [
+        "ideas"
+      ],
       "featured": false,
       "badge_en": "Popular",
       "badge_ru": "Популярное",
@@ -1021,6 +1082,9 @@
       "id": "tubebuddy",
       "name": "TubeBuddy",
       "category": "analytics",
+      "extra_categories": [
+        "ideas"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free plan; Pro and Legend plans",
@@ -1042,6 +1106,9 @@
       "id": "social-blade",
       "name": "Social Blade",
       "category": "analytics",
+      "extra_categories": [
+        "ideas"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free stats; premium membership",
@@ -1064,6 +1131,9 @@
       "id": "viewstats",
       "name": "ViewStats",
       "category": "analytics",
+      "extra_categories": [
+        "ideas"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free stats; Pro subscription",
@@ -1085,6 +1155,9 @@
       "id": "1of10",
       "name": "1of10",
       "category": "analytics",
+      "extra_categories": [
+        "ideas"
+      ],
       "featured": false,
       "pricing_type": "paid",
       "pricing_en": "Paid subscription",
@@ -1127,6 +1200,9 @@
       "id": "metricool",
       "name": "Metricool",
       "category": "analytics",
+      "extra_categories": [
+        "publish"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free plan; paid plans available",
@@ -1169,6 +1245,9 @@
       "id": "playboard",
       "name": "Playboard",
       "category": "analytics",
+      "extra_categories": [
+        "ideas"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free rankings; paid plans",
@@ -1190,6 +1269,9 @@
       "id": "hootsuite",
       "name": "Hootsuite",
       "category": "analytics",
+      "extra_categories": [
+        "publish"
+      ],
       "featured": false,
       "pricing_type": "paid",
       "pricing_en": "Free trial; paid plans",
@@ -1364,6 +1446,9 @@
       "id": "tribute",
       "name": "Tribute",
       "category": "telegram",
+      "extra_categories": [
+        "money"
+      ],
       "featured": false,
       "pricing_type": "free",
       "pricing_en": "Free setup; fee per transaction",
@@ -1429,6 +1514,9 @@
       "id": "autoshorts-ai",
       "name": "AutoShorts.ai",
       "category": "shorts",
+      "extra_categories": [
+        "editing"
+      ],
       "featured": false,
       "pricing_type": "freemium",
       "pricing_en": "Free trial, paid plans from $19/mo",
@@ -1556,6 +1644,1502 @@
       ],
       "url": "https://www.pixelcut.ai",
       "added_at": "2026-11-30"
+    },
+    {
+      "id": "nexlev",
+      "name": "NexLev",
+      "category": "ideas",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid",
+      "pricing_ru": "Платно",
+      "pricing_uk": "Платно",
+      "desc_en": "Research suite built for faceless YouTube: niche finder with estimated RPM, faceless outlier videos and a Chrome extension with channel analytics.",
+      "desc_ru": "Исследовательский набор специально для faceless YouTube: поиск ниш с оценкой RPM, вирусные faceless-видео и расширение Chrome с аналитикой каналов.",
+      "desc_uk": "Дослідницький набір спеціально для faceless YouTube: пошук ніш з оцінкою RPM, вірусні faceless-відео та розширення Chrome з аналітикою каналів.",
+      "tags": [
+        "video ideas",
+        "niche research",
+        "trends"
+      ],
+      "url": "https://www.nexlev.io/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "tubelab",
+      "name": "TubeLab",
+      "category": "ideas",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid",
+      "pricing_ru": "Платно",
+      "pricing_uk": "Платно",
+      "desc_en": "Outlier database for faceless channels: find breakout channels and videos by RPM, revenue and a faceless filter, then reuse proven title formats.",
+      "desc_ru": "База «выстреливших» видео для faceless-каналов: ищите растущие каналы и ролики по RPM, доходу и фильтру faceless, используйте проверенные форматы заголовков.",
+      "desc_uk": "База відео, що «вистрілили», для faceless-каналів: шукайте канали й ролики, що ростуть, за RPM, доходом і фільтром faceless, використовуйте перевірені формати заголовків.",
+      "tags": [
+        "video ideas",
+        "niche research",
+        "trends"
+      ],
+      "url": "https://tubelab.net/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "google-trends",
+      "name": "Google Trends",
+      "category": "ideas",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Free demand check: compare search interest over time, filter by YouTube Search and country and catch seasonal topics early.",
+      "desc_ru": "Бесплатная проверка спроса: сравнивайте интерес к темам во времени, фильтруйте по поиску YouTube и стране, ловите сезонные темы заранее.",
+      "desc_uk": "Безкоштовна перевірка попиту: порівнюйте інтерес до тем у часі, фільтруйте за пошуком YouTube і країною, ловіть сезонні теми заздалегідь.",
+      "tags": [
+        "video ideas",
+        "niche research",
+        "trends"
+      ],
+      "url": "https://trends.google.com/trends/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "answerthepublic",
+      "name": "AnswerThePublic",
+      "category": "ideas",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Turns a keyword into the questions people actually search for, a quick source of video topics and FAQ-style scripts.",
+      "desc_ru": "Превращает ключевое слово в вопросы, которые люди реально ищут: быстрый источник тем для видео и сценариев в формате вопрос-ответ.",
+      "desc_uk": "Перетворює ключове слово на запитання, які люди справді шукають: швидке джерело тем для відео та сценаріїв у форматі запитання-відповідь.",
+      "tags": [
+        "video ideas",
+        "niche research",
+        "trends"
+      ],
+      "url": "https://answerthepublic.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "exploding-topics",
+      "name": "Exploding Topics",
+      "category": "ideas",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "List of fast-growing topics before they peak, useful for picking an evergreen niche or an early trend for a new channel.",
+      "desc_ru": "Список быстрорастущих тем до пика популярности: помогает выбрать вечнозелёную нишу или ранний тренд для нового канала.",
+      "desc_uk": "Список тем, що швидко зростають, до піку популярності: допомагає обрати вічнозелену нішу або ранній тренд для нового каналу.",
+      "tags": [
+        "video ideas",
+        "niche research",
+        "trends"
+      ],
+      "url": "https://explodingtopics.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "keyword-tool",
+      "name": "Keyword Tool",
+      "category": "ideas",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "YouTube autocomplete keywords for any language and country, handy for titles and descriptions in Russian, Ukrainian and English.",
+      "desc_ru": "Ключевые слова из автодополнения YouTube для любого языка и страны: удобно для заголовков и описаний на русском, украинском и английском.",
+      "desc_uk": "Ключові слова з автодоповнення YouTube для будь-якої мови й країни: зручно для заголовків і описів українською, англійською та російською.",
+      "tags": [
+        "video ideas",
+        "niche research",
+        "trends"
+      ],
+      "url": "https://keywordtool.io/youtube",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "General AI assistant for outlines, hooks and full scripts; custom GPTs keep your channel tone and structure the same across videos.",
+      "desc_ru": "Универсальный ИИ-ассистент для планов, хуков и полных сценариев; собственные GPT сохраняют тон и структуру канала от видео к видео.",
+      "desc_uk": "Універсальний ШІ-асистент для планів, хуків і повних сценаріїв; власні GPT зберігають тон і структуру каналу від відео до відео.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks",
+        "api"
+      ],
+      "url": "https://chatgpt.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "AI assistant that is strong at long, well-structured scripts and retention pacing; Projects store your style guide and past scripts.",
+      "desc_ru": "ИИ-ассистент, который хорошо пишет длинные структурные сценарии и держит темп удержания; в Projects хранятся гайд по стилю и прошлые сценарии.",
+      "desc_uk": "ШІ-асистент, який добре пише довгі структуровані сценарії й тримає темп утримання; у Projects зберігаються гайд зі стилю та минулі сценарії.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks",
+        "api"
+      ],
+      "url": "https://claude.ai/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Google's AI assistant: drafts scripts, summarizes long YouTube videos you link and plugs into Google Docs and Drive.",
+      "desc_ru": "ИИ-ассистент Google: пишет черновики сценариев, пересказывает длинные YouTube-видео по ссылке и работает с Google Docs и Диском.",
+      "desc_uk": "ШІ-асистент Google: пише чернетки сценаріїв, переказує довгі YouTube-відео за посиланням і працює з Google Docs і Диском.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks",
+        "api"
+      ],
+      "url": "https://gemini.google.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "AI search with sources: collect facts, dates and quotes for a script and keep the links, which matters for documentary and explainer channels.",
+      "desc_ru": "ИИ-поиск с источниками: собирайте факты, даты и цитаты для сценария вместе со ссылками, что важно для документальных и объясняющих каналов.",
+      "desc_uk": "ШІ-пошук із джерелами: збирайте факти, дати й цитати для сценарію разом із посиланнями, що важливо для документальних і пояснювальних каналів.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks",
+        "api"
+      ],
+      "url": "https://www.perplexity.ai/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Upload your own sources (PDFs, sites, videos) and get grounded summaries, outlines and Q&A, so the script stays tied to real material.",
+      "desc_ru": "Загрузите свои источники (PDF, сайты, видео) и получите конспекты, планы и ответы строго по ним, чтобы сценарий опирался на реальный материал.",
+      "desc_uk": "Завантажте свої джерела (PDF, сайти, відео) й отримайте конспекти, плани та відповіді суто за ними, щоб сценарій спирався на реальний матеріал.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks"
+      ],
+      "url": "https://notebooklm.google.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "xAI's assistant with live access to posts on X, useful for news and trend channels that need what people discuss right now.",
+      "desc_ru": "Ассистент xAI с доступом к свежим постам в X: полезен новостным и трендовым каналам, которым нужно то, что обсуждают прямо сейчас.",
+      "desc_uk": "Асистент xAI з доступом до свіжих постів у X: корисний новинним і трендовим каналам, яким потрібне те, що обговорюють просто зараз.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks",
+        "api"
+      ],
+      "url": "https://grok.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "subscribr",
+      "name": "Subscribr",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "YouTube-specific script writer: studies competitors and your channel voice, builds an outline, then writes the full script; free plan covers ideas only.",
+      "desc_ru": "Сценарист специально для YouTube: изучает конкурентов и голос вашего канала, строит план и пишет полный сценарий; бесплатный план только для идей.",
+      "desc_uk": "Сценарист спеціально для YouTube: вивчає конкурентів і голос вашого каналу, будує план і пише повний сценарій; безкоштовний план лише для ідей.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks"
+      ],
+      "url": "https://subscribr.ai/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "getyoutubetranscript",
+      "name": "GetYouTubeTranscript",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Free transcript of any YouTube video for research; use it to study structure, not to retell someone else's video.",
+      "desc_ru": "Бесплатная расшифровка любого YouTube-видео для исследования; используйте её, чтобы изучать структуру, а не пересказывать чужой ролик.",
+      "desc_uk": "Безкоштовна розшифровка будь-якого YouTube-відео для дослідження; використовуйте її, щоб вивчати структуру, а не переказувати чужий ролик.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks"
+      ],
+      "url": "https://getyoutubetranscript.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "jasper",
+      "name": "Jasper",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Marketing-focused AI writer with brand voice and templates, a fit for channel networks that need many on-brand scripts and descriptions.",
+      "desc_ru": "ИИ-копирайтер для маркетинга с голосом бренда и шаблонами: подходит сеткам каналов, которым нужно много сценариев и описаний в одном стиле.",
+      "desc_uk": "ШІ-копірайтер для маркетингу з голосом бренду та шаблонами: підходить мережам каналів, яким потрібно багато сценаріїв і описів в одному стилі.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks"
+      ],
+      "url": "https://www.jasper.ai/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "writesonic",
+      "name": "Writesonic",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "AI writer with web research and SEO tools for video descriptions, blog versions of scripts and keyword-rich copy.",
+      "desc_ru": "ИИ-копирайтер с веб-поиском и SEO-инструментами: описания видео, статьи по сценариям и тексты с ключевыми словами.",
+      "desc_uk": "ШІ-копірайтер із вебпошуком і SEO-інструментами: описи відео, статті за сценаріями й тексти з ключовими словами.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks"
+      ],
+      "url": "https://writesonic.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "deepl",
+      "name": "DeepL",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "High-quality translation for running the same channel in several languages; keeps tone better than most machine translators.",
+      "desc_ru": "Качественный перевод, чтобы вести один канал на нескольких языках; сохраняет тон лучше большинства машинных переводчиков.",
+      "desc_uk": "Якісний переклад, щоб вести один канал кількома мовами; зберігає тон краще за більшість машинних перекладачів.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks",
+        "api"
+      ],
+      "url": "https://www.deepl.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "grammarly",
+      "name": "Grammarly",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Grammar, clarity and tone check for English scripts and descriptions before they go to the voiceover.",
+      "desc_ru": "Проверка грамматики, ясности и тона английских сценариев и описаний перед озвучкой.",
+      "desc_uk": "Перевірка граматики, ясності й тону англійських сценаріїв і описів перед озвученням.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks"
+      ],
+      "url": "https://www.grammarly.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Content calendar and script database in one place: idea pipeline, script drafts and publishing status for every video.",
+      "desc_ru": "Контент-календарь и база сценариев в одном месте: воронка идей, черновики сценариев и статус публикации каждого видео.",
+      "desc_uk": "Контент-календар і база сценаріїв в одному місці: воронка ідей, чернетки сценаріїв і статус публікації кожного відео.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks",
+        "api"
+      ],
+      "url": "https://www.notion.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "quillbot",
+      "name": "QuillBot",
+      "category": "script",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Paraphraser and summarizer to tighten scripts and rewrite your own drafts in a simpler spoken style.",
+      "desc_ru": "Перефразирование и сокращение текста: помогает ужать сценарий и переписать свой черновик более простым разговорным языком.",
+      "desc_uk": "Перефразування й скорочення тексту: допомагає стиснути сценарій і переписати свою чернетку простішою розмовною мовою.",
+      "tags": [
+        "script writing",
+        "ai writer",
+        "hooks"
+      ],
+      "url": "https://quillbot.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "fish-audio",
+      "name": "Fish Audio",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Cheaper AI voice alternative with a large community voice library, voice cloning and an API for batch voiceovers.",
+      "desc_ru": "Более дешёвая альтернатива ИИ-озвучки: большая библиотека голосов сообщества, клонирование голоса и API для пакетной озвучки.",
+      "desc_uk": "Дешевша альтернатива ШІ-озвучення: велика бібліотека голосів спільноти, клонування голосу й API для пакетного озвучення.",
+      "tags": [
+        "ai voice",
+        "text to speech",
+        "voiceover",
+        "api"
+      ],
+      "url": "https://fish.audio/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "cartesia",
+      "name": "Cartesia",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Fast, expressive voice API with cloning, built for automated pipelines that generate many voiceovers.",
+      "desc_ru": "Быстрый выразительный голосовой API с клонированием, рассчитанный на автоматические конвейеры с большим числом озвучек.",
+      "desc_uk": "Швидкий виразний голосовий API з клонуванням, розрахований на автоматичні конвеєри з великою кількістю озвучень.",
+      "tags": [
+        "ai voice",
+        "text to speech",
+        "voiceover",
+        "api"
+      ],
+      "url": "https://cartesia.ai/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "minimax-audio",
+      "name": "MiniMax Audio",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Text-to-speech and voice cloning from the makers of Hailuo video, with many languages and an API.",
+      "desc_ru": "Синтез речи и клонирование голоса от создателей видео Hailuo: много языков и API.",
+      "desc_uk": "Синтез мовлення й клонування голосу від творців відео Hailuo: багато мов і API.",
+      "tags": [
+        "ai voice",
+        "text to speech",
+        "voiceover",
+        "api"
+      ],
+      "url": "https://www.minimax.io/audio",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "wellsaid",
+      "name": "WellSaid",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Premium narrator voices for corporate-quality explainers, with pronunciation control and team workspaces.",
+      "desc_ru": "Премиальные дикторские голоса для объясняющих роликов корпоративного уровня, с контролем произношения и командной работой.",
+      "desc_uk": "Преміальні дикторські голоси для пояснювальних роликів корпоративного рівня, з контролем вимови та командною роботою.",
+      "tags": [
+        "ai voice",
+        "text to speech",
+        "voiceover",
+        "api"
+      ],
+      "url": "https://www.wellsaid.io/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro-82M",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free, open source",
+      "pricing_ru": "Бесплатно, open source",
+      "pricing_uk": "Безкоштовно, open source",
+      "desc_en": "Small open-source TTS model (Apache 2.0) that runs on an ordinary computer, a $0 voiceover option for English and several other languages.",
+      "desc_ru": "Небольшая open-source модель синтеза речи (Apache 2.0), работает на обычном компьютере: озвучка за $0 для английского и ряда других языков.",
+      "desc_uk": "Невелика open-source модель синтезу мовлення (Apache 2.0), працює на звичайному комп'ютері: озвучення за $0 для англійської та кількох інших мов.",
+      "tags": [
+        "ai voice",
+        "text to speech",
+        "voiceover",
+        "open source",
+        "api"
+      ],
+      "url": "https://github.com/hexgrad/kokoro",
+      "api": true,
+      "oss": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "qwen3-tts",
+      "name": "Qwen3-TTS",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free, open source",
+      "pricing_ru": "Бесплатно, open source",
+      "pricing_uk": "Безкоштовно, open source",
+      "desc_en": "Open-source multilingual TTS from the Qwen team (Apache 2.0) with voice cloning, for self-hosted pipelines without per-minute fees.",
+      "desc_ru": "Open-source многоязычный синтез речи от команды Qwen (Apache 2.0) с клонированием голоса, для своих конвейеров без оплаты за минуты.",
+      "desc_uk": "Open-source багатомовний синтез мовлення від команди Qwen (Apache 2.0) з клонуванням голосу, для власних конвеєрів без оплати за хвилини.",
+      "tags": [
+        "ai voice",
+        "text to speech",
+        "voiceover",
+        "open source",
+        "api"
+      ],
+      "url": "https://github.com/QwenLM/Qwen3-TTS",
+      "api": true,
+      "oss": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "cosyvoice",
+      "name": "CosyVoice",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free, open source",
+      "pricing_ru": "Бесплатно, open source",
+      "pricing_uk": "Безкоштовно, open source",
+      "desc_en": "Open-source voice generation and zero-shot cloning (Apache 2.0) with strong multilingual support, popular in self-hosted faceless stacks.",
+      "desc_ru": "Open-source генерация голоса и клонирование по образцу (Apache 2.0) с хорошей многоязычностью, популярна в самостоятельных faceless-стеках.",
+      "desc_uk": "Open-source генерація голосу й клонування за зразком (Apache 2.0) з гарною багатомовністю, популярна в самостійних faceless-стеках.",
+      "tags": [
+        "ai voice",
+        "text to speech",
+        "voiceover",
+        "open source",
+        "api"
+      ],
+      "url": "https://github.com/QwenAudio/CosyVoice",
+      "api": true,
+      "oss": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "adobe-podcast",
+      "name": "Adobe Podcast Enhance",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "One-click cleanup that makes a home microphone recording sound like a studio, for channels that narrate with their own voice.",
+      "desc_ru": "Очистка звука в один клик: запись на домашний микрофон звучит как студийная, для каналов с собственным голосом за кадром.",
+      "desc_uk": "Очищення звуку одним кліком: запис на домашній мікрофон звучить як студійний, для каналів із власним голосом за кадром.",
+      "tags": [
+        "audio cleanup",
+        "voice enhance",
+        "podcast"
+      ],
+      "url": "https://podcast.adobe.com/enhance",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "suno",
+      "name": "Suno",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "AI music generator for background tracks and intros; check the plan terms, because commercial use requires a paid subscription.",
+      "desc_ru": "ИИ-генератор музыки для фоновых треков и заставок; проверьте условия плана: коммерческое использование требует платной подписки.",
+      "desc_uk": "ШІ-генератор музики для фонових треків і заставок; перевірте умови плану: комерційне використання потребує платної підписки.",
+      "tags": [
+        "ai music",
+        "soundtrack",
+        "royalty free"
+      ],
+      "url": "https://suno.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "epidemic-sound",
+      "name": "Epidemic Sound",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Royalty-free music and sound effects cleared for YouTube monetization when your channel is connected to the subscription.",
+      "desc_ru": "Музыка и звуковые эффекты без роялти, разрешённые для монетизации на YouTube, когда канал подключён к подписке.",
+      "desc_uk": "Музика та звукові ефекти без роялті, дозволені для монетизації на YouTube, коли канал підключено до підписки.",
+      "tags": [
+        "music library",
+        "sound effects",
+        "royalty free"
+      ],
+      "url": "https://www.epidemicsound.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "pixabay-music",
+      "name": "Pixabay Music",
+      "category": "dubbing",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Free music and sound effects under the Pixabay license, a $0 option for background tracks.",
+      "desc_ru": "Бесплатная музыка и звуковые эффекты по лицензии Pixabay: вариант за $0 для фоновых треков.",
+      "desc_uk": "Безкоштовна музика та звукові ефекти за ліцензією Pixabay: варіант за $0 для фонових треків.",
+      "tags": [
+        "free music",
+        "royalty free",
+        "soundtrack"
+      ],
+      "url": "https://pixabay.com/music/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "kling",
+      "name": "Kling AI",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Text- and image-to-video model with realistic motion, widely used for B-roll and story scenes in faceless videos.",
+      "desc_ru": "Модель «текст/картинка в видео» с реалистичным движением, широко используется для перебивок и сюжетных сцен в faceless-роликах.",
+      "desc_uk": "Модель «текст/зображення у відео» з реалістичним рухом, широко використовується для перебивок і сюжетних сцен у faceless-роликах.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll",
+        "api"
+      ],
+      "url": "https://klingai.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "veo",
+      "name": "Google Veo",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid",
+      "pricing_ru": "Платно",
+      "pricing_uk": "Платно",
+      "desc_en": "Google's video model with native sound, available in Gemini, Flow and the Gemini API for high-quality cinematic shots.",
+      "desc_ru": "Видеомодель Google со встроенным звуком, доступна в Gemini, Flow и Gemini API для качественных кинематографичных кадров.",
+      "desc_uk": "Відеомодель Google із вбудованим звуком, доступна в Gemini, Flow і Gemini API для якісних кінематографічних кадрів.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll",
+        "api"
+      ],
+      "url": "https://deepmind.google/models/veo/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "AI video generation and editing suite: generate shots, extend clips, remove objects and keep a consistent style across scenes.",
+      "desc_ru": "Набор ИИ-генерации и редактирования видео: создание кадров, продление клипов, удаление объектов и единый стиль во всех сценах.",
+      "desc_uk": "Набір ШІ-генерації та редагування відео: створення кадрів, подовження кліпів, видалення об'єктів і єдиний стиль у всіх сценах.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll",
+        "api"
+      ],
+      "url": "https://runway.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "hailuo",
+      "name": "Hailuo AI",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "MiniMax video model known for good value per clip, a common choice for Shorts B-roll at volume.",
+      "desc_ru": "Видеомодель MiniMax с хорошим соотношением цены и качества за клип: частый выбор для перебивок в Shorts в больших объёмах.",
+      "desc_uk": "Відеомодель MiniMax з гарним співвідношенням ціни та якості за кліп: частий вибір для перебивок у Shorts у великих обсягах.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll",
+        "api"
+      ],
+      "url": "https://hailuoai.video/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "dreamina",
+      "name": "Dreamina (Seedance)",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "ByteDance's creative studio with the Seedance video model and image generation, closely tied to CapCut editing.",
+      "desc_ru": "Креативная студия ByteDance с видеомоделью Seedance и генерацией изображений, тесно связана с монтажом в CapCut.",
+      "desc_uk": "Креативна студія ByteDance з відеомоделлю Seedance та генерацією зображень, тісно пов'язана з монтажем у CapCut.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll"
+      ],
+      "url": "https://dreamina.capcut.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "luma",
+      "name": "Luma Dream Machine",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Video generation with camera control and image-to-video, good for smooth establishing shots and transitions.",
+      "desc_ru": "Генерация видео с управлением камерой и режимом «картинка в видео»: хороша для плавных общих планов и переходов.",
+      "desc_uk": "Генерація відео з керуванням камерою та режимом «зображення у відео»: добра для плавних загальних планів і переходів.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll",
+        "api"
+      ],
+      "url": "https://lumalabs.ai/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "wan",
+      "name": "Wan",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free, open source",
+      "pricing_ru": "Бесплатно, open source",
+      "pricing_uk": "Безкоштовно, open source",
+      "desc_en": "Alibaba's video model family with open-weight versions that run on your own GPU, or through cloud APIs without a subscription.",
+      "desc_ru": "Семейство видеомоделей Alibaba с версиями с открытыми весами: можно запускать на своей видеокарте или через облачные API без подписки.",
+      "desc_uk": "Сімейство відеомоделей Alibaba з версіями з відкритими вагами: можна запускати на власній відеокарті або через хмарні API без підписки.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll",
+        "open source",
+        "api"
+      ],
+      "url": "https://wan.video/",
+      "api": true,
+      "oss": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "flux",
+      "name": "FLUX (Black Forest Labs)",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid",
+      "pricing_ru": "Платно",
+      "pricing_uk": "Платно",
+      "desc_en": "Family of image models with an API and open-weight versions, a base for automated scene and thumbnail generation.",
+      "desc_ru": "Семейство моделей изображений с API и версиями с открытыми весами: основа для автоматической генерации сцен и обложек.",
+      "desc_uk": "Сімейство моделей зображень з API та версіями з відкритими вагами: основа для автоматичної генерації сцен і обкладинок.",
+      "tags": [
+        "ai video",
+        "ai images",
+        "b-roll",
+        "api"
+      ],
+      "url": "https://bfl.ai/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "pexels",
+      "name": "Pexels",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Free stock photos and videos with an API, the classic $0 source of B-roll for script-to-video pipelines.",
+      "desc_ru": "Бесплатные стоковые фото и видео с API: классический источник перебивок за $0 для конвейеров «сценарий в видео».",
+      "desc_uk": "Безкоштовні стокові фото й відео з API: класичне джерело перебивок за $0 для конвеєрів «сценарій у відео».",
+      "tags": [
+        "stock footage",
+        "free stock",
+        "b-roll",
+        "api"
+      ],
+      "url": "https://www.pexels.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "storyblocks",
+      "name": "Storyblocks",
+      "category": "visuals",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid",
+      "pricing_ru": "Платно",
+      "pricing_uk": "Платно",
+      "desc_en": "Subscription stock library with unlimited downloads of video, music and templates, cleared for commercial YouTube use.",
+      "desc_ru": "Стоковая библиотека по подписке с безлимитными загрузками видео, музыки и шаблонов, разрешённых для коммерческого YouTube.",
+      "desc_uk": "Стокова бібліотека за підпискою з безлімітними завантаженнями відео, музики та шаблонів, дозволених для комерційного YouTube.",
+      "tags": [
+        "stock footage",
+        "b-roll",
+        "music library"
+      ],
+      "url": "https://www.storyblocks.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "davinci-resolve",
+      "name": "DaVinci Resolve",
+      "category": "editing",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Professional editing, color and audio in one free app; the paid Studio version adds AI tools and higher performance.",
+      "desc_ru": "Профессиональный монтаж, цвет и звук в одной бесплатной программе; платная версия Studio добавляет ИИ-инструменты и скорость.",
+      "desc_uk": "Професійний монтаж, колір і звук в одній безкоштовній програмі; платна версія Studio додає ШІ-інструменти та швидкість.",
+      "tags": [
+        "video editor",
+        "ai video",
+        "faceless"
+      ],
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "invideo",
+      "name": "InVideo AI",
+      "category": "editing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Prompt-to-video generator: describe the video and get a draft with script, stock footage, voiceover and captions that you edit with text commands.",
+      "desc_ru": "Генератор «промпт в видео»: опишите ролик и получите черновик со сценарием, стоковыми кадрами, озвучкой и субтитрами, который правится текстовыми командами.",
+      "desc_uk": "Генератор «промпт у відео»: опишіть ролик і отримайте чернетку зі сценарієм, стоковими кадрами, озвученням і субтитрами, яку можна правити текстовими командами.",
+      "tags": [
+        "video editor",
+        "ai video",
+        "faceless"
+      ],
+      "url": "https://invideo.io/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "pictory",
+      "name": "Pictory",
+      "category": "editing",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Turns a script or article into a video with matching stock B-roll, voiceover and captions, popular with explainer channels.",
+      "desc_ru": "Превращает сценарий или статью в видео с подходящими стоковыми перебивками, озвучкой и субтитрами; популярен у объясняющих каналов.",
+      "desc_uk": "Перетворює сценарій або статтю на відео з відповідними стоковими перебивками, озвученням і субтитрами; популярний у пояснювальних каналів.",
+      "tags": [
+        "video editor",
+        "ai video",
+        "faceless"
+      ],
+      "url": "https://pictory.ai/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "fliki",
+      "name": "Fliki",
+      "category": "editing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Text-to-video with a big voice library in many languages and voice cloning, quick for list and facts formats.",
+      "desc_ru": "«Текст в видео» с большой библиотекой голосов на многих языках и клонированием голоса: быстро для форматов списков и фактов.",
+      "desc_uk": "«Текст у відео» з великою бібліотекою голосів багатьма мовами та клонуванням голосу: швидко для форматів списків і фактів.",
+      "tags": [
+        "video editor",
+        "ai video",
+        "faceless"
+      ],
+      "url": "https://fliki.ai/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "revid",
+      "name": "Revid AI",
+      "category": "editing",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Short-form video generator for TikTok, Reels and Shorts: script, voice, visuals and captions from a prompt or a link.",
+      "desc_ru": "Генератор коротких видео для TikTok, Reels и Shorts: сценарий, голос, визуал и субтитры по промпту или ссылке.",
+      "desc_uk": "Генератор коротких відео для TikTok, Reels і Shorts: сценарій, голос, візуал і субтитри за промптом або посиланням.",
+      "tags": [
+        "video editor",
+        "ai video",
+        "faceless"
+      ],
+      "url": "https://www.revid.ai/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "moneyprinterturbo",
+      "name": "MoneyPrinterTurbo",
+      "category": "editing",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free, open source",
+      "pricing_ru": "Бесплатно, open source",
+      "pricing_uk": "Безкоштовно, open source",
+      "desc_en": "Popular open-source script-to-video generator (MIT): give a topic and it writes the script, adds stock footage, voice, captions and music.",
+      "desc_ru": "Популярный open-source генератор «сценарий в видео» (MIT): задайте тему, и он напишет сценарий, подберёт стоковые кадры, голос, субтитры и музыку.",
+      "desc_uk": "Популярний open-source генератор «сценарій у відео» (MIT): задайте тему, і він напише сценарій, добере стокові кадри, голос, субтитри й музику.",
+      "tags": [
+        "video editor",
+        "ai video",
+        "faceless",
+        "open source",
+        "api"
+      ],
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "api": true,
+      "oss": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "narratoai",
+      "name": "NarratoAI",
+      "category": "editing",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free, open source",
+      "pricing_ru": "Бесплатно, open source",
+      "pricing_uk": "Безкоштовно, open source",
+      "desc_en": "Open-source tool (MIT) that writes and voices commentary for your own footage and edits it automatically, for recap and commentary channels.",
+      "desc_ru": "Open-source инструмент (MIT), который пишет и озвучивает комментарий к вашему видеоматериалу и сам его монтирует, для каналов с разборами и комментариями.",
+      "desc_uk": "Open-source інструмент (MIT), який пише й озвучує коментар до вашого відеоматеріалу та сам його монтує, для каналів із розборами й коментарями.",
+      "tags": [
+        "video editor",
+        "ai video",
+        "faceless",
+        "open source",
+        "api"
+      ],
+      "url": "https://github.com/linyqh/NarratoAI",
+      "api": true,
+      "oss": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "youtube-studio",
+      "name": "YouTube Studio",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Free native scheduling, AI-use disclosure, Shorts remixing settings and analytics; the YouTube Data API automates uploads.",
+      "desc_ru": "Бесплатное планирование публикаций, отметка об использовании ИИ, настройки Shorts и аналитика; YouTube Data API автоматизирует загрузки.",
+      "desc_uk": "Безкоштовне планування публікацій, позначка про використання ШІ, налаштування Shorts та аналітика; YouTube Data API автоматизує завантаження.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation",
+        "api"
+      ],
+      "url": "https://studio.youtube.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Simple social media scheduler with a free plan, supporting YouTube Shorts, TikTok, Instagram and others.",
+      "desc_ru": "Простой планировщик соцсетей с бесплатным планом, поддерживает YouTube Shorts, TikTok, Instagram и другие.",
+      "desc_uk": "Простий планувальник соцмереж із безкоштовним планом, підтримує YouTube Shorts, TikTok, Instagram та інші.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation"
+      ],
+      "url": "https://buffer.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "later",
+      "name": "Later",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Visual content calendar and scheduler for short videos with best-time-to-post suggestions and link-in-bio pages.",
+      "desc_ru": "Визуальный контент-календарь и планировщик коротких видео с подсказками лучшего времени публикации и страницей ссылок для профиля.",
+      "desc_uk": "Візуальний контент-календар і планувальник коротких відео з підказками найкращого часу публікації та сторінкою посилань для профілю.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation"
+      ],
+      "url": "https://later.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "publer",
+      "name": "Publer",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Affordable scheduler with bulk uploads, recycling of evergreen posts and AI captions for many networks.",
+      "desc_ru": "Недорогой планировщик с массовой загрузкой, повторной публикацией вечнозелёных постов и ИИ-подписями для многих сетей.",
+      "desc_uk": "Недорогий планувальник із масовим завантаженням, повторною публікацією вічнозелених постів та ШІ-підписами для багатьох мереж.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation"
+      ],
+      "url": "https://publer.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "repurpose-io",
+      "name": "Repurpose.io",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Auto-reposts each new video from one platform to others, for example TikTok to Shorts and Reels, without watermarks.",
+      "desc_ru": "Автоматически переносит каждое новое видео с одной платформы на другие, например из TikTok в Shorts и Reels, без водяных знаков.",
+      "desc_uk": "Автоматично переносить кожне нове відео з однієї платформи на інші, наприклад із TikTok у Shorts і Reels, без водяних знаків.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation"
+      ],
+      "url": "https://repurpose.io/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "blotato",
+      "name": "Blotato",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Automation-first publisher: one API and n8n/Make nodes post a video to many platforms, plus AI writing and faceless video templates.",
+      "desc_ru": "Публикатор для автоматизации: один API и узлы n8n/Make публикуют видео на многие платформы, плюс ИИ-тексты и шаблоны faceless-видео.",
+      "desc_uk": "Публікатор для автоматизації: один API та вузли n8n/Make публікують відео на багато платформ, плюс ШІ-тексти й шаблони faceless-відео.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation",
+        "api"
+      ],
+      "url": "https://www.blotato.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "postiz",
+      "name": "Postiz",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free, open source",
+      "pricing_ru": "Бесплатно, open source",
+      "pricing_uk": "Безкоштовно, open source",
+      "desc_en": "Open-source social media scheduler (AGPL) you can self-host for free, or use the hosted plan; has an API for pipelines.",
+      "desc_ru": "Open-source планировщик соцсетей (AGPL): можно бесплатно развернуть у себя или взять облачный план; есть API для конвейеров.",
+      "desc_uk": "Open-source планувальник соцмереж (AGPL): можна безкоштовно розгорнути в себе або взяти хмарний план; є API для конвеєрів.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation",
+        "open source",
+        "api"
+      ],
+      "url": "https://postiz.com/",
+      "api": true,
+      "oss": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Workflow automation you can self-host: chain AI script, voice, video and upload steps into one content pipeline.",
+      "desc_ru": "Автоматизация процессов с возможностью развернуть у себя: соединяет сценарий, голос, видео и загрузку в один контент-конвейер.",
+      "desc_uk": "Автоматизація процесів із можливістю розгорнути в себе: поєднує сценарій, голос, відео та завантаження в один контент-конвеєр.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation",
+        "api"
+      ],
+      "url": "https://n8n.io/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Visual no-code automation with ready modules for OpenAI, ElevenLabs, Google Drive and YouTube.",
+      "desc_ru": "Визуальная no-code автоматизация с готовыми модулями для OpenAI, ElevenLabs, Google Диска и YouTube.",
+      "desc_uk": "Візуальна no-code автоматизація з готовими модулями для OpenAI, ElevenLabs, Google Диска та YouTube.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation",
+        "api"
+      ],
+      "url": "https://www.make.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "The largest library of app integrations for simple trigger-action automations, such as new sheet row to new video task.",
+      "desc_ru": "Крупнейшая библиотека интеграций для простых автоматизаций «триггер-действие», например новая строка в таблице становится задачей на видео.",
+      "desc_uk": "Найбільша бібліотека інтеграцій для простих автоматизацій «тригер-дія», наприклад новий рядок у таблиці стає завданням на відео.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation",
+        "api"
+      ],
+      "url": "https://zapier.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "category": "publish",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Database-spreadsheet that works as the control panel of a content factory: topics, statuses, assets and publish dates.",
+      "desc_ru": "Таблица-база данных, которая служит пультом управления контент-завода: темы, статусы, материалы и даты публикации.",
+      "desc_uk": "Таблиця-база даних, що слугує пультом керування контент-заводу: теми, статуси, матеріали та дати публікації.",
+      "tags": [
+        "scheduling",
+        "cross-posting",
+        "automation",
+        "api"
+      ],
+      "url": "https://www.airtable.com/",
+      "api": true,
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "youtube-partner-program",
+      "name": "YouTube Partner Program",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Ad revenue share, memberships and Super Thanks once the channel meets the eligibility thresholds and passes the originality review.",
+      "desc_ru": "Доля от рекламы, спонсорство канала и Super Thanks после выполнения порогов допуска и проверки на оригинальность.",
+      "desc_uk": "Частка від реклами, спонсорство каналу та Super Thanks після виконання порогів допуску та перевірки на оригінальність.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://support.google.com/youtube/answer/72851",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "amazon-associates",
+      "name": "Amazon Associates",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "The most common affiliate program for review and list channels: earn a commission on purchases from your links.",
+      "desc_ru": "Самая распространённая партнёрская программа для обзорных каналов и подборок: комиссия с покупок по вашим ссылкам.",
+      "desc_uk": "Найпоширеніша партнерська програма для оглядових каналів і добірок: комісія з покупок за вашими посиланнями.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://affiliate-program.amazon.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "impact",
+      "name": "impact.com",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "Affiliate marketplace where many software and consumer brands run partner programs that creators can join.",
+      "desc_ru": "Партнёрский маркетплейс, где многие софтверные и потребительские бренды ведут партнёрские программы для авторов.",
+      "desc_uk": "Партнерський маркетплейс, де багато софтверних і споживчих брендів ведуть партнерські програми для авторів.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://impact.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "partnerstack",
+      "name": "PartnerStack",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "Partner network focused on SaaS, a source of recurring commissions from the AI tools your channel already reviews.",
+      "desc_ru": "Партнёрская сеть с фокусом на SaaS: источник регулярных комиссий от ИИ-сервисов, которые ваш канал и так обозревает.",
+      "desc_uk": "Партнерська мережа з фокусом на SaaS: джерело регулярних комісій від ШІ-сервісів, які ваш канал і так оглядає.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://partnerstack.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "passionfroot",
+      "name": "Passionfroot",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "Sponsorship storefront and CRM: brands book your integrations and pay through the platform; no monthly fee, a commission per deal.",
+      "desc_ru": "Витрина и CRM для спонсорства: бренды бронируют интеграции и платят через платформу; без абонплаты, комиссия со сделки.",
+      "desc_uk": "Вітрина та CRM для спонсорства: бренди бронюють інтеграції та платять через платформу; без абонплати, комісія з угоди.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://www.passionfroot.me/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "Sell digital products such as templates, prompt packs and guides to your audience with no monthly fee.",
+      "desc_ru": "Продажа цифровых товаров вроде шаблонов, наборов промптов и гайдов вашей аудитории без абонплаты.",
+      "desc_uk": "Продаж цифрових товарів на кшталт шаблонів, наборів промптів і гайдів вашій аудиторії без абонплати.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://gumroad.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "patreon",
+      "name": "Patreon",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "Paid memberships with bonus videos, early access and community, a steady income that does not depend on ad rates.",
+      "desc_ru": "Платная подписка с бонусными видео, ранним доступом и сообществом: стабильный доход, не зависящий от рекламных ставок.",
+      "desc_uk": "Платна підписка з бонусними відео, раннім доступом і спільнотою: стабільний дохід, що не залежить від рекламних ставок.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://www.patreon.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "buymeacoffee",
+      "name": "Buy Me a Coffee",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "Tips, memberships and small digital sales from a simple page you link in descriptions.",
+      "desc_ru": "Донаты, подписки и небольшие цифровые продажи на простой странице, ссылку на которую ставят в описании.",
+      "desc_uk": "Донати, підписки та невеликі цифрові продажі на простій сторінці, посилання на яку ставлять в описі.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://buymeacoffee.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "ko-fi",
+      "name": "Ko-fi",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free",
+      "pricing_ru": "Бесплатно",
+      "pricing_uk": "Безкоштовно",
+      "desc_en": "Donations with no platform fee on the free plan, plus shop and memberships for supporters.",
+      "desc_ru": "Донаты без комиссии платформы на бесплатном плане, а также магазин и подписки для поддерживающих.",
+      "desc_uk": "Донати без комісії платформи на безкоштовному плані, а також магазин і підписки для тих, хто підтримує.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://ko-fi.com/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "stan-store",
+      "name": "Stan Store",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "paid",
+      "pricing_en": "Paid, free trial",
+      "pricing_ru": "Платно, есть пробный период",
+      "pricing_uk": "Платно, є пробний період",
+      "desc_en": "Link-in-bio store for selling courses, digital downloads and coaching straight from Shorts and TikTok traffic.",
+      "desc_ru": "Магазин в ссылке профиля для продажи курсов, цифровых файлов и консультаций прямо с трафика Shorts и TikTok.",
+      "desc_uk": "Магазин у посиланні профілю для продажу курсів, цифрових файлів і консультацій просто з трафіку Shorts і TikTok.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://stan.store/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "beacons",
+      "name": "Beacons",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "freemium",
+      "pricing_en": "Free plan + paid plans",
+      "pricing_ru": "Бесплатный план + платные",
+      "pricing_uk": "Безкоштовний план + платні",
+      "desc_en": "Link-in-bio page with a store, media kit and brand-deal tools for short-form creators.",
+      "desc_ru": "Страница ссылок профиля с магазином, медиакитом и инструментами для работы с брендами для авторов коротких видео.",
+      "desc_uk": "Сторінка посилань профілю з магазином, медіакітом та інструментами для роботи з брендами для авторів коротких відео.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://beacons.ai/",
+      "added_at": "2026-12-08"
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "category": "money",
+      "featured": false,
+      "pricing_type": "free",
+      "pricing_en": "Free to join, commission on income",
+      "pricing_ru": "Вход бесплатный, комиссия с дохода",
+      "pricing_uk": "Вхід безкоштовний, комісія з доходу",
+      "desc_en": "Print-on-demand merch connected to the YouTube merch shelf, with no inventory or upfront costs.",
+      "desc_ru": "Мерч с печатью по запросу, подключённый к витрине мерча на YouTube, без склада и вложений заранее.",
+      "desc_uk": "Мерч із друком на замовлення, підключений до вітрини мерчу на YouTube, без складу та вкладень наперед.",
+      "tags": [
+        "monetization",
+        "creator income",
+        "sponsorships"
+      ],
+      "url": "https://www.spri.ng/",
+      "added_at": "2026-12-08"
     }
   ]
 }

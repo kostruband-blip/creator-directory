@@ -70,6 +70,8 @@ def sites(repo=REPO):
             continue
         if not cfg.get("vercel_project") or not str(cfg.get("site_url", "")).startswith("https://"):
             continue
+        if cfg.get("moved_to"):  # moved into another catalog: only redirects left, nothing to review
+            continue
         out.append({"folder": d, "name": d, "url": cfg["site_url"].rstrip("/"), "cfg": cfg,
                     "published": published_on(d, cfg, repo), "factory": isinstance(cfg.get("factory"), dict)})
     return out

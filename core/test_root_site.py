@@ -20,9 +20,9 @@ import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_FILES = ["build_site.py", "build_seo.py", "validate_tools.py", "tools.schema.json", "tools.json", "tool_details.json",
-              "site.json", "i18n.json", "collections.json", "index.html", "sitemap.xml", "robots.txt"]
-ROOT_DIRS = ["core", "assets", "tools", "best"]
-OUTPUT = ("index.html", "sitemap.xml", "robots.txt", "tools", "best", "assets/app.js")
+              "site.json", "i18n.json", "collections.json", "stacks.json", "index.html", "sitemap.xml", "robots.txt"]
+ROOT_DIRS = ["core", "assets", "tools", "best", "stacks", "youtube-monetization-rules"]
+OUTPUT = ("index.html", "sitemap.xml", "robots.txt", "tools", "best", "stacks", "youtube-monetization-rules", "assets/app.js")
 
 
 def check(cond, msg):
@@ -98,8 +98,8 @@ def main():
 
         # 2. on
         tools = json.load(open(os.path.join(tmp, "tools.json")))["tools"]
-        paid = tools[-1]                      # pixelcut (thumbnails)
-        aff = tools[-2]                       # zeemo (captions): affiliate link only
+        paid = next(t for t in tools if t["id"] == "pixelcut")  # thumbnails
+        aff = next(t for t in tools if t["id"] == "zeemo")      # captions: affiliate link only
         own = next(t for t in tools if t["id"] == "koshorts-ai-studio")
         write_json(os.path.join(tmp, "monetization", "affiliates.json"), {"links": [
             {"domain": "zeemo.ai", "url": "https://aff.example/zeemo"},

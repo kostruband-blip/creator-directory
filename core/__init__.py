@@ -1,4 +1,4 @@
-"""Shared engine for the catalog sites (kids-directory, wedding-directory, contentfactory-hub).
+"""Shared engine for the catalog sites (kids-directory, wedding-directory; contentfactory-hub moved into the root CreatorDirectory).
 
 core.html      - escaping, SVG icons, JSON-LD, Yandex Metrika snippets
 core.site      - BaseSite: config, <head>, language switch, sitemap, data-*.js, writing the files

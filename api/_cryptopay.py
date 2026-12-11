@@ -34,7 +34,8 @@ PLANS = {
     "top49": {"amount": "49.00", "title": "Top-3 Featured Spot"},
 }
 PLAN_RU = {"fast19": "Ускоренная публикация ($19)", "top49": "Закрепление в ТОП-3 ($49)"}
-CATEGORIES = ("shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram")
+CATEGORIES = ("shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram",
+              "ideas", "script", "visuals", "editing", "publish", "money")
 LANGS = ("en", "ru", "uk")
 PAYLOAD_MAX = 500           # packed submission when KV is not available
 SUB_TTL = 60 * 60 * 24 * 45  # keep submissions in KV for 45 days

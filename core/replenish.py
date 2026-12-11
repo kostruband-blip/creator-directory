@@ -10,8 +10,8 @@ The same pipeline as the catalog factory (core/factory.py):
 Every catalog has its own data format, so each one has an adapter below:
   wedwonders  wedding-directory/vendors.json   country targeting (core/replenish.json: countries, always, per_week)
   talenook    kids-directory/tales.json
-  hub         contentfactory-hub/tools.json    the stages with the fewest tools are asked first
-The CreatorDirectory root catalog (tools.json) keeps its own script: auto_update_directory.py (Mondays).
+The CreatorDirectory root catalog (tools.json) keeps its own script: auto_update_directory.py (Mondays). ContentFactory
+Hub moved into it in December 2026, so its weekly entries come from there too (all twelve categories).
 
     python3 core/replenish.py wedwonders                      # count from core/replenish.json
     python3 core/replenish.py wedwonders --count 50 --countries all
@@ -522,63 +522,7 @@ Return JSON only: a list of objects with keys:
         return dict({"id": iid}, **{k: it[k] for k in self.val.REQUIRED[1:]})
 
 
-class Hub(Adapter):
-    folder, data_file, list_key, validator = "contentfactory-hub", "tools.json", "tools", "validate_tools"
-
-    def __init__(self, c, today, repo=REPO):
-        super().__init__(c, today, repo)
-        with open(os.path.join(self.dir, "i18n.json"), encoding="utf-8") as f:
-            self.stages = json.load(f)["en"]["stages"]
-
-    def weak_stages(self):
-        have = {s: 0 for s in self.val.STAGES}
-        for t in self.items:
-            have[t["stage"]] = have.get(t["stage"], 0) + 1
-        return sorted(self.val.STAGES, key=lambda s: (have[s], self.val.STAGES.index(s)))
-
-    def prompt(self, n, names, hosts, ctx):
-        st = "\n".join("- %s: %s - %s" % (s, self.stages[s]["name"], self.stages[s]["short"]) for s in self.val.STAGES)
-        return """List %d real, currently working online tools for a content factory: faceless YouTube / Shorts /
-TikTok / Telegram channels made with AI, for ContentFactory Hub. Stages (use the id):
-%s
-The stages that need tools most, in this order: %s.
-Rules: real products with their own official website (https), actively maintained; prefer well-known ones, then good
-smaller ones. No marketplaces, no browser-extension store pages, no articles, never invented names.
-No products from Russia or Belarus, no .ru / .by sites.
-Do NOT include (already listed): %s
-Do NOT use these websites: %s
-
-Return JSON only: a list of objects with keys:
-"name": official name in Latin letters, "url": official website, https,
-"stage": one stage id, "price": one of %s ("oss" = open source and free, "commission" = takes a share of earnings),
-"api": true if it has a public API, "oss": true if it is open source,
-"desc_en": 80-300 characters, factual: what it does in the content pipeline, what is free or paid; no hype,
-"desc_ru": the same in natural Russian, "desc_uk": the same in natural Ukrainian (not Russian)""" % (
-            n, st, ", ".join(self.weak_stages()), "; ".join(names[-200:]) or "nothing yet",
-            ", ".join(hosts[-250:]) or "none", self.val.PRICES)
-
-    def clean(self, raw, ctx):
-        v = self.val
-        if not isinstance(raw, dict):
-            return None, "not an object"
-        name, url = txt(raw.get("name"), 80), clean_url(raw.get("url"))
-        if not name or not url or CYR.search(name):
-            return None, "no Latin name or https link"
-        stage, price = txt(raw.get("stage"), 20), txt(raw.get("price"), 20)
-        if stage not in v.STAGES or price not in v.PRICES:
-            return None, "stage %r / price %r unknown" % (stage, price)
-        oss = raw.get("oss") is True or price == "oss"
-        d = {l: txt(raw.get("desc_" + l), 320) for l in ("en", "ru", "uk")}
-        if CYR.search(d["en"]) or not all(len(x) >= 40 for x in d.values()) or not lang_ok(d["ru"], d["uk"]):
-            return None, "descriptions missing, too short or not translated"
-        return {"name": name, "url": url, "stage": stage, "price": price, "api": raw.get("api") is True,
-                "oss": oss, "desc_en": d["en"], "desc_ru": d["ru"], "desc_uk": d["uk"]}, ""
-
-    def finish(self, it, iid):
-        return dict({"id": iid}, **{k: it[k] for k in self.val.REQUIRED[1:]})
-
-
-ADAPTERS = {"wedwonders": Wedding, "talenook": Tales, "hub": Hub}
+ADAPTERS = {"wedwonders": Wedding, "talenook": Tales}
 
 
 def make(name, today, countries="", cfg=None, repo=REPO):

@@ -8,8 +8,12 @@ Reads tools.json + tool_details.json + collections.json + site.json + i18n.json 
     no-JS), collection chips, ecosystem links; ?v=<hash> for app.js / styles.css;
   * /tools/<id>/, /tools/<id>/ru/, /tools/<id>/uk/          - one page per tool;
   * /best/, /best/<slug>/ (+ ru/ uk/)                       - collection pages with ranking + FAQ;
+  * /stacks/, /stacks/<id>/ (+ ru/ uk/)                     - ready-made tool stacks (stacks.json);
+  * /youtube-monetization-rules/ (+ ru/ uk/)                - YPP rules guide (i18n.json "guide");
   * sitemap.xml, robots.txt.
 The page addresses are exactly the ones CreatorDirectory always had (the URL guard checks every pull request).
+ContentFactory Hub moved in here in December 2026: its tools, stacks, collections and guide live on these pages, and
+contentfactory-hub/vercel.json sends every old Hub address here with a permanent redirect.
 
 From the core (core/site.py BaseSite, core/monetize.py) it takes what every catalog shares: site.json / i18n.json
 loading, SITE_URL override, theme colour, and the monetization layer. With site.json "monetization" absent (Vercel
@@ -59,6 +63,18 @@ def coll_path(slug: str | None, lang: str) -> str:
     return base + ("" if lang == "en" else f"{lang}/")
 
 
+GUIDE = "youtube-monetization-rules"
+
+
+def stacks_path(sid: str | None, lang: str) -> str:
+    base = "/stacks/" + (f"{sid}/" if sid else "")
+    return base + ("" if lang == "en" else f"{lang}/")
+
+
+def guide_path(lang: str) -> str:
+    return f"/{GUIDE}/" + ("" if lang == "en" else f"{lang}/")
+
+
 def cats_of(tool: dict) -> list[str]:
     """Main category first, then optional extra_categories (the card shows up under all of them)."""
     return [tool["category"]] + [c for c in tool.get("extra_categories") or [] if c != tool["category"]]
@@ -97,7 +113,7 @@ MONEY_BLOCK = re.compile(r"<!-- MONEY:START -->.*?<!-- MONEY:END -->\n", re.S)
 
 class Site(BaseSite):
     THEME_COLOR = "#0b0d12"
-    GENERATED_DIRS = ("tools", "best")
+    GENERATED_DIRS = ("tools", "best", "stacks", GUIDE)
 
     def __init__(self, root=ROOT):
         super().__init__(root)
@@ -113,6 +129,9 @@ class Site(BaseSite):
         self.CT = {l: self.i18n[l]["coll"] for l in LANGS}
         self.collections = self.load("collections.json")["collections"]
         self.cat_to_slug = {c["filter"][1]: c["slug"] for c in self.collections if c["filter"][0] == "cat"}
+        self.stacks = self.load("stacks.json")["stacks"]
+        self.ST = {l: self.i18n[l]["stacks"] for l in LANGS}
+        self.G = {l: self.i18n[l]["guide"] for l in LANGS}
         path = os.path.join(root, "tool_details.json")
         self.details = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
         from validate_tools import load_catalog
@@ -225,6 +244,30 @@ class Site(BaseSite):
       {note}
     </section>""")
         return "".join(out)
+
+    def in_stacks_html(self, tool: dict, lang: str) -> str:
+        stacks = self.stacks_with(tool["id"])
+        if not stacks:
+            return ""
+        return f"""
+    <section aria-labelledby="stacksTitle">
+      <h2 id="stacksTitle" class="tool-h2">{e(self.T[lang]["in_stacks"])}</h2>
+      <div class="chips">{self.stack_chips(stacks, lang)}</div>
+    </section>
+"""
+
+    def tip_html(self, text: str, lang: str) -> str:
+        """Monetization note (YouTube Partner Program rules) with a link to the guide."""
+        return f"""
+    <section class="promo promo--tip" aria-labelledby="tipTitle">
+      <div>
+        <h2 id="tipTitle">{e(self.T[lang]["tip_title"])}</h2>
+        <p>{e(text)}</p>
+      </div>
+      <div class="promo__actions">
+        <a class="btn btn--ghost" href="{guide_path(lang)}">{e(self.T[lang]["guide"])} <span class="i i-arrow" aria-hidden="true"></span></a>
+      </div>
+    </section>"""
 
     def cross_promo(self, tool: dict, lang: str) -> str:
         """Promo blocks of our other products (tool_details.json -> promote_on) for internal linking."""
@@ -351,6 +394,7 @@ class Site(BaseSite):
       <nav class="nav" aria-label="Main">
         <a href="{home}#catalog">{e(d["catalog"])}</a>
         <a href="{best}">{e(d["collections"])}</a>
+        <a href="{stacks_path(None, lang)}">{e(d["stacks"])}</a>
         {submit_link}
       </nav>
       <div class="lang" role="group" aria-label="Language">{lang_switch}</div>
@@ -366,6 +410,7 @@ class Site(BaseSite):
       <p>&copy; 2026 CreatorDirectory. {e(d["rights"])}</p>
       <p class="footer__case"><a href="{self.youtube_case}" target="_blank" rel="noopener" class="footer__yt"><span class="i i-play" aria-hidden="true"></span> {e(d["case"])}</a></p>
       <p>{e(d["powered"])} <a href="https://koshorts.vercel.app" target="_blank" rel="noopener">KoShorts AI Studio</a></p>
+      <p><a href="{guide_path(lang)}">{e(self.G[lang]["h1"])}</a></p>
       {self.ecosystem_html(lang)}{disclosure}
     </div>
   </footer>
@@ -385,6 +430,29 @@ class Site(BaseSite):
         same.sort(key=lambda t: (PLAN_RANK.get(self.plan(t), 2), not t.get("featured", False), tools.index(t)))
         result = ([flagship] if flagship and tool["id"] != self.flagship else []) + pinned + same
         return result[:self.max_alts]
+
+    def brief_card(self, a: dict, lang: str, heading: str = "h3") -> str:
+        """Small card: logo, name, pills, first sentence, Details (alternatives, stacks)."""
+        d = self.T[lang]
+        flagship = a["id"] == self.flagship or bool(a.get("pinned"))
+        featured_pill = ('<span class="pill pill--featured"><span class="i i-star" aria-hidden="true"></span> '
+                         + e(d["featured"]) + "</span>")
+        return (
+            f'<article class="card{" card--featured" if flagship else ""}">'
+            f'<div class="card__top"><div class="card__logo" aria-hidden="true">{e(logo_of(a))}</div>'
+            f'<div class="card__head"><{heading} class="card__title"><a href="{page_path(a["id"], lang)}">{e(a["name"])}</a></{heading}>'
+            f'<div class="card__meta">{featured_pill if flagship else ""}{self.plan_pill(a, lang)}'
+            f'<span class="pill pill--{a["pricing_type"]}">{e(d["price"][a["pricing_type"]])}</span></div></div></div>'
+            f'<p class="card__desc">{e(first_sentence(a[f"desc_{lang}"]))}</p>'
+            f'<div class="card__actions"><a class="btn {"btn--gold" if flagship else "btn--ghost"}" href="{page_path(a["id"], lang)}">{e(d["details"])}</a></div>'
+            f"</article>"
+        )
+
+    def stacks_with(self, tool_id: str) -> list[dict]:
+        return [s for s in self.stacks if any(tool_id in ids for ids in s["steps"].values())]
+
+    def stack_chips(self, stacks: list[dict], lang: str) -> str:
+        return "".join(f'<a class="chip chip--link" href="{stacks_path(s["id"], lang)}">{e(s["name_" + lang])}</a>' for s in stacks)
 
     def tool_jsonld(self, tool: dict, lang: str) -> str:
         d, site = self.T[lang], self.site_url
@@ -460,24 +528,11 @@ class Site(BaseSite):
              if tool.get("tg") else e(d["no"])),
             (d["f_added"], e(tool["added_at"])),
         ]
+        facts[-1:-1] = [(d[f"f_{flag}"], e(d["yes"])) for flag in ("api", "oss") if tool.get(flag)]
         facts_html = "".join(f"<div><dt>{e(k)}</dt><dd>{v}</dd></div>" for k, v in facts)
         tags_html = "".join(f'<span class="tag">#{e(t)}</span>' for t in tool["tags"])
 
-        featured_pill = '<span class="pill pill--featured"><span class="i i-star" aria-hidden="true"></span> ' + e(d["featured"]) + "</span>"
-        alts = self.alternatives(tool)
-        alt_cards = []
-        for a in alts:
-            flagship = a["id"] == self.flagship or bool(a.get("pinned"))
-            alt_cards.append(
-                f'<article class="card{" card--featured" if flagship else ""}">'
-                f'<div class="card__top"><div class="card__logo" aria-hidden="true">{e(logo_of(a))}</div>'
-                f'<div class="card__head"><h3 class="card__title"><a href="{page_path(a["id"], lang)}">{e(a["name"])}</a></h3>'
-                f'<div class="card__meta">{featured_pill if flagship else ""}{self.plan_pill(a, lang)}'
-                f'<span class="pill pill--{a["pricing_type"]}">{e(d["price"][a["pricing_type"]])}</span></div></div></div>'
-                f'<p class="card__desc">{e(first_sentence(a[f"desc_{lang}"]))}</p>'
-                f'<div class="card__actions"><a class="btn {"btn--gold" if flagship else "btn--ghost"}" href="{page_path(a["id"], lang)}">{e(d["details"])}</a></div>'
-                f"</article>"
-            )
+        alt_cards = [self.brief_card(a, lang) for a in self.alternatives(tool)]
         intro = d["alts_intro"].format(cat=d["cat"][cat])
         if tool["id"] != self.flagship:
             intro += " " + d["alts_pick"]
@@ -538,7 +593,7 @@ class Site(BaseSite):
       <h3 class="facts__tags-title">{e(d["tags"])}</h3>
       <div class="tags">{tags_html}</div>
     </section>
-{self.cross_promo(tool, lang)}
+{self.in_stacks_html(tool, lang)}{self.cross_promo(tool, lang)}
 {cta}
     <section class="alts" aria-labelledby="altsTitle">
       <h2 id="altsTitle" class="tool-h2">{e(d["alts"].format(name=name))}</h2>
@@ -567,6 +622,8 @@ class Site(BaseSite):
     @staticmethod
     def matches(tool: dict, flt) -> bool:
         kind, val = flt
+        if kind == "flag":  # ["flag", "api"] / ["flag", "oss"]
+            return bool(tool.get(val))
         return val in cats_of(tool) if kind == "cat" else tool["pricing_type"] in val
 
     def items_for(self, coll: dict) -> list[dict]:
@@ -661,6 +718,7 @@ class Site(BaseSite):
       <p class="tool-hero__lead">{e(c["intro"])}</p>
       <p class="coll-hero__meta">{e(self.plural(len(items), lang))} · {e(d["updated"].format(date=self.updated))}</p>
     </header>
+{self.tip_html(c["tip"], lang) if c.get("tip") else ""}
     <section aria-labelledby="rankTitle">
       <h2 id="rankTitle" class="visually-hidden">{e(d["rank_title"])}</h2>
       <ol class="rank grid">{"".join(self.rank_card(t, i + 1, lang) for i, t in enumerate(items))}</ol>
@@ -702,6 +760,127 @@ class Site(BaseSite):
 {self.submit_promo(lang)}"""
         return self.page_shell(lang=lang, title=d["hub_title"], desc=meta_description(d["hub_intro"]),
                                path_for=lambda l: coll_path(None, l), jsonld=ld(jsonld), body=body)
+
+    # ---------- stacks + guide (moved here from ContentFactory Hub) ----------
+    def stack_tools(self, stack: dict) -> list[dict]:
+        by_id = {t["id"]: t for t in self.data["tools"]}
+        return [by_id[i] for ids in stack["steps"].values() for i in ids if i in by_id]
+
+    def guide_card(self, lang: str) -> str:
+        return (f'<article class="card"><h2 class="card__title"><a href="{guide_path(lang)}">{e(self.G[lang]["h1"])}</a></h2>'
+                f'<p class="card__desc">{e(self.ST[lang]["guide_text"])}</p>'
+                f'<div class="card__actions"><a class="btn btn--ghost" href="{guide_path(lang)}">{e(self.T[lang]["guide"])} '
+                f'<span class="i i-arrow" aria-hidden="true"></span></a></div></article>')
+
+    def stacks_hub_page(self, lang: str) -> str:
+        S, site = self.ST[lang], self.site_url
+        cards = "".join(
+            f'<article class="card"><h2 class="card__title"><a href="{stacks_path(x["id"], lang)}">{e(x["name_" + lang])}</a></h2>'
+            f'<p class="card__desc">{e(x["intro_" + lang])}</p>'
+            f'<p class="card__price"><strong>{e(S["budget"])}:</strong> {e(x["budget_" + lang])}</p>'
+            f'<div class="card__actions"><a class="btn btn--primary" href="{stacks_path(x["id"], lang)}">{e(S["open"])} '
+            f'<span class="i i-arrow" aria-hidden="true"></span></a></div></article>'
+            for x in self.stacks)
+        jsonld = [
+            {"@context": "https://schema.org", "@type": "ItemList", "name": S["hub_h1"],
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name_" + lang],
+                                  "url": site + stacks_path(x["id"], lang)} for i, x in enumerate(self.stacks)]},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": self.T[lang]["home"], "item": site + HOME[lang]},
+                {"@type": "ListItem", "position": 2, "name": self.T[lang]["stacks"], "item": site + stacks_path(None, lang)}]},
+        ]
+        body = f"""
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{HOME[lang]}">{e(self.T[lang]["home"])}</a> <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">{e(self.T[lang]["stacks"])}</span>
+    </nav>
+    <header class="coll-hero">
+      <h1 class="tool-hero__title">{e(S["hub_h1"])}</h1>
+      <p class="tool-hero__lead">{e(S["hub_intro"])}</p>
+    </header>
+    <div class="grid">{cards}{self.guide_card(lang)}</div>
+{self.submit_promo(lang)}"""
+        return self.page_shell(lang=lang, title=S["hub_title"], desc=meta_description(S["hub_intro"]),
+                               path_for=lambda l: stacks_path(None, l), jsonld=ld(jsonld), body=body)
+
+    def stack_page(self, stack: dict, lang: str) -> str:
+        S, d, site = self.ST[lang], self.T[lang], self.site_url
+        name = stack["name_" + lang]
+        by_id = {t["id"]: t for t in self.data["tools"]}
+        steps = []
+        for i, (cat, ids) in enumerate(stack["steps"].items(), 1):
+            tools = [by_id[x] for x in ids if x in by_id]
+            if not tools:
+                continue
+            steps.append(f"""
+      <h3 class="tool-h2"><span aria-hidden="true">{i}.</span> <a href="{self.category_link(cat, lang)}">{e(d["cat"][cat])}</a></h3>
+      <div class="grid">{"".join(self.brief_card(t, lang, "h4") for t in tools)}</div>""")
+        items = self.stack_tools(stack)
+        others = [x for x in self.stacks if x["id"] != stack["id"]]
+        jsonld = [
+            {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(items),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"],
+                                  "url": site + page_path(t["id"], lang)} for i, t in enumerate(items)]},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": d["home"], "item": site + HOME[lang]},
+                {"@type": "ListItem", "position": 2, "name": d["stacks"], "item": site + stacks_path(None, lang)},
+                {"@type": "ListItem", "position": 3, "name": name, "item": site + stacks_path(stack["id"], lang)}]},
+        ]
+        body = f"""
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{HOME[lang]}">{e(d["home"])}</a> <span aria-hidden="true">&rsaquo;</span>
+      <a href="{stacks_path(None, lang)}">{e(d["stacks"])}</a> <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">{e(name)}</span>
+    </nav>
+    <header class="coll-hero">
+      <h1 class="tool-hero__title">{e(name)}</h1>
+      <p class="tool-hero__lead">{e(stack["intro_" + lang])}</p>
+      <p class="coll-hero__meta"><strong>{e(S["budget"])}:</strong> {e(stack["budget_" + lang])} · {e(self.plural(len(items), lang))}</p>
+    </header>
+    <section aria-labelledby="stepsTitle">
+      <h2 id="stepsTitle" class="tool-h2">{e(S["steps"])}</h2>{"".join(steps)}
+    </section>
+    <section aria-labelledby="moreTitle">
+      <h2 id="moreTitle" class="tool-h2">{e(S["other"])}</h2>
+      <div class="chips">{self.stack_chips(others, lang)}<a class="chip chip--link" href="{guide_path(lang)}">{e(self.G[lang]["h1"])}</a></div>
+    </section>
+{self.submit_promo(lang)}"""
+        return self.page_shell(lang=lang, title=S["title"].format(name=name), desc=meta_description(stack["intro_" + lang]),
+                               path_for=lambda l: stacks_path(stack["id"], l), jsonld=ld(jsonld), body=body, items=items)
+
+    def guide_page(self, lang: str) -> str:
+        G, d, site = self.G[lang], self.T[lang], self.site_url
+        sections = "".join(f'<section><h2 class="tool-h2">{e(h)}</h2><p>{e(text)}</p></section>' for h, text in G["sections"])
+        sources = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in G["sources"])
+        cats = "".join(f'<a class="chip chip--link" href="{coll_path(c["slug"], lang)}">{e(c[lang]["label"])}</a>'
+                       for c in self.collections if c["filter"][0] == "cat")
+        jsonld = [
+            {"@context": "https://schema.org", "@type": "Article", "headline": G["h1"], "description": G["metaDesc"],
+             "inLanguage": lang, "dateModified": self.updated, "mainEntityOfPage": site + guide_path(lang),
+             "author": {"@type": "Organization", "name": "CreatorDirectory"}},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": d["home"], "item": site + HOME[lang]},
+                {"@type": "ListItem", "position": 2, "name": G["h1"], "item": site + guide_path(lang)}]},
+        ]
+        body = f"""
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{HOME[lang]}">{e(d["home"])}</a> <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">{e(d["guide"])}</span>
+    </nav>
+    <header class="coll-hero">
+      <h1 class="tool-hero__title">{e(G["h1"])}</h1>
+      <p class="tool-hero__lead">{e(G["lead"])}</p>
+    </header>
+    <article class="facts guide">
+      {sections}
+      <section><h2 class="tool-h2">{e(G["sourcesTitle"])}</h2><ul>{sources}</ul><p>{e(G["checked"])}</p></section>
+    </article>
+    <section aria-labelledby="moreTitle">
+      <h2 id="moreTitle" class="tool-h2">{e(self.CT[lang]["more"])}</h2>
+      <div class="chips">{cats}<a class="chip chip--link" href="{stacks_path(None, lang)}">{e(self.ST[lang]["hub_h1"])}</a></div>
+    </section>"""
+        return self.page_shell(lang=lang, title=G["title"], desc=meta_description(G["metaDesc"]),
+                               path_for=guide_path, jsonld=ld(jsonld), body=body)
 
     # ---------- home page (index.html blocks) ----------
     def card_html(self, t: dict) -> str:
@@ -912,6 +1091,14 @@ class Site(BaseSite):
                 rel = coll_path(slug, lang)
                 self.files[rel.strip("/") + "/index.html"] = self.hub_page(lang) if coll is None else self.collection_page(coll, lang)
                 group.append(rel)
+            groups.append(group)
+        pages = [(lambda l: stacks_path(None, l), self.stacks_hub_page), (guide_path, self.guide_page)]
+        pages += [(lambda l, x=x: stacks_path(x["id"], l), lambda l, x=x: self.stack_page(x, l)) for x in self.stacks]
+        for path_for, render in pages:
+            group = []
+            for lang in LANGS:
+                self.files[path_for(lang).strip("/") + "/index.html"] = render(lang)
+                group.append(path_for(lang))
             groups.append(group)
         self.files["sitemap.xml"] = self.sitemap_xml(groups)
         self.files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {self.site_url}/sitemap.xml\n"

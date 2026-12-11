@@ -210,40 +210,10 @@ def test_strict_checks():
     print("OK strict checks: name written on the page, redirects to other sites, accents")
 
 
-def test_hub():
-    root = copy_repo(["contentfactory-hub"])
-    try:
-        ad = R.make("hub", TODAY, repo=root)
-        ok(ad.weak_stages()[0] == "ideas", "the weakest stage is asked first: %s" % ad.weak_stages())
-        real = ad.validate
-        calls = []
-
-        def picky(path):  # the validator rejects one new tool once
-            errs = real(path)
-            if not calls:
-                calls.append(1)
-                n = len(json.load(open(path, encoding="utf-8"))["tools"])
-                errs = errs + ["tool #%d (veto-me): desc_en is not good enough" % (n - 1)]
-            return errs
-        ad.validate = picky
-        rep = R.run(ad, FakeGemini(), 5, opener=fake_open)
-        names = [x["name"] for x in rep["added"]]
-        ok(names == ["Clip One", "Open Voice"], "hub added %s" % names)
-        ok(any("veto-me" in d for d in rep["dropped"]) and any("Bad Stage" in d for d in rep["dropped"]), "dropped")
-        ok(rep["added"][1]["oss"] is True, "price oss -> oss true")
-        data = json.load(open(ad.path, encoding="utf-8"))
-        ok(data["tools"][-1]["id"] == "open-voice" and data["updated"] == TODAY, "tools.json saved")
-        sys.path.insert(0, os.path.join(root, "contentfactory-hub"))
-        ok(R.load_module(os.path.join(root, "contentfactory-hub"), "validate_tools").validate() == [], "valid")
-    finally:
-        shutil.rmtree(root)
-    print("OK hub: weakest stages first, validator rejections dropped, rebuild")
-
-
 def test_gemini_down():
-    root = copy_repo(["contentfactory-hub"])
+    root = copy_repo(["kids-directory"])
     try:
-        ad = R.make("hub", TODAY, repo=root)
+        ad = R.make("talenook", TODAY, repo=root)
 
         class Down:
             used = []
@@ -285,6 +255,19 @@ def test_root_auto_update():
         A.check_url, A._GEMINI = old, None
     ok(len(calls) == 1 and [t["name"] for t in added] == ["Clipzilla Test"], "root auto-update: %s %s" % (added, rejected))
     ok(not hasattr(A, "DEFAULT_MODELS"), "no static model list any more")
+    ok("Russia or Belarus" in calls[0] and "- money:" in calls[0], "prompt: RU/BY excluded, the ContentFactory Hub categories explained")
+
+    class G2(G):
+        def generate(self, prompt, **kw):
+            item = json.loads(G.generate(self, prompt))[0]
+            return json.dumps([dict(item, name="Blocked Test", url="https://blocked-test.ru/")])
+    A._GEMINI = G2()
+    A.check_url = lambda url, name="": (True, url)
+    try:
+        added, rejected = A.run(1, "any", dry_run=True)
+    finally:
+        A.check_url, A._GEMINI = old, None
+    ok(not added and any("blocked domain" in r for r in rejected), "a .ru site is never added: %s" % rejected)
     print("OK CreatorDirectory auto-update: core/gemini.py ring, factory link check, dry run")
 
 
@@ -293,7 +276,6 @@ if __name__ == "__main__":
     test_strict_checks()
     test_wedding()
     test_tales()
-    test_hub()
     test_gemini_down()
     test_root_auto_update()
     print("ALL OK")

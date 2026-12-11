@@ -16,7 +16,9 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent
 TOOLS_PATH = ROOT / "tools.json"
 
-CATEGORIES = ("shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram")
+# the first six are the original CreatorDirectory categories; the pipeline ones came with ContentFactory Hub (Dec 2026)
+CATEGORIES = ("shorts", "captions", "dubbing", "thumbnails", "analytics", "telegram",
+              "ideas", "script", "visuals", "editing", "publish", "money")
 PRICING_TYPES = ("free", "freemium", "paid")
 LANGS = ("en", "ru", "uk")
 
@@ -78,6 +80,9 @@ def validate_tool(tool: dict) -> list[str]:
         errs.append(f"{tid}: featured must be boolean")
     if "pinned" in tool and not isinstance(tool["pinned"], bool):
         errs.append(f"{tid}: pinned must be boolean")
+    for flag in ("api", "oss"):  # optional: public API / open source (collections api-automation-tools, open-source-ai-tools)
+        if flag in tool and not isinstance(tool[flag], bool):
+            errs.append(f"{tid}: {flag} must be boolean")
     if tool["pricing_type"] not in PRICING_TYPES:
         errs.append(f"{tid}: pricing_type must be one of {PRICING_TYPES}")
 

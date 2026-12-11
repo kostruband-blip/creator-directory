@@ -10,7 +10,7 @@ Workflow [`search_engines.yml`](https://github.com/kostruband-blip/creator-direc
 | **Яндекс.Вебмастер** | 1 секрет, часть 2 ниже, около 5 минут | включится после секрета |
 | **Bing Webmaster** | 1 кнопка, часть 3 ниже, после Google | вручную, один раз |
 
-Каталоги: TaleNook, WedWonders, ContentFactory Hub, CreatorDirectory (корень репозитория), а также каждый новый каталог, который публикует `publish_catalogs.yml`.
+Каталоги: TaleNook, WedWonders, CreatorDirectory (корень репозитория; ContentFactory Hub переехал в него, его старый адрес только перенаправляет), а также каждый новый каталог, который публикует `publish_catalogs.yml`.
 
 ## Как это работает
 
