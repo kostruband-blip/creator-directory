@@ -239,6 +239,8 @@ def card(p, lang, ui, campaign):
     elif p["status"] == "draft":
         soon = '<span class="soon">%s</span>' % esc(ui["soon"])
         act = '<span class="note">%s</span>' % esc(ui["soon"])
+    elif p.get("request_url"):
+        act = '<a class="btn" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(tagged(p["request_url"], campaign)), esc(ui["request"]))
     else:
         act = '<span class="note">%s</span>' % esc(ui["on_request"])
     return ('<article class="card" style="--c:%s;--t:%s">\n<h3>%s%s</h3>\n<p class="cap">%s</p>\n%s\n<div class="act">%s</div>\n</article>'
