@@ -56,7 +56,7 @@ def text_on(color):
 
 
 def tagged(url, campaign):
-    if not url or "//t.me/" in url:
+    if not url or "//t.me/" in url or "youtube.com/" in url:
         return url
     parts = urllib.parse.urlsplit(url)
     q = urllib.parse.parse_qsl(parts.query)
@@ -84,10 +84,20 @@ CSS = """
 html,body{margin:0;background:#0c0d18;color:#eef0ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.langs{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:5}
+.langs{position:absolute;top:50%;right:14px;transform:translateY(-50%);display:flex;gap:6px;z-index:5}
+.yt{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;min-height:72px;padding:12px 190px;background:linear-gradient(90deg,#1d0c12,#2a0f16 50%,#1d0c12);border-bottom:1px solid #3a1b24}
+.yt-text{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:600}
+.yt-ico{flex:none}
+.yt-actions{display:flex;gap:8px}
+.yt-btn,.yt-sub{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.yt-btn{background:#ff0033;color:#fff}
+.yt-sub{border:1px solid #eef0ff;color:#eef0ff}
+.yt-btn:hover,.yt-sub:hover{filter:brightness(1.12)}
+.screen{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.screen main{flex:1;display:flex;flex-direction:column}
 .langs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border:1px solid #33375c;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:#a8adcf;background:rgba(12,13,24,.55)}
 .langs a[aria-current=page]{background:#eef0ff;color:#0c0d18;border-color:#eef0ff}
-.split{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh}
+.split{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr}
 .half{position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,76px);text-decoration:none;cursor:pointer;transition:filter .2s}
 .half:hover,.half:focus-visible{filter:brightness(1.12)}
 .half:focus-visible{outline:3px solid #eef0ff;outline-offset:-6px}
@@ -107,7 +117,7 @@ a{color:inherit}
 .foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:13px;color:#a8adcf;text-decoration:none}
 .foot a:hover{color:#eef0ff;text-decoration:underline}
 .page{max-width:1100px;margin:0 auto;padding:22px clamp(16px,4vw,40px) 60px}
-.top{display:flex;align-items:center;min-height:44px;padding-right:170px}
+.top{display:flex;align-items:center;min-height:44px}
 .back{display:inline-flex;align-items:center;min-height:44px;color:#a8adcf;text-decoration:none;font-size:15px}
 .back:hover{color:#eef0ff}
 .page h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:22px 0 8px;border-bottom:3px solid var(--accent);display:inline-block;padding-bottom:8px}
@@ -125,23 +135,34 @@ a{color:inherit}
 .also{margin-top:42px}
 .also a{display:inline-flex;align-items:center;min-height:44px;color:#a8adcf;text-decoration:none}
 .also a:hover{color:#eef0ff;text-decoration:underline}
+@media (max-width:1100px){
+ .yt{justify-content:flex-start;padding:12px 190px 12px 20px}
+}
 @media (max-width:900px){
- .half{padding:72px 24px 64px}
+ .half{padding:28px 24px 64px}
  .half p{font-size:15px}
  .points li{font-size:15px}
  .chips{display:none}
 }
+@media (max-width:640px) and (max-height:760px){
+ .half p{display:none}
+}
 @media (max-width:640px){
- .split{grid-template-columns:1fr}
- .half{min-height:50vh;min-height:50svh;padding:22px 20px}
- .kids{padding-top:70px}
+ .yt{display:grid;grid-template-columns:1fr auto;grid-template-areas:"text langs" "act act";gap:10px;padding:10px 14px;min-height:0}
+ .yt-text{grid-area:text;font-size:14px;gap:8px}
+ .yt-actions{grid-area:act}
+ .yt-btn{flex:1}
+ .langs{grid-area:langs;position:static;transform:none}
+ .langs a{min-width:40px;padding:0 9px}
+ .split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .half{padding:18px 20px}
  .tools{border-left:0;border-top:1px solid #2a2d4a;padding-bottom:64px}
  .half h2{margin:12px 0 8px}
  .half p{font-size:15px;margin-bottom:10px}
  .points{margin-bottom:14px}
  .points li{font-size:15px;margin:4px 0}
  .chips{display:none}
- .top{padding-right:0;padding-top:52px}
+ .top{padding-top:4px}
 }
 """
 
@@ -174,6 +195,19 @@ def langs_nav(lang, page, label):
     return '<nav class="langs" aria-label="%s">%s</nav>' % (esc(label), "".join(links))
 
 
+PLAY = ('<svg class="yt-ico" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true">'
+        '<rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>')
+
+
+def yt_bar(c, lang, page, label):
+    y = c["youtube"]
+    return ('<header class="yt">\n<p class="yt-text">%s<span>%s</span></p>\n<div class="yt-actions">'
+            '<a class="yt-btn" href="%s" target="_blank" rel="noopener">%s</a>'
+            '<a class="yt-sub" href="%s" target="_blank" rel="noopener">%s</a></div>\n%s\n</header>' % (
+                PLAY, esc(y["text"][lang]), esc(y["url"]), esc(y["watch"][lang]), esc(y["subscribe_url"]),
+                esc(y["subscribe"][lang]), langs_nav(lang, page, label)))
+
+
 def chips(section, lang):
     names = [p["name"] for g in section["groups"] for p in g["products"]]
     return '<ul class="chips">%s</ul>' % "".join("<li>%s</li>" % esc(n) for n in names)
@@ -189,10 +223,10 @@ def home(c, lang, site, cfg):
             '<ul class="points">%s</ul>\n%s\n<span class="btn">%s</span>\n</div>\n</a>' % (
                 key, rel(lang, lang, key), esc(t["badge"]), esc(t["heading"]), esc(t["text"]),
                 "".join("<li>%s</li>" % esc(p) for p in t["points"]), chips(c["sections"][key], lang), esc(t["button"])))
-    body = ["<body>", langs_nav(lang, "index", ui["lang_label"]), "<main>", '<h1 class="vh">%s</h1>' % esc(h["title"]),
-            '<div class="split">', halves[0], halves[1],
+    body = ["<body>", '<div class="screen">', yt_bar(c, lang, "index", ui["lang_label"]), "<main>",
+            '<h1 class="vh">%s</h1>' % esc(h["title"]), '<div class="split">', halves[0], halves[1],
             '<div class="foot"><a href="%s">%s</a></div>' % (rel(lang, lang, "wedding"), esc(h["wedding_link"])),
-            "</div>", "</main>", metrika(cfg.get("metrika_id")), "</body>", "</html>"]
+            "</div>", "</main>", "</div>", metrika(cfg.get("metrika_id")), "</body>", "</html>"]
     return head(lang, "index", h["title"], h["description"], site, cfg) + "\n" + "\n".join(x for x in body if x) + "\n"
 
 
@@ -214,7 +248,7 @@ def section_page(c, key, lang, site, cfg):
     s, ui = c["sections"][key], c["ui"][lang]
     title = s["title"][lang]
     names = ", ".join(p["name"] for g in s["groups"] for p in g["products"])
-    body = ["<body>", langs_nav(lang, key, ui["lang_label"]), '<main class="page" style="--accent:%s">' % s["accent"],
+    body = ["<body>", yt_bar(c, lang, key, ui["lang_label"]), '<main class="page" style="--accent:%s">' % s["accent"],
             '<div class="top"><a class="back" href="%s">%s</a></div>' % (rel(lang, lang, "index"), esc(ui["back"])),
             "<h1>%s</h1>" % esc(title)]
     for g in s["groups"]:

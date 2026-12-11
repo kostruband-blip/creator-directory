@@ -61,6 +61,7 @@ def main():
     cfg = B.load("site.json")
     products = [p for s in c["sections"].values() for g in s["groups"] for p in g["products"]]
     allowed = {B.tagged(p["url"], k) for k, s in c["sections"].items() for g in s["groups"] for p in g["products"] if p["url"]}
+    allowed |= {c["youtube"]["url"], c["youtube"]["subscribe_url"]}
     for rel_path in PAGES:
         path = os.path.join(HERE, rel_path)
         check(os.path.isfile(path), "page exists: " + rel_path)
@@ -80,6 +81,8 @@ def main():
                 target = os.path.normpath(os.path.join(os.path.dirname(path), href))
                 check(os.path.isfile(target), "relative link resolves: %s -> %s" % (rel_path, href))
         raw = open(path, encoding="utf-8").read()
+        check(raw.count('href="https://www.youtube.com/@rem-tex"') == 1 and "sub_confirmation=1" in raw
+              and raw.index('class="yt"') < raw.index("<main"), "YouTube bar first on every page: " + rel_path)
         check(("mc.yandex" in raw) == bool(cfg.get("metrika_id")), "Metrika only with metrika_id: " + rel_path)
     home_ru = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
     for phrase in ("Квесты, сказки на ночь и истории с заданиями. Открываются в браузере — ставить ничего не нужно.",
@@ -100,6 +103,9 @@ def main():
                   + open(os.path.join(HERE, "en/tools.html"), encoding="utf-8").read()
                   + open(os.path.join(HERE, "en/wedding.html"), encoding="utf-8").read(), "product link present: " + p["name"])
     check("utm_source=landing&amp;utm_medium=referral&amp;utm_campaign=kids" in kids_ru, "kids links carry utm tags")
+    check("Полные версии видео — на YouTube" in home_ru and "Смотреть на YouTube" in home_ru and "Подписаться" in home_ru,
+          "YouTube bar texts (ru)")
+    check("utm_" not in home_ru.split('class="yt"')[1].split("</header>")[0], "YouTube links without utm tags")
     check(B.text_on("#f59e0b") == "#0c0d18" and B.text_on("#2f3b6e") == "#ffffff", "button text contrast")
     snippet = B.metrika("123")
     check("k.src=r" in snippet and "https://mc.yandex.ru/metrika/tag.js" in snippet and "webvisor:false" in snippet
