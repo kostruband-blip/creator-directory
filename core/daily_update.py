@@ -118,7 +118,7 @@ def publish_checks(cat, repo=REPO):
     for cwd, cmd in c["checks"] + COMMON_CHECKS:
         code, out = sh(cmd, cwd, repo)
         if code:
-            problems.append("%s failed: %s" % (" ".join(os.path.basename(x) for x in cmd[1:]), out.strip()[-500:]))
+            problems.append("%s failed: %s" % (" ".join(os.path.basename(x) for x in cmd[1:]), failure(out)))
     before = changed_files(repo)
     for cwd, cmd in c["checks"]:  # a second build must not change anything (the committed pages are final)
         if "build_site.py" in cmd:
@@ -126,6 +126,15 @@ def publish_checks(cat, repo=REPO):
     if changed_files(repo) != before:
         problems.append("a second build changed the pages again")
     return problems
+
+
+def failure(out):
+    """The useful part of a failed check: the last error line (a traceback's message) rather than the stack."""
+    lines = [l.strip() for l in out.strip().splitlines() if l.strip()]
+    for l in reversed(lines):
+        if "Error" in l or l.startswith(("FAIL", "ERROR")):
+            return l[:280]
+    return (lines[-1] if lines else "no output")[:280]
 
 
 def report(cat, added, problems, warnings, dry_run, today):
