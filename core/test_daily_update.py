@@ -158,7 +158,10 @@ def test_run_end_to_end():
         ok(added and probs and D.changed_files(root) == [], "invalid entry: nothing left to publish %s" % probs)
         D.CATALOGS["classes"]["cmd"] = [D.PY, "-c", FAKE_ADD, "coding"]
         added, probs, warns = D.run("classes", 5, "2026-12-13", dry_run=True, repo=root)
+        ok([x["id"] for x in added] == ["fake-school"] and probs == [], "dry run goes the whole way %s" % probs)
         ok(D.changed_files(root) == [], "dry run leaves nothing")
+        t = D.report("classes", added, probs, warns, True, "2026-12-13")
+        ok("Пробный запуск" in t and "Fake School" in t and "убрать" not in t, "dry-run report lists the entries")
     finally:
         D.CATALOGS["classes"]["cmd"] = saved
         shutil.rmtree(root)

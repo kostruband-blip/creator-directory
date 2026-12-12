@@ -23,6 +23,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -131,13 +132,15 @@ def report(cat, added, problems, warnings, dry_run, today):
     c = CATALOGS[cat]
     lines = ["<b>Ежедневное пополнение — %s</b> (%s)" % (esc(c["brand"]), today)]
     if dry_run:
-        lines.append("Пробный запуск: ничего не сохранено и не опубликовано. Найденные кандидаты — в журнале запуска.")
-    elif added and not problems:
-        lines.append("Готово: добавлено %d, на сайте через 2–5 минут." % len(added))
+        lines.append("Пробный запуск: ничего не сохранено и не опубликовано. Вот что было бы добавлено:")
+    if added and not problems:
+        if not dry_run:
+            lines.append("Готово: добавлено %d, на сайте через 2–5 минут." % len(added))
         for x in added:
             page = c["site"] + c["page"].format(id=x["id"])
             lines.append("• <b>%s</b> — %s\n  на сайте: %s" % (esc(x.get("name_en") or x["name"]), esc(x.get("url") or "-"), page))
-        lines.append("Если какая-то карточка не нравится — напишите, какую убрать.")
+        if not dry_run:
+            lines.append("Если какая-то карточка не нравится — напишите, какую убрать.")
     elif added and problems:
         lines.append("Найдено %d, но проверка перед публикацией не прошла — ничего не опубликовано:" % len(added))
         lines += ["  – %s" % esc(p[:300]) for p in problems[:5]]
@@ -157,7 +160,8 @@ def run(cat, count, today, dry_run=False, repo=REPO):
     """-> (added items, problems, warnings). Leaves the changes in the working tree only when they may go live."""
     c = CATALOGS[cat]
     before = {x["id"] for x in items(cat, repo)}
-    cmd = [x.replace("{count}", str(count)).replace("{today}", today) for x in c["cmd"]] + (["--dry-run"] if dry_run else [])
+    # a dry run goes the whole way (entries written, publishing checks) and is thrown away at the end
+    cmd = [x.replace("{count}", str(count)).replace("{today}", today) for x in c["cmd"]]
     log("$ " + " ".join(cmd))
     code, out = sh(cmd, ".", repo)
     log(out[-6000:])
@@ -165,11 +169,11 @@ def run(cat, count, today, dry_run=False, repo=REPO):
     if code:
         warnings.append("the update script stopped with code %d" % code)
     added = [x for x in items(cat, repo) if x["id"] not in before]
-    if dry_run or not added:
+    if not added:
         discard(cat, repo)
         return added, [], warnings
     problems = publish_checks(cat, repo)
-    if problems:
+    if problems or dry_run:
         discard(cat, repo)
     return added, problems, warnings
 
@@ -225,11 +229,14 @@ def main(argv):
         with open(gout, "a", encoding="utf-8") as f:
             f.write("catalog=%s\nbrand=%s\nadded=%d\nready=%d\nnames=%s\n" % (
                 cat, CATALOGS[cat]["brand"], len(added), int(ready), names.replace("\n", " ")))
+    plain = re.sub(r"<[^>]+>", "", text).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
     summ = os.environ.get("GITHUB_STEP_SUMMARY")
     if summ:
-        import re
         with open(summ, "a", encoding="utf-8") as f:
-            f.write(re.sub(r"<[^>]+>", "", text).replace("\n", "  \n") + "\n")
+            f.write(plain.replace("\n", "  \n") + "\n")
+    if os.environ.get("GITHUB_ACTIONS"):  # annotations can be read through the API (logs not always)
+        enc = plain[:3500].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+        print("::notice title=Daily update %s::%s" % (cat, enc))
     return 1 if problems else 0
 
 
