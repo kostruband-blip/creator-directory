@@ -5,7 +5,8 @@ name: Auto-expand directory
 # and a pull request waits for review. Merging it publishes the tools (Vercel deploy, IndexNow ping on push);
 # outreach cards for them are prepared by "Outreach to tool makers" on Thursday.
 # The other catalogs are updated by "Catalog update (weekly)" (replenish.yml).
-# Timetable: cron-job.org starts this workflow (GitHub's own schedule skipped or delayed runs). See docs/cron-job.md.
+# Since Dec 2026 this workflow is manual only (pull request for review): the daily automatic update of
+# CreatorDirectory runs in "Daily catalog update" (daily_update.yml), published when every check passes.
 on:
   workflow_dispatch:
     inputs:

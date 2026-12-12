@@ -1,0 +1,138 @@
+name: Daily catalog update
+
+# Every day one catalog gets 5-8 new entries, in turn (core/daily_update.py):
+#   CreatorDirectory -> TaleNook tales -> TaleNook online classes -> CreatorDirectory ...
+# WedWonders is not in the rotation.
+# Gemini (core/gemini.py ring) suggests entries, every link is opened (name on the page, no redirect to another
+# site, no duplicates, no RU / BY, no .ru / .by / .su), then the publishing checks run: catalog validator, build,
+# build tests, the old addresses of the merged catalogs, only the catalog's own files changed, no page lost
+# (and url_guard after the commit). Only when everything passes is the update committed to main and deployed
+# (this job starts "Deploy changed sites to Vercel": bot pushes start no workflows); IndexNow is pinged after it. A Telegram report lists what
+# was added with links to the new pages - any entry can be removed on request.
+# Nothing passes -> nothing is published, the report says why.
+#
+# Timetable: cron-job.org starts this workflow once a day (GitHub's own schedule skipped or delayed runs).
+# See docs/cron-job.md. Manual run: Actions -> Daily catalog update -> Run workflow.
+# Secrets: GEMINI_API_KEY (+ optional _2, _3), TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID for the report.
+on:
+  workflow_dispatch:
+    inputs:
+      scheduled:
+        description: 'Started by cron-job.org on the timetable (docs/cron-job.md)'
+        type: boolean
+        default: false
+      catalog:
+        description: 'Catalog (auto = today''s turn)'
+        type: choice
+        default: auto
+        options: [auto, creators, tales, classes]
+      count:
+        description: 'New entries (empty = 5-6 from core/daily_update.py, max 20)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Only show what would be added: nothing is saved or published'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write      # start "Deploy changed sites to Vercel" right after the push
+
+concurrency:
+  group: catalog-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Gemini ring state (model list, pauses)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/gemini-ring.json
+          key: gemini-ring-${{ github.run_id }}
+          restore-keys: gemini-ring-
+
+      - name: Find, check and add new entries
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
+          CATALOG: ${{ github.event.inputs.catalog }}
+          COUNT: ${{ github.event.inputs.count }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=""
+          [ "$DRY_RUN" = "true" ] && ARGS="--dry-run"
+          python core/daily_update.py run --catalog "${CATALOG:-auto}" --count "$COUNT" --report "$RUNNER_TEMP/report.txt" $ARGS \
+            || echo "::warning::The publishing checks did not pass: nothing is published (see the report)."
+
+      - name: Publish to main
+        id: pub
+        if: steps.gen.outputs.ready == '1'
+        env:
+          BRAND: ${{ steps.gen.outputs.brand }}
+          ADDED: ${{ steps.gen.outputs.added }}
+          NAMES: ${{ steps.gen.outputs.names }}
+        run: |
+          PRE=$(git rev-parse HEAD)
+          echo "pre=$PRE" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Daily update: $BRAND +$ADDED" -m "$NAMES"
+          python .github/scripts/url_guard.py "$PRE"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "main moved on, rebasing (attempt $i)"
+            git pull -q --rebase origin main || { git rebase --abort; break; }
+          done
+          echo "::error::Could not push to main"
+          exit 1
+
+      - name: Deploy now
+        if: steps.pub.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run vercel_deploy.yml --ref main \
+            || echo "::warning::Deploy not started, the 2-hour deploy job will publish it."
+
+      - name: Telegram report
+        if: always() && github.event.inputs.dry_run != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          READY: ${{ steps.gen.outputs.ready }}
+          PUSHED: ${{ steps.pub.outputs.pushed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          F="$RUNNER_TEMP/report.txt"
+          [ -f "$F" ] || echo "<b>Ежедневное пополнение</b>: запуск остановился до отчёта." > "$F"
+          if [ "$READY" = "1" ] && [ "$PUSHED" != "1" ]; then
+            printf '\n⚠ Карточки прошли проверки, но публикация не удалась — на сайт ничего не попало.' >> "$F"
+          fi
+          printf '\nПодробности: %s' "$RUN_URL" >> "$F"
+          python core/daily_update.py notify --file "$F"
+
+      - name: Tell search engines (IndexNow) after the deploy
+        if: steps.pub.outputs.pushed == '1'
+        continue-on-error: true
+        env:
+          PRE: ${{ steps.pub.outputs.pre }}
+        run: |
+          sleep 300   # the deploy takes 1-3 minutes; IndexNow must not come before the pages are live
+          python .github/scripts/search_engines.py indexnow --since "$PRE"

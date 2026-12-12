@@ -32,7 +32,8 @@
 | `outreach.py`, `outreach.json` | Полуавтоматический аутрич авторам сервисов: контакты + готовое сообщение вам в Telegram, проверка бейджей; журнал |
 | `.github/workflows/outreach.yml` | По четвергам: сообщения для следующих 5 сервисов + проверка бейджей; можно запустить вручную |
 | `auto_update_directory.py` | Автопополнение через Gemini |
-| `.github/workflows/auto_update.yml` | Запуск по понедельникам и вручную |
+| `.github/workflows/auto_update.yml` | Ручной запуск с PR на проверку |
+| `core/daily_update.py` + `.github/workflows/daily_update.yml` | Ежедневное пополнение по кругу (CreatorDirectory → сказки TaleNook → онлайн-занятия TaleNook), публикация сразу после всех проверок, отчёт в Telegram — [docs/catalog-update.md](docs/catalog-update.md) |
 | `.github/workflows/validate.yml` | Проверка `tools.json` в PR |
 | `vercel.json` | Rewrites `/ru` и `/uk`, кэш, заголовки безопасности |
 

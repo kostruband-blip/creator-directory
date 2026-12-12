@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Weekly replenishment of the live catalogs: +5-10 checked entries per catalog, as a pull request.
+"""Replenishment of the live catalogs: +5-10 checked entries per catalog.
+
+Daily (core/daily_update.py, workflow daily_update.yml): talenook / classes take turns with CreatorDirectory and are
+published right away when every check passes. By hand (replenish.yml): a pull request, as below.
 
 The same pipeline as the catalog factory (core/factory.py):
   Gemini ring (core/gemini.py) suggests entries -> every link is opened (it answers, is HTML, is not parked,
   mentions the name, is the entry's own site) -> the catalog's own validator runs (rejected entries are dropped)
-  -> the site is rebuilt -> .github/workflows/replenish.yml opens a pull request. Nothing is published before
-  a person merges it.
+  -> the site is rebuilt -> .github/workflows/replenish.yml opens a pull request (manual runs) or core/daily_update.py
+  runs the publishing checks and the daily workflow commits to main (daily runs).
 
 Every catalog has its own data format, so each one has an adapter below:
   wedwonders  wedding-directory/vendors.json   country targeting (core/replenish.json: countries, always, per_week)
   talenook    kids-directory/tales.json
-The CreatorDirectory root catalog (tools.json) keeps its own script: auto_update_directory.py (Mondays). ContentFactory
+  classes     kids-directory/classes.json   TaleNook online classes (ex-KiddoLearn): online schools / platforms for kids
+The CreatorDirectory root catalog (tools.json) keeps its own script: auto_update_directory.py (daily rotation). ContentFactory
 Hub moved into it in December 2026, so its weekly entries come from there too (all twelve categories).
 
     python3 core/replenish.py wedwonders                      # count from core/replenish.json
@@ -522,7 +526,85 @@ Return JSON only: a list of objects with keys:
         return dict({"id": iid}, **{k: it[k] for k in self.val.REQUIRED[1:]})
 
 
-ADAPTERS = {"wedwonders": Wedding, "talenook": Tales}
+# online schools founded in Russia / Belarus (or their rebrands): never listed, whatever Gemini says
+RU_SCHOOLS = ("logika", "algorithmics", "алгоритмика", "skyeng", "skysmart", "uchi.ru", "uchiru", "foxford", "фоксфорд",
+              "kodland", "яндекс", "yandex", "сириус", "sirius", "maximum education", "умскул", "umschool")
+KID_WORDS = ("kid", "child", "teen", "student", "pupil", "school", "дет", "ребен", "ребён", "школ", "діт", "дитин",
+             "учн", "учен", "kinder", "dzieci", "niños", "crianç")
+
+
+class Classes(Adapter):
+    """TaleNook online classes: kids-directory/classes.json (validated by validate_tales.validate_classes)."""
+    folder, data_file, list_key, validator = "kids-directory", "classes.json", "classes", "validate_tales"
+    blocked_hosts = SOCIAL + SHOPS + CHANNELS
+
+    def weak_subjects(self):
+        have = {s: 0 for s in self.val.SUBJECTS}
+        for x in self.items:
+            have[x["subject"]] = have.get(x["subject"], 0) + 1
+        return sorted(have, key=lambda k: (have[k], self.val.SUBJECTS.index(k)))
+
+    def prompt(self, n, names, hosts, ctx):
+        v = self.val
+        return """List %d real, currently working online schools, online classes or learning platforms for children and
+teenagers, for the "Online classes" section of TaleNook, a catalog for parents who read English, Russian and Ukrainian.
+Subjects (use the id): %s. Most needed subjects now, in this order: %s.
+%s
+Rules: real schools / platforms only, each with its own official website (https). Not marketplaces of single tutors
+pages, not social network pages, not YouTube channels, never invented names or sites. Nothing founded in Russia or
+Belarus and no rebrands of such companies (for example Algorithmics / Logika, Skyeng, Skysmart, Uchi.ru, Foxford,
+Kodland), no .ru / .by sites. Every site is opened and checked: it must exist and show the school's name.
+Do NOT include (already listed): %s
+Do NOT use these websites: %s
+
+Return JSON only: a list of objects with keys:
+"name": the brand in Latin letters (transliterate it if the site writes it in Cyrillic),
+"name_local": the brand exactly as written on the website (may be Cyrillic), or "",
+"subject": one id from %s,
+"learning_lang": "ukrainian" (lessons in Ukrainian), "english-lang" (lessons in English) or "bilingual",
+"url": official website, https,
+"desc_en": 80-300 characters, factual: what children learn, for which ages, format (live lessons, self-paced, app), what is
+free or paid; no hype,
+"desc_ru": the same in natural Russian, "desc_uk": the same in natural Ukrainian (not Russian)""" % (
+            n, ", ".join(v.SUBJECTS), ", ".join(self.weak_subjects()), self.c.get("focus", ""),
+            "; ".join(names[-200:]) or "nothing yet", ", ".join(hosts[-250:]) or "none", v.SUBJECTS)
+
+    def clean(self, raw, ctx):
+        v = self.val
+        if not isinstance(raw, dict):
+            return None, "not an object"
+        name, url = txt(raw.get("name"), 80), clean_url(raw.get("url"))
+        if not name or not url or CYR.search(name):
+            return None, "no https link or Latin name"
+        local = txt(raw.get("name_local"), 80)
+        if any(w in fold(name + " " + local + " " + url) for w in RU_SCHOOLS):
+            return None, "founded in Russia / Belarus (never listed)"
+        subject, ll = txt(raw.get("subject"), 20), txt(raw.get("learning_lang"), 20)
+        if subject not in v.SUBJECTS or ll not in v.LEARN_LANGS:
+            return None, "unknown subject / learning_lang"
+        d = {l: txt(raw.get("desc_" + l), 460) for l in ("en", "ru", "uk")}
+        if CYR.search(d["en"]) or not all(len(x) >= 40 for x in d.values()) or not lang_ok(d["ru"], d["uk"]):
+            return None, "descriptions missing, too short or not translated"
+        return {"name": name, "_local": local if local != name else "", "url": url, "subject": subject,
+                "learning_lang": ll, "desc_en": d["en"], "desc_ru": d["ru"], "desc_uk": d["uk"], "added_at": self.today}, ""
+
+    def local_name(self, item):
+        return item.get("_local", "")
+
+    def after_check(self, item, body):
+        low = fold(body[:400000])
+        if not any(w in low for w in KID_WORDS):
+            return "the page does not mention children, students or school"
+        return ""
+
+    def validate(self, path):
+        return self.val.validate_classes(path)
+
+    def finish(self, it, iid):
+        return dict({"id": iid}, **{k: it[k] for k in self.val.CLASS_REQUIRED[1:]})
+
+
+ADAPTERS = {"wedwonders": Wedding, "talenook": Tales, "classes": Classes}
 
 
 def make(name, today, countries="", cfg=None, repo=REPO):

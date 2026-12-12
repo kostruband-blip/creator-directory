@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Daily catalog update with automatic publishing (workflow .github/workflows/daily_update.yml).
+
+One catalog per day, in turn (Kyiv date):
+  creators  CreatorDirectory (root tools.json)        auto_update_directory.py
+  tales     TaleNook tales (kids-directory/tales.json)  core/replenish.py talenook
+  classes   TaleNook online classes (classes.json)    core/replenish.py classes
+WedWonders is not in the rotation (the owner keeps it as it is; core/replenish.py wedwonders still works by hand).
+
+    python3 core/daily_update.py run [--catalog auto|creators|tales|classes] [--count N] [--today YYYY-MM-DD] [--dry-run]
+    python3 core/daily_update.py notify --file report.txt     # send a text file to Telegram (TELEGRAM_* secrets)
+
+"run" finds and adds the entries (every link opened, name on the page, duplicates, RU / BY and .ru / .by / .su
+rejected - the same checks as the weekly pull requests), then runs the publishing checks below. Only when every check
+passes does it print ready=1 (GITHUB_OUTPUT); the workflow then commits to main and deploys. When a check fails, the
+changes are thrown away (git checkout / clean of the catalog files) and the report says why - nothing is published.
+
+Publishing checks: the catalog validator, a second build gives the same pages, only the catalog's own files changed,
+no published page disappears (and url_guard after the commit), the old addresses of the merged catalogs still land on real pages, the
+core build tests of that catalog.
+"""
+import argparse
+import datetime
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+ROTATION = ["creators", "tales", "classes"]
+KYIV = datetime.timezone(datetime.timedelta(hours=2))  # the date only decides the turn; DST does not matter at 10:00
+
+CATALOGS = {
+    "creators": {
+        "brand": "CreatorDirectory", "site": "https://creator-directory-chi.vercel.app",
+        "data": "tools.json", "key": "tools", "page": "/tools/{id}/", "count": 6,
+        "cmd": [PY, "auto_update_directory.py", "--count", "{count}", "--category", "any", "--no-notify", "--no-outreach"],
+        # files the update may touch (everything else changing = something is wrong)
+        "paths": ("tools.json", "index.html", "sitemap.xml", "robots.txt", "tools/", "best/", "stacks/",
+                  "youtube-monetization-rules/", "assets/app.js", "ads.txt"),
+        "checks": [(".", [PY, "validate_tools.py"]), (".", [PY, "build_site.py"]), (".", [PY, "core/test_root_site.py"])],
+    },
+    "tales": {
+        "brand": "TaleNook (сказки)", "site": "https://talenook.vercel.app",
+        "data": "kids-directory/tales.json", "key": "tales", "page": "/t/{id}/", "count": 5,
+        "cmd": [PY, "core/replenish.py", "talenook", "--count", "{count}", "--today", "{today}"],
+        "paths": ("kids-directory/",),
+        "checks": [("kids-directory", [PY, "validate_tales.py"]), ("kids-directory", [PY, "build_site.py"]),
+                   (".", [PY, "core/test_core.py"])],
+    },
+    "classes": {
+        "brand": "TaleNook (онлайн-занятия)", "site": "https://talenook.vercel.app",
+        "data": "kids-directory/classes.json", "key": "classes", "page": "/classes/{id}/", "count": 5,
+        "cmd": [PY, "core/replenish.py", "classes", "--count", "{count}", "--today", "{today}"],
+        "paths": ("kids-directory/",),
+        "checks": [("kids-directory", [PY, "validate_tales.py"]), ("kids-directory", [PY, "build_site.py"]),
+                   (".", [PY, "core/test_core.py"])],
+    },
+}
+# url_guard compares commits: the workflow runs it again after the local commit, before the push
+COMMON_CHECKS = [(".", [PY, "core/test_moved_sites.py"])]
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def pick(today, override=""):
+    """Today's catalog: the override, or the rotation by the Kyiv date (every catalog every third day)."""
+    if override and override != "auto":
+        if override not in CATALOGS:
+            raise SystemExit("unknown catalog %s (known: %s)" % (override, ", ".join(CATALOGS)))
+        return override
+    return ROTATION[datetime.date.fromisoformat(today).toordinal() % len(ROTATION)]
+
+
+def items(cat, repo=REPO):
+    with open(os.path.join(repo, CATALOGS[cat]["data"]), encoding="utf-8") as f:
+        return json.load(f)[CATALOGS[cat]["key"]]
+
+
+def sh(cmd, cwd, repo=REPO):
+    env = {k: v for k, v in os.environ.items() if k != "GITHUB_OUTPUT"}  # the outputs of this run are ours
+    r = subprocess.run(cmd, cwd=os.path.join(repo, cwd), capture_output=True, text=True, env=env)
+    return r.returncode, (r.stdout + r.stderr)
+
+
+def changed_files(repo=REPO):
+    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=repo, capture_output=True,
+                         text=True, check=True).stdout
+    return [line[3:].split(" -> ")[-1].strip('"') for line in out.splitlines() if line.strip()]
+
+
+def discard(cat, repo=REPO):
+    """Throw the update away: the catalog's files back to the last commit, new files removed."""
+    paths = [p.rstrip("/") for p in CATALOGS[cat]["paths"]]
+    subprocess.run(["git", "checkout", "--"] + [p for p in paths if os.path.exists(os.path.join(repo, p)) or
+                                                 subprocess.run(["git", "ls-files", "--error-unmatch", p], cwd=repo,
+                                                                capture_output=True).returncode == 0],
+                   cwd=repo, capture_output=True)
+    subprocess.run(["git", "clean", "-fdq", "--"] + paths, cwd=repo, capture_output=True)
+
+
+def publish_checks(cat, repo=REPO):
+    """[] when the update may go live, else the problems (the first lines of each failing check)."""
+    c = CATALOGS[cat]
+    problems = []
+    stray = [f for f in changed_files(repo) if not f.startswith(c["paths"]) and "__pycache__" not in f]
+    if stray:
+        problems.append("changed files outside the catalog: %s" % ", ".join(stray[:8]))
+    gone = subprocess.run(["git", "diff", "--name-only", "--no-renames", "--diff-filter=D", "HEAD"], cwd=repo,
+                          capture_output=True, text=True).stdout.split()
+    if gone:  # adding entries never removes a published page
+        problems.append("published pages would disappear: %s" % ", ".join(gone[:8]))
+    for cwd, cmd in c["checks"] + COMMON_CHECKS:
+        code, out = sh(cmd, cwd, repo)
+        if code:
+            problems.append("%s failed: %s" % (" ".join(os.path.basename(x) for x in cmd[1:]), out.strip()[-500:]))
+    before = changed_files(repo)
+    for cwd, cmd in c["checks"]:  # a second build must not change anything (the committed pages are final)
+        if "build_site.py" in cmd:
+            sh(cmd, cwd, repo)
+    if changed_files(repo) != before:
+        problems.append("a second build changed the pages again")
+    return problems
+
+
+def report(cat, added, problems, warnings, dry_run, today):
+    c = CATALOGS[cat]
+    lines = ["<b>Ежедневное пополнение — %s</b> (%s)" % (esc(c["brand"]), today)]
+    if dry_run:
+        lines.append("Пробный запуск: ничего не сохранено и не опубликовано. Найденные кандидаты — в журнале запуска.")
+    elif added and not problems:
+        lines.append("Готово: добавлено %d, на сайте через 2–5 минут." % len(added))
+        for x in added:
+            page = c["site"] + c["page"].format(id=x["id"])
+            lines.append("• <b>%s</b> — %s\n  на сайте: %s" % (esc(x.get("name_en") or x["name"]), esc(x.get("url") or "-"), page))
+        lines.append("Если какая-то карточка не нравится — напишите, какую убрать.")
+    elif added and problems:
+        lines.append("Найдено %d, но проверка перед публикацией не прошла — ничего не опубликовано:" % len(added))
+        lines += ["  – %s" % esc(p[:300]) for p in problems[:5]]
+    else:
+        lines.append("Новых проверенных карточек сегодня нет (кандидаты не прошли проверку ссылок или Gemini на паузе).")
+    for w in warnings[:3]:
+        lines.append("⚠ %s" % esc(str(w)[:300]))
+    lines.append("Следующий каталог по кругу — завтра.")
+    return "\n".join(lines)
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def run(cat, count, today, dry_run=False, repo=REPO):
+    """-> (added items, problems, warnings). Leaves the changes in the working tree only when they may go live."""
+    c = CATALOGS[cat]
+    before = {x["id"] for x in items(cat, repo)}
+    cmd = [x.replace("{count}", str(count)).replace("{today}", today) for x in c["cmd"]] + (["--dry-run"] if dry_run else [])
+    log("$ " + " ".join(cmd))
+    code, out = sh(cmd, ".", repo)
+    log(out[-6000:])
+    warnings = [l.strip("- ").strip() for l in out.splitlines() if "stopped:" in l or "paused" in l.lower()][:3]
+    if code:
+        warnings.append("the update script stopped with code %d" % code)
+    added = [x for x in items(cat, repo) if x["id"] not in before]
+    if dry_run or not added:
+        discard(cat, repo)
+        return added, [], warnings
+    problems = publish_checks(cat, repo)
+    if problems:
+        discard(cat, repo)
+    return added, problems, warnings
+
+
+def notify(text):
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        log("telegram: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set, report skipped")
+        return False
+    body = json.dumps({"chat_id": chat, "text": text[:4000], "parse_mode": "HTML", "disable_web_page_preview": True}).encode()
+    req = urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % token, data=body,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            log("telegram: report sent (%d)" % r.status)
+            return True
+    except Exception as e:  # noqa: BLE001 - the report must never fail the update
+        log("telegram: failed (%s)" % e)
+        return False
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--catalog", default="auto")
+    r.add_argument("--count", default="")
+    r.add_argument("--today", default="")
+    r.add_argument("--dry-run", action="store_true")
+    r.add_argument("--report", default="")
+    n = sub.add_parser("notify")
+    n.add_argument("--file", required=True)
+    a = ap.parse_args(argv)
+    if a.cmd == "notify":
+        with open(a.file, encoding="utf-8") as f:
+            notify(f.read())
+        return 0
+    today = a.today or datetime.datetime.now(KYIV).date().isoformat()
+    cat = pick(today, a.catalog)
+    count = int(a.count) if str(a.count).isdigit() and int(a.count) > 0 else CATALOGS[cat]["count"]
+    count = min(count, 20)
+    log("Daily update %s: %s, %d new entries wanted%s" % (today, cat, count, " (dry run)" if a.dry_run else ""))
+    added, problems, warnings = run(cat, count, today, a.dry_run)
+    text = report(cat, added, problems, warnings, a.dry_run, today)
+    log("\n" + text)
+    if a.report:
+        with open(a.report, "w", encoding="utf-8") as f:
+            f.write(text)
+    ready = bool(added) and not problems and not a.dry_run
+    names = ", ".join((x.get("name_en") or x["name"]) for x in added)[:200]
+    gout = os.environ.get("GITHUB_OUTPUT")
+    if gout:
+        with open(gout, "a", encoding="utf-8") as f:
+            f.write("catalog=%s\nbrand=%s\nadded=%d\nready=%d\nnames=%s\n" % (
+                cat, CATALOGS[cat]["brand"], len(added), int(ready), names.replace("\n", " ")))
+    summ = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summ:
+        import re
+        with open(summ, "a", encoding="utf-8") as f:
+            f.write(re.sub(r"<[^>]+>", "", text).replace("\n", "  \n") + "\n")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

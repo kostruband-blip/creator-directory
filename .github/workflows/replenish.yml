@@ -1,5 +1,9 @@
 name: Catalog update (weekly)
 
+# Manual replenishment with a pull request for review. The DAILY automatic update (published right away when every
+# check passes) is "Daily catalog update" (daily_update.yml, core/daily_update.py); this workflow is no longer on
+# the cron-job.org timetable and stays for big manual runs (e.g. WedWonders, which is not in the daily rotation).
+#
 # Weekly replenishment of the live catalogs (core/replenish.py): Gemini (core/gemini.py ring) suggests 5-10 new
 # entries per catalog, every link is opened and checked, the catalog's own validator runs, the site is rebuilt and
 # a pull request waits for review. Nothing is published until a person merges it.
@@ -21,7 +25,7 @@ on:
         description: 'Catalog'
         type: choice
         default: all
-        options: [all, wedwonders, talenook]
+        options: [all, wedwonders, talenook, classes]
       count:
         description: 'New entries per catalog (empty = core/replenish.json: 6-8)'
         required: false
@@ -54,8 +58,8 @@ jobs:
           CATALOG: ${{ github.event.inputs.catalog }}
         run: |
           case "$CATALOG" in
-            wedwonders|talenook) echo "list=[\"$CATALOG\"]" >> "$GITHUB_OUTPUT" ;;
-            *) echo 'list=["wedwonders","talenook"]' >> "$GITHUB_OUTPUT" ;;
+            wedwonders|talenook|classes) echo "list=[\"$CATALOG\"]" >> "$GITHUB_OUTPUT" ;;
+            *) echo 'list=["wedwonders","talenook","classes"]' >> "$GITHUB_OUTPUT" ;;
           esac
 
   update:
