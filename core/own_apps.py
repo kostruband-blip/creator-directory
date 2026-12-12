@@ -3,7 +3,7 @@
 
 The Skazki repository (public) builds kids' apps in apps/<slug>/ (app.json: titles, tagline, age, content;
 site.json: site_url, metrika_id). An app counts as published when its site.json has a Metrika counter (written by
-the "Publish approved app" step) AND its site answers 200 with the app's title on the page. Every published app that
+the "Publish approved app" step) AND its site answers 200 with the app's title and that counter in the HTML. Every published app that
 TaleNook does not list yet gets a card (featured, plan "top", like the other own products). The description is
 built only from the app's own data (no Gemini, nothing invented).
 
@@ -138,8 +138,10 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def live(url, titles):
-    """(ok, why): the site answers 200 itself (no redirect, no Vercel error) and shows one of the titles."""
+def live(url, titles, metrika_id=""):
+    """(ok, why): the site answers 200 itself (no redirect, no Vercel error), shows one of the titles and carries
+    the app's own Metrika counter (rendered into the HTML by appkit/metrika.tsx). The counter proves the site is
+    ours: a *.vercel.app name from site.json can belong to somebody else (safekids-app.vercel.app does)."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ru,uk;q=0.9,en;q=0.8"})
     try:
         with urllib.request.build_opener(_NoRedirect).open(req, timeout=25) as r:
@@ -151,6 +153,8 @@ def live(url, titles):
     except Exception as e:  # noqa: BLE001 - any network problem = not live yet
         return False, "not reachable (%s)" % str(e)[:80]
     low = body.lower()
+    if metrika_id and not re.search(r"ym\(\s*%s\s*," % re.escape(str(metrika_id)), body):
+        return False, "the page has no Metrika counter %s (not our site or not deployed yet)" % metrika_id
     if not any(t and t.lower() in low for t in titles):
         return False, "the page does not show the app title"
     return True, ""
@@ -173,7 +177,8 @@ def sync(skazki, today, repo=REPO, opener=live, dry_run=False):
             if c["id"] in ids:
                 rep["skipped"].append("%s: the id is taken" % slug)
                 continue
-        ok, why = opener(c["url"], [v for v in (app.get("title") or {}).values() if isinstance(v, str)])
+        ok, why = opener(c["url"], [v for v in (app.get("title") or {}).values() if isinstance(v, str)],
+                         str(site.get("metrika_id")).strip())
         if not ok:
             rep["skipped"].append("%s: %s — %s" % (c["name"], c["url"], why))
             continue

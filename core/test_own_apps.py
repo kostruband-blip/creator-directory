@@ -61,7 +61,8 @@ def test_sync():
     root = clone()
     seen = []
 
-    def fake_live(url, titles):
+    def fake_live(url, titles, metrika):
+        ok(metrika in ("123", "456", "789"), "the counter id is checked on the page")
         seen.append(url)
         return ("offline" not in url, "HTTP 404")
     try:
@@ -88,17 +89,48 @@ def test_sync():
     print("OK sync: only published + live apps, own frame on top, id clash renamed, no doubles, report")
 
 
+def test_live_counter():
+    import io
+
+    class Resp(io.BytesIO):
+        headers = {}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    page = "<html><title>Кто это?</title><script>ym(123,'init',{})</script></html>"
+    orig = O.urllib.request.build_opener
+
+    class Op:
+        def __init__(self, body):
+            self.body = body
+
+        def open(self, req, timeout=0):
+            return Resp(self.body.encode())
+    try:
+        O.urllib.request.build_opener = lambda *a: Op(page)
+        ok(O.live("https://x.vercel.app/", ["Кто это?"], "123") == (True, ""), "our page with our counter")
+        ok(not O.live("https://x.vercel.app/", ["Кто это?"], "999")[0], "another counter = not our site")
+        O.urllib.request.build_opener = lambda *a: Op("<html>SafeKids Social</html>")
+        ok(not O.live("https://safekids-app.vercel.app/", ["SafeKids"], "123")[0], "a stranger's site with the same name")
+    finally:
+        O.urllib.request.build_opener = orig
+    print("OK live: the Metrika counter on the page proves the site is ours")
+
+
 def test_dry_run_and_bad():
     bad = app("broken")
     bad["tagline"]["uk"] = "Викторина ы"   # Russian letters in the Ukrainian text -> the validator stops it
     sk = skazki([("broken", "1", bad)])
     root = clone()
     try:
-        rep = O.sync(sk, TODAY, repo=root, opener=lambda u, t: (True, ""))
+        rep = O.sync(sk, TODAY, repo=root, opener=lambda u, t, m: (True, ""))
         ok(rep["added"] and rep["problems"], "invalid card is stopped by the checks")
         ok(O.D.changed_files(root) == [], "nothing left behind: %s" % O.D.changed_files(root))
         sk2 = skazki([("zooquiz", "1", app("zooquiz"))])
-        rep = O.sync(sk2, TODAY, repo=root, opener=lambda u, t: (True, ""), dry_run=True)
+        rep = O.sync(sk2, TODAY, repo=root, opener=lambda u, t, m: (True, ""), dry_run=True)
         ok(rep["added"] and not rep["problems"] and O.D.changed_files(root) == [], "dry run leaves nothing")
         shutil.rmtree(sk2)
     finally:
@@ -110,5 +142,6 @@ def test_dry_run_and_bad():
 if __name__ == "__main__":
     test_card()
     test_sync()
+    test_live_counter()
     test_dry_run_and_bad()
     print("ALL OK")
