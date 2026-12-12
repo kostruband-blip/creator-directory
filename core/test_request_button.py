@@ -7,7 +7,8 @@ In a temp copy of the repository one entry of each catalog loses its link. Then:
     that opens https://t.me/remtex_shorts_ai_bot?start=req-<entry id> (rel="noopener", no affiliate wrapping);
   - no page carries an empty href or "url": "" in its JSON-LD;
   - the data for app.js marks the entry ("req"), so the filtered cards show the same button.
-Covered: CreatorDirectory (root, ContentFactory Hub moved into it), WedWonders, TaleNook and the config-driven core catalogs.
+Covered: CreatorDirectory (root, ContentFactory Hub moved into it), WedWonders, TaleNook (tales + online classes, KiddoLearn
+moved into it) and the config-driven core catalogs (core/example while no live catalog uses the engine).
 """
 import glob
 import json
@@ -120,10 +121,22 @@ def main():
                 js = read(os.path.join(cwd, "assets", "data-%s.js" % lang))
                 check(BOT + iid in js and REQUEST_LABEL[lang] in js, "%s: data-%s.js carries the request button" % (folder, lang))
 
-        # config-driven core catalogs
+        # TaleNook online classes (classes.json, ex-KiddoLearn): own page + home block + /classes/ list
+        cwd = os.path.join(repo, "kids-directory")
+        iid = drop_link(os.path.join(cwd, "classes.json"), "classes", lambda x: not x.get("featured"))
+        code, out = run(cwd, "validate_tales.py")
+        check(code == 0, "TaleNook classes: validator accepts an empty url%s" % out)
+        code, out = run(cwd, "build_site.py")
+        check(code == 0, "TaleNook classes: build works%s" % out)
+        page_checks("TaleNook classes", [(l, os.path.join(cwd, pre, "classes", iid, "index.html"))
+                                         for l, pre in (("en", ""), ("ru", "ru"), ("uk", "uk"))], iid)
+        page_checks("TaleNook classes list", [(l, os.path.join(cwd, pre, "classes", "index.html"))
+                                              for l, pre in (("en", ""), ("ru", "ru"), ("uk", "uk"))], iid)
+
+        # config-driven core catalogs (KiddoLearn moved into TaleNook: while none is live, the example catalog)
         sys.path.insert(0, repo)
         from core.catalog import core_catalogs
-        for folder in core_catalogs(repo):
+        for folder in core_catalogs(repo) or [os.path.join("core", "example")]:
             cwd = os.path.join(repo, folder)
             with open(os.path.join(cwd, "site.json"), encoding="utf-8") as f:
                 it = json.load(f)["items"]

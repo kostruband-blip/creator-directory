@@ -58,8 +58,8 @@ jobs:
           python-version: '3.12'
       - run: python core/test_core.py
       - run: python core/test_root_site.py
-      - name: ContentFactory Hub moved into CreatorDirectory - every old address lands on a real page
-        run: python core/test_moved_hub.py
+      - name: Merged catalogs (ContentFactory Hub, KiddoLearn) - every old address lands on a real page
+        run: python core/test_moved_sites.py
       - run: node core/test_app_js.js
       - name: Entries without a link get the Telegram request button in every catalog
         run: python core/test_request_button.py

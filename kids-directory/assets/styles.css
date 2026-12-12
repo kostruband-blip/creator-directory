@@ -38,6 +38,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 800; line-height: 1.2; lett
 .logo { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; }
 .logo b { color: var(--accent); font-weight: 700; }
 .logo__mark { width: 28px; height: 28px; color: var(--accent); }
+.logo__text { display: inline-flex; flex-direction: column; line-height: 1.05; }
+.logo__sub { font-family: var(--sans, inherit); font-size: .68rem; font-weight: 500; color: var(--muted); letter-spacing: .01em; }
+@media (max-width: 380px) { .logo__sub { display: none; } }
 .nav { display: flex; align-items: center; gap: 18px; margin-left: auto; }
 .nav a { white-space: nowrap; color: var(--muted); text-decoration: none; font-weight: 500; }
 .nav a:hover { color: var(--ink); }
@@ -216,3 +219,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 800; line-height: 1.2; lett
 .card__foot { flex-wrap: wrap; }
 .coll__count { top: 16px; }
 .facts dd ul { margin: 0; padding: 0; list-style: none; }
+
+/* online classes (classes.json, ex-KiddoLearn Online) */
+#classes .colls--mini { margin-bottom: 18px; }
+.section-in h2 .ico { width: 22px; height: 22px; vertical-align: -3px; margin-right: 6px; color: var(--accent); }
+.section-in h2 .count { font-size: .8em; color: var(--muted); font-weight: 500; }
