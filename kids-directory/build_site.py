@@ -69,6 +69,19 @@ def class_path(cid, lang):
     return prefix(lang) + "/classes/" + cid + "/"
 
 
+def plural(n, forms, lang):
+    """'41 ресурс' / '27 шкіл' / '3 schools': forms = [one, few, many] (ru/uk) or [one, many] (en)."""
+    if lang == "en" or len(forms) == 2:
+        return "%d %s" % (n, forms[0] if n == 1 else forms[-1])
+    if n % 10 == 1 and n % 100 != 11:
+        w = forms[0]
+    elif 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        w = forms[1]
+    else:
+        w = forms[2]
+    return "%d %s" % (n, w)
+
+
 def display_name(t, lang):
     return t["name_en"] if lang == "en" else t["name"]
 
@@ -124,15 +137,15 @@ class Site(BaseSite):
         h = home_path(lang)
         langs = self.lang_switch(lang, alt_paths)
         return (
-            '<a class="skip-link" href="%s#tales">%s</a>\n'
+            '<a class="skip-link" href="%s#sections">%s</a>\n'
             '<header class="header"><div class="container header__inner">'
             '<a class="logo" href="%s">%s<span class="logo__text"><span>Tale<b>Nook</b></span><small class="logo__sub">%s</small></span></a>'
-            '<nav class="nav" aria-label="Main"><a href="%s#best">%s</a><a href="%s#tales">%s</a><a href="%s">%s</a>'
+            '<nav class="nav" aria-label="Main"><a href="%s#tales">%s</a><a href="%s">%s</a><a href="%s#best">%s</a>'
             '<a class="nav__cta" href="%s#add">%s</a></nav>'
             '<div class="lang" role="group" aria-label="Language">%s</div>'
             '</div></header>\n'
-        ) % (h, esc(T["skip"]), h, icon("moon", "logo__mark"), esc(T["classes"]["tagline"]), h, esc(T["navBest"]), h, esc(T["navTales"]),
-             classes_path(lang), esc(T["classes"]["nav"]), h, esc(T["navAdd"]), langs)
+        ) % (h, esc(T["skip"]), h, icon("moon", "logo__mark"), esc(T["classes"]["tagline"]), h, esc(T["navTales"]),
+             classes_path(lang), esc(T["classes"]["nav"]), h, esc(T["navBest"]), h, esc(T["navAdd"]), langs)
 
     def footer(self, lang):
         T = self.i18n[lang]
@@ -194,6 +207,7 @@ class Site(BaseSite):
     def apply_dialog(self, lang):
         T = self.i18n[lang]
         type_opts = "".join('<option value="%s">%s</option>' % (k, esc(T["types"][k])) for k in TYPE_ORDER)
+        type_opts += '<option value="classes">%s</option>' % esc(T["hub"]["formClasses"])  # online schools (classes.json)
         plan_opts = "".join('<option value="%s">%s — %s</option>' % (p["id"], esc(p["name"]), esc(p["price"])) for p in T["plans"])
 
         def fld(fid, label, ph, typ="text", req=True):
@@ -263,16 +277,18 @@ class Site(BaseSite):
             '<body class="page-home">\n' + self.header(lang, alt) +
             '<main>'
             '<section class="hero"><div class="container">'
+            '<p class="hero__eyebrow">%s</p>'
             '<h1 class="hero__title">%s</h1><p class="hero__sub">%s</p>'
-            '<form class="search" role="search" action="#tales" onsubmit="return false">'
-            '<label class="visually-hidden" for="q">%s</label>'
-            '<input id="q" class="search__input" type="search" placeholder="%s" autocomplete="off"></form>'
+            '%s'
             '</div></section>'
             '<section id="best" class="section"><div class="container">'
             '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="colls">%s</div>'
             '</div></section>'
             '<section id="tales" class="section section--alt"><div class="container">'
             '<h2 class="section__title">%s</h2>'
+            '<form class="search search--in" role="search" action="#tales" onsubmit="return false">'
+            '<label class="visually-hidden" for="q">%s</label>'
+            '<input id="q" class="search__input" type="search" placeholder="%s" autocomplete="off"></form>'
             '<div class="filters"><div class="fchips" role="group" aria-label="%s">%s</div>'
             '<div class="fselects"><label class="fsel"><span>%s</span><select id="fAgeSel">%s</select></label>'
             '<label class="fsel"><span>%s</span><select id="fLangSel">%s</select></label>'
@@ -290,10 +306,9 @@ class Site(BaseSite):
             '<section id="faq" class="section"><div class="container container--narrow">'
             '<h2 class="section__title">%s</h2><div class="faq">%s</div></div></section>'
             '</main>\n'
-        ) % (esc(T["heroTitle"]), esc(T["heroSub"].replace("{n}", str(n))),
-             esc(T["searchLabel"]), esc(T["searchPh"]),
+        ) % (esc(T["hub"]["eyebrow"]), esc(T["heroTitle"]), esc(T["heroSub"].replace("{n}", str(n))), self.hubs(lang),
              esc(T["bestTitle"]), esc(T["bestSub"]), colls,
-             esc(T["talesTitle"]), esc(T["filterType"]), chips,
+             esc(T["talesTitle"]), esc(T["searchLabel"]), esc(T["searchPh"]), esc(T["filterType"]), chips,
              esc(T["filterAge"]), a_opts, esc(T["filterLang"]), l_opts, esc(T["filterPrice"]), p_opts,
              esc(T["noAds"]), esc(T["offline"]),
              esc(T["found"].replace("{n}", str(n)).replace("{total}", str(n))), cards,
@@ -438,6 +453,20 @@ class Site(BaseSite):
     def classes_mini_tile(self, lang):
         return '<a class="coll coll--mini" href="%s"><span class="coll__ico">%s</span><span class="coll__name">%s</span></a>' % (
             classes_path(lang), icon("book"), esc(self.i18n[lang]["classes"]["h1"]))
+
+    def hubs(self, lang):
+        """Hero of the home page: the sections of the family hub, side by side (tales, online classes)."""
+        H = self.i18n[lang]["hub"]
+        tiles = [("tales", home_path(lang) + "#tales", "moon", H["hubTalesTitle"], H["hubTalesText"],
+                  plural(len(self.all), H["talesForms"], lang), H["hubTalesCta"]),
+                 ("classes", classes_path(lang), "book", H["hubClassesTitle"], H["hubClassesText"],
+                  plural(len(self.classes), H["classesForms"], lang), H["hubClassesCta"])]
+        return '<nav id="sections" class="hubs" aria-label="%s">%s</nav>' % (esc(H["hubsLabel"]), "".join(
+            '<a class="hub hub--%s" href="%s"><span class="hub__ico">%s</span><span class="hub__title">%s</span>'
+            '<span class="hub__text">%s</span><span class="hub__foot"><span class="hub__count">%s</span>'
+            '<span class="hub__cta">%s %s</span></span></a>' % (
+                key, href, icon(ico), esc(title), esc(text), esc(count), esc(cta), icon("arrow", "ico ico--sm"))
+            for key, href, ico, title, text, count, cta in tiles))
 
     def home_classes(self, lang):
         """Home page block: a few classes + the class collections + a link to all of them."""
