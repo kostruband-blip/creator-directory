@@ -1,0 +1,60 @@
+name: Gemini image check (temporary)
+# One-off: can each Gemini key generate a picture? Tries the image models one by one, stops at the first success
+# (one tiny picture per key at most). Keys are never printed (last 4 characters only). Removed right after the run.
+on:
+  push:
+    branches: [arena/d874f39b-creator-directory]
+    paths: ['.github/workflows/key_audit_tmp.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try one picture per key
+        env:
+          K1: ${{ secrets.GEMINI_API_KEY }}
+          K2: ${{ secrets.GEMINI_API_KEY_2 }}
+        run: |
+          cat > t.py <<'PY'
+          import json, os, urllib.request, urllib.error
+          B = "https://generativelanguage.googleapis.com/v1beta/"
+          def call(key, path, body=None):
+              req = urllib.request.Request(B + path, data=json.dumps(body).encode() if body else None,
+                                           headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      return r.status, json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  try: return e.code, json.loads(e.read())
+                  except Exception: return e.code, {}
+          out = []
+          for name, env in (("GEMINI_API_KEY", "K1"), ("GEMINI_API_KEY_2", "K2")):
+              key = os.environ.get(env, "")
+              if not key:
+                  out.append("%s: не задан" % name); continue
+              st, d = call(key, "models?pageSize=1000")
+              models = [m["name"].split("/")[-1] for m in d.get("models", [])
+                        if "image" in m["name"] and "generateContent" in m.get("supportedGenerationMethods", [])]
+              out.append("%s (...%s): картиночных моделей %d" % (name, key[-4:], len(models)))
+              for m in models:
+                  st, r = call(key, "models/%s:generateContent" % m, {
+                      "contents": [{"parts": [{"text": "A simple small red circle on a white background."}]}],
+                      "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}})
+                  if st == 200:
+                      parts = (r.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+                      img = any("inlineData" in p for p in parts)
+                      out.append("  %s: HTTP 200, картинка %s" % (m, "ЕСТЬ" if img else "нет (только текст)"))
+                      if img: break
+                      continue
+                  e = r.get("error", {})
+                  why = e.get("status", "")
+                  for det in e.get("details", []):
+                      for v in det.get("violations", []):
+                          why += " | %s limit=%s" % (v.get("quotaId", ""), v.get("quotaValue", "?"))
+                  if "limit: 0" in e.get("message", ""): why += " | limit: 0"
+                  out.append("  %s: HTTP %s %s" % (m, st, why[:160]))
+          print("\n".join(out))
+          print("::notice title=Gemini image check::" + "%0A".join(out))
+          PY
+          python3 t.py
