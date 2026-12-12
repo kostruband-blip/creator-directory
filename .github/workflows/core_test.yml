@@ -70,6 +70,7 @@ jobs:
       - run: python core/test_importer.py
       - run: python core/test_factory.py
       - run: python core/test_replenish.py
+      - run: python core/test_daily_update.py
       - name: Install jsdom for the app.js browser test
         run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@24
       - name: Config-driven catalog engine (core/catalog.py + core/assets/app.js)

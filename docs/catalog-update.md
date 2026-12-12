@@ -1,16 +1,28 @@
-# Еженедельное пополнение каталогов
+# Пополнение каталогов
 
-Каждый каталог раз в неделю получает 5–10 новых проверенных карточек. Всё приходит **pull request'ом**: на сайт ничего не попадает, пока вы его не сольёте.
+## Ежедневно, с публикацией сразу (с декабря 2026)
 
-| Каталог | Когда | Сколько | Что делает |
+Каждый день в 10:37 по Киеву [Daily catalog update](https://github.com/kostruband-blip/creator-directory/actions/workflows/daily_update.yml) пополняет **один** каталог, по кругу:
+
+| День | Каталог | Сколько | Где появится |
 |---|---|---|---|
-| CreatorDirectory (корень, `tools.json`, теперь и бывший ContentFactory Hub) | понедельник 12:00 по Киеву | 10 | [Auto-expand directory](https://github.com/kostruband-blip/creator-directory/actions/workflows/auto_update.yml) |
-| WedWonders (`wedding-directory/`) | четверг 11:17 по Киеву | 8 | [Catalog update (weekly)](https://github.com/kostruband-blip/creator-directory/actions/workflows/replenish.yml) |
-| TaleNook (`kids-directory/`, сказки; онлайн-занятия из `classes.json` пока пополняются вручную) | четверг, сразу после WedWonders | 6 | то же |
+| 1-й | CreatorDirectory (корень, `tools.json`) | 6 | https://creator-directory-chi.vercel.app |
+| 2-й | TaleNook — сказки (`kids-directory/tales.json`) | 5 | https://talenook.vercel.app |
+| 3-й | TaleNook — онлайн-занятия (`kids-directory/classes.json`) | 5 | https://talenook.vercel.app/classes/ |
 
-Время задаёт [cron-job.org](https://cron-job.org) (см. [docs/cron-job.md](cron-job.md)): встроенное расписание GitHub не срабатывало.
+WedWonders в круг не входит (его можно пополнить вручную, см. ниже).
 
-Если прошлое пополнение каталога ещё ждёт проверки, новое по расписанию для него не запускается: PR не копятся.
+Карточки проходят все проверки из раздела ниже, а потом ещё проверки перед публикацией: валидатор каталога, сборка, тесты сборки, старые адреса объединённых каталогов, изменились только файлы этого каталога, ни одна опубликованная страница не пропала (`url_guard`). Всё прошло — бот сам коммитит в `main` и запускает деплой; через 5 минут новые страницы отправляются в IndexNow. Хоть одна проверка не прошла — ничего не публикуется.
+
+В Telegram каждый день приходит отчёт: какие карточки добавлены и ссылки на их страницы. **Не нравится карточка — напишите, какую убрать**, её удалят с редиректом.
+
+Онлайн-занятия: Gemini ищет онлайн-школы для детей, сначала по предметам, где школ меньше всего. Школы, основанные в России или Беларуси, и их ребрендинги (Алгоритмика / Logika, Skyeng, Skysmart, Uchi.ru, Foxford, Kodland и др.) отсекаются по названию и адресу; страница школы должна говорить о детях, учениках или школе.
+
+Время задаёт [cron-job.org](https://cron-job.org) (см. [docs/cron-job.md](cron-job.md)): встроенное расписание GitHub не срабатывало. Ручной запуск: **Run workflow**, поле `catalog` (`auto` = по кругу), `count`, `dry_run` (только отчёт).
+
+## Вручную, через pull request
+
+[Auto-expand directory](https://github.com/kostruband-blip/creator-directory/actions/workflows/auto_update.yml) (CreatorDirectory) и [Catalog update (weekly)](https://github.com/kostruband-blip/creator-directory/actions/workflows/replenish.yml) (`wedwonders`, `talenook`, `classes`) больше не стоят в расписании. Они остались для ручных запусков: результат приходит **pull request'ом**, и на сайт ничего не попадает, пока вы его не сольёте.
 
 ## Как проверяется каждая карточка
 
@@ -28,7 +40,7 @@
    Почему так строго: в первом большом запуске (9 декабря) Gemini выдумал много сайтов — 75 из 80 отклонённых ссылок не существовали.
 4. WedWonders: цену из ответа Gemini оставляем, только если это число есть на открытой странице. Иначе ставим «по запросу».
 5. Запускается валидатор каталога. Карточки, которые он не принял, выбрасываются.
-6. Сайт пересобирается, workflow открывает PR с таблицей новых записей.
+6. Сайт пересобирается. Ежедневный запуск публикует (после проверок перед публикацией), ручной открывает PR с таблицей новых записей.
 
 ## WedWonders: страны
 
@@ -67,4 +79,4 @@
 3. Если запись не нравится, удалите её прямо в PR или закройте весь PR.
 4. Слияние = публикация: сайт обновится при ближайшем деплое (каждые 2 часа).
 
-Локально: `python3 core/replenish.py wedwonders --count 10 --dry-run` (нужен `GEMINI_API_KEY`). Тесты: `python3 core/test_replenish.py`.
+Локально: `python3 core/replenish.py wedwonders --count 10 --dry-run` или `python3 core/daily_update.py run --catalog classes --dry-run` (нужен `GEMINI_API_KEY`). Тесты: `python3 core/test_replenish.py`, `python3 core/test_daily_update.py`.

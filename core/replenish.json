@@ -1,5 +1,5 @@
 {
-  "_doc": "Weekly replenishment (core/replenish.py, .github/workflows/replenish.yml): Gemini suggests new entries for a live catalog, every link is opened and checked, the catalog validator runs, and a pull request waits for review. 'count' = new entries per week (5-10). 'countries' (WedWonders) are rotated: 'always' every week + 'per_week' more from the list. RU / BY and .ru / .by / .su sites are never added. The CreatorDirectory root catalog has its own script (auto_update_directory.py, workflow auto_update.yml, Mondays); ContentFactory Hub moved into it in December 2026.",
+  "_doc": "Replenishment (core/replenish.py): Gemini suggests new entries for a live catalog, every link is opened and checked, the catalog validator runs. Daily (core/daily_update.py, workflow daily_update.yml): one catalog per day in turn (CreatorDirectory, TaleNook tales, TaleNook online classes), published right away when every check passes. replenish.yml stays for manual runs (pull request). 'count' = new entries per run. 'countries' (WedWonders, manual only) are rotated: 'always' every week + 'per_week' more from the list. RU / BY and .ru / .by / .su sites are never added.",
   "defaults": {
     "count": 7,
     "batch": 12,
@@ -41,8 +41,14 @@
     "talenook": {
       "folder": "kids-directory",
       "brand": "TaleNook",
-      "count": 6,
+      "count": 5,
       "focus": "Prefer resources with Ukrainian-language content, then multilingual ones, then good English ones. Russian-language content only from publishers outside Russia and Belarus."
+    },
+    "classes": {
+      "folder": "kids-directory",
+      "brand": "TaleNook online classes",
+      "count": 5,
+      "focus": "Prefer schools that teach in Ukrainian (Ukrainian schools first), then well-known international platforms with real classes for kids. Several subjects per run, the most needed ones first."
     }
   }
 }

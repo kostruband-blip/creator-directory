@@ -73,6 +73,18 @@ class FakeGemini:
                     dict(base, name="Wrong Channel", name_en="Wrong Channel", type="website",
                          url="https://www.youtube.com/@wrongchannel"),
                     dict(base, name="Kazky TG", name_en="Kazky TG", type="telegram", url="https://t.me/kazkytg")]
+        if "Online classes" in prompt:
+            d = {"desc_en": "Live online coding lessons for kids aged 8-14 in small groups; the first trial lesson is free.",
+                 "desc_ru": "Живые онлайн-уроки программирования для детей 8-14 лет в малых группах; пробный урок бесплатно.",
+                 "desc_uk": "Живі онлайн-уроки програмування для дітей 8-14 років у малих групах; пробний урок безкоштовно."}
+            return [dict(d, name="Kod Kids", name_local="Код Кідс", subject="coding", learning_lang="ukrainian",
+                         url="https://kodkids.example.com/"),
+                    dict(d, name="Chess Pals", subject="chess", learning_lang="english-lang", url="https://chesspals.example.com/"),
+                    dict(d, name="Logika School", subject="coding", learning_lang="ukrainian", url="https://logika-new.example.com/"),
+                    dict(d, name="Moscow Math", subject="math", learning_lang="bilingual", url="https://moscow-math.example.ru/"),
+                    dict(d, name="Adult Only", subject="math", learning_lang="english-lang", url="https://adultonly.example.com/"),
+                    dict(d, name="Odd Subject", subject="cooking", learning_lang="ukrainian", url="https://odd.example.com/"),
+                    dict(d, name="Insta School", subject="art", learning_lang="ukrainian", url="https://www.instagram.com/insta_school/")]
         if "content factory" in prompt:
             d = {"desc_en": "Turns a long video into vertical clips with captions; free plan with a watermark, paid plans.",
                  "desc_ru": "Превращает длинное видео в вертикальные клипы с субтитрами; есть бесплатный тариф.",
@@ -87,6 +99,10 @@ class FakeGemini:
 
 
 def fake_open(url, name):
+    if "adultonly" in url:
+        return True, url, "", "<html>%s: online courses for professionals</html>" % name.lower()
+    if "kodkids" in url or "chesspals" in url:
+        return True, url, "", "<html>%s: online lessons for kids</html>" % name.lower()
     if "dead." in url:
         return False, url, "HTTP 404", ""
     if "fotomagnit" in url and name == "Foto Magnit":
@@ -210,6 +226,33 @@ def test_strict_checks():
     print("OK strict checks: name written on the page, redirects to other sites, accents")
 
 
+def test_classes():
+    root = copy_repo(["kids-directory"])
+    try:
+        ad = R.make("classes", TODAY, repo=root)
+        ok(ad.weak_subjects()[0] == "art", "the subject with the fewest schools is asked first: %s" % ad.weak_subjects())
+        before = len(json.load(open(ad.path, encoding="utf-8"))["classes"])
+        g = FakeGemini()
+        rep = R.run(ad, g, 5, opener=fake_open)
+        names = [x["name"] for x in rep["added"]]
+        ok(names == ["Kod Kids", "Chess Pals"], "classes added %s" % names)
+        ok("Algorithmics / Logika" in g.prompts[0], "prompt names the Russian-founded schools to avoid")
+        ok(any("Logika" in d and "Russia" in d for d in rep["dropped"]), "a Logika rebrand is never added: %s" % rep["dropped"])
+        ok(any("Moscow Math" in r for r in rep["rejected"]), ".ru site rejected")
+        ok(any("Adult Only" in r and "children" in r for r in rep["rejected"]), "the page must be about children")
+        ok(any("Odd Subject" in d for d in rep["dropped"]) and any("Insta School" in r for r in rep["rejected"]), "subject / social")
+        new = rep["added"][0]
+        ok(set(new) == {"id", "name", "url", "subject", "learning_lang", "desc_en", "desc_ru", "desc_uk", "added_at"}
+           and new["id"] == "kod-kids", "class fields %s" % new)
+        data = json.load(open(ad.path, encoding="utf-8"))
+        ok(len(data["classes"]) == before + 2 and data["updated"] == TODAY, "classes.json saved")
+        ok(os.path.isfile(os.path.join(root, "kids-directory", "uk", "classes", "kod-kids", "index.html")), "class page built")
+        ok(R.load_module(os.path.join(root, "kids-directory"), "validate_tales").validate() == [], "TaleNook still valid")
+    finally:
+        shutil.rmtree(root)
+    print("OK classes: weakest subjects first, Russian-founded schools / .ru / adult-only pages rejected, pages built")
+
+
 def test_gemini_down():
     root = copy_repo(["kids-directory"])
     try:
@@ -276,6 +319,7 @@ if __name__ == "__main__":
     test_strict_checks()
     test_wedding()
     test_tales()
+    test_classes()
     test_gemini_down()
     test_root_auto_update()
     print("ALL OK")
