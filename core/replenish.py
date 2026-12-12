@@ -486,6 +486,8 @@ Return JSON only: a list of objects with keys:
         name, name_en, url = txt(raw.get("name"), 80), txt(raw.get("name_en"), 80), clean_url(raw.get("url"))
         if not url or not name_en or CYR.search(name_en):
             return None, "no https link or Latin name"
+        if v.excluded(name, name_en, url):
+            return None, "excluded by the owner (past ties to Russia)"
         typ = txt(raw.get("type"), 20)
         if typ not in v.TYPES:
             return None, "unknown type %r" % typ
@@ -553,7 +555,7 @@ Subjects (use the id): %s. Most needed subjects now, in this order: %s.
 Rules: real schools / platforms only, each with its own official website (https). Not marketplaces of single tutors
 pages, not social network pages, not YouTube channels, never invented names or sites. Nothing founded in Russia or
 Belarus and no rebrands of such companies (for example Algorithmics / Logika, Skyeng, Skysmart, Uchi.ru, Foxford,
-Kodland), no .ru / .by sites. Every site is opened and checked: it must exist and show the school's name.
+Kodland), no .ru / .by sites. Also never AllRight or Englishdom (excluded). Every site is opened and checked: it must exist and show the school's name.
 Do NOT include (already listed): %s
 Do NOT use these websites: %s
 
@@ -579,6 +581,8 @@ free or paid; no hype,
         local = txt(raw.get("name_local"), 80)
         if any(w in fold(name + " " + local + " " + url) for w in RU_SCHOOLS):
             return None, "founded in Russia / Belarus (never listed)"
+        if v.excluded(name, local, url):
+            return None, "excluded by the owner (past ties to Russia)"
         subject, ll = txt(raw.get("subject"), 20), txt(raw.get("learning_lang"), 20)
         if subject not in v.SUBJECTS or ll not in v.LEARN_LANGS:
             return None, "unknown subject / learning_lang"

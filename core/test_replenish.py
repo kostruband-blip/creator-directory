@@ -82,6 +82,9 @@ class FakeGemini:
                     dict(d, name="Chess Pals", subject="chess", learning_lang="english-lang", url="https://chesspals.example.com/"),
                     dict(d, name="Logika School", subject="coding", learning_lang="ukrainian", url="https://logika-new.example.com/"),
                     dict(d, name="Moscow Math", subject="math", learning_lang="bilingual", url="https://moscow-math.example.ru/"),
+                    dict(d, name="All Right", subject="english", learning_lang="english-lang", url="https://allright.com/"),
+                    dict(d, name="EnglishDom Kids", subject="english", learning_lang="bilingual",
+                         url="https://www.englishdom.com/kids/"),
                     dict(d, name="Adult Only", subject="math", learning_lang="english-lang", url="https://adultonly.example.com/"),
                     dict(d, name="Odd Subject", subject="cooking", learning_lang="ukrainian", url="https://odd.example.com/"),
                     dict(d, name="Insta School", subject="art", learning_lang="ukrainian", url="https://www.instagram.com/insta_school/")]
@@ -239,6 +242,13 @@ def test_classes():
         ok("Algorithmics / Logika" in g.prompts[0], "prompt names the Russian-founded schools to avoid")
         ok(any("Logika" in d and "Russia" in d for d in rep["dropped"]), "a Logika rebrand is never added: %s" % rep["dropped"])
         ok(any("Moscow Math" in r for r in rep["rejected"]), ".ru site rejected")
+        ok({d.split(":")[0] for d in rep["dropped"] if "excluded by the owner" in d} == {"All Right", "EnglishDom Kids"}
+           and not {"All Right", "EnglishDom Kids"} & set(names) and "AllRight or Englishdom" in g.prompts[0],
+           "AllRight and Englishdom are never added: %s" % rep["dropped"])
+        V = R.load_module(os.path.join(root, "kids-directory"), "validate_tales")
+        ok(V.excluded("All-Right School", "") == "allright" and V.excluded("x", "https://englishdom.com/") == "englishdom"
+           and V.excluded("Олрайт", "") == "олрайт" and not V.excluded("Bright Kids", "https://brightkids.example.com/"),
+           "excluded brands are caught in any spelling, similar names are not")
         ok(any("Adult Only" in r and "children" in r for r in rep["rejected"]), "the page must be about children")
         ok(any("Odd Subject" in d for d in rep["dropped"]) and any("Insta School" in r for r in rep["rejected"]), "subject / social")
         new = rep["added"][0]

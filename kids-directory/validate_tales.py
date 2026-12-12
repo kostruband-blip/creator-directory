@@ -47,6 +47,16 @@ CLASS_REQUIRED = ["id", "name", "url", "desc_en", "desc_ru", "desc_uk", "subject
 CLASS_OPTIONAL = {"featured", "plan"}
 CLASS_RULE_KEYS = {"subject", "learning_lang"}
 BLOCKED_HOSTS = re.compile(r"^https://[^/]*\.(ru|by|su|xn--p1ai)(/|$)")
+# Brands the owner excluded (2026-12-12, "сомнительные пункты убрать"): Ukrainian, but with past ties to Russia
+# (worked mostly on the Russian market until 2022, Russia-linked investors). Matched on the name and the link with
+# spaces / dashes / dots removed, so "All Right", "all-right", allright.com and "Олрайт" are all caught.
+EXCLUDED_BRANDS = ("allright", "олрайт", "englishdom", "инглишдом")
+
+
+def excluded(*texts):
+    """The excluded brand found in a name / link, or ""."""
+    flat = re.sub(r"[\W_]+", "", " ".join(str(t or "") for t in texts).lower())
+    return next((b for b in EXCLUDED_BRANDS if b in flat), "")
 
 
 def class_matches(x, rule):
@@ -87,6 +97,8 @@ def validate_classes(path=None):
             errors.append("%s: url must start with https://" % where)
         if BLOCKED_HOSTS.match(str(v["url"])):
             errors.append("%s: .ru / .by / .su sites are never listed" % where)
+        if excluded(v.get("name"), v.get("url")):
+            errors.append("%s: %s is excluded by the owner (past ties to Russia)" % (where, excluded(v.get("name"), v.get("url"))))
         if v["subject"] not in SUBJECTS:
             errors.append("%s: subject must be one of %s" % (where, SUBJECTS))
         if v["learning_lang"] not in LEARN_LANGS:
@@ -175,6 +187,11 @@ def validate(path=None):
         seen_url.add(v["url"])
         if v["url"] and not str(v["url"]).startswith("https://"):
             errors.append("%s: url must start with https://" % where)
+        if BLOCKED_HOSTS.match(str(v["url"])):
+            errors.append("%s: .ru / .by / .su sites are never listed" % where)
+        if excluded(v.get("name"), v.get("name_en"), v.get("url")):
+            errors.append("%s: %s is excluded by the owner (past ties to Russia)" % (
+                where, excluded(v.get("name"), v.get("name_en"), v.get("url"))))
         if v["type"] not in TYPES:
             errors.append("%s: unknown type '%s'" % (where, v["type"]))
         _list(where, v, "ages", set(AGES), errors)
