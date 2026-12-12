@@ -10,6 +10,8 @@ name: Daily catalog update
 # (this job starts "Deploy changed sites to Vercel": bot pushes start no workflows); IndexNow is pinged after it. A Telegram report lists what
 # was added with links to the new pages - any entry can be removed on request.
 # Nothing passes -> nothing is published, the report says why.
+# Before the rotation, every day: apps published by the Skazki factory (public repo kostruband-blip/Skazki,
+# apps/<slug>/site.json with a Metrika counter, site live) are added on top of TaleNook (core/own_apps.py).
 #
 # Timetable: cron-job.org starts this workflow once a day (GitHub's own schedule skipped or delayed runs).
 # See docs/cron-job.md. Manual run: Actions -> Daily catalog update -> Run workflow.
@@ -64,6 +66,31 @@ jobs:
           key: gemini-ring-${{ github.run_id }}
           restore-keys: gemini-ring-
 
+      - name: Own apps from Skazki -> TaleNook (every day, before the rotation)
+        id: own
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          echo "pre=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git clone -q --depth 1 https://github.com/kostruband-blip/Skazki.git "$RUNNER_TEMP/skazki"; then
+            echo "::warning::Skazki repository not reachable: own apps are checked again tomorrow."; exit 0
+          fi
+          ARGS=""
+          [ "$DRY_RUN" = "true" ] && ARGS="--dry-run"
+          RC=0
+          python core/own_apps.py --skazki "$RUNNER_TEMP/skazki" --report "$RUNNER_TEMP/own.txt" $ARGS || RC=$?
+          if [ "$RC" != "0" ]; then
+            echo "::warning::Own apps: the checks did not pass, nothing added (see the report)."
+            git checkout -q -- kids-directory && git clean -fdq -- kids-directory
+          fi
+          if [ "$RC" = "0" ] && [ -n "$(git status --porcelain)" ] && [ "$DRY_RUN" != "true" ]; then
+            git add -A
+            git commit -qm "TaleNook: own apps from Skazki" -m "$(grep -o '<b>[^<]*</b> —' "$RUNNER_TEMP/own.txt" | sed 's/<[^>]*>//g; s/ —$//' | paste -sd ', ')"
+            echo "committed=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Find, check and add new entries
         id: gen
         env:
@@ -82,18 +109,19 @@ jobs:
 
       - name: Publish to main
         id: pub
-        if: steps.gen.outputs.ready == '1'
+        if: steps.gen.outputs.ready == '1' || steps.own.outputs.committed == '1'
         env:
+          READY: ${{ steps.gen.outputs.ready }}
+          PRE: ${{ steps.own.outputs.pre }}
           BRAND: ${{ steps.gen.outputs.brand }}
           ADDED: ${{ steps.gen.outputs.added }}
           NAMES: ${{ steps.gen.outputs.names }}
         run: |
-          PRE=$(git rev-parse HEAD)
           echo "pre=$PRE" >> "$GITHUB_OUTPUT"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -qm "Daily update: $BRAND +$ADDED" -m "$NAMES"
+          if [ "$READY" = "1" ]; then
+            git add -A
+            git commit -qm "Daily update: $BRAND +$ADDED" -m "$NAMES"
+          fi
           python .github/scripts/url_guard.py "$PRE"
           for i in 1 2 3; do
             if git push -q origin HEAD:main; then echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -117,12 +145,16 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           READY: ${{ steps.gen.outputs.ready }}
+          OWN: ${{ steps.own.outputs.committed }}
           PUSHED: ${{ steps.pub.outputs.pushed }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           F="$RUNNER_TEMP/report.txt"
           [ -f "$F" ] || echo "<b>Ежедневное пополнение</b>: запуск остановился до отчёта." > "$F"
-          if [ "$READY" = "1" ] && [ "$PUSHED" != "1" ]; then
+          if [ -s "$RUNNER_TEMP/own.txt" ]; then
+            { cat "$RUNNER_TEMP/own.txt"; echo; cat "$F"; } > "$F.all" && mv "$F.all" "$F"
+          fi
+          if { [ "$READY" = "1" ] || [ "$OWN" = "1" ]; } && [ "$PUSHED" != "1" ]; then
             printf '\n⚠ Карточки прошли проверки, но публикация не удалась — на сайт ничего не попало.' >> "$F"
           fi
           printf '\nПодробности: %s' "$RUN_URL" >> "$F"
