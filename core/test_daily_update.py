@@ -148,9 +148,20 @@ def test_run_end_to_end():
     saved = D.CATALOGS["classes"]["cmd"]
     try:
         D.CATALOGS["classes"]["cmd"] = [D.PY, "-c", FAKE_ADD, "coding"]
-        added, probs, warns = D.run("classes", 5, "2026-12-13", repo=root)
+        old = os.environ.get("SITE_URL")
+        os.environ["SITE_URL"] = "https://creator-directory-chi.vercel.app"  # as in daily_update.yml
+        try:
+            added, probs, warns = D.run("classes", 5, "2026-12-13", repo=root)
+        finally:
+            if old is None:
+                os.environ.pop("SITE_URL")
+            else:
+                os.environ["SITE_URL"] = old
         ok([x["id"] for x in added] == ["fake-school"] and probs == [], "added and ready: %s %s" % (added, probs))
         ok("kids-directory/classes.json" in D.changed_files(root), "changes stay for the commit")
+        html = open(os.path.join(root, "kids-directory", "index.html"), encoding="utf-8").read()
+        ok('canonical" href="https://talenook.vercel.app/' in html and "creator-directory-chi" not in html,
+           "the workflow's SITE_URL (CreatorDirectory) never leaks into TaleNook pages")
         subprocess.run(["git", "checkout", "-q", "--", "."], cwd=root)
         subprocess.run(["git", "clean", "-fdq"], cwd=root)
         D.CATALOGS["classes"]["cmd"] = [D.PY, "-c", FAKE_ADD.replace("check=True", "check=False"), "cooking"]

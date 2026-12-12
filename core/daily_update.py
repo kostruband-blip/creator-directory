@@ -82,8 +82,12 @@ def items(cat, repo=REPO):
         return json.load(f)[CATALOGS[cat]["key"]]
 
 
-def sh(cmd, cwd, repo=REPO):
+def sh(cmd, cwd, repo=REPO, cat="creators"):
     env = {k: v for k, v in os.environ.items() if k != "GITHUB_OUTPUT"}  # the outputs of this run are ours
+    if cat != "creators":
+        # SITE_URL (set by the workflow) is CreatorDirectory's address and core/site.py lets it override site.json:
+        # a TaleNook build with it would get CreatorDirectory canonical links. Other catalogs use their site.json.
+        env.pop("SITE_URL", None)
     r = subprocess.run(cmd, cwd=os.path.join(repo, cwd), capture_output=True, text=True, env=env)
     return r.returncode, (r.stdout + r.stderr)
 
@@ -116,16 +120,25 @@ def publish_checks(cat, repo=REPO):
     if gone:  # adding entries never removes a published page
         problems.append("published pages would disappear: %s" % ", ".join(gone[:8]))
     for cwd, cmd in c["checks"] + COMMON_CHECKS:
-        code, out = sh(cmd, cwd, repo)
+        code, out = sh(cmd, cwd, repo, cat)
         if code:
-            problems.append("%s failed: %s" % (" ".join(os.path.basename(x) for x in cmd[1:]), out.strip()[-500:]))
+            problems.append("%s failed: %s" % (" ".join(os.path.basename(x) for x in cmd[1:]), failure(out)))
     before = changed_files(repo)
     for cwd, cmd in c["checks"]:  # a second build must not change anything (the committed pages are final)
         if "build_site.py" in cmd:
-            sh(cmd, cwd, repo)
+            sh(cmd, cwd, repo, cat)
     if changed_files(repo) != before:
         problems.append("a second build changed the pages again")
     return problems
+
+
+def failure(out):
+    """The useful part of a failed check: the last error line (a traceback's message) rather than the stack."""
+    lines = [l.strip() for l in out.strip().splitlines() if l.strip()]
+    for l in reversed(lines):
+        if "Error" in l or l.startswith(("FAIL", "ERROR")):
+            return l[:280]
+    return (lines[-1] if lines else "no output")[:280]
 
 
 def report(cat, added, problems, warnings, dry_run, today):
@@ -163,7 +176,7 @@ def run(cat, count, today, dry_run=False, repo=REPO):
     # a dry run goes the whole way (entries written, publishing checks) and is thrown away at the end
     cmd = [x.replace("{count}", str(count)).replace("{today}", today) for x in c["cmd"]]
     log("$ " + " ".join(cmd))
-    code, out = sh(cmd, ".", repo)
+    code, out = sh(cmd, ".", repo, cat)
     log(out[-6000:])
     warnings = [l.strip("- ").strip() for l in out.splitlines() if "stopped:" in l or "paused" in l.lower()][:3]
     if code:
