@@ -6,26 +6,77 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://talenook.vercel.app/classes/",
+      "permanent": true
+    },
+    {
+      "source": "/t/logika/",
+      "destination": "https://talenook.vercel.app/best/coding-future/",
+      "permanent": true
+    },
+    {
+      "source": "/t/:id/",
+      "destination": "https://talenook.vercel.app/classes/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/best/:id/",
+      "destination": "https://talenook.vercel.app/best/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/",
+      "destination": "https://talenook.vercel.app/ru/classes/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/logika/",
+      "destination": "https://talenook.vercel.app/ru/best/coding-future/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/t/:id/",
+      "destination": "https://talenook.vercel.app/ru/classes/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/best/:id/",
+      "destination": "https://talenook.vercel.app/ru/best/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/",
+      "destination": "https://talenook.vercel.app/uk/classes/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/logika/",
+      "destination": "https://talenook.vercel.app/uk/best/coding-future/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/t/:id/",
+      "destination": "https://talenook.vercel.app/uk/classes/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/best/:id/",
+      "destination": "https://talenook.vercel.app/uk/best/:id/",
+      "permanent": true
+    },
+    {
       "source": "/ua/",
-      "destination": "/uk/",
+      "destination": "https://talenook.vercel.app/uk/classes/",
       "permanent": true
     },
     {
       "source": "/ua/:path+/",
-      "destination": "/uk/:path+/",
+      "destination": "https://talenook.vercel.app/uk/:path+/",
       "permanent": true
     }
   ],
   "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
     {
       "source": "/(.*)",
       "headers": [

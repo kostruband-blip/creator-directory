@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Validate kids-directory/tales.json and collections.json (stdlib only). Exit code 1 on errors."""
+"""Validate kids-directory/tales.json + collections.json and classes.json (online classes, ex-KiddoLearn). Stdlib only.
+Exit code 1 on errors."""
 import json
 import os
 import re
@@ -37,6 +38,94 @@ def matches(t, rule):
     if "offline" in rule and t["offline"] is not rule["offline"]:
         return False
     return True
+
+
+# online classes (classes.json: moved here from KiddoLearn Online in December 2026)
+SUBJECTS = ["coding", "math", "english", "chess", "art"]
+LEARN_LANGS = ["ukrainian", "english-lang", "bilingual"]
+CLASS_REQUIRED = ["id", "name", "url", "desc_en", "desc_ru", "desc_uk", "subject", "learning_lang", "added_at"]
+CLASS_OPTIONAL = {"featured", "plan"}
+CLASS_RULE_KEYS = {"subject", "learning_lang"}
+BLOCKED_HOSTS = re.compile(r"^https://[^/]*\.(ru|by|su|xn--p1ai)(/|$)")
+
+
+def class_matches(x, rule):
+    return all(x.get(k) == v for k, v in rule.items())
+
+
+def validate_classes(path=None):
+    path = path or os.path.join(ROOT, "classes.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as e:  # noqa: BLE001
+        return ["cannot read %s: %s" % (os.path.basename(path), e)]
+    errors = []
+    if not DATE.match(str(data.get("updated", ""))):
+        errors.append("classes.json: 'updated' must be YYYY-MM-DD")
+    items = data.get("classes", [])
+    seen_id, seen_url = set(), set()
+    for i, v in enumerate(items):
+        where = "class #%d (%s)" % (i + 1, v.get("id", "?"))
+        missing = [k for k in CLASS_REQUIRED if k not in v]
+        errors += ["%s: missing '%s'" % (where, k) for k in missing]
+        extra = set(v) - set(CLASS_REQUIRED) - CLASS_OPTIONAL - MONEY_FIELDS
+        if extra:
+            errors.append("%s: unknown fields %s" % (where, sorted(extra)))
+        errors += check_item(v, where)
+        if missing:
+            continue
+        if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", v["id"]):
+            errors.append("%s: id must be lowercase-with-dashes" % where)
+        if v["id"] in seen_id:
+            errors.append("%s: duplicate id" % where)
+        seen_id.add(v["id"])
+        if v["url"] and v["url"] in seen_url:
+            errors.append("%s: duplicate url" % where)
+        seen_url.add(v["url"])
+        if v["url"] and not str(v["url"]).startswith("https://"):
+            errors.append("%s: url must start with https://" % where)
+        if BLOCKED_HOSTS.match(str(v["url"])):
+            errors.append("%s: .ru / .by / .su sites are never listed" % where)
+        if v["subject"] not in SUBJECTS:
+            errors.append("%s: subject must be one of %s" % (where, SUBJECTS))
+        if v["learning_lang"] not in LEARN_LANGS:
+            errors.append("%s: learning_lang must be one of %s" % (where, LEARN_LANGS))
+        if not str(v["name"]).strip():
+            errors.append("%s: name is required" % where)
+        for k in ("desc_en", "desc_ru", "desc_uk"):
+            if not 20 <= len(v[k]) <= 460:
+                errors.append("%s: %s must be 20-460 characters" % (where, k))
+        if CYR.search(v["desc_en"] + v["name"]):
+            errors.append("%s: name / desc_en must not contain Cyrillic" % where)
+        if RU_ONLY.search(v["desc_uk"]) or UK_ONLY.search(v["desc_ru"]):
+            errors.append("%s: desc_uk / desc_ru are mixed up" % where)
+        if not CYR.search(v["desc_ru"]) or not CYR.search(v["desc_uk"]):
+            errors.append("%s: desc_ru / desc_uk must be translated" % where)
+        if "featured" in v and not isinstance(v["featured"], bool):
+            errors.append("%s: featured must be true/false" % where)
+        if v.get("plan", "free") not in ("free", "fast", "top"):
+            errors.append("%s: plan must be free / fast / top" % where)
+        if not DATE.match(str(v["added_at"])):
+            errors.append("%s: added_at must be YYYY-MM-DD" % where)
+    seen_c = set()
+    for c in data.get("collections", []):
+        where = "class collection %s" % c.get("id", "?")
+        keys = ["id", "icon", "rule"] + ["%s_%s" % (f, l) for f in ("name", "intro") for l in ("en", "ru", "uk")]
+        missing = [k for k in keys if k not in c]
+        errors += ["%s: missing '%s'" % (where, k) for k in missing]
+        if missing:
+            continue
+        if c["id"] in seen_c:
+            errors.append("%s: duplicate id" % where)
+        seen_c.add(c["id"])
+        if not c["rule"] or set(c["rule"]) - CLASS_RULE_KEYS:
+            errors.append("%s: rule keys must be from %s" % (where, sorted(CLASS_RULE_KEYS)))
+            continue
+        n = sum(1 for x in items if class_matches(x, c["rule"]))
+        if n < 3:
+            errors.append("%s: only %d matching classes (need 3+)" % (where, n))
+    return errors
 
 
 def _list(where, v, key, allowed, errors):
@@ -121,6 +210,17 @@ def validate(path=None):
             errors.append("%s: added_at must be YYYY-MM-DD" % where)
     if errors:
         return errors
+    classes = os.path.join(os.path.dirname(path), "classes.json")
+    if os.path.isfile(classes):
+        errors += validate_classes(classes)
+        try:
+            with open(classes, encoding="utf-8") as f:
+                cc = {c.get("id") for c in json.load(f).get("collections", [])}
+        except ValueError:
+            cc = set()
+        clash = cc & {c.get("id") for c in colls}
+        if clash:
+            errors.append("collections.json and classes.json share collection ids %s (both live under /best/)" % sorted(clash))
     seen_c = set()
     for c in colls:
         where = "collection %s" % c.get("id", "?")
@@ -153,4 +253,5 @@ if __name__ == "__main__":
             print("  - " + e)
         sys.exit(1)
     n = len(json.load(open(os.path.join(ROOT, "tales.json"), encoding="utf-8"))["tales"])
-    print("tales.json OK: %d resources" % n)
+    k = len(json.load(open(os.path.join(ROOT, "classes.json"), encoding="utf-8"))["classes"])
+    print("tales.json OK: %d resources; classes.json OK: %d online classes" % (n, k))

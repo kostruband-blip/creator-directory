@@ -5,6 +5,8 @@ Reads tales.json + collections.json + i18n.json + site.json and writes:
   index.html, ru/index.html, uk/index.html         - home page (prerendered catalog)
   best/<id>/index.html   (+ ru/, uk/ prefixes)      - collection pages ("Fairy tales in Ukrainian", ...)
   t/<id>/index.html      (+ ru/, uk/ prefixes)      - one page per resource
+  classes/index.html, classes/<id>/index.html (+ ru/, uk/) - online classes (classes.json, ex-KiddoLearn Online);
+                                                    their collections live under best/ too
   assets/data-<lang>.js                             - data for the interactive catalog
   sitemap.xml, robots.txt
 Run:  python build_site.py        (SITE_URL env overrides site.json)
@@ -18,7 +20,7 @@ sys.path.insert(0, ROOT)
 sys.path.append(os.path.dirname(ROOT))  # repo root, for core/ (after ROOT: the root has its own validate_tools.py)
 from core.html import esc, icon_factory  # noqa: E402
 from core.site import LANGS, BaseSite, home_path, prefix  # noqa: E402
-from validate_tales import AGES, matches, validate  # noqa: E402
+from validate_tales import AGES, SUBJECTS, class_matches, matches, validate  # noqa: E402
 
 PLAN_RANK = {"top": 0, "fast": 1, "free": 2}
 TYPE_ORDER = ["app", "audio", "podcast", "website", "youtube", "telegram"]
@@ -41,7 +43,11 @@ ICONS = {
     "smile": '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "check": '<path d="M5 12.5 10 17 19 7"/>',
+    "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    "layers": '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.6-9-8.6z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
 }
+SUBJECT_ICON = {"coding": "code", "math": "layers", "english": "globe", "chess": "shield", "art": "palette"}
 
 
 icon = icon_factory(ICONS)
@@ -53,6 +59,27 @@ def coll_path(cid, lang):
 
 def tale_path(tid, lang):
     return prefix(lang) + "/t/" + tid + "/"
+
+
+def classes_path(lang):
+    return prefix(lang) + "/classes/"
+
+
+def class_path(cid, lang):
+    return prefix(lang) + "/classes/" + cid + "/"
+
+
+def plural(n, forms, lang):
+    """'41 ресурс' / '27 шкіл' / '3 schools': forms = [one, few, many] (ru/uk) or [one, many] (en)."""
+    if lang == "en" or len(forms) == 2:
+        return "%d %s" % (n, forms[0] if n == 1 else forms[-1])
+    if n % 10 == 1 and n % 100 != 11:
+        w = forms[0]
+    elif 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        w = forms[1]
+    else:
+        w = forms[2]
+    return "%d %s" % (n, w)
 
 
 def display_name(t, lang):
@@ -82,7 +109,7 @@ def sort_tales(tales, lang, plan):
 
 class Site(BaseSite):
     THEME_COLOR = "#f7f6fd"
-    GENERATED_DIRS = ("best", "t", "ru", "uk")
+    GENERATED_DIRS = ("best", "t", "classes", "ru", "uk")
     DATA_VAR = "TN"
 
     def __init__(self):
@@ -92,6 +119,14 @@ class Site(BaseSite):
         self.updated = data.get("updated", "")
         self.colls = self.load("collections.json")["collections"]
         self.sorted = {l: sort_tales(self.all, l, self.money.plan) for l in LANGS}
+        cdata = self.load("classes.json")
+        self.ccolls = cdata["collections"]
+        self.classes = sorted(cdata["classes"], key=lambda x: (
+            PLAN_RANK.get(self.money.plan(x), 2), not x.get("featured"), SUBJECTS.index(x["subject"]), x["name"].lower()))
+        self.updated = max(self.updated, cdata.get("updated", ""))
+
+    def coll_classes(self, c):
+        return [x for x in self.classes if class_matches(x, c["rule"])]
 
     def coll_tales(self, c, lang):
         return [t for t in self.sorted[lang] if matches(t, c["rule"])]
@@ -102,23 +137,24 @@ class Site(BaseSite):
         h = home_path(lang)
         langs = self.lang_switch(lang, alt_paths)
         return (
-            '<a class="skip-link" href="%s#tales">%s</a>\n'
+            '<a class="skip-link" href="%s#sections">%s</a>\n'
             '<header class="header"><div class="container header__inner">'
-            '<a class="logo" href="%s">%s<span>Tale<b>Nook</b></span></a>'
-            '<nav class="nav" aria-label="Main"><a href="%s#best">%s</a><a href="%s#tales">%s</a>'
+            '<a class="logo" href="%s">%s<span class="logo__text"><span>Tale<b>Nook</b></span><small class="logo__sub">%s</small></span></a>'
+            '<nav class="nav" aria-label="Main"><a href="%s#tales">%s</a><a href="%s">%s</a><a href="%s#best">%s</a>'
             '<a class="nav__cta" href="%s#add">%s</a></nav>'
             '<div class="lang" role="group" aria-label="Language">%s</div>'
             '</div></header>\n'
-        ) % (h, esc(T["skip"]), h, icon("moon", "logo__mark"), h, esc(T["navBest"]), h, esc(T["navTales"]),
-             h, esc(T["navAdd"]), langs)
+        ) % (h, esc(T["skip"]), h, icon("moon", "logo__mark"), esc(T["classes"]["tagline"]), h, esc(T["navTales"]),
+             classes_path(lang), esc(T["classes"]["nav"]), h, esc(T["navBest"]), h, esc(T["navAdd"]), langs)
 
     def footer(self, lang):
         T = self.i18n[lang]
-        links = " ".join('<a href="%s">%s</a>' % (coll_path(c["id"], lang), esc(c["name_" + lang])) for c in self.colls)
+        links = " ".join('<a href="%s">%s</a>' % (coll_path(c["id"], lang), esc(c["name_" + lang])) for c in self.colls + self.ccolls)
+        links += ' <a href="%s">%s</a>' % (classes_path(lang), esc(T["classes"]["h1"]))
         return ('<footer class="footer"><div class="container">'
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
                 '<p>%s</p>%s<p class="footer__meta">%s: %s &middot; &copy; 2026 TaleNook</p>'
-                '</div></footer>\n') % (esc(T["navBest"]), links, esc(T["footer"]), self.affiliate_note(lang, self.all),
+                '</div></footer>\n') % (esc(T["navBest"]), links, esc(T["footer"]), self.affiliate_note(lang, self.all + self.classes),
                                         esc(T["updated"]), esc(self.updated))
 
     def flags(self, t, T):
@@ -171,6 +207,7 @@ class Site(BaseSite):
     def apply_dialog(self, lang):
         T = self.i18n[lang]
         type_opts = "".join('<option value="%s">%s</option>' % (k, esc(T["types"][k])) for k in TYPE_ORDER)
+        type_opts += '<option value="classes">%s</option>' % esc(T["hub"]["formClasses"])  # online schools (classes.json)
         plan_opts = "".join('<option value="%s">%s — %s</option>' % (p["id"], esc(p["name"]), esc(p["price"])) for p in T["plans"])
 
         def fld(fid, label, ph, typ="text", req=True):
@@ -240,16 +277,18 @@ class Site(BaseSite):
             '<body class="page-home">\n' + self.header(lang, alt) +
             '<main>'
             '<section class="hero"><div class="container">'
+            '<p class="hero__eyebrow">%s</p>'
             '<h1 class="hero__title">%s</h1><p class="hero__sub">%s</p>'
-            '<form class="search" role="search" action="#tales" onsubmit="return false">'
-            '<label class="visually-hidden" for="q">%s</label>'
-            '<input id="q" class="search__input" type="search" placeholder="%s" autocomplete="off"></form>'
+            '%s'
             '</div></section>'
             '<section id="best" class="section"><div class="container">'
             '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="colls">%s</div>'
             '</div></section>'
             '<section id="tales" class="section section--alt"><div class="container">'
             '<h2 class="section__title">%s</h2>'
+            '<form class="search search--in" role="search" action="#tales" onsubmit="return false">'
+            '<label class="visually-hidden" for="q">%s</label>'
+            '<input id="q" class="search__input" type="search" placeholder="%s" autocomplete="off"></form>'
             '<div class="filters"><div class="fchips" role="group" aria-label="%s">%s</div>'
             '<div class="fselects"><label class="fsel"><span>%s</span><select id="fAgeSel">%s</select></label>'
             '<label class="fsel"><span>%s</span><select id="fLangSel">%s</select></label>'
@@ -260,20 +299,20 @@ class Site(BaseSite):
             '<div class="grid" id="grid">%s</div>'
             '<div class="empty" id="empty" hidden><p>%s</p><button type="button" class="btn btn--ghost" id="resetBtn">%s</button></div>'
             '</div></section>'
-            '<section id="add" class="section"><div class="container">'
+            '%s'
+            '<section id="add" class="section section--alt"><div class="container">'
             '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="tiers%s">%s</div>'
             '<p class="paynote">%s</p></div></section>'
-            '<section id="faq" class="section section--alt"><div class="container container--narrow">'
+            '<section id="faq" class="section"><div class="container container--narrow">'
             '<h2 class="section__title">%s</h2><div class="faq">%s</div></div></section>'
             '</main>\n'
-        ) % (esc(T["heroTitle"]), esc(T["heroSub"].replace("{n}", str(n))),
-             esc(T["searchLabel"]), esc(T["searchPh"]),
+        ) % (esc(T["hub"]["eyebrow"]), esc(T["heroTitle"]), esc(T["heroSub"].replace("{n}", str(n))), self.hubs(lang),
              esc(T["bestTitle"]), esc(T["bestSub"]), colls,
-             esc(T["talesTitle"]), esc(T["filterType"]), chips,
+             esc(T["talesTitle"]), esc(T["searchLabel"]), esc(T["searchPh"]), esc(T["filterType"]), chips,
              esc(T["filterAge"]), a_opts, esc(T["filterLang"]), l_opts, esc(T["filterPrice"]), p_opts,
              esc(T["noAds"]), esc(T["offline"]),
              esc(T["found"].replace("{n}", str(n)).replace("{total}", str(n))), cards,
-             esc(T["empty"]), esc(T["reset"]),
+             esc(T["empty"]), esc(T["reset"]), self.home_classes(lang),
              esc(T["addTitle"]), esc(T["addSub"]), " tiers--single" if len(T["plans"]) == 1 else "", plans, esc(T["payNote"]),
              esc(T["faqTitle"]), faq)
         body += self.apply_dialog(lang) + self.footer(lang)
@@ -375,6 +414,192 @@ class Site(BaseSite):
         body += self.footer(lang) + "</body>\n</html>\n"
         self.files[tale_path(t["id"], lang).lstrip("/") + "index.html"] = self.head(lang, title, desc, tale_path(t["id"], lang), alt, jsonld) + body
 
+    # ---------- online classes (classes.json) ----------
+    def class_card(self, x, lang, heading="h3"):
+        T, C = self.i18n[lang], self.i18n[lang]["classes"]
+        plan = self.money.plan(x)
+        href, rel = self.money.outbound(x, "noopener nofollow")
+        cls, badge = "card card--class", ""
+        if plan == "top":
+            cls += " card--top"
+            badge = '<span class="badge badge--top">%s</span>' % esc(T["top"])
+        elif plan == "fast":
+            badge = '<span class="badge badge--ok">%s%s</span>' % (icon("check", "ico ico--sm"), esc(T["verified"]))
+        return (
+            '<article class="%s">'
+            '<div class="card__top"><span class="chip">%s%s</span>%s</div>'
+            '<%s class="card__name"><a href="%s">%s</a></%s>'
+            '<p class="card__meta"><span>%s%s: %s</span></p>'
+            '<p class="card__desc">%s</p>'
+            '<div class="card__actions"><a class="btn btn--primary" href="%s" target="_blank" rel="%s">%s</a>'
+            '<a class="btn btn--ghost" href="%s">%s</a></div>'
+            '</article>'
+        ) % (cls, icon(SUBJECT_ICON[x["subject"]], "ico ico--sm"), esc(C["subjects"][x["subject"]]), badge,
+             heading, class_path(x["id"], lang), esc(x["name"]), heading,
+             icon("globe", "ico ico--sm"), esc(C["learnLabel"]), esc(C["learn"][x["learning_lang"]]),
+             esc(x["desc_" + lang]), esc(href), rel, esc(self.money.visit_label(x, lang, T["visit"])),
+             class_path(x["id"], lang), esc(T["details"]))
+
+    def class_coll_tile(self, c, lang, mini=False):
+        T = self.i18n[lang]
+        if mini:
+            return '<a class="coll coll--mini" href="%s"><span class="coll__ico">%s</span><span class="coll__name">%s</span></a>' % (
+                coll_path(c["id"], lang), icon(c["icon"]), esc(c["name_" + lang]))
+        return ('<a class="coll" href="%s"><span class="coll__ico">%s</span><h3 class="coll__name">%s</h3>'
+                '<p class="coll__text">%s</p><span class="coll__more">%s %s</span><span class="coll__count">%d</span></a>') % (
+            coll_path(c["id"], lang), icon(c["icon"]), esc(c["name_" + lang]), esc(c["intro_" + lang]),
+            esc(T["explore"]), icon("arrow", "ico ico--sm"), len(self.coll_classes(c)))
+
+    def classes_mini_tile(self, lang):
+        return '<a class="coll coll--mini" href="%s"><span class="coll__ico">%s</span><span class="coll__name">%s</span></a>' % (
+            classes_path(lang), icon("book"), esc(self.i18n[lang]["classes"]["h1"]))
+
+    def hubs(self, lang):
+        """Hero of the home page: the sections of the family hub, side by side (tales, online classes)."""
+        H = self.i18n[lang]["hub"]
+        tiles = [("tales", home_path(lang) + "#tales", "moon", H["hubTalesTitle"], H["hubTalesText"],
+                  plural(len(self.all), H["talesForms"], lang), H["hubTalesCta"]),
+                 ("classes", classes_path(lang), "book", H["hubClassesTitle"], H["hubClassesText"],
+                  plural(len(self.classes), H["classesForms"], lang), H["hubClassesCta"])]
+        return '<nav id="sections" class="hubs" aria-label="%s">%s</nav>' % (esc(H["hubsLabel"]), "".join(
+            '<a class="hub hub--%s" href="%s"><span class="hub__ico">%s</span><span class="hub__title">%s</span>'
+            '<span class="hub__text">%s</span><span class="hub__foot"><span class="hub__count">%s</span>'
+            '<span class="hub__cta">%s %s</span></span></a>' % (
+                key, href, icon(ico), esc(title), esc(text), esc(count), esc(cta), icon("arrow", "ico ico--sm"))
+            for key, href, ico, title, text, count, cta in tiles))
+
+    def home_classes(self, lang):
+        """Home page block: a few classes + the class collections + a link to all of them."""
+        C = self.i18n[lang]["classes"]
+        n = len(self.classes)
+        return ('<section id="classes" class="section"><div class="container">'
+                '<h2 class="section__title">%s</h2><p class="section__sub">%s</p>'
+                '<div class="colls colls--mini">%s</div>'
+                '<div class="grid grid--classes">%s</div>'
+                '<p class="back"><a class="btn btn--primary" href="%s">%s %s</a></p>'
+                '</div></section>') % (
+            esc(C["homeTitle"]), esc(C["homeSub"].replace("{n}", str(n))),
+            "".join(self.class_coll_tile(c, lang, mini=True) for c in self.ccolls),
+            "".join(self.class_card(x, lang) for x in self.classes[:6]),
+            classes_path(lang), esc(C["all"].replace("{n}", str(n))), icon("arrow", "ico ico--sm"))
+
+    def classes_page(self, lang):
+        T, C = self.i18n[lang], self.i18n[lang]["classes"]
+        alt = {l: classes_path(l) for l in LANGS}
+        n = len(self.classes)
+        groups = ""
+        for sub in SUBJECTS:
+            xs = [x for x in self.classes if x["subject"] == sub]
+            if xs:
+                groups += '<section class="section-in" id="%s"><h2>%s%s <span class="count">%d</span></h2><div class="grid">%s</div></section>' % (
+                    sub, icon(SUBJECT_ICON[sub], "ico"), esc(C["subjects"][sub]), len(xs), "".join(self.class_card(x, lang) for x in xs))
+        jumps = "".join('<a class="coll coll--mini" href="#%s"><span class="coll__ico">%s</span><span class="coll__name">%s</span></a>' % (
+            sub, icon(SUBJECT_ICON[sub]), esc(C["subjects"][sub])) for sub in SUBJECTS if any(x["subject"] == sub for x in self.classes))
+        jsonld = [
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": T["home"], "item": self.site_url + home_path(lang)},
+                {"@type": "ListItem", "position": 2, "name": C["h1"], "item": self.site_url + classes_path(lang)}]},
+            {"@context": "https://schema.org", "@type": "ItemList", "name": C["h1"], "numberOfItems": n,
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": self.site_url + class_path(x["id"], lang),
+                                  "name": x["name"]} for i, x in enumerate(self.classes)]},
+        ]
+        body = (
+            '<body class="page-coll page-classes">\n' + self.header(lang, alt) +
+            '<main><div class="container">'
+            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">%s</a> / <span>%s</span></nav>'
+            '<header class="coll-hero"><span class="coll-hero__ico">%s</span><h1>%s</h1><p class="coll-hero__tag">%s</p></header>'
+            '<section class="section-in"><h2>%s</h2><div class="colls colls--mini">%s</div></section>'
+            '<section class="section-in"><h2>%s</h2><div class="colls colls--mini">%s</div></section>'
+            '%s'
+            '<p class="back"><a class="btn btn--ghost" href="%s#tales">%s</a></p>'
+            '</div></main>\n'
+        ) % (home_path(lang), esc(T["home"]), esc(C["h1"]), icon("book"), esc(C["h1"]), esc(C["intro"]),
+             esc(C["collsTitle"]), "".join(self.class_coll_tile(c, lang, mini=True) for c in self.ccolls),
+             esc(C["bySubject"]), jumps, groups, home_path(lang), esc(T["tBack"]))
+        body += self.footer(lang) + "</body>\n</html>\n"
+        title = C["title"]
+        desc = C["metaDesc"].replace("{n}", str(n))
+        self.files[classes_path(lang).lstrip("/") + "index.html"] = self.head(lang, title, desc, classes_path(lang), alt, jsonld) + body
+
+    def class_collection(self, c, lang):
+        T, C = self.i18n[lang], self.i18n[lang]["classes"]
+        xs = self.coll_classes(c)
+        alt = {l: coll_path(c["id"], l) for l in LANGS}
+        name = c["name_" + lang]
+        title = C["cTitle"].replace("{name}", name).replace("{n}", str(len(xs)))
+        others = "".join(self.class_coll_tile(o, lang, mini=True) for o in self.ccolls if o["id"] != c["id"])
+        others += self.classes_mini_tile(lang)
+        jsonld = [
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": T["home"], "item": self.site_url + home_path(lang)},
+                {"@type": "ListItem", "position": 2, "name": C["h1"], "item": self.site_url + classes_path(lang)},
+                {"@type": "ListItem", "position": 3, "name": name, "item": self.site_url + coll_path(c["id"], lang)}]},
+            {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(xs),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": self.site_url + class_path(x["id"], lang),
+                                  "name": x["name"]} for i, x in enumerate(xs)]},
+        ]
+        body = (
+            '<body class="page-coll">\n' + self.header(lang, alt) +
+            '<main><div class="container">'
+            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">%s</a> / <a href="%s">%s</a> / <span>%s</span></nav>'
+            '<header class="coll-hero"><span class="coll-hero__ico">%s</span><h1>%s</h1><p class="coll-hero__tag">%s</p></header>'
+            '<section class="section-in"><h2>%s: %d</h2><div class="grid">%s</div></section>'
+            '<section class="section-in"><h2>%s</h2><div class="colls colls--mini">%s</div></section>'
+            '<p class="back"><a class="btn btn--ghost" href="%s">%s</a></p>'
+            '</div></main>\n'
+        ) % (home_path(lang), esc(T["home"]), classes_path(lang), esc(C["h1"]), esc(name),
+             icon(c["icon"]), esc(name), esc(c["intro_" + lang]),
+             esc(T["cFor"]), len(xs), "".join(self.class_card(x, lang) for x in xs),
+             esc(T["cOther"]), others, classes_path(lang), esc(C["back"]))
+        body += self.footer(lang) + "</body>\n</html>\n"
+        self.files[coll_path(c["id"], lang).lstrip("/") + "index.html"] = self.head(lang, title, c["intro_" + lang], coll_path(c["id"], lang), alt, jsonld) + body
+
+    def class_page(self, x, lang):
+        T, C = self.i18n[lang], self.i18n[lang]["classes"]
+        alt = {l: class_path(x["id"], l) for l in LANGS}
+        name, desc = x["name"], x["desc_" + lang]
+        subject = C["subjects"][x["subject"]]
+        title = C["itemTitle"].replace("{name}", name).replace("{subject}", subject if x["subject"] == "english" and lang == "en" else subject.lower())
+        href, rel = self.money.outbound(x, "noopener nofollow")
+        others = [o for o in self.classes if o["id"] != x["id"]]
+        others.sort(key=lambda o: (o["subject"] != x["subject"], o["learning_lang"] != x["learning_lang"]))
+        in_colls = [c for c in self.ccolls if class_matches(x, c["rule"])]
+        colls_html = '<section class="section-in"><h2>%s</h2><div class="colls colls--mini">%s%s</div></section>' % (
+            esc(C["collsTitle"]), "".join(self.class_coll_tile(c, lang, mini=True) for c in in_colls), self.classes_mini_tile(lang))
+        org = {"@context": "https://schema.org", "@type": "EducationalOrganization", "name": name, "description": desc,
+               "url": x["url"] or self.site_url + class_path(x["id"], lang)}
+        jsonld = [org, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": T["home"], "item": self.site_url + home_path(lang)},
+            {"@type": "ListItem", "position": 2, "name": C["h1"], "item": self.site_url + classes_path(lang)},
+            {"@type": "ListItem", "position": 3, "name": name, "item": self.site_url + class_path(x["id"], lang)}]}]
+        body = (
+            '<body class="page-tale">\n' + self.header(lang, alt) +
+            '<main><div class="container">'
+            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">%s</a> / <a href="%s">%s</a> / <span>%s</span></nav>'
+            '<article class="vendor"><div class="vendor__main">'
+            '<span class="chip">%s%s</span><h1 class="vendor__name">%s</h1>'
+            '<p class="vendor__place">%s%s: %s</p>'
+            '<h2>%s</h2><p class="vendor__desc">%s</p>'
+            '<p><a class="btn btn--primary btn--lg" href="%s" target="_blank" rel="%s">%s %s</a></p>'
+            '<p class="vendor__note">%s</p></div>'
+            '<aside class="vendor__side"><dl class="facts">'
+            '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl>'
+            '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a>%s</div></aside>'
+            '</article>%s'
+            '<section class="section-in"><h2>%s</h2><div class="grid">%s</div></section>'
+            '<p class="back"><a class="btn btn--ghost" href="%s">%s</a></p>'
+            '</div></main>\n'
+        ) % (home_path(lang), esc(T["home"]), classes_path(lang), esc(C["h1"]), esc(name),
+             icon(SUBJECT_ICON[x["subject"]], "ico ico--sm"), esc(subject), esc(name),
+             icon("globe", "ico ico--sm"), esc(C["learnLabel"]), esc(C["learn"][x["learning_lang"]]),
+             esc(T["tAbout"]), esc(desc),
+             esc(href), rel, esc(self.money.visit_label(x, lang, T["visit"])), icon("arrow", "ico ico--sm"), esc(C["note"]),
+             esc(C["subjectLabel"]), esc(subject), esc(C["learnLabel"]), esc(C["learn"][x["learning_lang"]]),
+             esc(T["tClaim"]), esc(T["tClaimText"]), self.claim_link(lang, x["id"]), esc(T["tUpgrade"]), self.pay_buttons(x, lang),
+             colls_html, esc(C["similar"]), "".join(self.class_card(o, lang) for o in others[:6]), classes_path(lang), esc(C["back"]))
+        body += self.footer(lang) + "</body>\n</html>\n"
+        self.files[class_path(x["id"], lang).lstrip("/") + "index.html"] = self.head(lang, title, desc, class_path(x["id"], lang), alt, jsonld) + body
+
     def data_js(self, lang):
         T = self.i18n[lang]
         data = {
@@ -402,6 +627,9 @@ class Site(BaseSite):
         groups = [{l: home_path(l) for l in LANGS}]
         groups += [{l: coll_path(c["id"], l) for l in LANGS} for c in self.colls]
         groups += [{l: tale_path(t["id"], l) for l in LANGS} for t in self.sorted["en"]]
+        groups += [{l: classes_path(l) for l in LANGS}]
+        groups += [{l: coll_path(c["id"], l) for l in LANGS} for c in self.ccolls]
+        groups += [{l: class_path(x["id"], l) for l in LANGS} for x in self.classes]
         super().sitemap(groups, self.updated)
 
     def build(self):
@@ -412,6 +640,11 @@ class Site(BaseSite):
                 self.collection(c, l)
             for t in self.all:
                 self.tale(t, l)
+            self.classes_page(l)
+            for c in self.ccolls:
+                self.class_collection(c, l)
+            for x in self.classes:
+                self.class_page(x, l)
         self.sitemap()
         return self.write_files()
 
@@ -428,7 +661,8 @@ def main():
     if bad:
         print("Cyrillic found in EN pages:", bad[:5])
         sys.exit(1)
-    print("Built %d files for %s (%d resources, %d collections)" % (n, site.site_url, len(site.all), len(site.colls)))
+    print("Built %d files for %s (%d resources, %d collections, %d online classes, %d class collections)" % (
+        n, site.site_url, len(site.all), len(site.colls), len(site.classes), len(site.ccolls)))
 
 
 if __name__ == "__main__":

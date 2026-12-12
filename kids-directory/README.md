@@ -1,6 +1,6 @@
-# TaleNook: fairy tale resources for kids
+# TaleNook: tales, classes and growing up
 
-Static catalog for parents: fairy tale apps, audio stories, podcasts, websites, YouTube and Telegram channels for kids aged 0-10, in English, Ukrainian and Russian. Site languages: EN (`/`), RU (`/ru/`), UA (`/uk/`).
+Static catalog for parents: fairy tale apps, audio stories, podcasts, websites, YouTube and Telegram channels for kids aged 0-10, in English, Ukrainian and Russian, plus online classes (coding, math, English, chess, art). The classes came from KiddoLearn Online in December 2026; its old site only redirects here (`kids-online-classes/vercel.json`, checked by `core/test_moved_sites.py`). Site languages: EN (`/`), RU (`/ru/`), UA (`/uk/`).
 
 No frameworks and no build step on the hosting side: the generated pages are committed.
 
@@ -9,11 +9,12 @@ No frameworks and no build step on the hosting side: the generated pages are com
 | Path | What it is |
 | --- | --- |
 | `tales.json` | Source data: one entry per resource (type, ages, languages, platforms, price, ads, offline, descriptions in 3 languages) |
+| `classes.json` | Online classes: `classes` (id, name, url, desc_en/ru/uk, subject, learning_lang, added_at, optional featured / plan) and their `collections` (rule on subject / learning_lang). Pages: `/classes/`, `/classes/<id>/`, collections under `/best/<id>/` |
 | `collections.json` | Collections such as "Fairy tales in Ukrainian", each defined by a filter rule |
 | `i18n.json` | UI strings for en / ru / uk |
 | `site.json` | `site_url`, `contact_email`, `github_issues`, `metrika_id` |
-| `validate_tales.py` | Checks `tales.json` and `collections.json` (fields, enums, translations, every collection has 3+ resources) |
-| `build_site.py` | Generates `index.html`, `ru/`, `uk/`, `best/<id>/`, `t/<id>/`, `assets/data-*.js`, `sitemap.xml`, `robots.txt` |
+| `validate_tales.py` | Checks `tales.json`, `collections.json` and `classes.json` (no .ru / .by / .su sites, unique collection ids) (fields, enums, translations, every collection has 3+ resources) |
+| `build_site.py` | Generates `index.html`, `ru/`, `uk/`, `best/<id>/`, `t/<id>/`, `classes/`, `classes/<id>/`, `assets/data-*.js`, `sitemap.xml`, `robots.txt` |
 | `assets/` | `styles.css`, `app.js` (filters, search, application form), `favicon.svg` |
 | `research/make_tales.py` | One-off script that created the first `tales.json`. Do not re-run it: it overwrites manual edits |
 

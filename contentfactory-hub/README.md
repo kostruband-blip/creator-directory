@@ -16,4 +16,4 @@ verification files, `robots.txt`, the IndexNow key and the old `sitemap.xml` (so
 the old addresses and pick up the redirects).
 
 **Do not delete the folder or the Vercel project `contentfactoryhub`**: the old addresses would turn into 404s.
-`core/test_moved_hub.py` checks that every address of the old sitemap lands on a real CreatorDirectory page.
+`core/test_moved_sites.py` checks that every address of the old sitemap lands on a real CreatorDirectory page.

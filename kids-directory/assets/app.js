@@ -139,7 +139,7 @@
     return [
       "Plan: " + planLabel(v.plan),
       "Resource: " + v.name,
-      "Format: " + (T.types[v.type] || v.type) + " [" + v.type + "]",
+      "Format: " + (T.types[v.type] || $("#fType").selectedOptions[0].text) + " [" + v.type + "]",
       "Languages: " + (v.langs || "-"),
       "Age: " + (v.age || "-"),
       "Link: " + v.url,
