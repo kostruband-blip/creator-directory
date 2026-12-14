@@ -189,6 +189,15 @@ jobs:
           HC: ${{ secrets.HEALTHCHECKS_URL }}
           STATUS: ${{ job.status }}
         run: |
+          # Pasted secrets often carry a space, a line break or quotes: curl then fails with
+          # exit code 3 ("bad URL") and Healthchecks.io raises a false alarm. Clean them off.
+          HC=$(printf '%s' "$HC" | tr -d "[:space:]\"'<>")
+          HC=${HC%/}
           if [ -z "$HC" ]; then echo "HEALTHCHECKS_URL not set: nobody watches the watchdog (docs/cron-job.md)"; exit 0; fi
+          case "$HC" in
+            https://*/*) ;;
+            *) echo "::error::HEALTHCHECKS_URL must be the full ping address https://hc-ping.com/... (Healthchecks.io -> check -> Ping URL). Fix the secret: docs/cron-job.md"; exit 1 ;;
+          esac
           URL="$HC"; [ "$STATUS" = "success" ] || URL="$HC/fail"
-          curl -fsS -m 10 --retry 5 -o /dev/null "$URL" && echo "pinged ($STATUS)"
+          if curl -fsS -m 10 --retry 5 -o /dev/null "$URL"; then echo "pinged ($STATUS)"; else
+            echo "::error::Healthchecks.io ping failed (curl exit $?): check the HEALTHCHECKS_URL secret (docs/cron-job.md)"; exit 1; fi

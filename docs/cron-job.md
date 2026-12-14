@@ -119,6 +119,6 @@
    - **Schedule → Cron**: выражение `37 10 * * *`, **Server's time zone** `Europe/Kyiv`, **Grace time** `1 hour`;
    - **Integrations**: включите Telegram.
 4. Скопируйте у проверки **Ping URL** (вида `https://hc-ping.com/xxxxxxxx-...`).
-5. В GitHub: https://github.com/kostruband-blip/creator-directory/settings/secrets/actions → **New repository secret**: имя `HEALTHCHECKS_URL`, значение — этот адрес.
+5. В GitHub: https://github.com/kostruband-blip/creator-directory/settings/secrets/actions → **New repository secret**: имя `HEALTHCHECKS_URL`, значение — этот адрес. Только сам адрес целиком, начиная с `https://hc-ping.com/`: без кавычек, пробелов и слов вокруг. Если в ежедневном запуске шаг «Dead man's switch» пишет ошибку про HEALTHCHECKS_URL — откройте секрет (**Update**) и вставьте адрес заново.
 
 Дальше каждый запуск «Ежедневного пополнения» от cron-job.org в конце отмечается в Healthchecks.io (при ошибке — как неудачный). Если до 11:37 по Киеву отметки нет, Healthchecks.io пришлёт в Telegram сообщение, что проверка «down». Ручные и пробные запуски не отмечаются, чтобы не скрыть пропуск по расписанию.
