@@ -233,7 +233,8 @@ def test_classes():
     root = copy_repo(["kids-directory"])
     try:
         ad = R.make("classes", TODAY, repo=root)
-        ok(ad.weak_subjects()[0] == "art", "the subject with the fewest schools is asked first: %s" % ad.weak_subjects())
+        counts = {s: sum(1 for x in ad.data["classes"] if x["subject"] == s) for s in ad.weak_subjects()}
+        ok(counts[ad.weak_subjects()[0]] == min(counts.values()), "the subject with the fewest schools is asked first: %s" % counts)
         before = len(json.load(open(ad.path, encoding="utf-8"))["classes"])
         g = FakeGemini()
         rep = R.run(ad, g, 5, opener=fake_open)

@@ -7,10 +7,16 @@ the "Publish approved app" step) AND its site answers 200 with the app's title a
 TaleNook does not list yet gets a card (featured, plan "top", like the other own products). The description is
 built only from the app's own data (no Gemini, nothing invented).
 
+Factory apps are learning games: they get "own": true and "section": "games" (TaleNook lists them on games/,
+not among the fairy tales). At most build_site.OWN_TOP own products lead any list; --rank decides which: it reads
+the Metrika visits of the last 30 days of every own product (counters from the Skazki site.json files, token
+YANDEX_METRIKA_TOKEN) and writes kids-directory/own_rank.json {"order": [...]} when the order changes. Without
+the token or any readable counter nothing changes (TaleNook: the order in tales.json, the newest game first).
+
 Runs every day as the first step of "Daily catalog update" (daily_update.yml), before the rotation; the same
 publishing checks as the daily update (core/daily_update.publish_checks "tales"); nothing changes when they fail.
 
-    python3 core/own_apps.py --skazki /path/to/Skazki [--today YYYY-MM-DD] [--dry-run] [--report out.txt]
+    python3 core/own_apps.py --skazki /path/to/Skazki [--today YYYY-MM-DD] [--dry-run] [--report out.txt] [--rank]
 """
 import argparse
 import datetime
@@ -20,6 +26,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from urllib.parse import urlparse
 
@@ -28,6 +35,8 @@ sys.path.insert(0, REPO)
 from core import daily_update as D  # noqa: E402
 
 SKAZKI_GIT = "https://github.com/kostruband-blip/Skazki.git"
+METRIKA_API = os.environ.get("METRIKA_API", "https://api-metrika.yandex.net").rstrip("/")
+RANK_FILE = os.path.join("kids-directory", "own_rank.json")
 AGES = [(0, 3), (3, 5), (5, 7), (7, 10)]
 UA = "Mozilla/5.0 (compatible; TaleNookBot/1.0; +https://talenook.vercel.app/)"
 
@@ -130,6 +139,8 @@ def card(slug, site, app, today):
         "featured": True,
         "plan": "top",
         "added_at": today,
+        "own": True,
+        "section": "games",
     }
 
 
@@ -182,7 +193,7 @@ def sync(skazki, today, repo=REPO, opener=live, dry_run=False):
         if not ok:
             rep["skipped"].append("%s: %s — %s" % (c["name"], c["url"], why))
             continue
-        data["tales"].insert(sum(1 for x in data["tales"] if x.get("featured") and x.get("plan") == "top"), c)
+        data["tales"].append(c)  # the place on the site comes from build_site (games/ + own_rank.json), not from here
         ids.add(c["id"])
         hosts.add(host(c["url"]))
         rep["added"].append(c)
@@ -197,6 +208,61 @@ def sync(skazki, today, repo=REPO, opener=live, dry_run=False):
     return rep
 
 
+def counters(skazki):
+    """{host: Metrika counter id} of every Skazki site (apps/<slug>/site.json and the top-level sites: web/, lullaby/...)."""
+    out = {}
+    for path in glob.glob(os.path.join(skazki, "*", "site.json")) + glob.glob(os.path.join(skazki, "apps", "*", "site.json")):
+        try:
+            site = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        cid = str(site.get("metrika_id") or "").strip()
+        if cid.isdigit() and host(str(site.get("site_url") or "")):
+            out[host(site["site_url"])] = cid
+    return out
+
+
+def visits(token, cid):
+    """Visits of the last 30 days of one counter, or None when the token cannot read it."""
+    q = urllib.parse.urlencode({"ids": cid, "metrics": "ym:s:visits", "date1": "30daysAgo", "date2": "today"})
+    req = urllib.request.Request(METRIKA_API + "/stat/v1/data?" + q, headers={"Authorization": "OAuth " + token, "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return int((json.load(r).get("totals") or [0])[0])
+    except Exception:  # noqa: BLE001 - no access / network: this product simply has no number today
+        return None
+
+
+def rank(skazki, token, today, repo=REPO, fetch=visits):
+    """Order the own products by Metrika visits (then the newest) -> {"order", "visits", "changed"} or None when no
+    counter could be read (own_rank.json stays as it is)."""
+    tales = json.load(open(os.path.join(repo, "kids-directory", "tales.json"), encoding="utf-8"))["tales"]
+    own = [t for t in tales if t.get("own")]
+    cmap = counters(skazki)
+    seen = {}
+    for t in own:
+        cid = cmap.get(host(t.get("url") or ""))
+        n = fetch(token, cid) if cid and token else None
+        if n is not None:
+            seen[t["id"]] = n
+    if not seen:
+        return None
+    index = {t["id"]: i for i, t in enumerate(own)}
+    newest_game = lambda t: -int(t["added_at"].replace("-", "")) if t.get("section") == "games" else 0  # noqa: E731
+    order = [t["id"] for t in sorted(own, key=lambda t: (-seen.get(t["id"], 0), newest_game(t), index[t["id"]]))]
+    path = os.path.join(repo, RANK_FILE)
+    try:
+        old = json.load(open(path, encoding="utf-8")).get("order")
+    except (OSError, ValueError, AttributeError):
+        old = None
+    changed = old != order
+    if changed:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"order": order, "source": "Yandex Metrika visits, last 30 days (core/own_apps.py --rank)",
+                                "updated": today}, indent=2, ensure_ascii=False) + "\n")
+    return {"order": order, "visits": seen, "changed": changed}
+
+
 def report(rep, dry_run, today):
     if not rep["added"] and not rep["problems"]:
         return ""
@@ -208,11 +274,20 @@ def report(rep, dry_run, today):
         lines.append("Найдено %d, но проверка перед публикацией не прошла — ничего не опубликовано:" % len(rep["added"]))
         lines += ["  – %s" % D.esc(p[:300]) for p in rep["problems"][:5]]
     else:
-        lines.append("Добавлено вверх каталога (рамка «Выбор каталога»): %d" % len(rep["added"]))
+        lines.append("Добавлено в раздел «Развивающие игры» (рамка «Выбор каталога»): %d" % len(rep["added"]))
     if not rep["problems"]:
         for c in rep["added"]:
             lines.append("• <b>%s</b> — %s\n  в каталоге: %s/t/%s/" % (D.esc(c["name"]), c["url"], site, c["id"]))
     return "\n".join(lines)
+
+
+def rank_report(r, names):
+    """Telegram lines about a new order of the own products (only when it changed)."""
+    if not r or not r["changed"]:
+        return ""
+    top = ", ".join("%s (%d)" % (D.esc(names.get(i, i)), r["visits"].get(i, 0)) for i in r["order"][:3])
+    return ("<b>Ваши продукты: новый порядок по Метрике</b> (визиты за 30 дней)\n"
+            "Первыми в списках и подборках TaleNook теперь: %s." % top)
 
 
 def main(argv):
@@ -221,12 +296,33 @@ def main(argv):
     ap.add_argument("--today", default="")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--report", default="")
+    ap.add_argument("--rank", action="store_true", help="order the own products by Metrika visits (YANDEX_METRIKA_TOKEN)")
     a = ap.parse_args(argv)
     today = a.today or datetime.datetime.now(D.KYIV).date().isoformat()
+    extra = ""
+    if a.rank and not a.dry_run:  # first, on a clean tree: a failing check throws away only the new order
+        token = os.environ.get("YANDEX_METRIKA_TOKEN", "").strip()
+        r = rank(a.skazki, token, today) if token else None
+        if not token:
+            print("rank: YANDEX_METRIKA_TOKEN is not set, the newest own products lead")
+        elif r is None:
+            print("rank: the token cannot read any counter of the own products, the order stays")
+        elif not r["changed"]:
+            print("rank: the order by visits did not change")
+        else:
+            problems = D.publish_checks("tales")
+            if problems:
+                print("rank: the checks failed, the order stays: %s" % "; ".join(problems)[:500])
+                D.discard("tales")
+            else:
+                tales = json.load(open(os.path.join(REPO, "kids-directory", "tales.json"), encoding="utf-8"))["tales"]
+                extra = rank_report(r, {t["id"]: t["name"] for t in tales})
     rep = sync(a.skazki, today, dry_run=a.dry_run)
     for s in rep["skipped"]:
         print("skipped: " + s)
     text = report(rep, a.dry_run, today)
+    if extra and not rep["problems"]:  # a failed sync discards the whole catalog, the new order with it
+        text = (text + "\n\n" + extra).strip()
     print(text or "Own apps: nothing new is published in Skazki.")
     if a.report and text:
         with open(a.report, "w", encoding="utf-8") as f:

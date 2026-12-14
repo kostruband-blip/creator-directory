@@ -41,6 +41,7 @@ def skazki(apps):
 def test_card():
     c = O.card("zooquiz", {"site_url": "https://zooquiz-app.vercel.app"}, app("zooquiz"), TODAY)
     ok(c["url"] == "https://zooquiz-app.vercel.app/" and c["featured"] and c["plan"] == "top", "own card on top")
+    ok(c["own"] is True and c["section"] == "games", "own learning game")
     ok(c["type"] == "app" and c["ages"] == ["5-7"] and c["pricing"] == "freemium", "type / ages / pricing %s" % c)
     ok("6 вопросов" in c["desc_ru"] and "6 запитань" in c["desc_uk"] and "6 questions" in c["desc_en"], "counts")
     ok("Telegram" in c["desc_ru"] and "первые 4 бесплатно" in c["desc_ru"], "free levels + full version")
@@ -54,7 +55,7 @@ def test_card():
 
 
 def test_sync():
-    sk = skazki([("zooquiz", "123", app("zooquiz")),
+    sk = skazki([("animalquiz", "123", app("animalquiz")),
                  ("draft", "", app("draft")),                 # not published yet (no Metrika counter)
                  ("offline", "456", app("offline")),          # published but the site is not up
                  ("lunnye-skazki", "789", app("lunnye-skazki"))])  # same id as an existing card, other site
@@ -68,25 +69,25 @@ def test_sync():
     try:
         rep = O.sync(sk, TODAY, repo=root, opener=fake_live)
         names = [c["id"] for c in rep["added"]]
-        ok(sorted(names) == ["talenook-lunnye-skazki", "zooquiz"], "added %s (id clash renamed)" % names)
+        ok(sorted(names) == ["animalquiz", "talenook-lunnye-skazki"], "added %s (id clash renamed)" % names)
         ok(rep["problems"] == [], "checks pass: %s" % rep["problems"])
         ok(not any("draft" in u for u in seen), "unpublished apps are not even checked")
         ok(any("offline" in s and "404" in s for s in rep["skipped"]), "a dead site is skipped: %s" % rep["skipped"])
         data = json.load(open(os.path.join(root, "kids-directory", "tales.json"), encoding="utf-8"))
-        tops = [x["id"] for x in data["tales"] if x.get("featured") and x.get("plan") == "top"]
-        ok("zooquiz" in tops and data["tales"].index(next(x for x in data["tales"] if x["id"] == "zooquiz")) < len(tops),
-           "placed among the own products on top")
-        ok(os.path.isfile(os.path.join(root, "kids-directory", "ru", "t", "zooquiz", "index.html")) or
-           os.path.isfile(os.path.join(root, "kids-directory", "t", "zooquiz", "index.html")), "page built")
+        new = next(x for x in data["tales"] if x["id"] == "animalquiz")
+        ok(new["own"] and new["section"] == "games" and new["featured"] and new["plan"] == "top", "own learning game: %s" % new)
+        ok(os.path.isfile(os.path.join(root, "kids-directory", "t", "animalquiz", "index.html")), "page built")
+        games = open(os.path.join(root, "kids-directory", "ru", "games", "index.html"), encoding="utf-8").read()
+        ok("/ru/t/animalquiz/" in games, "listed on the learning games page")
         # second day: nothing new (the host is already listed)
         rep2 = O.sync(sk, "2026-12-14", repo=root, opener=fake_live)
         ok([c["id"] for c in rep2["added"]] == [], "already listed apps are not added twice")
         text = O.report(rep, False, TODAY)
-        ok("talenook.vercel.app/t/zooquiz/" in text and "Выбор каталога" in text, "report")
+        ok("talenook.vercel.app/t/animalquiz/" in text and "Развивающие игры" in text, "report")
     finally:
         shutil.rmtree(root)
         shutil.rmtree(sk)
-    print("OK sync: only published + live apps, own frame on top, id clash renamed, no doubles, report")
+    print("OK sync: only published + live apps, learning games section, id clash renamed, no doubles, report")
 
 
 def test_live_counter():
@@ -129,7 +130,7 @@ def test_dry_run_and_bad():
         rep = O.sync(sk, TODAY, repo=root, opener=lambda u, t, m: (True, ""))
         ok(rep["added"] and rep["problems"], "invalid card is stopped by the checks")
         ok(O.D.changed_files(root) == [], "nothing left behind: %s" % O.D.changed_files(root))
-        sk2 = skazki([("zooquiz", "1", app("zooquiz"))])
+        sk2 = skazki([("animalquiz", "1", app("animalquiz"))])
         rep = O.sync(sk2, TODAY, repo=root, opener=lambda u, t, m: (True, ""), dry_run=True)
         ok(rep["added"] and not rep["problems"] and O.D.changed_files(root) == [], "dry run leaves nothing")
         shutil.rmtree(sk2)
@@ -139,9 +140,74 @@ def test_dry_run_and_bad():
     print("OK checks: an invalid card or a dry run leaves nothing")
 
 
+def test_rank():
+    """Metrika visits decide which own products lead; no readable counter = nothing changes."""
+    root = clone()
+    sk = tempfile.mkdtemp()
+    try:
+        data = json.load(open(os.path.join(root, "kids-directory", "tales.json"), encoding="utf-8"))
+        own = [t for t in data["tales"] if t.get("own")]
+        ok(len(own) >= 4, "own products are marked in tales.json")
+        for t in own:  # a fake Skazki checkout: one counter per own site
+            d = os.path.join(sk, "apps" if t.get("section") == "games" else "", t["id"])
+            os.makedirs(d, exist_ok=True)
+            json.dump({"site_url": t["url"], "metrika_id": str(1000 + own.index(t))}, open(os.path.join(d, "site.json"), "w"))
+        ok(O.rank(sk, "tok", TODAY, repo=root, fetch=lambda tok, cid: None) is None, "no readable counter: no order")
+        ok(not os.path.exists(os.path.join(root, O.RANK_FILE)), "no file without numbers")
+        last = own[-1]["id"]  # the least prominent product gets the most visits
+        fake = lambda tok, cid: 500 if cid == str(1000 + len(own) - 1) else 3  # noqa: E731
+        r = O.rank(sk, "tok", TODAY, repo=root, fetch=fake)
+        ok(r["changed"] and r["order"][0] == last, "the most visited leads: %s" % r["order"][:3])
+        ok(json.load(open(os.path.join(root, O.RANK_FILE)))["order"] == r["order"], "own_rank.json written")
+        ok(not O.rank(sk, "tok", TODAY, repo=root, fetch=fake)["changed"], "same order = no change, no commit")
+        ok("Метрике" in O.rank_report(r, {last: "X"}) and O.rank_report(dict(r, changed=False), {}) == "", "report only on change")
+        # the site: the most visited own product is now among the two leaders of every list it belongs to
+        import subprocess
+        subprocess.run([sys.executable, "build_site.py"], cwd=os.path.join(root, "kids-directory"), check=True, capture_output=True)
+        page = open(os.path.join(root, "kids-directory", "ru", "games" if own[-1].get("section") == "games" else "", "index.html"),
+                    encoding="utf-8").read()
+        ok(page.index("/ru/t/%s/" % last) < min(page.index("/ru/t/%s/" % t["id"]) for t in own if t["id"] != last
+                                                 and t.get("section") == own[-1].get("section")), "leads on the site")
+    finally:
+        shutil.rmtree(root)
+        shutil.rmtree(sk)
+    print("OK rank: Metrika visits order the own products, unchanged order = no commit, no data = no change")
+
+
+def test_own_cap():
+    """At most OWN_TOP own products lead the tales catalog and each collection; games are not fairy tales."""
+    import re
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kids-directory")
+    sys.path.insert(0, root)
+    import build_site as B
+    data = json.load(open(os.path.join(root, "tales.json"), encoding="utf-8"))["tales"]
+    own = {t["id"] for t in data if t.get("own")}
+    games = {t["id"] for t in data if t.get("section") == "games"}
+    pages = [os.path.join(root, "ru", "index.html")] + [os.path.join(root, "best", c, "index.html") for c in os.listdir(os.path.join(root, "best"))]
+    for p in pages:
+        h = open(p, encoding="utf-8").read()
+        if 'id="tales"' in h:
+            h = h[h.index('id="tales"'):h.index('id="classes"')]
+        ids = []
+        for m in re.finditer(r'<h3 class="card__name"><a href="[^"]*/t/([^/"]+)/', h):
+            if m.group(1) not in ids:
+                ids.append(m.group(1))
+        if not ids:
+            continue
+        lead = 0
+        while lead < len(ids) and ids[lead] in own:
+            lead += 1
+        ok(lead <= B.OWN_TOP or lead == len(ids), "%s: %d own products in a row on top" % (p, lead))
+        ok(not set(ids) & games, "%s: learning games are not among the fairy tales" % p)
+    ok(os.path.isfile(os.path.join(root, "games", "index.html")) == bool(games), "games/ page")
+    print("OK cap: at most %d own products lead each list, learning games in their own section" % B.OWN_TOP)
+
+
 if __name__ == "__main__":
     test_card()
     test_sync()
     test_live_counter()
     test_dry_run_and_bad()
+    test_rank()
+    test_own_cap()
     print("ALL OK")

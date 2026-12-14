@@ -73,6 +73,8 @@ jobs:
         id: own
         env:
           DRY_RUN: ${{ github.event.inputs.dry_run }}
+          # optional: orders the own products by Metrika visits (which 2 lead the TaleNook lists); without it the newest lead
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
         run: |
           echo "pre=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
@@ -83,14 +85,15 @@ jobs:
           ARGS=""
           [ "$DRY_RUN" = "true" ] && ARGS="--dry-run"
           RC=0
-          python core/own_apps.py --skazki "$RUNNER_TEMP/skazki" --report "$RUNNER_TEMP/own.txt" $ARGS || RC=$?
+          python core/own_apps.py --skazki "$RUNNER_TEMP/skazki" --report "$RUNNER_TEMP/own.txt" --rank $ARGS || RC=$?
           if [ "$RC" != "0" ]; then
             echo "::warning::Own apps: the checks did not pass, nothing added (see the report)."
             git checkout -q -- kids-directory && git clean -fdq -- kids-directory
           fi
           if [ "$RC" = "0" ] && [ -n "$(git status --porcelain)" ] && [ "$DRY_RUN" != "true" ]; then
             git add -A
-            git commit -qm "TaleNook: own apps from Skazki" -m "$(grep -o '<b>[^<]*</b> —' "$RUNNER_TEMP/own.txt" | sed 's/<[^>]*>//g; s/ —$//' | paste -sd ', ')"
+            NAMES=$(grep -o '<b>[^<]*</b> —' "$RUNNER_TEMP/own.txt" 2>/dev/null | sed 's/<[^>]*>//g; s/ —$//' | paste -sd ', ' || true)
+            git commit -qm "TaleNook: own products (new Skazki apps / order by Metrika visits)" -m "${NAMES:-new order by Metrika visits}"
             echo "committed=1" >> "$GITHUB_OUTPUT"
           fi
 
@@ -189,6 +192,15 @@ jobs:
           HC: ${{ secrets.HEALTHCHECKS_URL }}
           STATUS: ${{ job.status }}
         run: |
+          # Pasted secrets often carry a space, a line break or quotes: curl then fails with
+          # exit code 3 ("bad URL") and Healthchecks.io raises a false alarm. Clean them off.
+          HC=$(printf '%s' "$HC" | tr -d "[:space:]\"'<>")
+          HC=${HC%/}
           if [ -z "$HC" ]; then echo "HEALTHCHECKS_URL not set: nobody watches the watchdog (docs/cron-job.md)"; exit 0; fi
+          case "$HC" in
+            https://*/*) ;;
+            *) echo "::error::HEALTHCHECKS_URL must be the full ping address https://hc-ping.com/... (Healthchecks.io -> check -> Ping URL). Fix the secret: docs/cron-job.md"; exit 1 ;;
+          esac
           URL="$HC"; [ "$STATUS" = "success" ] || URL="$HC/fail"
-          curl -fsS -m 10 --retry 5 -o /dev/null "$URL" && echo "pinged ($STATUS)"
+          if curl -fsS -m 10 --retry 5 -o /dev/null "$URL"; then echo "pinged ($STATUS)"; else
+            echo "::error::Healthchecks.io ping failed (curl exit $?): check the HEALTHCHECKS_URL secret (docs/cron-job.md)"; exit 1; fi
