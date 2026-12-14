@@ -52,6 +52,7 @@ ICONS = {
     "smile": '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "check": '<path d="M5 12.5 10 17 19 7"/>',
+    "music": '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
     "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
     "layers": '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
     "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.6-9-8.6z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
@@ -210,6 +211,8 @@ class Site(BaseSite):
 
     def flags(self, t, T):
         out = ""
+        if t.get("songs"):
+            out += '<span class="flag flag--song">%s%s</span>' % (icon("music", "ico ico--sm"), esc(T["songsTag"]))
         if t["ads"] is False:
             out += '<span class="flag">%s%s</span>' % (icon("check", "ico ico--sm"), esc(T["adsNo"]))
         elif t["ads"] is True:
@@ -716,18 +719,18 @@ class Site(BaseSite):
         data = {
             "lang": lang,
             "t": {k: T[k] for k in ("found", "visit", "details", "featured", "top", "verified", "types", "ages", "langs", "pricing",
-                                    "adsNo", "adsYes", "offline", "fHintGh", "fHintMail", "errRequired", "errUrl", "errEmail",
+                                    "adsNo", "adsYes", "offline", "songsTag", "fHintGh", "fHintMail", "errRequired", "errUrl", "errEmail",
                                     "fCopied", "fCopy", "plans")},
             "typeIcon": TYPE_ICON,
             "langOrder": LANG_ORDER,
             "ageOrder": AGES,
-            "icons": {k: ICONS[k] for k in set(TYPE_ICON.values()) | {"smile", "globe", "check", "download"}},
+            "icons": {k: ICONS[k] for k in set(TYPE_ICON.values()) | {"smile", "globe", "check", "download", "music"}},
             "paths": {"tale": prefix(lang) + "/t/"},
             "config": {"email": self.cfg.get("contact_email", ""), "issues": self.cfg.get("github_issues", "")},
             "tales": [{"id": t["id"], "name": display_name(t, lang), "alt": t["name"] if lang == "en" else t["name_en"],
                        "type": t["type"], "ages": t["ages"], "agesText": age_range(t, T), "langs": t["langs"],
                        "pricing": t["pricing"], "price": t["price_" + lang], "ads": t["ads"], "offline": t["offline"],
-                       "url": t["url"], "desc": t["desc_" + lang], "featured": bool(t.get("featured")), "plan": self.money.plan(t),
+                       "songs": bool(t.get("songs")), "url": t["url"], "desc": t["desc_" + lang], "featured": bool(t.get("featured")), "plan": self.money.plan(t),
                        **self.money.data_fields(t, lang)}
                       for t in self.sorted[lang]],
         }

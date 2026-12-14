@@ -365,6 +365,8 @@
     b.addEventListener("click", function () {
       state.lang = b.getAttribute("data-lang");
       safeStorage("cd_lang", state.lang);
+      // remembered choice: the Ukraine geo redirect in vercel.json skips visitors with this cookie
+      try { document.cookie = "cd_lang=" + state.lang + ";path=/;max-age=31536000;samesite=lax"; } catch (e) {}
       renderAll();
     });
   });

@@ -1,5 +1,5 @@
 {
-  "_doc": "Replenishment (core/replenish.py): Gemini suggests new entries for a live catalog, every link is opened and checked, the catalog validator runs. Daily (core/daily_update.py, workflow daily_update.yml): one catalog per day in turn (CreatorDirectory, TaleNook tales, TaleNook online classes), published right away when every check passes. replenish.yml stays for manual runs (pull request). 'count' = new entries per run. 'countries' (WedWonders, manual only) are rotated: 'always' every week + 'per_week' more from the list. RU / BY and .ru / .by / .su sites are never added.",
+  "_doc": "Replenishment (core/replenish.py): Gemini suggests new entries for a live catalog, every link is opened and checked, the catalog validator runs. Daily (core/daily_update.py, workflow daily_update.yml): one catalog per day in turn (CreatorDirectory, TaleNook tales, TaleNook online classes), published right away when every check passes. replenish.yml stays for manual runs (pull request). 'count' = new entries per run. 'countries' (WedWonders, manual only) are rotated: 'always' every week + 'per_week' more from the list. RU / BY and .ru / .by / .su sites are never added. TaleNook: with 'songs_focus' the rounds alternate between fairy tales and kids' songs / lullabies (cards get a 'songs' tag).",
   "defaults": {
     "count": 7,
     "batch": 12,
@@ -42,7 +42,8 @@
       "folder": "kids-directory",
       "brand": "TaleNook",
       "count": 5,
-      "focus": "Prefer resources with Ukrainian-language content, then multilingual ones, then good English ones. Russian-language content only from publishers outside Russia and Belarus."
+      "focus": "Prefer resources with Ukrainian-language content, then multilingual ones, then good English ones. Russian-language content only from publishers outside Russia and Belarus.",
+      "songs_focus": "Prefer Ukrainian songs and lullabies by Ukrainian authors and studios, then well-known English nursery rhyme and kids' song channels and apps. No Russian-language songs."
     },
     "classes": {
       "folder": "kids-directory",

@@ -88,6 +88,18 @@ class FakeGemini:
                     dict(d, name="Adult Only", subject="math", learning_lang="english-lang", url="https://adultonly.example.com/"),
                     dict(d, name="Odd Subject", subject="cooking", learning_lang="ukrainian", url="https://odd.example.com/"),
                     dict(d, name="Insta School", subject="art", learning_lang="ukrainian", url="https://www.instagram.com/insta_school/")]
+        if "children's songs" in prompt:
+            base = {"ages": ["0-3", "3-5"], "langs": ["uk"], "platforms": ["youtube"], "pricing": "free",
+                    "price_en": "Free", "price_ru": "Бесплатно", "price_uk": "Безкоштовно", "ads": None,
+                    "offline": False, "type": "youtube",
+                    "desc_en": "Cheerful Ukrainian songs and lullabies for toddlers by their own authors, free on YouTube.",
+                    "desc_ru": "Весёлые украинские песни и колыбельные для малышей от самих авторов, бесплатно на YouTube.",
+                    "desc_uk": "Веселі українські пісні та колискові для малят від самих авторів, безкоштовно на YouTube."}
+            return [dict(base, name="Пісеньки", name_en="Pisenky", url="https://www.youtube.com/@pisenky",
+                         songs=["kids", "lullabies", "rap"]),
+                    dict(base, name="No Kind", name_en="No Kind", url="https://www.youtube.com/@nokind"),
+                    dict(base, name="Silent Channel", name_en="Silent Channel", url="https://www.youtube.com/@silentchannel",
+                         songs=["kids"])]
         if "content factory" in prompt:
             d = {"desc_en": "Turns a long video into vertical clips with captions; free plan with a watermark, paid plans.",
                  "desc_ru": "Превращает длинное видео в вертикальные клипы с субтитрами; есть бесплатный тариф.",
@@ -102,6 +114,10 @@ class FakeGemini:
 
 
 def fake_open(url, name):
+    if "pisenky" in url:
+        return True, url, "", "<html>%s: дитячі пісні та колискові</html>" % name.lower()
+    if "silentchannel" in url:
+        return True, url, "", "<html>%s: cartoons</html>" % name.lower()
     if "adultonly" in url:
         return True, url, "", "<html>%s: online courses for professionals</html>" % name.lower()
     if "kodkids" in url or "chesspals" in url:
@@ -204,18 +220,52 @@ def test_tales():
         ad = R.make("talenook", TODAY, repo=root)
         before = len(json.load(open(ad.path, encoding="utf-8"))["tales"])
         rep = R.run(ad, FakeGemini(), 6, opener=fake_open)
-        names = [x["name"] for x in rep["added"]]
+        names = [x["name"] for x in rep["added"] if not x.get("songs")]  # song rounds: test_tale_songs
         ok(names == ["Казкар", "Kazky Channel", "Kazky TG"], "tales added %s" % names)
         ok(any("Wrong Channel" in r for r in rep["rejected"]), "a YouTube link is only for type youtube")
         new = next(x for x in rep["added"] if x["name"] == "Казкар")
         ok(new["id"] == "kazkar" and new["plan"] == "free" and new["added_at"] == TODAY, "tale fields")
         data = json.load(open(ad.path, encoding="utf-8"))
-        ok(len(data["tales"]) == before + 3 and data["tales"][-1]["id"] == "kazky-tg", "tales.json saved")
+        ok(len(data["tales"]) == before + len(rep["added"]) and data["tales"][-1]["id"] == rep["added"][-1]["id"]
+           and "kazky-tg" in {x["id"] for x in data["tales"]}, "tales.json saved")
         site = open(os.path.join(root, "kids-directory", "uk", "index.html"), encoding="utf-8").read()
         ok("Казкар" in site or "kazkar" in site, "site rebuilt with the new tale")
     finally:
         shutil.rmtree(root)
     print("OK talenook: Cyrillic names + Latin name_en, channel links only for channel types")
+
+
+def test_tale_songs():
+    """TaleNook song rounds (14.12.2026): every other round asks for kids' songs / lullabies; cards get a songs tag."""
+    root = copy_repo(["kids-directory"])
+    try:
+        ad = R.make("talenook", TODAY, repo=root)
+        ok(ad.c.get("songs_focus"), "songs_focus configured for TaleNook")
+        kinds = ["songs" if c.get("songs") else "tales" for c in ad.rounds(5)]
+        ok(len(set(kinds[0::2])) == 1 and len(set(kinds[1::2])) == 1 and kinds[0] != kinds[1], "rounds alternate %s" % kinds)
+        other = R.make("talenook", "2026-12-11", repo=root)
+        ok(("songs" in other.rounds(2)[0]) != ("songs" in ad.rounds(2)[0]), "the next day starts with the other kind")
+        ok(R.make("talenook", TODAY, cfg={"defaults": R.load_config()["defaults"], "catalogs": {"talenook": dict(
+            R.load_config()["catalogs"]["talenook"], songs_focus="")}}, repo=root).rounds(3) == [{}] * 5,
+           "without songs_focus every round is about fairy tales")
+        g = FakeGemini()
+        rep = R.run(ad, g, 6, opener=fake_open)
+        names = [x["name"] for x in rep["added"]]
+        ok("Пісеньки" in names and {"Казкар", "Kazky Channel", "Kazky TG"} <= set(names), "songs and tales added %s" % names)
+        song = next(x for x in rep["added"] if x["name"] == "Пісеньки")
+        ok(song["songs"] == ["lullabies", "kids"], "song kinds kept in order, unknown kinds dropped: %s" % song["songs"])
+        ok(not any("songs" in x for x in rep["added"] if x["name"] != "Пісеньки"), "tale rounds add no songs tag")
+        ok(any("No Kind" in d and "song kind" in d for d in rep["dropped"]), "a song card needs a kind: %s" % rep["dropped"])
+        ok(any("Silent Channel" in r and "songs" in r for r in rep["rejected"]), "the page must mention songs")
+        p = next(x for x in g.prompts if "children's songs" in x)
+        ok("Russia or Belarus" in p and "re-uploads" in p and '"songs"' in p, "song prompt rules")
+        V = R.load_module(os.path.join(root, "kids-directory"), "validate_tales")
+        ok(V.validate() == [], "TaleNook still valid")
+        uk = open(os.path.join(root, "kids-directory", "uk", "best", "ukrainian-kids-songs", "index.html"), encoding="utf-8").read()
+        ok("/uk/t/pisenky/" in uk and "flag--song" in uk, "the new song card is in the Ukrainian songs collection with the tag")
+    finally:
+        shutil.rmtree(root)
+    print("OK talenook songs: alternating rounds, song kinds, page must mention songs, collection + tag")
 
 
 def test_strict_checks():
@@ -330,6 +380,7 @@ if __name__ == "__main__":
     test_strict_checks()
     test_wedding()
     test_tales()
+    test_tale_songs()
     test_classes()
     test_gemini_down()
     test_root_auto_update()
