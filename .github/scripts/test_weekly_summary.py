@@ -70,6 +70,53 @@ def fake_http(method, url, headers=None, body=None, raw=False, timeout=90):
     raise AssertionError(url)
 
 
+def health_check():
+    import email.message
+    import io
+
+    def headers(**kv):
+        m = email.message.Message()
+        for k, v in kv.items():
+            m[k.replace("_", "-")] = v
+        return m
+
+    OK_HEADERS = headers()
+
+    class Resp(io.BytesIO):
+        status = 200
+        headers = OK_HEADERS
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    class Opener:
+        def open(self, req, timeout=20):
+            h = W.host(req.full_url)
+            if h == "new.vercel.app":
+                return Resp(b"<script>ym(5,'init',{})</script>")
+            if h == "old.vercel.app":
+                raise W.urllib.error.HTTPError(req.full_url, 308, "x", headers(Location="https://new.vercel.app/"), None)
+            if h == "bad.vercel.app":
+                raise W.urllib.error.HTTPError(req.full_url, 308, "x", headers(Location="https://elsewhere.app/x"), None)
+            raise W.urllib.error.HTTPError(req.full_url, 404, "x", headers(x_vercel_error="DEPLOYMENT_NOT_FOUND"), None)
+    real = W.urllib.request.build_opener
+    W.urllib.request.build_opener = lambda *a: Opener()
+    try:
+        moved = {"old.vercel.app": "new.vercel.app", "bad.vercel.app": "new.vercel.app"}
+        pages = {}
+        hl = W.health({"old.vercel.app", "bad.vercel.app", "new.vercel.app", "gone.vercel.app"}, moved, pages)
+    finally:
+        W.urllib.request.build_opener = real
+    check(hl["old.vercel.app"] == (200, "") and hl["new.vercel.app"] == (200, "") and pages == {"new.vercel.app": {"5"}},
+          "health: moved site ok, counter ids read from the page: %s %s" % (hl, pages))
+    check(W.moved_sites() == {"contentfactoryhub.vercel.app": "creator-directory-chi.vercel.app",
+                              "kiddolearn-online.vercel.app": "talenook.vercel.app"}, "merged catalogs from site.json")
+    return {"health": hl, "moved": moved, "pages": pages}
+
+
 def main():
     check(W.pct(15, 10) == "+50%" and W.pct(5, 10) == "-50%" and W.pct(3, 0) == "новое" and W.pct(0, 0) == "", "pct")
     check(W.host("https://www.Example.com/a") == "example.com" and W.host("sc-domain:talenook.app") == "talenook.app", "host")
@@ -106,7 +153,28 @@ def main():
     check("страниц в поиске 12" in msg, "Yandex block")
     check("TaleNook не открывается: HTTP 404 NOT_FOUND" in msg, "broken site flagged")
     check("CreatorDirectory: визитов вдвое меньше (20 → 10)" in msg, "halved traffic flagged")
-    check("Маленький Герой: 0 визитов две недели" in msg, "silent counter flagged")
+    check("Маленький Герой: 0 визитов две недели, на главной нет кода счётчика 2" in msg, "silent counter flagged")
+    # the counter code is on the page: 0 visits is not a problem (Metrika is blocked for many visitors in Ukraine)
+    calm = dict(data, pages={"little-quest-hero.vercel.app": {"2"}, "creator-directory-chi.vercel.app": {"1"}})
+    cmsg, crep = W.message(calm), W.report(calm)
+    check("Маленький Герой: 0 визитов" not in cmsg and "Без визитов: Маленький Герой" in cmsg and W.UA_NOTE in cmsg,
+          "code on the page: listed calmly with the Ukraine note: " + cmsg)
+    check("статус кода в Метрике CS_ERR_UNKNOWN, код на главной есть" in crep and "Без визитов, хотя" in crep,
+          "the file tells the Metrika status and what is really on the page")
+    # merged catalogs answer with a redirect to their new home: fine; a wrong target or a missing project is a problem
+    W.ERRORS[:] = []
+    hdata = health_check()
+    moved_msg = W.message(dict(hdata, metrika={"counters": [{"id": "9", "name": "Old", "host": "old.vercel.app",
+                                                             "code_status": "CS_OK", "countries": [], "pages": [],
+                                                             "error": ""}], "sites": {}, "outbound_ok": []},
+                               skipped=[], skipped_keys=[]))
+    check("old.vercel.app не открывается" not in moved_msg and "нет кода счётчика 9" not in moved_msg,
+          "a merged catalog that redirects home is fine, its old counter is not flagged: " + moved_msg)
+    check("bad.vercel.app не открывается: HTTP 308 ведёт на elsewhere.app, а должен на new.vercel.app" in moved_msg,
+          "a wrong redirect target is flagged: " + moved_msg)
+    check("gone.vercel.app не открывается: HTTP 404 DEPLOYMENT_NOT_FOUND" in moved_msg, "a missing project is flagged")
+    check("переехал, перенаправляет на new.vercel.app" in W.report(dict(hdata, skipped=[], skipped_keys=[])), "file line")
+    check("remtex-hub.vercel.app" not in W.NAMES, "the never-created remtex-hub name is not checked")
     rep = W.report(data)
     check("Источники: Прямые заходы — 28; Переходы из поисковых систем — 12" in rep, "sources in the file")
     check("Переходы на сайты: opus.pro — 2" in rep and "40  https://koshorts.example/" not in rep and
