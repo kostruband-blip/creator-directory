@@ -17,6 +17,10 @@ PRICING = {"free", "freemium", "paid"}
 REQUIRED = ["id", "name", "name_en", "type", "ages", "langs", "platforms", "pricing", "price_en", "price_ru", "price_uk",
             "ads", "offline", "url", "desc_en", "desc_ru", "desc_uk", "featured", "plan", "added_at"]
 RULE_KEYS = {"lang", "types", "pricing", "age", "ads", "offline"}
+# own: our own product (at most build_site.OWN_TOP of them lead a list); section "games": a learning game, listed on
+# games/ and not among the fairy tales
+OPTIONAL = {"own", "section"}
+SECTIONS = {"games"}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CYR = re.compile("[\u0400-\u04ff]")
 RU_ONLY = re.compile("[\u044b\u044d\u044a\u0451\u042b\u042d\u042a\u0401]")
@@ -171,9 +175,13 @@ def validate(path=None):
         missing = [k for k in REQUIRED if k not in v]
         for k in missing:
             errors.append("%s: missing '%s'" % (where, k))
-        extra = set(v) - set(REQUIRED) - MONEY_FIELDS
+        extra = set(v) - set(REQUIRED) - MONEY_FIELDS - OPTIONAL
         if extra:
             errors.append("%s: unknown fields %s" % (where, sorted(extra)))
+        if "own" in v and not isinstance(v["own"], bool):
+            errors.append("%s: own must be true/false" % where)
+        if "section" in v and v["section"] not in SECTIONS:
+            errors.append("%s: section must be one of %s" % (where, sorted(SECTIONS)))
         errors += check_item(v, where)
         if missing:
             continue

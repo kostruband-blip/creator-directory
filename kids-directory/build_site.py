@@ -7,10 +7,17 @@ Reads tales.json + collections.json + i18n.json + site.json and writes:
   t/<id>/index.html      (+ ru/, uk/ prefixes)      - one page per resource
   classes/index.html, classes/<id>/index.html (+ ru/, uk/) - online classes (classes.json, ex-KiddoLearn Online);
                                                     their collections live under best/ too
+  games/index.html       (+ ru/, uk/)               - learning games (tales.json entries with "section": "games")
+
+Own products ("own": true) never take over a list: at most OWN_TOP of them lead the tales catalog and each
+collection, the rest stand in the normal order. Which ones lead: own_rank.json (Metrika visits, written daily by
+core/own_apps.py --rank); without visits the owner's order in tales.json (games: the newest first). Learning games (the Skazki factory apps) live in their own section,
+not among the fairy tales.
   assets/data-<lang>.js                             - data for the interactive catalog
   sitemap.xml, robots.txt
 Run:  python build_site.py        (SITE_URL env overrides site.json)
 """
+import json
 import os
 import re
 import sys
@@ -23,6 +30,8 @@ from core.site import LANGS, BaseSite, home_path, prefix  # noqa: E402
 from validate_tales import AGES, SUBJECTS, class_matches, matches, validate  # noqa: E402
 
 PLAN_RANK = {"top": 0, "fast": 1, "free": 2}
+OWN_TOP = 2        # own products on top of the tales catalog and of each collection (the owner's choice, 2026-12-14)
+HOME_GAMES = 3     # learning games shown on the home page (one row); all of them on games/
 TYPE_ORDER = ["app", "audio", "podcast", "website", "youtube", "telegram"]
 LANG_ORDER = ["uk", "en", "ru", "multi"]
 TYPE_ICON = {"app": "app", "audio": "headphones", "website": "globe", "youtube": "youtube", "telegram": "telegram", "podcast": "mic"}
@@ -59,6 +68,10 @@ def coll_path(cid, lang):
 
 def tale_path(tid, lang):
     return prefix(lang) + "/t/" + tid + "/"
+
+
+def games_path(lang):
+    return prefix(lang) + "/games/"
 
 
 def classes_path(lang):
@@ -98,18 +111,33 @@ def lang_list(t, T):
     return ", ".join(T["langs"][l] for l in sorted(t["langs"], key=LANG_ORDER.index))
 
 
-def sort_tales(tales, lang, plan):
-    # "Catalog pick" (top) cards keep their order from tales.json (Лунные сказки first, then Маленький Герой);
-    # everything else: type, then name
+def own_tiebreak(t):
+    """Equal visits: the newest learning game first; other own products keep their order in tales.json."""
+    return -int(t["added_at"].replace("-", "")) if t.get("section") == "games" else 0
+
+
+def sort_tales(tales, lang, plan, own_key=None, own_top=OWN_TOP):
+    """Paid "top" cards first (their order from tales.json), then at most own_top own products (own_key: Metrika
+    visits, then the newest), then everything else: editor's picks, the page language, type, name. The other own
+    products stand among the rest as ordinary cards would (they keep their frame, not their place)."""
     order = {t["id"]: i for i, t in enumerate(tales)}
-    return sorted(tales, key=lambda t: (plan(t) != "top", not t.get("featured"), lang not in t["langs"], PLAN_RANK.get(plan(t), 2),
-                                        order[t["id"]] if plan(t) == "top" else 0,
-                                        TYPE_ORDER.index(t["type"]), t["name_en"].lower()))
+    own = sorted((t for t in tales if t.get("own")), key=own_key or (lambda t: order[t["id"]]))
+    lead = own[:own_top]
+    lead_ids = {t["id"] for t in lead}
+
+    def key(t):
+        p = "free" if t.get("own") else plan(t)
+        featured = bool(t.get("featured")) and not t.get("own")
+        return (p != "top", not featured, lang not in t["langs"], PLAN_RANK.get(p, 2), order[t["id"]] if p == "top" else 0,
+                TYPE_ORDER.index(t["type"]), t["name_en"].lower())
+    rest = sorted((t for t in tales if t["id"] not in lead_ids), key=key)
+    paid = [t for t in rest if not t.get("own") and plan(t) == "top"]
+    return paid + lead + [t for t in rest if t not in paid]
 
 
 class Site(BaseSite):
     THEME_COLOR = "#f7f6fd"
-    GENERATED_DIRS = ("best", "t", "classes", "ru", "uk")
+    GENERATED_DIRS = ("best", "t", "classes", "games", "ru", "uk")
     DATA_VAR = "TN"
 
     def __init__(self):
@@ -118,18 +146,38 @@ class Site(BaseSite):
         self.all = data["tales"]
         self.updated = data.get("updated", "")
         self.colls = self.load("collections.json")["collections"]
-        self.sorted = {l: sort_tales(self.all, l, self.money.plan) for l in LANGS}
+        self.rank = self.load_rank()
+        index = {t["id"]: i for i, t in enumerate(self.all)}
+        # own products: by Metrika visits (own_rank.json); without visits games go newest first, the other own
+        # products keep the owner's order from tales.json (Лунные сказки first)
+        self.own_key = lambda t: (self.rank.get(t["id"], len(self.rank)), own_tiebreak(t), index[t["id"]])
+        self.games = sorted((t for t in self.all if t.get("section") == "games"), key=self.own_key)
+        self.tales = [t for t in self.all if t.get("section") != "games"]
+        self.more_own = sorted((t for t in self.tales if t.get("own")), key=self.own_key)
+        self.sorted = {l: self.arrange(self.tales, l) for l in LANGS}
         cdata = self.load("classes.json")
         self.ccolls = cdata["collections"]
         self.classes = sorted(cdata["classes"], key=lambda x: (
             PLAN_RANK.get(self.money.plan(x), 2), not x.get("featured"), SUBJECTS.index(x["subject"]), x["name"].lower()))
         self.updated = max(self.updated, cdata.get("updated", ""))
 
+    def load_rank(self):
+        """{id: place} from own_rank.json ({"order": [ids, most visited first]}); {} when absent or broken."""
+        try:
+            with open(os.path.join(ROOT, "own_rank.json"), encoding="utf-8") as f:
+                order = json.load(f).get("order") or []
+        except (OSError, ValueError, AttributeError):
+            return {}
+        return {tid: i for i, tid in enumerate(x for x in order if isinstance(x, str))}
+
+    def arrange(self, tales, lang):
+        return sort_tales(tales, lang, self.money.plan, self.own_key)
+
     def coll_classes(self, c):
         return [x for x in self.classes if class_matches(x, c["rule"])]
 
     def coll_tales(self, c, lang):
-        return [t for t in self.sorted[lang] if matches(t, c["rule"])]
+        return self.arrange([t for t in self.tales if matches(t, c["rule"])], lang)
 
     # ---------- shared pieces ----------
     def header(self, lang, alt_paths):
@@ -140,17 +188,20 @@ class Site(BaseSite):
             '<a class="skip-link" href="%s#sections">%s</a>\n'
             '<header class="header"><div class="container header__inner">'
             '<a class="logo" href="%s">%s<span class="logo__text"><span>Tale<b>Nook</b></span><small class="logo__sub">%s</small></span></a>'
-            '<nav class="nav" aria-label="Main"><a href="%s#tales">%s</a><a href="%s">%s</a><a href="%s#best">%s</a>'
+            '<nav class="nav" aria-label="Main"><a href="%s#tales">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s#best">%s</a>'
             '<a class="nav__cta" href="%s#add">%s</a></nav>'
             '<div class="lang" role="group" aria-label="Language">%s</div>'
             '</div></header>\n'
         ) % (h, esc(T["skip"]), h, icon("moon", "logo__mark"), esc(T["classes"]["tagline"]), h, esc(T["navTales"]),
-             classes_path(lang), esc(T["classes"]["nav"]), h, esc(T["navBest"]), h, esc(T["navAdd"]), langs)
+             games_path(lang), esc(T["games"]["nav"]), classes_path(lang), esc(T["classes"]["nav"]), h, esc(T["navBest"]),
+             h, esc(T["navAdd"]), langs)
 
     def footer(self, lang):
         T = self.i18n[lang]
         links = " ".join('<a href="%s">%s</a>' % (coll_path(c["id"], lang), esc(c["name_" + lang])) for c in self.colls + self.ccolls)
         links += ' <a href="%s">%s</a>' % (classes_path(lang), esc(T["classes"]["h1"]))
+        if self.games:
+            links += ' <a href="%s">%s</a>' % (games_path(lang), esc(T["games"]["h1"]))
         return ('<footer class="footer"><div class="container">'
                 '<nav class="footer__colls" aria-label="%s">%s</nav>'
                 '<p>%s</p>%s<p class="footer__meta">%s: %s &middot; &copy; 2026 TaleNook</p>'
@@ -284,6 +335,7 @@ class Site(BaseSite):
             '<section id="best" class="section"><div class="container">'
             '<h2 class="section__title">%s</h2><p class="section__sub">%s</p><div class="colls">%s</div>'
             '</div></section>'
+            '%s'
             '<section id="tales" class="section section--alt"><div class="container">'
             '<h2 class="section__title">%s</h2>'
             '<form class="search search--in" role="search" action="#tales" onsubmit="return false">'
@@ -307,7 +359,7 @@ class Site(BaseSite):
             '<h2 class="section__title">%s</h2><div class="faq">%s</div></div></section>'
             '</main>\n'
         ) % (esc(T["hub"]["eyebrow"]), esc(T["heroTitle"]), esc(T["heroSub"].replace("{n}", str(n))), self.hubs(lang),
-             esc(T["bestTitle"]), esc(T["bestSub"]), colls,
+             esc(T["bestTitle"]), esc(T["bestSub"]), colls, self.home_games(lang),
              esc(T["talesTitle"]), esc(T["searchLabel"]), esc(T["searchPh"]), esc(T["filterType"]), chips,
              esc(T["filterAge"]), a_opts, esc(T["filterLang"]), l_opts, esc(T["filterPrice"]), p_opts,
              esc(T["noAds"]), esc(T["offline"]),
@@ -360,10 +412,16 @@ class Site(BaseSite):
         title = T["tTitle"].replace("{name}", name).replace("{type}", tname.lower() if lang != "en" and t["type"] not in ("youtube", "telegram") else tname).replace("{ages}", ages)
         desc = t["desc_" + lang]
         langs = set(t["langs"])
-        others = [o for o in self.sorted[lang] if o["id"] != t["id"]]
-        others.sort(key=lambda o: (-len(langs & set(o["langs"])), o["type"] != t["type"]))
+        game = t.get("section") == "games"
+        if game:  # a learning game: the other games (and the interactive tales) are the similar ones
+            others = [o for o in self.games + self.more_own if o["id"] != t["id"]]
+        else:
+            others = [o for o in self.sorted[lang] if o["id"] != t["id"]]
+            others.sort(key=lambda o: (-len(langs & set(o["langs"])), o["type"] != t["type"]))
         similar = "".join(self.card(o, lang) for o in others[:6])
-        in_colls = [c for c in self.colls if matches(t, c["rule"])]
+        in_colls = [] if game else [c for c in self.colls if matches(t, c["rule"])]
+        section_href = games_path(lang) if game else home_path(lang) + "#tales"
+        section_name = T["games"]["h1"] if game else T["navTales"]
         claim = self.claim_link(lang, t["id"])
         href, rel = self.money.outbound(t, "noopener nofollow")
         ads = {True: T["adsYes"], False: T["adsNo"], None: T["adsUnknown"]}[t["ads"]]
@@ -385,7 +443,7 @@ class Site(BaseSite):
         body = (
             '<body class="page-tale">\n' + self.header(lang, alt) +
             '<main><div class="container">'
-            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">%s</a> / <a href="%s#tales">%s</a> / <span>%s</span></nav>'
+            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">%s</a> / <a href="%s">%s</a> / <span>%s</span></nav>'
             '<article class="vendor"><div class="vendor__main">'
             '<span class="chip">%s%s</span><h1 class="vendor__name">%s</h1>%s'
             '<p class="vendor__place">%s%s &middot; %s</p>'
@@ -398,9 +456,9 @@ class Site(BaseSite):
             '<div class="claim"><h2>%s</h2><p>%s</p><a class="btn btn--ghost" href="%s">%s</a>%s</div></aside>'
             '</article>%s'
             '<section class="section-in"><h2>%s</h2><div class="grid">%s</div></section>'
-            '<p class="back"><a class="btn btn--ghost" href="%s#tales">%s</a></p>'
+            '<p class="back"><a class="btn btn--ghost" href="%s">%s</a></p>'
             '</div></main>\n'
-        ) % (home_path(lang), esc(T["home"]), home_path(lang), esc(T["navTales"]), esc(name),
+        ) % (home_path(lang), esc(T["home"]), section_href, esc(section_name), esc(name),
              icon(TYPE_ICON[t["type"]], "ico ico--sm"), esc(tname), esc(name), orig,
              icon("smile", "ico ico--sm"), esc(ages), esc(lang_list(t, T)),
              esc(T["tAbout"]), esc(desc),
@@ -410,7 +468,7 @@ class Site(BaseSite):
              esc(T["tOffline"]), esc(T["offlineYes"] if t["offline"] else T["offlineNo"]),
              esc(T["tPlatforms"]), esc(", ".join(T["platforms"][p] for p in t["platforms"])),
              esc(T["tClaim"]), esc(T["tClaimText"]), claim, esc(T["tUpgrade"]), self.pay_buttons(t, lang),
-             colls_html, esc(T["tSimilar"]), similar, home_path(lang), esc(T["tBack"]))
+             colls_html, esc(T["tSimilar"]), similar, section_href, esc(T["tBack"]))
         body += self.footer(lang) + "</body>\n</html>\n"
         self.files[tale_path(t["id"], lang).lstrip("/") + "index.html"] = self.head(lang, title, desc, tale_path(t["id"], lang), alt, jsonld) + body
 
@@ -457,16 +515,69 @@ class Site(BaseSite):
     def hubs(self, lang):
         """Hero of the home page: the sections of the family hub, side by side (tales, online classes)."""
         H = self.i18n[lang]["hub"]
+        G = self.i18n[lang]["games"]
         tiles = [("tales", home_path(lang) + "#tales", "moon", H["hubTalesTitle"], H["hubTalesText"],
-                  plural(len(self.all), H["talesForms"], lang), H["hubTalesCta"]),
-                 ("classes", classes_path(lang), "book", H["hubClassesTitle"], H["hubClassesText"],
-                  plural(len(self.classes), H["classesForms"], lang), H["hubClassesCta"])]
-        return '<nav id="sections" class="hubs" aria-label="%s">%s</nav>' % (esc(H["hubsLabel"]), "".join(
+                  plural(len(self.tales), H["talesForms"], lang), H["hubTalesCta"])]
+        if self.games:
+            tiles.append(("games", games_path(lang), "star", G["hubTitle"], G["hubText"],
+                          plural(len(self.games), G["forms"], lang), G["hubCta"]))
+        tiles.append(("classes", classes_path(lang), "book", H["hubClassesTitle"], H["hubClassesText"],
+                      plural(len(self.classes), H["classesForms"], lang), H["hubClassesCta"]))
+        return '<nav id="sections" class="hubs hubs--%d" aria-label="%s">%s</nav>' % (len(tiles), esc(H["hubsLabel"]), "".join(
             '<a class="hub hub--%s" href="%s"><span class="hub__ico">%s</span><span class="hub__title">%s</span>'
             '<span class="hub__text">%s</span><span class="hub__foot"><span class="hub__count">%s</span>'
             '<span class="hub__cta">%s %s</span></span></a>' % (
                 key, href, icon(ico), esc(title), esc(text), esc(count), esc(cta), icon("arrow", "ico ico--sm"))
             for key, href, ico, title, text, count, cta in tiles))
+
+    def home_games(self, lang):
+        """Home page block: one row of learning games + a link to all of them (games/)."""
+        if not self.games:
+            return ""
+        G = self.i18n[lang]["games"]
+        n = len(self.games)
+        return ('<section id="games" class="section section--alt"><div class="container">'
+                '<h2 class="section__title">%s</h2><p class="section__sub">%s</p>'
+                '<div class="grid">%s</div>'
+                '<p class="back"><a class="btn btn--primary" href="%s">%s %s</a></p>'
+                '</div></section>') % (
+            esc(G["homeTitle"]), esc(G["homeSub"]), "".join(self.card(t, lang) for t in self.games[:HOME_GAMES]),
+            games_path(lang), esc(G["all"].replace("{n}", str(n))), icon("arrow", "ico ico--sm"))
+
+    def games_page(self, lang):
+        T, G = self.i18n[lang], self.i18n[lang]["games"]
+        alt = {l: games_path(l) for l in LANGS}
+        n = len(self.games)
+        more = ""
+        if self.more_own:
+            more = '<section class="section-in"><h2>%s</h2><p>%s</p><div class="grid">%s</div></section>' % (
+                esc(G["moreTitle"]), esc(G["moreText"]), "".join(self.card(t, lang) for t in self.more_own))
+        jsonld = [
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": T["home"], "item": self.site_url + home_path(lang)},
+                {"@type": "ListItem", "position": 2, "name": G["h1"], "item": self.site_url + games_path(lang)}]},
+            {"@context": "https://schema.org", "@type": "ItemList", "name": G["h1"], "numberOfItems": n,
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": self.site_url + tale_path(t["id"], lang),
+                                  "name": display_name(t, lang)} for i, t in enumerate(self.games)]},
+        ]
+        body = (
+            '<body class="page-coll page-games">\n' + self.header(lang, alt) +
+            '<main><div class="container">'
+            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">%s</a> / <span>%s</span></nav>'
+            '<header class="coll-hero"><span class="coll-hero__ico">%s</span><h1>%s</h1><p class="coll-hero__tag">%s</p></header>'
+            '<section class="section-in"><h2>%s: %d</h2><div class="grid">%s</div></section>'
+            '%s'
+            '<section class="section-in"><h2>%s</h2><div class="colls colls--mini">%s</div></section>'
+            '<p class="back"><a class="btn btn--ghost" href="%s#tales">%s</a></p>'
+            '</div></main>\n'
+        ) % (home_path(lang), esc(T["home"]), esc(G["h1"]), icon("star"), esc(G["h1"]), esc(G["intro"]),
+             esc(G["listTitle"]), n, "".join(self.card(t, lang) for t in self.games),
+             more,
+             esc(T["navBest"]), "".join(self.coll_tile(c, lang, mini=True) for c in self.colls) + self.classes_mini_tile(lang),
+             home_path(lang), esc(T["tBack"]))
+        body += self.footer(lang) + "</body>\n</html>\n"
+        desc = G["metaDesc"].replace("{n}", str(n))
+        self.files[games_path(lang).lstrip("/") + "index.html"] = self.head(lang, G["title"], desc, games_path(lang), alt, jsonld) + body
 
     def home_classes(self, lang):
         """Home page block: a few classes + the class collections + a link to all of them."""
@@ -626,7 +737,9 @@ class Site(BaseSite):
     def sitemap(self):
         groups = [{l: home_path(l) for l in LANGS}]
         groups += [{l: coll_path(c["id"], l) for l in LANGS} for c in self.colls]
-        groups += [{l: tale_path(t["id"], l) for l in LANGS} for t in self.sorted["en"]]
+        if self.games:
+            groups += [{l: games_path(l) for l in LANGS}]
+        groups += [{l: tale_path(t["id"], l) for l in LANGS} for t in self.sorted["en"] + self.games]
         groups += [{l: classes_path(l) for l in LANGS}]
         groups += [{l: coll_path(c["id"], l) for l in LANGS} for c in self.ccolls]
         groups += [{l: class_path(x["id"], l) for l in LANGS} for x in self.classes]
@@ -640,6 +753,8 @@ class Site(BaseSite):
                 self.collection(c, l)
             for t in self.all:
                 self.tale(t, l)
+            if self.games:
+                self.games_page(l)
             self.classes_page(l)
             for c in self.ccolls:
                 self.class_collection(c, l)
@@ -661,8 +776,8 @@ def main():
     if bad:
         print("Cyrillic found in EN pages:", bad[:5])
         sys.exit(1)
-    print("Built %d files for %s (%d resources, %d collections, %d online classes, %d class collections)" % (
-        n, site.site_url, len(site.all), len(site.colls), len(site.classes), len(site.ccolls)))
+    print("Built %d files for %s (%d resources incl. %d learning games, %d collections, %d online classes, %d class collections)" % (
+        n, site.site_url, len(site.all), len(site.games), len(site.colls), len(site.classes), len(site.ccolls)))
 
 
 if __name__ == "__main__":
