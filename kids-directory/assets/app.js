@@ -25,6 +25,7 @@
   }
   function flags(t) {
     var out = "";
+    if (t.songs) out += '<span class="flag flag--song">' + svg("music") + esc(T.songsTag) + "</span>";
     if (t.ads === false) out += '<span class="flag">' + svg("check") + esc(T.adsNo) + "</span>";
     else if (t.ads === true) out += '<span class="flag flag--warn">' + esc(T.adsYes) + "</span>";
     if (t.offline) out += '<span class="flag">' + svg("download") + esc(T.offline) + "</span>";
@@ -57,7 +58,7 @@
     if (state.noads && t.ads !== false) return false;
     if (state.offline && !t.offline) return false;
     if (state.q) {
-      var hay = norm([t.name, t.alt, t.desc, T.types[t.type], langList(t), t.price, (t.url || "").replace(/^https:\/\/(www\.)?/, "")].join(" "));
+      var hay = norm([t.name, t.alt, t.desc, T.types[t.type], langList(t), t.price, t.songs ? T.songsTag : "", (t.url || "").replace(/^https:\/\/(www\.)?/, "")].join(" "));
       var words = norm(state.q).split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
     }

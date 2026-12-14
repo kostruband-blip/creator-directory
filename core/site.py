@@ -33,6 +33,16 @@ def home_path(lang):
     return prefix(lang) + "/"
 
 
+# Visitors from Ukraine open the Ukrainian version by default (vercel.json geo redirects, see
+# docs/language-default.md). A manual language choice is remembered in this cookie so the redirect
+# never overrides it.
+LANG_COOKIE = "cd_lang"
+
+
+def lang_cookie_attr(lang):
+    return (' onclick="document.cookie=\'%s=%s;path=/;max-age=31536000;samesite=lax\'"' % (LANG_COOKIE, lang))
+
+
 class BaseSite:
     LANGS = LANGS
     THEME_COLOR = "#ffffff"   # <meta name="theme-color">
@@ -120,8 +130,9 @@ class BaseSite:
         return '<p class="footer__disc">%s</p>' % esc(self.i18n[lang]["affiliateNote"])
 
     def lang_switch(self, lang, alt_paths):
-        return "".join('<a class="lang__btn" href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
-            alt_paths[l], l, l, ' aria-current="true"' if l == lang else "", LANG_BUTTON[l]) for l in self.LANGS)
+        return "".join('<a class="lang__btn" href="%s" hreflang="%s" lang="%s"%s%s>%s</a>' % (
+            alt_paths[l], l, l, ' aria-current="true"' if l == lang else "", lang_cookie_attr(l), LANG_BUTTON[l])
+            for l in self.LANGS)
 
     # ---------- sitemap + output ----------
     def sitemap(self, groups, lastmod):

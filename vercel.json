@@ -31,6 +31,42 @@
       "source": "/ua/",
       "destination": "/uk",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "UA"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "cd_lang"
+        }
+      ],
+      "destination": "/uk",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?:tools|best|stacks|youtube-monetization-rules)(?:/(?!(?:ru|uk)/?$)[^./]+)*){/}?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "UA"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "cd_lang"
+        }
+      ],
+      "destination": "/:path/uk/",
+      "permanent": false
     }
   ],
   "headers": [

@@ -14,6 +14,24 @@
       "source": "/ua/:path+/",
       "destination": "/uk/:path+/",
       "permanent": true
+    },
+    {
+      "source": "/:path((?!(?:uk|ru|ua)(?:/|$))[^.]*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "UA"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "cd_lang"
+        }
+      ],
+      "destination": "/uk/:path*",
+      "permanent": false
     }
   ],
   "headers": [

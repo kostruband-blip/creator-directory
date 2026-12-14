@@ -41,7 +41,7 @@ if ROOT not in sys.path:
     sys.path.append(ROOT)
 from core.html import esc as e  # noqa: E402
 from core.monetize import PAID_PLANS, Monetization  # noqa: E402
-from core.site import LANGS, BaseSite  # noqa: E402
+from core.site import LANGS, BaseSite, lang_cookie_attr  # noqa: E402
 
 CATALOG = "creator-directory"  # name in monetization/placements.json and the Vercel project
 HOME = {"en": "/", "ru": "/ru", "uk": "/uk"}
@@ -349,7 +349,7 @@ class Site(BaseSite):
         current = ' aria-current="page"'
         lang_switch = "".join(
             f'<a class="lang__btn" href="{path_for(l)}" hreflang="{l}" lang="{l}"'
-            f'{current if l == lang else ""}>{"UA" if l == "uk" else l.upper()}</a>'
+            f'{current if l == lang else ""}{lang_cookie_attr(l)}>{"UA" if l == "uk" else l.upper()}</a>'
             for l in LANGS
         )
         best = "/best/" + ("" if lang == "en" else lang + "/")

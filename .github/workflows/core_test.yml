@@ -29,6 +29,10 @@ on:
       - '*/validate_*.py'
       - 'validate_tools.py'
       - 'outreach.py'
+      - 'vercel.json'
+      - '*/vercel.json'
+      - '*/tales.json'
+      - '*/collections.json'
       - '.github/workflows/core_test.yml'
   push:
     branches: [main]
@@ -44,6 +48,8 @@ on:
       - 'i18n.json'
       - 'collections.json'
       - '.github/scripts/placements.py'
+      - 'vercel.json'
+      - '*/vercel.json'
 
 permissions:
   contents: read
@@ -73,8 +79,14 @@ jobs:
       - run: python core/test_daily_update.py
       - run: python core/test_own_apps.py
       - run: python core/test_watchdog.py
-      - name: Install jsdom for the app.js browser test
-        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@24
+      - name: Ukrainian by default for visitors from Ukraine + TaleNook song collections
+        run: python core/test_lang_default.py
+      - name: Install jsdom for the app.js browser test (+ Vercel's route compiler for the geo redirects)
+        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@24 @vercel/routing-utils
+      - name: Geo redirects compiled the way Vercel does (vercel.json of every site)
+        env:
+          NODE_PATH: ${{ runner.temp }}/jsdom/node_modules
+        run: node core/test_lang_redirects.js
       - name: Config-driven catalog engine (core/catalog.py + core/assets/app.js)
         env:
           NODE_PATH: ${{ runner.temp }}/jsdom/node_modules

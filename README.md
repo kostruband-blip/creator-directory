@@ -35,7 +35,7 @@
 | `.github/workflows/auto_update.yml` | Ручной запуск с PR на проверку |
 | `core/daily_update.py` + `.github/workflows/daily_update.yml` | Ежедневное пополнение по кругу (CreatorDirectory → сказки TaleNook → онлайн-занятия TaleNook), публикация сразу после всех проверок, отчёт в Telegram — [docs/catalog-update.md](docs/catalog-update.md) |
 | `.github/workflows/validate.yml` | Проверка `tools.json` в PR |
-| `vercel.json` | Rewrites `/ru` и `/uk`, кэш, заголовки безопасности |
+| `vercel.json` | Rewrites `/ru` и `/uk`, кэш, заголовки безопасности; посетители из Украины по умолчанию попадают на украинскую версию (во всех каталогах и KoShorts Hub) — [docs/language-default.md](docs/language-default.md) |
 
 ## 1. Секреты GitHub Actions
 

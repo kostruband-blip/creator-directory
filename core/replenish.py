@@ -450,16 +450,44 @@ def add_places(text, new):
     return "\n".join(lines)
 
 
+# a song resource must say so on its own page
+SONG_WORDS = ("song", "lullab", "nursery rhyme", "sing-along", "sing along", "music", "пісн", "колиск", "колисан", "песн", "песен", "колыбел",
+              "музик", "музык")
+
+
 class Tales(Adapter):
     folder, data_file, list_key, validator = "kids-directory", "tales.json", "tales", "validate_tales"
     blocked_hosts = SOCIAL + SHOPS
     CHANNEL_TYPES = {"youtube": ("youtube.com",), "telegram": ("t.me", "telegram.me")}
 
+    def rounds(self, count):
+        """With 'songs_focus' in the config, rounds alternate between fairy tales and kids' songs / lullabies; the
+        day decides which comes first, so song days and tale days take turns (TaleNook song collections, 14.12.2026)."""
+        n = int(self.c["max_rounds"])
+        if not self.c.get("songs_focus"):
+            return [{} for _ in range(n)]
+        first = datetime.date.fromisoformat(self.today).toordinal() % 2
+        return [{"songs": True} if (first + i) % 2 == 0 else {} for i in range(n)]
+
     def prompt(self, n, names, hosts, ctx):
         v = self.val
-        return """List %d real, currently working resources with fairy tales, bedtime stories or audio stories for
+        if ctx.get("songs"):
+            what = """List %d real, currently working resources with children's songs, nursery rhymes or lullabies for
 children aged 0-10, for TaleNook, a catalog for parents who read English, Russian and Ukrainian.
-Types: app, audio (audio stories service), website, youtube (a channel), telegram (a channel), podcast.
+Types: app, audio (audio service), website, youtube (a channel), telegram (a channel), podcast.
+Only the official channel / app / site of the songs' own authors, studio or licensed publisher: no re-uploads, no
+channels that collect other people's songs, no lyrics or download sites, no mass-produced AI song channels.
+Nothing performed or produced by people or companies from Russia or Belarus.""" % n
+            extra = """,
+"songs": a list from %s: "lullabies" if it has lullabies / sleep songs, "kids" if it has other children's songs""" % (
+                v.SONG_KINDS,)
+            focus = self.c.get("songs_focus", "")
+        else:
+            what = """List %d real, currently working resources with fairy tales, bedtime stories or audio stories for
+children aged 0-10, for TaleNook, a catalog for parents who read English, Russian and Ukrainian.
+Types: app, audio (audio stories service), website, youtube (a channel), telegram (a channel), podcast.""" % n
+            extra, focus = "", self.c.get("focus", "")
+        return what + """
 %s
 Rules: real resources only, each with its own official page: website, app store page, the YouTube channel page
 (https://www.youtube.com/@...) for type youtube, the https://t.me/... page for type telegram, the podcast's page.
@@ -475,9 +503,9 @@ Return JSON only: a list of objects with keys:
 "ads": true / false / null if unknown, "offline": true if stories can be saved for offline listening,
 "url": https,
 "desc_en": 80-300 characters, factual: what the stories are, for which ages, what is free; no hype,
-"desc_ru": the same in natural Russian, "desc_uk": the same in natural Ukrainian (not Russian)""" % (
-            n, self.c.get("focus", ""), "; ".join(names[-200:]) or "nothing yet", ", ".join(hosts[-250:]) or "none",
-            sorted(v.TYPES), v.AGES, sorted(v.LANGS), sorted(v.PLATFORMS))
+"desc_ru": the same in natural Russian, "desc_uk": the same in natural Ukrainian (not Russian)%s""" % (
+            focus, "; ".join(names[-200:]) or "nothing yet", ", ".join(hosts[-250:]) or "none",
+            sorted(v.TYPES), v.AGES, sorted(v.LANGS), sorted(v.PLATFORMS), extra)
 
     def clean(self, raw, ctx):
         v = self.val
@@ -507,11 +535,22 @@ Return JSON only: a list of objects with keys:
                 RU_ONLY.search(pr["uk"]) or UK_ONLY.search(pr["ru"]):
             return None, "descriptions / prices missing or not translated"
         ads = raw.get("ads") if raw.get("ads") in (True, False) else None
-        return {"name": name or name_en, "name_en": name_en, "type": typ, "ages": ages, "langs": langs,
+        songs = [k for k in v.SONG_KINDS if k in lst("songs", v.SONG_KINDS)] if ctx.get("songs") else []
+        if ctx.get("songs") and not songs:
+            return None, "no song kind (lullabies / kids)"
+        item = {"name": name or name_en, "name_en": name_en, "type": typ, "ages": ages, "langs": langs,
                 "platforms": plats, "pricing": pricing, "price_en": pr["en"], "price_ru": pr["ru"], "price_uk": pr["uk"],
                 "ads": ads, "offline": raw.get("offline") is True, "url": url,
                 "desc_en": d["en"], "desc_ru": d["ru"], "desc_uk": d["uk"],
-                "featured": False, "plan": "free", "added_at": self.today}, ""
+                "featured": False, "plan": "free", "added_at": self.today}
+        if songs:
+            item["songs"] = songs
+        return item, ""
+
+    def after_check(self, item, body):
+        if item.get("songs") and not any(w in (body or "").lower() for w in SONG_WORDS):
+            return "the page does not mention songs or lullabies"
+        return ""
 
     def allowed_host(self, host, item):
         if host_hits(host, CHANNELS):
@@ -525,7 +564,10 @@ Return JSON only: a list of objects with keys:
         return item["name_en"]
 
     def finish(self, it, iid):
-        return dict({"id": iid}, **{k: it[k] for k in self.val.REQUIRED[1:]})
+        out = dict({"id": iid}, **{k: it[k] for k in self.val.REQUIRED[1:]})
+        if it.get("songs"):
+            out["songs"] = it["songs"]
+        return out
 
 
 # online schools founded in Russia / Belarus (or their rebrands): never listed, whatever Gemini says

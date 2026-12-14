@@ -192,7 +192,8 @@ def langs_nav(lang, page, label):
     links = []
     for l in ("ru", "uk", "en"):
         cur = ' aria-current="page"' if l == lang else ""
-        links.append('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (rel(lang, l, page), l, l, cur, LANG_LABEL[l]))
+        links.append('<a href="%s" hreflang="%s" lang="%s"%s onclick="document.cookie=\'cd_lang=%s;path=/;'
+                     'max-age=31536000;samesite=lax\'">%s</a>' % (rel(lang, l, page), l, l, cur, l, LANG_LABEL[l]))
     return '<nav class="langs" aria-label="%s">%s</nav>' % (esc(label), "".join(links))
 
 

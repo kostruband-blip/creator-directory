@@ -16,11 +16,13 @@ PLATFORMS = {"web", "ios", "android", "podcast", "youtube", "telegram", "device"
 PRICING = {"free", "freemium", "paid"}
 REQUIRED = ["id", "name", "name_en", "type", "ages", "langs", "platforms", "pricing", "price_en", "price_ru", "price_uk",
             "ads", "offline", "url", "desc_en", "desc_ru", "desc_uk", "featured", "plan", "added_at"]
-RULE_KEYS = {"lang", "types", "pricing", "age", "ads", "offline"}
+RULE_KEYS = {"lang", "types", "pricing", "age", "ads", "offline", "songs"}
 # own: our own product (at most build_site.OWN_TOP of them lead a list); section "games": a learning game, listed on
-# games/ and not among the fairy tales
-OPTIONAL = {"own", "section"}
+# games/ and not among the fairy tales; songs: the resource has children's songs ("kids") and / or lullabies
+# ("lullabies") - shown as a "Songs" tag on the card and used by the song collections (rule {"songs": kind or "any"})
+OPTIONAL = {"own", "section", "songs"}
 SECTIONS = {"games"}
+SONG_KINDS = ["lullabies", "kids"]
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CYR = re.compile("[\u0400-\u04ff]")
 RU_ONLY = re.compile("[\u044b\u044d\u044a\u0451\u042b\u042d\u042a\u0401]")
@@ -41,6 +43,10 @@ def matches(t, rule):
         return False
     if "offline" in rule and t["offline"] is not rule["offline"]:
         return False
+    if "songs" in rule:
+        kinds = t.get("songs") or []
+        if not kinds or (rule["songs"] != "any" and rule["songs"] not in kinds):
+            return False
     return True
 
 
@@ -182,6 +188,9 @@ def validate(path=None):
             errors.append("%s: own must be true/false" % where)
         if "section" in v and v["section"] not in SECTIONS:
             errors.append("%s: section must be one of %s" % (where, sorted(SECTIONS)))
+        if "songs" in v and (not isinstance(v["songs"], list) or not v["songs"] or len(set(v["songs"])) != len(v["songs"])
+                             or set(v["songs"]) - set(SONG_KINDS)):
+            errors.append("%s: songs must be a non-empty list from %s" % (where, SONG_KINDS))
         errors += check_item(v, where)
         if missing:
             continue
@@ -261,6 +270,9 @@ def validate(path=None):
             errors.append("%s: id must be lowercase-with-dashes" % where)
         if set(c["rule"]) - RULE_KEYS or not c["rule"]:
             errors.append("%s: rule keys must be from %s" % (where, sorted(RULE_KEYS)))
+            continue
+        if "songs" in c["rule"] and c["rule"]["songs"] not in SONG_KINDS + ["any"]:
+            errors.append("%s: rule songs must be one of %s" % (where, SONG_KINDS + ["any"]))
             continue
         if CYR.search(c["name_en"] + c["intro_en"]):
             errors.append("%s: EN fields must not contain Cyrillic" % where)
