@@ -22,6 +22,7 @@ import html
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -53,8 +54,11 @@ NAMES = {
     "little-quest-hero.vercel.app": "Маленький Герой",
     "wonderpath-quest.vercel.app": "Тропа Чудес",
     "koshorts-hub.vercel.app": "Лендинг (профиль TikTok)",
-    "remtex-hub.vercel.app": "Лендинг (профиль TikTok)",
 }
+# Yandex is blocked by Ukrainian providers (since 2017): browsers in Ukraine often cannot load mc.yandex.ru, so a site
+# with the counter on the page may still show 0 visits. Such sites are listed calmly, not as a problem.
+UA_NOTE = "код счётчика на сайте стоит; посетителей из Украины Метрика часто не видит (Яндекс там заблокирован)"
+COUNTER_ON_PAGE = re.compile(r"""ym\(\s*['"]?(\d+)|tag\.js\?id=(\d+)|mc\.yandex\.\w+/watch/(\d+)""")
 
 
 def day(n):
@@ -357,7 +361,25 @@ def repo_sites():
     return out
 
 
-def health(hosts):
+def moved_sites():
+    """{old host: new host} for catalogs merged into another one (site.json "moved_to"): they must redirect there."""
+    out = {}
+    for d in sorted(os.listdir(ROOT)):
+        p = os.path.join(ROOT, d, "site.json")
+        if os.path.isfile(p):
+            try:
+                cfg = json.load(open(p, encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if cfg.get("site_url") and cfg.get("moved_to"):
+                out[host(cfg["site_url"])] = host(cfg["moved_to"])
+    return out
+
+
+def health(hosts, moved=None, pages=None):
+    """{host: (code, x-vercel-error)}. A merged catalog that redirects to its new home counts as 200 (moved there);
+    `pages` (if given) gets the counter ids written on each home page."""
+    moved = moved or {}
     out = {}
     for h in sorted(hosts):
         if not h or "." not in h:
@@ -367,13 +389,21 @@ def health(hosts):
         class NoRedirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self, *a, **k):
                 return None
+        loc = ""
         try:
             with urllib.request.build_opener(NoRedirect).open(req, timeout=20) as r:
                 code, xerr = r.status, r.headers.get("x-vercel-error", "")
+                if pages is not None and code == 200:
+                    body = r.read(600000).decode("utf-8", "replace")
+                    pages[h] = {x for m in COUNTER_ON_PAGE.findall(body) for x in m if x}
         except urllib.error.HTTPError as e:
             code, xerr = e.code, e.headers.get("x-vercel-error", "") if e.headers else ""
+            loc = (e.headers.get("Location", "") if e.headers else "") or ""
         except Exception as e:
             code, xerr = 0, str(e)[:80]
+        if h in moved and code in (301, 302, 307, 308) and not xerr:
+            target = host(urllib.parse.urljoin("https://%s/" % h, loc))
+            code, xerr = (200, "") if target == moved[h] else (code, "ведёт на %s, а должен на %s" % (target or "?", moved[h]))
         out[h] = (code, xerr)
     bad = sum(1 for c, x in out.values() if c != 200 or x)
     print("Сайты: %d проверено, %d с проблемой" % (len(out), bad), flush=True)
@@ -389,17 +419,34 @@ def attention(data):
             items.append("%s не открывается: %s" % (name_of(h), ("HTTP %s %s" % (code, xerr)).strip() if code else xerr))
     met = data.get("metrika") or {}
     sites = met.get("sites", {})
-    up = {h for h, (c, x) in (data.get("health") or {}).items() if c == 200 and not x}
     for s in sites.values():
         if s["prev_visits"] >= 10 and s["visits"] * 2 <= s["prev_visits"]:
             items.append("%s: визитов вдвое меньше (%d → %d)" % (s["name"], s["prev_visits"], s["visits"]))
-    for c in met.get("counters", []):
-        hs = [s for s in sites.values() if s["counter"] == c["id"]]
-        if c["host"] in up and not any(s["visits"] or s["prev_visits"] for s in hs) and c["code_status"] != "CS_OK":
-            items.append("%s: 0 визитов две недели, Метрика не видит код счётчика %s" % (name_of(c["host"]), c["id"]))
+    pages = data.get("pages") or {}
+    for c in silent_counters(data):
+        if c["id"] not in pages.get(c["host"], set()):
+            items.append("%s: 0 визитов две недели, на главной нет кода счётчика %s" % (name_of(c["host"]), c["id"]))
     for e in ERRORS:
         items.append(e)
     return items
+
+
+def silent_counters(data):
+    """Counters of a working site with no visits for two weeks (merged catalogs only redirect: not counted)."""
+    met = data.get("metrika") or {}
+    sites = met.get("sites", {})
+    up = {h for h, (c, x) in (data.get("health") or {}).items() if c == 200 and not x} - set(data.get("moved") or {})
+    return [c for c in met.get("counters", []) if c["host"] in up and
+            not any(s["visits"] or s["prev_visits"] for s in sites.values() if s["counter"] == c["id"])]
+
+
+def code_on_page(data, h):
+    """True / False when the home page was read, None when unknown."""
+    met = data.get("metrika") or {}
+    ids = {c["id"] for c in met.get("counters", []) if c["host"] == h} | \
+          {s["counter"] for s in met.get("sites", {}).values() if s["host"] == h}
+    pages = data.get("pages") or {}
+    return bool(ids & pages[h]) if h in pages and ids else None
 
 
 def message(data):
@@ -428,6 +475,9 @@ def message(data):
                                            s["prev_visits"], extra))
         if zero:
             L.append("Без визитов: " + E(", ".join(zero)))
+            zh = [s["host"] for s in sites if not s["visits"] and not s["prev_visits"]]
+            if zh and all(code_on_page(data, h) for h in zh):
+                L.append("<i>%s</i>" % E(UA_NOTE))
         top_out = collections.Counter()
         for s in sites:
             top_out.update(s["out"])
@@ -486,8 +536,11 @@ def report(data):
             if s["out"]:
                 L.append("  Переходы на сайты: " + "; ".join("%s — %d" % kv for kv in s["out"].most_common(20)))
         for c in met["counters"]:
-            L += ["", "Счётчик %s «%s» (%s): статус кода %s%s" % (c["id"], c["name"], c["host"], c["code_status"] or "?",
-                                                               ", " + c["error"] if c["error"] else "")]
+            on = code_on_page(data, c["host"])
+            L += ["", "Счётчик %s «%s» (%s): статус кода в Метрике %s%s%s" % (
+                c["id"], c["name"], c["host"], c["code_status"] or "?",
+                {True: ", код на главной есть", False: ", кода на главной НЕТ", None: ""}[on],
+                ", " + c["error"] if c["error"] else "")]
             if c["countries"]:
                 L.append("  Страны: " + "; ".join("%s — %d" % kv for kv in c["countries"]))
             if c["pages"]:
@@ -521,7 +574,13 @@ def report(data):
     if hl:
         L += ["", "=" * 40, "ДОСТУПНОСТЬ САЙТОВ", "=" * 40]
         for h, (code, xerr) in sorted(hl.items()):
-            L.append("%s %s (%s): HTTP %s %s" % ("OK " if code == 200 and not xerr else "!! ", name_of(h), h, code, xerr))
+            moved = (data.get("moved") or {}).get(h)
+            L.append("%s %s (%s): %s" % ("OK " if code == 200 and not xerr else "!! ", name_of(h), h,
+                                         "переехал, перенаправляет на %s" % moved if moved and code == 200 and not xerr
+                                         else ("HTTP %s %s" % (code, xerr)).strip()))
+        if any(code_on_page(data, c["host"]) for c in silent_counters(data)):
+            L += ["", "Без визитов, хотя " + UA_NOTE + ": " +
+                  ", ".join(name_of(c["host"]) for c in silent_counters(data) if code_on_page(data, c["host"]))]
     if data.get("skipped"):
         L += ["", "Пропущено: " + "; ".join(data["skipped"])]
     if ERRORS:
@@ -605,7 +664,9 @@ def collect():
     for c in (data.get("metrika") or {}).get("counters", []):
         if c["host"].endswith(".vercel.app"):
             hosts.add(c["host"])
-    data["health"] = health(hosts)
+    data["moved"] = moved_sites()
+    data["pages"] = {}
+    data["health"] = health(hosts | set(data["moved"]), data["moved"], data["pages"])
     return data
 
 
