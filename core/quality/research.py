@@ -439,7 +439,8 @@ def first(rx, text):
     return rx.search(text)
 
 
-NEGATION = re.compile(r"(\bno|\bnot|\bwithout|n't|\bnone|\bнет|\bнемає|\bбез|\bне)[^\w.!?;:|·]+(\w+[^\w.!?;:|·]+){0,3}$",
+# a comma ends the negation too: "Do I need a credit card? No, the Free plan includes everything" (pilot, stage 13)
+NEGATION = re.compile(r"(\bno|\bnot|\bwithout|n't|\bnone|\bнет|\bнемає|\bбез|\bне)[^\w.,!?;:|·]+(\w+[^\w.,!?;:|·]+){0,3}$",
                       re.I)
 NEGATED_AFTER = re.compile(r"^\W*(is|are)?\s*(not|no longer)\s+(available|offered|included)|^\W*(was )?discontinued|"
                            r"^\W*(не|немає)\b", re.I)
@@ -547,7 +548,14 @@ def age_findings(page, names):
             out.append(Finding("ages", "%d-%d" % (lo, hi), around(page.text, m.start(), m.end()),
                                notes="the age stated on the official page"))
         else:
-            out.append(Finding("ages", "%d-%d" % (lo, hi), around(page.text, m.start(), m.end()),
+            # the span needs the quotes of its lowest and its highest range (pilot, stage 13: Robocode "6-16" was
+            # quoted with the "8 to 16" sentence only, and the Fact Checker rightly called the text contradicted)
+            ml = next(m for a, _, m in ranges if a == lo)
+            mh = next(m for _, b, m in ranges if b == hi)
+            qs = [around(page.text, ml.start(), ml.end())]
+            if mh is not ml and around(page.text, mh.start(), mh.end()) not in qs:
+                qs.append(around(page.text, mh.start(), mh.end()))
+            out.append(Finding("ages", "%d-%d" % (lo, hi), qs if len(qs) > 1 else qs[0],
                                status="partially_verified", confidence="medium",
                                notes="several age ranges on the page (%s): the span is shown" %
                                      ", ".join("%d-%d" % x for x in distinct)))
@@ -617,8 +625,10 @@ def tales_findings(page, card, home):
         elif host(page.final_url) in ("t.me", "telegram.me"):
             out.append(Finding("type", "telegram", E.make_snippet(title_of(page.html) or t[:200])))
         elif not any(APPLE.match(u) or GPLAY.match(u) for u, _ in links(page)):
+            # absence is weak: store links are often added by scripts (pilot, stage 13: Epic has apps)
             out.append(Finding("type", "website", E.make_snippet(title_of(page.html) or t[:200]),
-                               notes="the address is a website that links to no app-store listing"))
+                               status="partially_verified", confidence="medium",
+                               notes="the address is a website; no app-store link was seen in its HTML"))
     if page.kind in ("apple", "google") or home_type(page.final_url) in ("official_app_store", "official_google_play"):
         plat = "ios" if (page.kind == "apple" or APPLE.match(page.final_url)) else "android"
         out.append(Finding("platforms", [plat], E.make_snippet(title_of(page.html) or t[:200]),
@@ -869,15 +879,28 @@ def _range(v):
     return (int(m.group(1)), int(m.group(2)) if m.group(2) else 18) if m else None
 
 
-def mismatches(rec, card, catalog):
-    """[{field, card, evidence}] where the card says something its supported claims do not."""
-    sup = {}
+WEAK_FIELDS = ("langs", "type")  # read from markup or from what is NOT on a page: a hint, never proof of an error
+
+
+def mismatches(rec, card, catalog, include_weak=False):
+    """[{field, card, evidence}] where the card says something its supported claims do not.
+
+    For langs and type only a verified claim can show the card is wrong: the page markup names one language when a
+    switcher offers three, and a store link missing from the HTML does not mean there is no app (pilot, stage 13).
+    include_weak=True adds those as {"weak": True} so the Fact Checker can say "not confirmed" instead."""
+    sup, verified = {}, set()
     for c in rec["claims"]:
         if c["status"] in E.SUPPORTED:
             sup.setdefault(c["field"], c["value"])
+            if c["status"] == "verified" and c["value"] == sup[c["field"]]:
+                verified.add(c["field"])
     out = []
 
     def add(field, cv, ev):
+        if field in WEAK_FIELDS and field not in verified:
+            if include_weak:
+                out.append({"field": field, "card": cv, "evidence": ev, "weak": True})
+            return
         out.append({"field": field, "card": cv, "evidence": ev})
     ptype = card.get("pricing_type") if catalog == "creators" else card.get("pricing")
     if "pricing.type" in sup and ptype and ptype != sup["pricing.type"]:

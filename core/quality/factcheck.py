@@ -438,12 +438,16 @@ def decide(st, v, idx, card, catalog, today, cfg, names):
 def card_field_checks(rec, card, catalog, idx):
     """The card's own fields against the supported claims - no model involved."""
     out = []
-    mism = {m["field"]: m for m in R.mismatches(rec, card, catalog)}
+    mism = {m["field"]: m for m in R.mismatches(rec, card, catalog, include_weak=True)}
     for key, field in CARD_FIELDS[catalog]:
         if key not in card or card.get(key) in (None, "", []):
             continue
         cl = idx["supported"].get(field, [])
-        if field in mism:
+        if mism.get(field, {}).get("weak"):
+            status = "UNVERIFIED"
+            why = "the card says %s; only a weak hint says %s (page markup or a missing link - not proof)" % (
+                json.dumps(card[key], ensure_ascii=False), json.dumps(mism[field]["evidence"], ensure_ascii=False))
+        elif field in mism:
             status = "CONTRADICTED"
             why = "the card says %s, the sources say %s" % (json.dumps(card[key], ensure_ascii=False),
                                                              json.dumps(mism[field]["evidence"], ensure_ascii=False))

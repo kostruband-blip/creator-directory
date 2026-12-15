@@ -53,6 +53,7 @@ on:
       - 'vercel.json'
       - '*/vercel.json'
       - 'quality/**'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
@@ -111,6 +112,8 @@ jobs:
         run: python core/test_scenarios.py
       - name: Security - no secrets in the repository, safe defaults (docs/human-enrichment/TESTING.md)
         run: python core/test_security.py
+      - name: Pilot report - old vs new text, evidence, checks, figures (docs/human-enrichment/PILOT_REPORT.md)
+        run: python core/test_pilot.py
       - name: Ukrainian by default for visitors from Ukraine + TaleNook song collections
         run: python core/test_lang_default.py
       - name: Install jsdom for the app.js browser test (+ Vercel's route compiler for the geo redirects)
