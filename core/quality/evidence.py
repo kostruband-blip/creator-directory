@@ -72,7 +72,8 @@ SOURCE_TYPES = ["official_website", "official_documentation", "official_pricing"
                 "official_app_store", "official_google_play", "official_youtube_channel", "official_publisher",
                 "independent_review", "other"]
 HISTORY_EVENTS = ["created", "source_added", "source_updated", "claim_added", "claim_changed", "conflict_opened",
-                  "conflict_resolved", "status_changed", "enrichment_saved", "fact_check_saved", "seo_review_saved"]
+                  "conflict_resolved", "status_changed", "enrichment_saved", "fact_check_saved", "seo_review_saved",
+                  "quality_decision"]
 ENRICHMENT_STATUSES = {"enriched", "enrichment_failed", "enrichment_review"}
 # stage 5 (fact checker, spec 6.2 / 6.4 / 6.7): reviews.fact_check
 CHECK_STATUSES = ["VERIFIED", "PARTIALLY_VERIFIED", "UNVERIFIED", "CONTRADICTED", "OUTDATED", "NOT_APPLICABLE",
@@ -87,6 +88,10 @@ SEO_CRITERIA = ["information_value", "originality", "content_depth", "search_int
                 "template_similarity", "factual_support", "technical_seo", "language_quality"]
 SEO_RESULTS = ["seo_passed", "seo_warning", "seo_failed", "seo_human_review"]
 SEO_SEVERITIES = {"critical", "human", "warning"}
+# stage 7 (quality controller, spec 8.5 / 8.8): quality.controller
+QC_DECISIONS = ["APPROVE", "APPROVE_WITH_WARNINGS", "REVISE", "REJECT", "HUMAN_REVIEW_REQUIRED", "INSUFFICIENT_DATA"]
+QC_ROUTES = {"reject": "REJECT", "human": "HUMAN_REVIEW_REQUIRED", "insufficient": "INSUFFICIENT_DATA",
+             "revise": "REVISE"}
 RECORD_KEYS = {"schema_version", "item_id", "catalog", "status", "publication", "created_at", "checked_at", "sources",
                "claims", "conflicts", "enrichment", "reviews", "quality", "history"}
 SOURCE_KEYS = {"id", "url", "title", "type", "retrieved_at", "last_checked_at", "http_status", "final_url",
@@ -562,6 +567,10 @@ def validate_record(rec, today=None, path=None, items=None):
     if seo is not None:
         _seo_problems(seo, rec, enr, w, now, errors, warnings)
 
+    qc = (rec.get("quality") or {}).get("controller") if isinstance(rec.get("quality"), dict) else None
+    if qc is not None:
+        _controller_problems(qc, rec, w, now, errors)
+
     # history
     for i, h in enumerate(rec.get("history") if isinstance(rec.get("history"), list) else []):
         hw = "%s history #%d" % (w, i + 1)
@@ -678,6 +687,45 @@ def _seo_problems(seo, rec, enr, w, now, errors, warnings):
                       % (sw, seo.get("status")))
     if seo.get("status") == "seo_failed" and not crit:
         errors.append("%s: failed without a critical error named" % sw)
+
+
+def _controller_problems(qc, rec, w, now, errors):
+    """A decision that follows from its own findings: nothing blocking is approved, nothing approved is blocked."""
+    cw = "%s quality.controller" % w
+    if not isinstance(qc, dict):
+        errors.append("%s: must be an object" % cw)
+        return
+    d = qc.get("decision")
+    if d not in QC_DECISIONS:
+        errors.append("%s: decision must be one of %s" % (cw, QC_DECISIONS))
+    _ts_problem(qc.get("checked_at"), "checked_at", now, errors, cw)
+    if qc.get("item_id") != rec.get("item_id") or qc.get("catalog") != rec.get("catalog"):
+        errors.append("%s: item_id / catalog differ from the record" % cw)
+    blocking = qc.get("blocking")
+    if not isinstance(blocking, list) or any(not isinstance(f, dict) or f.get("route") not in QC_ROUTES
+                                             for f in blocking):
+        errors.append("%s: blocking must be a list of findings with a route %s" % (cw, sorted(QC_ROUTES)))
+        blocking = []
+    if qc.get("may_publish") is not (d in ("APPROVE", "APPROVE_WITH_WARNINGS")):
+        errors.append("%s: may_publish must be true exactly for APPROVE / APPROVE_WITH_WARNINGS" % cw)
+    if d in ("APPROVE", "APPROVE_WITH_WARNINGS") and blocking:
+        errors.append("%s: %s with blocking findings (scores never compensate a blocking finding)" % (cw, d))
+    if d == "APPROVE" and qc.get("warnings"):
+        errors.append("%s: APPROVE with warnings (that is APPROVE_WITH_WARNINGS)" % cw)
+    routes = {f.get("route") for f in blocking}
+    if d == "REJECT" and "reject" not in routes:
+        errors.append("%s: REJECT without a reject finding" % cw)
+    if d == "INSUFFICIENT_DATA" and "insufficient" not in routes:
+        errors.append("%s: INSUFFICIENT_DATA without an insufficient-data finding" % cw)
+    if d == "HUMAN_REVIEW_REQUIRED" and "human" not in routes:
+        errors.append("%s: HUMAN_REVIEW_REQUIRED without a question for a person" % cw)
+    if "reject" in routes and d != "REJECT":
+        errors.append("%s: a reject finding, but the decision is %s" % (cw, d))
+    sc = (qc.get("score") or {}).get("total") if isinstance(qc.get("score"), dict) else "?"
+    if sc is not None and (not isinstance(sc, (int, float)) or isinstance(sc, bool) or not 0 <= sc <= 100):
+        errors.append("%s: score total must be 0-100 or null" % cw)
+    if qc.get("enforced") and qc.get("mode") == "observe":
+        errors.append("%s: enforced in observe mode" % cw)
 
 
 def fact_hash(rec):

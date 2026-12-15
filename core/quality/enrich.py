@@ -195,7 +195,8 @@ def editorial_notes(rec, catalog):
 
 
 # ---------------------------------------------------------------- prompts
-def write_prompt(card_name, catalog, profile, facts, candidates, unconfirmed, problems=None, previous=None):
+def write_prompt(card_name, catalog, profile, facts, candidates, unconfirmed, problems=None, previous=None,
+                 revision=None):
     sections = PROFILES[profile]
     shape = {s: ({"text": "...", "claims": ["claim-001"]} if s in SINGLE else [{"text": "...", "claims": ["claim-002"]}])
              for s in sections}
@@ -226,6 +227,12 @@ def write_prompt(card_name, catalog, profile, facts, candidates, unconfirmed, pr
                 "\n".join("- %s: %s" % (s, HELP[s]) for s in sections), json.dumps(facts, ensure_ascii=False),
                 ", ".join(unconfirmed) or "nothing", json.dumps(candidates, ensure_ascii=False),
                 json.dumps(shape, ensure_ascii=False)))
+    if revision:
+        text += ("\n\nAn independent quality check of the current version of this card asked for corrections:\n- %s\n"
+                 "Current version:\n%s\nWrite a new version that fixes every remark using ONLY the facts above "
+                 "(remove an item rather than keep an unsupported or template statement; never reword only to look "
+                 "different)." % ("\n- ".join(str(x)[:300] for x in revision["problems"][:15]),
+                                  json.dumps(revision.get("current"), ensure_ascii=False)[:6000]))
     if problems:
         text += ("\n\nYour previous answer was rejected by the checks:\n- %s\nPrevious answer:\n%s\nFix every problem "
                  "(remove an item rather than keep an unsupported statement) and answer with the full JSON again." % (
@@ -446,15 +453,26 @@ def unavailable(e):
     return any(w in s for w in ("paused", "no gemini_api_key", "no text models", "no answer after", "resumes at"))
 
 
+def revision_request(rec):
+    """The Quality Controller's open request for a new version of the CURRENT text (spec 8.7), or None."""
+    enr = rec.get("enrichment") or {}
+    rev = ((rec.get("quality") or {}).get("controller") or {}).get("revision") or {}
+    if rev.get("requested") and rev.get("for_version") == enr.get("version") and \
+            rev.get("fact_base_sha256") == E.fact_hash(rec) and rec.get("status") in E.ENRICHMENT_STATUSES:
+        return rev
+    return None
+
+
 def enrich_card(rec, card, catalog, g, all_cards, budget, at=None, refresh=False, keep=2):
     """-> (outcome, detail). outcome: enriched / enrichment_review / enrichment_failed / skipped."""
     at = at or E.now_ts()
     fh = E.fact_hash(rec)
     old = rec.get("enrichment") or {}
-    if not refresh and old.get("fact_base_sha256") == fh and old.get("status") in E.ENRICHMENT_STATUSES and \
-            not old.get("stale"):
+    rev = revision_request(rec)
+    if not refresh and not rev and old.get("fact_base_sha256") == fh and old.get("status") in E.ENRICHMENT_STATUSES \
+            and not old.get("stale"):
         return "skipped", "already written from the same facts (use --refresh for a new version)"
-    if rec["status"] != "researched" and not (refresh and rec["status"] in E.ENRICHMENT_STATUSES):
+    if rec["status"] != "researched" and not ((refresh or rev) and rec["status"] in E.ENRICHMENT_STATUSES):
         return "skipped", "status %s - only researched cards get a text" % rec["status"]
     if E.derive_status(rec) != "researched":
         return "skipped", "the evidence no longer supports researched (%s)" % E.derive_status(rec)
@@ -467,12 +485,15 @@ def enrich_card(rec, card, catalog, g, all_cards, budget, at=None, refresh=False
     unconfirmed = [f for f in E.REQUIRED[catalog] if f not in {x["field"] for x in facts}]
     problems, draft, tr = [], None, None
     try:
+        revision = dict(rev, current=(old.get("languages") or {}).get("en")) if rev else None
         raw = ask(g, write_prompt(names[0] if names else card.get("id"), catalog, profile, facts, candidates,
-                                  unconfirmed), budget)
+                                  unconfirmed, revision=revision), budget)
         draft = normalize(raw, profile)
         if draft is None:
-            return save_version(rec, catalog, "enrichment_failed", at, profile, fh, g, None, None, [],
-                                ["the model's answer is not a card"], keep), "the model's answer is not a card"
+            out = save_version(rec, catalog, "enrichment_failed", at, profile, fh, g, None, None, [],
+                               ["the model's answer is not a card"], keep)
+            answered(rec, rev)
+            return out, "the model's answer is not a card"
         problems = check_draft(draft, profile, catalog, facts, candidates, names)
         if problems and budget.calls - budget.used >= 2 and budget.left():
             raw2 = ask(g, write_prompt(names[0] if names else card.get("id"), catalog, profile, facts, candidates,
@@ -493,12 +514,23 @@ def enrich_card(rec, card, catalog, g, all_cards, budget, at=None, refresh=False
     except Exception as e:  # noqa: BLE001 - GeminiError or anything else: never stops the other cards
         if unavailable(e):
             return "skipped", "Gemini unavailable: %s" % str(e)[:160]
-        return save_version(rec, catalog, "enrichment_failed", at, profile, fh, g, draft, None, [],
-                            ["the model gave no usable answer: %s" % str(e)[:200]], keep), str(e)[:200]
+        out = save_version(rec, catalog, "enrichment_failed", at, profile, fh, g, draft, None, [],
+                           ["the model gave no usable answer: %s" % str(e)[:200]], keep)
+        answered(rec, rev)
+        return out, str(e)[:200]
     status = "enrichment_review" if problems else "enriched"
     save_version(rec, catalog, status, at, profile, fh, g, draft, tr if not problems else None,
                  [a for a in draft.get("alternatives", []) if a in {c["id"] for c in candidates}][:3], problems, keep)
+    answered(rec, rev)
     return status, "; ".join(problems[:3])
+
+
+def answered(rec, rev):
+    """The new version answers the controller's request: it is closed (the attempt stays counted)."""
+    if rev:
+        r = rec["quality"]["controller"]["revision"]
+        r["requested"] = False
+        r["answered_version"] = rec["enrichment"]["version"]
 
 
 def save_version(rec, catalog, status, at, profile, fh, g, draft, tr, alternatives, problems, keep=2):
@@ -557,7 +589,8 @@ def pending(catalog, root=REPO):
             except (OSError, ValueError):
                 continue
             enr = rec.get("enrichment") or {}
-            if rec.get("status") == "researched" and (not enr.get("status") or enr.get("stale")):
+            if rec.get("status") == "researched" and (not enr.get("status") or enr.get("stale")) or \
+                    revision_request(rec):
                 out.append(rec.get("item_id"))
     return out
 
@@ -576,7 +609,8 @@ def run(catalog, ids, root=REPO, g=None, cfg=None, today=None, refresh=False, ma
         if not card or not rec:
             summary["skipped"].append({"id": iid, "why": "no card" if not card else "no evidence record"})
             continue
-        if rec["status"] != "researched" and not (refresh and rec["status"] in E.ENRICHMENT_STATUSES):
+        if rec["status"] != "researched" and not ((refresh or revision_request(rec)) and
+                                                  rec["status"] in E.ENRICHMENT_STATUSES):
             summary["skipped"].append({"id": iid, "why": "status %s - only researched cards get a text"
                                        % rec["status"]})
             continue
