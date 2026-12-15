@@ -1,0 +1,2504 @@
+{
+  "schema_version": "1.0",
+  "item_id": "klap",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-15T21:08:27Z",
+  "checked_at": "2026-12-15T21:17:06Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://klap.app/",
+      "title": "Klap | Turn videos into viral TikToks, Reels & Shorts",
+      "type": "official_website",
+      "retrieved_at": "2026-12-15T21:08:27Z",
+      "last_checked_at": "2026-12-15T21:08:27Z",
+      "http_status": 200,
+      "final_url": "https://klap.app/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Klap | Turn videos into viral TikToks, Reels & Shorts"
+        },
+        {
+          "id": "s2",
+          "text": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+        },
+        {
+          "id": "s3",
+          "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
+        }
+      ],
+      "content_sha256": "b7a8b90f26338249a144bbfbc521d668b69554488c392333a45c5dd0564b70f8"
+    },
+    {
+      "id": "src-002",
+      "url": "https://klap.app/pricing",
+      "title": "Klap Pricing 2026: Official Plans, Free Trial and Refunds",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-15T21:08:27Z",
+      "last_checked_at": "2026-12-15T21:08:27Z",
+      "http_status": 200,
+      "final_url": "https://klap.app/pricing",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
+        },
+        {
+          "id": "s2",
+          "text": "… up to 3 hours, and exports have no watermark. Is Klap free? You can try Klap free on 1 video with no credit card: create a free account and Klap turns that video into clips you can preview and edit. Downloading and posting clips needs a paid plan. Paid …"
+        },
+        {
+          "id": "s3",
+          "text": "Klap Pricing 2026: Official Plans, Free Trial and Refunds Resources Pricing Resources Pricing Log in Get started Plans Only pay for clips you generate. Choose a plan …"
+        },
+        {
+          "id": "s4",
+          "text": "… started Plans Only pay for clips you generate. Choose a plan Monthly Yearly Save 50% Basic For individuals 100 clips /mo $14.50 /mo $174 billed yearly Get started Pro Popular For professionals 300 clips /mo $29.50 /mo $354 billed yearly Get started Pro+ …"
+        }
+      ],
+      "content_sha256": "106de325b68fa7ec5ddc741812efb3e4d5d839e8204e26e58b2e31a351a13d4f"
+    },
+    {
+      "id": "src-003",
+      "url": "https://docs.klap.app",
+      "title": "Klap API Documentation: AI Video Clipping API",
+      "type": "official_documentation",
+      "retrieved_at": "2026-12-15T21:08:27Z",
+      "last_checked_at": "2026-12-15T21:08:27Z",
+      "http_status": 200,
+      "final_url": "https://docs.klap.app",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Formats For details about the data structures returned by the API, see the Object Formats page. Generate Shorts MIT 2026 © Klap ."
+        },
+        {
+          "id": "s2",
+          "text": "Klap API Documentation: AI Video Clipping API Introduction Use Cases Generate Shorts Clip a Live Stream Caption/Reframe Video Managed Users & …"
+        }
+      ],
+      "content_sha256": "87a8f7a232301a4de6e34d01812a19fc8007947ecf06333b8e8483b9bf018df0"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "api",
+      "value": true,
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1",
+        "src-003#s2"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "medium",
+      "notes": "an API is named on the official site"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "Klap",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.free_plan",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.paid_from",
+      "value": "$14.50 /mo",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s4"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "pricing.trial",
+      "value": "free trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "pricing.type",
+      "value": "freemium",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "high",
+      "notes": "a free plan and paid prices on the same page"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "publisher",
+      "value": "Klap",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-003"
+      ],
+      "evidence": [
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "purpose",
+      "value": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-009",
+      "field": "url",
+      "value": "https://klap.app/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-15T21:08:27Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-15T21:09:34Z",
+    "profile": "creators",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "64a4bec68acac1d0ea3dd3da3274459f1c447b9a9cee78841a93eddc0cdae449",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions, and scheduling.",
+          "claims": [
+            "claim-002",
+            "claim-008"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Users who want to turn long videos into vertical shorts.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "According to the pricing page, plans are listed for individuals and professionals.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Turning long videos into vertical shorts.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Adding captions, virality scores, and active-speaker reframing to clips.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Scheduling short video clips.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "AI video clipping that turns long videos into vertical shorts.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Virality scores, active-speaker reframing, captions, and scheduling.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Supports videos up to 3 hours and exports without a watermark.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "The site mentions an API for video clipping.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Freemium pricing with a free trial and a free account to preview and edit clips from 1 video; downloading requires a paid plan, which according to the pricing page starts at $14.50 /mo ($174 billed yearly).",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Free account option lets you test clipping, previewing, and editing on 1 video without a credit card.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Exports have no watermark and videos can be up to 3 hours.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Includes virality scores, active-speaker reframing, captions, and scheduling.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "The site says an API is available for video clipping.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Downloading and posting generated clips requires a paid plan.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "The free account option only covers 1 video for previewing and editing.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "According to the pricing page, paid plans have monthly clip limits and the lowest listed rate is billed yearly.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "You want to turn long videos into vertical shorts with captions and active-speaker reframing.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "You want to preview and edit clips on 1 video for free before paying to download.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "According to the site, you want an API for video clipping.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "You need to download and post clips without paying for a plan.",
+            "claims": [
+              "claim-003",
+              "claim-006"
+            ]
+          },
+          {
+            "text": "You need to process videos longer than 3 hours.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Klap — это ИИ-инструмент для нарезки видео, который превращает длинные видео в вертикальные короткие ролики с оценкой виральности, кадрированием по активному спикеру, субтитрами и планированием.",
+          "claims": [
+            "claim-002",
+            "claim-008"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Пользователи, которые хотят превращать длинные видео в вертикальные короткие ролики.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Согласно странице цен, тарифы указаны для частных лиц и профессионалов.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Превращение длинных видео в вертикальные короткие ролики.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Добавление субтитров, оценки виральности и кадрирования по активному спикеру к клипам.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Планирование коротких видеоклипов.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "ИИ-нарезка видео, которая превращает длинные видео в вертикальные короткие ролики.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Оценка виральности, кадрирование по активному спикеру, субтитры и планирование.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Поддерживает видео продолжительностью до 3 часов и экспортирует без водяного знака.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "На сайте упоминается API для нарезки видео.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Условно-бесплатная модель (Freemium) с бесплатным пробным периодом и бесплатным аккаунтом для предпросмотра и редактирования клипов из 1 видео; для скачивания требуется платный тариф, который, согласно странице цен, начинается от $14.50 /мес ($174 при оплате за год).",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Опция бесплатного аккаунта позволяет протестировать нарезку, предпросмотр и редактирование на 1 видео без кредитной карты.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Экспортированные файлы не имеют водяного знака, а видео могут быть продолжительностью до 3 часов.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Включает оценку виральности, кадрирование по активному спикеру, субтитры и планирование.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "На сайте говорится, что доступен API для нарезки видео.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Для скачивания и публикации сгенерированных клипов требуется платный тариф.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Опция бесплатного аккаунта покрывает только 1 видео для предпросмотра и редактирования.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Согласно странице цен, платные тарифы имеют ежемесячные лимиты на клипы, а самая низкая указанная ставка оплачивается за год.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Вы хотите превращать длинные видео в вертикальные короткие ролики с субтитрами и кадрированием по активному спикеру.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Вы хотите бесплатно посмотреть предпросмотр и отредактировать клипы для 1 видео перед оплатой скачивания.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Согласно сайту, вам нужен API для нарезки видео.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Вам нужно скачивать и публиковать клипы без оплаты тарифа.",
+            "claims": [
+              "claim-003",
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Вам нужно обрабатывать видео продолжительностью более 3 часов.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Klap — це ШІ-інструмент для нарізки відео, який перетворює довгі відео на вертикальні короткі ролики з оцінкою віральності, кадруванням за активним мовцем, субтитрами та плануванням.",
+          "claims": [
+            "claim-002",
+            "claim-008"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Користувачі, які хочуть перетворювати довгі відео на вертикальні короткі ролики.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою цін, тарифи вказані для приватних осіб та професіоналів.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Перетворення довгих відео на вертикальні короткі ролики.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Додавання субтитрів, оцінки віральності та кадрування за активним мовцем до кліпів.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Планування коротких відеокліпів.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "ШІ-нарізка відео, яка перетворює довгі відео на вертикальні короткі ролики.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Оцінка віральності, кадрування за активним мовцем, субтитри та планування.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Підтримує відео тривалістю до 3 годин та експортує без водяного знака.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "На сайті згадується API для нарізки відео.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Умовно-безкоштовна модель (Freemium) з безкоштовним пробним періодом та безкоштовним акаунтом для попереднього перегляду та редагування кліпів з 1 відео; для завантаження потрібен платний тариф, який, згідно зі сторінкою цін, починається від $14.50 /міс ($174 при оплаті за рік).",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Опція безкоштовного акаунта дозволяє протестувати нарізку, попередній перегляд та редагування на 1 відео без кредитної картки.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Експортовані файли не мають водяного знака, а відео можуть бути тривалістю до 3 годин.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Включає оцінку віральності, кадрування за активним мовцем, субтитри та планування.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "На сайті йдеться про те, що доступний API для нарізки відео.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Для завантаження та публікації згенерованих кліпів потрібен платний тариф.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Опція безкоштовного акаунта покриває лише 1 відео для попереднього перегляду та редагування.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою цін, платні тарифи мають щомісячні ліміти на кліпи, а найнижча вказана ставка сплачується за рік.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Ви хочете перетворювати довгі відео на вертикальні короткі ролики з субтитрами та кадруванням за активним мовцем.",
+            "claims": [
+              "claim-008"
+            ]
+          },
+          {
+            "text": "Ви хочете безкоштовно переглянути та відредагувати кліпи для 1 відео перед оплатою завантаження.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Згідно з сайтом, вам потрібен API для нарізки відео.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Вам потрібно завантажувати та публікувати кліпи без оплати тарифу.",
+            "claims": [
+              "claim-003",
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Вам потрібно обробляти відео тривалістю понад 3 години.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [
+      "2short-ai",
+      "autoshorts-ai",
+      "descript"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: audience, features, platforms",
+      "partially verified (hedged in the text): api, pricing.paid_from, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005",
+      "claim-006",
+      "claim-008"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-15T21:16:57Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.1-flash-lite",
+      "writer_model_version": "gemini-3.6-flash",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "64a4bec68acac1d0ea3dd3da3274459f1c447b9a9cee78841a93eddc0cdae449",
+      "summary": {
+        "verified": 17,
+        "partially_verified": 5,
+        "unverified": 1,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 23
+      },
+      "critical_errors": [
+        {
+          "id": "pricing",
+          "kind": "unsupported",
+          "text": "pricing: the words it copied are not in the named quote - a model's own words are not proof"
+        },
+        {
+          "id": "card.pricing_type",
+          "kind": "card_field",
+          "text": "card.pricing_type: the card says \"paid\", the sources say \"freemium\""
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "pricing: remove it or leave the field empty ('not established') until a source confirms it; a new text version is checked again",
+        "card.pricing_type: the card's value differs from the sources - a person checks and fixes the card"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions, and scheduling.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-008"
+          ],
+          "values": [
+            "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling.",
+          "checker_verdict": "supported",
+          "explanation": "The statement matches the product description provided in the source.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "Users who want to turn long videos into vertical shorts.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-009"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap",
+            "https://klap.app/"
+          ],
+          "source_refs": [
+            "src-001#s1"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "Turn videos into viral TikToks, Reels & Shorts",
+          "checker_verdict": "supported",
+          "explanation": "The product is designed for turning videos into shorts.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.2",
+          "section": "audience",
+          "lang": "en",
+          "text": "According to the pricing page, plans are listed for individuals and professionals.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "audience_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "$14.50 /mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "Basic For individuals ... Pro Popular For professionals",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page explicitly lists plans for individuals and professionals.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Turning long videos into vertical shorts.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-009"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap",
+            "https://klap.app/"
+          ],
+          "source_refs": [
+            "src-001#s1"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "Turn videos into viral TikToks, Reels & Shorts",
+          "checker_verdict": "supported",
+          "explanation": "The primary use case is turning long videos into shorts.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.2",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Adding captions, virality scores, and active-speaker reframing to clips.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "virality scores, active-speaker reframing, captions and scheduling.",
+          "checker_verdict": "supported",
+          "explanation": "These features are explicitly listed as capabilities of the tool.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.3",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Scheduling short video clips.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "scheduling",
+          "checker_verdict": "supported",
+          "explanation": "Scheduling is listed as a feature of the tool.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "AI video clipping that turns long videos into vertical shorts.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "Klap is an AI video clipping tool that turns long videos into vertical shorts",
+          "checker_verdict": "supported",
+          "explanation": "The statement accurately describes the core AI functionality.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "Virality scores, active-speaker reframing, captions, and scheduling.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "virality scores, active-speaker reframing, captions and scheduling.",
+          "checker_verdict": "supported",
+          "explanation": "These features are confirmed in the product description.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.3",
+          "section": "features",
+          "lang": "en",
+          "text": "Supports videos up to 3 hours and exports without a watermark.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "up to 3 hours, and exports have no watermark.",
+          "checker_verdict": "supported",
+          "explanation": "The source confirms the 3-hour limit and watermark-free exports.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.4",
+          "section": "features",
+          "lang": "en",
+          "text": "The site mentions an API for video clipping.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://docs.klap.app"
+          ],
+          "evidence_quote": "Klap API Documentation: AI Video Clipping API",
+          "checker_verdict": "supported",
+          "explanation": "The documentation confirms the existence of an API for video clipping.",
+          "rule_notes": [
+            "no primary official page of the product among the quoted sources"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "Freemium pricing with a free trial and a free account to preview and edit clips from 1 video; downloading requires a paid plan, which according to the pricing page starts at $14.50 /mo ($174 billed yearly).",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [
+            "claim-003",
+            "claim-004",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ],
+          "values": [
+            true,
+            "freemium",
+            "$14.50 /mo"
+          ],
+          "source_refs": [
+            "src-002#s2",
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "",
+          "checker_verdict": "supported",
+          "explanation": "The pricing structure and specific costs are supported by the pricing page.",
+          "rule_notes": [
+            "the words it copied are not in the named quote - a model's own words are not proof"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Free account option lets you test clipping, previewing, and editing on 1 video without a credit card.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "You can try Klap free on 1 video with no credit card: create a free account and Klap turns that video into clips you can preview and edit.",
+          "checker_verdict": "supported",
+          "explanation": "The free account trial conditions are explicitly stated.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.2",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Exports have no watermark and videos can be up to 3 hours.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "up to 3 hours, and exports have no watermark.",
+          "checker_verdict": "supported",
+          "explanation": "These technical specifications are confirmed in the pricing documentation.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.3",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Includes virality scores, active-speaker reframing, captions, and scheduling.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "virality scores, active-speaker reframing, captions and scheduling.",
+          "checker_verdict": "supported",
+          "explanation": "These features are listed as part of the tool's capabilities.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.4",
+          "section": "advantages",
+          "lang": "en",
+          "text": "The site says an API is available for video clipping.",
+          "type": "availability_claim",
+          "types": [
+            "availability_claim",
+            "feature_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://docs.klap.app"
+          ],
+          "evidence_quote": "Klap API Documentation: AI Video Clipping API",
+          "checker_verdict": "supported",
+          "explanation": "The documentation confirms API availability.",
+          "rule_notes": [
+            "no primary official page of the product among the quoted sources"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.1",
+          "section": "limitations",
+          "lang": "en",
+          "text": "Downloading and posting generated clips requires a paid plan.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "Downloading and posting clips needs a paid plan.",
+          "checker_verdict": "supported",
+          "explanation": "The requirement for a paid plan to download/post is explicitly stated.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.2",
+          "section": "limitations",
+          "lang": "en",
+          "text": "The free account option only covers 1 video for previewing and editing.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "You can try Klap free on 1 video",
+          "checker_verdict": "supported",
+          "explanation": "The free account limit is explicitly stated as 1 video.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.3",
+          "section": "limitations",
+          "lang": "en",
+          "text": "According to the pricing page, paid plans have monthly clip limits and the lowest listed rate is billed yearly.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "$14.50 /mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "100 clips /mo ... $14.50 /mo $174 billed yearly",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page confirms monthly clip limits and the yearly billing structure.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.1",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "You want to turn long videos into vertical shorts with captions and active-speaker reframing.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/"
+          ],
+          "evidence_quote": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling.",
+          "checker_verdict": "supported",
+          "explanation": "This is a logical inference based on the tool's described features.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.2",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "You want to preview and edit clips on 1 video for free before paying to download.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "You can try Klap free on 1 video with no credit card: create a free account and Klap turns that video into clips you can preview and edit.",
+          "checker_verdict": "supported",
+          "explanation": "The statement accurately reflects the free trial offer.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.3",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "According to the site, you want an API for video clipping.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://docs.klap.app"
+          ],
+          "evidence_quote": "Klap API Documentation: AI Video Clipping API",
+          "checker_verdict": "supported",
+          "explanation": "The statement correctly identifies the availability of an API.",
+          "rule_notes": [
+            "no primary official page of the product among the quoted sources"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_alternative.1",
+          "section": "when_alternative",
+          "lang": "en",
+          "text": "You need to download and post clips without paying for a plan.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-006"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "Downloading and posting clips needs a paid plan.",
+          "checker_verdict": "supported",
+          "explanation": "This is a logical inference from the requirement for a paid plan.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_alternative.2",
+          "section": "when_alternative",
+          "lang": "en",
+          "text": "You need to process videos longer than 3 hours.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://klap.app/pricing"
+          ],
+          "evidence_quote": "up to 3 hours",
+          "checker_verdict": "supported",
+          "explanation": "This is a logical inference based on the stated limit.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "paid",
+          "evidence_values": [
+            "freemium"
+          ],
+          "claim_ids": [
+            "claim-006"
+          ],
+          "status": "CONTRADICTED",
+          "critical": true,
+          "explanation": "the card says \"paid\", the sources say \"freemium\""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Converts YouTube videos into TikToks, Reels and Shorts with smart speaker tracking and trendy caption styles.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "The specific mention of 'YouTube' and 'smart speaker tracking' (as a specific marketing term) is not in the provided quotes.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "Best for creators who want a fast one-click workflow from a YouTube link to a batch of vertical clips.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "The claim about a 'one-click workflow' is not explicitly supported by the provided quotes.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "unverified": 2
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.4",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.4",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.4",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.4",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-15T21:17:06Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "64a4bec68acac1d0ea3dd3da3274459f1c447b9a9cee78841a93eddc0cdae449",
+      "fact_check_version": 1,
+      "review_key": "1:64a4bec68acac1d0:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.2,
+          "explanation": "closest card: Buffer, 7% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 23 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 10.0,
+          "explanation": "285 words, 9 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 10.0,
+          "explanation": "answers 6 of 6 questions of a visitor",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 8.0,
+          "explanation": "1 issue(s): repeated",
+          "issues": [
+            {
+              "criterion": "editorial_quality",
+              "kind": "repeated",
+              "severity": "warning",
+              "text": "the same item twice: features.2 = advantages.3"
+            }
+          ]
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 17 of 23 statements verified, 5 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: pricing: the words it copied are not in the named quote - a model's own words ar; card.pricing_type: the card says \"paid\", the sources say \"freemium\""
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.7,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: pricing: the words it copied are not in the named quote - a model's own words ar; card.pricing_type: the card says \"paid\", the sources say \"freemium\""
+        }
+      ],
+      "human_review": [],
+      "warnings": [
+        {
+          "criterion": "editorial_quality",
+          "kind": "repeated",
+          "severity": "warning",
+          "text": "the same item twice: features.2 = advantages.3"
+        }
+      ],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more",
+        "fix the Fact Checker's critical errors first",
+        "remove the repeated item"
+      ],
+      "similar_cards": [
+        {
+          "id": "buffer",
+          "name": "Buffer",
+          "similarity": 0.077,
+          "compared_with": "published description"
+        },
+        {
+          "id": "copy-ai",
+          "name": "Copy.ai",
+          "similarity": 0.069,
+          "compared_with": "published description"
+        },
+        {
+          "id": "fish-audio",
+          "name": "Fish Audio",
+          "similarity": 0.062,
+          "compared_with": "published description"
+        },
+        {
+          "id": "opus-clip",
+          "name": "OpusClip",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        },
+        {
+          "id": "suno",
+          "name": "Suno",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/klap/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/klap/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/klap/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-15T21:08:27Z",
+      "pages": [
+        {
+          "url": "https://klap.app/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://klap.app/pricing",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://docs.klap.app",
+          "kind": "docs",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [
+        {
+          "field": "pricing.type",
+          "card": "paid",
+          "evidence": "freemium"
+        }
+      ],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008",
+        "claim-009"
+      ]
+    },
+    "controller": {
+      "item_id": "klap",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-15T21:17:06Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REJECT",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:64a4bec68aca:75b91e4bc83e:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 88,
+        "parts": {
+          "facts": 85,
+          "value": 80,
+          "editing": 90,
+          "originality": 92,
+          "technical": 100,
+          "structure": 100
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "card_field_contradicted",
+          "route": "reject",
+          "severity": "blocking",
+          "text": "card.pricing_type: the card says \"paid\", the sources say \"freemium\"",
+          "action": "a person corrects the card's field from the sources (or drops the card)"
+        },
+        {
+          "group": "C",
+          "kind": "fact_errors",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "pricing: the words it copied are not in the named quote - a model's own words are not proof",
+          "action": "a new text version without the unsupported / wrong statements"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "D",
+          "kind": "seo_repeated",
+          "route": null,
+          "severity": "warning",
+          "text": "the same item twice: features.2 = advantages.3",
+          "action": ""
+        }
+      ],
+      "questions": [],
+      "actions": [
+        "a person corrects the card's field from the sources (or drops the card)",
+        "a new text version without the unsupported / wrong statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-15T21:08:27Z",
+          "sources": 3,
+          "claims": 9,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.6-flash",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.1-flash-lite",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/klap.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "not run (only in the daily update)",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "created",
+      "target": "klap"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://klap.app/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://klap.app/pricing",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://docs.klap.app",
+        "type": "official_documentation"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "api",
+        "value": true,
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "Klap",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.free_plan",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$14.50 /mo",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "pricing.trial",
+        "value": "free trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "pricing.type",
+        "value": "freemium",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "publisher",
+        "value": "Klap",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "purpose",
+        "value": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "claim_added",
+      "target": "claim-009",
+      "new": {
+        "field": "url",
+        "value": "https://klap.app/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:27Z",
+      "event": "status_changed",
+      "target": "klap",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:09:34Z",
+      "event": "enrichment_saved",
+      "target": "klap",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.6-flash",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-15T21:09:34Z",
+      "event": "status_changed",
+      "target": "klap",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-15T21:16:57Z",
+      "event": "fact_check_saved",
+      "target": "klap",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-15T21:17:06Z",
+      "event": "seo_review_saved",
+      "target": "klap",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-15T21:17:06Z",
+      "event": "quality_decision",
+      "target": "klap",
+      "new": {
+        "decision": "REJECT",
+        "score": 88
+      },
+      "reason": "Quality Controller (quality-1): card_field_contradicted, fact_errors"
+    }
+  ]
+}

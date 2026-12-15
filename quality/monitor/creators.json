@@ -1,0 +1,127 @@
+{
+  "catalog": "creators",
+  "light": {
+    "1of10": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://1of10.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "2short-ai": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://www.2short.ai/",
+      "http_status": 200,
+      "ok": true
+    },
+    "adobe-firefly": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 0,
+          "target": "https://firefly.adobe.com/",
+          "why": "robots.txt disallows this page"
+        }
+      ],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://firefly.adobe.com/",
+      "http_status": 0,
+      "ok": false
+    },
+    "adobe-podcast": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://podcast.adobe.com/enhance",
+      "http_status": 200,
+      "ok": true
+    },
+    "airtable": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://www.airtable.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "amazon-associates": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://affiliate-program.amazon.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "answerthepublic": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://answerthepublic.com/en",
+      "http_status": 200,
+      "ok": true
+    },
+    "autocap": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://www.autocap.cc/",
+      "http_status": 200,
+      "ok": true
+    },
+    "autoshorts-ai": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://autoshorts.ai",
+      "http_status": 200,
+      "ok": true
+    },
+    "beacons": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 403,
+          "target": "https://beacons.ai/",
+          "why": "access denied (HTTP 403): not bypassed"
+        }
+      ],
+      "checked_at": "2026-12-15T21:17:06Z",
+      "failures": 0,
+      "final_url": "https://beacons.ai/",
+      "http_status": 403,
+      "ok": false
+    }
+  },
+  "monitor_version": "monitor-1",
+  "pages": {
+    "checked_at": "2026-12-15T21:17:06Z",
+    "duplicates": [],
+    "issues": {},
+    "language_gaps": {},
+    "new_issues": []
+  },
+  "schema_version": 1,
+  "trend": [
+    {
+      "avg_score": 89.0,
+      "date": "2026-12-15",
+      "duplicates": 0,
+      "pages_with_issues": 0,
+      "problem_cards": 2
+    }
+  ]
+}

@@ -1,0 +1,1435 @@
+{
+  "schema_version": "1.0",
+  "item_id": "opus-clip",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-15T21:08:11Z",
+  "checked_at": "2026-12-15T21:17:06Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.opus.pro/",
+      "title": "OpusClip: #1 AI video clipping and editing tool",
+      "type": "official_website",
+      "retrieved_at": "2026-12-15T21:08:11Z",
+      "last_checked_at": "2026-12-15T21:08:11Z",
+      "http_status": 200,
+      "final_url": "https://www.opus.pro/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "OpusClip: #1 AI video clipping and editing tool"
+        },
+        {
+          "id": "s2",
+          "text": "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster."
+        },
+        {
+          "id": "s3",
+          "text": "… Center English English (US) Beta Español Beta Português (Brasil) Beta German (Germany) Beta French (France) Beta © 2025 OpusClip by Opusclip Inc. All rights reserved. Get 90 Credits for Free 🎁 No credit card required Trusted by 20M+ video creators We and …"
+        }
+      ],
+      "content_sha256": "c14b59d8ed56b2468d738e8489c8d6debc8ac8990fdcd1cd038d17f98aeb69b7"
+    },
+    {
+      "id": "src-002",
+      "url": "https://www.opus.pro/pricing",
+      "title": "Pricing - OpusClip",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-15T21:08:11Z",
+      "last_checked_at": "2026-12-15T21:08:11Z",
+      "http_status": 200,
+      "final_url": "https://www.opus.pro/pricing",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… to Adobe Premiere Pro & DaVinci Resolve Multiple aspect ratios (9:16, 1:1, 16:9) Social media scheduler MCP server and API access On-demand credit top-ups New Intercom chat support Custom fonts Speech enhancement Video dubbing Business For organizations …"
+        },
+        {
+          "id": "s2",
+          "text": "… Service Agreement (MSA) Priority support with a dedicated Slack channel Enterprise-level security Used by teams at Free Free forever $0 USD /mo Create an account 60 credits per month Up to 1080p rendered clips Auto reframe AI captions with emoji and …"
+        },
+        {
+          "id": "s3",
+          "text": "… with annual billing Starter For individual creators $ 15 USD $ 15 USD /mo Starter plan only available in monthly Start your free trial No credit card required $15 billed monthly 150 credits per month AI clipping with Virality Score AI animated captions in …"
+        },
+        {
+          "id": "s4",
+          "text": "… editor 1 brand kit Filler & silence removal Remove Watermark Pro For professional creators, marketers, & teams $ 29 USD $ 14.5 USD /mo 1 x 1 x 1 pack 2 packs 3 packs 4 packs 5 packs 6 packs 7 packs 8 packs 9 packs 10 packs 11 packs 12 packs 13 packs 14 …"
+        }
+      ],
+      "content_sha256": "b0cf5dc5b14638eb0b37404bf92bf147822538dd8015fcd280fe4e2066a7891f"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "api",
+      "value": true,
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "medium",
+      "notes": "an API is named on the official site"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "OpusClip",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.free_plan",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.paid_from",
+      "value": "$ 14.5 USD /mo",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s4"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "pricing.trial",
+      "value": "free trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "pricing.type",
+      "value": "freemium",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "high",
+      "notes": "a free plan and paid prices on the same page"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "publisher",
+      "value": "OpusClip by Opusclip Inc",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "purpose",
+      "value": "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-009",
+      "field": "url",
+      "value": "https://www.opus.pro/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-15T21:08:11Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-15T21:08:33Z",
+    "profile": "creators",
+    "model_version": "gemini-4-hydrogen",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "0e067ab5525a294d8c930db45690fd88ddea1e5a4793a85720c6da151af9d525",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "OpusClip turns long videos into viral clips and publishes them to social platforms.",
+          "claims": [
+            "claim-008"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Video creators, marketers, teams, and individual creators.",
+            "claims": [
+              "claim-003",
+              "claim-004",
+              "claim-005",
+              "claim-007"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Turning long videos into clips and publishing them to social platforms.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "It offers AI video clipping and editing, auto reframe, AI captions with emoji, and a social media scheduler.",
+            "claims": [
+              "claim-001",
+              "claim-002",
+              "claim-003"
+            ]
+          },
+          {
+            "text": "According to the site, it provides an API and MCP server access.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "It has a free plan and a free trial. Paid plans start from $14.5 USD per month.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "It includes a free plan and a free trial option.",
+            "claims": [
+              "claim-003",
+              "claim-005"
+            ]
+          }
+        ],
+        "limitations": [],
+        "when_to_choose": [
+          {
+            "text": "When you need to turn long videos into clips and publish them across social platforms.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "when_alternative": []
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "OpusClip превращает длинные видео в вирусные клипы и публикует их на социальных платформах.",
+          "claims": [
+            "claim-008"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Создатели видео, маркетологи, команды и индивидуальные авторы.",
+            "claims": [
+              "claim-003",
+              "claim-004",
+              "claim-005",
+              "claim-007"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Превращение длинных видео в клипы и их публикация на социальных платформах.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Он предлагает нарезку и редактирование видео с помощью ИИ, автоматическое перекадрирование, ИИ-субтитры с эмодзи и планировщик для социальных сетей.",
+            "claims": [
+              "claim-001",
+              "claim-002",
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Согласно сайту, он предоставляет API и доступ к серверу MCP.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "У него есть бесплатный план и бесплатная пробная версия. Платные планы начинаются от $14.5 USD в месяц.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Он включает бесплатный план и опцию бесплатной пробной версии.",
+            "claims": [
+              "claim-003",
+              "claim-005"
+            ]
+          }
+        ],
+        "limitations": [],
+        "when_to_choose": [
+          {
+            "text": "Когда вам нужно превращать длинные видео в клипы и публиковать их на социальных платформах.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "when_alternative": []
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "OpusClip перетворює довгі відео на вірусні кліпи та публікує їх на соціальних платформах.",
+          "claims": [
+            "claim-008"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Творці відео, маркетологи, команди та індивідуальні творці.",
+            "claims": [
+              "claim-003",
+              "claim-004",
+              "claim-005",
+              "claim-007"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Перетворення довгих відео на кліпи та їх публікація на соціальних платформах.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Він пропонує нарізку та редагування відео за допомогою ШІ, автоматичне перекадрування, ШІ-субтитри з емодзі та планувальник для соціальних мереж.",
+            "claims": [
+              "claim-001",
+              "claim-002",
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Згідно з сайтом, він надає API та доступ до сервера MCP.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "У нього є безкоштовний план і безкоштовна пробна версія. Платні плани починаються від $14.5 USD на місяць.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Він включає безкоштовний план і опцію безкоштовної пробної версії.",
+            "claims": [
+              "claim-003",
+              "claim-005"
+            ]
+          }
+        ],
+        "limitations": [],
+        "when_to_choose": [
+          {
+            "text": "Коли вам потрібно перетворювати довгі відео на кліпи та публікувати їх на соціальних платформах.",
+            "claims": [
+              "claim-008"
+            ]
+          }
+        ],
+        "when_alternative": []
+      }
+    },
+    "alternatives": [
+      "2short-ai",
+      "capcut",
+      "crayo-ai"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: audience, features, platforms",
+      "partially verified (hedged in the text): api, pricing.paid_from, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005",
+      "claim-006",
+      "claim-007",
+      "claim-008"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_passed",
+      "checked_at": "2026-12-15T21:16:46Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.5-flash-lite",
+      "writer_model_version": "gemini-4-hydrogen",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "0e067ab5525a294d8c930db45690fd88ddea1e5a4793a85720c6da151af9d525",
+      "summary": {
+        "verified": 7,
+        "partially_verified": 1,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 8
+      },
+      "critical_errors": [],
+      "warnings": [],
+      "recommendations": [],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "OpusClip turns long videos into viral clips and publishes them to social platforms.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/"
+          ],
+          "evidence_quote": "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly confirms that OpusClip turns long videos into viral clips and publishes them to social platforms.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "Video creators, marketers, teams, and individual creators.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-007"
+          ],
+          "values": [
+            "$ 14.5 USD /mo",
+            "free trial"
+          ],
+          "source_refs": [
+            "src-002#s4",
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/pricing"
+          ],
+          "evidence_quote": "For professional creators, marketers, & teams",
+          "checker_verdict": "supported",
+          "explanation": "The quotes mention professional creators, marketers, teams, and individual creators.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Turning long videos into clips and publishing them to social platforms.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/"
+          ],
+          "evidence_quote": "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click.",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly supports turning long videos into clips and publishing them to social platforms.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "It offers AI video clipping and editing, auto reframe, AI captions with emoji, and a social media scheduler.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001",
+            "claim-002",
+            "claim-003",
+            "claim-004",
+            "claim-006",
+            "claim-009"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-002",
+            "claim-003"
+          ],
+          "values": [
+            "OpusClip",
+            "https://www.opus.pro/",
+            true,
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-002#s1",
+            "src-002#s2",
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/",
+            "https://www.opus.pro/pricing"
+          ],
+          "evidence_quote": "AI video clipping and editing tool",
+          "checker_verdict": "supported",
+          "explanation": "The quotes support AI video clipping, editing, auto reframe, AI captions with emoji, and social media scheduler.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the site, it provides an API and MCP server access.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-002#s1"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/pricing"
+          ],
+          "evidence_quote": "MCP server and API access",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly confirms API and MCP server access.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "It has a free plan and a free trial. Paid plans start from $14.5 USD per month.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ],
+          "values": [
+            true,
+            "freemium",
+            "free trial",
+            "$ 14.5 USD /mo"
+          ],
+          "source_refs": [
+            "src-002#s2",
+            "src-002#s3",
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/pricing"
+          ],
+          "evidence_quote": "Free forever $0 USD /mo",
+          "checker_verdict": "supported",
+          "explanation": "The quotes mention a free plan, free trial, and paid plans starting from $14.5 USD per month.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "It includes a free plan and a free trial option.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-005",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-005"
+          ],
+          "values": [
+            true,
+            "freemium",
+            "free trial"
+          ],
+          "source_refs": [
+            "src-002#s2",
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/pricing"
+          ],
+          "evidence_quote": "Free forever $0 USD /mo",
+          "checker_verdict": "supported",
+          "explanation": "The quotes confirm both a free plan and a free trial option.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.1",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "When you need to turn long videos into clips and publish them across social platforms.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-008"
+          ],
+          "values": [
+            "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/"
+          ],
+          "evidence_quote": "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click.",
+          "checker_verdict": "supported",
+          "explanation": "The use case fits directly with the core product description in the quote.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "freemium",
+          "evidence_values": [
+            "freemium"
+          ],
+          "claim_ids": [
+            "claim-006"
+          ],
+          "status": "VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Turns long videos into viral short clips, scores each clip with a virality rating and adds animated captions automatically.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005",
+            "claim-008"
+          ],
+          "writer_claims": [],
+          "values": [
+            "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster.",
+            "free trial"
+          ],
+          "source_refs": [
+            "src-001#s2",
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.opus.pro/",
+            "https://www.opus.pro/pricing"
+          ],
+          "evidence_quote": "OpusClip turns long videos into high-quality viral clips",
+          "checker_verdict": "supported",
+          "explanation": "The quotes verify turning long videos into viral short clips, scoring clips with virality score, and adding animated captions.",
+          "rule_notes": [
+            "the checker named quotes that do not exist: src-003#s3"
+          ],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "A strong pick for podcasters and long-form YouTubers who post daily on TikTok, Shorts and Reels.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "No quote mentions podcasters or long-form YouTubers posting daily on TikTok, Shorts, and Reels.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "verified": 1,
+        "unverified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_passed",
+      "reviewed_at": "2026-12-15T21:17:06Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "0e067ab5525a294d8c930db45690fd88ddea1e5a4793a85720c6da151af9d525",
+      "fact_check_version": 1,
+      "review_key": "1:0e067ab5525a294d:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 8.5,
+          "explanation": "closest card: Buffer, 15% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 9 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 8.2,
+          "explanation": "104 words, 7 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 10.0,
+          "explanation": "answers 6 of 6 questions of a visitor",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 9.4,
+          "explanation": "fact_check_passed: 7 of 8 statements verified, 1 partially",
+          "issues": []
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 8.9,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more"
+      ],
+      "similar_cards": [
+        {
+          "id": "buffer",
+          "name": "Buffer",
+          "similarity": 0.154,
+          "compared_with": "published description"
+        },
+        {
+          "id": "flux",
+          "name": "FLUX (Black Forest Labs)",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        },
+        {
+          "id": "postiz",
+          "name": "Postiz",
+          "similarity": 0.05,
+          "compared_with": "published description"
+        },
+        {
+          "id": "socialpilot",
+          "name": "SocialPilot",
+          "similarity": 0.04,
+          "compared_with": "published description"
+        },
+        {
+          "id": "vidyo-ai",
+          "name": "Vidyo.ai",
+          "similarity": 0.037,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/opus-clip/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/opus-clip/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/opus-clip/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-15T21:08:11Z",
+      "pages": [
+        {
+          "url": "https://www.opus.pro/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.opus.pro/pricing",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.opus.pro/api",
+          "kind": "docs",
+          "status": 200,
+          "read": false,
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        },
+        {
+          "url": "https://www.opus.pro/about",
+          "kind": "about",
+          "status": 0,
+          "read": false,
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "blocked": [
+        {
+          "url": "https://www.opus.pro/api",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        },
+        {
+          "url": "https://www.opus.pro/about",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008",
+        "claim-009"
+      ]
+    },
+    "controller": {
+      "item_id": "opus-clip",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-15T21:17:06Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "APPROVE",
+      "may_publish": true,
+      "decision_key": "enriched:1:enriched:1:1:0e067ab5525a:66fbedb89ddd:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 90,
+        "parts": {
+          "facts": 94,
+          "value": 80,
+          "editing": 100,
+          "originality": 85,
+          "technical": 100,
+          "structure": 82
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [],
+      "warnings": [],
+      "questions": [],
+      "actions": [],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-15T21:08:11Z",
+          "sources": 2,
+          "claims": 9,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-4-hydrogen",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_passed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.5-flash-lite",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_passed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/opus-clip.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "not run (only in the daily update)",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "created",
+      "target": "opus-clip"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.opus.pro/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://www.opus.pro/pricing",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "api",
+        "value": true,
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "OpusClip",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.free_plan",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$ 14.5 USD /mo",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "pricing.trial",
+        "value": "free trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "pricing.type",
+        "value": "freemium",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "publisher",
+        "value": "OpusClip by Opusclip Inc",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "purpose",
+        "value": "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "claim_added",
+      "target": "claim-009",
+      "new": {
+        "field": "url",
+        "value": "https://www.opus.pro/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:11Z",
+      "event": "status_changed",
+      "target": "opus-clip",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:08:33Z",
+      "event": "enrichment_saved",
+      "target": "opus-clip",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-4-hydrogen",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-15T21:08:33Z",
+      "event": "status_changed",
+      "target": "opus-clip",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-15T21:16:46Z",
+      "event": "fact_check_saved",
+      "target": "opus-clip",
+      "new": {
+        "version": 1,
+        "status": "fact_check_passed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-15T21:17:06Z",
+      "event": "seo_review_saved",
+      "target": "opus-clip",
+      "new": {
+        "version": 1,
+        "status": "seo_passed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-15T21:17:06Z",
+      "event": "quality_decision",
+      "target": "opus-clip",
+      "new": {
+        "decision": "APPROVE",
+        "score": 90
+      },
+      "reason": "Quality Controller (quality-1): nothing blocks"
+    }
+  ]
+}
