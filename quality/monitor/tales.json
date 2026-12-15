@@ -104,11 +104,108 @@
       "final_url": "https://www.wbur.org/podcasts/circleround",
       "http_status": 200,
       "ok": false
+    },
+    "cocomelon": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://www.youtube.com/@CoComelon",
+      "http_status": 200,
+      "ok": true
+    },
+    "derevo-kazok": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://derevo-kazok.org/",
+      "http_status": 200,
+      "ok": true
+    },
+    "dytynstvo-tv": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://www.youtube.com/@DutyachiPisni",
+      "http_status": 200,
+      "ok": true
+    },
+    "fairy-tales-stories-for-kids": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://www.youtube.com/@FairyTales.English",
+      "http_status": 200,
+      "ok": true
+    },
+    "free-kids-books": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://freekidsbooks.org/",
+      "http_status": 200,
+      "ok": true
+    },
+    "imasha": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://www.youtube.com/@iMashaukrcartoonsandfairytales",
+      "http_status": 200,
+      "ok": true
+    },
+    "kazka-in": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://kazka.in/",
+      "http_status": 200,
+      "ok": true
+    },
+    "kazkaua": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://www.youtube.com/channel/UC6TaLnHvsDG-W3g_-njFlNQ",
+      "http_status": 200,
+      "ok": true
+    },
+    "kazky-ukrainskoiu": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://www.youtube.com/@Ukrainian_fairy_tales",
+      "http_status": 200,
+      "ok": true
+    },
+    "libby": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 0,
+          "target": "https://libbyapp.com/",
+          "why": "robots.txt disallows this page"
+        }
+      ],
+      "checked_at": "2026-12-15T21:29:53Z",
+      "failures": 0,
+      "final_url": "https://libbyapp.com/",
+      "http_status": 0,
+      "ok": false
     }
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-15T21:18:30Z",
+    "checked_at": "2026-12-15T21:29:53Z",
     "duplicates": [],
     "issues": {
       "abuk": [
@@ -206,28 +303,7 @@
       ]
     },
     "language_gaps": {},
-    "new_issues": [
-      "abuk",
-      "brobaks",
-      "chtenie-po-sloham-pervye-slo",
-      "circle-round",
-      "cocomelon",
-      "derevo-kazok",
-      "dytynstvo-tv",
-      "kazky-ukrainskoiu",
-      "little-quest-hero",
-      "lunnye-skazki",
-      "pavlusha-i-yava",
-      "pinkfong",
-      "pravila-bezopasnosti-na-doro",
-      "readmio",
-      "rebel-girls",
-      "sonnyi-shepot",
-      "super-simple-songs",
-      "suspilne-kazky",
-      "wonderpath",
-      "z-liubovyu-do-ditei"
-    ]
+    "new_issues": []
   },
   "schema_version": 1,
   "trend": [
@@ -236,7 +312,7 @@
       "date": "2026-12-15",
       "duplicates": 0,
       "pages_with_issues": 20,
-      "problem_cards": 2
+      "problem_cards": 3
     }
   ]
 }
