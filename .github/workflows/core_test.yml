@@ -33,6 +33,8 @@ on:
       - '*/vercel.json'
       - '*/tales.json'
       - '*/collections.json'
+      - 'quality/**'
+      - '.vercelignore'
       - '.github/workflows/core_test.yml'
   push:
     branches: [main]
@@ -50,6 +52,7 @@ on:
       - '.github/scripts/placements.py'
       - 'vercel.json'
       - '*/vercel.json'
+      - 'quality/**'
 
 permissions:
   contents: read
@@ -79,6 +82,12 @@ jobs:
       - run: python core/test_daily_update.py
       - run: python core/test_own_apps.py
       - run: python core/test_watchdog.py
+      - name: Evidence Store (sources and claims of the cards, docs/human-enrichment/EVIDENCE_STORE.md)
+        run: |
+          python core/test_evidence.py
+          python core/quality/evidence.py check
+      - name: Research Engine (official pages -> sources and claims, docs/human-enrichment/RESEARCH_ENGINE.md)
+        run: python core/test_research.py
       - name: Ukrainian by default for visitors from Ukraine + TaleNook song collections
         run: python core/test_lang_default.py
       - name: Install jsdom for the app.js browser test (+ Vercel's route compiler for the geo redirects)

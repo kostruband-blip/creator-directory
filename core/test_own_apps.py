@@ -84,6 +84,8 @@ def test_sync():
         ok([c["id"] for c in rep2["added"]] == [], "already listed apps are not added twice")
         text = O.report(rep, False, TODAY)
         ok("talenook.vercel.app/t/animalquiz/" in text and "Развивающие игры" in text, "report")
+        ok(os.path.isfile(os.path.join(root, "quality", "evidence", "tales", "animalquiz.json")) and
+           "🔎 Источники" in text, "own apps get an evidence record too (observe mode)")
     finally:
         shutil.rmtree(root)
         shutil.rmtree(sk)
@@ -152,8 +154,11 @@ def test_rank():
             d = os.path.join(sk, "apps" if t.get("section") == "games" else "", t["id"])
             os.makedirs(d, exist_ok=True)
             json.dump({"site_url": t["url"], "metrika_id": str(1000 + own.index(t))}, open(os.path.join(d, "site.json"), "w"))
+        rank_file = os.path.join(root, O.RANK_FILE)  # may already exist: the daily run writes it (live data)
+        before = open(rank_file, encoding="utf-8").read() if os.path.exists(rank_file) else None
         ok(O.rank(sk, "tok", TODAY, repo=root, fetch=lambda tok, cid: None) is None, "no readable counter: no order")
-        ok(not os.path.exists(os.path.join(root, O.RANK_FILE)), "no file without numbers")
+        after = open(rank_file, encoding="utf-8").read() if os.path.exists(rank_file) else None
+        ok(after == before, "no numbers: own_rank.json is not written or changed")
         last = own[-1]["id"]  # the least prominent product gets the most visits
         fake = lambda tok, cid: 500 if cid == str(1000 + len(own) - 1) else 3  # noqa: E731
         r = O.rank(sk, "tok", TODAY, repo=root, fetch=fake)

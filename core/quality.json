@@ -1,0 +1,13 @@
+{
+  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: research results are written to quality/evidence/ and reported, they do not decide publication yet. research: limits of the Research Engine (core/quality/research.py) per daily run.",
+  "enabled": true,
+  "mode": "observe",
+  "research": {
+    "max_items_per_run": 10,
+    "max_pages_per_item": 6,
+    "delay_seconds": 2,
+    "timeout_seconds": 20,
+    "time_budget_seconds": 600,
+    "max_bytes": 400000
+  }
+}
