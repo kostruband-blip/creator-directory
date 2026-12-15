@@ -93,6 +93,18 @@ def test_report():
     ok(any("B:" in l and "число не из фактов" in l and "перевод меняет числа" in l for l in el), "review reasons: %s" % el)
     ok(D.enrich_lines({"items": [], "skipped": [{"id": "d", "why": "status research_incomplete"}]}) == [],
        "nothing to write -> no line")
+    f = {"items": [{"id": "a", "name": "A", "status": "fact_check_passed", "kinds": [], "human": []},
+                   {"id": "b", "name": "B", "status": "fact_check_failed", "kinds": ["number", "wrong_free"],
+                    "human": []},
+                   {"id": "c", "name": "C", "status": "fact_check_human_review", "kinds": [], "human": ["age"]}],
+         "skipped": [{"id": "d", "why": "over the per-run limit (next run)"}],
+         "statuses": {"fact_check_passed": 1, "fact_check_failed": 1, "fact_check_human_review": 1}}
+    fl = D.factcheck_lines(f)
+    ok("проверено 3" in fl[0] and "без замечаний 1" in fl[0] and "не прошли — 1" in fl[0] and "решает человек — 1"
+       in fl[0] and "ждут следующего запуска — 1" in fl[0], "fact check summary line: %s" % fl)
+    ok(any("B:" in l and "число не из источника" in l and "бесплатный тариф" in l for l in fl) and
+       any("C:" in l and "возраст" in l for l in fl), "reasons in Russian: %s" % fl)
+    ok(D.factcheck_lines({"disabled": True}) == [], "switched off -> no line")
     print("OK report: pages, removal hint, failed checks, empty day, research lines")
 
 

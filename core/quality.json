@@ -1,5 +1,5 @@
 {
-  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py); enabled=false switches only this stage off; max_gemini_calls_per_run = Gemini requests per daily run (about 2 per card).",
+  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py), about 2 Gemini requests per card. fact_check: the independent fact check (core/quality/factcheck.py), 1 request per card. Together at most 10 Gemini requests per daily run (6 + 4). enabled=false inside a section switches only that stage off. price_max_age_days: a price is fully verified only by a pricing page checked within this many days.",
   "enabled": true,
   "mode": "observe",
   "research": {
@@ -13,8 +13,16 @@
   "enrichment": {
     "enabled": true,
     "max_items_per_run": 4,
-    "max_gemini_calls_per_run": 10,
+    "max_gemini_calls_per_run": 6,
     "time_budget_seconds": 600,
+    "keep_versions": 2
+  },
+  "fact_check": {
+    "enabled": true,
+    "max_items_per_run": 4,
+    "max_gemini_calls_per_run": 4,
+    "time_budget_seconds": 300,
+    "price_max_age_days": 90,
     "keep_versions": 2
   }
 }

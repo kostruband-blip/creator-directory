@@ -72,8 +72,16 @@ SOURCE_TYPES = ["official_website", "official_documentation", "official_pricing"
                 "official_app_store", "official_google_play", "official_youtube_channel", "official_publisher",
                 "independent_review", "other"]
 HISTORY_EVENTS = ["created", "source_added", "source_updated", "claim_added", "claim_changed", "conflict_opened",
-                  "conflict_resolved", "status_changed", "enrichment_saved"]
+                  "conflict_resolved", "status_changed", "enrichment_saved", "fact_check_saved"]
 ENRICHMENT_STATUSES = {"enriched", "enrichment_failed", "enrichment_review"}
+# stage 5 (fact checker, spec 6.2 / 6.4 / 6.7): reviews.fact_check
+CHECK_STATUSES = ["VERIFIED", "PARTIALLY_VERIFIED", "UNVERIFIED", "CONTRADICTED", "OUTDATED", "NOT_APPLICABLE",
+                  "NEEDS_HUMAN_REVIEW"]
+CHECK_SUPPORTED = {"VERIFIED", "PARTIALLY_VERIFIED"}
+FACT_CHECK_RESULTS = ["fact_check_passed", "fact_check_warning", "fact_check_failed", "fact_check_human_review"]
+CLAIM_TYPES = ["product_fact", "feature_claim", "pricing_claim", "availability_claim", "audience_claim",
+               "platform_claim", "educational_claim", "age_claim", "safety_claim", "editorial_interpretation",
+               "comparison_claim", "legal_claim"]
 RECORD_KEYS = {"schema_version", "item_id", "catalog", "status", "publication", "created_at", "checked_at", "sources",
                "claims", "conflicts", "enrichment", "reviews", "quality", "history"}
 SOURCE_KEYS = {"id", "url", "title", "type", "retrieved_at", "last_checked_at", "http_status", "final_url",
@@ -156,6 +164,25 @@ def plain_text(raw):
 def text_hash(raw):
     """Checksum of the page text (not of the HTML: ads, tokens and timestamps in the markup do not count)."""
     return hashlib.sha256(plain_text(raw).lower().encode("utf-8")).hexdigest()
+
+
+def norm_quote(s):
+    """Lowercase words only: quotes are compared letter by letter, punctuation and spacing aside."""
+    return " ".join(re.sub(r"[^\w$€£%]+", " ", str(s).lower()).split())
+
+
+def quote_in(quote, texts):
+    """True when the quote (parts may be joined by '...') is copied word for word from ONE of the texts.
+    A checker's own wording is never accepted as evidence (spec 6.3)."""
+    parts = [norm_quote(p) for p in re.split(r"\.\.\.|…", str(quote or ""))]
+    parts = [p for p in parts if p]
+    if not parts or sum(len(p) for p in parts) < 6:
+        return False
+    for t in texts:
+        nt = " %s " % norm_quote(t)
+        if all((" %s " % p) in nt for p in parts):
+            return True
+    return False
 
 
 def make_snippet(text, limit=MAX_SNIPPET):
@@ -522,6 +549,11 @@ def validate_record(rec, today=None, path=None, items=None):
         if st == "enriched" and not refs:
             errors.append("%s: an enriched text must cite its claims (source_claims)" % w)
 
+    # fact check (stage 5): a verdict about a text that exists, and no "verified" without a copied quote
+    fc = (rec.get("reviews") or {}).get("fact_check") if isinstance(rec.get("reviews"), dict) else None
+    if fc is not None:
+        _fact_check_problems(fc, rec, enr, snippets, w, now, errors, warnings)
+
     # history
     for i, h in enumerate(rec.get("history") if isinstance(rec.get("history"), list) else []):
         hw = "%s history #%d" % (w, i + 1)
@@ -539,6 +571,57 @@ def validate_record(rec, today=None, path=None, items=None):
     elif not rec["history"]:
         errors.append("%s: history is empty (at least the 'created' entry)" % w)
     return errors, warnings
+
+
+def _fact_check_problems(fc, rec, enr, snippets, w, now, errors, warnings):
+    fw = "%s fact_check" % w
+    if not isinstance(fc, dict):
+        errors.append("%s: must be an object" % fw)
+        return
+    if fc.get("status") not in FACT_CHECK_RESULTS:
+        errors.append("%s: status must be one of %s" % (fw, FACT_CHECK_RESULTS))
+    for k in ("version", "enrichment_version"):
+        v = fc.get(k)
+        if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+            errors.append("%s: %s must be 1, 2, ..." % (fw, k))
+    _ts_problem(fc.get("checked_at"), "checked_at", now, errors, fw)
+    ev = enr.get("version") if enr else None
+    if not enr:
+        errors.append("%s: a fact check without a text (enrichment)" % fw)
+    elif isinstance(fc.get("enrichment_version"), int) and isinstance(ev, int) and fc["enrichment_version"] > ev:
+        errors.append("%s: checks text version %s, but the text is only at version %s" % (fw, fc["enrichment_version"], ev))
+    elif fc.get("enrichment_version") != ev or fc.get("fact_base_sha256") != fact_hash(rec) or enr.get("stale"):
+        warnings.append("%s: made for an older text or older facts - check again" % fw)
+    crit = fc.get("critical_errors")
+    if not isinstance(crit, list):
+        errors.append("%s: critical_errors must be a list" % fw)
+        crit = []
+    if fc.get("status") == "fact_check_passed" and crit:
+        errors.append("%s: passed with critical errors" % fw)
+    if fc.get("status") == "fact_check_failed" and not crit:
+        errors.append("%s: failed without a critical error named" % fw)
+    for group in ("statements", "card_fields", "card_description"):
+        lst = fc.get(group, [])
+        if not isinstance(lst, list):
+            errors.append("%s: %s must be a list" % (fw, group))
+            continue
+        for st in lst:
+            sw = "%s %s %s" % (fw, group, H(st.get("id")) if isinstance(st, dict) else "?")
+            if not isinstance(st, dict):
+                errors.append("%s: not an object" % sw)
+                continue
+            if st.get("status") not in CHECK_STATUSES:
+                errors.append("%s: status must be one of %s" % (sw, CHECK_STATUSES))
+            if group != "card_fields" and st.get("type") not in CLAIM_TYPES:
+                errors.append("%s: type must be one of %s" % (sw, CLAIM_TYPES))
+            if st.get("status") in CHECK_SUPPORTED and group != "card_fields":
+                refs = [H(r) for r in st.get("source_refs") or [] if isinstance(r, str)]
+                texts = [str(snippets[r].get("text", "")) for r in refs if r in snippets and isinstance(snippets[r], dict)]
+                if not texts:
+                    errors.append("%s: %s without an existing source quote" % (sw, st["status"]))
+                elif not quote_in(st.get("evidence_quote"), texts):
+                    errors.append("%s: %s, but its evidence_quote is not copied from the cited source"
+                                  % (sw, st["status"]))
 
 
 def fact_hash(rec):

@@ -6,5 +6,7 @@ core.quality.research - Research Engine: official pages -> sources, claims, conf
                         new cards (stage 3, observe mode: reported, does not decide publication yet).
 core.quality.enrich   - Enrichment: EN/RU/UK card sections written by Gemini only from the supported claims, checked by
                         fixed rules (stage 4; stored in the record, not shown on the sites yet).
+core.quality.factcheck - Fact Checker: an independent Gemini request (own prompt, quotes only) proposes, fixed rules
+                        decide VERIFIED ... NEEDS_HUMAN_REVIEW per statement; result in reviews.fact_check (stage 5).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """

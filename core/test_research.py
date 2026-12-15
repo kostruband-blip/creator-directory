@@ -242,6 +242,24 @@ def test_classes():
     print("OK classes: subjects, lesson language, ages, trial lesson; a guess from the interface stays weak")
 
 
+def test_no_free_plan():
+    """'No free plan' / 'немає безкоштовного тарифу' is the opposite of a free plan (found in stage 5)."""
+    url = "https://paidcut.example.com/"
+    for body, free in (("<p>Pro $20/month. Start a 14-day free trial. No free plan.</p>", False),
+                       ("<p>Pricing - no credit card needed. Free plan: 3 videos. Pro $9/month.</p>", True),
+                       ("<p>Free plan is no longer available. Pro $9/month.</p>", False),
+                       ("<p>Немає безкоштовного тарифу. Pro $9/month.</p>", False)):
+        site = Site({url: (200, page("PaidCut", "<p>PaidCut edits podcasts.</p><a href='/pricing'>Pricing</a>")),
+                     url + "pricing": (200, page("Pricing - PaidCut", body))})
+        rec = E.new_record("creators", "paidcut", at=AT)
+        R.research_card(rec, {"id": "paidcut", "name": "PaidCut", "url": url}, "creators", fetcher(site), at=AT)
+        valid(rec)
+        ok(one(rec, "pricing.free_plan")["value"] is free, "%s -> free_plan %s: %s" % (body, free,
+                                                                                       claims(rec, "pricing.free_plan")))
+        ok(one(rec, "pricing.type")["value"] == ("freemium" if free else "paid"), "price model for %s" % body)
+    print("OK 'no free plan' is read as no free plan; a free plan after another 'no' sentence is still one")
+
+
 def test_never_forced():
     # robots.txt closes the pricing page: it is never requested
     site = Site({CLIP: (200, CLIP_HOME), CLIP + "robots.txt": (200, "User-agent: *\nDisallow: /pricing\n",
@@ -431,6 +449,7 @@ if __name__ == "__main__":
     test_tales_conflict_and_child_rules()
     test_age_never_from_name()
     test_classes()
+    test_no_free_plan()
     test_never_forced()
     test_recheck_history()
     test_licence_found()

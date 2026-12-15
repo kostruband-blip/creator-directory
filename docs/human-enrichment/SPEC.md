@@ -1703,8 +1703,8 @@ AI coding agent должен сообщать:
 | 1. Аудит | [AUDIT.md](AUDIT.md) | — | сделан, влит в PR #69 |
 | 2. Evidence Store | [EVIDENCE_STORE.md](EVIDENCE_STORE.md) | `core/quality/evidence.py` | сделан, влит в PR #69 |
 | 3. Research Engine | [RESEARCH_ENGINE.md](RESEARCH_ENGINE.md) | `core/quality/research.py` | сделан (режим наблюдения), влит в PR #69 |
-| 4. Human Enrichment Engine | [ENRICHMENT.md](ENRICHMENT.md) (в 16.1 — `ENRICHMENT_ENGINE.md`; 16.1 разрешает корректировать названия) | `core/quality/enrich.py` | сделан (режим наблюдения), PR #70, ждёт проверки владельцем |
-| 5. Fact Checker | `FACT_CHECKER.md` | — | не начат: по 19.2 сначала проверка этапа 4 |
+| 4. Human Enrichment Engine | [ENRICHMENT.md](ENRICHMENT.md) (в 16.1 — `ENRICHMENT_ENGINE.md`; 16.1 разрешает корректировать названия) | `core/quality/enrich.py` | сделан (режим наблюдения), влит в PR #70 |
+| 5. Fact Checker | [FACT_CHECKER.md](FACT_CHECKER.md) | `core/quality/factcheck.py` | сделан (режим наблюдения), PR этапа 5 |
 | 6. SEO & Editorial Reviewer | `SEO_REVIEWER.md` | — | не начат |
 | 7. Quality Controller | `QUALITY_CONTROLLER.md` | — | не начат |
 | 8. Human Review | `HUMAN_REVIEW.md` | — | не начат |

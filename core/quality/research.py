@@ -439,6 +439,23 @@ def first(rx, text):
     return rx.search(text)
 
 
+NEGATION = re.compile(r"(\bno|\bnot|\bwithout|n't|\bnone|\bнет|\bнемає|\bбез|\bне)[^\w.!?;:|·]+(\w+[^\w.!?;:|·]+){0,3}$",
+                      re.I)
+NEGATED_AFTER = re.compile(r"^\W*(is|are)?\s*(not|no longer)\s+(available|offered|included)|^\W*(was )?discontinued|"
+                           r"^\W*(не|немає)\b", re.I)
+
+
+def free_plan_match(text):
+    """(first free-plan mention that is not negated, first negated one): "No free plan" is not a free plan."""
+    yes = no = None
+    for m in FREE_PLAN.finditer(text):
+        if NEGATION.search(text[max(0, m.start() - 30):m.start()]) or NEGATED_AFTER.search(text[m.end():m.end() + 30]):
+            no = no or m
+        elif yes is None:
+            yes = m
+    return yes, no
+
+
 def pricing_findings(page, catalog):
     """Price model from one page (pricing page, home page or store listing)."""
     t = page.text
@@ -446,8 +463,8 @@ def pricing_findings(page, catalog):
     store = page.kind in ("apple", "google") or home_type(page.final_url) in ("official_app_store",
                                                                               "official_google_play")
     prices = list(PRICE.finditer(t))
-    free_plan, trial, fully = first(FREE_PLAN, t), first(TRIAL, t), first(FULLY_FREE, t)
-    if not free_plan and page.kind == "pricing":
+    (free_plan, no_free), trial, fully = free_plan_match(t), first(TRIAL, t), first(FULLY_FREE, t)
+    if not free_plan and not no_free and page.kind == "pricing":
         free_plan = first(ZERO, t)  # a plan priced $0 next to paid plans
     if store:
         iap = first(IAP, t)
@@ -475,6 +492,9 @@ def pricing_findings(page, catalog):
                            notes="the page says it is free"))
     if free_plan and catalog != "classes":
         out.append(Finding("pricing.free_plan", True, around(t, free_plan.start(), free_plan.end())))
+    elif no_free and catalog != "classes":
+        out.append(Finding("pricing.free_plan", False, around(t, no_free.start(), no_free.end()),
+                           notes="the page says there is no free plan"))
     if trial and catalog != "classes":
         out.append(Finding("pricing.trial", re.sub(r"\s+", " ", trial.group(0)).strip().lower(),
                            around(t, trial.start(), trial.end())))
