@@ -206,6 +206,9 @@ def run(catalog, ids, root=REPO, mode=None, today=None, checks=None, fetcher=Non
             summary["stages"][name] = {"status": "ok", "items": len(s.get("items") or s.get("deep") or []),
                                        "ids": touched,
                                        "skipped": len(s.get("skipped") or []),
+                                       # why a card was left out: a failed save must be seen (pilot, stage 13)
+                                       "skipped_why": ["%s: %s" % (x.get("id"), str(x.get("why"))[:160])
+                                                       for x in (s.get("skipped") or []) if isinstance(x, dict)][:5],
                                        "detail": {k: s.get(k) for k in ("statuses", "decisions", "actions", "open",
                                                                         "deferred") if s.get(k) is not None}}
         except Exception as e:  # noqa: BLE001 - spec 11.4: reported, never a verdict about the card
@@ -292,7 +295,9 @@ def outcome(summary, root=REPO):
             "problem_ids": [r["id"] for r in problems][:10], "human_ids": [r["id"] for r in human][:10],
             "monitored": len(mon.get("ids") or []), "monitor_actions": (mon.get("detail") or {}).get("actions") or {},
             "errors": ["%s: %s" % (k, v.get("error")) for k, v in summary["stages"].items()
-                       if v.get("status") == "error"]}
+                       if v.get("status") == "error"],
+            "skipped": ["%s — %s" % (STAGE_RU.get(k, k), w) for k, v in summary["stages"].items()
+                        for w in v.get("skipped_why") or []][:8]}
 
 
 STAGE_RU = {"research": "источники", "enrichment": "тексты", "fact_check": "проверка фактов", "seo_review": "SEO",
@@ -319,6 +324,9 @@ def report_text(summary, out, run_url=""):
     if (summary["stages"].get("monitoring") or {}).get("status") == "ok":
         acts = ", ".join("%s — %d" % (k, v) for k, v in sorted(out["monitor_actions"].items()))
         lines.append("Мониторинг: перепроверено %d%s." % (out["monitored"], (" (%s)" % acts) if acts else ""))
+    for x in out.get("skipped") or []:
+        lines.append("  – пропущено (%s): %s" % ("ошибка" if "failed" in x or "error" in x.lower() else "лимит или нет "
+                                                  "данных", esc(x[:220])))
     for e in out["errors"]:
         lines.append("❗ Ошибка этапа (карточкам это не в минус, повторится в следующий раз): %s" % esc(e[:200]))
     if run_url:

@@ -404,10 +404,30 @@ def test_repository():
     ok(e == [], "the committed Evidence Store validates: %s" % e[:5])
 
 
+def test_stable_snippet_ids():
+    """Pilot (stage 13): quotes extracted again keep their ids; a quote still cited stays while the page is the same;
+    an id is never given to another text."""
+    rec = E.new_record("creators", "clipper", at=T1)
+    url = "https://clipper.example.com/"
+    sid = E.add_source(rec, url, "official_website", 200, snippets=["Alpha quote.", "Beta quote."],
+                       page_text="<p>page one</p>", at=T1)
+    E.set_claim(rec, "purpose", "x", "verified", [sid], ["%s#s2" % sid], "high", at=T1)
+    E.add_source(rec, url, "official_website", 200, snippets=["Gamma quote.", "Alpha quote."],
+                 page_text="<p>page one</p>", at=T2)  # same page, quotes extracted again
+    sn = {x["id"]: x["text"] for x in rec["sources"][0]["snippets"]}
+    ok(sn.get("s1") == "Alpha quote." and sn.get("s2") == "Beta quote." and sn.get("s3") == "Gamma quote.",
+       "same page: ids kept, the cited quote stays, the new one gets s3: %s" % sn)
+    E.add_source(rec, url, "official_website", 200, snippets=["Delta quote."], page_text="<p>page two</p>", at=T2)
+    sn = {x["id"]: x["text"] for x in rec["sources"][0]["snippets"]}
+    ok(sn == {"s4": "Delta quote."}, "a changed page: old quotes leave, the new one never reuses an id: %s" % sn)
+    ok(E.snippet_refs(rec) == {"%s#s2" % sid}, "references found anywhere outside sources and history")
+    print("OK snippet ids are stable; a cited quote stays while the page is the same")
+
+
 def main():
     for t in (test_correct_source, test_no_source, test_invalid_url, test_conflicting_sources, test_outdated_source,
               test_missing_claim, test_damaged_json, test_schema_version, test_duplicate_ids, test_dangling_and_rules,
-              test_secrets_and_size, test_history, test_store_files, test_never_crashes, test_repository):
+              test_secrets_and_size, test_history, test_store_files, test_never_crashes, test_repository, test_stable_snippet_ids):
         t()
     print("OK: Evidence Store - sources, claims, conflicts, history, validator, store files")
 

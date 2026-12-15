@@ -788,6 +788,11 @@ def research_card(rec, card, catalog, fetcher, max_pages=6, at=None):
             enr["stale"] = True
             E.set_status(rec, derived, at=at, reason="research (%s): the facts changed after the text was written - "
                                                     "the text needs a new version" % ENGINE)
+        elif E.broken_quotes(rec):
+            # the page changed and the Fact Checker's quotes are gone from it (pilot, stage 13): check again
+            enr["stale"] = True
+            E.set_status(rec, derived, at=at, reason="research (%s): the quotes of the fact check are no longer on "
+                                                    "the page - the text is checked again" % ENGINE)
     meta_info["mismatches"] = mismatches(rec, card, catalog)
     supported = {c["field"] for c in rec["claims"] if c["status"] in E.SUPPORTED}
     meta_info["unconfirmed"] = [f for f in E.REQUIRED[catalog] if f not in supported]
