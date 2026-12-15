@@ -72,7 +72,8 @@ SOURCE_TYPES = ["official_website", "official_documentation", "official_pricing"
                 "official_app_store", "official_google_play", "official_youtube_channel", "official_publisher",
                 "independent_review", "other"]
 HISTORY_EVENTS = ["created", "source_added", "source_updated", "claim_added", "claim_changed", "conflict_opened",
-                  "conflict_resolved", "status_changed"]
+                  "conflict_resolved", "status_changed", "enrichment_saved"]
+ENRICHMENT_STATUSES = {"enriched", "enrichment_failed", "enrichment_review"}
 RECORD_KEYS = {"schema_version", "item_id", "catalog", "status", "publication", "created_at", "checked_at", "sources",
                "claims", "conflicts", "enrichment", "reviews", "quality", "history"}
 SOURCE_KEYS = {"id", "url", "title", "type", "retrieved_at", "last_checked_at", "http_status", "final_url",
@@ -495,6 +496,32 @@ def validate_record(rec, today=None, path=None, items=None):
             errors.append("%s: status %s, but these claims are not verified: %s (-> research_incomplete)"
                           % (w, st, ", ".join(lack)))
 
+    # enrichment (stage 4): the text block must belong to the record's status and cite claims that exist
+    enr = rec.get("enrichment") if isinstance(rec.get("enrichment"), dict) else {}
+    if st in ENRICHMENT_STATUSES:
+        if not enr:
+            errors.append("%s: status %s without an enrichment block" % (w, st))
+        elif enr.get("status") != st:
+            errors.append("%s: enrichment.status %r does not match the record status %s" % (w, enr.get("status"), st))
+    if enr:
+        if not isinstance(enr.get("version"), int) or isinstance(enr.get("version"), bool) or enr["version"] < 1:
+            errors.append("%s: enrichment.version must be 1, 2, ..." % w)
+        refs = enr.get("source_claims")
+        if not isinstance(refs, list):
+            errors.append("%s: enrichment.source_claims must be a list" % w)
+            refs = []
+        by_id = {c.get("claim_id"): c for c in rec.get("claims", []) if isinstance(c, dict)} \
+            if isinstance(rec.get("claims"), list) else {}
+        for r in refs:
+            c = by_id.get(H(r))
+            if c is None:
+                errors.append("%s: enrichment cites %s, which does not exist" % (w, r))
+            elif st == "enriched" and c.get("status") not in SUPPORTED:
+                errors.append("%s: enriched text cites %s, which is %s now - re-check, not enriched"
+                              % (w, r, c.get("status")))
+        if st == "enriched" and not refs:
+            errors.append("%s: an enriched text must cite its claims (source_claims)" % w)
+
     # history
     for i, h in enumerate(rec.get("history") if isinstance(rec.get("history"), list) else []):
         hw = "%s history #%d" % (w, i + 1)
@@ -512,6 +539,14 @@ def validate_record(rec, today=None, path=None, items=None):
     elif not rec["history"]:
         errors.append("%s: history is empty (at least the 'created' entry)" % w)
     return errors, warnings
+
+
+def fact_hash(rec):
+    """Checksum of the supported claims (id, field, value, status): an enrichment written from other facts is stale."""
+    facts = sorted((str(c.get("claim_id")), str(c.get("field")), json.dumps(c.get("value"), sort_keys=True,
+                                                                            ensure_ascii=False), str(c.get("status")))
+                   for c in rec.get("claims", []) if isinstance(c, dict) and c.get("status") in SUPPORTED)
+    return hashlib.sha256(json.dumps(facts, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def derive_status(rec):

@@ -750,7 +750,14 @@ def research_card(rec, card, catalog, fetcher, max_pages=6, at=None):
     apply_findings(rec, catalog, collected, meta_info, at)
     if rec["status"] in ("new", "researched", "research_incomplete", "research_conflict"):
         E.set_status(rec, E.derive_status(rec), reason="research (%s)" % ENGINE, at=at)
-    # later stages (enriched ...) keep their status; a re-check that breaks the evidence is shown by the report
+    elif rec["status"] in E.ENRICHMENT_STATUSES:
+        # a text written from other facts is not trusted any more: back to the research status, text kept as stale
+        enr = rec.get("enrichment") or {}
+        derived = E.derive_status(rec)
+        if derived != "researched" or enr.get("fact_base_sha256") != E.fact_hash(rec):
+            enr["stale"] = True
+            E.set_status(rec, derived, at=at, reason="research (%s): the facts changed after the text was written - "
+                                                    "the text needs a new version" % ENGINE)
     meta_info["mismatches"] = mismatches(rec, card, catalog)
     supported = {c["field"] for c in rec["claims"] if c["status"] in E.SUPPORTED}
     meta_info["unconfirmed"] = [f for f in E.REQUIRED[catalog] if f not in supported]

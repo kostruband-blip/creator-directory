@@ -80,6 +80,19 @@ def test_report():
     t = D.report("classes", added, ["x failed"], [], False, "2026-12-13", lines)
     ok("🔎" not in t, "nothing published -> no research lines")
     ok(D.research_lines({"disabled": True}) == [], "switched off -> no lines")
+    e = {"items": [{"id": "a", "name": "A", "status": "enriched", "problems": []},
+                   {"id": "b", "name": "B", "status": "enrichment_review",
+                    "problems": ["features.1 (en): the number 50 is not in the cited facts",
+                                 "ru summary: the numbers differ from the English text (1 vs 2)"]}],
+         "skipped": [{"id": "c", "why": "Gemini unavailable: every text cell is paused"},
+                     {"id": "d", "why": "status research_incomplete - only researched cards get a text"}],
+         "statuses": {"enriched": 1, "enrichment_review": 1}}
+    el = D.enrich_lines(e)
+    ok("готово 1" in el[0] and "проверку человеком — 1" in el[0] and "ждут следующего запуска — 1 (Gemini на паузе)"
+       in el[0] and "не выводятся" in el[0], "enrichment summary line: %s" % el)
+    ok(any("B:" in l and "число не из фактов" in l and "перевод меняет числа" in l for l in el), "review reasons: %s" % el)
+    ok(D.enrich_lines({"items": [], "skipped": [{"id": "d", "why": "status research_incomplete"}]}) == [],
+       "nothing to write -> no line")
     print("OK report: pages, removal hint, failed checks, empty day, research lines")
 
 
