@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "item_id": "khan-academy",
+  "catalog": "classes",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2026-12-15T21:20:24Z",
+  "checked_at": "2026-12-15T21:28:47Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.khanacademy.org/",
+      "title": "Khan Academy",
+      "type": "official_website",
+      "retrieved_at": "2026-12-15T21:20:24Z",
+      "last_checked_at": "2026-12-15T21:20:24Z",
+      "http_status": 200,
+      "final_url": "https://www.khanacademy.org/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Khan Academy"
+        },
+        {
+          "id": "s2",
+          "text": "page language: en"
+        }
+      ],
+      "content_sha256": "9ec5fcfb088d0ffa5fa7c6141b60f0c8401fd3b6357702893a8ac89e3f3f7350"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "learning_lang",
+      "value": "english-lang",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-15T21:20:24Z",
+      "confidence": "low",
+      "notes": "only the site's interface language is known; the language of the lessons is not stated"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "Khan Academy",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-15T21:20:24Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "url",
+      "value": "https://www.khanacademy.org/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-15T21:20:24Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-15T21:20:24Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-15T21:20:24Z",
+      "pages": [
+        {
+          "url": "https://www.khanacademy.org/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [
+        "subject"
+      ],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "khan-academy",
+      "catalog": "classes",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-15T21:28:47Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:9a515b1b2722:772e45e31a61:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "research_incomplete",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "required facts not confirmed: subject",
+          "action": "research again: required facts are not confirmed"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [],
+      "actions": [
+        "research again: required facts are not confirmed"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2026-12-15T21:20:24Z",
+          "sources": 1,
+          "claims": 4,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/classes/khan-academy.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "not run (only in the daily update)",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-15T21:20:24Z",
+      "event": "created",
+      "target": "khan-academy"
+    },
+    {
+      "at": "2026-12-15T21:20:24Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.khanacademy.org/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:20:24Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "learning_lang",
+        "value": "english-lang",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:20:24Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "Khan Academy",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:20:24Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "url",
+        "value": "https://www.khanacademy.org/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:20:24Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:20:24Z",
+      "event": "status_changed",
+      "target": "khan-academy",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:28:47Z",
+      "event": "quality_decision",
+      "target": "khan-academy",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): research_incomplete"
+    }
+  ]
+}

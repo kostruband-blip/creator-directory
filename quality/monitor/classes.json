@@ -1,0 +1,192 @@
+{
+  "catalog": "classes",
+  "light": {
+    "art-for-kids-hub": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://artforkidshub.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "beast-academy": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://beastacademy.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "brilliant": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://brilliant.org/",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://brilliant.org/",
+      "http_status": 200,
+      "ok": false
+    },
+    "buki-school": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://buki.com.ua/",
+      "http_status": 200,
+      "ok": true
+    },
+    "cambly-kids": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://www.cambly.com/",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://www.cambly.com/english",
+      "http_status": 200,
+      "ok": false
+    },
+    "chess-com": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 0,
+          "target": "https://www.chess.com/",
+          "why": "robots.txt is closed to visitors (HTTP 401/403)"
+        }
+      ],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://www.chess.com/",
+      "http_status": 0,
+      "ok": false
+    },
+    "chessify": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://chessify.me/",
+      "http_status": 200,
+      "ok": true
+    },
+    "chesskid": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://www.chesskid.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "codecademy": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://www.codecademy.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "codecombat": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:28:47Z",
+      "failures": 0,
+      "final_url": "https://codecombat.com/",
+      "http_status": 200,
+      "ok": true
+    }
+  },
+  "monitor_version": "monitor-1",
+  "pages": {
+    "checked_at": "2026-12-15T21:28:47Z",
+    "duplicates": [],
+    "issues": {
+      "brilliant": [
+        "[warning] EN: meta description of 294 characters",
+        "[warning] RU: meta description of 273 characters",
+        "[warning] UK: meta description of 268 characters"
+      ],
+      "chesskid": [
+        "[warning] EN: meta description of 274 characters",
+        "[warning] RU: meta description of 269 characters",
+        "[warning] UK: meta description of 261 characters"
+      ],
+      "codecombat": [
+        "[warning] EN: meta description of 209 characters"
+      ],
+      "codemonkey": [
+        "[warning] EN: meta description of 201 characters"
+      ],
+      "green-country": [
+        "[warning] EN: meta description of 221 characters"
+      ],
+      "lingokids": [
+        "[warning] EN: meta description of 205 characters"
+      ],
+      "matific": [
+        "[warning] EN: meta description of 285 characters",
+        "[warning] RU: meta description of 269 characters",
+        "[warning] UK: meta description of 255 characters"
+      ],
+      "prodigy-math": [
+        "[warning] EN: meta description of 210 characters",
+        "[warning] RU: meta description of 203 characters"
+      ],
+      "scratch": [
+        "[warning] EN: meta description of 280 characters",
+        "[warning] RU: meta description of 294 characters",
+        "[warning] UK: meta description of 274 characters"
+      ],
+      "sparketh": [
+        "[warning] RU: meta description of 209 characters",
+        "[warning] UK: meta description of 214 characters"
+      ],
+      "tynker": [
+        "[warning] EN: meta description of 276 characters",
+        "[warning] RU: meta description of 280 characters",
+        "[warning] UK: meta description of 247 characters"
+      ]
+    },
+    "language_gaps": {},
+    "new_issues": [
+      "brilliant",
+      "chesskid",
+      "codecombat",
+      "codemonkey",
+      "green-country",
+      "lingokids",
+      "matific",
+      "prodigy-math",
+      "scratch",
+      "sparketh",
+      "tynker"
+    ]
+  },
+  "schema_version": 1,
+  "trend": [
+    {
+      "avg_score": 69.0,
+      "date": "2026-12-15",
+      "duplicates": 0,
+      "pages_with_issues": 11,
+      "problem_cards": 3
+    }
+  ]
+}
