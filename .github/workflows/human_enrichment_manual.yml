@@ -1,0 +1,156 @@
+name: Quality checks (manual run)
+
+# Stage 11 of docs/human-enrichment (spec 12, docs/human-enrichment/GITHUB_ACTIONS.md): the quality stages for chosen
+# cards, started by hand - for example a re-check on request after a card or its official site changed.
+# The daily work is NOT here: it stays in "Daily catalog update" (one daily mechanism, started by cron-job.org).
+#
+# A manual run never publishes and never changes cards or pages: PRODUCTION_APPROVED cannot be chosen here.
+# Job "check" works with read-only rights and keeps its results as an artifact; only when "save" is ticked does
+# job "save" put the quality/evidence and quality/monitor files into main (they are not deployed: .vercelignore).
+# It shares the concurrency group of the daily update, so the two never work on the same card at the same time.
+# The inputs are checked by core/quality/pipeline.py before anything runs and reach the commands only through env.
+on:
+  workflow_dispatch:
+    inputs:
+      catalog:
+        description: 'Catalog'
+        type: choice
+        options: [creators, tales, classes]
+        default: tales
+      ids:
+        description: 'Card ids, comma-separated (max 20). Empty = what every stage still has waiting'
+        required: false
+        default: ''
+      mode:
+        description: 'Which stages (docs/human-enrichment/PIPELINE.md)'
+        type: choice
+        options: [QUALITY_CHECK_ONLY, AUDIT_ONLY, ENRICHMENT_ONLY, MONITORING_ONLY, DRY_RUN]
+        default: QUALITY_CHECK_ONLY
+      save:
+        description: 'Save the results to quality/ in main (otherwise only the artifact and the report)'
+        type: boolean
+        default: false
+      notify:
+        description: 'Send the summary to Telegram'
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: catalog-update
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Gemini ring state (model list, pauses)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/gemini-ring.json
+          key: gemini-ring-${{ github.run_id }}
+          restore-keys: gemini-ring-
+
+      - name: Run the quality stages
+        env:
+          CAT: ${{ inputs.catalog }}
+          IDS: ${{ inputs.ids }}
+          MODE: ${{ inputs.mode }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+        run: |
+          python core/quality/pipeline.py run --manual --catalog "$CAT" --ids "$IDS" --mode "$MODE" \
+            --report "$RUNNER_TEMP/report.txt" --json "$RUNNER_TEMP/summary.json"
+          python core/quality/evidence.py check
+          python -c "import json,sys;o=json.load(open(sys.argv[1]))['outcome'];print('processed %(processed)s, successful %(successful)s, problems %(problems)s, waiting for a person %(human)s' % o)" "$RUNNER_TEMP/summary.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: quality-results
+          path: |
+            quality/evidence
+            quality/monitor
+            ${{ runner.temp }}/report.txt
+            ${{ runner.temp }}/summary.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Telegram summary
+        if: always() && inputs.notify
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          F="$RUNNER_TEMP/report.txt"
+          if [ ! -s "$F" ]; then
+            printf '<b>Проверка качества — ручной запуск</b>: остановилась с ошибкой (карточкам это не в минус).\nПодробности: %s\n' "$RUN_URL" > "$F"
+          fi
+          python core/daily_update.py notify --file "$F"
+
+  save:
+    needs: check
+    if: inputs.save
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: quality-results
+          path: ${{ runner.temp }}/results
+
+      - name: Save quality/evidence and quality/monitor to main
+        env:
+          CAT: ${{ inputs.catalog }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          R="$RUNNER_TEMP/results"
+          # the artifact keeps the paths below their common root: find the evidence / monitor folders in it
+          for d in evidence monitor; do
+            SRC=$(find "$R" -type d -path "*quality/$d" -print -quit)
+            [ -n "$SRC" ] || SRC=$(find "$R" -maxdepth 1 -type d -name "$d" -print -quit)
+            if [ -n "$SRC" ]; then mkdir -p "quality/$d" && cp -R "$SRC/." "quality/$d/"; fi
+          done
+          python core/quality/evidence.py check
+          git add -A quality/evidence quality/monitor
+          if git diff --cached --quiet; then echo "Nothing changed: nothing to save." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ -n "$(git diff --cached --name-only | grep -v '^quality/\(evidence\|monitor\)/')" ]; then
+            echo "::error::Only quality/evidence and quality/monitor may change here"; exit 1
+          fi
+          git commit -qm "Quality checks (manual run): $CAT" -m "$RUN_URL"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then echo "Saved to main." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            git pull -q --rebase origin main || { git rebase --abort; break; }
+          done
+          echo "::error::Could not push the results to main (they stay in the artifact of this run)"
+          exit 1

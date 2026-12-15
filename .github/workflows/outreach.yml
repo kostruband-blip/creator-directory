@@ -33,10 +33,10 @@ jobs:
   outreach:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Prepare messages for the next tools
@@ -45,14 +45,20 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
-        run: python outreach.py prepare --next ${{ inputs.count || '5' }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          # the input reaches the shell only through env and only as a number (spec 12.4 of docs/human-enrichment)
+          case "$COUNT" in ''|*[!0-9]*) COUNT=5 ;; esac
+          python outreach.py prepare --next "$COUNT"
       - name: Check badges / backlinks
         if: github.event_name == 'schedule' || inputs.scheduled || inputs.mode == 'both' || inputs.mode == 'badges'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
-        run: python outreach.py badges ${{ github.event_name == 'workflow_dispatch' && !inputs.scheduled && '--always-report' || '' }}
+          ALWAYS: ${{ github.event_name == 'workflow_dispatch' && !inputs.scheduled }}
+        run: |
+          if [ "$ALWAYS" = "true" ]; then python outreach.py badges --always-report; else python outreach.py badges; fi
       - name: Commit outreach log
         run: |
           git config user.name "github-actions[bot]"

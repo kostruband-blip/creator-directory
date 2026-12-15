@@ -484,6 +484,11 @@ def quality_lines(s):
     parts = ["%s — %d" % (label, d[k]) for k, label in QC_LABELS if d.get(k)]
     lines = ["🧭 Решение контроля качества (%s): %s." % (
         "действует" if s.get("enforced") else "наблюдение, на публикацию пока не влияет", ", ".join(parts))]
+    its = s["items"]
+    good = sum(1 for it in its if it.get("decision") in ("APPROVE", "APPROVE_WITH_WARNINGS"))
+    human = sum(1 for it in its if it.get("decision") == "HUMAN_REVIEW_REQUIRED")
+    lines[0] += " Итого: обработано %d, успешно %d, с проблемами %d, ждут человека %d." % (
+        len(its), good, len(its) - good - human, human)  # spec 12.6: one summary, not a message per card
     held = [it for it in s["items"] if not it.get("may_publish")]
     if held and not s.get("enforced"):
         lines[0] += " В рабочем режиме не были бы опубликованы: %d." % len(held)

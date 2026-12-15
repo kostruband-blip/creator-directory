@@ -35,8 +35,7 @@ on:
       - '*/collections.json'
       - 'quality/**'
       - '.vercelignore'
-      - '.github/workflows/core_test.yml'
-      - '.github/workflows/human_review.yml'
+      - '.github/workflows/**'
   push:
     branches: [main]
     paths:
@@ -62,8 +61,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - run: python core/test_core.py
@@ -104,6 +103,10 @@ jobs:
         run: python core/test_monitor.py
       - name: Quality pipeline and run modes (docs/human-enrichment/PIPELINE.md)
         run: python core/test_pipeline.py
+      - name: Workflows - minimal rights, pinned actions, no inputs in shell commands (docs/human-enrichment/GITHUB_ACTIONS.md)
+        run: |
+          pip install -q pyyaml==6.0.2
+          python core/test_workflows.py
       - name: Ukrainian by default for visitors from Ukraine + TaleNook song collections
         run: python core/test_lang_default.py
       - name: Install jsdom for the app.js browser test (+ Vercel's route compiler for the geo redirects)

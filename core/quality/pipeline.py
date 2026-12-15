@@ -34,6 +34,7 @@ for the next run; a temporary error is never turned into a negative verdict abou
 
     python3 core/quality/pipeline.py modes
     python3 core/quality/pipeline.py run --catalog tales --ids a,b [--mode QUALITY_CHECK_ONLY] [--offline]
+                                         [--manual] [--report report.txt] [--json summary.json]
     python3 core/quality/pipeline.py status --catalog tales [--ids a,b]
     python3 core/quality/pipeline.py ready --catalog tales --ids a,b
 """
@@ -45,6 +46,7 @@ if sys.path and os.path.abspath(sys.path[0]) == os.path.dirname(os.path.abspath(
 
 import argparse  # noqa: E402
 import json  # noqa: E402
+import re  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PIPELINE_VERSION = "pipeline-1"
@@ -174,7 +176,10 @@ def run(catalog, ids, root=REPO, mode=None, today=None, checks=None, fetcher=Non
             continue
         try:
             s = call()
+            touched = [it.get("id") for it in (s.get("items") or []) + (s.get("deep") or [])
+                       if isinstance(it, dict) and it.get("id")]
             summary["stages"][name] = {"status": "ok", "items": len(s.get("items") or s.get("deep") or []),
+                                       "ids": touched,
                                        "skipped": len(s.get("skipped") or []),
                                        "detail": {k: s.get(k) for k in ("statuses", "decisions", "actions", "open",
                                                                         "deferred") if s.get(k) is not None}}
@@ -219,6 +224,83 @@ def status(catalog, ids=None, root=REPO):
     return rows
 
 
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,79}$")
+MAX_IDS = 20
+
+
+def check_inputs(catalog, ids_text, mode, manual=False):
+    """The inputs of a manual run (GitHub workflow_dispatch) -> (ids, [errors]). Nothing of them reaches a shell:
+    the workflow passes them through the environment and this check runs before anything else."""
+    errors = []
+    if catalog not in ("creators", "tales", "classes"):
+        errors.append("unknown catalog %r" % str(catalog)[:40])
+    ids = [x.strip() for x in str(ids_text or "").split(",") if x.strip()]
+    bad = [x for x in ids if not ID_RE.match(x)]
+    if bad:
+        errors.append("not a card id: %s" % ", ".join(repr(x[:40]) for x in bad[:3]))
+    if len(ids) > MAX_IDS:
+        errors.append("at most %d cards per run (%d given)" % (MAX_IDS, len(ids)))
+    if len(set(ids)) != len(ids):
+        errors.append("a card id is given twice")
+    m = str(mode or "").strip().upper()
+    if m and m not in MODES:
+        errors.append("unknown mode %r" % str(mode)[:40])
+    if manual and m == "PRODUCTION_APPROVED":
+        errors.append("a manual run never publishes: PRODUCTION_APPROVED is set only in core/quality.json")
+    return ids, errors
+
+
+def outcome(summary, root=REPO):
+    """-> counts for the report (spec 12.6): processed / successful / with problems / waiting for a person."""
+    ids = []
+    for name in ("research", "enrichment", "fact_check", "seo_review", "quality_gate"):
+        for i in (summary["stages"].get(name) or {}).get("ids") or []:
+            if i not in ids:
+                ids.append(i)
+    rows = [r for r in status(summary["catalog"], ids, root) if r.get("stage") != "missing card"] if ids else []
+    ok = [r for r in rows if r.get("effective") in ("APPROVE", "APPROVE_WITH_WARNINGS")]
+    human = [r for r in rows if r not in ok and (r.get("human") in ("open", "deferred") or
+                                                 r.get("effective") == "HUMAN_REVIEW_REQUIRED")]
+    problems = [r for r in rows if r not in ok and r not in human]
+    mon = summary["stages"].get("monitoring") or {}
+    return {"processed": len(rows), "successful": len(ok), "problems": len(problems), "human": len(human),
+            "problem_ids": [r["id"] for r in problems][:10], "human_ids": [r["id"] for r in human][:10],
+            "monitored": len(mon.get("ids") or []), "monitor_actions": (mon.get("detail") or {}).get("actions") or {},
+            "errors": ["%s: %s" % (k, v.get("error")) for k, v in summary["stages"].items()
+                       if v.get("status") == "error"]}
+
+
+STAGE_RU = {"research": "источники", "enrichment": "тексты", "fact_check": "проверка фактов", "seo_review": "SEO",
+            "quality_gate": "контроль качества", "human_review": "очередь человека", "monitoring": "мониторинг",
+            "publish_ready": "допуск к публикации"}
+
+
+def report_text(summary, out, run_url=""):
+    """One summary message for Telegram (spec 12.6: no message per operation)."""
+    def esc(x):
+        return str(x).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    cat = {"creators": "CreatorDirectory", "tales": "TaleNook — сказки", "classes": "TaleNook — занятия"}
+    lines = ["<b>Проверка качества — ручной запуск</b> (%s, режим: %s; сайты не меняются)" % (
+        cat.get(summary["catalog"], summary["catalog"]), MODE_RU.get(summary["mode"], summary["mode"]))]
+    lines += ["⚠ " + esc(w[:200]) for w in summary.get("warnings") or []]
+    ran = [STAGE_RU.get(k, k) for k, v in summary["stages"].items() if v.get("status") != "off"]
+    lines.append("Этапы: %s." % (", ".join(ran) or "ни одного (выключено)"))
+    lines.append("Карточек обработано: %d · успешно: %d · с проблемами: %d · ждут человека: %d." % (
+        out["processed"], out["successful"], out["problems"], out["human"]))
+    if out["problem_ids"]:
+        lines.append("  – с проблемами: %s" % esc(", ".join(out["problem_ids"])))
+    if out["human_ids"]:
+        lines.append("  – ждут человека: %s" % esc(", ".join(out["human_ids"])))
+    if (summary["stages"].get("monitoring") or {}).get("status") == "ok":
+        acts = ", ".join("%s — %d" % (k, v) for k, v in sorted(out["monitor_actions"].items()))
+        lines.append("Мониторинг: перепроверено %d%s." % (out["monitored"], (" (%s)" % acts) if acts else ""))
+    for e in out["errors"]:
+        lines.append("❗ Ошибка этапа (карточкам это не в минус, повторится в следующий раз): %s" % esc(e[:200]))
+    if run_url:
+        lines.append("Подробности: %s" % run_url)
+    return "\n".join(lines) + "\n"
+
+
 def no_gemini():
     raise RuntimeError("offline: no Gemini")
 
@@ -229,11 +311,14 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("modes")
     r = sub.add_parser("run")
-    r.add_argument("--catalog", required=True, choices=("creators", "tales", "classes"))
+    r.add_argument("--catalog", required=True)
     r.add_argument("--ids", default="")
-    r.add_argument("--mode", default="", choices=[""] + sorted(MODES))
+    r.add_argument("--mode", default="")
     r.add_argument("--today", default="")
     r.add_argument("--offline", action="store_true", help="no network and no Gemini (tests)")
+    r.add_argument("--manual", action="store_true", help="a run started by hand: the inputs are checked strictly")
+    r.add_argument("--report", default="", help="write the Russian summary for Telegram here")
+    r.add_argument("--json", default="", help="write the summary as JSON here")
     s = sub.add_parser("status")
     s.add_argument("--catalog", required=True, choices=("creators", "tales", "classes"))
     s.add_argument("--ids", default="")
@@ -250,6 +335,12 @@ def main(argv=None):
             print("WARNING " + x)
         print("enforced: %s" % enforcing(cfg))
         return 0
+    if a.cmd == "run":
+        ids, errors = check_inputs(a.catalog, a.ids, a.mode, a.manual)
+        if errors:
+            for e in errors:
+                print("INPUT ERROR " + e)
+            return 2
     ids = [x.strip() for x in a.ids.split(",") if x.strip()]
     if a.cmd == "ready":
         res = publish_ready(a.catalog, ids, a.root)
@@ -268,10 +359,17 @@ def main(argv=None):
         m = _modules()
         fetcher = m["RS"].Fetcher(opener=m["RS"].offline_opener, delay=0)
         make_gemini = no_gemini
-    s = run(a.catalog, ids, a.root, a.mode or None, a.today or None, None, fetcher, make_gemini)
+    s = run(a.catalog, ids, a.root, a.mode.strip().upper() or None, a.today or None, None, fetcher, make_gemini)
     for x in s["warnings"]:
         print("WARNING " + x)
+    s["outcome"] = outcome(s, a.root)
     print("PIPELINE_SUMMARY " + json.dumps(s, ensure_ascii=False))
+    if a.report:
+        with open(a.report, "w", encoding="utf-8") as f:
+            f.write(report_text(s, s["outcome"], os.environ.get("RUN_URL", "")))
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            f.write(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
     return 0
 
 
