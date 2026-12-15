@@ -5,7 +5,7 @@
   "status": "research_incomplete",
   "publication": "published",
   "created_at": "2026-12-15T21:18:23Z",
-  "checked_at": "2026-12-15T21:18:30Z",
+  "checked_at": "2026-12-15T21:35:52Z",
   "sources": [
     {
       "id": "src-001",
@@ -13,7 +13,7 @@
       "title": "Тропа Чудес — WonderPath",
       "type": "official_website",
       "retrieved_at": "2026-12-15T21:18:23Z",
-      "last_checked_at": "2026-12-15T21:18:23Z",
+      "last_checked_at": "2026-12-15T21:35:46Z",
       "http_status": 200,
       "final_url": "https://wonderpath-quest.vercel.app/",
       "available": true,
@@ -47,7 +47,7 @@
       "evidence": [
         "src-001#s2"
       ],
-      "checked_at": "2026-12-15T21:18:23Z",
+      "checked_at": "2026-12-15T21:35:46Z",
       "confidence": "medium",
       "notes": "interface languages from the page markup (lang / hreflang); the language of the stories themselves is not checked"
     },
@@ -62,7 +62,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:23Z",
+      "checked_at": "2026-12-15T21:35:46Z",
       "confidence": "high",
       "notes": "the name in the page title / site name"
     },
@@ -79,7 +79,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:23Z",
+      "checked_at": "2026-12-15T21:35:46Z",
       "confidence": "high",
       "notes": "opens in the browser"
     },
@@ -87,16 +87,16 @@
       "claim_id": "claim-004",
       "field": "type",
       "value": "website",
-      "status": "verified",
+      "status": "partially_verified",
       "source_ids": [
         "src-001"
       ],
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:23Z",
-      "confidence": "high",
-      "notes": "the address is a website that links to no app-store listing"
+      "checked_at": "2026-12-15T21:35:46Z",
+      "confidence": "medium",
+      "notes": "the address is a website; no app-store link was seen in its HTML"
     },
     {
       "claim_id": "claim-005",
@@ -109,7 +109,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:23Z",
+      "checked_at": "2026-12-15T21:35:46Z",
       "confidence": "high",
       "notes": "the address opens (HTTP 200)"
     },
@@ -120,7 +120,7 @@
       "status": "unknown",
       "source_ids": [],
       "evidence": [],
-      "checked_at": "2026-12-15T21:18:23Z",
+      "checked_at": "2026-12-15T21:35:46Z",
       "confidence": "low",
       "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
     }
@@ -131,7 +131,7 @@
   "quality": {
     "research": {
       "engine": "research-1",
-      "at": "2026-12-15T21:18:23Z",
+      "at": "2026-12-15T21:35:46Z",
       "pages": [
         {
           "url": "https://wonderpath-quest.vercel.app/",
@@ -142,19 +142,7 @@
         }
       ],
       "blocked": [],
-      "mismatches": [
-        {
-          "field": "langs",
-          "card": [
-            "en",
-            "uk",
-            "ru"
-          ],
-          "evidence": [
-            "ru"
-          ]
-        }
-      ],
+      "mismatches": [],
       "unconfirmed": [
         "ages",
         "pricing.type"
@@ -175,12 +163,12 @@
       "item_id": "wonderpath",
       "catalog": "tales",
       "pipeline_version": "quality-1",
-      "checked_at": "2026-12-15T21:18:30Z",
+      "checked_at": "2026-12-15T21:35:52Z",
       "mode": "observe",
       "enforced": false,
       "decision": "HUMAN_REVIEW_REQUIRED",
       "may_publish": false,
-      "decision_key": "research_incomplete:None:None:None:None:6984aed1b4cf:a991da56dd06:0",
+      "decision_key": "research_incomplete:None:None:None:None:3af30a3769ee:a991da56dd06:0",
       "enrichment_version": null,
       "score": {
         "total": null,
@@ -256,7 +244,7 @@
         "research": {
           "status": "research_incomplete",
           "engine": "research-1",
-          "at": "2026-12-15T21:18:23Z",
+          "at": "2026-12-15T21:35:46Z",
           "sources": 1,
           "claims": 6,
           "open_conflicts": 0
@@ -295,7 +283,33 @@
       },
       "technical_checks": "not run (only in the daily update)",
       "revision": {},
-      "previous": []
+      "previous": [
+        {
+          "decision": "HUMAN_REVIEW_REQUIRED",
+          "checked_at": "2026-12-15T21:18:30Z",
+          "score": {
+            "total": null,
+            "parts": {
+              "facts": null,
+              "value": null,
+              "editing": null,
+              "originality": null,
+              "technical": null,
+              "structure": null
+            },
+            "weights": {
+              "facts": 30,
+              "value": 25,
+              "editing": 15,
+              "originality": 15,
+              "technical": 10,
+              "structure": 5
+            },
+            "complete": false
+          },
+          "enrichment_version": null
+        }
+      ]
     }
   },
   "history": [
@@ -396,6 +410,39 @@
       "at": "2026-12-15T21:18:30Z",
       "event": "quality_decision",
       "target": "wonderpath",
+      "new": {
+        "decision": "HUMAN_REVIEW_REQUIRED",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): age_unconfirmed, research_incomplete"
+    },
+    {
+      "at": "2026-12-15T21:35:46Z",
+      "event": "claim_changed",
+      "target": "claim-004",
+      "old": {
+        "value": "website",
+        "status": "verified",
+        "source_ids": [
+          "src-001"
+        ]
+      },
+      "new": {
+        "value": "website",
+        "status": "partially_verified",
+        "source_ids": [
+          "src-001"
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:35:52Z",
+      "event": "quality_decision",
+      "target": "wonderpath",
+      "old": {
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
       "new": {
         "decision": "HUMAN_REVIEW_REQUIRED",
         "score": null

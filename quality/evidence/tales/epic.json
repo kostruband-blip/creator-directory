@@ -5,7 +5,7 @@
   "status": "research_incomplete",
   "publication": "published",
   "created_at": "2026-12-15T21:18:28Z",
-  "checked_at": "2026-12-15T21:18:30Z",
+  "checked_at": "2026-12-15T21:35:52Z",
   "sources": [
     {
       "id": "src-001",
@@ -13,7 +13,7 @@
       "title": "Instantly Access 40K+ Kids' Books & More | Epic",
       "type": "official_website",
       "retrieved_at": "2026-12-15T21:18:28Z",
-      "last_checked_at": "2026-12-15T21:18:28Z",
+      "last_checked_at": "2026-12-15T21:35:43Z",
       "http_status": 200,
       "final_url": "https://www.getepic.com/",
       "available": true,
@@ -53,7 +53,7 @@
       "evidence": [
         "src-001#s2"
       ],
-      "checked_at": "2026-12-15T21:18:28Z",
+      "checked_at": "2026-12-15T21:35:43Z",
       "confidence": "low",
       "notes": "from the page's author tag"
     },
@@ -70,7 +70,7 @@
       "evidence": [
         "src-001#s3"
       ],
-      "checked_at": "2026-12-15T21:18:28Z",
+      "checked_at": "2026-12-15T21:35:43Z",
       "confidence": "medium",
       "notes": "interface languages from the page markup (lang / hreflang); the language of the stories themselves is not checked"
     },
@@ -85,7 +85,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:28Z",
+      "checked_at": "2026-12-15T21:35:43Z",
       "confidence": "high",
       "notes": "the name in the page title / site name"
     },
@@ -102,7 +102,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:28Z",
+      "checked_at": "2026-12-15T21:35:43Z",
       "confidence": "high",
       "notes": "opens in the browser"
     },
@@ -117,7 +117,7 @@
       "evidence": [
         "src-001#s4"
       ],
-      "checked_at": "2026-12-15T21:18:28Z",
+      "checked_at": "2026-12-15T21:35:43Z",
       "confidence": "high",
       "notes": ""
     },
@@ -125,16 +125,16 @@
       "claim_id": "claim-006",
       "field": "type",
       "value": "website",
-      "status": "verified",
+      "status": "partially_verified",
       "source_ids": [
         "src-001"
       ],
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:28Z",
-      "confidence": "high",
-      "notes": "the address is a website that links to no app-store listing"
+      "checked_at": "2026-12-15T21:35:43Z",
+      "confidence": "medium",
+      "notes": "the address is a website; no app-store link was seen in its HTML"
     },
     {
       "claim_id": "claim-007",
@@ -147,7 +147,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:18:28Z",
+      "checked_at": "2026-12-15T21:35:43Z",
       "confidence": "high",
       "notes": "the address opens (HTTP 200)"
     },
@@ -158,7 +158,7 @@
       "status": "unknown",
       "source_ids": [],
       "evidence": [],
-      "checked_at": "2026-12-15T21:18:28Z",
+      "checked_at": "2026-12-15T21:35:43Z",
       "confidence": "low",
       "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
     }
@@ -169,7 +169,7 @@
   "quality": {
     "research": {
       "engine": "research-1",
-      "at": "2026-12-15T21:18:28Z",
+      "at": "2026-12-15T21:35:43Z",
       "pages": [
         {
           "url": "https://www.getepic.com/",
@@ -180,13 +180,7 @@
         }
       ],
       "blocked": [],
-      "mismatches": [
-        {
-          "field": "type",
-          "card": "app",
-          "evidence": "website"
-        }
-      ],
+      "mismatches": [],
       "unconfirmed": [
         "ages",
         "pricing.type"
@@ -209,12 +203,12 @@
       "item_id": "epic",
       "catalog": "tales",
       "pipeline_version": "quality-1",
-      "checked_at": "2026-12-15T21:18:30Z",
+      "checked_at": "2026-12-15T21:35:52Z",
       "mode": "observe",
       "enforced": false,
       "decision": "HUMAN_REVIEW_REQUIRED",
       "may_publish": false,
-      "decision_key": "research_incomplete:None:None:None:None:b6e2e59bfc1a:b1a1bba127d8:0",
+      "decision_key": "research_incomplete:None:None:None:None:9af28775e291:b1a1bba127d8:0",
       "enrichment_version": null,
       "score": {
         "total": null,
@@ -290,7 +284,7 @@
         "research": {
           "status": "research_incomplete",
           "engine": "research-1",
-          "at": "2026-12-15T21:18:28Z",
+          "at": "2026-12-15T21:35:43Z",
           "sources": 1,
           "claims": 8,
           "open_conflicts": 0
@@ -329,7 +323,33 @@
       },
       "technical_checks": "not run (only in the daily update)",
       "revision": {},
-      "previous": []
+      "previous": [
+        {
+          "decision": "HUMAN_REVIEW_REQUIRED",
+          "checked_at": "2026-12-15T21:18:30Z",
+          "score": {
+            "total": null,
+            "parts": {
+              "facts": null,
+              "value": null,
+              "editing": null,
+              "originality": null,
+              "technical": null,
+              "structure": null
+            },
+            "weights": {
+              "facts": 30,
+              "value": 25,
+              "editing": 15,
+              "originality": 15,
+              "technical": 10,
+              "structure": 5
+            },
+            "complete": false
+          },
+          "enrichment_version": null
+        }
+      ]
     }
   },
   "history": [
@@ -452,6 +472,39 @@
       "at": "2026-12-15T21:18:30Z",
       "event": "quality_decision",
       "target": "epic",
+      "new": {
+        "decision": "HUMAN_REVIEW_REQUIRED",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): age_unconfirmed, research_incomplete"
+    },
+    {
+      "at": "2026-12-15T21:35:43Z",
+      "event": "claim_changed",
+      "target": "claim-006",
+      "old": {
+        "value": "website",
+        "status": "verified",
+        "source_ids": [
+          "src-001"
+        ]
+      },
+      "new": {
+        "value": "website",
+        "status": "partially_verified",
+        "source_ids": [
+          "src-001"
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:35:52Z",
+      "event": "quality_decision",
+      "target": "epic",
+      "old": {
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
       "new": {
         "decision": "HUMAN_REVIEW_REQUIRED",
         "score": null
