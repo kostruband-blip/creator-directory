@@ -107,6 +107,10 @@ jobs:
         run: |
           pip install -q pyyaml==6.0.2
           python core/test_workflows.py
+      - name: Scenarios A-J and the whole chain (docs/human-enrichment/TESTING.md)
+        run: python core/test_scenarios.py
+      - name: Security - no secrets in the repository, safe defaults (docs/human-enrichment/TESTING.md)
+        run: python core/test_security.py
       - name: Ukrainian by default for visitors from Ukraine + TaleNook song collections
         run: python core/test_lang_default.py
       - name: Install jsdom for the app.js browser test (+ Vercel's route compiler for the geo redirects)

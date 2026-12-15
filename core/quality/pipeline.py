@@ -118,12 +118,18 @@ def _modules():
     return {"C": C, "N": N, "E": E, "F": F, "M": M, "RS": RS, "R": R, "S": S}
 
 
-def publish_ready(catalog, ids, root=REPO):
+def publish_ready(catalog, ids, root=REPO, today=None):
     """-> [{id, may_publish, decision, by, reasons}]: the automatic decision and a person's decision together
-    (review.effective); no record / no decision = not ready. Read only."""
+    (review.effective); no record / no decision = not ready. Read only.
+
+    Scenario I of spec 13.3 (an attempt to get past the gate): the stored decision is not trusted on its own - the
+    record must pass the validator, and the controller's decision is computed again from the stored checks (on a
+    copy, nothing is saved); when the two differ, or the record is invalid, the card is not ready."""
+    import copy
     m = _modules()
-    E, R = m["E"], m["R"]
+    C, E, R = m["C"], m["E"], m["R"]
     by_id = {c.get("id"): c for c in R.cards(catalog, root)}
+    _, qcfg, _ = C.load_config(root)
     out = []
     for iid in ids:
         card, rec = by_id.get(iid), E.get_record(catalog, iid, root) if by_id.get(iid) else None
@@ -134,8 +140,27 @@ def publish_ready(catalog, ids, root=REPO):
         eff = R.effective(rec, card, R.load_decisions(catalog, iid, root))
         qc = R.controller(rec)
         reasons = [f.get("kind") for f in R.L(qc.get("blocking"))] or ([] if eff["decision"] else ["no decision yet"])
-        out.append({"id": iid, "name": card.get("name_en") or card.get("name"), "may_publish": eff["may_publish"],
-                    "decision": eff["decision"], "by": eff["by"], "reasons": reasons})
+        ready = eff["may_publish"]
+        try:
+            errors, _ = E.validate_record(rec, today=today)
+        except Exception as e:  # noqa: BLE001
+            errors = ["%s: %s" % (type(e).__name__, e)]
+        if errors:
+            ready, reasons = False, ["evidence_invalid"] + reasons
+        elif ready and eff["by"] == "controller":  # an approval must follow from the stored checks
+            again = copy.deepcopy(rec)
+            try:
+                C.control_card(again, card, catalog, qc.get("checked_at"), qcfg, None, "observe", True)
+                redo = R.D(R.D(again.get("quality")).get("controller"))
+            except Exception:  # noqa: BLE001
+                redo = {}
+            if redo.get("decision") not in ("APPROVE", "APPROVE_WITH_WARNINGS"):
+                ready = False
+                reasons = ["decision_mismatch"] + [f.get("kind") for f in R.L(redo.get("blocking"))]
+        out.append({"id": iid, "name": card.get("name_en") or card.get("name"), "may_publish": ready,
+                    "decision": eff["decision"] if ready or not eff["may_publish"] else "BLOCKED",
+                    "by": eff["by"] if ready or not eff["may_publish"] else "rule",
+                    "reasons": reasons})
     return out
 
 
@@ -186,7 +211,7 @@ def run(catalog, ids, root=REPO, mode=None, today=None, checks=None, fetcher=Non
         except Exception as e:  # noqa: BLE001 - spec 11.4: reported, never a verdict about the card
             summary["stages"][name] = {"status": "error", "error": ("%s: %s" % (type(e).__name__, e))[:300]}
     try:
-        summary["publish_ready"] = publish_ready(catalog, ids, root) if ids else []
+        summary["publish_ready"] = publish_ready(catalog, ids, root, today) if ids else []
     except Exception as e:  # noqa: BLE001
         summary["publish_ready"] = []
         summary["stages"]["publish_ready"] = {"status": "error", "error": str(e)[:300]}
@@ -325,6 +350,7 @@ def main(argv=None):
     q = sub.add_parser("ready")
     q.add_argument("--catalog", required=True, choices=("creators", "tales", "classes"))
     q.add_argument("--ids", required=True)
+    q.add_argument("--today", default="")
     a = ap.parse_args(argv)
     cfg = load(a.root)
     if a.cmd == "modes":
@@ -343,7 +369,7 @@ def main(argv=None):
             return 2
     ids = [x.strip() for x in a.ids.split(",") if x.strip()]
     if a.cmd == "ready":
-        res = publish_ready(a.catalog, ids, a.root)
+        res = publish_ready(a.catalog, ids, a.root, a.today or None)
         print("READY_SUMMARY " + json.dumps({"catalog": a.catalog, "enforced": enforcing(cfg), "items": res},
                                             ensure_ascii=False))
         return 0
