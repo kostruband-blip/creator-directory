@@ -105,6 +105,14 @@ def test_report():
     ok(any("B:" in l and "число не из источника" in l and "бесплатный тариф" in l for l in fl) and
        any("C:" in l and "возраст" in l for l in fl), "reasons in Russian: %s" % fl)
     ok(D.factcheck_lines({"disabled": True}) == [], "switched off -> no line")
+    sl = D.seo_lines({"items": [{"id": "a", "name": "A", "status": "seo_passed", "kinds": []},
+                                {"id": "b", "name": "B", "status": "seo_failed", "kinds": ["near_duplicate", "noindex"]},
+                                {"id": "c", "name": "C", "status": "seo_warning", "kinds": []}],
+                      "statuses": {"seo_passed": 1, "seo_failed": 1, "seo_warning": 1}})
+    ok("проверено 3" in sl[0] and "без замечаний 1" in sl[0] and "не прошли — 1" in sl[0] and "с замечаниями — 1"
+       in sl[0], "seo summary line: %s" % sl)
+    ok(len(sl) == 2 and "почти копия" in sl[1] and "закрыта от поиска" in sl[1], "seo reasons in Russian: %s" % sl)
+    ok(D.seo_lines({"disabled": True}) == [] and D.seo_lines({"items": []}) == [], "nothing reviewed -> no line")
     print("OK report: pages, removal hint, failed checks, empty day, research lines")
 
 

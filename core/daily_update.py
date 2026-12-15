@@ -291,6 +291,60 @@ def factcheck_lines(s):
     return lines
 
 
+SEO_KIND = {"near_duplicate": "почти копия другой карточки", "similar": "похожа на другую карточку",
+            "template": "шаблонные фразы, как на других карточках", "thin_content": "почти нет содержания",
+            "few_facts": "мало конкретных фактов", "superlative": "превосходные степени без подтверждения",
+            "fake_experience": "выдуманный личный опыт", "fact_check_failed": "не прошла проверку фактов",
+            "fact_check_human_review": "проверка фактов ждёт человека", "noindex": "страница закрыта от поиска",
+            "canonical": "неверный canonical", "schema": "ошибка в структурированных данных",
+            "fake_rating": "рейтинг в разметке без данных", "title": "нет заголовка страницы", "h1": "нет заголовка H1",
+            "wrong_script": "чужой алфавит в переводе", "numbers_differ": "числа в переводе другие",
+            "language_missing": "нет перевода", "translation_fact": "перевод добавляет или меняет факт",
+            "ai_human": "редактор просит решение человека"}
+
+
+def seo_review(cat, ids, repo=REPO):
+    """Stage 6: the SEO & editorial review of the new (and still waiting) enriched texts and their built pages ->
+    report lines. Runs after the publishing checks (the pages exist then); never blocks publishing yet."""
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not cfg.get("enabled") or not (cfg.get("seo_review") or {}).get("enabled", True):
+        return []
+    code, out = sh([PY, os.path.join("core", "quality", "seo.py"), "run", "--catalog", cat, "--ids", ",".join(ids),
+                    "--pending"], ".", repo, cat)
+    log(out[-4000:])
+    m = re.search(r"^SEO_SUMMARY (.+)$", out, re.M)
+    try:
+        s = json.loads(m.group(1)) if m and not code else None
+    except ValueError:
+        s = None
+    if not s:
+        return ["SEO-проверка не сработала (на публикацию не влияет): %s" % failure(out)]
+    return seo_lines(s)
+
+
+def seo_lines(s):
+    st = s.get("statuses", {})
+    if s.get("disabled") or not s.get("items"):
+        return []
+    head = "🔍 SEO и редактура (режим наблюдения): проверено %d — без замечаний %d" % (
+        len(s["items"]), st.get("seo_passed", 0))
+    for key, label in (("seo_warning", "с замечаниями"), ("seo_human_review", "решает человек"),
+                       ("seo_failed", "не прошли")):
+        if st.get(key):
+            head += ", %s — %d" % (label, st[key])
+    lines = [head + "."]
+    for it in s["items"]:
+        if it.get("status") not in ("seo_failed", "seo_human_review") or len(lines) > 3:
+            continue
+        lines.append("  – %s: %s" % (it.get("name") or it.get("id"), ", ".join(
+            SEO_KIND.get(k, k) for k in (it.get("kinds") or [])[:3]) or "нужно решение человека"))
+    return lines
+
+
 def research_lines(s, mode="observe"):
     if s.get("disabled") or not (s.get("items") or s.get("skipped")):
         return []
@@ -376,9 +430,10 @@ def run(cat, count, today, dry_run=False, repo=REPO, notes=None):
     lines = research(cat, new_ids, repo)  # observe mode: written + reported, never decides
     lines += enrich(cat, new_ids, repo)   # texts from the evidence: stored, not shown on the sites yet
     lines += factcheck(cat, new_ids, repo)  # the independent check of those texts: stored and reported
+    problems = publish_checks(cat, repo)
+    lines += seo_review(cat, new_ids, repo)  # after the build: the text and the page, stored and reported
     if notes is not None:
         notes.extend(lines)
-    problems = publish_checks(cat, repo)
     if problems or dry_run:
         discard(cat, repo)
     return added, problems, warnings
