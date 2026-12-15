@@ -235,6 +235,62 @@ def enrich_lines(s):
     return lines
 
 
+FACTCHECK_KIND = {"unsupported": "утверждение без подтверждения", "contradicted": "противоречит источнику",
+                  "wrong_free": "неверно про бесплатный тариф", "number": "число не из источника",
+                  "age": "возраст без подтверждения издателя", "safety": "заявление о безопасности",
+                  "translation": "перевод добавляет или меняет факт", "card_field": "карточка расходится с источниками",
+                  "outdated": "источник устарел", "education": "обещание результата обучения",
+                  "licence": "лицензия не подтверждена", "comparison": "сравнение с другими продуктами",
+                  "not_checked": "проверяющая модель не ответила"}
+
+
+def factcheck(cat, ids, repo=REPO):
+    """Stage 5: the independent fact check of the new (and still waiting) enriched texts -> report lines. Like
+    research() and enrich(), it never blocks publishing yet."""
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not cfg.get("enabled") or not (cfg.get("fact_check") or {}).get("enabled", True):
+        return []
+    code, out = sh([PY, os.path.join("core", "quality", "factcheck.py"), "run", "--catalog", cat, "--ids",
+                    ",".join(ids), "--pending"], ".", repo, cat)
+    log(out[-4000:])
+    m = re.search(r"^FACTCHECK_SUMMARY (.+)$", out, re.M)
+    try:
+        s = json.loads(m.group(1)) if m and not code else None
+    except ValueError:
+        s = None
+    if not s:
+        return ["Проверка фактов не сработала (на публикацию не влияет): %s" % failure(out)]
+    return factcheck_lines(s)
+
+
+def factcheck_lines(s):
+    st = s.get("statuses", {})
+    waiting = [x for x in s.get("skipped", []) if any(w in x.get("why", "") for w in ("unavailable", "budget", "limit"))]
+    if s.get("disabled") or not (s.get("items") or waiting):
+        return []
+    head = "🧪 Проверка фактов (независимая, режим наблюдения): проверено %d — без замечаний %d" % (
+        len(s.get("items", [])), st.get("fact_check_passed", 0))
+    for key, label in (("fact_check_warning", "с замечаниями"), ("fact_check_human_review", "решает человек"),
+                       ("fact_check_failed", "не прошли")):
+        if st.get(key):
+            head += ", %s — %d" % (label, st[key])
+    if waiting:
+        head += ", ждут следующего запуска — %d%s" % (len(waiting), " (Gemini на паузе)" if any(
+            "unavailable" in x.get("why", "") for x in waiting) else "")
+    lines = [head + "."]
+    for it in s.get("items", []):
+        if it.get("status") not in ("fact_check_failed", "fact_check_human_review") or len(lines) > 3:
+            continue
+        kinds = it.get("kinds") or it.get("human") or []
+        lines.append("  – %s: %s" % (it.get("name") or it.get("id"), ", ".join(
+            FACTCHECK_KIND.get(k, k) for k in kinds[:3]) or "нужно решение человека"))
+    return lines
+
+
 def research_lines(s, mode="observe"):
     if s.get("disabled") or not (s.get("items") or s.get("skipped")):
         return []
@@ -288,7 +344,7 @@ def report(cat, added, problems, warnings, dry_run, today, notes=()):
     else:
         lines.append("Новых проверенных карточек сегодня нет (кандидаты не прошли проверку ссылок или Gemini на паузе).")
     if added and not problems:
-        lines += [esc(str(n)[:300]) for n in list(notes)[:9]]
+        lines += [esc(str(n)[:300]) for n in list(notes)[:12]]
     for w in warnings[:3]:
         lines.append("⚠ %s" % esc(str(w)[:300]))
     lines.append("Следующий каталог по кругу — завтра.")
@@ -319,6 +375,7 @@ def run(cat, count, today, dry_run=False, repo=REPO, notes=None):
     new_ids = [x["id"] for x in added]
     lines = research(cat, new_ids, repo)  # observe mode: written + reported, never decides
     lines += enrich(cat, new_ids, repo)   # texts from the evidence: stored, not shown on the sites yet
+    lines += factcheck(cat, new_ids, repo)  # the independent check of those texts: stored and reported
     if notes is not None:
         notes.extend(lines)
     problems = publish_checks(cat, repo)

@@ -43,7 +43,7 @@ from core.quality import evidence as E  # noqa: E402
 
 PROMPT_VERSION = "enrich-1"
 LANGS = ["en", "ru", "uk"]
-DEFAULTS = {"enabled": True, "max_items_per_run": 4, "max_gemini_calls_per_run": 10, "time_budget_seconds": 600,
+DEFAULTS = {"enabled": True, "max_items_per_run": 4, "max_gemini_calls_per_run": 6, "time_budget_seconds": 600,
             "keep_versions": 2}
 MAX_ITEM = 300           # characters of one item
 MAX_ITEMS = 5            # items of one list section
@@ -335,7 +335,8 @@ def text_problems(text, lang, catalog, cited, facts_by_id, own_names, other_name
         p.append("%s (%s): the number %s is not in the cited facts" % (where, lang, n))
     free_text = re.sub(NOT_PRICE_FREE[lang], " ", low, flags=re.I)
     if re.search(FREE[lang], free_text, re.I):
-        free_price = fields & {"pricing.free_plan", "pricing.free_features"} or any(
+        free_price = any(facts_by_id[c]["field"] == "pricing.free_plan" and facts_by_id[c]["value"] is True
+                         for c in cited if c in facts_by_id) or "pricing.free_features" in fields or any(
             facts_by_id[c]["field"] == "pricing.type" and facts_by_id[c]["value"] in ("free", "freemium")
             for c in cited if c in facts_by_id)
         if not free_price and not fields & TRIAL_ONLY:
