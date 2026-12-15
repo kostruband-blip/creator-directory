@@ -18,6 +18,10 @@ changes are thrown away (git checkout / clean of the catalog files) and the repo
 Publishing checks: the catalog validator, a second build gives the same pages, only the catalog's own files changed,
 no published page disappears (and url_guard after the commit), the old addresses of the merged catalogs still land on real pages, the
 core build tests of that catalog.
+
+Before those checks the Research Engine (core/quality/research.py, docs/human-enrichment/RESEARCH_ENGINE.md) reads
+the official pages of the new cards into quality/evidence/<catalog>/ - observe mode: reported, it does not decide
+publication yet; "enabled": false in core/quality.json switches it off.
 """
 import argparse
 import datetime
@@ -40,14 +44,14 @@ CATALOGS = {
         "cmd": [PY, "auto_update_directory.py", "--count", "{count}", "--category", "any", "--no-notify", "--no-outreach"],
         # files the update may touch (everything else changing = something is wrong)
         "paths": ("tools.json", "index.html", "sitemap.xml", "robots.txt", "tools/", "best/", "stacks/",
-                  "youtube-monetization-rules/", "assets/app.js", "ads.txt"),
+                  "youtube-monetization-rules/", "assets/app.js", "ads.txt", "quality/evidence/creators/"),
         "checks": [(".", [PY, "validate_tools.py"]), (".", [PY, "build_site.py"]), (".", [PY, "core/test_root_site.py"])],
     },
     "tales": {
         "brand": "TaleNook (сказки)", "site": "https://talenook.vercel.app",
         "data": "kids-directory/tales.json", "key": "tales", "page": "/t/{id}/", "count": 5,
         "cmd": [PY, "core/replenish.py", "talenook", "--count", "{count}", "--today", "{today}"],
-        "paths": ("kids-directory/",),
+        "paths": ("kids-directory/", "quality/evidence/tales/"),
         "checks": [("kids-directory", [PY, "validate_tales.py"]), ("kids-directory", [PY, "build_site.py"]),
                    (".", [PY, "core/test_core.py"])],
     },
@@ -55,11 +59,17 @@ CATALOGS = {
         "brand": "TaleNook (онлайн-занятия)", "site": "https://talenook.vercel.app",
         "data": "kids-directory/classes.json", "key": "classes", "page": "/classes/{id}/", "count": 5,
         "cmd": [PY, "core/replenish.py", "classes", "--count", "{count}", "--today", "{today}"],
-        "paths": ("kids-directory/",),
+        "paths": ("kids-directory/", "quality/evidence/classes/"),
         "checks": [("kids-directory", [PY, "validate_tales.py"]), ("kids-directory", [PY, "build_site.py"]),
                    (".", [PY, "core/test_core.py"])],
     },
 }
+# Research Engine (docs/human-enrichment, stage 3): evidence records of the new cards. core/quality.json
+# "enabled": false switches it off; mode "observe" = reported only, publication is decided as before.
+QUALITY = os.path.join("core", "quality.json")
+FIELD_RU = {"pricing.type": "цена", "ages": "возраст", "langs": "языки", "ads": "реклама", "offline": "офлайн",
+            "type": "тип", "platforms": "платформы", "subject": "предмет", "learning_lang": "язык занятий",
+            "name": "название", "url": "ссылка", "purpose": "назначение"}
 # url_guard compares commits: the workflow runs it again after the local commit, before the push
 COMMON_CHECKS = [(".", [PY, "core/test_moved_sites.py"])]
 
@@ -101,10 +111,11 @@ def changed_files(repo=REPO):
 def discard(cat, repo=REPO):
     """Throw the update away: the catalog's files back to the last commit, new files removed."""
     paths = [p.rstrip("/") for p in CATALOGS[cat]["paths"]]
-    subprocess.run(["git", "checkout", "--"] + [p for p in paths if os.path.exists(os.path.join(repo, p)) or
-                                                 subprocess.run(["git", "ls-files", "--error-unmatch", p], cwd=repo,
-                                                                capture_output=True).returncode == 0],
-                   cwd=repo, capture_output=True)
+    # only paths git knows: one unknown path (e.g. a brand-new quality/evidence/<catalog>/) makes checkout do nothing
+    tracked = [p for p in paths if subprocess.run(["git", "ls-files", "--error-unmatch", p], cwd=repo,
+                                                  capture_output=True).returncode == 0]
+    if tracked:
+        subprocess.run(["git", "checkout", "--"] + tracked, cwd=repo, capture_output=True)
     subprocess.run(["git", "clean", "-fdq", "--"] + paths, cwd=repo, capture_output=True)
 
 
@@ -141,7 +152,64 @@ def failure(out):
     return (lines[-1] if lines else "no output")[:280]
 
 
-def report(cat, added, problems, warnings, dry_run, today):
+def research(cat, ids, repo=REPO):
+    """Evidence records for new cards (core/quality/research.py) -> Russian report lines. Never blocks publishing:
+    any failure becomes a line of the report."""
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not cfg.get("enabled") or not ids:
+        return []
+    code, out = sh([PY, os.path.join("core", "quality", "research.py"), "run", "--catalog", cat, "--ids",
+                    ",".join(ids)], ".", repo, cat)
+    log(out[-4000:])
+    m = re.search(r"^RESEARCH_SUMMARY (.+)$", out, re.M)
+    try:
+        s = json.loads(m.group(1)) if m and not code else None
+    except ValueError:
+        s = None
+    if not s:
+        return ["Проверка источников не сработала (на публикацию не влияет): %s" % failure(out)]
+    return research_lines(s, cfg.get("mode", "observe"))
+
+
+def research_lines(s, mode="observe"):
+    if s.get("disabled") or not (s.get("items") or s.get("skipped")):
+        return []
+    st = s.get("statuses", {})
+    n = len(s.get("items", []))
+    head = "🔎 Источники%s: подтверждено %d из %d" % (" (режим наблюдения, на публикацию пока не влияет)"
+                                                     if mode == "observe" else "", st.get("researched", 0), n)
+    if st.get("research_incomplete"):
+        head += ", не хватает данных — %d" % st["research_incomplete"]
+    if st.get("research_conflict"):
+        head += ", источники противоречат — %d" % st["research_conflict"]
+    if s.get("skipped"):
+        head += ", не проверено — %d" % len(s["skipped"])
+    lines = [head + "."]
+    for it in s.get("items", []):
+        if len(lines) > 4:
+            break
+        diff = ["%s: в карточке %s, в источниках %s" % (FIELD_RU.get(m["field"], m["field"]), short(m["card"]),
+                                                     short(m["evidence"])) for m in it.get("mismatches", [])[:2]]
+        lack = [FIELD_RU.get(f, f) for f in it.get("unconfirmed", [])]
+        if it.get("status") == "research_conflict":
+            diff.insert(0, "источники противоречат друг другу")
+        if diff or lack:
+            lines.append("  – %s: %s" % (it.get("name") or it.get("id"), "; ".join(
+                diff + (["не подтверждено: " + ", ".join(lack)] if lack else []))))
+    return lines
+
+
+def short(v):
+    if isinstance(v, list):
+        v = ", ".join(map(str, v))
+    return "«%s»" % str(v)[:40]
+
+
+def report(cat, added, problems, warnings, dry_run, today, notes=()):
     c = CATALOGS[cat]
     lines = ["<b>Ежедневное пополнение — %s</b> (%s)" % (esc(c["brand"]), today)]
     if dry_run:
@@ -159,6 +227,8 @@ def report(cat, added, problems, warnings, dry_run, today):
         lines += ["  – %s" % esc(p[:300]) for p in problems[:5]]
     else:
         lines.append("Новых проверенных карточек сегодня нет (кандидаты не прошли проверку ссылок или Gemini на паузе).")
+    if added and not problems:
+        lines += [esc(str(n)[:300]) for n in list(notes)[:6]]
     for w in warnings[:3]:
         lines.append("⚠ %s" % esc(str(w)[:300]))
     lines.append("Следующий каталог по кругу — завтра.")
@@ -169,8 +239,9 @@ def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def run(cat, count, today, dry_run=False, repo=REPO):
-    """-> (added items, problems, warnings). Leaves the changes in the working tree only when they may go live."""
+def run(cat, count, today, dry_run=False, repo=REPO, notes=None):
+    """-> (added items, problems, warnings). Leaves the changes in the working tree only when they may go live.
+    `notes` (a list) gets the Research Engine's report lines."""
     c = CATALOGS[cat]
     before = {x["id"] for x in items(cat, repo)}
     # a dry run goes the whole way (entries written, publishing checks) and is thrown away at the end
@@ -185,6 +256,9 @@ def run(cat, count, today, dry_run=False, repo=REPO):
     if not added:
         discard(cat, repo)
         return added, [], warnings
+    lines = research(cat, [x["id"] for x in added], repo)  # observe mode: written + reported, never decides
+    if notes is not None:
+        notes.extend(lines)
     problems = publish_checks(cat, repo)
     if problems or dry_run:
         discard(cat, repo)
@@ -229,8 +303,9 @@ def main(argv):
     count = int(a.count) if str(a.count).isdigit() and int(a.count) > 0 else CATALOGS[cat]["count"]
     count = min(count, 20)
     log("Daily update %s: %s, %d new entries wanted%s" % (today, cat, count, " (dry run)" if a.dry_run else ""))
-    added, problems, warnings = run(cat, count, today, a.dry_run)
-    text = report(cat, added, problems, warnings, a.dry_run, today)
+    notes = []
+    added, problems, warnings = run(cat, count, today, a.dry_run, notes=notes)
+    text = report(cat, added, problems, warnings, a.dry_run, today, notes)
     log("\n" + text)
     if a.report:
         with open(a.report, "w", encoding="utf-8") as f:

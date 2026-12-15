@@ -5,8 +5,8 @@
 из него, дата проверки и статус.
 
 **Что сделано на этом этапе:** схема, модуль `core/quality/evidence.py` (запись, чтение, валидатор, команды),
-тесты, проверка в CI. **Чего ещё нет:** ежедневное пополнение пока ничего в хранилище не пишет — это этап 3
-(Research Engine). Опубликованные карточки и сайты не менялись.
+тесты, проверка в CI. **С этапа 3** записи для новых карточек пишет Research Engine (`core/quality/research.py`,
+см. [RESEARCH_ENGINE.md](RESEARCH_ENGINE.md)). Опубликованные карточки и сайты не менялись.
 
 ---
 
@@ -116,8 +116,12 @@ quality/evidence/classes/<id карточки>.json     TaleNook: онлайн-�
 | Каталог | Поля |
 |---|---|
 | creators | name, url, purpose, features, audience, platforms, pricing.type, pricing.free_plan, pricing.trial, pricing.paid_from, pricing.notes, limits, integrations, signup_required, api, telegram_bot, publisher |
-| tales | name, url, type, ages, langs, platforms, pricing.type, pricing.free_features, pricing.paid_features, ads, offline, content, publisher, author, license, songs, safety, skills, requirements |
-| classes | name, url, subject, format, ages, learning_lang, group_format, trial_lesson, price, equipment, program, publisher |
+| tales | name, url, type, ages, age_rating, langs, platforms, pricing.type, pricing.free_plan, pricing.trial, pricing.paid_from, pricing.free_features, pricing.paid_features, ads, offline, content, publisher, author, license, songs, safety, skills, requirements |
+| classes | name, url, purpose, subject, format, ages, age_rating, learning_lang, group_format, trial_lesson, price, equipment, program, publisher, license |
+
+Этап 3 добавил поля `age_rating` (рейтинг содержания «4+», «PEGI 3» — не путать с возрастом `ages`),
+`pricing.free_plan` / `pricing.trial` / `pricing.paid_from` для сказок, `purpose` и `license` для занятий.
+Старые записи остаются валидными: список только расширен.
 
 Полей «рейтинг», «награды», «отзывы», «сертификаты», «гарантии» нет специально (п. 1.5 спецификации).
 
@@ -233,8 +237,10 @@ python3 core/test_evidence.py                           # тесты
 
 ## 8. Что важно для следующего этапа
 
-- Ежедневное пополнение проверяет, что изменились только файлы каталога (`publish_checks`, список `paths` в
-  `core/daily_update.py`). Когда этап 3 начнёт писать записи, туда нужно добавить `quality/evidence/<каталог>/`.
-- Текст страницы уже скачивается при проверке ссылки (`core/factory.open_page`); этап 3 берёт цитаты оттуда,
-  без лишних запросов. Для CreatorDirectory нужно перейти с `check_url` на `open_page` (раздел 8 аудита).
+- Сделано на этапе 3: `quality/evidence/<каталог>/` добавлена в `paths` каждого каталога в `core/daily_update.py`,
+  поэтому проверка «лишних файлов» её пропускает, а откат удаляет.
+- Этап 3 открывает страницы сам (robots.txt, паузы, текст в исходном регистре), а не берёт текст из
+  `factory.open_page`. Почему — в RESEARCH_ENGINE.md, раздел 9.
+- `add_source` теперь обновляет цитаты и при неизменённом тексте страницы, если правила извлечения изменились.
+  Старые цитаты остаются в истории.
 - Цитаты — только короткие фрагменты: чужие тексты целиком в публичный репозиторий не копируются.

@@ -14,6 +14,8 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import daily_update as D  # noqa: E402
 
+os.environ["QUALITY_RESEARCH_OFFLINE"] = "1"  # the Research Engine runs, but never touches the network here
+
 REPO = D.REPO
 
 
@@ -62,7 +64,23 @@ def test_report():
     ok("ничего не опубликовано" in t and "&lt;x&gt;" in t, "failed checks are reported, HTML escaped")
     t = D.report("tales", [], [], ["Gemini paused"], False, "2026-12-13")
     ok("Новых проверенных карточек сегодня нет" in t and "Gemini paused" in t, "empty day")
-    print("OK report: pages, removal hint, failed checks, empty day")
+    s = {"items": [{"id": "kod-kids", "name": "Kod Kids", "status": "research_incomplete", "unconfirmed": ["ages"],
+                    "mismatches": [{"field": "pricing.type", "card": "free", "evidence": "freemium"}]},
+                   {"id": "b", "name": "B<b>", "status": "research_conflict", "unconfirmed": [], "mismatches": []},
+                   {"id": "c", "name": "C", "status": "researched", "unconfirmed": [], "mismatches": []}],
+         "skipped": [], "statuses": {"research_incomplete": 1, "research_conflict": 1, "researched": 1}}
+    lines = D.research_lines(s)
+    ok("подтверждено 1 из 3" in lines[0] and "режим наблюдения" in lines[0] and "противоречат — 1" in lines[0],
+       "research summary line: %s" % lines)
+    ok(any("Kod Kids" in l and "цена: в карточке «free», в источниках «freemium»" in l and "возраст" in l
+           for l in lines), "card vs sources, unconfirmed fields: %s" % lines)
+    ok(not any(l.strip("– ").startswith("C:") for l in lines), "a researched card without differences: no line")
+    t = D.report("classes", added, [], [], False, "2026-12-13", lines)
+    ok("🔎 Источники" in t and "B&lt;b&gt;" in t, "research lines go into the report, HTML escaped")
+    t = D.report("classes", added, ["x failed"], [], False, "2026-12-13", lines)
+    ok("🔎" not in t, "nothing published -> no research lines")
+    ok(D.research_lines({"disabled": True}) == [], "switched off -> no lines")
+    print("OK report: pages, removal hint, failed checks, empty day, research lines")
 
 
 def add_class(root):
@@ -159,6 +177,13 @@ def test_run_end_to_end():
                 os.environ["SITE_URL"] = old
         ok([x["id"] for x in added] == ["fake-school"] and probs == [], "added and ready: %s %s" % (added, probs))
         ok("kids-directory/classes.json" in D.changed_files(root), "changes stay for the commit")
+        ok("quality/evidence/classes/fake-school.json" in D.changed_files(root),
+           "the new card's evidence record is written and allowed by the publishing checks")
+        rec = json.load(open(os.path.join(root, "quality", "evidence", "classes", "fake-school.json"), encoding="utf-8"))
+        ok(rec["status"] == "research_incomplete" and rec["publication"] == "published",
+           "offline: nothing confirmed, the card is still published (observe mode): %s" % rec["status"])
+        code, out = D.sh([D.PY, "core/quality/evidence.py", "check"], ".", root, "classes")
+        ok(code == 0, "the store validates after the run: %s" % out[-500:])
         html = open(os.path.join(root, "kids-directory", "index.html"), encoding="utf-8").read()
         ok('canonical" href="https://talenook.vercel.app/' in html and "creator-directory-chi" not in html,
            "the workflow's SITE_URL (CreatorDirectory) never leaks into TaleNook pages")
@@ -166,17 +191,30 @@ def test_run_end_to_end():
         subprocess.run(["git", "clean", "-fdq"], cwd=root)
         D.CATALOGS["classes"]["cmd"] = [D.PY, "-c", FAKE_ADD.replace("check=True", "check=False"), "cooking"]
         added, probs, warns = D.run("classes", 5, "2026-12-13", repo=root)
-        ok(added and probs and D.changed_files(root) == [], "invalid entry: nothing left to publish %s" % probs)
+        ok(added and probs and D.changed_files(root) == [],
+           "invalid entry: nothing left to publish, its evidence record removed too %s" % probs)
         D.CATALOGS["classes"]["cmd"] = [D.PY, "-c", FAKE_ADD, "coding"]
-        added, probs, warns = D.run("classes", 5, "2026-12-13", dry_run=True, repo=root)
+        notes = []
+        added, probs, warns = D.run("classes", 5, "2026-12-13", dry_run=True, repo=root, notes=notes)
         ok([x["id"] for x in added] == ["fake-school"] and probs == [], "dry run goes the whole way %s" % probs)
+        ok(notes and "подтверждено 0 из 1" in notes[0], "research lines collected: %s" % notes)
         ok(D.changed_files(root) == [], "dry run leaves nothing")
         t = D.report("classes", added, probs, warns, True, "2026-12-13")
         ok("Пробный запуск" in t and "Fake School" in t and "убрать" not in t, "dry-run report lists the entries")
+        # kill switch: core/quality.json enabled=false -> no research, no record, no lines
+        qp = os.path.join(root, "core", "quality.json")
+        q = json.load(open(qp, encoding="utf-8"))
+        open(qp, "w", encoding="utf-8").write(json.dumps(dict(q, enabled=False), indent=2) + "\n")
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "off"], cwd=root)
+        notes = []
+        added, probs, warns = D.run("classes", 5, "2026-12-13", repo=root, notes=notes)
+        ok(added and not probs and notes == [] and not any(f.startswith("quality/") for f in D.changed_files(root)),
+           "enabled=false: the daily update works exactly as before")
     finally:
         D.CATALOGS["classes"]["cmd"] = saved
         shutil.rmtree(root)
-    print("OK run: a checked entry stays for the commit; a failed check or a dry run leaves nothing")
+    print("OK run: a checked entry stays for the commit (with its evidence record); a failed check or a dry run "
+          "leaves nothing; the kill switch")
 
 
 if __name__ == "__main__":

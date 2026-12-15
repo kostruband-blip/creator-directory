@@ -84,6 +84,8 @@ def test_sync():
         ok([c["id"] for c in rep2["added"]] == [], "already listed apps are not added twice")
         text = O.report(rep, False, TODAY)
         ok("talenook.vercel.app/t/animalquiz/" in text and "Развивающие игры" in text, "report")
+        ok(os.path.isfile(os.path.join(root, "quality", "evidence", "tales", "animalquiz.json")) and
+           "🔎 Источники" in text, "own apps get an evidence record too (observe mode)")
     finally:
         shutil.rmtree(root)
         shutil.rmtree(sk)

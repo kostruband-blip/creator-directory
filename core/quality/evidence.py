@@ -49,11 +49,11 @@ FIELDS = {
     "creators": {"name", "url", "purpose", "features", "audience", "platforms", "pricing.type", "pricing.free_plan",
                  "pricing.trial", "pricing.paid_from", "pricing.notes", "limits", "integrations", "signup_required",
                  "api", "telegram_bot", "publisher"},
-    "tales": {"name", "url", "type", "ages", "langs", "platforms", "pricing.type", "pricing.free_features",
-              "pricing.paid_features", "ads", "offline", "content", "publisher", "author", "license", "songs",
-              "safety", "skills", "requirements"},
-    "classes": {"name", "url", "subject", "format", "ages", "learning_lang", "group_format", "trial_lesson", "price",
-                "equipment", "program", "publisher"},
+    "tales": {"name", "url", "type", "ages", "age_rating", "langs", "platforms", "pricing.type", "pricing.free_plan",
+              "pricing.trial", "pricing.paid_from", "pricing.free_features", "pricing.paid_features", "ads", "offline",
+              "content", "publisher", "author", "license", "songs", "safety", "skills", "requirements"},
+    "classes": {"name", "url", "purpose", "subject", "format", "ages", "age_rating", "learning_lang", "group_format",
+                "trial_lesson", "price", "equipment", "program", "publisher", "license"},
 }
 # "researched" = these claims are verified (or partially verified); otherwise the record is research_incomplete
 REQUIRED = {
@@ -573,6 +573,10 @@ def add_source(rec, url, type, http_status, final_url=None, title="", language="
                 s["snippets"] = sn
                 _log(rec, "source_updated", s["id"], old=old, new={"content_sha256": digest, "snippets": sn},
                      reason=reason or "page text changed", at=at)
+            elif sn and sn != s["snippets"]:  # same page, quotes extracted again (e.g. a newer research engine)
+                s["snippets"] = sn
+                _log(rec, "source_updated", s["id"], old={"snippets": old["snippets"]}, new={"snippets": sn},
+                     reason=reason or "snippets extracted again", at=at)
             elif old["available"] != available:
                 _log(rec, "source_updated", s["id"], old={"available": old["available"]},
                      new={"available": available, "http_status": int(http_status)},

@@ -202,6 +202,7 @@ def sync(skazki, today, repo=REPO, opener=live, dry_run=False):
     data["updated"] = today
     with open(path, "w", encoding="utf-8") as f:
         f.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    rep["research"] = D.research("tales", [c["id"] for c in rep["added"]], repo)  # observe mode: report only
     rep["problems"] = D.publish_checks("tales", repo)
     if rep["problems"] or dry_run:
         D.discard("tales", repo)
@@ -278,6 +279,7 @@ def report(rep, dry_run, today):
     if not rep["problems"]:
         for c in rep["added"]:
             lines.append("• <b>%s</b> — %s\n  в каталоге: %s/t/%s/" % (D.esc(c["name"]), c["url"], site, c["id"]))
+        lines += [D.esc(str(n)[:300]) for n in rep.get("research", [])[:6]]
     return "\n".join(lines)
 
 
