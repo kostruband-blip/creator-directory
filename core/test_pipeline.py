@@ -239,6 +239,50 @@ def test_cli():
         shutil.rmtree(root)
 
 
+def test_inputs_and_report():
+    ids, e = P.check_inputs("tales", " moon-beds, a.b_c ,", "quality_check_only", manual=True)
+    ok(ids == ["moon-beds", "a.b_c"] and e == [], "good inputs: %s %s" % (ids, e))
+    for args, why in ((("wedding", "", ""), "unknown catalog"), (("tales", "a;rm -rf /", ""), "not a card id"),
+                      (("tales", "$(id)", ""), "not a card id"), (("tales", "A", ""), "not a card id"),
+                      (("tales", ",".join("x%d" % i for i in range(21)), ""), "at most 20"),
+                      (("tales", "a,a", ""), "twice"), (("tales", "", "PUBLISH"), "unknown mode"),
+                      (("tales", "", "production_approved"), "never publishes")):
+        _, e = P.check_inputs(*args, manual=True)
+        ok(any(why in x for x in e), "%s -> %s: %s" % (args, why, e))
+    ok(P.check_inputs("tales", "", "PRODUCTION_APPROVED")[1] == [], "outside a manual run the config decides")
+    r = subprocess.run(CLI + ["run", "--manual", "--catalog", "tales", "--ids", "x;y", "--mode", "AUDIT_ONLY"],
+                       capture_output=True, text=True)
+    ok(r.returncode == 2 and "INPUT ERROR not a card id" in r.stdout and "PIPELINE_SUMMARY" not in r.stdout,
+       "bad inputs stop the run before anything: %s" % r.stdout)
+    root = TS.mini()
+    try:
+        set_cfg(root, {"enabled": True, "research": {"delay_seconds": 0}})
+        rep, js = os.path.join(root, "r.txt"), os.path.join(root, "s.json")
+        env = dict(os.environ, RUN_URL="https://github.com/x/actions/runs/1")
+        r = subprocess.run(CLI + ["--root", root, "run", "--manual", "--catalog", "creators", "--ids", "clipper",
+                                  "--mode", "ENRICHMENT_ONLY", "--offline", "--today", TODAY, "--report", rep, "--json",
+                                  js], capture_output=True, text=True, env=env)
+        ok(r.returncode == 0, r.stdout[-300:] + r.stderr[-600:])
+        text = read(root, "r.txt")
+        s = json.loads(read(root, "s.json"))
+        o = s["outcome"]
+        ok(o["processed"] == 1 and o["successful"] == 0 and o["problems"] + o["human"] == 1,
+           "the researched card counted (no text, no decision yet): %s" % o)
+        for want in ("ручной запуск", "только тексты", "Карточек обработано: 1", "успешно: 0", "ждут человека",
+                     "Подробности: https://github.com/x/actions/runs/1"):
+            ok(want in text, "report has %r: %s" % (want, text))
+        ok("<" not in text.replace("<b>", "").replace("</b>", ""), "no raw markup from data")
+        fake = {"catalog": "tales", "mode": "DRY_RUN", "warnings": [], "stages": {
+            "fact_check": {"status": "error", "error": "GeminiError: <quota>"}, "monitoring": {"status": "ok"}}}
+        t = P.report_text(fake, {"processed": 0, "successful": 0, "problems": 0, "human": 0, "problem_ids": [],
+                                 "human_ids": [], "monitored": 2, "monitor_actions": {"NO_ACTION": 2},
+                                 "errors": ["fact_check: GeminiError: <quota>"]})
+        ok("❗ Ошибка этапа" in t and "&lt;quota&gt;" in t and "не в минус" in t and "перепроверено 2" in t,
+           "critical errors are reported, escaped: %s" % t)
+    finally:
+        shutil.rmtree(root)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

@@ -121,6 +121,7 @@ def test_report():
                           "decisions": {"APPROVE": 1, "REJECT": 1, "INSUFFICIENT_DATA": 1}, "enforced": False})
     ok("одобрено — 1" in ql[0] and "отклонено — 1" in ql[0] and "мало данных — 1" in ql[0] and "наблюдение" in ql[0]
        and "не были бы опубликованы: 2" in ql[0], "quality line: %s" % ql)
+    ok("обработано 3, успешно 1, с проблемами 2, ждут человека 0" in ql[0], "the summary counts (spec 12.6): %s" % ql)
     ok(len(ql) == 3 and "копия другой карточки" in ql[1] and "текст ещё не написан" in ql[2], "reasons: %s" % ql)
     ok(D.quality_lines({"disabled": True}) == [], "switched off -> no line")
     print("OK report: pages, removal hint, failed checks, empty day, research lines")

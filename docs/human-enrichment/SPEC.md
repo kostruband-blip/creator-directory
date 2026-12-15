@@ -1709,8 +1709,8 @@ AI coding agent должен сообщать:
 | 7. Quality Controller | [QUALITY_CONTROLLER.md](QUALITY_CONTROLLER.md) | `core/quality/controller.py` | сделан (режим наблюдения, `enforce: false`), влит в PR #73 |
 | 8. Human Review | [HUMAN_REVIEW.md](HUMAN_REVIEW.md) | `core/quality/review.py`, `.github/workflows/human_review.yml` | сделан (очередь — один PR, решения комментариями; на публикацию пока не влияет), влит в PR #74 |
 | 9. Quality Monitoring | [QUALITY_MONITORING.md](QUALITY_MONITORING.md) | `core/quality/monitor.py` | сделан (шаг ежедневного пополнения, только отчёт, ничего не снимает), влит в PR #75 |
-| 10. Python Pipeline | [PIPELINE.md](PIPELINE.md) | `core/quality/pipeline.py` | сделан: режимы §11.6 (по умолчанию `DRY_RUN`, сайты не меняются; `PRODUCTION_APPROVED` — только с разрешением владельца), допуск к публикации, ручной запуск, PR этапа 10 |
-| 11. GitHub Actions | `GITHUB_ACTIONS.md` | — | не начат (сейчас этапы встроены в существующий `daily_update.yml`, отдельного расписания нет) |
+| 10. Python Pipeline | [PIPELINE.md](PIPELINE.md) | `core/quality/pipeline.py` | сделан: режимы §11.6 (по умолчанию `DRY_RUN`, сайты не меняются; `PRODUCTION_APPROVED` — только с разрешением владельца), допуск к публикации, ручной запуск, влит в PR #76 |
+| 11. GitHub Actions | [GITHUB_ACTIONS.md](GITHUB_ACTIONS.md) | `.github/workflows/human_enrichment_manual.yml`, `core/test_workflows.py` | сделан: ежедневная работа — внутри `daily_update.yml` (второго механизма нет), ручной/повторный запуск без публикации, все Actions закреплены на SHA, входы только через env, сводный отчёт Telegram, PR этапа 11 |
 | 12. Тестирование | `TESTING.md` | — | не начат (тесты каждого этапа есть в `core/test_*.py`) |
 | 13. Пилот | `PILOT_REPORT.md` | — | не начат |
 | 14. Производственное внедрение | `PRODUCTION_ROLLOUT.md` | — | не начат, только с отдельного разрешения |

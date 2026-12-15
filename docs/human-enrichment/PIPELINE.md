@@ -151,6 +151,9 @@ python3 core/test_pipeline.py                                   # тесты
 
 Ежедневный запуск ничего не требует: режим берётся из `core/quality.json`.
 
+Те же команды без терминала: GitHub → Actions → **Quality checks (manual run)** ([GITHUB_ACTIONS.md](GITHUB_ACTIONS.md),
+раздел 7). Он проверяет входные данные (`--manual`) и никогда не публикует.
+
 Чтобы временно сменить режим, поменяйте `pipeline.mode` через PR. Например, `MONITORING_ONLY` оставит одни
 перепроверки и не потратит запросы Gemini.
 

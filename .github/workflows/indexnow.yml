@@ -21,10 +21,10 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Wait for the Vercel deploy
@@ -33,8 +33,9 @@ jobs:
       - name: Submit to IndexNow
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://creator-directory-chi.vercel.app' }}
+          ALL: ${{ inputs.all }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$ALL" = "true" ]; then
             python indexnow_submit.py --all
           elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
             python indexnow_submit.py --since ${{ github.event.before }}
