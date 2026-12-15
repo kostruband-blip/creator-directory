@@ -1,5 +1,5 @@
 {
-  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py), about 2 Gemini requests per card. fact_check: the independent fact check (core/quality/factcheck.py), 1 request per card. seo_review: the SEO & editorial review (core/quality/seo.py), fixed rules without Gemini; ai_review=true would add an optional independent editor (max_gemini_calls_per_run requests) - off, because the daily limit is already used. Together at most 10 Gemini requests per daily run (6 + 4 + 0). enabled=false inside a section switches only that stage off. price_max_age_days: a price is fully verified only by a pricing page checked within this many days.",
+  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py), about 2 Gemini requests per card. fact_check: the independent fact check (core/quality/factcheck.py), 1 request per card. seo_review: the SEO & editorial review (core/quality/seo.py), fixed rules without Gemini; ai_review=true would add an optional independent editor (max_gemini_calls_per_run requests) - off, because the daily limit is already used. Together at most 10 Gemini requests per daily run (6 + 4 + 0). enabled=false inside a section switches only that stage off. price_max_age_days: a price is fully verified only by a pricing page checked within this many days. quality_controller: one decision per card from all checks (core/quality/controller.py): APPROVE / APPROVE_WITH_WARNINGS / REVISE / REJECT / HUMAN_REVIEW_REQUIRED / INSUFFICIENT_DATA; weights are the preliminary 30/25/15/15/10/5 of the spec; max_revisions: automatic rewrites after REVISE before a person decides; enforce=false: the decision does not stop publishing (switching it on needs the owner's permission).",
   "enabled": true,
   "mode": "observe",
   "research": {
@@ -40,5 +40,22 @@
     "thin_words": 25,
     "short_words": 60,
     "keep_versions": 2
+  },
+  "quality_controller": {
+    "enabled": true,
+    "enforce": false,
+    "max_items_per_run": 20,
+    "max_revisions": 1,
+    "approve_score": 75,
+    "revise_below": 60,
+    "keep_decisions": 3,
+    "weights": {
+      "facts": 30,
+      "value": 25,
+      "editing": 15,
+      "originality": 15,
+      "technical": 10,
+      "structure": 5
+    }
   }
 }

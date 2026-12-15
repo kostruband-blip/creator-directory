@@ -10,5 +10,7 @@ core.quality.factcheck - Fact Checker: an independent Gemini request (own prompt
                         decide VERIFIED ... NEEDS_HUMAN_REVIEW per statement; result in reviews.fact_check (stage 5).
 core.quality.seo      - SEO & Editorial Reviewer: 9 criteria by fixed rules (value, originality, depth, intent, editing,
                         templates, factual support, the built page, languages); result in reviews.seo (stage 6).
+core.quality.controller - Quality Controller: one decision per card from all checks (APPROVE ... INSUFFICIENT_DATA),
+                        blocking rules, score 0-100, limited revisions; result in quality.controller (stage 7).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """

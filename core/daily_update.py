@@ -30,6 +30,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -345,6 +346,72 @@ def seo_lines(s):
     return lines
 
 
+QC_LABELS = (("APPROVE", "одобрено"), ("APPROVE_WITH_WARNINGS", "одобрено с замечаниями"), ("REVISE", "на доработку"),
+             ("REJECT", "отклонено"), ("HUMAN_REVIEW_REQUIRED", "решает человек"),
+             ("INSUFFICIENT_DATA", "мало данных"))
+
+
+def quality_decision(cat, ids, problems, repo=REPO):
+    """Stage 7: one Quality Controller decision per new (and changed) card, with the publishing checks' problems ->
+    report lines. Observe mode: the decision is stored and reported, publishing is not stopped by it yet."""
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not cfg.get("enabled") or not (cfg.get("quality_controller") or {}).get("enabled", True):
+        return []
+    fd, path = tempfile.mkstemp(suffix=".json")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(list(problems or []), f, ensure_ascii=False)
+    try:
+        code, out = sh([PY, os.path.join("core", "quality", "controller.py"), "run", "--catalog", cat, "--ids",
+                        ",".join(ids), "--pending", "--checks", path], ".", repo, cat)
+    finally:
+        os.remove(path)
+    log(out[-4000:])
+    m = re.search(r"^QC_SUMMARY (.+)$", out, re.M)
+    try:
+        s = json.loads(m.group(1)) if m and not code else None
+    except ValueError:
+        s = None
+    if not s:
+        return ["Контроль качества не сработал (на публикацию не влияет): %s" % failure(out)]
+    return quality_lines(s)
+
+
+def quality_lines(s):
+    if s.get("disabled") or not s.get("items"):
+        return []
+    d = s.get("decisions", {})
+    parts = ["%s — %d" % (label, d[k]) for k, label in QC_LABELS if d.get(k)]
+    lines = ["🧭 Решение контроля качества (%s): %s." % (
+        "действует" if s.get("enforced") else "наблюдение, на публикацию пока не влияет", ", ".join(parts))]
+    held = [it for it in s["items"] if not it.get("may_publish")]
+    if held and not s.get("enforced"):
+        lines[0] += " В рабочем режиме не были бы опубликованы: %d." % len(held)
+    for it in held:
+        if len(lines) > 3:
+            break
+        lines.append("  – %s: %s" % (it.get("name") or it.get("id"), ", ".join(
+            Q_KIND.get(k, k) for k in (it.get("kinds") or [])[:3]) or dict(QC_LABELS).get(it.get("decision"), "")))
+    return lines
+
+
+Q_KIND = {"no_evidence": "нет источников", "research_incomplete": "не подтверждены обязательные факты",
+          "sources_unavailable": "официальные страницы недоступны", "source_conflict": "источники противоречат",
+          "evidence_invalid": "ошибки в записи доказательств", "no_text": "текст ещё не написан",
+          "text_stale": "факты изменились", "enrichment_failed": "текст не получился",
+          "enrichment_review": "замечания к тексту", "fact_check_pending": "факты ещё не проверены",
+          "fact_errors": "ошибки в фактах", "card_field_contradicted": "карточка противоречит источникам",
+          "fact_human": "факты решает человек", "seo_pending": "SEO ещё не проверено",
+          "duplicate": "копия другой карточки", "thin": "почти нет содержания", "page_problem": "ошибка страницы",
+          "seo_text": "редакторские ошибки", "seo_human": "SEO-вопрос к человеку", "card_invalid": "карточка неполная",
+          "excluded_domain": "сайт .ru / .by", "publish_checks": "не прошли проверки публикации",
+          "age_unconfirmed": "возраст не подтверждён", "child_safety": "возраст / безопасность без подтверждения",
+          "low_score": "низкая оценка", "revisions_used_up": "доработки исчерпаны"}
+
+
 def research_lines(s, mode="observe"):
     if s.get("disabled") or not (s.get("items") or s.get("skipped")):
         return []
@@ -398,7 +465,7 @@ def report(cat, added, problems, warnings, dry_run, today, notes=()):
     else:
         lines.append("Новых проверенных карточек сегодня нет (кандидаты не прошли проверку ссылок или Gemini на паузе).")
     if added and not problems:
-        lines += [esc(str(n)[:300]) for n in list(notes)[:12]]
+        lines += [esc(str(n)[:300]) for n in list(notes)[:18]]
     for w in warnings[:3]:
         lines.append("⚠ %s" % esc(str(w)[:300]))
     lines.append("Следующий каталог по кругу — завтра.")
@@ -432,6 +499,7 @@ def run(cat, count, today, dry_run=False, repo=REPO, notes=None):
     lines += factcheck(cat, new_ids, repo)  # the independent check of those texts: stored and reported
     problems = publish_checks(cat, repo)
     lines += seo_review(cat, new_ids, repo)  # after the build: the text and the page, stored and reported
+    lines += quality_decision(cat, new_ids, problems, repo)  # one decision per card (observe: not enforced yet)
     if notes is not None:
         notes.extend(lines)
     if problems or dry_run:

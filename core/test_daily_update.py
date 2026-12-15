@@ -113,6 +113,16 @@ def test_report():
        in sl[0], "seo summary line: %s" % sl)
     ok(len(sl) == 2 and "почти копия" in sl[1] and "закрыта от поиска" in sl[1], "seo reasons in Russian: %s" % sl)
     ok(D.seo_lines({"disabled": True}) == [] and D.seo_lines({"items": []}) == [], "nothing reviewed -> no line")
+    ql = D.quality_lines({"items": [{"id": "a", "name": "A", "decision": "APPROVE", "may_publish": True, "kinds": []},
+                                    {"id": "b", "name": "B", "decision": "REJECT", "may_publish": False,
+                                     "kinds": ["duplicate"]},
+                                    {"id": "c", "name": "C", "decision": "INSUFFICIENT_DATA", "may_publish": False,
+                                     "kinds": ["no_text"]}],
+                          "decisions": {"APPROVE": 1, "REJECT": 1, "INSUFFICIENT_DATA": 1}, "enforced": False})
+    ok("одобрено — 1" in ql[0] and "отклонено — 1" in ql[0] and "мало данных — 1" in ql[0] and "наблюдение" in ql[0]
+       and "не были бы опубликованы: 2" in ql[0], "quality line: %s" % ql)
+    ok(len(ql) == 3 and "копия другой карточки" in ql[1] and "текст ещё не написан" in ql[2], "reasons: %s" % ql)
+    ok(D.quality_lines({"disabled": True}) == [], "switched off -> no line")
     print("OK report: pages, removal hint, failed checks, empty day, research lines")
 
 
