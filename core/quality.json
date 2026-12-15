@@ -1,5 +1,5 @@
 {
-  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py), about 2 Gemini requests per card. fact_check: the independent fact check (core/quality/factcheck.py), 1 request per card. seo_review: the SEO & editorial review (core/quality/seo.py), fixed rules without Gemini; ai_review=true would add an optional independent editor (max_gemini_calls_per_run requests) - off, because the daily limit is already used. Together at most 10 Gemini requests per daily run (6 + 4 + 0). enabled=false inside a section switches only that stage off. price_max_age_days: a price is fully verified only by a pricing page checked within this many days. quality_controller: one decision per card from all checks (core/quality/controller.py): APPROVE / APPROVE_WITH_WARNINGS / REVISE / REJECT / HUMAN_REVIEW_REQUIRED / INSUFFICIENT_DATA; weights are the preliminary 30/25/15/15/10/5 of the spec; max_revisions: automatic rewrites after REVISE before a person decides; enforce=false: the decision does not stop publishing (switching it on needs the owner's permission). human_review: the queue of cards a person must decide (core/quality/review.py): one pull request from branch `branch` with a Markdown packet per card; decisions by the comment /review <catalog> <id> <decision> <comment>, stored in quality/review/decisions/ next to the automatic result; roles.decide / roles.edit: the GitHub roles (author_association) allowed to decide / to change content; a bot can never decide.",
+  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py), about 2 Gemini requests per card. fact_check: the independent fact check (core/quality/factcheck.py), 1 request per card. seo_review: the SEO & editorial review (core/quality/seo.py), fixed rules without Gemini; ai_review=true would add an optional independent editor (max_gemini_calls_per_run requests) - off, because the daily limit is already used. Together at most 10 Gemini requests per daily run (6 + 4 + 0). enabled=false inside a section switches only that stage off. price_max_age_days: a price is fully verified only by a pricing page checked within this many days. quality_controller: one decision per card from all checks (core/quality/controller.py): APPROVE / APPROVE_WITH_WARNINGS / REVISE / REJECT / HUMAN_REVIEW_REQUIRED / INSUFFICIENT_DATA; weights are the preliminary 30/25/15/15/10/5 of the spec; max_revisions: automatic rewrites after REVISE before a person decides; enforce=false: the decision does not stop publishing (switching it on needs the owner's permission). human_review: the queue of cards a person must decide (core/quality/review.py): one pull request from branch `branch` with a Markdown packet per card; decisions by the comment /review <catalog> <id> <decision> <comment>, stored in quality/review/decisions/ next to the automatic result; roles.decide / roles.edit: the GitHub roles (author_association) allowed to decide / to change content; a bot can never decide. monitoring: published cards checked again in the daily run of their catalog (core/quality/monitor.py): records whose facts are due (intervals_days: pricing / features / basics; stable = only when the page changed) are read again by the Research Engine (max_deep_per_run); older cards without a record get an address check every light_interval_days (max_light_per_run); human_after_failures / unpublish_after_failures: how many failed checks in a row lead to a person / an unpublish RECOMMENDATION - nothing is taken down automatically.",
   "enabled": true,
   "mode": "observe",
   "research": {
@@ -72,5 +72,24 @@
         "OWNER"
       ]
     }
+  },
+  "monitoring": {
+    "enabled": true,
+    "max_deep_per_run": 3,
+    "max_light_per_run": 10,
+    "intervals_days": {
+      "pricing": 7,
+      "features": 30,
+      "basics": 90,
+      "stable": null
+    },
+    "light_interval_days": 30,
+    "human_after_failures": 2,
+    "unpublish_after_failures": 3,
+    "time_budget_seconds": 240,
+    "keep_results": 5,
+    "keep_trend": 30,
+    "duplicate_threshold": 0.6,
+    "stale_source_days": 90
   }
 }
