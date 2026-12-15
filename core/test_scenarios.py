@@ -467,6 +467,45 @@ def test_j_translation_error():
     done("J: a translation adds a fact -> found, not accepted, task for the fix")
 
 
+def test_k_research_again_after_the_text():
+    """Pilot (stage 13): research run again on a card that already has a text and a fact check. Before the fix the
+    page's quotes were renumbered, the old fact check pointed at vanished quotes, the record failed the validator
+    and the run silently kept nothing."""
+    root = TS.mini()
+    try:
+        set_cfg(root, OBSERVE)
+        rec = full_chain(root)
+        refs = {r: t for s in rec["sources"] for x in s["snippets"] for r, t in [("%s#%s" % (s["id"], x["id"]), x["text"])]}
+        # 1. the same pages again: nothing breaks, nothing is re-numbered, the decision stands
+        s = RS.run("creators", ["clipper"], root, TR.fetcher(clip_site()), RS.load_config(root)["research"], TODAY)
+        ok(s["items"] and not s["skipped"], "K: the same pages again are saved: %s" % s["skipped"])
+        rec2 = E.get_record("creators", "clipper", root)
+        refs2 = {"%s#%s" % (src["id"], x["id"]): x["text"] for src in rec2["sources"] for x in src["snippets"]}
+        ok(all(refs2.get(r) == t for r, t in refs.items()), "K: every quote keeps its id")
+        ok(rec2["quality"]["controller"]["decision"] == rec["quality"]["controller"]["decision"]
+           and not rec2["enrichment"].get("stale"), "K: nothing to check again")
+        # 2. the pages change wording: quotes the fact check used are gone -> the text is checked again, not lost
+        home = TR.CLIP_HOME.replace("<p>", "<p>Updated December 2026. ", 1)
+        pricing = TR.CLIP_PRICING.replace("<p>", "<p>New look, same plans. ", 1)
+        site = TR.Site({TR.CLIP: (200, home), TR.CLIP + "pricing": (200, pricing)})
+        s = RS.run("creators", ["clipper"], root, TR.fetcher(site), RS.load_config(root)["research"], TODAY)
+        ok(s["items"] and not s["skipped"], "K: a changed page is saved: %s" % s["skipped"])
+        rec3 = E.get_record("creators", "clipper", root)
+        errors, _ = E.validate_record(rec3, today=TODAY)
+        ok(not errors, "K: the record stays valid: %s" % errors)
+        refs3 = {"%s#%s" % (src["id"], x["id"]): x["text"] for src in rec3["sources"] for x in src["snippets"]}
+        ok(all(refs3[r] == t for r, t in refs.items() if r in refs3), "K: an old id never points at another text")
+        ok(E.broken_quotes(rec3), "K: the new wording removed quotes the fact check used")
+        ok(rec3["enrichment"].get("stale") and rec3["status"] == "researched",
+           "K: the fact check's quotes are gone -> the text is checked again: %s" % rec3["status"])
+        ok(not P.publish_ready("creators", ["clipper"], root, today=TODAY)[0]["may_publish"],
+           "K: not ready until it is checked again")
+        ok(json.load(open(os.path.join(root, "tools.json"), encoding="utf-8")), "cards readable")
+    finally:
+        shutil.rmtree(root)
+    done("K: research again after the text -> saved, quotes keep their ids, an outdated check is redone")
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

@@ -279,6 +279,12 @@ def test_inputs_and_report():
                                  "errors": ["fact_check: GeminiError: <quota>"]})
         ok("❗ Ошибка этапа" in t and "&lt;quota&gt;" in t and "не в минус" in t and "перепроверено 2" in t,
            "critical errors are reported, escaped: %s" % t)
+        # a card left out because its save failed is named (pilot, stage 13: it used to be silent)
+        fake["stages"]["research"] = {"status": "ok", "ids": [], "skipped_why": ["robocode: research failed: <x>"]}
+        o = P.outcome(fake, root)
+        ok(o["skipped"] == ["источники — robocode: research failed: <x>"], "skips in the outcome: %s" % o["skipped"])
+        t = P.report_text(fake, dict(o, monitored=0))
+        ok("пропущено (ошибка): источники — robocode: research failed: &lt;x&gt;" in t, "skips reported: %s" % t)
     finally:
         shutil.rmtree(root)
 

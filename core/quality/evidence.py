@@ -614,6 +614,10 @@ def _fact_check_problems(fc, rec, enr, snippets, w, now, errors, warnings):
         errors.append("%s: checks text version %s, but the text is only at version %s" % (fw, fc["enrichment_version"], ev))
     elif fc.get("enrichment_version") != ev or fc.get("fact_base_sha256") != fact_hash(rec) or enr.get("stale"):
         warnings.append("%s: made for an older text or older facts - check again" % fw)
+    # an outdated check may quote a page that has changed since: it is checked again, the record stays valid
+    stale = bool(enr) and (fc.get("enrichment_version") != ev or fc.get("fact_base_sha256") != fact_hash(rec)
+                           or bool(enr.get("stale")))
+    quote_problems = warnings if stale else errors
     crit = fc.get("critical_errors")
     if not isinstance(crit, list):
         errors.append("%s: critical_errors must be a list" % fw)
@@ -640,10 +644,10 @@ def _fact_check_problems(fc, rec, enr, snippets, w, now, errors, warnings):
                 refs = [H(r) for r in st.get("source_refs") or [] if isinstance(r, str)]
                 texts = [str(snippets[r].get("text", "")) for r in refs if r in snippets and isinstance(snippets[r], dict)]
                 if not texts:
-                    errors.append("%s: %s without an existing source quote" % (sw, st["status"]))
+                    quote_problems.append("%s: %s without an existing source quote" % (sw, st["status"]))
                 elif not quote_in(st.get("evidence_quote"), texts):
-                    errors.append("%s: %s, but its evidence_quote is not copied from the cited source"
-                                  % (sw, st["status"]))
+                    quote_problems.append("%s: %s, but its evidence_quote is not copied from the cited source"
+                                          % (sw, st["status"]))
 
 
 def _seo_problems(seo, rec, enr, w, now, errors, warnings):
@@ -801,6 +805,67 @@ def _next_id(prefix, existing):
     return "%s-%03d" % (prefix, n)
 
 
+REF_RE = re.compile(r"^(src-\d{3,})#(s\d+)$")
+
+
+def snippet_refs(rec):
+    """Every "src-001#s3" used anywhere in the record outside the sources and the history (claims, reviews ...)."""
+    out = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+        elif isinstance(x, str) and REF_RE.match(x):
+            out.add(x)
+    walk({k: v for k, v in rec.items() if k not in ("sources", "history")})
+    return out
+
+
+def broken_quotes(rec):
+    """Fact-check statements whose quote is no longer in the cited snippet (the page changed since)."""
+    snippets = {"%s#%s" % (s.get("id"), x.get("id")): str(x.get("text", "")) for s in rec.get("sources") or []
+                if isinstance(s, dict) for x in s.get("snippets") or [] if isinstance(x, dict)}
+    fc = ((rec.get("reviews") or {}).get("fact_check")) or {}
+    n = 0
+    for group in ("statements", "card_description"):
+        for st in fc.get(group) or []:
+            if isinstance(st, dict) and st.get("status") in CHECK_SUPPORTED:
+                texts = [snippets[r] for r in st.get("source_refs") or [] if r in snippets]
+                if not texts or not quote_in(st.get("evidence_quote"), texts):
+                    n += 1
+    return n
+
+
+def _merge_snippets(rec, s, texts, same_page):
+    """New quotes of a page with STABLE ids: a quote keeps its id, a new quote gets a never-used one (so an old
+    reference never points at another text). On the same page the quotes the record still refers to are kept."""
+    sid = s["id"]
+    used = set(snippet_refs(rec))
+    known = {x["text"]: x["id"] for x in s["snippets"]}
+    nums = [int(x["id"][1:]) for x in s["snippets"] if str(x.get("id", ""))[1:].isdigit()] + \
+        [int(REF_RE.match(r).group(2)[1:]) for r in used if REF_RE.match(r).group(1) == sid]
+    n = max(nums or [0])
+    out = []
+    for t in texts:
+        if t in known:
+            out.append({"id": known[t], "text": t})
+        else:
+            n += 1
+            out.append({"id": "s%d" % n, "text": t})
+    if same_page:  # the page did not change: a quote the record still cites is still true
+        have = {x["text"] for x in out}
+        out += [x for x in s["snippets"] if "%s#%s" % (sid, x["id"]) in used and x["text"] not in have]
+    cited = [x for x in out if "%s#%s" % (sid, x["id"]) in used]
+    while len(out) > MAX_SNIPPETS and len(out) > len(cited):  # over the limit: drop uncited quotes from the end
+        drop = next(x for x in reversed(out) if x not in cited)
+        out.remove(drop)
+    return out
+
+
 def add_source(rec, url, type, http_status, final_url=None, title="", language="unknown", primary=False,
                snippets=(), page_text=None, published_at=None, at=None, reason=""):
     """Add a source, or refresh the one with the same address. Returns its id. When the page text changed, the
@@ -815,12 +880,16 @@ def add_source(rec, url, type, http_status, final_url=None, title="", language="
                    "content_sha256": s.get("content_sha256"), "snippets": s["snippets"]}
             s.update({"last_checked_at": at, "http_status": int(http_status), "available": available,
                       "final_url": final_url or s.get("final_url")})
+            texts = [x["text"] for x in sn]
             if digest and digest != s.get("content_sha256"):
+                sn = _merge_snippets(rec, s, texts, same_page=False)
                 s["content_sha256"] = digest
                 s["snippets"] = sn
                 _log(rec, "source_updated", s["id"], old=old, new={"content_sha256": digest, "snippets": sn},
                      reason=reason or "page text changed", at=at)
-            elif sn and sn != s["snippets"]:  # same page, quotes extracted again (e.g. a newer research engine)
+            elif sn and _merge_snippets(rec, s, texts, same_page=True) != s["snippets"]:
+                # same page, quotes extracted again (e.g. a newer research engine)
+                sn = _merge_snippets(rec, s, texts, same_page=True)
                 s["snippets"] = sn
                 _log(rec, "source_updated", s["id"], old={"snippets": old["snippets"]}, new={"snippets": sn},
                      reason=reason or "snippets extracted again", at=at)
