@@ -8,5 +8,7 @@ core.quality.enrich   - Enrichment: EN/RU/UK card sections written by Gemini onl
                         fixed rules (stage 4; stored in the record, not shown on the sites yet).
 core.quality.factcheck - Fact Checker: an independent Gemini request (own prompt, quotes only) proposes, fixed rules
                         decide VERIFIED ... NEEDS_HUMAN_REVIEW per statement; result in reviews.fact_check (stage 5).
+core.quality.seo      - SEO & Editorial Reviewer: 9 criteria by fixed rules (value, originality, depth, intent, editing,
+                        templates, factual support, the built page, languages); result in reviews.seo (stage 6).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """

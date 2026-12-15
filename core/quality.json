@@ -1,5 +1,5 @@
 {
-  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py), about 2 Gemini requests per card. fact_check: the independent fact check (core/quality/factcheck.py), 1 request per card. Together at most 10 Gemini requests per daily run (6 + 4). enabled=false inside a section switches only that stage off. price_max_age_days: a price is fully verified only by a pricing page checked within this many days.",
+  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py), about 2 Gemini requests per card. fact_check: the independent fact check (core/quality/factcheck.py), 1 request per card. seo_review: the SEO & editorial review (core/quality/seo.py), fixed rules without Gemini; ai_review=true would add an optional independent editor (max_gemini_calls_per_run requests) - off, because the daily limit is already used. Together at most 10 Gemini requests per daily run (6 + 4 + 0). enabled=false inside a section switches only that stage off. price_max_age_days: a price is fully verified only by a pricing page checked within this many days.",
   "enabled": true,
   "mode": "observe",
   "research": {
@@ -23,6 +23,22 @@
     "max_gemini_calls_per_run": 4,
     "time_budget_seconds": 300,
     "price_max_age_days": 90,
+    "keep_versions": 2
+  },
+  "seo_review": {
+    "enabled": true,
+    "max_items_per_run": 10,
+    "ai_review": false,
+    "max_gemini_calls_per_run": 0,
+    "time_budget_seconds": 300,
+    "min_score": 6,
+    "near_duplicate": 0.6,
+    "similar": 0.4,
+    "template_share_fail": 0.5,
+    "template_share_warn": 0.25,
+    "template_min_cards": 2,
+    "thin_words": 25,
+    "short_words": 60,
     "keep_versions": 2
   }
 }

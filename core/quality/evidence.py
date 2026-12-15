@@ -72,7 +72,7 @@ SOURCE_TYPES = ["official_website", "official_documentation", "official_pricing"
                 "official_app_store", "official_google_play", "official_youtube_channel", "official_publisher",
                 "independent_review", "other"]
 HISTORY_EVENTS = ["created", "source_added", "source_updated", "claim_added", "claim_changed", "conflict_opened",
-                  "conflict_resolved", "status_changed", "enrichment_saved", "fact_check_saved"]
+                  "conflict_resolved", "status_changed", "enrichment_saved", "fact_check_saved", "seo_review_saved"]
 ENRICHMENT_STATUSES = {"enriched", "enrichment_failed", "enrichment_review"}
 # stage 5 (fact checker, spec 6.2 / 6.4 / 6.7): reviews.fact_check
 CHECK_STATUSES = ["VERIFIED", "PARTIALLY_VERIFIED", "UNVERIFIED", "CONTRADICTED", "OUTDATED", "NOT_APPLICABLE",
@@ -82,6 +82,11 @@ FACT_CHECK_RESULTS = ["fact_check_passed", "fact_check_warning", "fact_check_fai
 CLAIM_TYPES = ["product_fact", "feature_claim", "pricing_claim", "availability_claim", "audience_claim",
                "platform_claim", "educational_claim", "age_claim", "safety_claim", "editorial_interpretation",
                "comparison_claim", "legal_claim"]
+# stage 6 (SEO & editorial reviewer, spec 7.8 / 7.10): reviews.seo
+SEO_CRITERIA = ["information_value", "originality", "content_depth", "search_intent_match", "editorial_quality",
+                "template_similarity", "factual_support", "technical_seo", "language_quality"]
+SEO_RESULTS = ["seo_passed", "seo_warning", "seo_failed", "seo_human_review"]
+SEO_SEVERITIES = {"critical", "human", "warning"}
 RECORD_KEYS = {"schema_version", "item_id", "catalog", "status", "publication", "created_at", "checked_at", "sources",
                "claims", "conflicts", "enrichment", "reviews", "quality", "history"}
 SOURCE_KEYS = {"id", "url", "title", "type", "retrieved_at", "last_checked_at", "http_status", "final_url",
@@ -553,6 +558,9 @@ def validate_record(rec, today=None, path=None, items=None):
     fc = (rec.get("reviews") or {}).get("fact_check") if isinstance(rec.get("reviews"), dict) else None
     if fc is not None:
         _fact_check_problems(fc, rec, enr, snippets, w, now, errors, warnings)
+    seo = (rec.get("reviews") or {}).get("seo") if isinstance(rec.get("reviews"), dict) else None
+    if seo is not None:
+        _seo_problems(seo, rec, enr, w, now, errors, warnings)
 
     # history
     for i, h in enumerate(rec.get("history") if isinstance(rec.get("history"), list) else []):
@@ -622,6 +630,54 @@ def _fact_check_problems(fc, rec, enr, snippets, w, now, errors, warnings):
                 elif not quote_in(st.get("evidence_quote"), texts):
                     errors.append("%s: %s, but its evidence_quote is not copied from the cited source"
                                   % (sw, st["status"]))
+
+
+def _seo_problems(seo, rec, enr, w, now, errors, warnings):
+    sw = "%s seo" % w
+    if not isinstance(seo, dict):
+        errors.append("%s: must be an object" % sw)
+        return
+    if seo.get("status") not in SEO_RESULTS:
+        errors.append("%s: status must be one of %s" % (sw, SEO_RESULTS))
+    for k in ("version", "enrichment_version"):
+        v = seo.get(k)
+        if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+            errors.append("%s: %s must be 1, 2, ..." % (sw, k))
+    _ts_problem(seo.get("reviewed_at"), "reviewed_at", now, errors, sw)
+    ev = enr.get("version") if enr else None
+    if not enr:
+        errors.append("%s: a review without a text (enrichment)" % sw)
+    elif isinstance(seo.get("enrichment_version"), int) and isinstance(ev, int) and seo["enrichment_version"] > ev:
+        errors.append("%s: reviews text version %s, but the text is only at version %s"
+                      % (sw, seo["enrichment_version"], ev))
+    elif seo.get("enrichment_version") != ev or seo.get("fact_base_sha256") != fact_hash(rec) or enr.get("stale"):
+        warnings.append("%s: made for an older text or older facts - review again" % sw)
+    scores = seo.get("scores")
+    if not isinstance(scores, dict) or set(scores) != set(SEO_CRITERIA):
+        errors.append("%s: scores must have exactly the criteria %s" % (sw, SEO_CRITERIA))
+        scores = scores if isinstance(scores, dict) else {}
+    for c, v in scores.items():
+        if not isinstance(v, dict):
+            errors.append("%s %s: not an object" % (sw, H(c)))
+            continue
+        sc = v.get("score")
+        if sc is not None and (not isinstance(sc, (int, float)) or isinstance(sc, bool) or not 0 <= sc <= 10):
+            errors.append("%s %s: score must be 0-10 or null (not checked)" % (sw, H(c)))
+        if not isinstance(v.get("explanation"), str) or not v["explanation"].strip():
+            errors.append("%s %s: a score needs an explanation (spec 7.8)" % (sw, H(c)))
+        for i in v.get("issues") if isinstance(v.get("issues"), list) else [None]:
+            if not isinstance(i, dict) or i.get("severity") not in SEO_SEVERITIES:
+                errors.append("%s %s: issues must be objects with severity %s" % (sw, H(c), sorted(SEO_SEVERITIES)))
+                break
+    crit = seo.get("critical_errors")
+    if not isinstance(crit, list):
+        errors.append("%s: critical_errors must be a list" % sw)
+        crit = []
+    if seo.get("status") in ("seo_passed", "seo_warning", "seo_human_review") and crit:
+        errors.append("%s: %s with critical errors (a critical issue fails, whatever the average)"
+                      % (sw, seo.get("status")))
+    if seo.get("status") == "seo_failed" and not crit:
+        errors.append("%s: failed without a critical error named" % sw)
 
 
 def fact_hash(rec):
