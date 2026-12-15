@@ -100,6 +100,8 @@ jobs:
         run: python core/test_controller.py
       - name: Human Review (docs/human-enrichment/HUMAN_REVIEW.md)
         run: python core/test_review.py
+      - name: Quality Monitoring (docs/human-enrichment/QUALITY_MONITORING.md)
+        run: python core/test_monitor.py
       - name: Ukrainian by default for visitors from Ukraine + TaleNook song collections
         run: python core/test_lang_default.py
       - name: Install jsdom for the app.js browser test (+ Vercel's route compiler for the geo redirects)

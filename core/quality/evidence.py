@@ -73,7 +73,7 @@ SOURCE_TYPES = ["official_website", "official_documentation", "official_pricing"
                 "independent_review", "other"]
 HISTORY_EVENTS = ["created", "source_added", "source_updated", "claim_added", "claim_changed", "conflict_opened",
                   "conflict_resolved", "status_changed", "enrichment_saved", "fact_check_saved", "seo_review_saved",
-                  "quality_decision"]
+                  "quality_decision", "monitoring_check"]
 ENRICHMENT_STATUSES = {"enriched", "enrichment_failed", "enrichment_review"}
 # stage 5 (fact checker, spec 6.2 / 6.4 / 6.7): reviews.fact_check
 CHECK_STATUSES = ["VERIFIED", "PARTIALLY_VERIFIED", "UNVERIFIED", "CONTRADICTED", "OUTDATED", "NOT_APPLICABLE",
@@ -89,6 +89,8 @@ SEO_CRITERIA = ["information_value", "originality", "content_depth", "search_int
 SEO_RESULTS = ["seo_passed", "seo_warning", "seo_failed", "seo_human_review"]
 SEO_SEVERITIES = {"critical", "human", "warning"}
 # stage 7 (quality controller, spec 8.5 / 8.8): quality.controller
+# stage 9 (quality monitoring, spec 10.6): quality.monitoring - never takes a page down by itself
+MONITOR_ACTIONS = ["NO_ACTION", "RECHECK_REQUIRED", "UPDATE_REQUIRED", "HUMAN_REVIEW_REQUIRED", "UNPUBLISH_RECOMMENDED"]
 QC_DECISIONS = ["APPROVE", "APPROVE_WITH_WARNINGS", "REVISE", "REJECT", "HUMAN_REVIEW_REQUIRED", "INSUFFICIENT_DATA"]
 QC_ROUTES = {"reject": "REJECT", "human": "HUMAN_REVIEW_REQUIRED", "insufficient": "INSUFFICIENT_DATA",
              "revise": "REVISE"}
@@ -570,6 +572,9 @@ def validate_record(rec, today=None, path=None, items=None):
     qc = (rec.get("quality") or {}).get("controller") if isinstance(rec.get("quality"), dict) else None
     if qc is not None:
         _controller_problems(qc, rec, w, now, errors)
+    mon = (rec.get("quality") or {}).get("monitoring") if isinstance(rec.get("quality"), dict) else None
+    if mon is not None:
+        _monitoring_problems(mon, w, now, errors)
 
     # history
     for i, h in enumerate(rec.get("history") if isinstance(rec.get("history"), list) else []):
@@ -687,6 +692,26 @@ def _seo_problems(seo, rec, enr, w, now, errors, warnings):
                       % (sw, seo.get("status")))
     if seo.get("status") == "seo_failed" and not crit:
         errors.append("%s: failed without a critical error named" % sw)
+
+
+def _monitoring_problems(mon, w, now, errors):
+    """The monitoring result: a known action, its changes, never an unpublished page (spec 10.6: report only)."""
+    mw = "%s quality.monitoring" % w
+    if not isinstance(mon, dict):
+        errors.append("%s: must be an object" % mw)
+        return
+    if mon.get("action") not in MONITOR_ACTIONS:
+        errors.append("%s: action must be one of %s" % (mw, MONITOR_ACTIONS))
+    _ts_problem(mon.get("checked_at"), "checked_at", now, errors, mw)
+    if not isinstance(mon.get("changes"), list) or any(not isinstance(c, dict) or not c.get("kind")
+                                                        for c in mon.get("changes") or []):
+        errors.append("%s: changes must be a list of {kind, ...}" % mw)
+    elif mon.get("action") != "NO_ACTION" and not mon["changes"]:
+        errors.append("%s: %s without the change that caused it" % (mw, mon.get("action")))
+    if not isinstance(mon.get("failures"), int) or isinstance(mon.get("failures"), bool) or mon["failures"] < 0:
+        errors.append("%s: failures must be a whole number >= 0" % mw)
+    if mon.get("unpublished"):
+        errors.append("%s: monitoring never takes a page down (only recommends it)" % mw)
 
 
 def _controller_problems(qc, rec, w, now, errors):

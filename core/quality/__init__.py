@@ -14,5 +14,7 @@ core.quality.controller - Quality Controller: one decision per card from all che
                         blocking rules, score 0-100, limited revisions; result in quality.controller (stage 7).
 core.quality.review   - Human Review: the queue of cards a person must decide (one pull request, a packet per card),
                         decisions by /review comments in quality/review/decisions/, next to the automatic result (stage 8).
+core.quality.monitor  - Quality Monitoring: published cards checked again in the daily run (due facts re-read by the
+                        Research Engine, older cards: address only, pages), report only - never unpublishes (stage 9).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """

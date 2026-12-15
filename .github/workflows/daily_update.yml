@@ -145,6 +145,29 @@ jobs:
           gh workflow run vercel_deploy.yml --ref main \
             || echo "::warning::Deploy not started, the 2-hour deploy job will publish it."
 
+      - name: Quality monitoring (report only; never takes a page down)
+        # Stage 9 of docs/human-enrichment: a few cards of today's catalog are checked again (no schedule of its
+        # own). Only quality/ files change; they are not deployed (.vercelignore).
+        if: always() && steps.gen.outputs.catalog != '' && steps.pub.outcome != 'failure' && github.event.inputs.dry_run != 'true'
+        continue-on-error: true
+        env:
+          CAT: ${{ steps.gen.outputs.catalog }}
+        run: |
+          # start from the committed state: nothing of an update that was not published is carried along
+          for p in quality/evidence quality/monitor; do
+            git checkout -q -- "$p" 2>/dev/null || true
+            git clean -fdq -- "$p"
+          done
+          python core/quality/monitor.py run --catalog "$CAT" --report "$RUNNER_TEMP/monitor.txt"
+          git add -A quality/evidence quality/monitor
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Quality monitoring: $CAT"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            git pull -q --rebase origin main || { git rebase --abort; break; }
+          done
+          echo "::warning::The monitoring results were not pushed (the next run checks again)."
+
       - name: Refresh the human review queue (one pull request; nothing is decided here)
         if: steps.pub.outputs.pushed == '1'
         continue-on-error: true
@@ -181,6 +204,9 @@ jobs:
           fi
           if [ -s "$RUNNER_TEMP/watch.txt" ]; then
             { echo; cat "$RUNNER_TEMP/watch.txt"; } >> "$F"
+          fi
+          if [ -s "$RUNNER_TEMP/monitor.txt" ]; then
+            { echo; cat "$RUNNER_TEMP/monitor.txt"; } >> "$F"
           fi
           printf '\nПодробности: %s' "$RUN_URL" >> "$F"
           python core/daily_update.py notify --file "$F"
