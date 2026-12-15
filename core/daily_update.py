@@ -65,6 +65,26 @@ CATALOGS = {
                    (".", [PY, "core/test_core.py"])],
     },
 }
+_PIPELINE = []
+
+
+def pipeline():
+    """core/quality/pipeline.py (stage 10): the run mode decides which quality stages run. Loaded by path: it imports
+    only the standard library at the top, so this script stays independent of the package layout."""
+    if not _PIPELINE:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("quality_pipeline", os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "quality", "pipeline.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _PIPELINE.append(mod)
+    return _PIPELINE[0]
+
+
+def stage_on(cfg, stage):
+    return pipeline().stage_on(cfg, stage)
+
+
 # Research Engine (docs/human-enrichment, stage 3): evidence records of the new cards. core/quality.json
 # "enabled": false switches it off; mode "observe" = reported only, publication is decided as before.
 QUALITY = os.path.join("core", "quality.json")
@@ -161,7 +181,7 @@ def research(cat, ids, repo=REPO):
             cfg = json.load(f)
     except (OSError, ValueError):
         return []
-    if not cfg.get("enabled") or not ids:
+    if not stage_on(cfg, "research") or not ids:
         return []
     code, out = sh([PY, os.path.join("core", "quality", "research.py"), "run", "--catalog", cat, "--ids",
                     ",".join(ids)], ".", repo, cat)
@@ -194,7 +214,7 @@ def enrich(cat, ids, repo=REPO):
             cfg = json.load(f)
     except (OSError, ValueError):
         return []
-    if not cfg.get("enabled") or not (cfg.get("enrichment") or {}).get("enabled", True):
+    if not stage_on(cfg, "enrichment"):
         return []
     code, out = sh([PY, os.path.join("core", "quality", "enrich.py"), "run", "--catalog", cat, "--ids", ",".join(ids),
                     "--pending"], ".", repo, cat)
@@ -253,7 +273,7 @@ def factcheck(cat, ids, repo=REPO):
             cfg = json.load(f)
     except (OSError, ValueError):
         return []
-    if not cfg.get("enabled") or not (cfg.get("fact_check") or {}).get("enabled", True):
+    if not stage_on(cfg, "fact_check"):
         return []
     code, out = sh([PY, os.path.join("core", "quality", "factcheck.py"), "run", "--catalog", cat, "--ids",
                     ",".join(ids), "--pending"], ".", repo, cat)
@@ -312,7 +332,7 @@ def seo_review(cat, ids, repo=REPO):
             cfg = json.load(f)
     except (OSError, ValueError):
         return []
-    if not cfg.get("enabled") or not (cfg.get("seo_review") or {}).get("enabled", True):
+    if not stage_on(cfg, "seo_review"):
         return []
     code, out = sh([PY, os.path.join("core", "quality", "seo.py"), "run", "--catalog", cat, "--ids", ",".join(ids),
                     "--pending"], ".", repo, cat)
@@ -359,7 +379,7 @@ def quality_decision(cat, ids, problems, repo=REPO):
             cfg = json.load(f)
     except (OSError, ValueError):
         return []
-    if not cfg.get("enabled") or not (cfg.get("quality_controller") or {}).get("enabled", True):
+    if not stage_on(cfg, "quality_gate"):
         return []
     fd, path = tempfile.mkstemp(suffix=".json")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -380,6 +400,51 @@ def quality_decision(cat, ids, problems, repo=REPO):
     return quality_lines(s)
 
 
+def pipeline_note(repo=REPO):
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not cfg.get("enabled"):
+        return []
+    P = pipeline()
+    mode, warnings = P.mode_of(cfg)
+    if mode == P.DEFAULT_MODE and not warnings:
+        return []
+    lines = ["⚙️ Режим проверки качества: %s." % P.MODE_RU.get(mode, mode)]
+    if warnings:
+        lines.append("  – настройка не принята, включён безопасный пробный режим (сайты не меняются): %s"
+                     % warnings[0][:200])
+    return lines
+
+
+def quality_gate(cat, ids, repo=REPO):
+    """Stage 10, PUBLISH_READY: only when the owner allowed production (pipeline.mode PRODUCTION_APPROVED with
+    every condition, see core/quality/pipeline.py) - a new card that is not publish-ready stops the update
+    (15.12: "не публиковать"; the reasons go to the report). Otherwise [] and nothing is asked."""
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not ids or not pipeline().enforcing(cfg):
+        return []
+    code, out = sh([PY, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quality", "pipeline.py"), "--root",
+                    repo, "ready", "--catalog", cat,
+                    "--ids", ",".join(ids)], ".", repo, cat)
+    m = re.search(r"^READY_SUMMARY (.+)$", out, re.M)
+    try:
+        s = json.loads(m.group(1)) if m and not code else None
+    except ValueError:
+        s = None
+    if not s:  # the gate cannot answer: in production nothing unchecked goes out
+        return ["quality gate did not answer: %s" % failure(out)]
+    return ["quality gate: %s — %s (%s)" % (it.get("name") or it["id"], it.get("decision") or "no decision",
+                                            ", ".join(Q_KIND.get(k, k) for k in (it.get("reasons") or [])[:3]))
+            for it in s.get("items", []) if not it.get("may_publish")]
+
+
 def review_queue(repo=REPO):
     """Stage 8: how many cards wait for a person (the queue pull request is refreshed by the workflow after the
     push) -> report lines. Nothing is decided here."""
@@ -389,7 +454,7 @@ def review_queue(repo=REPO):
     except (OSError, ValueError):
         return []
     hr = cfg.get("human_review") or {}
-    if not cfg.get("enabled") or not hr.get("enabled", True):
+    if not stage_on(cfg, "human_review"):
         return []
     code, out = sh([PY, os.path.join("core", "quality", "review.py"), "queue", "--json"], ".", repo, "creators")
     m = re.search(r"^HR_SUMMARY (.+)$", out, re.M)
@@ -526,12 +591,14 @@ def run(cat, count, today, dry_run=False, repo=REPO, notes=None):
         discard(cat, repo)
         return added, [], warnings
     new_ids = [x["id"] for x in added]
-    lines = research(cat, new_ids, repo)  # observe mode: written + reported, never decides
+    lines = pipeline_note(repo)  # the run mode, only when it is not the default DRY_RUN or a setting is wrong
+    lines += research(cat, new_ids, repo)  # observe mode: written + reported, never decides
     lines += enrich(cat, new_ids, repo)   # texts from the evidence: stored, not shown on the sites yet
     lines += factcheck(cat, new_ids, repo)  # the independent check of those texts: stored and reported
     problems = publish_checks(cat, repo)
     lines += seo_review(cat, new_ids, repo)  # after the build: the text and the page, stored and reported
     lines += quality_decision(cat, new_ids, problems, repo)  # one decision per card (observe: not enforced yet)
+    problems += quality_gate(cat, new_ids, repo)  # only in PRODUCTION_APPROVED (owner's permission): enforced
     if problems or dry_run:
         discard(cat, repo)
     lines += review_queue(repo)  # after a discard: only the cards that stay count
