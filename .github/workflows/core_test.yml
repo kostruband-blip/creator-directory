@@ -36,6 +36,7 @@ on:
       - 'quality/**'
       - '.vercelignore'
       - '.github/workflows/core_test.yml'
+      - '.github/workflows/human_review.yml'
   push:
     branches: [main]
     paths:
@@ -86,6 +87,7 @@ jobs:
         run: |
           python core/test_evidence.py
           python core/quality/evidence.py check
+          python core/quality/review.py check
       - name: Research Engine (official pages -> sources and claims, docs/human-enrichment/RESEARCH_ENGINE.md)
         run: python core/test_research.py
       - name: Enrichment (texts only from the evidence, docs/human-enrichment/ENRICHMENT.md)
@@ -96,6 +98,8 @@ jobs:
         run: python core/test_seo.py
       - name: Quality Controller (docs/human-enrichment/QUALITY_CONTROLLER.md)
         run: python core/test_controller.py
+      - name: Human Review (docs/human-enrichment/HUMAN_REVIEW.md)
+        run: python core/test_review.py
       - name: Ukrainian by default for visitors from Ukraine + TaleNook song collections
         run: python core/test_lang_default.py
       - name: Install jsdom for the app.js browser test (+ Vercel's route compiler for the geo redirects)

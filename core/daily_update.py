@@ -380,6 +380,38 @@ def quality_decision(cat, ids, problems, repo=REPO):
     return quality_lines(s)
 
 
+def review_queue(repo=REPO):
+    """Stage 8: how many cards wait for a person (the queue pull request is refreshed by the workflow after the
+    push) -> report lines. Nothing is decided here."""
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    hr = cfg.get("human_review") or {}
+    if not cfg.get("enabled") or not hr.get("enabled", True):
+        return []
+    code, out = sh([PY, os.path.join("core", "quality", "review.py"), "queue", "--json"], ".", repo, "creators")
+    m = re.search(r"^HR_SUMMARY (.+)$", out, re.M)
+    try:
+        s = json.loads(m.group(1)) if m and not code else None
+    except ValueError:
+        s = None
+    if not s:
+        return ["Очередь ручной проверки не посчиталась: %s" % failure(out)]
+    return review_lines(s, os.environ.get("GITHUB_REPOSITORY") or "kostruband-blip/creator-directory",
+                        hr.get("branch") or "quality/review-queue")
+
+
+def review_lines(s, repo_name, branch):
+    if s.get("disabled") or not (s.get("open") or s.get("deferred")):
+        return []
+    line = "🧑‍⚖️ Ждут решения человека: %d" % s.get("open", 0)
+    if s.get("deferred"):
+        line += " (и отложено: %d)" % s["deferred"]
+    return [line + ". Очередь: https://github.com/%s/pulls?q=is%%3Apr+is%%3Aopen+head%%3A%s" % (repo_name, branch)]
+
+
 def quality_lines(s):
     if s.get("disabled") or not s.get("items"):
         return []
@@ -500,10 +532,11 @@ def run(cat, count, today, dry_run=False, repo=REPO, notes=None):
     problems = publish_checks(cat, repo)
     lines += seo_review(cat, new_ids, repo)  # after the build: the text and the page, stored and reported
     lines += quality_decision(cat, new_ids, problems, repo)  # one decision per card (observe: not enforced yet)
-    if notes is not None:
-        notes.extend(lines)
     if problems or dry_run:
         discard(cat, repo)
+    lines += review_queue(repo)  # after a discard: only the cards that stay count
+    if notes is not None:
+        notes.extend(lines)
     return added, problems, warnings
 
 
