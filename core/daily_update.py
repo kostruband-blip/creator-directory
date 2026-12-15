@@ -175,6 +175,66 @@ def research(cat, ids, repo=REPO):
     return research_lines(s, cfg.get("mode", "observe"))
 
 
+ENRICH_WHY = [("is not in the cited facts", "число не из фактов"), ("promise / superlative", "обещание или «лучший»"),
+              ("cites no fact", "пункт без факта"), ("not a supported fact", "ссылка на неподтверждённый факт"),
+              ("trial is not a free plan", "пробный период выдан за бесплатный план"),
+              ("no free-plan", "«бесплатно» без подтверждения"), ("numbers differ", "перевод меняет числа"),
+              ("names another product", "упомянут другой продукт"), ("age", "возраст без подтверждения"),
+              ("letters", "буквы другого языка"), ("not written in", "перевод не на том языке"),
+              ("length differs", "перевод добавляет или теряет смысл"), ("not a card", "ответ модели — не карточка"),
+              ("no usable answer", "модель не дала ответа")]
+
+
+def enrich(cat, ids, repo=REPO):
+    """Stage 4: texts from the evidence for the new (and still waiting) researched cards -> report lines. Like
+    research(), it never blocks publishing, and nothing of it reaches the sites yet."""
+    try:
+        with open(os.path.join(repo, QUALITY), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not cfg.get("enabled") or not (cfg.get("enrichment") or {}).get("enabled", True):
+        return []
+    code, out = sh([PY, os.path.join("core", "quality", "enrich.py"), "run", "--catalog", cat, "--ids", ",".join(ids),
+                    "--pending"], ".", repo, cat)
+    log(out[-4000:])
+    m = re.search(r"^ENRICH_SUMMARY (.+)$", out, re.M)
+    try:
+        s = json.loads(m.group(1)) if m and not code else None
+    except ValueError:
+        s = None
+    if not s:
+        return ["Тексты по фактам не сработали (на публикацию не влияет): %s" % failure(out)]
+    return enrich_lines(s)
+
+
+def enrich_lines(s):
+    st = s.get("statuses", {})
+    waiting = [x for x in s.get("skipped", []) if "unavailable" in x.get("why", "") or "budget" in x.get("why", "")
+               or "limit" in x.get("why", "")]
+    if s.get("disabled") or not (s.get("items") or waiting):
+        return []
+    head = "✍️ Тексты по фактам (EN/RU/UK, на сайт пока не выводятся): готово %d" % st.get("enriched", 0)
+    if st.get("enrichment_review"):
+        head += ", на проверку человеком — %d" % st["enrichment_review"]
+    if st.get("enrichment_failed"):
+        head += ", не получилось — %d" % st["enrichment_failed"]
+    if waiting:
+        paused = any("unavailable" in x.get("why", "") for x in waiting)
+        head += ", ждут следующего запуска — %d%s" % (len(waiting), " (Gemini на паузе)" if paused else "")
+    lines = [head + "."]
+    for it in s.get("items", []):
+        if it.get("status") == "enriched" or len(lines) > 3:
+            continue
+        why = []
+        for p in it.get("problems", []):
+            ru = next((r for k, r in ENRICH_WHY if k in p), "не прошёл проверку")
+            if ru not in why:
+                why.append(ru)
+        lines.append("  – %s: %s" % (it.get("name") or it.get("id"), ", ".join(why[:3]) or "не прошёл проверку"))
+    return lines
+
+
 def research_lines(s, mode="observe"):
     if s.get("disabled") or not (s.get("items") or s.get("skipped")):
         return []
@@ -228,7 +288,7 @@ def report(cat, added, problems, warnings, dry_run, today, notes=()):
     else:
         lines.append("Новых проверенных карточек сегодня нет (кандидаты не прошли проверку ссылок или Gemini на паузе).")
     if added and not problems:
-        lines += [esc(str(n)[:300]) for n in list(notes)[:6]]
+        lines += [esc(str(n)[:300]) for n in list(notes)[:9]]
     for w in warnings[:3]:
         lines.append("⚠ %s" % esc(str(w)[:300]))
     lines.append("Следующий каталог по кругу — завтра.")
@@ -256,7 +316,9 @@ def run(cat, count, today, dry_run=False, repo=REPO, notes=None):
     if not added:
         discard(cat, repo)
         return added, [], warnings
-    lines = research(cat, [x["id"] for x in added], repo)  # observe mode: written + reported, never decides
+    new_ids = [x["id"] for x in added]
+    lines = research(cat, new_ids, repo)  # observe mode: written + reported, never decides
+    lines += enrich(cat, new_ids, repo)   # texts from the evidence: stored, not shown on the sites yet
     if notes is not None:
         notes.extend(lines)
     problems = publish_checks(cat, repo)

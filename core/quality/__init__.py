@@ -4,5 +4,7 @@ core.quality.evidence - Evidence Store: sources, claims, conflicts and their his
                         (quality/evidence/<catalog>/<item_id>.json): storage + validator (stage 2).
 core.quality.research - Research Engine: official pages -> sources, claims, conflicts and the research status of the
                         new cards (stage 3, observe mode: reported, does not decide publication yet).
+core.quality.enrich   - Enrichment: EN/RU/UK card sections written by Gemini only from the supported claims, checked by
+                        fixed rules (stage 4; stored in the record, not shown on the sites yet).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """

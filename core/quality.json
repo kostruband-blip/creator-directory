@@ -1,5 +1,5 @@
 {
-  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: research results are written to quality/evidence/ and reported, they do not decide publication yet. research: limits of the Research Engine (core/quality/research.py) per daily run.",
+  "_doc": "Human enrichment & quality control (docs/human-enrichment/). enabled=false switches every stage off (kill switch): the daily update then works exactly as before. mode=observe: results are written to quality/evidence/ and reported, they do not decide publication and nothing is shown on the sites yet. research: limits of the Research Engine (core/quality/research.py). enrichment: texts from the evidence (core/quality/enrich.py); enabled=false switches only this stage off; max_gemini_calls_per_run = Gemini requests per daily run (about 2 per card).",
   "enabled": true,
   "mode": "observe",
   "research": {
@@ -9,5 +9,12 @@
     "timeout_seconds": 20,
     "time_budget_seconds": 600,
     "max_bytes": 400000
+  },
+  "enrichment": {
+    "enabled": true,
+    "max_items_per_run": 4,
+    "max_gemini_calls_per_run": 10,
+    "time_budget_seconds": 600,
+    "keep_versions": 2
   }
 }
