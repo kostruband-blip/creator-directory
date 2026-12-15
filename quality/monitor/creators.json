@@ -104,11 +104,122 @@
       "final_url": "https://beacons.ai/",
       "http_status": 403,
       "ok": false
+    },
+    "blotato": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://www.blotato.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "buffer": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://buffer.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "buymeacoffee": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 0,
+          "target": "https://buymeacoffee.com/",
+          "why": "robots.txt is closed to visitors (HTTP 401/403)"
+        }
+      ],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://buymeacoffee.com/",
+      "http_status": 0,
+      "ok": false
+    },
+    "camb-ai": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://www.camb.ai/",
+      "http_status": 200,
+      "ok": true
+    },
+    "canva": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 403,
+          "target": "https://www.canva.com/",
+          "why": "access denied (HTTP 403): not bypassed"
+        }
+      ],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://www.canva.com/",
+      "http_status": 403,
+      "ok": false
+    },
+    "capcut": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://www.capcut.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "captions-app": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://captions.ai/",
+      "http_status": 200,
+      "ok": true
+    },
+    "cartesia": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://www.cartesia.ai/",
+      "http_status": 200,
+      "ok": true
+    },
+    "chatgpt": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://chatgpt.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "claude": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 403,
+          "target": "https://claude.ai/",
+          "why": "access denied (HTTP 403): not bypassed"
+        }
+      ],
+      "checked_at": "2026-12-15T21:40:51Z",
+      "failures": 0,
+      "final_url": "https://claude.ai/",
+      "http_status": 403,
+      "ok": false
     }
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-15T21:17:06Z",
+    "checked_at": "2026-12-15T21:40:51Z",
     "duplicates": [],
     "issues": {},
     "language_gaps": {},
@@ -117,11 +228,11 @@
   "schema_version": 1,
   "trend": [
     {
-      "avg_score": 89.0,
+      "avg_score": 85.7,
       "date": "2026-12-15",
       "duplicates": 0,
       "pages_with_issues": 0,
-      "problem_cards": 2
+      "problem_cards": 5
     }
   ]
 }

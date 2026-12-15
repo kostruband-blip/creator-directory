@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "item_id": "descript",
   "catalog": "creators",
-  "status": "research_incomplete",
+  "status": "enriched",
   "publication": "published",
   "created_at": "2026-12-15T21:08:17Z",
-  "checked_at": "2026-12-15T21:17:06Z",
+  "checked_at": "2026-12-15T21:40:51Z",
   "sources": [
     {
       "id": "src-001",
@@ -13,7 +13,7 @@
       "title": "Descript: AI Video & Audio Text-based Editor — Try Free",
       "type": "official_website",
       "retrieved_at": "2026-12-15T21:08:17Z",
-      "last_checked_at": "2026-12-15T21:08:17Z",
+      "last_checked_at": "2026-12-15T21:37:07Z",
       "http_status": 200,
       "final_url": "https://www.descript.com/",
       "available": true,
@@ -42,7 +42,7 @@
       "title": "Descript Pricing | Plans for Every Creator, Free to Start",
       "type": "official_pricing",
       "retrieved_at": "2026-12-15T21:08:17Z",
-      "last_checked_at": "2026-12-15T21:08:17Z",
+      "last_checked_at": "2026-12-15T21:37:07Z",
       "http_status": 200,
       "final_url": "https://www.descript.com/pricing",
       "available": true,
@@ -67,7 +67,7 @@
       "title": "Video Editing API | Automate Transcription, Clips & Captions | Descript",
       "type": "official_documentation",
       "retrieved_at": "2026-12-15T21:08:17Z",
-      "last_checked_at": "2026-12-15T21:08:17Z",
+      "last_checked_at": "2026-12-15T21:37:07Z",
       "http_status": 200,
       "final_url": "https://www.descript.com/api",
       "available": true,
@@ -92,7 +92,7 @@
       "title": "About Descript | The Team Making Editing as Easy as Typing",
       "type": "official_website",
       "retrieved_at": "2026-12-15T21:08:17Z",
-      "last_checked_at": "2026-12-15T21:08:17Z",
+      "last_checked_at": "2026-12-15T21:37:07Z",
       "http_status": 200,
       "final_url": "https://www.descript.com/about",
       "available": true,
@@ -120,7 +120,7 @@
       "evidence": [
         "src-003#s2"
       ],
-      "checked_at": "2026-12-15T21:08:17Z",
+      "checked_at": "2026-12-15T21:37:07Z",
       "confidence": "medium",
       "notes": "an API is named on the official site"
     },
@@ -135,7 +135,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:08:17Z",
+      "checked_at": "2026-12-15T21:37:07Z",
       "confidence": "high",
       "notes": "the name in the page title / site name"
     },
@@ -143,16 +143,14 @@
       "claim_id": "claim-003",
       "field": "pricing.free_plan",
       "value": false,
-      "status": "verified",
+      "status": "outdated",
       "source_ids": [
         "src-002"
       ],
-      "evidence": [
-        "src-002#s2"
-      ],
-      "checked_at": "2026-12-15T21:08:17Z",
-      "confidence": "high",
-      "notes": "the page says there is no free plan"
+      "evidence": [],
+      "checked_at": "2026-12-15T21:37:07Z",
+      "confidence": "low",
+      "notes": "not found again on 2026-12-15"
     },
     {
       "claim_id": "claim-004",
@@ -171,7 +169,7 @@
         "src-003#s1",
         "src-004#s1"
       ],
-      "checked_at": "2026-12-15T21:08:17Z",
+      "checked_at": "2026-12-15T21:37:07Z",
       "confidence": "medium",
       "notes": "the copyright line of the site"
     },
@@ -186,7 +184,7 @@
       "evidence": [
         "src-001#s2"
       ],
-      "checked_at": "2026-12-15T21:08:17Z",
+      "checked_at": "2026-12-15T21:37:07Z",
       "confidence": "high",
       "notes": "the site's own description of itself (marketing text, not a review)"
     },
@@ -201,18 +199,899 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:08:17Z",
+      "checked_at": "2026-12-15T21:37:07Z",
       "confidence": "high",
       "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "pricing.free_plan",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-15T21:37:07Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "pricing.type",
+      "value": "freemium",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-15T21:37:07Z",
+      "confidence": "medium",
+      "notes": "a free plan is named, paid plans were not found on this page"
     }
   ],
   "conflicts": [],
-  "enrichment": {},
-  "reviews": {},
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-15T21:37:16Z",
+    "profile": "creators",
+    "model_version": "gemini-flash-lite-latest",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "b8aa02e300b7dd57305f4e5abc8f5717afaf4771955ac221ebd61c96ee4133b8",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Descript is an AI video and audio text-based editor that allows users to record, transcribe, edit, and publish in one tool.",
+          "claims": [
+            "claim-002",
+            "claim-005"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Record, transcribe, edit, and publish video and audio content.",
+            "claims": [
+              "claim-004",
+              "claim-005",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Video editing, podcasting, creating clips, transcription, rooms, screen recording, and captions.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Includes Underlord, video editing, podcasting, create clips, transcription, rooms, screen recording, and captions.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "According to the API docs, an API is available with endpoints and examples.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Account deletion and data wiping from servers is available from the subscription page.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "According to the pricing details, there is a free plan that includes what is needed to record, edit, and mix audio and video content, and enterprise plans require contacting sales.",
+          "claims": [
+            "claim-007",
+            "claim-008"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Makes editing video and audio as easy as editing text in one tool.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "limitations": [],
+        "when_to_choose": [],
+        "when_alternative": []
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Descript — это редактор видео и аудио на основе искусственного интеллекта на основе текста, который позволяет пользователям записывать, транскрибировать, редактировать и публиковать в одном инструменте.",
+          "claims": [
+            "claim-002",
+            "claim-005"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Запись, транскрипция, редактирование и публикация видео- и аудиоконтента.",
+            "claims": [
+              "claim-004",
+              "claim-005",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Редактирование видео, подкастинг, создание клипов, транскрипция, комнаты, запись экрана и субтитры.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Включает Underlord, редактирование видео, подкастинг, создание клипов, транскрипцию, комнаты, запись экрана и субтитры.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "Согласно документации API, доступен API с конечными точками и примерами.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Удаление учетной записи и стирание данных с серверов доступны на странице подписки.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Согласно деталям ценообразования, существует бесплатный тарифный план, который включает в себя то, что необходимо для записи, редактирования и сведения аудио- и видеоконтента, а корпоративные тарифные планы требуют обращения в отдел продаж.",
+          "claims": [
+            "claim-007",
+            "claim-008"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Делает редактирование видео и аудио таким же простым, как редактирование текста в одном инструменте.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "limitations": [],
+        "when_to_choose": [],
+        "when_alternative": []
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Descript — це редактор відео та аудіо на основі штучного інтелекту на основі тексту, який дозволяє користувачам записувати, транскрибувати, редагувати та публікувати в одному інструменті.",
+          "claims": [
+            "claim-002",
+            "claim-005"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Запис, транскрипція, редагування та публікація відео- та аудіоконтенту.",
+            "claims": [
+              "claim-004",
+              "claim-005",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Редагування відео, подкастинг, створення кліпів, транскрипція, кімнати, запис екрана та субтитри.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Містить Underlord, редагування відео, подкастинг, створення кліпів, транскрипцію, кімнати, запис екрана та субтитри.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "Згідно з документацією API, доступний API з кінцевими точками та прикладами.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Видалення облікового запису та стирання даних із серверів доступні на сторінці підписки.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Згідно з деталями ціноутворення, існує безплатний тарифний план, який включає все необхідне для запису, редагування та зведення аудіо- та відеоконтенту, а корпоративні плани вимагають звернення до відділу продажів.",
+          "claims": [
+            "claim-007",
+            "claim-008"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Робить редагування відео та аудіо таким же простим, як редагування тексту в одному інструменті.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "limitations": [],
+        "when_to_choose": [],
+        "when_alternative": []
+      }
+    },
+    "alternatives": [],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: audience, platforms, pricing.paid_from, features",
+      "partially verified (hedged in the text): api, pricing.type, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-004",
+      "claim-005",
+      "claim-007",
+      "claim-008"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_passed",
+      "checked_at": "2026-12-15T21:40:19Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-4-hydrogen",
+      "writer_model_version": "gemini-flash-lite-latest",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "b8aa02e300b7dd57305f4e5abc8f5717afaf4771955ac221ebd61c96ee4133b8",
+      "summary": {
+        "verified": 3,
+        "partially_verified": 5,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 8
+      },
+      "critical_errors": [],
+      "warnings": [],
+      "recommendations": [],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "Descript is an AI video and audio text-based editor that allows users to record, transcribe, edit, and publish in one tool.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-005",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-005"
+          ],
+          "values": [
+            "Descript",
+            "https://www.descript.com/",
+            "Descript is the AI video and audio editor that makes editing as easy as editing text. Record, transcribe, edit, and publish in one tool. Try it free."
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.descript.com/"
+          ],
+          "evidence_quote": "Record, transcribe, edit, and publish in one tool.",
+          "checker_verdict": "supported",
+          "explanation": "Both quotes describe Descript as an AI video and audio text-based editor to record, transcribe, edit, and publish in one tool.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Record, transcribe, edit, and publish video and audio content.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-004",
+            "claim-005",
+            "claim-007"
+          ],
+          "values": [
+            "Descript is the AI video and audio editor that makes editing as easy as editing text. Record, transcribe, edit, and publish in one tool. Try it free."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.descript.com/"
+          ],
+          "evidence_quote": "Record, transcribe, edit, and publish in one tool.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly states users can record, transcribe, edit, and publish video and audio content.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.2",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Video editing, podcasting, creating clips, transcription, rooms, screen recording, and captions.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "Descript"
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://www.descript.com/"
+          ],
+          "evidence_quote": "Video Editing Podcasting Create Clips Transcription Rooms Screen Recording Captions",
+          "checker_verdict": "supported",
+          "explanation": "All seven listed capabilities appear verbatim in the features list.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "Includes Underlord, video editing, podcasting, create clips, transcription, rooms, screen recording, and captions.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "Descript"
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://www.descript.com/"
+          ],
+          "evidence_quote": "Underlord Video Editing Podcasting Create Clips Transcription Rooms Screen Recording Captions",
+          "checker_verdict": "supported",
+          "explanation": "All listed features, including Underlord, appear in the website features list.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the API docs, an API is available with endpoints and examples.",
+          "type": "availability_claim",
+          "types": [
+            "availability_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001",
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true,
+            "Descript"
+          ],
+          "source_refs": [
+            "src-003#s2",
+            "src-003#s1"
+          ],
+          "source_urls": [
+            "https://www.descript.com/api"
+          ],
+          "evidence_quote": "Need auth, endpoints, and examples? The API docs have all of it.",
+          "checker_verdict": "supported",
+          "explanation": "The official API documentation page states that the API docs provide endpoints and examples.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.3",
+          "section": "features",
+          "lang": "en",
+          "text": "Account deletion and data wiping from servers is available from the subscription page.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "Descript"
+          ],
+          "source_refs": [
+            "src-002#s1"
+          ],
+          "source_urls": [
+            "https://www.descript.com/pricing"
+          ],
+          "evidence_quote": "You can also delete your account and permanently wipe your data from our servers.",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quote confirms account deletion and permanent data wiping, but does not state they are available from the subscription page.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "According to the pricing details, there is a free plan that includes what is needed to record, edit, and mix audio and video content, and enterprise plans require contacting sales.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007",
+            "claim-008"
+          ],
+          "writer_claims": [
+            "claim-007",
+            "claim-008"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://www.descript.com/pricing"
+          ],
+          "evidence_quote": "Descript's Free plan includes everything you need to record, edit and mix audio and video content.",
+          "checker_verdict": "partially_supported",
+          "explanation": "The pricing quote confirms the Free plan details, but only invites users to contact sales to learn more rather than stating Enterprise plans require it.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Makes editing video and audio as easy as editing text in one tool.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "Descript is the AI video and audio editor that makes editing as easy as editing text. Record, transcribe, edit, and publish in one tool. Try it free."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.descript.com/"
+          ],
+          "evidence_quote": "makes editing as easy as editing text. Record, transcribe, edit, and publish in one tool.",
+          "checker_verdict": "supported",
+          "explanation": "The quote states Descript is a video and audio editor that makes editing as easy as editing text in one tool.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "freemium",
+          "evidence_values": [
+            "freemium"
+          ],
+          "claim_ids": [
+            "claim-008"
+          ],
+          "status": "PARTIALLY_VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Edit video by editing the transcript: delete words to cut footage, remove filler words and create clips for social media.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-004",
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Descript",
+            "https://www.descript.com/",
+            "Descript"
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://www.descript.com/"
+          ],
+          "evidence_quote": "Video Editing Podcasting Create Clips Transcription",
+          "checker_verdict": "partially_supported",
+          "explanation": "Text-based video editing and clip creation are supported, but deleting words to cut footage, removing filler words, and targeting social media are not in the quotes.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "Perfect for talking-head YouTubers and podcasters who find timeline editing slow.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "No quote mentions talking-head YouTubers, podcasters finding timeline editing slow, or the product being perfect for them.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 1,
+        "unverified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_passed",
+      "reviewed_at": "2026-12-15T21:40:51Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "b8aa02e300b7dd57305f4e5abc8f5717afaf4771955ac221ebd61c96ee4133b8",
+      "fact_check_version": 1,
+      "review_key": "1:b8aa02e300b7dd57:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.2,
+          "explanation": "closest card: Buffer, 7% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 8 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 7.8,
+          "explanation": "123 words, 5 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 6.7,
+          "explanation": "answers 4 of 6 questions of a visitor (not: alternatives, for whom)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 6.9,
+          "explanation": "fact_check_passed: 3 of 8 statements verified, 5 partially",
+          "issues": []
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 8.1,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more"
+      ],
+      "similar_cards": [
+        {
+          "id": "buffer",
+          "name": "Buffer",
+          "similarity": 0.077,
+          "compared_with": "published description"
+        },
+        {
+          "id": "copy-ai",
+          "name": "Copy.ai",
+          "similarity": 0.069,
+          "compared_with": "published description"
+        },
+        {
+          "id": "pika",
+          "name": "Pika",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        },
+        {
+          "id": "sprout-social",
+          "name": "Sprout Social",
+          "similarity": 0.037,
+          "compared_with": "published description"
+        },
+        {
+          "id": "pixelied",
+          "name": "Pixelied",
+          "similarity": 0.032,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/descript/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/descript/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/descript/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
   "quality": {
     "research": {
       "engine": "research-1",
-      "at": "2026-12-15T21:08:17Z",
+      "at": "2026-12-15T21:37:07Z",
       "pages": [
         {
           "url": "https://www.descript.com/",
@@ -245,38 +1124,38 @@
       ],
       "blocked": [],
       "mismatches": [],
-      "unconfirmed": [
-        "pricing.type"
-      ],
+      "unconfirmed": [],
       "claims": [
         "claim-001",
         "claim-002",
         "claim-003",
         "claim-004",
         "claim-005",
-        "claim-006"
+        "claim-006",
+        "claim-007",
+        "claim-008"
       ]
     },
     "controller": {
       "item_id": "descript",
       "catalog": "creators",
       "pipeline_version": "quality-1",
-      "checked_at": "2026-12-15T21:17:06Z",
+      "checked_at": "2026-12-15T21:40:51Z",
       "mode": "observe",
       "enforced": false,
-      "decision": "INSUFFICIENT_DATA",
-      "may_publish": false,
-      "decision_key": "research_incomplete:None:None:None:None:afd83cc2f265:57f041e7e5ea:0",
-      "enrichment_version": null,
+      "decision": "APPROVE",
+      "may_publish": true,
+      "decision_key": "enriched:1:enriched:1:1:b8aa02e300b7:57f041e7e5ea:0",
+      "enrichment_version": 1,
       "score": {
-        "total": null,
+        "total": 79,
         "parts": {
-          "facts": null,
-          "value": null,
-          "editing": null,
-          "originality": null,
-          "technical": null,
-          "structure": null
+          "facts": 69,
+          "value": 64,
+          "editing": 100,
+          "originality": 92,
+          "technical": 100,
+          "structure": 78
         },
         "weights": {
           "facts": 30,
@@ -286,53 +1165,42 @@
           "technical": 10,
           "structure": 5
         },
-        "complete": false
+        "complete": true
       },
-      "blocking": [
-        {
-          "group": "A",
-          "kind": "research_incomplete",
-          "route": "insufficient",
-          "severity": "blocking",
-          "text": "required facts not confirmed: pricing.type",
-          "action": "research again: required facts are not confirmed"
-        }
-      ],
+      "blocking": [],
       "warnings": [],
       "questions": [],
-      "actions": [
-        "research again: required facts are not confirmed"
-      ],
+      "actions": [],
       "components": {
         "research": {
-          "status": "research_incomplete",
+          "status": "enriched",
           "engine": "research-1",
-          "at": "2026-12-15T21:08:17Z",
+          "at": "2026-12-15T21:37:07Z",
           "sources": 4,
-          "claims": 6,
+          "claims": 8,
           "open_conflicts": 0
         },
         "enrichment": {
-          "status": null,
-          "version": null,
+          "status": "enriched",
+          "version": 1,
           "stale": false,
-          "model_version": null,
-          "prompt_version": null
+          "model_version": "gemini-flash-lite-latest",
+          "prompt_version": "enrich-1"
         },
         "fact_check": {
-          "status": null,
-          "version": null,
-          "enrichment_version": null,
-          "model_version": null,
-          "prompt_version": null,
-          "current": false
+          "status": "fact_check_passed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-4-hydrogen",
+          "prompt_version": "factcheck-1",
+          "current": true
         },
         "seo": {
-          "status": null,
-          "version": null,
-          "enrichment_version": null,
-          "reviewer_version": null,
-          "current": false
+          "status": "seo_passed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
         }
       },
       "links": {
@@ -346,7 +1214,33 @@
       },
       "technical_checks": "not run (only in the daily update)",
       "revision": {},
-      "previous": []
+      "previous": [
+        {
+          "decision": "INSUFFICIENT_DATA",
+          "checked_at": "2026-12-15T21:17:06Z",
+          "score": {
+            "total": null,
+            "parts": {
+              "facts": null,
+              "value": null,
+              "editing": null,
+              "originality": null,
+              "technical": null,
+              "structure": null
+            },
+            "weights": {
+              "facts": 30,
+              "value": 25,
+              "editing": 15,
+              "originality": 15,
+              "technical": 10,
+              "structure": 5
+            },
+            "complete": false
+          },
+          "enrichment_version": null
+        }
+      ]
     }
   },
   "history": [
@@ -478,6 +1372,111 @@
         "score": null
       },
       "reason": "Quality Controller (quality-1): research_incomplete"
+    },
+    {
+      "at": "2026-12-15T21:37:07Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "pricing.free_plan",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:37:07Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "pricing.type",
+        "value": "freemium",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:37:07Z",
+      "event": "claim_changed",
+      "target": "claim-003",
+      "old": {
+        "value": false,
+        "status": "verified",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "new": {
+        "value": false,
+        "status": "outdated",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:37:07Z",
+      "event": "status_changed",
+      "target": "descript",
+      "old": "research_incomplete",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-15T21:37:16Z",
+      "event": "enrichment_saved",
+      "target": "descript",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-flash-lite-latest",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-15T21:37:16Z",
+      "event": "status_changed",
+      "target": "descript",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-15T21:40:19Z",
+      "event": "fact_check_saved",
+      "target": "descript",
+      "new": {
+        "version": 1,
+        "status": "fact_check_passed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-4-hydrogen",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-15T21:40:51Z",
+      "event": "seo_review_saved",
+      "target": "descript",
+      "new": {
+        "version": 1,
+        "status": "seo_passed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-15T21:40:51Z",
+      "event": "quality_decision",
+      "target": "descript",
+      "old": {
+        "decision": "INSUFFICIENT_DATA"
+      },
+      "new": {
+        "decision": "APPROVE",
+        "score": 79
+      },
+      "reason": "Quality Controller (quality-1): nothing blocks"
     }
   ]
 }
