@@ -542,7 +542,8 @@ def main(argv=None):
     if a.cmd == "show":
         return show(a.catalog, a.item_id, a.root)
     on, cfg, rcfg = load_config(a.root)
-    if not on or not cfg.get("enabled", True):
+    from core.quality import pipeline as P
+    if not on or not cfg.get("enabled", True) or not P.stage_on(P.load(a.root), "monitoring"):
         print("quality monitoring: switched off in core/quality.json")
         print("MONITOR_SUMMARY " + json.dumps({"catalog": a.catalog, "disabled": True}))
         return 0

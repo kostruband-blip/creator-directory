@@ -16,5 +16,8 @@ core.quality.review   - Human Review: the queue of cards a person must decide (o
                         decisions by /review comments in quality/review/decisions/, next to the automatic result (stage 8).
 core.quality.monitor  - Quality Monitoring: published cards checked again in the daily run (due facts re-read by the
                         Research Engine, older cards: address only, pages), report only - never unpublishes (stage 9).
+core.quality.pipeline - the chain as one: run modes (AUDIT_ONLY ... PRODUCTION_APPROVED, default DRY_RUN), which stage
+                        runs, PUBLISH_READY (automatic + human decision), manual runs; production only with the
+                        owner's permission (stage 10).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """
