@@ -228,10 +228,11 @@ def write_prompt(card_name, catalog, profile, facts, candidates, unconfirmed, pr
                 ", ".join(unconfirmed) or "nothing", json.dumps(candidates, ensure_ascii=False),
                 json.dumps(shape, ensure_ascii=False)))
     if revision:
-        text += ("\n\nAn independent quality check of the current version of this card asked for corrections:\n- %s\n"
+        text += ("\n\n%s of the current version of this card asked for corrections:\n- %s\n"
                  "Current version:\n%s\nWrite a new version that fixes every remark using ONLY the facts above "
                  "(remove an item rather than keep an unsupported or template statement; never reword only to look "
-                 "different)." % ("\n- ".join(str(x)[:300] for x in revision["problems"][:15]),
+                 "different)." % ("A human reviewer" if revision.get("by") == "human" else "An independent quality check",
+                                  "\n- ".join(str(x)[:300] for x in revision["problems"][:15]),
                                   json.dumps(revision.get("current"), ensure_ascii=False)[:6000]))
     if problems:
         text += ("\n\nYour previous answer was rejected by the checks:\n- %s\nPrevious answer:\n%s\nFix every problem "
@@ -463,12 +464,19 @@ def revision_request(rec):
     return None
 
 
-def enrich_card(rec, card, catalog, g, all_cards, budget, at=None, refresh=False, keep=2):
-    """-> (outcome, detail). outcome: enriched / enrichment_review / enrichment_failed / skipped."""
+def human_request(rec, catalog, root=REPO):
+    """A person's REQUEST_REVISION of the current text (stage 8, quality/review/decisions), or None."""
+    from core.quality import review as R  # late: review needs nothing of enrich, enrich only this
+    return R.human_request(rec, catalog, root)
+
+
+def enrich_card(rec, card, catalog, g, all_cards, budget, at=None, refresh=False, keep=2, human=None):
+    """-> (outcome, detail). outcome: enriched / enrichment_review / enrichment_failed / skipped.
+    `human`: a person's open REQUEST_REVISION (human_request) - handled like the controller's request."""
     at = at or E.now_ts()
     fh = E.fact_hash(rec)
     old = rec.get("enrichment") or {}
-    rev = revision_request(rec)
+    rev = revision_request(rec) or human
     if not refresh and not rev and old.get("fact_base_sha256") == fh and old.get("status") in E.ENRICHMENT_STATUSES \
             and not old.get("stale"):
         return "skipped", "already written from the same facts (use --refresh for a new version)"
@@ -527,7 +535,7 @@ def enrich_card(rec, card, catalog, g, all_cards, budget, at=None, refresh=False
 
 def answered(rec, rev):
     """The new version answers the controller's request: it is closed (the attempt stays counted)."""
-    if rev:
+    if rev and rev.get("by") != "human":  # a person's request is answered by the new version itself
         r = rec["quality"]["controller"]["revision"]
         r["requested"] = False
         r["answered_version"] = rec["enrichment"]["version"]
@@ -590,7 +598,8 @@ def pending(catalog, root=REPO):
                 continue
             enr = rec.get("enrichment") or {}
             if rec.get("status") == "researched" and (not enr.get("status") or enr.get("stale")) or \
-                    revision_request(rec):
+                    revision_request(rec) or (rec.get("status") in E.ENRICHMENT_STATUSES and
+                                              human_request(rec, catalog, root)):
                 out.append(rec.get("item_id"))
     return out
 
@@ -609,7 +618,8 @@ def run(catalog, ids, root=REPO, g=None, cfg=None, today=None, refresh=False, ma
         if not card or not rec:
             summary["skipped"].append({"id": iid, "why": "no card" if not card else "no evidence record"})
             continue
-        if rec["status"] != "researched" and not ((refresh or revision_request(rec)) and
+        human = human_request(rec, catalog, root) if rec["status"] in E.ENRICHMENT_STATUSES else None
+        if rec["status"] != "researched" and not ((refresh or revision_request(rec) or human) and
                                                   rec["status"] in E.ENRICHMENT_STATUSES):
             summary["skipped"].append({"id": iid, "why": "status %s - only researched cards get a text"
                                        % rec["status"]})
@@ -629,7 +639,7 @@ def run(catalog, ids, root=REPO, g=None, cfg=None, today=None, refresh=False, ma
             at = today + "T12:00:00Z"
         try:
             outcome, detail = enrich_card(rec, card, catalog, g, all_cards, budget, at, refresh,
-                                          int(cfg.get("keep_versions", 2)))
+                                          int(cfg.get("keep_versions", 2)), human)
             if outcome != "skipped":
                 E.save_record(rec, root, today=today)
         except Exception as e:  # noqa: BLE001

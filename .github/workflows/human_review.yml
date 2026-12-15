@@ -1,0 +1,115 @@
+name: Human review queue
+
+# Stage 8 of docs/human-enrichment (spec 9): the cards a person must decide, as ONE pull request from the branch
+# quality/review-queue with a Markdown packet per card (quality/review/). No schedule of its own: the daily update
+# starts it after it pushed, or start it by hand. A decision is a comment in that pull request:
+#   /review <catalog> <id> <approve|approve_with_edits|request_revision|reject|need_more_evidence|defer> <comment>
+# Only the roles in core/quality.json (human_review.roles) may decide; bots never. Decisions take effect when the
+# pull request is merged. Cards and pages never change here.
+
+on:
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: human-review-queue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh the queue pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BR=$(python -c "import json;print((json.load(open('core/quality.json')).get('human_review') or {}).get('branch') or 'quality/review-queue')")
+          if git ls-remote --exit-code --heads origin "$BR" > /dev/null; then
+            git fetch -q origin "$BR"
+            git checkout -q -B "$BR" "origin/$BR"
+            git merge -q --no-edit origin/main || { git merge --abort; echo "::error::$BR does not merge with main: merge or close the queue PR by hand"; exit 1; }
+          else
+            git checkout -q -b "$BR"
+          fi
+          python core/quality/review.py queue --write --json --body "$RUNNER_TEMP/body.md" | tee "$RUNNER_TEMP/out.txt"
+          python core/quality/review.py check
+          python core/quality/evidence.py check
+          OPEN=$(python -c "import json,re,sys;t=open(sys.argv[1]).read();m=re.search(r'^HR_SUMMARY (.+)$',t,re.M);s=json.loads(m.group(1)) if m else {};print(s.get('open',0)+s.get('deferred',0))" "$RUNNER_TEMP/out.txt")
+          PR=$(gh pr list --head "$BR" --state open --json number -q '.[0].number')
+          if [ -z "$PR" ] && [ "$OPEN" = "0" ]; then
+            echo "Nobody waits for a person and no queue PR is open: nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git add -A quality/review
+          if ! git diff --cached --quiet; then
+            git commit -qm "Human review queue: $OPEN card(s)" -m "$RUN_URL"
+          fi
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$BR" 2>/dev/null)" ]; then
+            git push -q origin "HEAD:refs/heads/$BR"
+          fi
+          if [ -n "$PR" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/pulls/$PR" -F "body=@$RUNNER_TEMP/body.md" > /dev/null \
+              || echo "::warning::Could not update the description of PR #$PR"
+          elif [ "$OPEN" != "0" ]; then
+            gh pr create --base main --head "$BR" --title "Human review: $OPEN card(s) wait for a decision" --body-file "$RUNNER_TEMP/body.md" \
+              || echo "::warning::Could not open the queue pull request (Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull requests). Branch $BR is pushed: open the PR by hand."
+          fi
+          echo "Cards waiting for a person: $OPEN" >> "$GITHUB_STEP_SUMMARY"
+
+  decide:
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/review') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Record the decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.issue.number }}
+          COMMENT: ${{ github.event.comment.body }}
+          LOGIN: ${{ github.event.comment.user.login }}
+          ASSOC: ${{ github.event.comment.author_association }}
+          SOURCE: ${{ github.event.comment.html_url }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BR=$(python -c "import json;print((json.load(open('core/quality.json')).get('human_review') or {}).get('branch') or 'quality/review-queue')")
+          HEAD=$(gh pr view "$PR" --json headRefName -q .headRefName)
+          if [ "$HEAD" != "$BR" ]; then
+            echo "Not the review queue pull request ($HEAD): nothing to do."
+            exit 0
+          fi
+          git fetch -q origin "$BR"
+          git checkout -q -B "$BR" "origin/$BR"
+          python core/quality/review.py comment --body-env COMMENT --reviewer "$LOGIN" --association "$ASSOC" \
+            --source "$SOURCE" --out "$RUNNER_TEMP/result.md"
+          python core/quality/review.py check
+          git add -A quality/review
+          if ! git diff --cached --quiet; then
+            git commit -qm "Human review: decision by $LOGIN" -m "$SOURCE"
+            git push -q origin "HEAD:refs/heads/$BR"
+            printf '\n\nЗаписано в ветку очереди. Решения вступят в силу после слияния этого PR.\n' >> "$RUNNER_TEMP/result.md"
+          fi
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/result.md"

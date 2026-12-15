@@ -12,5 +12,7 @@ core.quality.seo      - SEO & Editorial Reviewer: 9 criteria by fixed rules (val
                         templates, factual support, the built page, languages); result in reviews.seo (stage 6).
 core.quality.controller - Quality Controller: one decision per card from all checks (APPROVE ... INSUFFICIENT_DATA),
                         blocking rules, score 0-100, limited revisions; result in quality.controller (stage 7).
+core.quality.review   - Human Review: the queue of cards a person must decide (one pull request, a packet per card),
+                        decisions by /review comments in quality/review/decisions/, next to the automatic result (stage 8).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """
