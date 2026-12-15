@@ -19,5 +19,7 @@ core.quality.monitor  - Quality Monitoring: published cards checked again in the
 core.quality.pipeline - the chain as one: run modes (AUDIT_ONLY ... PRODUCTION_APPROVED, default DRY_RUN), which stage
                         runs, PUBLISH_READY (automatic + human decision), manual runs; production only with the
                         owner's permission (stage 10).
+core.quality.pilot    - pilot report: for a sample of real cards the old text against the new one, evidence, checks,
+                        decision and the sample figures; read only (stage 13).
 core/quality.json     - settings and the kill switch ("enabled": false).
 """

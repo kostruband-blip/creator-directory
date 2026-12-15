@@ -216,6 +216,61 @@ def test_age_never_from_name():
     print("OK age: never read from the product name; unconfirmed age -> research_incomplete")
 
 
+def test_weak_hints_are_not_errors():
+    """Pilot (stage 13): Epic's home page has no store link in its HTML (it has apps) and WonderPath's markup says
+    lang="ru" (it has a language switcher). Such hints never make the card "wrong"."""
+    url = "https://storyapp.example.com/"
+    home = page("StoryApp", "<p>StoryApp - bedtime stories for children.</p>", lang="ru")
+    site = Site({url: (200, home)})
+    rec = E.new_record("tales", "storyapp", at=AT)
+    card = {"id": "storyapp", "name": "StoryApp", "url": url, "type": "app", "ages": ["3-5"], "langs": ["en", "uk", "ru"],
+            "platforms": ["web", "ios", "android"], "pricing": "free"}
+    info = R.research_card(rec, card, "tales", fetcher(site), at=AT)
+    valid(rec)
+    ok(one(rec, "type")["value"] == "website" and one(rec, "type")["status"] == "partially_verified",
+       "no store link seen -> website, only partially: %s" % claims(rec, "type"))
+    ok(info["mismatches"] == [], "weak hints are not card errors: %s" % info["mismatches"])
+    weak = R.mismatches(rec, card, "tales", include_weak=True)
+    ok({m["field"] for m in weak} == {"langs", "type"} and all(m["weak"] for m in weak), "kept as hints: %s" % weak)
+    from core.quality import factcheck as FC
+    idx = {"supported": {}}
+    for c in rec["claims"]:
+        if c["status"] in E.SUPPORTED:
+            idx["supported"].setdefault(c["field"], []).append(c)
+    rows = {r["field"]: r for r in FC.card_field_checks(rec, card, "tales", idx)}
+    ok(rows["type"]["status"] == rows["langs"]["status"] == "UNVERIFIED" and not rows["type"]["critical"],
+       "the Fact Checker says 'not confirmed', not 'contradicted': %s" % rows)
+    # a store page (verified) still shows a real error
+    card2 = dict(card, type="website")
+    rec2 = E.new_record("tales", "storyapp", at=AT)
+    store = "https://apps.apple.com/us/app/storyapp/id123456789"
+    site2 = Site({store: (200, page("StoryApp on the App Store", "<p>StoryApp. Bedtime stories.</p>"))})
+    R.research_card(rec2, dict(card2, url=store), "tales", fetcher(site2), at=AT)
+    ok(any(m["field"] == "type" and not m.get("weak") for m in R.mismatches(rec2, dict(card2, url=store), "tales")),
+       "a verified store address still contradicts type=website: %s" % claims(rec2, "type"))
+    print("OK weak hints (markup language, no store link in HTML) are 'not confirmed', never 'the card is wrong'")
+
+
+def test_age_span_quotes_both_ranges():
+    """Pilot (stage 13): two age ranges far apart on one page - the shown span carries both quotes."""
+    url = "https://robo.example.com/"
+    filler = " ".join(["Robotics, coding and game design in small groups with a mentor."] * 8)
+    home = page("RoboSchool", "<p>Robotics school for kids aged 8 to 16 in Kyiv.</p><p>%s</p>"
+                "<p>Online courses for children aged 6-16.</p>" % filler)
+    site = Site({url: (200, home)})
+    rec = E.new_record("classes", "roboschool", at=AT)
+    card = {"id": "roboschool", "name": "RoboSchool", "url": url, "subject": "coding", "learning_lang": "english"}
+    R.research_card(rec, card, "classes", fetcher(site), at=AT)
+    valid(rec)
+    quotes_ok(rec)
+    c = one(rec, "ages")
+    texts = [sn["text"] for s in rec["sources"] for sn in s["snippets"] for e in c["evidence"]
+             if e == "%s#%s" % (s["id"], sn["id"])]
+    ok(c["value"] == "6-16" and len(c["evidence"]) == 2 and any("8 to 16" in t for t in texts)
+       and any("6-16" in t for t in texts), "the span 6-16 is quoted with both sentences: %s %s" % (c, texts))
+    print("OK an age span is quoted with its lowest and highest range")
+
+
 def test_classes():
     url = "https://kodeschool.example.com/"
     home = page("KodeSchool", "<p>Онлайн-школа програмування для дітей від 6 до 12 років. Уроки проходять "
@@ -248,7 +303,10 @@ def test_no_free_plan():
     for body, free in (("<p>Pro $20/month. Start a 14-day free trial. No free plan.</p>", False),
                        ("<p>Pricing - no credit card needed. Free plan: 3 videos. Pro $9/month.</p>", True),
                        ("<p>Free plan is no longer available. Pro $9/month.</p>", False),
-                       ("<p>Немає безкоштовного тарифу. Pro $9/month.</p>", False)):
+                       ("<p>Немає безкоштовного тарифу. Pro $9/month.</p>", False),
+                       # the pilot (stage 13) found this on a real pricing page: the "No" answers another question
+                       ("<p>Pro $24/month. Do I need to enter a credit card to try PaidCut? No, PaidCut's Free plan "
+                        "includes everything you need.</p>", True)):
         site = Site({url: (200, page("PaidCut", "<p>PaidCut edits podcasts.</p><a href='/pricing'>Pricing</a>")),
                      url + "pricing": (200, page("Pricing - PaidCut", body))})
         rec = E.new_record("creators", "paidcut", at=AT)
@@ -448,6 +506,8 @@ if __name__ == "__main__":
     test_creators()
     test_tales_conflict_and_child_rules()
     test_age_never_from_name()
+    test_weak_hints_are_not_errors()
+    test_age_span_quotes_both_ranges()
     test_classes()
     test_no_free_plan()
     test_never_forced()
