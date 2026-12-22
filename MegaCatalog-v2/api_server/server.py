@@ -12,6 +12,7 @@ Boundaries (see deployment note):
   so published cards are always fresh — no disk copy, no stale cache.
 """
 
+import gzip
 import json
 import os
 import sys
@@ -56,10 +57,19 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- helpers -----------------------------------------------------------
     def _send_json(self, status, obj, cache=True):
-        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        # gzip для крупных ответов (/dataset, /items): Vercel Hobby не проксирует
+        # весь /dataset при большом объёме (лимит ответа ~4.5 МБ). Сжатие сильно
+        # снижает размер. Применяем, если клиент просит gzip и ответ не микро-размер.
+        accept_enc = self.headers.get("Accept-Encoding", "")
+        gzip_enc = "gzip" in accept_enc and len(raw) > 1024
+        body = gzip.compress(raw) if gzip_enc else raw
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        if gzip_enc:
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
         if cache:
             self.send_header("Cache-Control", CACHE_CONTROL)
         self.end_headers()
