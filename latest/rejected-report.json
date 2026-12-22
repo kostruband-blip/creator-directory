@@ -1,18 +1,25 @@
 [
   {
-    "slug": "riverside-magic-clips",
-    "stage": "collect",
-    "error": "Expecting ',' delimiter: line 1 column 13 (char 12)",
-    "reasons": []
-  },
-  {
-    "slug": "zubtitle",
+    "slug": "microsoft-clipchamp",
     "stage": "quality_gate",
     "error": null,
     "reasons": [
-      "Required sections lacking supported Claim coverage: capability",
-      "Required section lacks current supported coverage: capability",
+      "Required sections lacking supported Claim coverage: limit",
+      "Required section lacks current supported coverage: limit",
       "Latest seo_review decision is REVISE"
+    ]
+  },
+  {
+    "slug": "rask-ai",
+    "stage": "quality_gate",
+    "error": null,
+    "reasons": [
+      "Required sections lacking supported Claim coverage: capability, limit, pricing",
+      "Required section lacks current supported coverage: capability",
+      "Required section lacks current supported coverage: limit",
+      "Required section lacks current supported coverage: pricing",
+      "Latest seo_review decision is REVISE",
+      "insufficient_faq_for_indexability"
     ]
   }
 ]
