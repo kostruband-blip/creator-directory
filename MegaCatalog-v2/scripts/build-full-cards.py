@@ -140,6 +140,7 @@ CSS = (
     "th{background:#f8fafc;font-size:12px;text-transform:uppercase;color:#475569}"
     ".caveat{padding:12px 14px;border-radius:10px;border:1px solid #fed7aa;background:#fff7ed;margin-bottom:10px}"
     ".caveat blockquote{margin:6px 0 4px;padding-left:10px;border-left:3px solid #fb923c;color:#475569;font-size:13px}"
+    ".exp-badge{display:inline-block;margin:0 0 8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.2px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e}"
     "details{border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#f8fafc}summary{cursor:pointer;font-weight:600}"
     ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}"
     ".card{display:flex;flex-direction:column;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#0f172a;text-decoration:none}"
@@ -195,8 +196,6 @@ for raw in ds.get("items") or []:
     _alts = _uc_data.get('alternatives') or []
     if _alts:
         parts.append('<h2>Альтернативы и сравнение</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(a.get("name"))}:</strong> {esc(a.get("note") or "")}</li>' for a in _alts) + '</ul>')
-    if ed.get('verdict'):
-        parts.append(f'<h2>Практический вывод</h2><div class="verdict">{esc(_fix_lead(ed.get("verdict")))}</div>')
     if caps:
         parts.append('<h2>Подтверждённые возможности</h2><ul class="clean">' + "".join(
             f'<li>{esc(f.get("statement"))} <span class="meta">({esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "official", "источник"))})</span></li>'
@@ -215,7 +214,9 @@ for raw in ds.get("items") or []:
             u = safe_url(f.get("sourceUrl") or f.get("source_url"))
             bq = f'<blockquote>{esc(f.get("quote"))}</blockquote>' if f.get("quote") else ""
             lk = f' · <a href="{esc(u)}" target="_blank" rel="noopener noreferrer">источник</a>' if u else ""
-            parts.append(f'<article class="caveat"><div>{esc(f.get("statement"))}</div>{bq}<div class="meta">{esc(tp)}{(" · " + esc(dt)) if dt else ""}{lk}</div></article>')
+            # A/B/C: опыт пользователя помечен отдельно от подтверждённого факта (doc §разделение факта и опыта)
+            badge = '<div class="exp-badge">Опыт пользователя · не гарантия</div>' if f.get("evidenceClass") == "experience" else ""
+            parts.append(f'<article class="caveat">{badge}<div>{esc(f.get("statement"))}</div>{bq}<div class="meta">{esc(tp)}{(" · " + esc(dt)) if dt else ""}{lk}</div></article>')
     if ed.get("faq"):
         parts.append("<h2>Частые вопросы</h2>" + "".join(f'<details><summary>{esc(x.get("q"))}</summary><p>{esc(x.get("a"))}</p></details>' if isinstance(x, dict) else f'<p class="lead">{esc(x)}</p>' for x in ed["faq"]))
     parts.append("<h2>Первоисточники и проверка</h2>")
@@ -416,7 +417,7 @@ def _mc_build_i18n():
         ("Фактов:", "Фактів:"),
         ("Подробнее →", "Детальніше →"),
         ("Похожие инструменты", "Схожі інструменти"),
-        ("Практический вывод", "Практичний висновок"),
+        ("Опыт пользователя · не гарантия", "Досвід користувача · не гарантія"),
         ("Кому подойдёт:", "Кому підійде:"),
         ("★ Закреплено · Лучший продукт", "★ Закріплено · Найкращий продукт"),
         ("Поиск", "Пошук"),
@@ -440,7 +441,7 @@ def _mc_build_i18n():
         ("Фактов:", "Facts:"),
         ("Подробнее →", "Details →"),
         ("Похожие инструменты", "Related Tools"),
-        ("Практический вывод", "Practical Verdict"),
+        ("Опыт пользователя · не гарантия", "User experience · not a guarantee"),
         ("Кому подойдёт:", "Best for:"),
         ("★ Закреплено · Лучший продукт", "★ Pinned · Top Pick"),
         ("Поиск", "Search"),

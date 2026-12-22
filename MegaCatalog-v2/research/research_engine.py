@@ -241,16 +241,22 @@ def build_dossier(
         volatile_val = raw_claim.get("volatile", category in {"pricing", "limit"})
         if not isinstance(volatile_val, bool):
             raise ValueError(f"candidate_claims[{c_idx}].volatile must be a boolean")
+        evidence_class = raw_claim.get("evidenceClass")
+        if evidence_class is not None and evidence_class not in {"fact", "experience", "inference"}:
+            raise ValueError(f"candidate_claims[{c_idx}].evidenceClass invalid: {evidence_class!r}")
         claim_key = f"{cid}|{category}|{statement.lower()}"
         if claim_key in seen_claim_keys:
             continue
         seen_claim_keys.add(claim_key)
-        claims.append({
+        claim = {
             "id": _stable_id("clm", claim_key), "itemId": cid, "category": category,
             "statement": statement, "volatile": volatile_val,
             "reviewAfter": review_after if volatile_val else None,
             "status": "pending", "evidenceIds": ev_ids, "contradictingEvidenceIds": [],
-        })
+        }
+        if evidence_class is not None:
+            claim["evidenceClass"] = evidence_class
+        claims.append(claim)
         if ev_ids:
             linked_categories.add(category)
         else:

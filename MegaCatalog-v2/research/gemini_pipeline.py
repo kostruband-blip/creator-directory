@@ -26,6 +26,15 @@ ALLOWED_CATEGORIES = {
 }
 ALLOWED_KINDS = {"tool", "ai_service", "automation_platform"}
 
+# A/B/C классификация (doc §"разделение факта, опыта и вывода").
+# caveat — это подтверждённый пользовательский опыт (отзывы/нюансы), не гарантированный факт.
+# Все developer-confirmed категории — подтверждённый факт.
+_EVIDENCE_CLASS_BY_CATEGORY = {"caveat": "experience"}
+
+
+def _evidence_class_for(category: str) -> str:
+    return _EVIDENCE_CLASS_BY_CATEGORY.get(category, "fact")
+
 
 def _classify_source_type(source_url: str, candidate_url: str) -> str:
     sh = (urlparse(str(source_url or "")).hostname or "").lower().removeprefix("www.")
@@ -483,7 +492,8 @@ def process_one():
                     "category": claim["category"],
                     "statement": claim["statement"],
                     "evidenceIds": [evidence_id],
-                    "volatile": claim["volatile"]
+                    "volatile": claim["volatile"],
+                    "evidenceClass": _evidence_class_for(claim["category"]),
                 })
 
         dossier = build_dossier(

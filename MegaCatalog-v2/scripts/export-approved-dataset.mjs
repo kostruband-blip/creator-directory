@@ -31,7 +31,7 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     .map((c) => {
       const ev = evMap.get(c.evidenceIds[0]);
       const src = ev ? srcMap.get(ev.sourceId) : null;
-      return { id: c.id, category: c.category, statement: c.statement, excerpt: ev?.excerpt || "", url: src?.url || "" };
+      return { id: c.id, category: c.category, statement: c.statement, evidenceClass: c.evidenceClass || "", excerpt: ev?.excerpt || "", url: src?.url || "" };
     });
 
   items.push({
@@ -101,6 +101,7 @@ console.log(`EXPORT_OK: approved=${items.length} quarantined=${quarantined.lengt
         id: c.id,
         category: c.category,
         statement: c.statement,
+        evidenceClass: c.evidenceClass || "",
         quote: ev.excerpt || "",
         sourceUrl: srcMap.get(ev.sourceId) || "",
       });

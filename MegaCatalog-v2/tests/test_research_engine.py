@@ -331,5 +331,52 @@ class UseCaseSemanticWorkflowTests(unittest.TestCase):
         self.assertIn("missing_problem", missing)
 
 
+class EvidenceClassPropagationTests(unittest.TestCase):
+    """A/B/C классификация должна проходить от источника до bundle без потери."""
+
+    def _src(self, url: str, excerpt: str) -> list[dict]:
+        return [{"url": url, "publisher": "Vendor", "type": "docs", "context": "Official page",
+                 "snippets": [{"excerpt": excerpt, "locator": "sec#1"}]}]
+
+    def test_gemini_mapping_caveat_is_experience(self) -> None:
+        from research.gemini_pipeline import _evidence_class_for
+        self.assertEqual(_evidence_class_for("caveat"), "experience")
+        for cat in ("capability", "limit", "pricing", "audience", "alternative"):
+            self.assertEqual(_evidence_class_for(cat), "fact")
+
+    def test_build_dossier_and_bundle_preserve_evidence_class(self) -> None:
+        url = canonicalize_url("https://vendor.org")
+        excerpt = "Free tier includes 30 minutes per month."
+        ev_id = stable_ev_id(url, "sec#1", excerpt)
+        dossier = build_dossier(
+            item_id="item-ai-1", item_name="Clip AI", item_kind="ai_service",
+            raw_sources=self._src(url, excerpt),
+            candidate_claims=[
+                {"category": "caveat", "statement": excerpt, "evidenceIds": [ev_id], "evidenceClass": "experience"},
+                {"category": "limit", "statement": "A separate limit fact.", "evidenceIds": [ev_id], "evidenceClass": "fact"},
+            ],
+            fetched_at="2026-12-18T12:00:00Z", review_after="2027-01-18",
+        )
+        ec = {c["statement"]: c.get("evidenceClass") for c in dossier["candidateClaims"]}
+        self.assertEqual(ec[excerpt], "experience")
+        self.assertEqual(ec["A separate limit fact."], "fact")
+        bundle = export_store_bundle(dossier)
+        bundle_ec = {c["statement"]: c.get("evidenceClass") for c in bundle["claims"]}
+        self.assertEqual(bundle_ec[excerpt], "experience")
+        self.assertEqual(bundle_ec["A separate limit fact."], "fact")
+
+    def test_build_dossier_rejects_invalid_evidence_class(self) -> None:
+        url = canonicalize_url("https://vendor.org")
+        excerpt = "Free tier includes 30 minutes per month."
+        ev_id = stable_ev_id(url, "sec#1", excerpt)
+        with self.assertRaises(ValueError):
+            build_dossier(
+                item_id="item-ai-1", item_name="Clip AI", item_kind="ai_service",
+                raw_sources=self._src(url, excerpt),
+                candidate_claims=[{"category": "limit", "statement": excerpt, "evidenceIds": [ev_id], "evidenceClass": "guess"}],
+                fetched_at="2026-12-18T12:00:00Z", review_after="2027-01-18",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
