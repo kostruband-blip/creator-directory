@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0",
+  "item_id": "ms-rachel",
+  "catalog": "tales",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2026-12-22T08:39:09Z",
+  "checked_at": "2026-12-22T08:39:17Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.youtube.com/@msrachel",
+      "title": "",
+      "type": "official_youtube_channel",
+      "retrieved_at": "2026-12-22T08:39:09Z",
+      "last_checked_at": "2026-12-22T08:39:09Z",
+      "http_status": 200,
+      "final_url": "https://www.youtube.com/@msrachel",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "(function ytBootstrapConfig() {window.ytplayer={}; ytcfg.set({\"CLIENT_CANARY_STATE\":\"none\",\"DEVICE\":\"cbr\\u003dChrome\\u0026cbrver\\u003d131.0\\u0026ceng\\u003dWebKit\\u0026cengver\\u003d537.36\\u0026cos\\u003"
+        }
+      ],
+      "content_sha256": "6844a19c89ad9ba925651f7530cb8d8617a5ac6091995b4c03ebf0d0fb4a6eec"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "type",
+      "value": "youtube",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-22T08:39:09Z",
+      "confidence": "high",
+      "notes": "the address is a youtube channel page"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "url",
+      "value": "https://www.youtube.com/@msrachel",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-22T08:39:09Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-22T08:39:09Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-22T08:39:09Z",
+      "pages": [
+        {
+          "url": "https://www.youtube.com/@msrachel",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [
+        "name",
+        "ages",
+        "langs",
+        "pricing.type"
+      ],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "ms-rachel",
+      "catalog": "tales",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-22T08:39:17Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:aab7fd0bfdc4:ae6a747bcfab:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "research_incomplete",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "required facts not confirmed: name, ages, langs, pricing.type",
+          "action": "research again: required facts are not confirmed"
+        },
+        {
+          "group": "F",
+          "kind": "age_unconfirmed",
+          "route": "human",
+          "severity": "blocking",
+          "text": "the card says ages 0-3, 3-5, no publisher source confirms it",
+          "action": "a person confirms the age from the publisher, or the age is removed"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "F",
+          "kind": "ads_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "ads are not confirmed either way",
+          "action": ""
+        },
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [
+        {
+          "group": "F",
+          "kind": "age_unconfirmed",
+          "route": "human",
+          "severity": "blocking",
+          "text": "the card says ages 0-3, 3-5, no publisher source confirms it",
+          "action": "a person confirms the age from the publisher, or the age is removed"
+        }
+      ],
+      "actions": [
+        "research again: required facts are not confirmed",
+        "a person confirms the age from the publisher, or the age is removed"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2026-12-22T08:39:09Z",
+          "sources": 1,
+          "claims": 3,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/tales/ms-rachel.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-22T08:39:09Z",
+      "event": "created",
+      "target": "ms-rachel"
+    },
+    {
+      "at": "2026-12-22T08:39:09Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.youtube.com/@msrachel",
+        "type": "official_youtube_channel"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-22T08:39:09Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "type",
+        "value": "youtube",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-22T08:39:09Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "url",
+        "value": "https://www.youtube.com/@msrachel",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-22T08:39:09Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-22T08:39:09Z",
+      "event": "status_changed",
+      "target": "ms-rachel",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-22T08:39:17Z",
+      "event": "quality_decision",
+      "target": "ms-rachel",
+      "new": {
+        "decision": "HUMAN_REVIEW_REQUIRED",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): age_unconfirmed, research_incomplete"
+    }
+  ]
+}
