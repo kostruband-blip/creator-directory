@@ -1,0 +1,191 @@
+{
+  "candidates": [
+    {
+      "pipelineInput": {
+        "versionId": "ver-ffmpeg-1",
+        "version": 1,
+        "locale": "ru",
+        "item": {
+          "id": "item-ffmpeg",
+          "slug": "ffmpeg-cli",
+          "name": "FFmpeg",
+          "kind": "tool",
+          "defaultLocale": "ru",
+          "publishedVersionId": null
+        },
+        "claims": [
+          {
+            "id": "claim-ffmpeg-1",
+            "itemId": "item-ffmpeg",
+            "category": "capability",
+            "statement": "FFmpeg поддерживает нормализацию громкости аудиодорожек и нарезку видео из командной строки.",
+            "volatile": false,
+            "reviewAfter": null,
+            "status": "supported",
+            "evidenceIds": [
+              "ev-ffmpeg-1"
+            ],
+            "contradictingEvidenceIds": []
+          },
+          {
+            "id": "claim-ffmpeg-2",
+            "itemId": "item-ffmpeg",
+            "category": "limit",
+            "statement": "FFmpeg работает через командную строку и не включает встроенный графический видеоредактор.",
+            "volatile": false,
+            "reviewAfter": null,
+            "status": "supported",
+            "evidenceIds": [
+              "ev-ffmpeg-1"
+            ],
+            "contradictingEvidenceIds": []
+          },
+          {
+            "id": "claim-ffmpeg-3",
+            "itemId": "item-ffmpeg",
+            "category": "pricing",
+            "statement": "FFmpeg распространяется бесплатно с открытым исходным кодом.",
+            "volatile": false,
+            "reviewAfter": null,
+            "status": "supported",
+            "evidenceIds": [
+              "ev-ffmpeg-1"
+            ],
+            "contradictingEvidenceIds": []
+          },
+          {
+            "id": "claim-ffmpeg-4",
+            "itemId": "item-ffmpeg",
+            "category": "alternative",
+            "statement": "Для конвертации видео с графическим интерфейсом используют HandBrake.",
+            "volatile": false,
+            "reviewAfter": null,
+            "status": "supported",
+            "evidenceIds": [
+              "ev-ffmpeg-1"
+            ],
+            "contradictingEvidenceIds": []
+          }
+        ],
+        "evidenceList": [
+          {
+            "id": "ev-ffmpeg-1",
+            "sourceId": "src-ffmpeg-docs",
+            "excerpt": "FFmpeg is a free cross-platform command-line solution to record, convert and stream audio and video.",
+            "locator": "documentation#overview",
+            "capturedAt": "2026-12-19T11:50:00.000Z"
+          }
+        ],
+        "sources": [
+          {
+            "id": "src-ffmpeg-docs",
+            "url": "https://ffmpeg.org",
+            "publisher": "FFmpeg Project",
+            "type": "official",
+            "publishedAt": "2026-12-01",
+            "fetchedAt": "2026-12-19T11:48:00.000Z",
+            "checkedAt": "2026-12-19T11:49:00.000Z",
+            "context": "Официальная документация фильтров обработки аудио и видео."
+          }
+        ],
+        "editorialNotes": [
+          "Проверено по официальной документации проекта."
+        ],
+        "humanReviews": [
+          {
+            "id": "rev-human-ffmpeg-1",
+            "versionId": "ver-ffmpeg-1",
+            "stage": "human_review",
+            "decision": "APPROVE",
+            "reviewer": "human",
+            "reasons": [
+              "Формулировка точная и подтверждена источником."
+            ],
+            "createdAt": "2026-12-19T11:54:00.000Z"
+          }
+        ],
+        "seoReviewId": "rev-seo-ffmpeg-1",
+        "qualityGateReviewId": "rev-qg-ffmpeg-1",
+        "composedAt": "2026-12-19T11:51:00.000Z",
+        "seoReviewedAt": "2026-12-19T11:52:00.000Z",
+        "qualityGateEvaluatedAt": "2026-12-19T11:53:00.000Z",
+        "publicationEvaluatedAt": "2026-12-19T11:55:00.000Z"
+      },
+      "claims": [
+        {
+          "id": "claim-ffmpeg-1",
+          "itemId": "item-ffmpeg",
+          "category": "capability",
+          "statement": "FFmpeg поддерживает нормализацию громкости аудиодорожек и нарезку видео из командной строки.",
+          "volatile": false,
+          "reviewAfter": null,
+          "status": "supported",
+          "evidenceIds": [
+            "ev-ffmpeg-1"
+          ],
+          "contradictingEvidenceIds": []
+        },
+        {
+          "id": "claim-ffmpeg-2",
+          "itemId": "item-ffmpeg",
+          "category": "limit",
+          "statement": "FFmpeg работает через командную строку и не включает встроенный графический видеоредактор.",
+          "volatile": false,
+          "reviewAfter": null,
+          "status": "supported",
+          "evidenceIds": [
+            "ev-ffmpeg-1"
+          ],
+          "contradictingEvidenceIds": []
+        },
+        {
+          "id": "claim-ffmpeg-3",
+          "itemId": "item-ffmpeg",
+          "category": "pricing",
+          "statement": "FFmpeg распространяется бесплатно с открытым исходным кодом.",
+          "volatile": false,
+          "reviewAfter": null,
+          "status": "supported",
+          "evidenceIds": [
+            "ev-ffmpeg-1"
+          ],
+          "contradictingEvidenceIds": []
+        },
+        {
+          "id": "claim-ffmpeg-4",
+          "itemId": "item-ffmpeg",
+          "category": "alternative",
+          "statement": "Для конвертации видео с графическим интерфейсом используют HandBrake.",
+          "volatile": false,
+          "reviewAfter": null,
+          "status": "supported",
+          "evidenceIds": [
+            "ev-ffmpeg-1"
+          ],
+          "contradictingEvidenceIds": []
+        }
+      ],
+      "evidenceList": [
+        {
+          "id": "ev-ffmpeg-1",
+          "sourceId": "src-ffmpeg-docs",
+          "excerpt": "FFmpeg is a free cross-platform command-line solution to record, convert and stream audio and video.",
+          "locator": "documentation#overview",
+          "capturedAt": "2026-12-19T11:50:00.000Z"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-ffmpeg-docs",
+          "url": "https://ffmpeg.org",
+          "publisher": "FFmpeg Project",
+          "type": "official",
+          "publishedAt": "2026-12-01",
+          "fetchedAt": "2026-12-19T11:48:00.000Z",
+          "checkedAt": "2026-12-19T11:49:00.000Z",
+          "context": "Официальная документация фильтров обработки аудио и видео."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "profile_id": "saas",
+  "label": ", сервисы и -инструменты",
+  "url_suffixes": [
+    "/pricing",
+    "/docs"
+  ],
+  "external_sources": [
+    "https://www.trustpilot.com/review/{domain}"
+  ],
+  "content_rules": "Neutral factual Russian statements grounded in verbatim quotes; no marketing hype.",
+  "passes": [
+    [
+      "capability",
+      [
+        "official",
+        "docs"
+      ],
+      "features, formats, languages, integrations"
+    ],
+    [
+      "pricing",
+      [
+        "pricing",
+        "official"
+      ],
+      "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"
+    ],
+    [
+      "limit",
+      [
+        "pricing",
+        "docs",
+        "official"
+      ],
+      "any numeric or policy limits, fair-use caps, minute allowances, non-rollover or expiration rules"
+    ],
+    [
+      "caveat",
+      [
+        "pricing",
+        "docs",
+        "official",
+        "independent",
+        "community"
+      ],
+      "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews; always attribute individual user reviews to reviewers (e.g. ' ?????? ?? Trustpilot ???????????? ???????...'), never generalize a single review into a universal fact about the product"
+    ],
+    [
+      "alternative",
+      [
+        "independent",
+        "community"
+      ],
+      "any competing or similar product mentioned under Suggested companies, People also looked at, or in reviews (rating optional if absent)"
+    ]
+  ]
+}
