@@ -280,5 +280,56 @@ class ResearchEngineReworkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export_store_bundle(broken)
 
+
+class UseCaseSemanticWorkflowTests(unittest.TestCase):
+    """validate_use_case must judge workflow steps by meaningful token coverage,
+    not a loose substring of a random token (doc §'no scenario without evidence')."""
+
+    def _ev(self, supports: str, quote: str) -> dict:
+        return {"source_url": "https://vendor.org/guides", "source_type": "docs",
+                "exact_quote": quote, "supports": supports}
+
+    def test_strongly_grounded_workflow_is_supported(self) -> None:
+        from research.use_case_agent import validate_use_case
+        # exact_quote должен быть подстрокой page_text (проверка цитат по исходному тексту)
+        pages = ["Подключите проект и выберите шаблон, затем запустите обработку видео".lower()]
+        uc = {
+            "problem": "Нужен быстрый рендер роликов",
+            "workflow": [
+                "Подключите проект и выберите шаблон",
+                "Запустите обработку видео",
+            ],
+            "evidence": [
+                self._ev("шаг подключения", "Подключите проект и выберите шаблон"),
+                self._ev("шаг запуска", "запустите обработку видео"),
+            ],
+        }
+        status, missing = validate_use_case(uc, pages)
+        self.assertEqual(status, "supported")
+        self.assertEqual(missing, [])
+
+    def test_ungrounded_step_yields_partial_not_supported(self) -> None:
+        from research.use_case_agent import validate_use_case
+        pages = ["Подключите проект и выберите шаблон".lower()]
+        uc = {
+            "problem": "Нужен рендер",
+            "workflow": [
+                "Подключите проект и выберите шаблон",
+                "Запустите облачный реаниматор стека на серверах",
+            ],
+            "evidence": [self._ev("шаг подключения", "Подключите проект и выберите шаблон")],
+        }
+        status, missing = validate_use_case(uc, pages)
+        self.assertEqual(status, "partial")
+        self.assertTrue(missing and missing[0].startswith("partial_workflow_1_of_2"))
+
+    def test_missing_problem_is_insufficient(self) -> None:
+        from research.use_case_agent import validate_use_case
+        uc = {"problem": "", "workflow": ["шаг"], "evidence": [self._ev("x", "Подключите проект")]}
+        status, missing = validate_use_case(uc, ["Подключите проект"])
+        self.assertEqual(status, "insufficient")
+        self.assertIn("missing_problem", missing)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,15 @@ export type Locale = "ru" | "uk" | "en";
 export type SourceType = "official" | "docs" | "pricing" | "independent" | "community";
 export type ClaimCategory = "capability" | "pricing" | "limit" | "audience" | "alternative" | "caveat";
 export type ClaimStatus = "pending" | "supported" | "contradicted" | "stale" | "insufficient";
+/**
+ * EvidenceClass — семантическая грань между типами информации (doc §"разделение факта,
+ * пользовательского опыта и вывода"). Нельзя выдавать опыт пользователя за подтверждённый
+ * факт и нельзя выдавать аналитический вывод за проверенный результат.
+ * - "fact":      подтверждённый факт (разработчик/официальные материалы: capability/pricing/limit).
+ * - "experience": подтверждённый пользовательский опыт (отзывы, обзоры, сообщества — не гарантия).
+ * - "inference": аналитический вывод (вывод из подтверждённых фактов и сценариев, не результат испытания).
+ */
+export type EvidenceClass = "fact" | "experience" | "inference";
 export type ItemKind = "tool" | "ai_service" | "automation_platform";
 export type ReviewStage = "fact_check" | "seo_review" | "quality_gate" | "human_review";
 export type GateDecision = "APPROVE" | "REVISE" | "REJECT";
@@ -19,7 +28,9 @@ export interface Evidence {
 export interface Claim {
   id: string; itemId: string; category: ClaimCategory; statement: string;
   volatile: boolean; reviewAfter: string | null; status: ClaimStatus;
-  evidenceIds: string[]; contradictingEvidenceIds: string[]; synthetic?: boolean;
+  evidenceIds: string[]; contradictingEvidenceIds: string[];
+  evidenceClass?: EvidenceClass;
+  synthetic?: boolean;
 }
 export interface CatalogItem {
   id: string; slug: string; name: string; kind: ItemKind;
@@ -44,6 +55,7 @@ const LOCALES = new Set(["ru", "uk", "en"]);
 const SOURCE_TYPES = new Set(["official", "docs", "pricing", "independent", "community"]);
 const CLAIM_CATEGORIES = new Set(["capability", "pricing", "limit", "audience", "caveat", "alternative"]);
 const CLAIM_STATUSES = new Set(["pending", "supported", "contradicted", "stale", "insufficient"]);
+const EVIDENCE_CLASSES = new Set(["fact", "experience", "inference"]);
 const ITEM_KINDS = new Set(["tool", "ai_service", "automation_platform"]);
 const REVIEW_STAGES = new Set(["fact_check", "seo_review", "quality_gate", "human_review"]);
 const GATE_DECISIONS = new Set(["APPROVE", "REVISE", "REJECT"]);
@@ -135,6 +147,20 @@ export function validateClaim(claim: unknown, evidenceIndex: Set<string>): strin
   if (typeof claim.category !== "string" || !CLAIM_CATEGORIES.has(claim.category)) e.push("Claim " + id + ": invalid category");
   if (typeof claim.statement !== "string" || !claim.statement.trim()) e.push("Claim " + id + ": empty statement");
   if (typeof claim.status !== "string" || !CLAIM_STATUSES.has(claim.status)) e.push("Claim " + id + ": invalid status");
+  // A/B/C классификация: факт (fact) строго отделён от опыта (experience) и вывода (inference).
+  // developer-confirmed категории не могут быть записаны как опыт пользователя — это было бы
+  // выдачей подтверждённого факта за субъективный отзыв (doc §"разделение факта и опыта").
+  if (claim.evidenceClass !== undefined) {
+    if (typeof claim.evidenceClass !== "string" || !EVIDENCE_CLASSES.has(claim.evidenceClass)) {
+      e.push("Claim " + id + ": invalid evidenceClass");
+    } else if (
+      claim.evidenceClass === "experience" &&
+      claim.category !== undefined &&
+      ["capability", "pricing", "limit"].includes(claim.category)
+    ) {
+      e.push("Claim " + id + ": developer-confirmed category cannot be class 'experience'");
+    }
+  }
   const sup = new Set<string>();
   if (!Array.isArray(claim.evidenceIds)) e.push("Claim " + id + ": evidenceIds must be array");
   else for (const evId of claim.evidenceIds) {
