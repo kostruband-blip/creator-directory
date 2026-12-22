@@ -1,0 +1,54 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Поиск своей ниши и топ-конкурентов на YouTube",
+      "target_user": "Создатели контента на YouTube",
+      "workflow": [
+        "Вставить ссылку на любой YouTube-канал или видео"
+      ],
+      "expected_output": "Получить полный отчет о конкурентах за секунды, описание ниши простыми словами, топ-5 ближайших конкурентов с их лучшими видео и 10 идей для видео",
+      "required_features": [
+        "Анализ канала и поиск топ-5 конкурентов",
+        "Генерация 10 вирусных идей для видео"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://creator-studio-ai-psi.vercel.app/",
+          "source_type": "official",
+          "exact_quote": "Paste your channel or video link and get a full competitor report in seconds. Analyze Channel & Find Top 5 Competitors",
+          "supports": "workflow and expected output"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_1"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Thumbnail & Title Lab",
+      "note": "Инструмент для создания 16:9 миниатюр и A/B заголовков",
+      "exact_quote": "Also try Thumbnail & Title Lab 16:9 thumbnails & A/B titles",
+      "source_url": "https://creator-studio-ai-psi.vercel.app/"
+    },
+    {
+      "name": "Content Repurposer",
+      "note": "Инструмент для создания постов в Telegram, статей и 5 постов из видео",
+      "exact_quote": "Also try Content Repurposer Telegram post, article & 5 posts from a video",
+      "source_url": "https://creator-studio-ai-psi.vercel.app/"
+    },
+    {
+      "name": "KoShorts AI Studio",
+      "note": "Инструмент для нарезки шортсов из любого видео на YouTube за 2 минуты",
+      "exact_quote": "Want to turn long videos into viral Shorts in 2 minutes? Try KoShorts AI Studio",
+      "source_url": "https://creator-studio-ai-psi.vercel.app/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
