@@ -280,5 +280,103 @@ class ResearchEngineReworkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export_store_bundle(broken)
 
+
+class UseCaseSemanticWorkflowTests(unittest.TestCase):
+    """validate_use_case must judge workflow steps by meaningful token coverage,
+    not a loose substring of a random token (doc §'no scenario without evidence')."""
+
+    def _ev(self, supports: str, quote: str) -> dict:
+        return {"source_url": "https://vendor.org/guides", "source_type": "docs",
+                "exact_quote": quote, "supports": supports}
+
+    def test_strongly_grounded_workflow_is_supported(self) -> None:
+        from research.use_case_agent import validate_use_case
+        # exact_quote должен быть подстрокой page_text (проверка цитат по исходному тексту)
+        pages = ["Подключите проект и выберите шаблон, затем запустите обработку видео".lower()]
+        uc = {
+            "problem": "Нужен быстрый рендер роликов",
+            "workflow": [
+                "Подключите проект и выберите шаблон",
+                "Запустите обработку видео",
+            ],
+            "evidence": [
+                self._ev("шаг подключения", "Подключите проект и выберите шаблон"),
+                self._ev("шаг запуска", "запустите обработку видео"),
+            ],
+        }
+        status, missing = validate_use_case(uc, pages)
+        self.assertEqual(status, "supported")
+        self.assertEqual(missing, [])
+
+    def test_ungrounded_step_yields_partial_not_supported(self) -> None:
+        from research.use_case_agent import validate_use_case
+        pages = ["Подключите проект и выберите шаблон".lower()]
+        uc = {
+            "problem": "Нужен рендер",
+            "workflow": [
+                "Подключите проект и выберите шаблон",
+                "Запустите облачный реаниматор стека на серверах",
+            ],
+            "evidence": [self._ev("шаг подключения", "Подключите проект и выберите шаблон")],
+        }
+        status, missing = validate_use_case(uc, pages)
+        self.assertEqual(status, "partial")
+        self.assertTrue(missing and missing[0].startswith("partial_workflow_1_of_2"))
+
+    def test_missing_problem_is_insufficient(self) -> None:
+        from research.use_case_agent import validate_use_case
+        uc = {"problem": "", "workflow": ["шаг"], "evidence": [self._ev("x", "Подключите проект")]}
+        status, missing = validate_use_case(uc, ["Подключите проект"])
+        self.assertEqual(status, "insufficient")
+        self.assertIn("missing_problem", missing)
+
+
+class EvidenceClassPropagationTests(unittest.TestCase):
+    """A/B/C классификация должна проходить от источника до bundle без потери."""
+
+    def _src(self, url: str, excerpt: str) -> list[dict]:
+        return [{"url": url, "publisher": "Vendor", "type": "docs", "context": "Official page",
+                 "snippets": [{"excerpt": excerpt, "locator": "sec#1"}]}]
+
+    def test_gemini_mapping_caveat_is_experience(self) -> None:
+        from research.gemini_pipeline import _evidence_class_for
+        self.assertEqual(_evidence_class_for("caveat"), "experience")
+        for cat in ("capability", "limit", "pricing", "audience", "alternative"):
+            self.assertEqual(_evidence_class_for(cat), "fact")
+
+    def test_build_dossier_and_bundle_preserve_evidence_class(self) -> None:
+        url = canonicalize_url("https://vendor.org")
+        excerpt = "Free tier includes 30 minutes per month."
+        ev_id = stable_ev_id(url, "sec#1", excerpt)
+        dossier = build_dossier(
+            item_id="item-ai-1", item_name="Clip AI", item_kind="ai_service",
+            raw_sources=self._src(url, excerpt),
+            candidate_claims=[
+                {"category": "caveat", "statement": excerpt, "evidenceIds": [ev_id], "evidenceClass": "experience"},
+                {"category": "limit", "statement": "A separate limit fact.", "evidenceIds": [ev_id], "evidenceClass": "fact"},
+            ],
+            fetched_at="2026-12-18T12:00:00Z", review_after="2027-01-18",
+        )
+        ec = {c["statement"]: c.get("evidenceClass") for c in dossier["candidateClaims"]}
+        self.assertEqual(ec[excerpt], "experience")
+        self.assertEqual(ec["A separate limit fact."], "fact")
+        bundle = export_store_bundle(dossier)
+        bundle_ec = {c["statement"]: c.get("evidenceClass") for c in bundle["claims"]}
+        self.assertEqual(bundle_ec[excerpt], "experience")
+        self.assertEqual(bundle_ec["A separate limit fact."], "fact")
+
+    def test_build_dossier_rejects_invalid_evidence_class(self) -> None:
+        url = canonicalize_url("https://vendor.org")
+        excerpt = "Free tier includes 30 minutes per month."
+        ev_id = stable_ev_id(url, "sec#1", excerpt)
+        with self.assertRaises(ValueError):
+            build_dossier(
+                item_id="item-ai-1", item_name="Clip AI", item_kind="ai_service",
+                raw_sources=self._src(url, excerpt),
+                candidate_claims=[{"category": "limit", "statement": excerpt, "evidenceIds": [ev_id], "evidenceClass": "guess"}],
+                fetched_at="2026-12-18T12:00:00Z", review_after="2027-01-18",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

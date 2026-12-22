@@ -1,8 +1,9 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-const base = path.join(process.env.MC_DATA || path.join(process.env.LOCALAPPDATA || "", "MegaCatalog-v2"), "research");
+const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
+const base = path.join(MC_DATA_DIR, "research");
 const args = process.argv.slice(2);
 const requested = args.filter((a) => !a.startsWith("-"));
 const slugs =

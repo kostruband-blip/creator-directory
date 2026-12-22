@@ -1,7 +1,8 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
 
-const base = path.join(process.env.MC_DATA || path.join(process.env.LOCALAPPDATA || "", "MegaCatalog-v2"), "research");
+const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
+const base = path.join(MC_DATA_DIR, "research");
 const outDir = path.resolve("data", "exports");
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -30,7 +31,7 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     .map((c) => {
       const ev = evMap.get(c.evidenceIds[0]);
       const src = ev ? srcMap.get(ev.sourceId) : null;
-      return { id: c.id, category: c.category, statement: c.statement, excerpt: ev?.excerpt || "", url: src?.url || "" };
+      return { id: c.id, category: c.category, statement: c.statement, evidenceClass: c.evidenceClass || "", excerpt: ev?.excerpt || "", url: src?.url || "" };
     });
 
   items.push({
@@ -76,7 +77,7 @@ console.log(`EXPORT_OK: approved=${items.length} quarantined=${quarantined.lengt
     if (!card || !card.slug || !card.runId) continue;
     if (_prevCache[card.slug] && _prevCache[card.slug] === card.runId && Array.isArray(card.facts) && card.facts.length > 0) continue;
     const base = path.join(
-      process.env.MC_DATA || path.join(process.env.LOCALAPPDATA || "", "MegaCatalog-v2"),
+      MC_DATA_DIR,
       "research",
       card.slug,
       "gemini-runs",
@@ -100,6 +101,7 @@ console.log(`EXPORT_OK: approved=${items.length} quarantined=${quarantined.lengt
         id: c.id,
         category: c.category,
         statement: c.statement,
+        evidenceClass: c.evidenceClass || "",
         quote: ev.excerpt || "",
         sourceUrl: srcMap.get(ev.sourceId) || "",
       });

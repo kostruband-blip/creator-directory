@@ -135,6 +135,21 @@ test("Stage 2 finalization: human_review ordering, tie conflict, invalid review,
   const s8 = sample();
   assert.deepEqual(c.validateSource({ ...s8.sources[0], checkedAt: s8.sources[0].fetchedAt }), []);
 });
+test("A/B/C evidence classes: fact separated from experience and inference", () => {
+  const ev = new Set(["ev-101", "ev-102"]);
+  const base = sample().claims[0];
+  // valid class values pass
+  assert.deepEqual(c.validateClaim({ ...base, evidenceClass: "fact" }, ev), []);
+  assert.deepEqual(c.validateClaim({ ...base, evidenceClass: "experience", category: "caveat" }, ev), []);
+  assert.deepEqual(c.validateClaim({ ...base, evidenceClass: "inference", category: "audience" }, ev), []);
+  // invalid class value rejected
+  assert.ok(c.validateClaim({ ...base, evidenceClass: "guess" }, ev).length > 0);
+  // developer-confirmed category cannot masquerade as user experience
+  assert.ok(c.validateClaim({ ...base, category: "capability", evidenceClass: "experience" }, ev)
+    .some((x) => x.includes("developer-confirmed category cannot be class 'experience'")));
+  assert.ok(c.validateClaim({ ...base, category: "pricing", evidenceClass: "experience" }, ev).length > 0);
+  assert.ok(c.validateClaim({ ...base, category: "limit", evidenceClass: "experience" }, ev).length > 0);
+});
 test("Synthetic review guard: excludes synthetic reviews regardless of allowSynthetic", () => {
   const t1 = sample();
   assert.deepEqual(c.validateDataset(t1, { allowSynthetic: true }), []);

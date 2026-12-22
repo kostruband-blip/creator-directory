@@ -140,6 +140,7 @@ CSS = (
     "th{background:#f8fafc;font-size:12px;text-transform:uppercase;color:#475569}"
     ".caveat{padding:12px 14px;border-radius:10px;border:1px solid #fed7aa;background:#fff7ed;margin-bottom:10px}"
     ".caveat blockquote{margin:6px 0 4px;padding-left:10px;border-left:3px solid #fb923c;color:#475569;font-size:13px}"
+    ".exp-badge{display:inline-block;margin:0 0 8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.2px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e}"
     "details{border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#f8fafc}summary{cursor:pointer;font-weight:600}"
     ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}"
     ".card{display:flex;flex-direction:column;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#0f172a;text-decoration:none}"
@@ -195,8 +196,6 @@ for raw in ds.get("items") or []:
     _alts = _uc_data.get('alternatives') or []
     if _alts:
         parts.append('<h2>Альтернативы и сравнение</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(a.get("name"))}:</strong> {esc(a.get("note") or "")}</li>' for a in _alts) + '</ul>')
-    if ed.get('verdict'):
-        parts.append(f'<h2>Практический вывод</h2><div class="verdict">{esc(_fix_lead(ed.get("verdict")))}</div>')
     if caps:
         parts.append('<h2>Подтверждённые возможности</h2><ul class="clean">' + "".join(
             f'<li>{esc(f.get("statement"))} <span class="meta">({esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "official", "источник"))})</span></li>'
@@ -215,7 +214,9 @@ for raw in ds.get("items") or []:
             u = safe_url(f.get("sourceUrl") or f.get("source_url"))
             bq = f'<blockquote>{esc(f.get("quote"))}</blockquote>' if f.get("quote") else ""
             lk = f' · <a href="{esc(u)}" target="_blank" rel="noopener noreferrer">источник</a>' if u else ""
-            parts.append(f'<article class="caveat"><div>{esc(f.get("statement"))}</div>{bq}<div class="meta">{esc(tp)}{(" · " + esc(dt)) if dt else ""}{lk}</div></article>')
+            # A/B/C: опыт пользователя помечен отдельно от подтверждённого факта (doc §разделение факта и опыта)
+            badge = '<div class="exp-badge">Опыт пользователя · не гарантия</div>' if f.get("evidenceClass") == "experience" else ""
+            parts.append(f'<article class="caveat">{badge}<div>{esc(f.get("statement"))}</div>{bq}<div class="meta">{esc(tp)}{(" · " + esc(dt)) if dt else ""}{lk}</div></article>')
     if ed.get("faq"):
         parts.append("<h2>Частые вопросы</h2>" + "".join(f'<details><summary>{esc(x.get("q"))}</summary><p>{esc(x.get("a"))}</p></details>' if isinstance(x, dict) else f'<p class="lead">{esc(x)}</p>' for x in ed["faq"]))
     parts.append("<h2>Первоисточники и проверка</h2>")
@@ -273,8 +274,8 @@ print("BUILT FULL CARDS:", len(cards), [c[0] for c in cards])
 # MC_SEO_POST_HOOK
 def _mc_write_seo_and_related():
     import datetime as _dt, html as _html, json as _json, os as _os, pathlib as _pl, re as _re
-    site = _pl.Path("/opt/megacatalog/data/exports/site-live")
-    ds_path = _pl.Path("/opt/megacatalog/data/exports/auto-approved-dataset.json")
+    site = mc_root() / "data" / "exports" / "site-live"
+    ds_path = mc_root() / "data" / "exports" / "auto-approved-dataset.json"
     if not site.exists() or not ds_path.exists():
         return
     origin = _os.environ.get("SITE_ORIGIN", "https://megacatalog-ai.vercel.app").rstrip("/")
@@ -338,8 +339,8 @@ _mc_write_seo_and_related()
 
 # MC_THEME_POST_HOOK
 import pathlib as _mp, re as _mr
-_mt = _mp.Path('/opt/megacatalog/scripts/mc-theme.html').read_text(encoding='utf-8')
-for _hf in _mp.Path('/opt/megacatalog/data/exports/site-live').rglob('*.html'):
+_mt = _mp.Path(mc_root() / 'scripts' / 'mc-theme.html').read_text(encoding='utf-8')
+for _hf in _mp.Path(mc_root() / 'data' / 'exports' / 'site-live').rglob('*.html'):
     _hh = _mr.sub(r'<style id="mc-dark-theme">.*?</style>\s*(?:<script id="mc-own-boost">.*?</script>)?', '', _hf.read_text(encoding='utf-8'), flags=_mr.S).replace('{DARK_CSS}', '')
     _hf.write_text(_hh.replace('</head>', _mt + '</head>', 1), encoding='utf-8')
 
@@ -351,7 +352,7 @@ def _mc_translate_batch(texts, target_lang):
     uniq = [t for t in dict.fromkeys(texts) if t and t.strip()]
     if not uniq or target_lang == "ru":
         return {t: t for t in uniq}
-    cache_p = _pl.Path("/var/lib/megacatalog/i18n-cache.json")
+    cache_p = mc_data() / "i18n-cache.json"
     cache = _json.loads(cache_p.read_text(encoding="utf-8")) if cache_p.exists() else {}
     lang_map = cache.setdefault(target_lang, {})
     missing = []
@@ -362,8 +363,9 @@ def _mc_translate_batch(texts, target_lang):
         if k not in lang_map:
             missing.append((k, t))
     if missing:
-        if "/opt/megacatalog" not in _sys.path:
-            _sys.path.insert(0, "/opt/megacatalog")
+        _mc_root_str = str(mc_root())
+        if _mc_root_str not in _sys.path:
+            _sys.path.insert(0, _mc_root_str)
         from research.gemini_dispatcher import generate_content as _gen
         from scripts.pipeline_guards import parse_json_resilient as _parse
         lang_name = "Ukrainian" if target_lang == "uk" else "English"
@@ -391,7 +393,7 @@ def _mc_translate_batch(texts, target_lang):
 # MC_I18N_POST_HOOK
 def _mc_build_i18n():
     import datetime as _dt, html as _html, os as _os, pathlib as _pl, re as _re
-    site = _pl.Path("/opt/megacatalog/data/exports/site-live")
+    site = mc_root() / "data" / "exports" / "site-live"
     ru_dir = site / "ru"
     if not ru_dir.exists():
         return
@@ -415,7 +417,7 @@ def _mc_build_i18n():
         ("Фактов:", "Фактів:"),
         ("Подробнее →", "Детальніше →"),
         ("Похожие инструменты", "Схожі інструменти"),
-        ("Практический вывод", "Практичний висновок"),
+        ("Опыт пользователя · не гарантия", "Досвід користувача · не гарантія"),
         ("Кому подойдёт:", "Кому підійде:"),
         ("★ Закреплено · Лучший продукт", "★ Закріплено · Найкращий продукт"),
         ("Поиск", "Пошук"),
@@ -439,7 +441,7 @@ def _mc_build_i18n():
         ("Фактов:", "Facts:"),
         ("Подробнее →", "Details →"),
         ("Похожие инструменты", "Related Tools"),
-        ("Практический вывод", "Practical Verdict"),
+        ("Опыт пользователя · не гарантия", "User experience · not a guarantee"),
         ("Кому подойдёт:", "Best for:"),
         ("★ Закреплено · Лучший продукт", "★ Pinned · Top Pick"),
         ("Поиск", "Search"),

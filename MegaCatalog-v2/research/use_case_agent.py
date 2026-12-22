@@ -33,12 +33,28 @@ def validate_use_case(uc: dict, page_texts: list[str]) -> tuple[str, list[str]]:
     if missing:
         return "insufficient", missing
     supported_steps = 0
+    # Осмысленная проверка шага: не просто подстрока, а покрытие значимых токенов шага
+    # текстом evidence. Это снижает ложные "supported" (шаг формально "совпал" по
+    # случайной подстроке, но по сути не подтверждён) — doc §"проверка шага по доказательству".
+    def _significant_tokens(text: str) -> set[str]:
+        toks = {t for t in re.findall(r"[a-z0-9а-яё]{4,}", text.lower())}
+        # убираем слишком распространённые служебные корни, чтобы не качать покрытие пустой лексикой
+        toks -= {"что", "это", "также", "таким", "как", "из", "для", "не", "но", "и", "с", "по", "в"}
+        return toks
+
+    ev_blob = " ".join(
+        f"{e.get('supports', '')} {e.get('exact_quote', '')}".lower() for e in verified
+    )
+    ev_toks = _significant_tokens(ev_blob)
     for step in workflow:
-        step_toks = [t for t in re.findall(r"[a-z0-9а-яё]{4,}", step.lower())]
-        ev_blob = " ".join(
-            f"{e.get('supports', '')} {e.get('exact_quote', '')}".lower() for e in verified
-        )
-        if not step_toks or any((t[:5] if len(t) >= 6 else t) in ev_blob for t in step_toks):
+        step_toks = _significant_tokens(step)
+        if not step_toks:
+            supported_steps += 1
+            continue
+        # порог покрытия: по крайней мере половина значимых токенов шага должна
+        # присутствовать в подтверждённом evidence (по сути, не по подстроке)
+        covered = sum(1 for t in step_toks if t in ev_toks)
+        if covered / len(step_toks) >= 0.5:
             supported_steps += 1
     if supported_steps >= len(workflow):
         return "supported", []
