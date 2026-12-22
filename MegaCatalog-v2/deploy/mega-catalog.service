@@ -1,0 +1,21 @@
+[Unit]
+Description=MegaCatalog read-only API server (port 8092)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/mega_catalog/MegaCatalog-v2/api_server
+Environment=MC_DATASET=/opt/megacatalog/data/exports/auto-approved-dataset.json
+ExecStart=/usr/bin/python3 server.py
+Restart=always
+RestartSec=5
+
+# Resource limits: do not disturb the shorts bot / pipeline on this host.
+MemoryMax=256M
+CPUQuota=25%
+Nice=15
+
+[Install]
+WantedBy=multi-user.target
