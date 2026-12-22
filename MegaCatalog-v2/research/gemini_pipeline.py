@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -319,6 +320,8 @@ def process_one():
 
         pages = []
         fetch_results = []
+        seen_text_hashes = set()
+        duplicate_text_count = 0
 
         for url in urls:
             if not url:
@@ -327,6 +330,21 @@ def process_one():
                 page = _fetch_with_fallback(url)
                 if not page["text"].strip():
                     raise RuntimeError("No readable page text")
+                text_hash = hashlib.sha256(page["text"].encode("utf-8")).hexdigest()
+                if text_hash in seen_text_hashes:
+                    # SPA/JS-rendered (или fetcher вернул одинаковый shell для разных
+                    # страниц): цитата из этой страницы не будет совпадать с реальным
+                    # контентом, поэтому не строим claim из неё. Отмечаем явно, чтобы
+                    # причина отсева была видна, а не приводила к 0 claim silently.
+                    duplicate_text_count += 1
+                    fetch_results.append({
+                        "url": page["url"],
+                        "status": "duplicate_text",
+                        "text_length": page["text_length"],
+                        "reason": "identical_text_as_earlier_page"
+                    })
+                    continue
+                seen_text_hashes.add(text_hash)
                 pages.append(page)
                 fetch_results.append({
                     "url": page["url"],
@@ -378,6 +396,11 @@ def process_one():
         pages_by_url = {page["url"]: page for page in pages}
         snippets_by_url = {page["url"]: [] for page in pages}
         accepted = []
+        dropped_reasons = {
+            "bad_category": 0, "url_not_fetched": 0, "missing_text_fields": 0,
+            "quote_or_statement_too_short": 0, "quote_not_in_page": 0,
+            "duplicate_quote": 0,
+        }
 
         for claim in ai_result["claims"]:
             if not isinstance(claim, dict):
@@ -389,23 +412,29 @@ def process_one():
             statement = claim.get("statement")
 
             if category not in ALLOWED_CATEGORIES:
+                dropped_reasons["bad_category"] += 1
                 _STAGE1_DROPPED.append({"reason": "bad_category", "category": category, "url": url, "statement": claim.get("statement")})
                 continue
             if url not in pages_by_url:
+                dropped_reasons["url_not_fetched"] += 1
                 _STAGE1_DROPPED.append({"reason": "url_not_fetched", "category": category, "url": url, "statement": claim.get("statement")})
                 continue
             if not isinstance(quote, str) or not isinstance(statement, str):
+                dropped_reasons["missing_text_fields"] += 1
                 continue
 
             quote = re.sub(r"\s+", " ", quote).strip()
             statement = statement.strip()
 
             if len(quote) < 10 or len(statement) < 5:
+                dropped_reasons["quote_or_statement_too_short"] += 1
                 continue
             if quote not in re.sub(r"\s+", " ", pages_by_url[url]["text"]):
+                dropped_reasons["quote_not_in_page"] += 1
                 continue
 
             if any(a["source_url"] == url and a["quote"] == quote for a in accepted):
+                dropped_reasons["duplicate_quote"] += 1
                 continue
             if quote not in snippets_by_url[url]:
                 snippets_by_url[url].append(quote)
@@ -537,12 +566,14 @@ def process_one():
             "item_name": item_name,
             "fetched_at": fetched_at,
             "fetch_results": fetch_results,
+            "duplicate_text_pages_skipped": duplicate_text_count,
             "gemini_model": gemini_result.get("model"),
             "gemini_usage": gemini_result.get("response", {}).get(
                 "usageMetadata", {}
             ),
             "gemini_claims_returned": len(ai_result["claims"]),
             "claims_accepted_after_exact_quote_check": len(claims),
+            "dropped_claims_by_reason": dropped_reasons,
             "evidence_count": len(dossier["evidence"]),
             "missing_sections": dossier["evidenceCoverage"]["missingSections"],
             "publishable": dossier["publishable"],
