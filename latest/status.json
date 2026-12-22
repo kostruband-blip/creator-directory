@@ -1,13 +1,14 @@
 {
-  "request_id": "smoke-test",
-  "updated_at": "2026-12-22T21:31:41Z",
-  "approved_count": 22,
+  "request_id": "2026-12-22-batch-01",
+  "updated_at": "2026-12-22T22:11:03Z",
+  "approved_count": 23,
   "approved_slugs": [
     "capcut",
     "captions",
     "content-repurposer",
     "descript",
     "elevenlabs",
+    "gling",
     "heygen",
     "kapwing",
     "klap",
@@ -28,16 +29,20 @@
   ],
   "last_rejected": [
     {
-      "slug": "nicheradar-ai",
+      "slug": "2short-ai",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
-        "Required sections lacking supported Claim coverage: limit",
+        "Required sections lacking supported Claim coverage: capability, limit, pricing",
+        "Required section lacks current supported coverage: capability",
         "Required section lacks current supported coverage: limit",
-        "Latest seo_review decision is REVISE"
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE",
+        "ungrounded_numbers:2",
+        "insufficient_faq_for_indexability"
       ]
     }
   ],
-  "legacy_missing_count": 135,
-  "legacy_attempted_count": 4
+  "legacy_missing_count": 132,
+  "legacy_attempted_count": 7
 }
