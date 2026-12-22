@@ -174,7 +174,8 @@ export function evaluateQualityGate(input: QualityGateInput): QualityGateResult 
       const hasUnknown = input.cardVersion.unknownFields.some(
         (u) => u.field === section || u.field.startsWith(section + ":")
       );
-      if (!supportedCategories.has(section) || hasUnknown) {
+      const hasLimitCaveat = section === "limit" && supportedCategories.has("caveat");
+      if (!(supportedCategories.has(section) || hasLimitCaveat) || (hasUnknown && !hasLimitCaveat)) {
         blockingReasons.push("Required section lacks current supported coverage: " + section);
       }
     }

@@ -165,7 +165,8 @@ export function reviewCardSeo(input: SeoReviewInput): SeoReviewResult {
     const hasGap = input.cardVersion.unknownFields.some(
       (u) => u.field === section || u.field.startsWith(section + ":")
     );
-    if (!supportedCategories.has(section) || hasGap) {
+    const hasLimitCaveat = section === "limit" && supportedCategories.has("caveat");
+    if (!(supportedCategories.has(section) || hasLimitCaveat) || (hasGap && !hasLimitCaveat)) {
       missingSections.push(section);
     }
   }

@@ -1,7 +1,7 @@
 ﻿import fs from "node:fs";
 import path from "node:path";
 
-const base = path.join(process.env.LOCALAPPDATA, "MegaCatalog-v2", "research");
+const base = path.join(process.env.MC_DATA || path.join(process.env.LOCALAPPDATA || "", "MegaCatalog-v2"), "research");
 const outDir = path.resolve("data", "exports");
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -44,6 +44,23 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   });
 }
 
+const _cacheFile = path.join(outDir, ".export-cache.json");
+const _prevCache = fs.existsSync(_cacheFile) ? JSON.parse(fs.readFileSync(_cacheFile, "utf8")) : {};
+const _nextCache = {};
+let _freshCount = 0;
+let _cachedCount = 0;
+for (const _it of items) {
+  if (!_it || !_it.slug) continue;
+  _nextCache[_it.slug] = _it.runId || "";
+  if (_prevCache[_it.slug] && _prevCache[_it.slug] === (_it.runId || "")) {
+    _cachedCount++;
+  } else {
+    _freshCount++;
+    console.log(`EXPORT_NEW: ${_it.slug} (runId=${_it.runId || "n/a"}, facts=${(_it.facts || []).length})`);
+  }
+}
+fs.writeFileSync(_cacheFile, JSON.stringify(_nextCache, null, 2) + "\n", "utf8");
+console.log(`EXPORT_CACHE: cached=${_cachedCount} new_or_updated=${_freshCount}`);
 const outPath = path.join(outDir, "auto-approved-dataset.json");
 fs.writeFileSync(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), approvedCount: items.length, quarantinedCount: quarantined.length, items, quarantined }, null, 2), "utf8");
 console.log(`EXPORT_OK: approved=${items.length} quarantined=${quarantined.length} -> ${outPath}`);
@@ -57,10 +74,9 @@ console.log(`EXPORT_OK: approved=${items.length} quarantined=${quarantined.lengt
   let changed = false;
   for (const card of list) {
     if (!card || !card.slug || !card.runId) continue;
-    if (Array.isArray(card.facts) && card.facts.length > 0) continue;
+    if (_prevCache[card.slug] && _prevCache[card.slug] === card.runId && Array.isArray(card.facts) && card.facts.length > 0) continue;
     const base = path.join(
-      process.env.LOCALAPPDATA || "",
-      "MegaCatalog-v2",
+      process.env.MC_DATA || path.join(process.env.LOCALAPPDATA || "", "MegaCatalog-v2"),
       "research",
       card.slug,
       "gemini-runs",

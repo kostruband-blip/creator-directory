@@ -45,7 +45,7 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
 
 if __name__ == "__main__":
     slug = sys.argv[1]
-    base = Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2" / "research" / slug / "gemini-runs"
+    base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research" / slug / "gemini-runs"
     run_dir = sorted(base.iterdir())[-1]
     dr_fp = run_dir / "draft-report.json"
     if not dr_fp.exists():

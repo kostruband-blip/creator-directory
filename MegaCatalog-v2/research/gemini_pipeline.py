@@ -343,13 +343,13 @@ def process_one():
             for page in pages
         ]
 
-        base_url = str(item.get("url") or "")
+        base_url = next((str(p.get("url")) for p in pages if p.get("url") and not any(d in str(p.get("url")).lower() for d in ("trustpilot.", "t.me/", "telegram.me/", "reddit.com", "discord."))), str(item.get("url") or ""))
         for m in material:
             m["source_type"] = _classify_source_type(m["url"], base_url)
         pass_specs = [
-            ("capability", {"official", "docs"}, "features, formats, languages, integrations"),
+            ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
-            ("limit", {"pricing", "docs", "official"}, "any numeric or policy limits, fair-use caps, minute allowances, non-rollover or expiration rules"),
+            ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats"),
             ("caveat", {"pricing", "docs", "official", "independent", "community"}, "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews"),
             ("alternative", {"independent", "community"}, "any competing or similar product mentioned under Suggested companies, People also looked at, or in reviews (rating optional if absent)"),
         ]

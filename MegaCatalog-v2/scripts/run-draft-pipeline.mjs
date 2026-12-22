@@ -2,7 +2,7 @@
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-const base = path.join(process.env.LOCALAPPDATA, "MegaCatalog-v2", "research");
+const base = path.join(process.env.MC_DATA || path.join(process.env.LOCALAPPDATA || "", "MegaCatalog-v2"), "research");
 const args = process.argv.slice(2);
 const requested = args.filter((a) => !a.startsWith("-"));
 const slugs =
@@ -39,8 +39,22 @@ for (const slug of slugs) {
   const latest = runs.at(-1);
   const runDir = path.join(runsRoot, latest);
   const semPath = path.join(runDir, "semantic-assessments.json");
-  if (!fs.existsSync(semPath) || args.includes("--reverify")) {
-    spawnSync("py", ["-u", "-m", "research.semantic_verifier", slug], { stdio: "inherit" });
+  const _hasValidSem = () => {
+    try {
+      if (!fs.existsSync(semPath)) return false;
+      const d = JSON.parse(fs.readFileSync(semPath, "utf8"));
+      return Boolean(d && d.assessments && Object.keys(d.assessments).length > 0);
+    } catch {
+      return false;
+    }
+  };
+  if (!_hasValidSem() || args.includes("--reverify")) {
+    for (let _try = 1; _try <= 3; _try++) {
+      spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.semantic_verifier", slug], { stdio: "inherit" });
+      if (_hasValidSem()) break;
+      console.log(`SEMANTIC_RETRY: ${slug} attempt=${_try}/3`);
+      spawnSync(process.env.MC_PYTHON || "py", ["-c", "import time; time.sleep(3)"]);
+    }
   }
   const dossier = JSON.parse(fs.readFileSync(path.join(runDir, "stage4-dossier.json"), "utf8"));
   const bundle = JSON.parse(fs.readFileSync(path.join(runDir, "evidence-store-bundle.json"), "utf8"));
@@ -200,7 +214,7 @@ for (const entry of entries) {
   const qgDecision = (gate.review ?? gate).decision;
   const edPath = path.join(runDir, "editorial.json");
   if (!fs.existsSync(edPath) || args.includes("--rewrite")) {
-    spawnSync("py", ["-u", "-m", "research.editorial_writer", slug], { stdio: "inherit" });
+    spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug], { stdio: "inherit" });
   }
   let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
   if (fs.existsSync(edPath)) {

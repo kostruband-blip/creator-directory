@@ -67,7 +67,7 @@ def verify_run_dir(run_dir: Path) -> Path:
 
 def main() -> None:
     slugs = sys.argv[1:] or ["rev", "shotcut", "veed-io"]
-    base = Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2" / "research"
+    base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research"
     for slug in slugs:
         runs = sorted((base / slug / "gemini-runs").iterdir())
         if runs:

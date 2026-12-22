@@ -40,7 +40,7 @@ def _cells():
 def generate_content(prompt, temperature=0.1, max_output_tokens=4096, system_instruction=None, **kwargs):
     cells = _cells()
     with _LOCK:
-        order = cells[_ST["cur"]:] + cells[:_ST["cur"]]; _ST["cur"] = (_ST["cur"] + 1) % len(cells)
+        order = cells[_ST["cur"]:] + cells[:_ST["cur"]]
     pl = {"contents": [{"parts": [{"text": str(prompt)}]}], "generationConfig": {"temperature": temperature, "maxOutputTokens": max_output_tokens, "responseMimeType": "application/json"}}
     if system_instruction: pl["systemInstruction"] = {"parts": [{"text": str(system_instruction)}]}
     body, skip, now = json.dumps(pl).encode("utf-8"), set(), time.time()
@@ -55,6 +55,8 @@ def generate_content(prompt, temperature=0.1, max_output_tokens=4096, system_ins
             with urllib.request.urlopen(req, timeout=45) as r: d = json.loads(r.read().decode("utf-8", "replace"))
             txt = "".join(str(x.get("text", "")) for x in ((d.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
             if not txt.strip(): _log(f"  TRY #{step} {t} | {m} -> empty"); continue
+            with _LOCK:
+                if c in cells: _ST["cur"] = cells.index(c)
             _log(f"  OK  #{step} {t} | {m} ({round(time.monotonic()-t0,1)}s, step={step})")
             return {"text": txt, "model": m, "response": d}
         except urllib.error.HTTPError as he:

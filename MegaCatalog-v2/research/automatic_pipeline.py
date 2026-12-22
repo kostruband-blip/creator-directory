@@ -1,4 +1,12 @@
 from __future__ import annotations
+import re as _re_slug
+def _clean_item_slug(slug: str, item_name: str) -> str:
+    if _re_slug.fullmatch(r'[0-9a-f]{20}', str(slug or '')):
+        s = _re_slug.sub(r'[^a-z0-9]+', '-', str(item_name or '').lower()).strip('-')
+        if s:
+            return s
+    return slug
+
 
 import argparse
 import json
@@ -107,6 +115,8 @@ def fetch_page(url: str, *args, **kwargs):
     return {"url": url, "final_url": url, "status": 200, "content_type": "text/plain; charset=utf-8", "text": text, "raw_text": raw_text, "text_length": len(text)}
 
 def app_data_root():
+    if os.environ.get("MC_DATA"):
+        return Path(os.environ["MC_DATA"]) / "research"
     base = os.environ.get("LOCALAPPDATA")
     if not base:
         raise RuntimeError("LOCALAPPDATA is not set; refusing to write into the repository")

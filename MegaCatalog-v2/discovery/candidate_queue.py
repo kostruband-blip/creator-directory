@@ -1,5 +1,10 @@
-"""Persistent local candidate queue; discovery is not verification."""
 from __future__ import annotations
+import re as _re
+def _slugify_name(name: str, fallback: str = '') -> str:
+    s = _re.sub(r'[^a-z0-9]+', '-', str(name or '').lower()).strip('-')
+    return s or fallback
+
+"""Persistent local candidate queue; discovery is not verification."""
 import hashlib, json, os, tempfile, time, re
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -22,6 +27,8 @@ def canonicalize_url(value: str) -> str:
     return urlunsplit((p.scheme.lower(), host, path, "", ""))
 
 def default_path() -> Path:
+    if os.environ.get("MC_DATA"):
+        return Path(os.environ["MC_DATA"]) / "discovery" / "queue.json"
     root = os.environ.get("LOCALAPPDATA") or str(Path.home())
     return Path(root) / "MegaCatalog-v2" / "discovery" / "queue.json"
 
@@ -94,7 +101,7 @@ class CandidateQueue:
             now = int(time.time())
             item = {"candidate_id": cid, "name": name.strip(), "url": url.strip(),
                     "canonical_url": canonical, "origin": origin.strip(),
-                    "discovered_data": discovered_data or {}, "status": "queued",
+                    "slug": _slugify_name(name), "discovered_data": discovered_data or {}, "status": "queued",
                     "attempts": 0, "created_at": now, "updated_at": now, "last_error": None}
             data["items"].append(item); self._write(data)
             return {"created": True, "candidate": item}
