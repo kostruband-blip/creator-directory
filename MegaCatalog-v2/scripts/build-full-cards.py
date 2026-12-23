@@ -70,6 +70,39 @@ def _load_storefront_tabs():
 
 STOREFRONT_TABS = _load_storefront_tabs()
 
+# Заголовок каталога — декларативно из профиля (storefront.title), чтобы
+# при дублировании каталога на новую тематику название переносилось автоматически
+# (иначе каждый каталог назывался бы "MegaCatalog — каталог AI-инструментов").
+# Структура: {"ru": "...", "uk": "...", "en": "..."}; дефолт — AI-инструментов.
+_DEFAULT_TITLES = {
+    "ru": "MegaCatalog — каталог AI-инструментов",
+    "uk": "MegaCatalog — каталог AI-інструментів",
+    "en": "MegaCatalog — AI Tools Directory",
+}
+
+def _load_catalog_title():
+    prof_id = mc_profile()
+    prof_path = mc_root() / "profiles" / f"{prof_id}.json"
+    if prof_path.exists():
+        try:
+            prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
+            title = (prof.get("storefront") or {}).get("title")
+            if isinstance(title, dict):
+                merged = dict(_DEFAULT_TITLES)
+                for lang in ("ru", "uk", "en"):
+                    v = str(title.get(lang) or "").strip()
+                    if v:
+                        merged[lang] = v
+                return merged
+        except Exception:
+            pass
+    return dict(_DEFAULT_TITLES)
+
+CATALOG_TITLE = _load_catalog_title()
+
+def _catalog_title(lang):
+    return CATALOG_TITLE.get(lang) or _DEFAULT_TITLES.get(lang, "MegaCatalog")
+
 root = mc_root()
 ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
 out_dir = mc_site()
@@ -313,8 +346,9 @@ _filter_js = (
     "if(q)q.oninput=go;"
     "})();</script>"
 )
+_ru_title = _catalog_title("ru")
 (out_dir / "ru" / "index.html").write_text(
-    shell("MegaCatalog — каталог AI-инструментов", f'<main><h1>MegaCatalog — каталог AI-инструментов</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}'),
+    shell(_ru_title, f'<main><h1>{esc(_ru_title)}</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}'),
     encoding="utf-8",
 )
 print("BUILT FULL CARDS:", len(cards), [c[0] for c in cards])
@@ -450,7 +484,7 @@ def _mc_build_i18n():
 
     uk_map = [
         ('lang="ru"', 'lang="uk"'),
-        ("MegaCatalog — каталог AI-инструментов", "MegaCatalog — каталог AI-інструментів"),
+        (_catalog_title("ru"), _catalog_title("uk")),
         ("Любая цена", "Будь-яка ціна"),
         ("Бесплатно", "Безкоштовно"),
         ("Платный", "Платний"),
@@ -482,7 +516,7 @@ def _mc_build_i18n():
     ]
     en_map = [
         ('lang="ru"', 'lang="en"'),
-        ("MegaCatalog — каталог AI-инструментов", "MegaCatalog — AI Tools Directory"),
+        (_catalog_title("ru"), _catalog_title("en")),
         ("Любая цена", "Any price"),
         ("Бесплатно", "Free"),
         ("Платный", "Paid"),
