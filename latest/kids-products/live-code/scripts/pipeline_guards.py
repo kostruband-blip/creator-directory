@@ -1,4 +1,4 @@
-from scripts.paths_cfg import mc_data, mc_root
+from scripts.paths_cfg import mc_data, mc_root, mc_dataset, mc_site
 import json, os, pathlib, re, shutil, sys, urllib.request
 from datetime import datetime, timezone
 
@@ -126,8 +126,8 @@ def archive_rejected_after_run() -> dict:
     qp = local / "discovery" / "queue.json"
     research_dir = local / "research"
     root = mc_root()
-    ds_path = root / "data" / "exports" / "auto-approved-dataset.json"
-    site_items = root / "data" / "exports" / "site-live" / "ru" / "items"
+    ds_path = mc_dataset()
+    site_items = mc_site() / "ru" / "items"
 
     ds = json.loads(ds_path.read_text(encoding="utf-8")) if ds_path.exists() else {"items": [], "quarantined": []}
     approved = {str(x.get("slug") or "").strip().lower() for x in (ds.get("items") or []) if x.get("slug")}
