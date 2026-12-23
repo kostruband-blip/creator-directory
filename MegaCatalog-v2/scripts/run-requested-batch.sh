@@ -49,6 +49,14 @@ export MC_DATA MC_EXPORTS_DIR
 # нового каталога). Все рабочие подпапки создаются заранее.
 mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 
+# Планировщик: при наступлении слота deploy/schedule.json пишет новую
+# batch-request.json (редкий ритм, 2-4 слота/день, разнесены от 04:09 UTC).
+# Идемпотентно: слоты не отправляются повторно, не перекрывают вручную
+# поставленную заявку, которая ещё не прошла.
+if [ -f "$MC_ROOT/scripts/scheduler.py" ]; then
+  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$MC_ROOT/deploy/batch-request.json" 2>&1 | tee -a "$MC_DATA/scheduler.log" || true
+fi
+
 DONE="$MC_DATA/.last-batch-request-id"
 
 PREV=$(cat "$DONE" 2>/dev/null || true)

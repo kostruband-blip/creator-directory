@@ -38,8 +38,37 @@ def _fix_lead(v):
     s = str(v or "")
     return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
 
-from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_root, mc_site
+from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_profile, mc_root, mc_site
 import html, json, pathlib, re, shutil
+
+# Декларативные вкладки витрины из профиля (storefront.tabs).
+# Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
+# в profiles/*.json ключами, ключевыми словами и переводами ru/uk/en, без
+# изменения контрактов фактов.
+def _load_storefront_tabs():
+    prof_id = mc_profile()
+    prof_path = mc_root() / "profiles" / f"{prof_id}.json"
+    if not prof_path.exists():
+        return []
+    try:
+        prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return []
+    tabs = (prof.get("storefront") or {}).get("tabs") or []
+    out = []
+    for t in tabs:
+        if not isinstance(t, dict) or not t.get("key"):
+            continue
+        out.append({
+            "key": str(t.get("key")).strip(),
+            "label_ru": str(t.get("label_ru") or t["key"]).strip(),
+            "label_uk": str(t.get("label_uk") or t.get("label_ru") or t["key"]).strip(),
+            "label_en": str(t.get("label_en") or t.get("label_ru") or t["key"]).strip(),
+            "keywords": [str(k).lower() for k in (t.get("keywords") or []) if str(k).strip()],
+        })
+    return out
+
+STOREFRONT_TABS = _load_storefront_tabs()
 
 root = mc_root()
 ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
@@ -58,6 +87,11 @@ CAT_LBL = {
     "editing": "Видеомонтаж",
     "telegram": "Telegram-боты",
 }
+# Декларативные вкладки профиля накладываются на CAT_LBL (группировочный
+# слой — build-full-cards.py, не src/lib/*).
+for _t in STOREFRONT_TABS:
+    if _t["key"] not in CAT_LBL:
+        CAT_LBL[_t["key"]] = _t["label_ru"]
 PRICE_LBL = {"free": "Бесплатно", "freemium": "Freemium", "paid": "Платный"}
 SRC_LBL = {
     "official": "официальный сайт",
@@ -85,6 +119,21 @@ def detect_cat(raw):
     ).lower()
     if 'telegram' in f'{slug} {name}' or 't.me/' in caps or 'koshorts' in slug:
         return 'telegram'
+    # Декларативные вкладки из профиля (storefront.tabs): ключевые слова
+    # по slug/name/lead/capability — приоритетнее захардкоженных правил.
+    # Выбираем вкладку с максимальным score (head_hits*3 + cap_hits).
+    best_tab, best_tab_score = None, 0
+    for tab in STOREFRONT_TABS:
+        kws = tab.get("keywords") or []
+        if not kws:
+            continue
+        head_hits = sum(head.count(kw) for kw in kws)
+        cap_hits = sum(caps.count(kw) for kw in kws)
+        score = head_hits * 3 + cap_hits
+        if score > best_tab_score:
+            best_tab, best_tab_score = tab["key"], score
+    if best_tab:
+        return best_tab
     rules = [
         ('shorts', ('opus', 'repurpos', 'long video to short', 'long-to-short', 'viral clip', 'shorts', 'нарезк', 'клип')),
         ('avatars', ('heygen', 'avatar', 'lip-sync', 'lipsync', 'talking head', 'аватар')),
@@ -412,6 +461,14 @@ def _mc_build_i18n():
         ("Shorts и нарезка", "Shorts та нарізка"),
         ("Telegram-боты", "Telegram-боти"),
         ("Озвучка и дубляж", "Озвучка та дубляж"),
+        # Декларативные вкладки профиля (storefront.tabs)
+        ("Приложения и платформы", "Застосунки та платформи"),
+        ("Образование и обучение", "Освіта та навчання"),
+        ("Аудиосказки и контент", "Аудіосказки та контент"),
+        ("Родительский контроль", "Родительський контроль"),
+        ("Подписки и боксы", "Підписки та бокси"),
+        ("Игрушки и товары", "Іграшки та товари"),
+        ("Семейные сервисы", "Сімейні сервіси"),
         ("Показано:", "Показано:"),
         (" из ", " із "),
         ("Фактов:", "Фактів:"),
@@ -436,6 +493,14 @@ def _mc_build_i18n():
         ("Shorts и нарезка", "Shorts & Clipping"),
         ("Telegram-боты", "Telegram Bots"),
         ("Озвучка и дубляж", "Voice & Dubbing"),
+        # Декларативные вкладки профиля (storefront.tabs)
+        ("Приложения и платформы", "Apps & Platforms"),
+        ("Образование и обучение", "Education & Learning"),
+        ("Аудиосказки и контент", "Audio Stories & Content"),
+        ("Родительский контроль", "Parental Control"),
+        ("Подписки и боксы", "Subscriptions & Boxes"),
+        ("Игрушки и товары", "Toys & Goods"),
+        ("Семейные сервисы", "Family Services"),
         ("Показано:", "Showing:"),
         (" из ", " of "),
         ("Фактов:", "Facts:"),

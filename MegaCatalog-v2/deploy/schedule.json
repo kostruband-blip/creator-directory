@@ -1,0 +1,45 @@
+{
+  "description": "Планировщик прогонов каталога. Редкий безопасный ритм: 2-4 слота в сутки на каталог, разнесённые по времени от ночного 04:09 UTC, чтобы не выбивать квоты Gemini и дневной лимит деплоев Vercel Hobby (100/сутки). scheduler.py проверяет время и при наступлении слота пишет deploy/batch-request.json, который подхватывает run-requested-batch.sh.",
+  "slots": [
+    {
+      "id": "2026-12-24-kids-10",
+      "catalog": "kids-products",
+      "profile": "kids-products",
+      "topic": "kids and family apps, educational platforms, audio stories, parental controls, subscription boxes for children and parents",
+      "count": 3,
+      "at": "04:09"
+    },
+    {
+      "id": "2026-12-24-kids-11",
+      "catalog": "kids-products",
+      "profile": "kids-products",
+      "topic": "kids and family apps, educational platforms, audio stories, parental controls, subscription boxes for children and parents",
+      "count": 3,
+      "at": "12:09"
+    },
+    {
+      "id": "2026-12-24-kids-12",
+      "catalog": "kids-products",
+      "profile": "kids-products",
+      "topic": "kids and family apps, educational platforms, audio stories, parental controls, subscription boxes for children and parents",
+      "count": 3,
+      "at": "20:09"
+    },
+    {
+      "id": "2026-12-24-batch-18",
+      "catalog": "",
+      "profile": "saas",
+      "topic": "AI video editing, subtitles, dubbing and shorts generators",
+      "count": 2,
+      "at": "05:09"
+    },
+    {
+      "id": "2026-12-24-batch-19",
+      "catalog": "",
+      "profile": "saas",
+      "topic": "AI video editing, subtitles, dubbing and shorts generators",
+      "count": 2,
+      "at": "17:09"
+    }
+  ]
+}

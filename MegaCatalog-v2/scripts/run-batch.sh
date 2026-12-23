@@ -47,6 +47,9 @@ if [ -n "${NEW_SLUGS:-}" ]; then
 fi
 node "$MC_ROOT/scripts/run-draft-pipeline.mjs"
 node "$MC_ROOT/scripts/export-approved-dataset.mjs"
+# Предложения новых вкладок витрины: запуск только при >= 8 новых одобренных
+# карточек (черновик, без переименования существующих вкладок).
+nice -n 15 "$PY" -u "$MC_ROOT/scripts/suggest_tabs.py" || true
 "$PY" -u "$MC_ROOT/scripts/build-full-cards.py"
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" archive
 SITE="$MC_EXPORTS_DIR/site-live"

@@ -16,7 +16,7 @@
     "/pricing"
   ],
   "external_sources": [],
-  "content_rules": "Family-safe tone for children's and family products, services, subscriptions and brands (stores, apps, platforms). Extract STATIC POLICY-level facts from page text, never dynamic prices. For pricing use delivery cost and regions, payment methods, subscription plans and tiers, minimum order amount, loyalty or discount programs, return rules — all stable policy text that passes quote-check. Do NOT quote promotional discount percentages or exact product prices (dynamic, fail quote-check). For capability use product categories and departments, age ranges, brands and own trademarks, features and content offered, filtering and search options, subscription content. Exclude profanity, adult content, and unsafe recommendations.",
+  "content_rules": "Family-safe tone for children's and family products, services, subscriptions and brands (stores, apps, platforms). Extract STATIC POLICY-level facts from page text, never dynamic prices. For pricing use delivery cost and regions, payment methods, subscription plans and tiers, minimum order amount, loyalty or discount programs, return rules — all stable policy text that passes quote-check. Do NOT quote promotional discount percentages or exact product prices (dynamic, fail quote-check). For capability use product categories and departments, age ranges, brands and own trademarks, features and content offered, filtering and search options, subscription content. For audience use age ranges and target audience the product/service is designed for. Exclude profanity, adult content, and unsafe recommendations.",
   "passes": [
     [
       "capability",
@@ -34,6 +34,11 @@
       "delivery regions and shipping time, availability by region, age restrictions, return windows per product category, order limits, free-delivery thresholds, subscription terms, any numeric or policy limits"
     ],
     [
+      "audience",
+      ["official", "docs"],
+      "age ranges the product or service is designed for, target audience (children, teenagers, parents, families), recommended age groups"
+    ],
+    [
       "caveat",
       ["docs", "official", "independent", "community"],
       "safety notes, quality complaints, parental guidance, age-suitability caveats, buyer reviews, discrepancies between provider claims and external reviews"
@@ -43,5 +48,58 @@
       ["official", "docs", "independent", "community"],
       "similar stores, brands, apps or subscription services of children's and family goods matched by age group and category"
     ]
-  ]
+  ],
+  "storefront": {
+    "tabs": [
+      {
+        "key": "education",
+        "label_ru": "Образование и обучение",
+        "label_uk": "Освіта та навчання",
+        "label_en": "Education & Learning",
+        "keywords": ["education", "educational", "school", "learning", "course", "урок", "обучение", "школа", "academy"]
+      },
+      {
+        "key": "apps",
+        "label_ru": "Приложения и платформы",
+        "label_uk": "Застосунки та платформи",
+        "label_en": "Apps & Platforms",
+        "keywords": ["app", "apps", "application", "platform", "ios", "android", "приложение"]
+      },
+      {
+        "key": "audio",
+        "label_ru": "Аудиосказки и контент",
+        "label_uk": "Аудіосказки та контент",
+        "label_en": "Audio Stories & Content",
+        "keywords": ["audio", "stories", "story", "podcast", "сказк", "аудио", "рассказ"]
+      },
+      {
+        "key": "parental",
+        "label_ru": "Родительский контроль",
+        "label_uk": "Родительський контроль",
+        "label_en": "Parental Control",
+        "keywords": ["parental", "parental control", "screen time", "родительск", "контроль"]
+      },
+      {
+        "key": "subscriptions",
+        "label_ru": "Подписки и боксы",
+        "label_uk": "Підписки та бокси",
+        "label_en": "Subscriptions & Boxes",
+        "keywords": ["subscription", "subscriptions", "subscript", "box", "подписк", "бокс"]
+      },
+      {
+        "key": "toys",
+        "label_ru": "Игрушки и товары",
+        "label_uk": "Іграшки та товари",
+        "label_en": "Toys & Goods",
+        "keywords": ["toys", "toy", "игруш", "goods", "магазин", "товар"]
+      },
+      {
+        "key": "family",
+        "label_ru": "Семейные сервисы",
+        "label_uk": "Сімейні сервіси",
+        "label_en": "Family Services",
+        "keywords": ["family", "семейн", "parents", "родитель"]
+      }
+    ]
+  }
 }
