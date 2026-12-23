@@ -73,6 +73,11 @@ if rej_dirs:
 lt_p = MC_DATA / "discovery" / "legacy-targets.json"
 lt = json.loads(lt_p.read_text(encoding="utf-8")) if lt_p.exists() else {}
 
+# Лог прогона (run-<req_id>.log) — публикуем для диагностики.
+run_log = MC_DATA / f"run-{req_id}.log"
+if run_log.exists() and run_log.stat().st_size <= MAX_BYTES:
+    shutil.copy2(run_log, run_dir / "run.log")
+
 status = {
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
