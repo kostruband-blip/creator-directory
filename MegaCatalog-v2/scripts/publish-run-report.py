@@ -78,6 +78,12 @@ run_log = MC_DATA / f"run-{req_id}.log"
 if run_log.exists() and run_log.stat().st_size <= MAX_BYTES:
     shutil.copy2(run_log, run_dir / "run.log")
 
+# Черновик предложений новых вкладок витрины (suggest_tabs.py) — публикуем
+# как черновик, без автоматического переименования существующих вкладок.
+sugg_p = MC_DATA / "tab-suggestions" / "tab-suggestions.json"
+if sugg_p.exists() and sugg_p.stat().st_size <= MAX_BYTES:
+    shutil.copy2(sugg_p, run_dir / "tab-suggestions.json")
+
 status = {
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
