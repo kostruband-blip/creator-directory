@@ -18,7 +18,7 @@ from research.automatic_pipeline import (
 )
 from research.gemini_dispatcher import generate_content
 from research.research_engine import (
-    build_dossier, export_store_bundle, write_dossier
+    build_dossier, canonicalize_url, export_store_bundle, write_dossier
 )
 
 
@@ -598,7 +598,15 @@ def process_one():
 
         candidate_claims = []
         for claim in accepted:
-            source_id = source_by_url.get(claim["source_url"])
+            # source_by_url ключи — канонические URL (canonicalize_url strips
+            # trailing slash / добавляет "/" к корню), claim["source_url"] — raw:
+            # без каноникализации claim-ы с неканоничным URL теряли evidence-link
+            # и тихо выпадали из dossier (вплоть до 0 claims_accepted).
+            try:
+                lookup_url = canonicalize_url(claim["source_url"])
+            except Exception:
+                lookup_url = claim["source_url"]
+            source_id = source_by_url.get(lookup_url)
             evidence_id = evidence_by_pair.get(
                 (source_id, claim["quote"])
             )
@@ -610,6 +618,7 @@ def process_one():
                     "volatile": claim["volatile"],
                     "evidenceClass": _evidence_class_for(claim["category"]),
                 })
+        claims_unlinked = len(accepted) - len(candidate_claims)
 
         dossier = build_dossier(
             item_id=item_id,
@@ -659,6 +668,8 @@ def process_one():
             ),
             "gemini_claims_returned": len(ai_result["claims"]),
             "claims_accepted_after_exact_quote_check": len(claims),
+            "claims_linked_to_evidence": len(candidate_claims),
+            "claims_unlinked_from_evidence": claims_unlinked,
             "quote_match_exact": quote_match_exact,
             "quote_match_fuzzy": quote_match_fuzzy,
             "dropped_claims_by_reason": dropped_reasons,
