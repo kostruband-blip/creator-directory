@@ -201,11 +201,115 @@
       "final_url": "https://lingokids.com/",
       "http_status": 200,
       "ok": true
+    },
+    "mathema": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://www.mathema.me/",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://mathema.me/en",
+      "http_status": 200,
+      "ok": false
+    },
+    "maths-duolingo-abc": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://www.duolingo.com/math",
+      "http_status": 200,
+      "ok": true
+    },
+    "matific": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://www.matific.com/us/en-us/home/",
+      "http_status": 200,
+      "ok": true
+    },
+    "outschool": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://outschool.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "preply": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://preply.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "prodigy-math": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://www.prodigygame.com/main-en",
+      "http_status": 200,
+      "ok": true
+    },
+    "scratch": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://scratch.mit.edu/",
+      "http_status": 200,
+      "ok": true
+    },
+    "sparketh": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://sparketh.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "tynker": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 0,
+      "final_url": "https://www.tynker.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "vipkid": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "site_down",
+          "new": 200,
+          "target": "https://www.vipkid.com/",
+          "why": ""
+        }
+      ],
+      "checked_at": "2026-12-23T08:49:46Z",
+      "failures": 1,
+      "final_url": "https://www.vipkid.com/",
+      "http_status": 200,
+      "ok": false
     }
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-15T21:41:44Z",
+    "checked_at": "2026-12-23T08:49:46Z",
     "duplicates": [],
     "issues": {
       "brilliant": [
@@ -265,6 +369,13 @@
       "duplicates": 0,
       "pages_with_issues": 11,
       "problem_cards": 3
+    },
+    {
+      "avg_score": 73.0,
+      "date": "2026-12-23",
+      "duplicates": 0,
+      "pages_with_issues": 11,
+      "problem_cards": 5
     }
   ]
 }
