@@ -230,7 +230,12 @@ CSS = (
 )
 
 def shell(title, body):
-    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>'
+    # Загрузка шрифта Inter (иначе font-family:Inter падает на system-ui и
+    # шрифты на сайте не меняются). Preconnect + stylesheet.
+    fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+             '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
+    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>{fonts}<style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>'
 
 import os as _os
 def _load_use_cases(sl):
