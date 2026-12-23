@@ -31,6 +31,9 @@ if [ -n "$MC_CATALOG" ]; then
 fi
 cd "$MC_ROOT"
 PY="$MC_PYTHON"
+# Гарантируем структуру каталога до конвейера: run-draft-pipeline.mjs читает
+# $MC_DATA/research, pipeline_guards/enqueue — discovery и rejected-runs.
+mkdir -p "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 TOPIC="${1:-AI video editing, subtitles, dubbing and shorts generators}"
 COUNT="${2:-5}"
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" clean
