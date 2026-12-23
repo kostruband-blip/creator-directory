@@ -1,6 +1,6 @@
 {
   "profile_id": "kids-products",
-  "label": "детские товары, игрушки, магазины детских товаров",
+  "label": "Дети и семья: детские и семейные товары, услуги, подписки и бренды",
   "url_suffixes": [
     "/about",
     "/about-us",
@@ -11,35 +11,37 @@
     "/payment",
     "/return",
     "/promo",
-    "/goods"
+    "/goods",
+    "/faq",
+    "/pricing"
   ],
   "external_sources": [],
-  "content_rules": "Family-safe Russian tone for children's product stores. Extract STATIC POLICY-level facts from page text, never dynamic product prices. For pricing use delivery cost and regions, payment methods, minimum order amount, loyalty or discount programs, return rules — all policy text that is stable and passes quote-check. Do NOT quote promotional discount percentages or exact product prices (dynamic, fail quote-check). For capability use product categories, age ranges, brands, own trademarks, filtering options, assortment. Exclude profanity, adult content, and unsafe recommendations.",
+  "content_rules": "Family-safe tone for children's and family products, services, subscriptions and brands (stores, apps, platforms). Extract STATIC POLICY-level facts from page text, never dynamic prices. For pricing use delivery cost and regions, payment methods, subscription plans and tiers, minimum order amount, loyalty or discount programs, return rules — all stable policy text that passes quote-check. Do NOT quote promotional discount percentages or exact product prices (dynamic, fail quote-check). For capability use product categories and departments, age ranges, brands and own trademarks, features and content offered, filtering and search options, subscription content. Exclude profanity, adult content, and unsafe recommendations.",
   "passes": [
     [
       "capability",
       ["official", "docs"],
-      "product categories and departments, age ranges for goods, brands offered, own trademarks, filtering and search options, assortment range, available formats and product types"
+      "product categories and departments, age ranges, brands and own trademarks, offered features and content, filtering and search options, subscription content and assortment"
     ],
     [
       "pricing",
       ["pricing", "official"],
-      "delivery cost and delivery regions, payment methods, minimum order amount, free-delivery threshold, loyalty or discount programs, subscription or purchase terms, return policy costs — static policy text only, never promotional discount prices"
+      "delivery cost and delivery regions, payment methods, subscription plans and tiers, minimum order amount, free-delivery threshold, loyalty or discount programs, return policy costs — static policy text only, never promotional discount prices"
     ],
     [
       "limit",
       ["pricing", "docs", "official"],
-      "delivery regions and shipping time, availability by region, age restrictions, return windows per product category, order limits, free-delivery thresholds, any numeric or policy limits"
+      "delivery regions and shipping time, availability by region, age restrictions, return windows per product category, order limits, free-delivery thresholds, subscription terms, any numeric or policy limits"
     ],
     [
       "caveat",
       ["docs", "official", "independent", "community"],
-      "safety notes, quality complaints, parental guidance, age-suitability caveats, buyer reviews, discrepancies between store claims and external reviews"
+      "safety notes, quality complaints, parental guidance, age-suitability caveats, buyer reviews, discrepancies between provider claims and external reviews"
     ],
     [
       "alternative",
       ["official", "docs", "independent", "community"],
-      "similar stores, brands, or product lines of children's goods matched by age group and category"
+      "similar stores, brands, apps or subscription services of children's and family goods matched by age group and category"
     ]
   ]
 }

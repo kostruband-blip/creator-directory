@@ -1,0 +1,110 @@
+{
+  "candidate_id": "ef953e0883720312f7f1",
+  "item_id": "rich-family",
+  "item_name": "Rich Family",
+  "fetched_at": "2026-12-23T14:02:00Z",
+  "fetch_results": [
+    {
+      "url": "https://richfamily.ru",
+      "text_length": 3537,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/about",
+      "text_length": 1347,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/about-us",
+      "text_length": 2473,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/catalog",
+      "text_length": 3568,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/collections",
+      "text_length": 2479,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/categories",
+      "text_length": 2477,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/delivery",
+      "text_length": 2473,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/payment",
+      "text_length": 2471,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/return",
+      "text_length": 2469,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/promo",
+      "text_length": 2467,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/goods",
+      "text_length": 2467,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/faq",
+      "text_length": 2463,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/pricing",
+      "text_length": 2471,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 12669,
+    "candidatesTokenCount": 427,
+    "totalTokenCount": 13096,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12669
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 22,
+  "claims_accepted_after_exact_quote_check": 16,
+  "claims_linked_to_evidence": 16,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 21,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 1,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 5
+  },
+  "evidence_count": 27,
+  "missing_sections": [
+    "limit"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/rich-family/gemini-runs/20261223-140200-093545"
+}

@@ -1,241 +1,285 @@
 CLEAN_START_OK: {"archive_wiped": 1, "stale_queue_removed": 0}
-[13:30:05] models.list key#23ea73: selected=21
-[13:30:05] models.list key#d4230f: selected=21
-[13:30:05] models.list key#1f2837: selected=21
-[13:30:11]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.4s, step=1)
-SKIP_URL: lental https://lenta.com fetch_err_HTTPError
-SKIP_URL: kupishka https://kupishka.ru fetch_err_URLError
-SKIP_URL: dochochki-sinochki https://www.dochkimaterim.ru fetch_err_URLError
-BATCH QUEUED: 2
-[13:30:13] FETCH start: https://buslik.by
-[13:30:14] FETCH ok (0.3s, 4419 chars): https://buslik.by
-[13:30:14] FETCH start: https://buslik.by/about
-[13:30:14] FETCH ok (0.3s, 3613 chars): https://buslik.by/about
-[13:30:14] FETCH start: https://buslik.by/about-us
-[13:30:21] FETCH ok (7.5s, 4946 chars): https://buslik.by/about-us
-[13:30:21] FETCH start: https://buslik.by/catalog
-[13:30:22] FETCH ok (0.7s, 3167 chars): https://buslik.by/catalog
-[13:30:22] FETCH start: https://buslik.by/collections
-[13:30:28] FETCH ok (5.6s, 4949 chars): https://buslik.by/collections
-[13:30:28] FETCH start: https://buslik.by/categories
-[13:30:34] FETCH ok (5.9s, 4948 chars): https://buslik.by/categories
-[13:30:34] FETCH start: https://buslik.by/goods
-[13:30:40] FETCH ok (6.6s, 4943 chars): https://buslik.by/goods
-[13:30:40] FETCH start: https://buslik.by/pricing
-[13:30:45] FETCH ok (5.3s, 4945 chars): https://buslik.by/pricing
+[13:54:04] models.list key#23ea73: selected=21
+[13:54:04] models.list key#d4230f: selected=21
+[13:54:05] models.list key#1f2837: selected=21
+[13:54:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
+SKIP_URL: dochkisynochki https://www.dochkisynochki.ru fetch_err_URLError
+SKIP_URL: korablik https://www.korablik.ru fetch_err_URLError
+SKIP_URL: dom-igrushek https://www.dom-igrushek.ru fetch_err_URLError
+SKIP_URL: mothercare https://www.mothercare.ru fetch_err_URLError
+SKIP_URL: bebelovi https://bebelovi.ru fetch_err_URLError
+SKIP_URL: kupikolyasku https://www.kupikolyasku.ru thin_page_217
+SKIP_URL: babyshop https://www.babyshop.com fetch_err_HTTPError
+SKIP_URL: domro https://www.domro.ru fetch_err_URLError
+BATCH QUEUED: 1
+[13:54:14] FETCH start: https://www.detmir.ru
+[13:54:15] FETCH ok (1.0s, 12000 chars): https://www.detmir.ru
+[13:54:15] FETCH start: https://www.detmir.ru/about
+[13:54:16] FETCH ok (0.9s, 7288 chars): https://www.detmir.ru/about
+[13:54:16] FETCH start: https://www.detmir.ru/about-us
+[13:54:25] FETCH ok (9.0s, 7279 chars): https://www.detmir.ru/about-us
+[13:54:25] FETCH start: https://www.detmir.ru/catalog
+[13:54:26] FETCH ok (1.1s, 7294 chars): https://www.detmir.ru/catalog
+[13:54:26] FETCH start: https://www.detmir.ru/collections
+[13:54:26] FETCH ok (0.5s, 4425 chars): https://www.detmir.ru/collections
+[13:54:26] FETCH start: https://www.detmir.ru/categories
+[13:54:36] FETCH ok (9.6s, 7243 chars): https://www.detmir.ru/categories
+[13:54:36] FETCH start: https://www.detmir.ru/delivery
+[13:54:53] FETCH ok (17.0s, 7237 chars): https://www.detmir.ru/delivery
+[13:54:53] FETCH start: https://www.detmir.ru/payment
+[13:55:04] FETCH ok (10.9s, 7276 chars): https://www.detmir.ru/payment
+[13:55:04] FETCH start: https://www.detmir.ru/return
+[13:55:17] FETCH ok (13.3s, 7231 chars): https://www.detmir.ru/return
+[13:55:17] FETCH start: https://www.detmir.ru/promo
+[13:55:34] FETCH ok (16.9s, 7228 chars): https://www.detmir.ru/promo
+[13:55:34] FETCH start: https://www.detmir.ru/goods
+[13:55:44] FETCH ok (10.4s, 7228 chars): https://www.detmir.ru/goods
 PROFILE active: kids-products
-[13:30:45] PASS start 'capability' on 7 page(s)
-[13:30:46] models.list key#23ea73: selected=21
-[13:30:46] models.list key#d4230f: selected=21
-[13:30:46] models.list key#1f2837: selected=21
-[13:30:47]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[13:30:59]   OK  #2 key#d4230f | gemini-3.5-flash-lite (6.6s, step=2)
-  PASS done 'capability': raw=7 sample_url=https://buslik.by
-[13:30:59] PASS start 'pricing' on 8 page(s)
-[13:31:01]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.3s, step=1)
-[13:31:07]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.7s, step=1)
-  PASS done 'pricing': raw=0 sample_url=None
-[13:31:07] PASS start 'limit' on 8 page(s)
-[13:31:16]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.8s, step=1)
-  PASS done 'limit': raw=4 sample_url=https://buslik.by
-[13:31:16] PASS start 'caveat' on 7 page(s)
-[13:31:22]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[13:31:29]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (1.3s, step=2)
-  PASS done 'caveat': raw=1 sample_url=https://buslik.by/about-us
-[13:31:29] PASS start 'alternative' on 7 page(s)
-[13:31:35]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[13:31:59]   OK  #2 key#23ea73 | gemini-3-flash-preview (16.9s, step=2)
-  PASS done 'alternative': raw=15 sample_url=https://buslik.by
+[13:55:44] PASS start 'capability' on 11 page(s)
+[13:55:44] models.list key#23ea73: selected=21
+[13:55:44] models.list key#d4230f: selected=21
+[13:55:44] models.list key#1f2837: selected=21
+[13:55:48]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.2s, step=1)
+  PASS done 'capability': raw=10 sample_url=https://www.detmir.ru
+[13:55:48] PASS start 'pricing' on 11 page(s)
+[13:55:56]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:56:00]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:56:06]   ERR #3 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:56:13]   ERR #4 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=65026s)
+[13:56:31]   OK  #5 key#d4230f | gemini-3-flash-preview (11.8s, step=5)
+  PASS done 'pricing': raw=15 sample_url=https://www.detmir.ru
+[13:56:31] PASS start 'limit' on 11 page(s)
+[13:56:55]   OK  #1 key#d4230f | gemini-3-flash-preview (23.6s, step=1)
+  PASS done 'limit': raw=3 sample_url=https://www.detmir.ru/collections/
+[13:56:55] PASS start 'caveat' on 11 page(s)
+[13:57:12]   OK  #1 key#d4230f | gemini-3-flash-preview (17.1s, step=1)
+  PASS done 'caveat': raw=15 sample_url=https://www.detmir.ru/about
+[13:57:12] PASS start 'alternative' on 11 page(s)
+[13:57:25]   OK  #1 key#d4230f | gemini-3-flash-preview (12.7s, step=1)
+  PASS done 'alternative': raw=15 sample_url=https://www.detmir.ru/about
 {
-  "candidate_id": "2494078b50d6cb22782f",
-  "item_id": "buslik",
-  "item_name": "Буслiк",
-  "fetched_at": "2026-12-23T13:31:59Z",
+  "candidate_id": "2173685bb977be3029b8",
+  "item_id": "detmir",
+  "item_name": "Detmir",
+  "fetched_at": "2026-12-23T13:57:25Z",
   "fetch_results": [
     {
-      "url": "https://buslik.by",
-      "text_length": 4419,
+      "url": "https://www.detmir.ru",
+      "text_length": 24673,
       "status": "fetched"
     },
     {
-      "url": "https://buslik.by/about",
-      "text_length": 3613,
+      "url": "https://www.detmir.ru/about",
+      "text_length": 7288,
       "status": "fetched"
     },
     {
-      "url": "https://buslik.by/about-us",
-      "text_length": 4946,
+      "url": "https://www.detmir.ru/about-us",
+      "text_length": 7279,
       "status": "fetched"
     },
     {
-      "url": "https://buslik.by/catalog/services",
-      "text_length": 3167,
+      "url": "https://www.detmir.ru/catalog",
+      "text_length": 7294,
       "status": "fetched"
     },
     {
-      "url": "https://buslik.by/collections",
-      "text_length": 4949,
+      "url": "https://www.detmir.ru/collections/",
+      "text_length": 4425,
       "status": "fetched"
     },
     {
-      "url": "https://buslik.by/categories",
-      "text_length": 4948,
+      "url": "https://www.detmir.ru/categories",
+      "text_length": 7243,
       "status": "fetched"
     },
     {
-      "url": "https://buslik.by/goods",
-      "text_length": 4943,
+      "url": "https://www.detmir.ru/delivery",
+      "text_length": 7237,
       "status": "fetched"
     },
     {
-      "url": "https://buslik.by/pricing",
-      "text_length": 4945,
+      "url": "https://www.detmir.ru/payment",
+      "text_length": 7276,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.ru/return",
+      "text_length": 7231,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.ru/promo",
+      "text_length": 7228,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.ru/goods",
+      "text_length": 7228,
       "status": "fetched"
     }
   ],
   "duplicate_text_pages_skipped": 0,
   "gemini_model": "gemini-3-flash-preview",
   "gemini_usage": {
-    "promptTokenCount": 12497,
-    "candidatesTokenCount": 1918,
-    "totalTokenCount": 17256,
+    "promptTokenCount": 32625,
+    "candidatesTokenCount": 1468,
+    "totalTokenCount": 36274,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 12497
+        "tokenCount": 32625
       }
     ],
-    "thoughtsTokenCount": 2841,
+    "thoughtsTokenCount": 2181,
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 27,
-  "claims_accepted_after_exact_quote_check": 26,
-  "claims_linked_to_evidence": 26,
-  "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 27,
-  "quote_match_fuzzy": 0,
+  "gemini_claims_returned": 58,
+  "claims_accepted_after_exact_quote_check": 29,
+  "claims_linked_to_evidence": 29,
+  "claims_unlinked_from_evidence": 7,
+  "quote_match_exact": 30,
+  "quote_match_fuzzy": 8,
   "dropped_claims_by_reason": {
     "bad_category": 0,
     "url_not_fetched": 0,
     "missing_text_fields": 0,
     "malformed_claim": 0,
-    "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 0,
-    "duplicate_quote": 1
+    "quote_or_statement_too_short": 1,
+    "quote_not_in_page": 19,
+    "duplicate_quote": 2
   },
-  "evidence_count": 30,
-  "missing_sections": [
-    "pricing"
-  ],
+  "evidence_count": 44,
+  "missing_sections": [],
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/buslik/gemini-runs/20261223-133159-469037"
+  "output": "/var/lib/megacatalog-kids-products/research/detmir/gemini-runs/20261223-135725-918995"
 }
-[13:31:59] FETCH start: https://www.eldorado.ru
-[13:32:03] FETCH ok (3.5s, 4507 chars): https://www.eldorado.ru
-[13:32:03] FETCH start: https://www.eldorado.ru/about
-[13:32:13] FETCH ok (10.4s, 1351 chars): https://www.eldorado.ru/about
-[13:32:13] FETCH start: https://www.eldorado.ru/about-us
-[13:32:22] FETCH ok (9.4s, 1360 chars): https://www.eldorado.ru/about-us
-[13:32:22] FETCH start: https://www.eldorado.ru/catalog
-[13:32:34] FETCH ok (11.7s, 1357 chars): https://www.eldorado.ru/catalog
-[13:32:34] FETCH start: https://www.eldorado.ru/collections
-[13:32:43] FETCH ok (9.2s, 1369 chars): https://www.eldorado.ru/collections
-[13:32:43] FETCH start: https://www.eldorado.ru/categories
-[13:32:53] FETCH ok (9.5s, 1366 chars): https://www.eldorado.ru/categories
-[13:32:53] FETCH start: https://www.eldorado.ru/goods
-[13:33:00] FETCH ok (7.8s, 1351 chars): https://www.eldorado.ru/goods
-[13:33:00] FETCH start: https://www.eldorado.ru/pricing
-[13:33:12] FETCH ok (11.5s, 1357 chars): https://www.eldorado.ru/pricing
+[13:57:26] FETCH start: https://www.detmir.kz
+[13:57:26] FETCH ok (0.9s, 12000 chars): https://www.detmir.kz
+[13:57:26] FETCH start: https://www.detmir.kz/about
+[13:57:37] FETCH ok (10.8s, 5260 chars): https://www.detmir.kz/about
+[13:57:37] FETCH start: https://www.detmir.kz/about-us
+[13:57:45] FETCH ok (8.0s, 5266 chars): https://www.detmir.kz/about-us
+[13:57:45] FETCH start: https://www.detmir.kz/catalog
+[13:57:54] FETCH ok (9.0s, 5264 chars): https://www.detmir.kz/catalog
+[13:57:54] FETCH start: https://www.detmir.kz/collections
+[13:57:55] FETCH ok (0.4s, 2077 chars): https://www.detmir.kz/collections
+[13:57:55] FETCH start: https://www.detmir.kz/categories
+[13:58:04] FETCH ok (9.6s, 5270 chars): https://www.detmir.kz/categories
+[13:58:04] FETCH start: https://www.detmir.kz/delivery
+[13:58:13] FETCH ok (8.9s, 5266 chars): https://www.detmir.kz/delivery
+[13:58:13] FETCH start: https://www.detmir.kz/payment
+[13:58:21] FETCH ok (8.1s, 5264 chars): https://www.detmir.kz/payment
+[13:58:21] FETCH start: https://www.detmir.kz/return
+[13:58:30] FETCH ok (8.5s, 5262 chars): https://www.detmir.kz/return
+[13:58:30] FETCH start: https://www.detmir.kz/promo
+[13:58:44] FETCH ok (14.5s, 5260 chars): https://www.detmir.kz/promo
+[13:58:44] FETCH start: https://www.detmir.kz/goods
+[13:58:53] FETCH ok (8.8s, 5260 chars): https://www.detmir.kz/goods
 PROFILE active: kids-products
-[13:33:12] PASS start 'capability' on 7 page(s)
-[13:33:12] models.list key#23ea73: selected=21
-[13:33:12] models.list key#d4230f: selected=21
-[13:33:12] models.list key#1f2837: selected=21
-[13:33:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.9s, step=1)
-[13:33:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
-  PASS done 'capability': raw=0 sample_url=None
-[13:33:20] PASS start 'pricing' on 8 page(s)
-[13:33:27]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
-  PASS done 'pricing': raw=1 sample_url=https://www.eldorado.ru
-[13:33:27] PASS start 'limit' on 8 page(s)
-[13:33:34]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
-[13:33:44]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.6s, step=1)
-  PASS done 'limit': raw=0 sample_url=None
-[13:33:44] PASS start 'caveat' on 7 page(s)
-[13:33:48]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
-  PASS done 'caveat': raw=2 sample_url=https://www.eldorado.ru/about
-[13:33:48] PASS start 'alternative' on 7 page(s)
-[13:33:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
-[13:34:02]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.7s, step=1)
-  PASS done 'alternative': raw=0 sample_url=None
+[13:58:53] PASS start 'capability' on 11 page(s)
+[13:58:53] models.list key#23ea73: selected=21
+[13:58:53] models.list key#d4230f: selected=21
+[13:58:53] models.list key#1f2837: selected=21
+[13:59:00]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (7.0s, step=1)
+  PASS done 'capability': raw=5 sample_url=https://detmir.kz/
+[13:59:00] PASS start 'pricing' on 11 page(s)
+[13:59:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (7.2s, step=1)
+  PASS done 'pricing': raw=10 sample_url=https://detmir.kz/
+[13:59:07] PASS start 'limit' on 11 page(s)
+[13:59:09]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:59:19]   OK  #2 key#d4230f | gemini-3.5-flash-lite (4.8s, step=2)
+  PASS done 'limit': raw=15 sample_url=https://detmir.kz/
+[13:59:19] PASS start 'caveat' on 11 page(s)
+[13:59:22]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.9s, step=1)
+[13:59:29]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.8s, step=1)
+  PASS done 'caveat': raw=0 sample_url=None
+[13:59:29] PASS start 'alternative' on 11 page(s)
+[13:59:37]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.1s, step=1)
+  PASS done 'alternative': raw=1 sample_url=https://www.detmir.kz/about
 {
-  "candidate_id": "daf0956585f7178240d7",
-  "item_id": "eldorado-kids",
-  "item_name": "Eldorado Kids",
-  "fetched_at": "2026-12-23T13:34:02Z",
+  "candidate_id": "4e4e5f17c476f82ad2f5",
+  "item_id": "vozrast",
+  "item_name": "Vozrast",
+  "fetched_at": "2026-12-23T13:59:37Z",
   "fetch_results": [
     {
-      "url": "https://www.eldorado.ru",
-      "text_length": 4507,
+      "url": "https://detmir.kz/",
+      "text_length": 12519,
       "status": "fetched"
     },
     {
-      "url": "https://www.eldorado.ru/about",
-      "text_length": 1351,
+      "url": "https://www.detmir.kz/about",
+      "text_length": 5260,
       "status": "fetched"
     },
     {
-      "url": "https://www.eldorado.ru/about-us",
-      "text_length": 1360,
+      "url": "https://www.detmir.kz/about-us",
+      "text_length": 5266,
       "status": "fetched"
     },
     {
-      "url": "https://www.eldorado.ru/catalog",
-      "text_length": 1357,
+      "url": "https://www.detmir.kz/catalog",
+      "text_length": 5264,
       "status": "fetched"
     },
     {
-      "url": "https://www.eldorado.ru/collections",
-      "text_length": 1369,
+      "url": "https://detmir.kz/collections/",
+      "text_length": 2077,
       "status": "fetched"
     },
     {
-      "url": "https://www.eldorado.ru/categories",
-      "text_length": 1366,
+      "url": "https://www.detmir.kz/categories",
+      "text_length": 5270,
       "status": "fetched"
     },
     {
-      "url": "https://www.eldorado.ru/goods",
-      "text_length": 1351,
+      "url": "https://www.detmir.kz/delivery",
+      "text_length": 5266,
       "status": "fetched"
     },
     {
-      "url": "https://www.eldorado.ru/pricing",
-      "text_length": 1357,
+      "url": "https://www.detmir.kz/payment",
+      "text_length": 5264,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.kz/return",
+      "text_length": 5262,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.kz/promo",
+      "text_length": 5260,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.kz/goods",
+      "text_length": 5260,
       "status": "fetched"
     }
   ],
   "duplicate_text_pages_skipped": 0,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 7237,
-    "candidatesTokenCount": 5,
-    "totalTokenCount": 7242,
+    "promptTokenCount": 23743,
+    "candidatesTokenCount": 55,
+    "totalTokenCount": 23798,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 7237
+        "tokenCount": 23743
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 3,
-  "claims_accepted_after_exact_quote_check": 2,
-  "claims_linked_to_evidence": 2,
+  "gemini_claims_returned": 31,
+  "claims_accepted_after_exact_quote_check": 13,
+  "claims_linked_to_evidence": 13,
   "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 2,
+  "quote_match_exact": 21,
   "quote_match_fuzzy": 0,
   "dropped_claims_by_reason": {
     "bad_category": 0,
@@ -243,92 +287,326 @@ PROFILE active: kids-products
     "missing_text_fields": 0,
     "malformed_claim": 0,
     "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 1,
-    "duplicate_quote": 0
+    "quote_not_in_page": 10,
+    "duplicate_quote": 8
   },
-  "evidence_count": 8,
+  "evidence_count": 21,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/vozrast/gemini-runs/20261223-135937-187078"
+}
+[13:59:37] FETCH start: https://richfamily.ru
+[13:59:46] FETCH ok (8.9s, 3537 chars): https://richfamily.ru
+[13:59:46] FETCH start: https://richfamily.ru/about
+[13:59:46] FETCH ok (0.6s, 1347 chars): https://richfamily.ru/about
+[13:59:46] FETCH start: https://richfamily.ru/about-us
+[13:59:54] FETCH ok (7.7s, 2473 chars): https://richfamily.ru/about-us
+[13:59:54] FETCH start: https://richfamily.ru/catalog
+[14:00:02] FETCH ok (8.0s, 3568 chars): https://richfamily.ru/catalog
+[14:00:02] FETCH start: https://richfamily.ru/collections
+[14:00:08] FETCH ok (6.2s, 2479 chars): https://richfamily.ru/collections
+[14:00:08] FETCH start: https://richfamily.ru/categories
+[14:00:16] FETCH ok (7.9s, 2477 chars): https://richfamily.ru/categories
+[14:00:16] FETCH start: https://richfamily.ru/delivery
+[14:00:23] FETCH ok (7.1s, 2473 chars): https://richfamily.ru/delivery
+[14:00:23] FETCH start: https://richfamily.ru/payment
+[14:00:31] FETCH ok (7.5s, 2471 chars): https://richfamily.ru/payment
+[14:00:31] FETCH start: https://richfamily.ru/return
+[14:00:38] FETCH ok (6.8s, 2469 chars): https://richfamily.ru/return
+[14:00:38] FETCH start: https://richfamily.ru/promo
+[14:00:48] FETCH ok (10.5s, 2467 chars): https://richfamily.ru/promo
+[14:00:48] FETCH start: https://richfamily.ru/goods
+[14:00:57] FETCH ok (8.6s, 2467 chars): https://richfamily.ru/goods
+[14:00:57] FETCH start: https://richfamily.ru/faq
+[14:01:06] FETCH ok (9.2s, 2463 chars): https://richfamily.ru/faq
+[14:01:06] FETCH start: https://richfamily.ru/pricing
+[14:01:13] FETCH ok (7.1s, 2471 chars): https://richfamily.ru/pricing
+PROFILE active: kids-products
+[14:01:13] PASS start 'capability' on 12 page(s)
+[14:01:13] models.list key#23ea73: selected=21
+[14:01:13] models.list key#d4230f: selected=21
+[14:01:13] models.list key#1f2837: selected=21
+[14:01:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+  PASS done 'capability': raw=10 sample_url=https://richfamily.ru
+[14:01:16] PASS start 'pricing' on 13 page(s)
+[14:01:22]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.0s, step=1)
+  PASS done 'pricing': raw=3 sample_url=https://richfamily.ru/about
+[14:01:22] PASS start 'limit' on 13 page(s)
+[14:01:28]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:01:35]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.2s, step=2)
+  PASS done 'limit': raw=3 sample_url=https://richfamily.ru/about
+[14:01:35] PASS start 'caveat' on 12 page(s)
+[14:01:43]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.6s, step=1)
+  PASS done 'caveat': raw=1 sample_url=https://richfamily.ru/
+[14:01:43] PASS start 'alternative' on 12 page(s)
+[14:01:49]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:02:00]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (4.2s, step=2)
+  PASS done 'alternative': raw=5 sample_url=https://richfamily.ru/about
+{
+  "candidate_id": "ef953e0883720312f7f1",
+  "item_id": "rich-family",
+  "item_name": "Rich Family",
+  "fetched_at": "2026-12-23T14:02:00Z",
+  "fetch_results": [
+    {
+      "url": "https://richfamily.ru",
+      "text_length": 3537,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/about",
+      "text_length": 1347,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/about-us",
+      "text_length": 2473,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/catalog",
+      "text_length": 3568,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/collections",
+      "text_length": 2479,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/categories",
+      "text_length": 2477,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/delivery",
+      "text_length": 2473,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/payment",
+      "text_length": 2471,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/return",
+      "text_length": 2469,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/promo",
+      "text_length": 2467,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/goods",
+      "text_length": 2467,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/faq",
+      "text_length": 2463,
+      "status": "fetched"
+    },
+    {
+      "url": "https://richfamily.ru/pricing",
+      "text_length": 2471,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 12669,
+    "candidatesTokenCount": 427,
+    "totalTokenCount": 13096,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12669
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 22,
+  "claims_accepted_after_exact_quote_check": 16,
+  "claims_linked_to_evidence": 16,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 21,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 1,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 5
+  },
+  "evidence_count": 27,
   "missing_sections": [
-    "capability",
-    "limit",
-    "alternative"
+    "limit"
   ],
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/eldorado-kids/gemini-runs/20261223-133402-630871"
+  "output": "/var/lib/megacatalog-kids-products/research/rich-family/gemini-runs/20261223-140200-093545"
 }
-[13:34:02] FETCH start: https://buslik.by/
-[13:34:03] FETCH ok (0.3s, 4419 chars): https://buslik.by/
-[13:34:03] FETCH start: https://buslik.by/about
-[13:34:03] FETCH ok (0.2s, 3613 chars): https://buslik.by/about
-[13:34:03] FETCH start: https://buslik.by/about-us
-[13:34:04] FETCH ok (0.8s, 4946 chars): https://buslik.by/about-us
-[13:34:04] FETCH start: https://buslik.by/catalog/services
-[13:34:04] FETCH ok (0.3s, 3167 chars): https://buslik.by/catalog/services
-[13:34:04] FETCH start: https://buslik.by/collections
-[13:34:05] FETCH ok (0.7s, 4949 chars): https://buslik.by/collections
-[13:34:05] FETCH start: https://buslik.by/categories
-[13:34:05] FETCH ok (0.4s, 4948 chars): https://buslik.by/categories
-[13:34:05] models.list key#23ea73: selected=21
-[13:34:05] models.list key#d4230f: selected=21
-[13:34:05] models.list key#1f2837: selected=21
-[13:34:07]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[13:34:19]   OK  #2 key#d4230f | gemini-3.5-flash-lite (6.4s, step=2)
-USE_CASES_OK buslik: status=partial supported=0 partial=2 alts=0
-[13:34:19] FETCH start: https://www.eldorado.ru/
-[13:34:21] FETCH ok (2.6s, 4290 chars): https://www.eldorado.ru/
-[13:34:21] FETCH start: https://www.eldorado.ru/about
-[13:34:23] FETCH ok (2.0s, 1351 chars): https://www.eldorado.ru/about
-[13:34:23] FETCH start: https://www.eldorado.ru/about-us
-[13:34:25] FETCH ok (2.0s, 1360 chars): https://www.eldorado.ru/about-us
-[13:34:25] FETCH start: https://www.eldorado.ru/catalog
-[13:34:27] FETCH ok (2.0s, 1357 chars): https://www.eldorado.ru/catalog
-[13:34:27] FETCH start: https://www.eldorado.ru/collections
-[13:34:29] FETCH ok (2.0s, 1369 chars): https://www.eldorado.ru/collections
-[13:34:29] FETCH start: https://www.eldorado.ru/categories
-[13:34:31] FETCH ok (2.1s, 1366 chars): https://www.eldorado.ru/categories
-[13:34:35]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.2s, step=1)
-USE_CASES_OK eldorado-kids: status=insufficient supported=0 partial=0 alts=0
-(node:402582) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+[14:02:00] FETCH start: https://www.detmir.ru/
+[14:02:00] FETCH ok (0.8s, 12000 chars): https://www.detmir.ru/
+[14:02:00] FETCH start: https://www.detmir.ru/about
+[14:02:02] FETCH ok (1.0s, 7288 chars): https://www.detmir.ru/about
+[14:02:02] FETCH start: https://www.detmir.ru/about-us
+[14:02:02] FETCH ok (0.8s, 7279 chars): https://www.detmir.ru/about-us
+[14:02:02] FETCH start: https://www.detmir.ru/catalog
+[14:02:03] FETCH ok (1.0s, 7294 chars): https://www.detmir.ru/catalog
+[14:02:03] FETCH start: https://www.detmir.ru/collections
+[14:02:04] FETCH ok (0.3s, 4425 chars): https://www.detmir.ru/collections
+[14:02:04] FETCH start: https://www.detmir.ru/categories
+[14:02:04] FETCH ok (0.9s, 7243 chars): https://www.detmir.ru/categories
+[14:02:05] models.list key#23ea73: selected=21
+[14:02:05] models.list key#d4230f: selected=21
+[14:02:05] models.list key#1f2837: selected=21
+[14:02:06]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:02:16]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:02:23]   ERR #3 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:02:26]   ERR #4 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=64653s)
+[14:02:35]   ERR #5 key#d4230f | gemini-3-flash-preview -> HTTP 503 (scope=model, cd=60s)
+[14:02:52]   OK  #6 key#1f2837 | gemini-3-flash-preview (12.0s, step=6)
+USE_CASES_OK detmir: status=partial supported=0 partial=1 alts=0
+[14:02:52] FETCH start: https://detmir.kz/
+[14:02:53] FETCH ok (0.8s, 12000 chars): https://detmir.kz/
+[14:02:53] FETCH start: https://www.detmir.kz/about
+[14:02:53] FETCH ok (0.9s, 5260 chars): https://www.detmir.kz/about
+[14:02:53] FETCH start: https://www.detmir.kz/about-us
+[14:02:54] FETCH ok (0.9s, 5266 chars): https://www.detmir.kz/about-us
+[14:02:54] FETCH start: https://www.detmir.kz/catalog
+[14:02:56] FETCH ok (1.3s, 5264 chars): https://www.detmir.kz/catalog
+[14:02:56] FETCH start: https://detmir.kz/collections
+[14:02:56] FETCH ok (0.3s, 2077 chars): https://detmir.kz/collections
+[14:02:56] FETCH start: https://www.detmir.kz/categories
+[14:02:57] FETCH ok (0.8s, 5270 chars): https://www.detmir.kz/categories
+[14:03:13]   OK  #1 key#1f2837 | gemini-3-flash-preview (16.2s, step=1)
+USE_CASES_OK vozrast: status=partial supported=0 partial=3 alts=1
+[14:03:13] FETCH start: https://richfamily.ru/
+[14:03:14] FETCH ok (1.4s, 3537 chars): https://richfamily.ru/
+[14:03:14] FETCH start: https://richfamily.ru/about
+[14:03:15] FETCH ok (0.6s, 1347 chars): https://richfamily.ru/about
+[14:03:15] FETCH start: https://richfamily.ru/about-us
+[14:03:16] FETCH ok (0.8s, 2473 chars): https://richfamily.ru/about-us
+[14:03:16] FETCH start: https://richfamily.ru/catalog
+[14:03:18] FETCH ok (2.1s, 3568 chars): https://richfamily.ru/catalog
+[14:03:18] FETCH start: https://richfamily.ru/collections
+[14:03:19] FETCH ok (0.7s, 2479 chars): https://richfamily.ru/collections
+[14:03:19] FETCH start: https://richfamily.ru/categories
+[14:03:19] FETCH ok (0.9s, 2477 chars): https://richfamily.ru/categories
+[14:03:30]   OK  #1 key#1f2837 | gemini-3-flash-preview (10.7s, step=1)
+USE_CASES_OK rich-family: status=partial supported=0 partial=2 alts=0
+(node:403642) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-[13:34:35] models.list key#23ea73: selected=21
-[13:34:35] models.list key#d4230f: selected=21
-[13:34:35] models.list key#1f2837: selected=21
-[13:34:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.1s, step=1)
-buslik (20261223-133159-469037): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[13:34:44]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
-buslik (20261223-133159-469037): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
-[13:34:53]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.1s, step=1)
-buslik (20261223-133159-469037): chunk 3 (8 claims, 8 assessed) -> semantic-assessments.json
-buslik (20261223-133159-469037): model=gemini-3.5-flash-lite counts={'entailed': 25, 'inconclusive': 1} assessed=26 -> semantic-assessments.json
-[13:34:53] models.list key#23ea73: selected=21
-[13:34:54] models.list key#d4230f: selected=21
-[13:34:54] models.list key#1f2837: selected=21
-[13:34:54]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[13:35:08]   OK  #2 key#d4230f | gemini-3.5-flash-lite (7.3s, step=2)
-eldorado-kids (20261223-133402-630871): chunk 1 (2 claims, 2 assessed) -> semantic-assessments.json
-eldorado-kids (20261223-133402-630871): model=gemini-3.5-flash-lite counts={'inconclusive': 1, 'entailed': 1} assessed=2 -> semantic-assessments.json
-QUARANTINED   | Буслiк     | supported=25 rejected=1 | seo=REVISE qg=REVISE index=true
+[14:03:30] models.list key#23ea73: selected=21
+[14:03:31] models.list key#d4230f: selected=21
+[14:03:31] models.list key#1f2837: selected=21
+[14:03:40]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (8.9s, step=1)
+detmir (20261223-135725-918995): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[14:03:40]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:03:52]   OK  #2 key#d4230f | gemini-3.5-flash-lite (6.0s, step=2)
+detmir (20261223-135725-918995): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
+[14:03:55]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:04:03]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (2.9s, step=2)
+detmir (20261223-135725-918995): chunk 3 (9 claims, 9 assessed) -> semantic-assessments.json
+[14:04:08]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:04:15]   ERR #2 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=64544s)
+[14:04:28]   OK  #3 key#d4230f | gemini-3-flash-preview (5.9s, step=3)
+detmir (20261223-135725-918995): chunk 4 (2 claims, 2 assessed) -> semantic-assessments.json
+detmir (20261223-135725-918995): model=gemini-3-flash-preview counts={'entailed': 18, 'inconclusive': 11} assessed=29 -> semantic-assessments.json
+[14:04:28] models.list key#23ea73: selected=21
+[14:04:28] models.list key#d4230f: selected=21
+[14:04:28] models.list key#1f2837: selected=21
+[14:04:32]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.1s, step=1)
+rich-family (20261223-140200-093545): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[14:04:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.8s, step=1)
+rich-family (20261223-140200-093545): chunk 2 (7 claims, 7 assessed) -> semantic-assessments.json
+rich-family (20261223-140200-093545): model=gemini-3.5-flash-lite counts={'entailed': 15, 'inconclusive': 1} assessed=16 -> semantic-assessments.json
+[14:04:39] models.list key#23ea73: selected=21
+[14:04:39] models.list key#d4230f: selected=21
+[14:04:39] models.list key#1f2837: selected=21
+[14:04:40]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+vozrast (20261223-135937-187078): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[14:04:47]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+vozrast (20261223-135937-187078): chunk 2 (4 claims, 4 assessed) -> semantic-assessments.json
+vozrast (20261223-135937-187078): model=gemini-3.5-flash-lite counts={'entailed': 9, 'inconclusive': 4} assessed=13 -> semantic-assessments.json
+AUTO_APPROVED | Detmir     | supported=19 rejected=11 | seo=APPROVE qg=APPROVE index=true
+QUARANTINED   | Rich Family | supported=15 rejected=1 | seo=REVISE qg=REVISE index=true
    reasons: [
-  'Required sections lacking supported Claim coverage: pricing',
-  'Required section lacks current supported coverage: pricing',
+  'Required sections lacking supported Claim coverage: limit',
+  'Required section lacks current supported coverage: limit',
   'Latest seo_review decision is REVISE'
 ]
-QUARANTINED   | Eldorado Kids | supported=2 rejected=1 | seo=REVISE qg=REVISE index=true
-   reasons: [
-  'Required sections lacking supported Claim coverage: capability, pricing',
-  'Required section lacks current supported coverage: capability',
-  'Required section lacks current supported coverage: pricing',
-  'Latest seo_review decision is REVISE'
-]
-EXPORT_CACHE: cached=0 new_or_updated=0
-EXPORT_OK: approved=0 quarantined=2 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
-BUILT FULL CARDS: 0 []
-SEO_OK: linked=0 sitemap_urls=1 origin=https://megacatalog-ai.vercel.app
-I18N_OK: langs=ru,uk,en pages_per_lang=1 sitemap_urls=3
-ARCHIVE_OK: {"approved": 0, "archived": ["buslik", "eldorado-kids"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261223-133508Z", "queue_kept": 2}
+AUTO_APPROVED | Vozrast    | supported=10 rejected=4 | seo=APPROVE qg=APPROVE index=true
+EXPORT_NEW: detmir (runId=20261223-135725-918995, facts=0)
+EXPORT_NEW: vozrast (runId=20261223-135937-187078, facts=0)
+EXPORT_CACHE: cached=0 new_or_updated=2
+EXPORT_OK: approved=2 quarantined=1 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
+BUILT FULL CARDS: 2 ['detmir', 'vozrast']
+SEO_OK: linked=2 sitemap_urls=3 origin=https://megacatalog-ai.vercel.app
+[14:04:48] models.list key#23ea73: selected=21
+[14:04:48] models.list key#d4230f: selected=21
+[14:04:48] models.list key#1f2837: selected=21
+[14:04:49]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
+[14:05:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (12.1s, step=1)
+[14:05:07]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:05:20]   OK  #2 key#d4230f | gemini-3.5-flash-lite (6.0s, step=2)
+[14:05:21]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.5s, step=1)
+[14:05:28]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:05:37]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (2.0s, step=2)
+[14:05:47]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (5.0s, step=1)
+[14:05:52]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (3.5s, step=1)
+[14:05:56]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[14:06:03]   ERR #2 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=64436s)
+[14:06:24]   OK  #3 key#d4230f | gemini-3-flash-preview (14.3s, step=3)
+[14:06:29]   OK  #1 key#d4230f | gemini-3-flash-preview (4.4s, step=1)
+[14:06:31]   ERR #1 key#d4230f | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=64408s)
+[14:06:44]   OK  #2 key#1f2837 | gemini-3-flash-preview (6.1s, step=2)
+[14:06:54]   OK  #1 key#1f2837 | gemini-3-flash-preview (8.5s, step=1)
+[14:07:00]   OK  #1 key#1f2837 | gemini-3-flash-preview (5.9s, step=1)
+[14:07:09]   OK  #1 key#1f2837 | gemini-3-flash-preview (8.1s, step=1)
+[14:07:20]   OK  #1 key#1f2837 | gemini-3-flash-preview (11.2s, step=1)
+[14:07:34]   OK  #1 key#1f2837 | gemini-3-flash-preview (14.1s, step=1)
+[14:07:46]   OK  #1 key#1f2837 | gemini-3-flash-preview (11.3s, step=1)
+[14:07:54]   OK  #1 key#1f2837 | gemini-3-flash-preview (8.2s, step=1)
+I18N_OK: langs=ru,uk,en pages_per_lang=3 sitemap_urls=9
+ARCHIVE_OK: {"approved": 2, "archived": ["rich-family"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261223-140754Z", "queue_kept": 2}
 Vercel CLI 69.8.0
 Retrieving project…
 Deploying kostruband-blip/megacatalog-kids-products
-✗ Resource is limited - try again in 24 hours (more than 100, code: "api-deployments-free-per-day").
-  Check the billing or feature requirement reported above with a team owner. Retry after that requirement is resolved.
+Uploading [--------------------] (0.0B/133.3KB)
+Uploading [======--------------] (40.0KB/133.3KB)
+Uploading [============--------] (81.2KB/133.3KB)
+Uploading [================----] (113.3KB/133.3KB)
+Uploading [====================] (133.3KB/133.3KB)
+  Inspect         https://vercel.com/kostruband-blip/megacatalog-kids-products/7zrUopesHLr27gX3R2ZxB5aF3rRu
+  Production      https://megacatalog-kids-products-n27m3jqb7-kostruband-blip.vercel.app
+https://megacatalog-kids-products-n27m3jqb7-kostruband-blip.vercel.appBuilding…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Previous build caches not available.
+[2K[1A[2K[G  Production      https://megacatalog-kids-products-n27m3jqb7-kostruband-blip.vercel.app
+Completing…
+▲ Aliased         https://megacatalog-kids-products.vercel.app
+
+✓ Ready in 6s
+
+This directory is not linked. Run vercel link --scope kostruband-blip --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products to link it.
+
+Next steps:
+- Check the production response:
+  vercel curl https://megacatalog-kids-products.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+- View build logs:
+  vercel inspect megacatalog-kids-products-n27m3jqb7-kostruband-blip.vercel.app --logs --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+- Create a new deployment from the same source:
+  vercel redeploy megacatalog-kids-products-n27m3jqb7-kostruband-blip.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products

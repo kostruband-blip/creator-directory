@@ -1,0 +1,78 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Потребность в приобретении широкого ассортимента детских товаров, одежды и предметов для семейного досуга в одном месте.",
+      "target_user": "Семьи с детьми, покупатели детских товаров",
+      "workflow": [
+        "Выбор категории в каталоге (Игрушки, Одежда, Коляски и др.)",
+        "Использование мобильного приложения для поиска и выбора товаров",
+        "Оформление покупки с возможностью оплаты частями"
+      ],
+      "expected_output": "Приобретение необходимых товаров для детей и семьи",
+      "required_features": [
+        "Каталог",
+        "Мобильное приложение",
+        "Оплата частями"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://richfamily.ru/",
+          "source_type": "Class A",
+          "exact_quote": "магазин детских товаров",
+          "supports": "Основное назначение продукта"
+        },
+        {
+          "source_url": "https://richfamily.ru/about",
+          "source_type": "Class A",
+          "exact_quote": "Rich Family – сеть семейных гипермаркетов.",
+          "supports": "Позиционирование для семейного использования"
+        },
+        {
+          "source_url": "https://richfamily.ru/",
+          "source_type": "Class A",
+          "exact_quote": "Оплата частями",
+          "supports": "Наличие финансового инструмента для совершения покупок"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Необходимость совершения оптовых закупок или приобретения товаров юридическими лицами.",
+      "target_user": "Юридические лица, оптовики",
+      "workflow": [
+        "Переход в специализированный раздел (Юридическим лицам или Оптовикам)",
+        "Взаимодействие с коммерческим отделом"
+      ],
+      "expected_output": "Заключение договора или совершение оптовой закупки",
+      "required_features": [
+        "Юридическим лицам",
+        "Оптовикам",
+        "Коммерческий отдел"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://richfamily.ru/",
+          "source_type": "Class A",
+          "exact_quote": "Юридическим лицам",
+          "supports": "Наличие сервиса для корпоративных клиентов"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
