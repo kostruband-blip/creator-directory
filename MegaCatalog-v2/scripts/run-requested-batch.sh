@@ -20,14 +20,16 @@ rsync -a --exclude ".venv/" --exclude "node/" --exclude "node_modules/" --exclud
 chmod +x "$MC_ROOT"/scripts/*.sh
 [ -f "$REQ" ] || exit 0
 
-read -r REQ_ID COUNT TOPIC PROFILE < <("$MC_ROOT/.venv/bin/python" -c "
+# Разделение по '|' — темы содержат пробелы, поэтому read по пробелам склеивал
+# TOPIC/PROFILE. Поле topic/profile не содержит '|'.
+IFS='|' read -r REQ_ID COUNT TOPIC PROFILE < <("$MC_ROOT/.venv/bin/python" -c "
 import json, sys
 d = json.loads(open(sys.argv[1], encoding=\"utf-8\").read())
 rid = str(d.get(\"id\") or \"\").strip()
 cnt = max(1, min(5, int(d.get(\"count\") or 1)))
 top = str(d.get(\"topic\") or \"AI video editing, subtitles, dubbing and shorts generators\").strip()
 prof = str(d.get(\"profile\") or \"saas\").strip() or \"saas\"
-print(f\"{rid}\t{cnt}\t{top}\t{prof}\")
+print(f\"{rid}|{cnt}|{top}|{prof}\")
 " "$REQ")
 
 PREV=$(cat "$DONE" 2>/dev/null || true)
