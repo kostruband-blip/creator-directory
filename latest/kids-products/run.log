@@ -1,0 +1,59 @@
+CLEAN_START_OK: {"archive_wiped": 0, "stale_queue_removed": 0}
+[13:04:04] models.list key#23ea73: selected=21
+[13:04:04] models.list key#d4230f: selected=21
+[13:04:04] models.list key#1f2837: selected=21
+[13:04:08]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.9s, step=1)
+SKIP_URL: dochkisynochki https://www.dochkisynochki.ru fetch_err_URLError
+SKIP_URL: korablik https://www.korablik.ru fetch_err_URLError
+SKIP_URL: rich-family https://rf-c.ru fetch_err_URLError
+SKIP_URL: mothercare https://mothercare.ru fetch_err_URLError
+BATCH QUEUED: 2
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/opt/megacatalog/research/gemini_pipeline.py", line 751, in <module>
+    raise SystemExit(main())
+  File "/opt/megacatalog/research/gemini_pipeline.py", line 737, in main
+    return process_one()
+  File "/opt/megacatalog/research/gemini_pipeline.py", line 361, in process_one
+    item = queue.claim_next()
+  File "/opt/megacatalog/discovery/candidate_queue.py", line 118, in claim_next
+    data = self._read()
+  File "/opt/megacatalog/discovery/candidate_queue.py", line 74, in _read
+    raise RuntimeError("Invalid queue schema")
+RuntimeError: Invalid queue schema
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/opt/megacatalog/research/gemini_pipeline.py", line 751, in <module>
+    raise SystemExit(main())
+  File "/opt/megacatalog/research/gemini_pipeline.py", line 737, in main
+    return process_one()
+  File "/opt/megacatalog/research/gemini_pipeline.py", line 361, in process_one
+    item = queue.claim_next()
+  File "/opt/megacatalog/discovery/candidate_queue.py", line 118, in claim_next
+    data = self._read()
+  File "/opt/megacatalog/discovery/candidate_queue.py", line 74, in _read
+    raise RuntimeError("Invalid queue schema")
+RuntimeError: Invalid queue schema
+node:fs:1584
+  const result = binding.readdir(
+                         ^
+
+Error: ENOENT: no such file or directory, scandir '/var/lib/megacatalog-kids-products/research'
+    at Object.readdirSync (node:fs:1584:26)
+    at file:///opt/megacatalog/scripts/run-draft-pipeline.mjs:13:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:116:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'scandir',
+  path: '/var/lib/megacatalog-kids-products/research'
+}
+
+Node.js v22.14.0

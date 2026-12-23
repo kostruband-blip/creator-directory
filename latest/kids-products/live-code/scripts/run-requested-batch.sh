@@ -44,9 +44,10 @@ else
 fi
 export MC_DATA MC_EXPORTS_DIR
 
-# Создаём структуру каталога до flock — lock-файл лежит в $MC_DATA,
-# который для нового каталога может ещё не существовать.
-mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_EXPORTS_DIR"
+# Создаём полную структуру каталога до flock — lock-файл лежит в $MC_DATA,
+# а run-draft-pipeline.mjs читает $MC_DATA/research (ENOENT при первом запуске
+# нового каталога). Все рабочие подпапки создаются заранее.
+mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 
 DONE="$MC_DATA/.last-batch-request-id"
 
