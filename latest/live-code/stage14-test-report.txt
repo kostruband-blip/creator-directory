@@ -1,0 +1,29 @@
+[32m✔ audit: validateWindowsPathSegment rejects ADS, trailing chars, and extended device names [90m(1.90882ms)[39m[39m
+[32m✔ audit: evaluateOsPreflight fails closed on prototype keys, non-strict values, and empty evidence [90m(0.848369ms)[39m[39m
+[32m✔ audit: verifySourceSnapshotAtomicity rejects undefined fields and case-insensitive duplicates [90m(0.341883ms)[39m[39m
+[32m✔ audit: validatePathFamily blocks prototype names, missing link booleans, and sourceCopySubset .next [90m(0.546446ms)[39m[39m
+[32m✔ audit: path matrix rejects mismatched existingChain and non-object nodeMap [90m(1.03057ms)[39m[39m
+[32m✔ audit: HTML validator rejects substring canonical match and backslash relative link [90m(1.90338ms)[39m[39m
+[32m✔ audit: materializeVerifiedReleaseInput enforces arity and rejects untrusted token [90m(0.680927ms)[39m[39m
+[32m✔ R14-B12: UTF-8 byte order and locales [90m(1.753418ms)[39m[39m
+[32m✔ R14-B13: HTML robots, canonical, lang and brokenInternalLinks [90m(1.632857ms)[39m[39m
+[32m✔ R14-B15: exclusive write on POSIX or fail-closed without O_NOFOLLOW [90m(2.545347ms)[39m[39m
+[32m✔ posix-adapter: rejects win32 fail-closed even when binding looks complete [90m(1.511056ms)[39m[39m
+[32m✔ posix-adapter: rejects missing O_NOFOLLOW or missing descriptor method [90m(0.265003ms)[39m[39m
+[32m✔ posix-adapter: returns frozen ops object on linux when all capabilities are confirmed [90m(0.289883ms)[39m[39m
+[32m✔ posix-loader: fails closed on win32 without calling requireFn [90m(1.413135ms)[39m[39m
+[32m✔ posix-loader: binds validated addon on linux and rejects incomplete addon [90m(0.439604ms)[39m[39m
+[32m✔ stage14-site-generator: empty catalog produces empty output [90m(2.236704ms)[39m[39m
+[32m✔ stage14-site-generator: deterministic locales, slug filter, sitemap and manifest [90m(4.399127ms)[39m[39m
+[32m✔ stage14-site-generator: rejects non-https origin [90m(0.509686ms)[39m[39m
+[32m✔ stage14-site-generator: adaptDatasetToSiteItems filters unpublished, synthetic and bad slugs [90m(1.012531ms)[39m[39m
+[32m✔ stage14-site-generator: renders escaped item title and localized summary in memory [90m(0.561966ms)[39m[39m
+[32m✔ stage14-site-generator: buildInMemoryArtifactBundle returns validated UTF-8 sorted Map [90m(1.178573ms)[39m[39m
+[34mℹ tests 21[39m
+[34mℹ suites 0[39m
+[34mℹ pass 21[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 502.970485[39m

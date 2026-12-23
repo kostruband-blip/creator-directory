@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="/opt/megacatalog/node/bin:$PATH"
+export NODE_OPTIONS="--experimental-strip-types"
+export MC_PYTHON="/opt/megacatalog/.venv/bin/python"
+export MC_ROOT=/opt/megacatalog
+export MC_DATA=/var/lib/megacatalog
+export PYTHONPATH=/opt/megacatalog
+if [ -f /etc/megacatalog.env ]; then set -a; source /etc/megacatalog.env; set +a; fi
+cd "$MC_ROOT"
+PY="$MC_PYTHON"
+TOPIC="${1:-AI video editing, subtitles, dubbing and shorts generators}"
+COUNT="${2:-5}"
+"$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" clean
+MC_TOPIC="$TOPIC" MC_COUNT="$COUNT" "$PY" -u "$MC_ROOT/scripts/enqueue_batch.py"
+NEW_SLUGS=$("$PY" -c 'import json, os, pathlib; d=json.loads((pathlib.Path(os.environ["MC_DATA"])/"discovery"/"queue.json").read_text(encoding="utf-8")); xs=d if isinstance(d,list) else (d.get("items") or d.get("queue") or d.get("candidates") or []); print(" ".join(str(x.get("slug","")).strip() for x in xs if x.get("status")=="queued" and x.get("slug")))')
+for _ in $(seq 1 "$COUNT"); do
+  nice -n 15 ionice -c 3 "$PY" -u -m research.gemini_pipeline process-one || true
+done
+if [ -n "${NEW_SLUGS:-}" ]; then
+  nice -n 15 "$PY" -u -m research.use_case_agent $NEW_SLUGS || true
+fi
+node "$MC_ROOT/scripts/run-draft-pipeline.mjs"
+node "$MC_ROOT/scripts/export-approved-dataset.mjs"
+"$PY" -u "$MC_ROOT/scripts/build-full-cards.py"
+"$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" archive
+SITE="$MC_ROOT/data/exports/site-live"
+printf '{"cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/","destination":"/ru/","permanent":false}]}\n' > "$SITE/vercel.json"
+if [ -n "${VERCEL_TOKEN:-}" ]; then
+  npx --yes vercel --cwd "$SITE" --prod --yes --project "${VERCEL_PROJECT:-megacatalog-ai}" --create-if-missing --token "$VERCEL_TOKEN"
+fi

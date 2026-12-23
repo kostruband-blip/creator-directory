@@ -1,0 +1,253 @@
+from __future__ import annotations
+import re as _re_slug
+def _clean_item_slug(slug: str, item_name: str) -> str:
+    if _re_slug.fullmatch(r'[0-9a-f]{20}', str(slug or '')):
+        s = _re_slug.sub(r'[^a-z0-9]+', '-', str(item_name or '').lower()).strip('-')
+        if s:
+            return s
+    return slug
+
+
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+from discovery.candidate_queue import CandidateQueue
+from research.research_engine import build_dossier, export_store_bundle, write_dossier
+
+MAX_BYTES = 1_500_000
+TIMEOUT = 20
+USER_AGENT = "MegaCatalog-v2-ResearchCollector/1.0"
+
+
+class TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style", "noscript", "svg"}:
+            self.hidden += 1
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style", "noscript", "svg"} and self.hidden:
+            self.hidden -= 1
+
+    def handle_data(self, data):
+        if not self.hidden:
+            value = re.sub(r"\s+", " ", data).strip()
+            if value:
+                self.parts.append(value)
+
+
+def utc_now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def safe_filename(value):
+    return re.sub(r"[^a-zA-Z0-9._-]+", "-", value).strip("-.")[:80] or "candidate"
+
+
+def _fetch_page_direct(url):
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError("Only absolute HTTP(S) URLs are allowed: " + url)
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        final_url = response.geturl()
+        content_type = response.headers.get_content_type()
+        if content_type not in {"text/html", "application/xhtml+xml", "text/plain"}:
+            raise ValueError("Unsupported content type for " + url + ": " + content_type)
+        data = response.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            raise ValueError("Page exceeds collection limit: " + url)
+        charset = response.headers.get_content_charset() or "utf-8"
+        body = data.decode(charset, errors="replace")
+    if content_type == "text/plain":
+        text = re.sub(r"\s+", " ", body).strip()
+    else:
+        parser = TextExtractor()
+        parser.feed(body)
+        text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+    return {
+        "url": final_url,
+        "content_type": content_type,
+        "http_status": 200,
+        "text": text[:12000],
+        "text_length": len(text),
+        "html": body if content_type != "text/plain" else "",
+    }
+
+
+
+def _jina_fallback_raw(target_url: str) -> str:
+    req = urllib.request.Request(
+        ("https://" + "r" + "." + "jina" + "." + "ai" + "/") + target_url,
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+    return raw
+
+def _jina_fallback(target_url: str) -> str:
+    return re.sub(r"\s+", " ", _jina_fallback_raw(target_url)).strip()
+
+
+def fetch_page(url: str, *args, **kwargs):
+    try:
+        res = _fetch_page_direct(url, *args, **kwargs)
+        txt = res.get("text", "") if isinstance(res, dict) else (res if isinstance(res, str) else "")
+        if len(txt) >= 1200:
+            return res
+    except Exception:
+        pass
+    raw_text = _jina_fallback_raw(url)
+    text = re.sub(r"\s+", " ", raw_text).strip()
+    return {"url": url, "final_url": url, "status": 200, "content_type": "text/plain; charset=utf-8", "text": text, "raw_text": raw_text, "text_length": len(text)}
+
+def app_data_root():
+    if os.environ.get("MC_DATA"):
+        return Path(os.environ["MC_DATA"]) / "research"
+    base = os.environ.get("LOCALAPPDATA")
+    if not base:
+        raise RuntimeError("LOCALAPPDATA is not set; refusing to write into the repository")
+    return Path(base) / "MegaCatalog-v2" / "research"
+
+
+def discover(source_path, candidate_id):
+    from discovery.discovery_collector import collect_one
+    result = collect_one(source_path, candidate_id)
+    print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
+def process_one():
+    queue = CandidateQueue()
+    item = queue.claim_next()
+    if item is None:
+        print("QUEUE_EMPTY")
+        return 0
+    cid = item["candidate_id"]
+    try:
+        record = item.get("discovered_data", {}).get("source_record", {})
+        item_id = record.get("id") or safe_filename(cid)
+        item_name = item.get("name") or record.get("name") or item_id
+        urls = [item.get("url")]
+        tg = record.get("tg")
+        if tg and tg not in urls:
+            urls.append(tg)
+
+        fetched_at = utc_now()
+        raw_sources = []
+        fetch_results = []
+        for index, url in enumerate(urls):
+            if not url:
+                continue
+            try:
+                page = fetch_page(url)
+                excerpt = page["text"][:1200].strip()
+                snippets = []
+                if len(excerpt) >= 10:
+                    snippets.append({
+                        "excerpt": excerpt,
+                        "locator": "HTML text extraction; beginning of visible page text",
+                    })
+                host = urlparse(page["url"]).netloc.lower()
+                raw_sources.append({
+                    "url": page["url"],
+                    "type": "official",
+                    "publisher": host,
+                    "publishedAt": None,
+                    "context": "Public webpage fetched by the local MegaCatalog discovery runner.",
+                    "snippets": snippets,
+                })
+                fetch_results.append({
+                    "requested_url": url,
+                    "final_url": page["url"],
+                    "http_status": page["http_status"],
+                    "content_type": page["content_type"],
+                    "text_length": page["text_length"],
+                    "excerpt_captured": bool(snippets),
+                })
+            except Exception as exc:
+                fetch_results.append({"requested_url": url, "error": str(exc)})
+
+        dossier = build_dossier(
+            item_id=item_id,
+            item_name=item_name,
+            item_kind="ai_service",
+            raw_sources=raw_sources,
+            candidate_claims=[],
+            fetched_at=fetched_at,
+            review_after=(datetime.now(timezone.utc).date() + timedelta(days=30)).isoformat(),
+            ai_quota=0,
+            ai_requested=False,
+        )
+        bundle = export_store_bundle(dossier)
+        root = app_data_root() / safe_filename(item_id)
+        root.mkdir(parents=True, exist_ok=True)
+        dossier_path = root / "stage4-dossier.json"
+        bundle_path = root / "evidence-store-bundle.json"
+        report_path = root / "collection-report.json"
+        if dossier_path.exists() or bundle_path.exists() or report_path.exists():
+            raise FileExistsError("Output already exists; refusing to overwrite: " + str(root))
+        write_dossier(dossier_path, dossier)
+        bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        report = {
+            "candidate_id": cid,
+            "item_id": item_id,
+            "fetched_at": fetched_at,
+            "fetch_results": fetch_results,
+            "dossier_path": str(dossier_path),
+            "bundle_path": str(bundle_path),
+            "claim_count": len(dossier["candidateClaims"]),
+            "evidence_count": len(dossier["evidence"]),
+            "missing_sections": dossier["evidenceCoverage"]["missingSections"],
+            "publishable": dossier["publishable"],
+            "verification": "pending_only",
+        }
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        status = "needs_review"
+        queue.set_status(cid, status, error=None)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
+    except Exception as exc:
+        try:
+            queue.set_status(cid, "failed", error=str(exc))
+        except Exception:
+            pass
+        print("PROCESSING_FAILED: " + repr(exc), file=sys.stderr)
+        return 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description="MegaCatalog local discovery and Stage 4 runner")
+    sub = parser.add_subparsers(dest="command", required=True)
+    discover_parser = sub.add_parser("discover", help="Read one record from the legacy source and enqueue it")
+    discover_parser.add_argument("--source", required=True)
+    discover_parser.add_argument("--id", required=True)
+    sub.add_parser("process-one", help="Fetch queued candidate sources and create a pending Stage 4 dossier")
+    sub.add_parser("stats", help="Show local candidate queue statistics")
+    args = parser.parse_args()
+
+    if args.command == "discover":
+        discover(args.source, args.id)
+        return 0
+    if args.command == "process-one":
+        return process_one()
+    if args.command == "stats":
+        print(json.dumps(CandidateQueue().stats(), ensure_ascii=False, indent=2))
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

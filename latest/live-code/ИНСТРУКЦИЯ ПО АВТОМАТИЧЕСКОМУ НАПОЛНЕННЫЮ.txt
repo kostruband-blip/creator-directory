@@ -1,0 +1,150 @@
+﻿
+ИНСТРУКЦИЯ ПО АВТОМАТИЧЕСКОМУ НАПОЛНЕННЫЮ MEGA CATALOG V2
+Ниже — последовательность работы с уже реализованными механизмами. Важное уточнение: я помню назначение основных модулей и подтверждённые команды CLI, но не располагаю полным текстом всех файлов и не могу гарантировать неподтверждённые аргументы. Поэтому привожу команды, которые известны, и не выдаю предположительные за рабочие.
+
+1. Перейти в проект
+Set-Location C:\MegaCatalog-v2
+
+2. Посмотреть состояние очереди
+py -m discovery.internet_discovery stats
+
+Эта команда показывает статистику кандидатов в очереди.
+
+3. Найти новые инструменты в интернете
+Запускается модуль:
+
+discovery/internet_discovery.py
+Он отвечает за поиск ресурсов, очистку URL, фильтрацию результатов и защиту от дубликатов.
+
+Точную команду запуска поиска с параметрами я не буду придумывать: в сохранённом контексте нет полного CLI help этого модуля.
+
+4. Обработать одного кандидата
+py -m discovery.internet_discovery process-one
+
+Подтверждённое назначение: взять одного кандидата из очереди и передать его в Gemini и Stage 4.
+
+5. Что происходит при обработке
+Основные модули:
+
+Файл
+
+Назначение
+
+discovery/internet_discovery.py
+
+Поиск кандидатов и очередь
+
+research/gemini_pipeline.py
+
+Обработка кандидата с Gemini
+
+research/gemini_dispatcher.py
+
+Выбор ключа и модели, ротация
+
+research/gemini_model_discovery.py
+
+Обнаружение доступных текстовых моделей
+
+research/gemini_state.py
+
+Сохранение состояния ротации
+
+research/research_engine.py
+
+Формирование досье, claims и evidence
+
+research/automatic_pipeline.py
+
+Локальная обработка без Gemini
+
+Результат обработки — исследовательское досье и материалы для последующих проверок. Сам факт обработки Gemini ещё не означает, что карточка проверена и опубликована.
+
+6. Проверить результаты
+py -m discovery.internet_discovery stats
+
+Проверить очередь и её состояние. Кандидаты, ожидающие проверки, не должны автоматически считаться опубликованными карточками.
+
+7. Публикация сайта
+После прохождения проверок и Human Review запускается сборка:
+
+npm run build:site
+
+Затем локальный просмотр статического сайта:
+
+py -m http.server 3000 --directory out-site
+
+Открыть:
+
+http://localhost:3000
+Что принципиально важно: я могу подтвердить команды stats и process-one, но не могу честно назвать команду массового поиска, запуска непрерывного наполнения или точный путь итогового экспорта без полного CLI интерфейса и конфигурации. В предыдущей инструкции я представил некоторые предположительные детали как точные — это было неправильно.
+
+Не запускай выдуманные команды массовой обработки. Лучше один раз установить точный CLI и после этого зафиксировать окончательную инструкцию без догадок.
+
+MEGA CATALOG V2 — ЗАПУСК АВТОМАТИЧЕСКОГО НАПОЛНЕНИЯ
+1. Поиск кандидатов в интернете
+Перейти в проект:
+Set-Location C:\MegaCatalog-v2
+
+
+Поддерживаемые категории:
+- analytics — аналитика;
+- automation — автоматизация;
+- captions — субтитры;
+- editing — видеомонтаж;
+- publishing — публикация;
+- storage — хранение;
+- thumbnails — обложки;
+- translation — перевод.
+2. Сначала проверить поиск без добавления в очередь
+Пример для инструментов монтажа:
+py -m discovery.internet_discovery --category editing --limit 10 --dry-run
+
+
+--dry-run выполняет поиск и проверку кандидатов, но не добавляет их в очередь.
+3. Выполнить настоящий поиск
+py -m discovery.internet_discovery --category editing --limit 10
+
+
+Эта команда запускает поиск через существующий Gemini dispatcher и добавляет найденных кандидатов в очередь.
+
+Другие категории запускаются аналогично, например:
+py -m discovery.internet_discovery --category captions --limit 10
+py -m discovery.internet_discovery --category analytics --limit 10
+py -m discovery.internet_discovery --category automation --limit 10
+py -m discovery.internet_discovery --category publishing --limit 10
+py -m discovery.internet_discovery --category storage --limit 10
+py -m discovery.internet_discovery --category thumbnails --limit 10
+py -m discovery.internet_discovery --category translation --limit 10
+
+
+Можно задавать собственный поисковый запрос через --query.
+
+Например:
+py -m discovery.internet_discovery --category editing --limit 10 --query "AI video editing tools"
+
+
+Подтверждено выводом --help
+- Максимум за один запуск — 10 кандидатов.
+- Значение по умолчанию — 1.
+- Поиск можно ограничить конкретной категорией.
+- --dry-run не добавляет кандидатов в очередь.
+4. Что пока нельзя считать установленным
+Нам ещё нужно зафиксировать точные команды для следующих операций:
+1. Обработка кандидатов из очереди через Gemini.
+2. Формирование досье и Evidence.
+3. Проверка утверждений.
+4. Human Review и решение APPROVE.
+5. Формирование релиза.
+6. Сборка и публикация сайта.
+Также выяснено, что npm run deploy:pages использует папку ./out-site. Но пока не установлено, в какую папку пишет npm run build:site.
+5. Следующая проверка — получить реальные команды оставшихся этапов
+Выполни одну команду PowerShell:
+Set-Location C:\MegaCatalog-v2; Write-Host "`n========== CLI ENTRYPOINTS =========="; Get-ChildItem .\research,.\scripts -File -Include *.py,*.mjs,*.js | Select-String -Pattern 'argparse|ArgumentParser|add_parser|add_argument|process-one|needs_review|APPROVE|Human Review|deliver-release|out-site|buildAndWriteStaticSite' -Context 2,3
+
+
+Она ничего не изменяет и не запускает Gemini.
+
+Важно: ранее я указывал stats и process-one как команды discovery.internet_discovery. Полученный сейчас --help этого не подтверждает. Поэтому пока не используй их через этот модуль.
+
+После проверки можно будет составить оставшуюся часть инструкции с настоящими командами — от очереди до опубликованной карточки.
