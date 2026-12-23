@@ -1,0 +1,15 @@
+{
+  "_comment": "Общая конфигурация аналитики и индексации для всех каталогов MegaCatalog. Этот файл живёт в repo и синхронизируется на все каталоги (rsync), поэтому при дублировании нового каталога через new-catalog.sh настройки переносятся автоматически — код ядра и шаблон mc-theme.html общие. Приоритет для значений: MC_ANALYTICS_JSON (env) > $MC_DATA/site.json.analytics (per-catalog override) > этот файл (общий дефолт). Пустые id/verification = скрипты/метатеги не вставляются (сайт не ломается).",
+  "enabled": true,
+  "yandex_metrika_id": "",
+  "google_site_verification": "",
+  "google_analytics_id": "",
+  "facebook_pixel_id": "",
+  "indexing": {
+    "robots": "index, follow",
+    "sitemap_priority": "1.0",
+    "item_priority": "0.8",
+    "changefreq_index": "daily",
+    "changefreq_item": "weekly"
+  }
+}

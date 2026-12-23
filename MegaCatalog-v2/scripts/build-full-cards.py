@@ -39,7 +39,256 @@ def _fix_lead(v):
     return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
 
 from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_profile, mc_root, mc_site
-import html, json, pathlib, re, shutil
+import html, json, os, pathlib, re, shutil
+
+# Декларативные вкладки витрины из профиля (storefront.tabs).
+# Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
+# в profiles/*.json ключами, ключевыми словами и переводами ru/uk/en, без
+# изменения контрактов фактов.
+def _load_storefront_tabs():
+    prof_id = mc_profile()
+    prof_path = mc_root() / "profiles" / f"{prof_id}.json"
+    if not prof_path.exists():
+        return []
+    try:
+        prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return []
+    tabs = (prof.get("storefront") or {}).get("tabs") or []
+    out = []
+    for t in tabs:
+        if not isinstance(t, dict) or not t.get("key"):
+            continue
+        out.append({
+            "key": str(t.get("key")).strip(),
+            "label_ru": str(t.get("label_ru") or t["key"]).strip(),
+            "label_uk": str(t.get("label_uk") or t.get("label_ru") or t["key"]).strip(),
+            "label_en": str(t.get("label_en") or t.get("label_ru") or t["key"]).strip(),
+            "keywords": [str(k).lower() for k in (t.get("keywords") or []) if str(k).strip()],
+        })
+    return out
+
+STOREFRONT_TABS = _load_storefront_tabs()
+
+# Заголовок каталога — декларативно из профиля (storefront.title), чтобы
+# при дублировании каталога на новую тематику название переносилось автоматически
+# (иначе каждый каталог назывался бы "MegaCatalog — каталог AI-инструментов").
+# Структура: {"ru": "...", "uk": "...", "en": "..."}; дефолт — AI-инструментов.
+_DEFAULT_TITLES = {
+    "ru": "MegaCatalog — каталог AI-инструментов",
+    "uk": "MegaCatalog — каталог AI-інструментів",
+    "en": "MegaCatalog — AI Tools Directory",
+}
+
+def _apply_title_dict(merged, title):
+    """Слияние заголовка из dict {"ru","uk","en"} или простой строки."""
+    if isinstance(title, dict):
+        for lang in ("ru", "uk", "en"):
+            v = str(title.get(lang) or "").strip()
+            if v:
+                merged[lang] = v
+    elif isinstance(title, str) and title.strip():
+        # Одна строка — применяем для всех языков; i18n-хук потом
+        # переведёт её в uk/en и сохранит в i18n-cache.json.
+        for lang in ("ru", "uk", "en"):
+            merged[lang] = title.strip()
+    return merged
+
+
+def _load_catalog_title():
+    # Приоритет: MC_SITE_TITLE (env) > $MC_DATA/site.json > профиль > дефолт.
+    # Так для каждого каталога достаточно одной строки MC_SITE_TITLE="..."
+    # в .env (или в заявке batch-request*.json), и заголовок не «залипает»
+    # на "MegaCatalog — каталог AI-інструментів" из шаблона.
+    merged = dict(_DEFAULT_TITLES)
+    import os
+    env_title = (os.environ.get("MC_SITE_TITLE") or "").strip()
+    if env_title:
+        try:
+            parsed = json.loads(env_title)
+            merged = _apply_title_dict(merged, parsed)
+        except Exception:
+            merged = _apply_title_dict(merged, env_title)
+        # MC_SITE_TITLE — наивысший приоритет: не перезаписываем профилем/дефолтом.
+        return merged
+    site_title = None
+    if not env_title:
+        try:
+            site_p = mc_data() / "site.json"
+            if site_p.exists():
+                sj = json.loads(site_p.read_text(encoding="utf-8-sig"))
+                title = sj.get("title") if isinstance(sj, dict) else None
+                merged = _apply_title_dict(merged, title)
+                site_title = title
+        except Exception:
+            pass
+    # Профиль применяется только если env и site.json не задали заголовок.
+    if not env_title and not site_title:
+        prof_id = mc_profile()
+        prof_path = mc_root() / "profiles" / f"{prof_id}.json"
+        if prof_path.exists():
+            try:
+                prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
+                title = (prof.get("storefront") or {}).get("title")
+                if isinstance(title, dict):
+                    merged = _apply_title_dict(merged, title)
+            except Exception:
+                pass
+    return merged
+
+CATALOG_TITLE = _load_catalog_title()
+
+def _catalog_title(lang):
+    return CATALOG_TITLE.get(lang) or _DEFAULT_TITLES.get(lang, "MegaCatalog")
+
+
+# --- Общая аналитика и индексация (общий конфиг — автоматически на все каталоги) ---
+# Приоритет: MC_ANALYTICS_JSON (env) > $MC_DATA/site.json (.analytics) >
+# deploy/analytics.json (общий дефолт в repo). Конфиг синхронизируется на все
+# каталоги через rsync, поэтому при дублировании нового каталога через
+# new-catalog.sh настройки аналитики и индексации переносятся автоматически —
+# код ядра и шаблон mc-theme.html общие, перенастраивать ничего не нужно.
+_DEFAULT_ANALYTICS = {
+    "enabled": True,
+    "yandex_metrika_id": "",
+    "google_site_verification": "",
+    "google_analytics_id": "",
+    "facebook_pixel_id": "",
+    "indexing": {
+        "robots": "index, follow",
+        "sitemap_priority": "1.0",
+        "item_priority": "0.8",
+        "changefreq_index": "daily",
+        "changefreq_item": "weekly",
+    },
+}
+
+
+def _load_analytics():
+    merged = dict(_DEFAULT_ANALYTICS)
+    merged["indexing"] = dict(_DEFAULT_ANALYTICS["indexing"])
+    # 1) Общий конфиг в repo (deploy/analytics.json) — синхронизируется на все каталоги.
+    try:
+        cfg_p = mc_root() / "deploy" / "analytics.json"
+        if cfg_p.exists():
+            cfg = json.loads(cfg_p.read_text(encoding="utf-8-sig"))
+            if isinstance(cfg, dict):
+                for k in ("enabled", "yandex_metrika_id", "google_site_verification",
+                          "google_analytics_id", "facebook_pixel_id"):
+                    if k in cfg:
+                        merged[k] = cfg[k]
+                if isinstance(cfg.get("indexing"), dict):
+                    merged["indexing"].update(cfg["indexing"])
+    except Exception:
+        pass
+    # 2) Per-catalog override: $MC_DATA/site.json (.analytics)
+    try:
+        site_p = mc_data() / "site.json"
+        if site_p.exists():
+            sj = json.loads(site_p.read_text(encoding="utf-8-sig"))
+            if isinstance(sj, dict) and isinstance(sj.get("analytics"), dict):
+                a = sj["analytics"]
+                for k in ("enabled", "yandex_metrika_id", "google_site_verification",
+                          "google_analytics_id", "facebook_pixel_id"):
+                    if k in a:
+                        merged[k] = a[k]
+                if isinstance(a.get("indexing"), dict):
+                    merged["indexing"].update(a["indexing"])
+    except Exception:
+        pass
+    # 3) MC_ANALYTICS_JSON (env) — высший приоритет (строка JSON).
+    env_a = (os.environ.get("MC_ANALYTICS_JSON") or "").strip()
+    if env_a:
+        try:
+            parsed = json.loads(env_a)
+            if isinstance(parsed, dict):
+                for k in ("enabled", "yandex_metrika_id", "google_site_verification",
+                          "google_analytics_id", "facebook_pixel_id"):
+                    if k in parsed:
+                        merged[k] = parsed[k]
+                if isinstance(parsed.get("indexing"), dict):
+                    merged["indexing"].update(parsed["indexing"])
+        except Exception:
+            pass
+    return merged
+
+
+ANALYTICS = _load_analytics()
+
+
+def _analytics_script():
+    """HTML-скрипты аналитики (Яндекс Метрика, Google Analytics, Facebook Pixel)
+    + мета-тег верификации Google Search Console. Пустые id = блок не формируется.
+    Вставляется в <head> через общий шаблон mc-theme.html (плейсхолдер)."""
+    a = ANALYTICS
+    parts = []
+    # Google Search Console verification (мета-тег).
+    gsv = str(a.get("google_site_verification") or "").strip()
+    if gsv:
+        parts.append(f'<meta name="google-site-verification" content="{esc(gsv)}">')
+    # Яндекс Метрика.
+    ym = str(a.get("yandex_metrika_id") or "").strip()
+    if ym:
+        parts.append(
+            '<script type="text/javascript">'
+            'var ym=ym||{};ym.a=ym.a||function(){ym.a.qp=ym.a.qp||[];ym.a.qp.push(arguments);},'
+            'ym.q=ym.q||[];window.ym=ym;'
+            '(function(d,w,c){(w[c]=w[c]||[]).push(function(){try{ym.init(' + esc(ym) + ');ym.hit();}catch(e){}});'
+            'var n=d.getElementsByTagName("script")[0],s=d.createElement("script"),'
+            'f=function(){n.parentNode.insertBefore(s,n);};s.type="text/javascript";s.async=true;'
+            's.src="https://mc.yandex.ru/metrika/"+' + esc(ym) + '+".js";w.addEventListener("load",f,false);'
+            '})(document,window,"ym_snippets");</script>'
+        )
+    # Google Analytics (gtag.js).
+    ga = str(a.get("google_analytics_id") or "").strip()
+    if ga:
+        parts.append(
+            '<script async src="https://www.googletagmanager.com/gtag/js?id=' + esc(ga) + '"></script>'
+            '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+            'gtag("js",new Date());gtag("config","' + esc(ga) + '");</script>'
+        )
+    # Facebook Pixel.
+    fb = str(a.get("facebook_pixel_id") or "").strip()
+    if fb:
+        parts.append(
+            '<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};'
+            'if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];'
+            't=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);'
+            '}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");'
+            'fbq("init","' + esc(fb) + '");fbq("track","PageView");</script>'
+        )
+    return "\n".join(parts)
+
+
+def _seo_head_block(title, description, canonical, og_type="website", images=None):
+    """SEO-блок метатегов: description, canonical, Open Graph, Twitter Card, JSON-LD.
+    Используется в shell() для index и item-страниц."""
+    parts = []
+    if description:
+        parts.append(f'<meta name="description" content="{esc(description)}">')
+    if canonical:
+        parts.append(f'<link rel="canonical" href="{esc(canonical)}">')
+    og = [f'<meta property="og:title" content="{esc(title)}">',
+          f'<meta property="og:description" content="{esc(description)}">',
+          f'<meta property="og:type" content="{esc(og_type)}">']
+    if canonical:
+        og.append(f'<meta property="og:url" content="{esc(canonical)}">')
+    for img in (images or []):
+        if img:
+            og.append(f'<meta property="og:image" content="{esc(img)}">')
+    parts.extend(og)
+    parts.append(f'<meta name="twitter:card" content="summary_large_image">')
+    parts.append(f'<meta name="twitter:title" content="{esc(title)}">')
+    parts.append(f'<meta name="twitter:description" content="{esc(description)}">')
+    # JSON-LD.
+    parts.append(
+        '<script type="application/ld+json">'
+        + json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+                      "name": title, "url": canonical or ""}, ensure_ascii=False)
+        + '</script>'
+    )
+    return "\n".join(parts)
+
 
 # Декларативные вкладки витрины из профиля (storefront.tabs).
 # Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
@@ -263,17 +512,27 @@ CSS = (
     ".exp-badge{display:inline-block;margin:0 0 8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.2px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e}"
     "details{border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#f8fafc}summary{cursor:pointer;font-weight:600}"
     ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}"
+    ".mc-crumb{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;color:#64748b}"
+    ".mc-crumb a{color:#1d4ed8;text-decoration:none;font-weight:600}"
+    ".mc-crumb-sep{color:#94a3b8}"
     ".card{display:flex;flex-direction:column;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#0f172a;text-decoration:none}"
     ".ct{font-weight:700;font-size:17px;margin:8px 0 6px}.cd{font-size:13.5px;color:#475569;margin-bottom:10px;flex:1}.cf{font-size:12.5px;font-weight:600;color:#1d4ed8}"
 )
 
-def shell(title, body):
+def shell(title, body, description=None, canonical=None, og_type="website", lang="ru"):
     # Загрузка шрифта Inter (иначе font-family:Inter падает на system-ui и
     # шрифты на сайте не меняются). Preconnect + stylesheet.
     fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
              '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
-    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>{fonts}<style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>'
+    # SEO-метатеги + Open Graph + Twitter + JSON-LD (общие, перелинковка и индексация).
+    seo = _seo_head_block(title, description, canonical, og_type=og_type)
+    # Аналитика (общий конфиг) вставляется через общий шаблон mc-theme.html
+    # (плейсхолдер <!--MC_ANALYTICS_SCRIPT-->) в MC_THEME_POST_HOOK — так она
+    # переносится на все каталоги автоматически.
+    return (f'<!doctype html><html lang="{esc(lang)}"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{esc(title)}</title>{seo}{fonts}<style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>')
 
 import os as _os
 def _load_use_cases(sl):
@@ -297,7 +556,7 @@ for raw in ds.get("items") or []:
     pros = ed.get("pros") or [f.get("statement") for f in caps[:3]]
     cons = ed.get("tradeoffs") or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]]
     parts = [
-        '<nav><a href="/ru/">← Все инструменты</a></nav><main>',
+        f'<nav class="mc-crumb"><a href="/ru/">← Все инструменты</a><span class="mc-crumb-sep">›</span><span>{esc(CAT_LBL.get(cat, cat))}</span></nav><main>',
         f'<div class="badges"><span class="b">{esc(CAT_LBL.get(cat, cat))}</span><span class="b p-{price}">{esc(PRICE_LBL[price])}</span></div>',
         f'<h1>{esc(name)}</h1><p class="lead">{esc(lead)}</p>',
     ]
@@ -353,7 +612,13 @@ for raw in ds.get("items") or []:
     ) + "</ul></main>")
     d = out_dir / "ru" / "items" / slug
     d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(shell(f"{name} | MegaCatalog", "".join(parts)), encoding="utf-8")
+    _origin_ru = os.environ.get("SITE_ORIGIN", "https://megacatalog-ai.vercel.app").rstrip("/")
+    _item_desc = (lead[:220] if lead else f"{name} — описание в каталоге MegaCatalog")
+    _item_canon = f"{_origin_ru}/ru/items/{slug}/"
+    (d / "index.html").write_text(
+        shell(f"{name} | MegaCatalog", "".join(parts),
+              description=_item_desc, canonical=_item_canon, og_type="article"),
+        encoding="utf-8")
     cards.append((slug, name, cat, price, lead, len(facts)))
 
 grid = "".join(
@@ -390,8 +655,11 @@ _filter_js = (
     "})();</script>"
 )
 _ru_title = _catalog_title("ru")
+_index_desc = (_catalog_title("ru") + " — каталог с проверенными описаниями, тарифами и первоисточниками.")
+_index_canon = os.environ.get("SITE_ORIGIN", "https://megacatalog-ai.vercel.app").rstrip("/") + "/ru/"
 (out_dir / "ru" / "index.html").write_text(
-    shell(_ru_title, f'<main><h1>{esc(_ru_title)}</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}'),
+    shell(_ru_title, f'<main><h1>{esc(_ru_title)}</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}',
+          description=_index_desc, canonical=_index_canon, og_type="website"),
     encoding="utf-8",
 )
 print("BUILT FULL CARDS:", len(cards), [c[0] for c in cards])
@@ -455,10 +723,20 @@ def _mc_write_seo_and_related():
 
     today = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d")
     urls = [f"{origin}/ru/"] + [f"{origin}/ru/items/{c['slug']}/" for c in cards]
-    xml_rows = "".join(f"  <url><loc>{_html.escape(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    idx_pr = ANALYTICS["indexing"].get("sitemap_priority", "1.0")
+    item_pr = ANALYTICS["indexing"].get("item_priority", "0.8")
+    idx_cf = ANALYTICS["indexing"].get("changefreq_index", "daily")
+    item_cf = ANALYTICS["indexing"].get("changefreq_item", "weekly")
+    xml_rows = (f'  <url><loc>{_html.escape(urls[0])}</loc><lastmod>{today}</lastmod>'
+                f'<changefreq>{_html.escape(idx_cf)}</changefreq><priority>{_html.escape(idx_pr)}</priority></url>\n'
+                + "".join(f'  <url><loc>{_html.escape(u)}</loc><lastmod>{today}</lastmod>'
+                          f'<changefreq>{_html.escape(item_cf)}</changefreq><priority>{_html.escape(item_pr)}</priority></url>\n'
+                          for u in urls[1:]))
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n' + xml_rows + "</urlset>\n"
     (site / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n", encoding="utf-8")
+    (site / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n",
+        encoding="utf-8")
     print(f"SEO_OK: linked={linked} sitemap_urls={len(urls)} origin={origin}")
 
 _mc_write_seo_and_related()
@@ -466,6 +744,11 @@ _mc_write_seo_and_related()
 # MC_THEME_POST_HOOK
 import pathlib as _mp, re as _mr
 _mt = _mp.Path(mc_root() / 'scripts' / 'mc-theme.html').read_text(encoding='utf-8')
+# Подставляем реальный аналитический скрипт из общего конфига в плейсхолдер
+# общего шаблона. Конфиг общий (deploy/analytics.json), поэтому аналитика
+# переносится на все каталоги автоматически — без доработки new-catalog.sh.
+_analytics_html = _analytics_script() if ANALYTICS.get("enabled", True) else ""
+_mt = _mt.replace("<!--MC_ANALYTICS_SCRIPT-->", _analytics_html)
 for _hf in _mp.Path(mc_site()).rglob('*.html'):
     _hh = _mr.sub(r'<style id="mc-dark-theme">.*?</style>\s*(?:<script id="mc-own-boost">.*?</script>)?', '', _hf.read_text(encoding='utf-8'), flags=_mr.S).replace('{DARK_CSS}', '')
     _hf.write_text(_hh.replace('</head>', _mt + '</head>', 1), encoding='utf-8')
@@ -672,7 +955,17 @@ def _mc_build_i18n():
             out_file.write_text(page, encoding="utf-8")
 
     today = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d")
-    xml_rows = "".join(f"  <url><loc>{_html.escape(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in all_urls)
+    idx_pr = ANALYTICS["indexing"].get("sitemap_priority", "1.0")
+    item_pr = ANALYTICS["indexing"].get("item_priority", "0.8")
+    idx_cf = ANALYTICS["indexing"].get("changefreq_index", "daily")
+    item_cf = ANALYTICS["indexing"].get("changefreq_item", "weekly")
+    xml_rows = ""
+    for u in all_urls:
+        is_index = u.rstrip("/").endswith("/ru") or u.rstrip("/").endswith("/uk") or u.rstrip("/").endswith("/en")
+        pr = idx_pr if is_index else item_pr
+        cf = idx_cf if is_index else item_cf
+        xml_rows += (f'  <url><loc>{_html.escape(u)}</loc><lastmod>{today}</lastmod>'
+                     f'<changefreq>{_html.escape(cf)}</changefreq><priority>{_html.escape(pr)}</priority></url>\n')
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n' + xml_rows + "</urlset>\n"
     (site / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     print(f"I18N_OK: langs=ru,uk,en pages_per_lang={len(rel_paths)} sitemap_urls={len(all_urls)}")
