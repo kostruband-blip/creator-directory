@@ -1,13 +1,15 @@
 CLEAN_START_OK: {"archive_wiped": 0, "stale_queue_removed": 0}
-[13:04:04] models.list key#23ea73: selected=21
-[13:04:04] models.list key#d4230f: selected=21
-[13:04:04] models.list key#1f2837: selected=21
-[13:04:08]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.9s, step=1)
+[13:10:05] models.list key#23ea73: selected=21
+[13:10:05] models.list key#d4230f: selected=21
+[13:10:05] models.list key#1f2837: selected=21
+[13:10:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
 SKIP_URL: dochkisynochki https://www.dochkisynochki.ru fetch_err_URLError
 SKIP_URL: korablik https://www.korablik.ru fetch_err_URLError
 SKIP_URL: rich-family https://rf-c.ru fetch_err_URLError
-SKIP_URL: mothercare https://mothercare.ru fetch_err_URLError
-BATCH QUEUED: 2
+SKIP_URL: toy-ru https://www.toy.ru fetch_err_URLError
+SKIP_URL: veld-co https://veld-co.ru fetch_err_URLError
+SKIP_URL: babyshop https://www.babyshop.com fetch_err_HTTPError
+BATCH QUEUED: 0
 Traceback (most recent call last):
   File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
     return _run_code(code, main_globals, None,
@@ -40,20 +42,20 @@ Traceback (most recent call last):
   File "/opt/megacatalog/discovery/candidate_queue.py", line 74, in _read
     raise RuntimeError("Invalid queue schema")
 RuntimeError: Invalid queue schema
-node:fs:1584
-  const result = binding.readdir(
-                         ^
-
-Error: ENOENT: no such file or directory, scandir '/var/lib/megacatalog-kids-products/research'
-    at Object.readdirSync (node:fs:1584:26)
-    at file:///opt/megacatalog/scripts/run-draft-pipeline.mjs:13:10
-    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)
-    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)
-    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:116:5) {
-  errno: -2,
-  code: 'ENOENT',
-  syscall: 'scandir',
-  path: '/var/lib/megacatalog-kids-products/research'
-}
-
-Node.js v22.14.0
+(node:401450) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXPORT_CACHE: cached=0 new_or_updated=0
+EXPORT_OK: approved=0 quarantined=0 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
+BUILT FULL CARDS: 0 []
+SEO_OK: linked=0 sitemap_urls=1 origin=https://megacatalog-ai.vercel.app
+[13:10:11] models.list key#23ea73: selected=21
+[13:10:11] models.list key#d4230f: selected=21
+[13:10:11] models.list key#1f2837: selected=21
+[13:10:14]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.2s, step=1)
+I18N_OK: langs=ru,uk,en pages_per_lang=1 sitemap_urls=3
+ARCHIVE_OK: {"approved": 0, "archived": [], "archive_dir": null, "queue_kept": 4}
+Vercel CLI 69.8.0
+Retrieving project…
+Deploying kostruband-blip/megacatalog-kids-products
+✗ Resource is limited - try again in 24 hours (more than 100, code: "api-deployments-free-per-day").
+  Check the billing or feature requirement reported above with a team owner. Retry after that requirement is resolved.
