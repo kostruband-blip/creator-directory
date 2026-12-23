@@ -1,61 +1,314 @@
 CLEAN_START_OK: {"archive_wiped": 0, "stale_queue_removed": 0}
-[13:10:05] models.list key#23ea73: selected=21
-[13:10:05] models.list key#d4230f: selected=21
-[13:10:05] models.list key#1f2837: selected=21
-[13:10:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+[13:14:04] models.list key#23ea73: selected=21
+[13:14:04] models.list key#d4230f: selected=21
+[13:14:04] models.list key#1f2837: selected=21
+[13:14:05]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
 SKIP_URL: dochkisynochki https://www.dochkisynochki.ru fetch_err_URLError
 SKIP_URL: korablik https://www.korablik.ru fetch_err_URLError
 SKIP_URL: rich-family https://rf-c.ru fetch_err_URLError
+SKIP_URL: mothercare https://mothercare.ru fetch_err_URLError
 SKIP_URL: toy-ru https://www.toy.ru fetch_err_URLError
-SKIP_URL: veld-co https://veld-co.ru fetch_err_URLError
 SKIP_URL: babyshop https://www.babyshop.com fetch_err_HTTPError
 BATCH QUEUED: 0
-Traceback (most recent call last):
-  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
-    return _run_code(code, main_globals, None,
-  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
-    exec(code, run_globals)
-  File "/opt/megacatalog/research/gemini_pipeline.py", line 751, in <module>
-    raise SystemExit(main())
-  File "/opt/megacatalog/research/gemini_pipeline.py", line 737, in main
-    return process_one()
-  File "/opt/megacatalog/research/gemini_pipeline.py", line 361, in process_one
-    item = queue.claim_next()
-  File "/opt/megacatalog/discovery/candidate_queue.py", line 118, in claim_next
-    data = self._read()
-  File "/opt/megacatalog/discovery/candidate_queue.py", line 74, in _read
-    raise RuntimeError("Invalid queue schema")
-RuntimeError: Invalid queue schema
-Traceback (most recent call last):
-  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
-    return _run_code(code, main_globals, None,
-  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
-    exec(code, run_globals)
-  File "/opt/megacatalog/research/gemini_pipeline.py", line 751, in <module>
-    raise SystemExit(main())
-  File "/opt/megacatalog/research/gemini_pipeline.py", line 737, in main
-    return process_one()
-  File "/opt/megacatalog/research/gemini_pipeline.py", line 361, in process_one
-    item = queue.claim_next()
-  File "/opt/megacatalog/discovery/candidate_queue.py", line 118, in claim_next
-    data = self._read()
-  File "/opt/megacatalog/discovery/candidate_queue.py", line 74, in _read
-    raise RuntimeError("Invalid queue schema")
-RuntimeError: Invalid queue schema
-(node:401450) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+[13:14:09] FETCH start: https://www.detmir.ru
+[13:14:10] FETCH ok (1.1s, 12000 chars): https://www.detmir.ru
+[13:14:10] FETCH start: https://www.detmir.ru/about
+[13:14:19] FETCH ok (8.9s, 7288 chars): https://www.detmir.ru/about
+[13:14:19] FETCH start: https://www.detmir.ru/catalog
+[13:14:27] FETCH ok (8.8s, 7294 chars): https://www.detmir.ru/catalog
+[13:14:27] FETCH start: https://www.detmir.ru/collections
+[13:14:28] FETCH ok (0.3s, 4425 chars): https://www.detmir.ru/collections
+[13:14:28] FETCH start: https://www.detmir.ru/pricing
+[13:14:37] FETCH ok (9.4s, 7294 chars): https://www.detmir.ru/pricing
+PROFILE active: kids-products
+[13:14:37] PASS start 'capability' on 4 page(s)
+[13:14:37] models.list key#23ea73: selected=21
+[13:14:37] models.list key#d4230f: selected=21
+[13:14:37] models.list key#1f2837: selected=21
+[13:14:43]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.2s, step=1)
+  PASS done 'capability': raw=10 sample_url=https://www.detmir.ru
+[13:14:43] PASS start 'pricing' on 5 page(s)
+[13:14:45]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:14:52]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:15:00]   OK  #3 key#1f2837 | gemini-3.5-flash-lite (2.0s, step=3)
+  PASS done 'pricing': raw=5 sample_url=https://www.detmir.ru/about
+[13:15:00] PASS start 'limit' on 5 page(s)
+[13:15:07]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (1.7s, step=1)
+  PASS done 'limit': raw=11 sample_url=https://www.detmir.ru/collections/
+[13:15:07] PASS start 'caveat' on 4 page(s)
+[13:15:14]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (1.6s, step=1)
+  PASS done 'caveat': raw=1 sample_url=https://www.detmir.ru/about
+[13:15:14] PASS start 'alternative' on 4 page(s)
+[13:15:21]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:15:40]   OK  #2 key#23ea73 | gemini-3-flash-preview (13.2s, step=2)
+  PASS done 'alternative': raw=15 sample_url=https://www.detmir.ru
+{
+  "candidate_id": "2173685bb977be3029b8",
+  "item_id": "detmir",
+  "item_name": "Детский мир",
+  "fetched_at": "2026-12-23T13:15:40Z",
+  "fetch_results": [
+    {
+      "url": "https://www.detmir.ru",
+      "text_length": 26000,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.ru/about",
+      "text_length": 7288,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.ru/catalog",
+      "text_length": 7294,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.ru/collections/",
+      "text_length": 4425,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.detmir.ru/pricing",
+      "text_length": 7294,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3-flash-preview",
+  "gemini_usage": {
+    "promptTokenCount": 11305,
+    "candidatesTokenCount": 1593,
+    "totalTokenCount": 14973,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 11305
+      }
+    ],
+    "thoughtsTokenCount": 2075,
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 42,
+  "claims_accepted_after_exact_quote_check": 33,
+  "claims_linked_to_evidence": 33,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 35,
+  "quote_match_fuzzy": 2,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 5,
+    "duplicate_quote": 4
+  },
+  "evidence_count": 35,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/detmir/gemini-runs/20261223-131540-276235"
+}
+[13:15:40] FETCH start: https://www.akusherstvo.ru
+[13:15:40] FETCH ok (0.5s, 2445 chars): https://www.akusherstvo.ru
+[13:15:40] FETCH start: https://www.akusherstvo.ru/about
+[13:15:47] FETCH ok (6.3s, 134 chars): https://www.akusherstvo.ru/about
+[13:15:47] FETCH err (6.3s): https://www.akusherstvo.ru/about -> Page too short (134 chars)
+[13:15:47] FETCH start: https://www.akusherstvo.ru/catalog
+[13:15:55] FETCH ok (8.7s, 7020 chars): https://www.akusherstvo.ru/catalog
+[13:15:55] FETCH start: https://www.akusherstvo.ru/collections
+[13:16:01] FETCH ok (5.9s, 140 chars): https://www.akusherstvo.ru/collections
+[13:16:01] FETCH err (5.9s): https://www.akusherstvo.ru/collections -> Page too short (140 chars)
+[13:16:01] FETCH start: https://www.akusherstvo.ru/pricing
+[13:16:07] FETCH ok (5.7s, 136 chars): https://www.akusherstvo.ru/pricing
+[13:16:07] FETCH err (5.7s): https://www.akusherstvo.ru/pricing -> Page too short (136 chars)
+PROFILE active: kids-products
+[13:16:07] PASS start 'capability' on 2 page(s)
+[13:16:07] models.list key#23ea73: selected=21
+[13:16:07] models.list key#d4230f: selected=21
+[13:16:07] models.list key#1f2837: selected=21
+[13:16:11]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.7s, step=1)
+  PASS done 'capability': raw=11 sample_url=https://www.akusherstvo.ru
+[13:16:11] PASS start 'pricing' on 2 page(s)
+[13:16:15]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
+  PASS done 'pricing': raw=3 sample_url=https://www.akusherstvo.ru
+[13:16:15] PASS start 'limit' on 2 page(s)
+[13:16:22]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+[13:16:30]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
+  PASS done 'limit': raw=0 sample_url=None
+[13:16:30] PASS start 'caveat' on 2 page(s)
+[13:16:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.8s, step=1)
+  PASS done 'caveat': raw=2 sample_url=https://www.akusherstvo.ru/catalog
+[13:16:39] PASS start 'alternative' on 2 page(s)
+[13:16:43]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.7s, step=1)
+[13:16:50]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
+  PASS done 'alternative': raw=0 sample_url=None
+{
+  "candidate_id": "feb51e8bad3ba8de5a00",
+  "item_id": "akusherstvo",
+  "item_name": "Акушерство",
+  "fetched_at": "2026-12-23T13:16:50Z",
+  "fetch_results": [
+    {
+      "url": "https://www.akusherstvo.ru",
+      "text_length": 2445,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.akusherstvo.ru/about",
+      "status": "failed",
+      "error": "Page too short (134 chars)"
+    },
+    {
+      "url": "https://www.akusherstvo.ru/catalog",
+      "text_length": 7020,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.akusherstvo.ru/collections",
+      "status": "failed",
+      "error": "Page too short (140 chars)"
+    },
+    {
+      "url": "https://www.akusherstvo.ru/pricing",
+      "status": "failed",
+      "error": "Page too short (136 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 3528,
+    "candidatesTokenCount": 1,
+    "totalTokenCount": 3529,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3528
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 16,
+  "claims_accepted_after_exact_quote_check": 6,
+  "claims_linked_to_evidence": 6,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 15,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 10
+  },
+  "evidence_count": 6,
+  "missing_sections": [
+    "limit",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/akusherstvo/gemini-runs/20261223-131650-833078"
+}
+[13:16:50] FETCH start: https://www.detmir.ru/
+[13:16:52] FETCH ok (1.1s, 12000 chars): https://www.detmir.ru/
+[13:16:52] FETCH start: https://www.detmir.ru/about
+[13:16:53] FETCH ok (1.1s, 7288 chars): https://www.detmir.ru/about
+[13:16:53] FETCH start: https://www.detmir.ru/catalog
+[13:16:54] FETCH ok (0.9s, 7294 chars): https://www.detmir.ru/catalog
+[13:16:54] FETCH start: https://www.detmir.ru/collections
+[13:16:54] FETCH ok (0.3s, 4425 chars): https://www.detmir.ru/collections
+[13:16:54] FETCH start: https://www.detmir.ru/pricing
+[13:16:55] FETCH ok (1.2s, 7294 chars): https://www.detmir.ru/pricing
+[13:16:55] FETCH start: https://www.detmir.ru/tutorials
+[13:17:05] FETCH ok (9.7s, 7300 chars): https://www.detmir.ru/tutorials
+[13:17:05] models.list key#23ea73: selected=21
+[13:17:05] models.list key#d4230f: selected=21
+[13:17:05] models.list key#1f2837: selected=21
+[13:17:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.3s, step=1)
+USE_CASES_OK detmir: status=supported supported=1 partial=1 alts=1
+[13:17:07] FETCH start: https://www.akusherstvo.ru/
+[13:17:08] FETCH ok (0.3s, 2445 chars): https://www.akusherstvo.ru/
+[13:17:08] FETCH start: https://www.akusherstvo.ru/catalog
+[13:17:09] FETCH ok (1.0s, 7020 chars): https://www.akusherstvo.ru/catalog
+[13:17:09] FETCH start: https://www.akusherstvo.ru/tutorials
+[13:17:14] FETCH ok (5.7s, 138 chars): https://www.akusherstvo.ru/tutorials
+[13:17:14] FETCH err (5.7s): https://www.akusherstvo.ru/tutorials -> Page too short (138 chars)
+[13:17:14] FETCH start: https://www.akusherstvo.ru/guides
+[13:17:20] FETCH ok (5.8s, 135 chars): https://www.akusherstvo.ru/guides
+[13:17:20] FETCH err (5.8s): https://www.akusherstvo.ru/guides -> Page too short (135 chars)
+[13:17:20] FETCH start: https://www.akusherstvo.ru/use-cases
+[13:17:26] FETCH ok (5.5s, 138 chars): https://www.akusherstvo.ru/use-cases
+[13:17:26] FETCH err (5.5s): https://www.akusherstvo.ru/use-cases -> Page too short (138 chars)
+[13:17:26] FETCH start: https://www.akusherstvo.ru/examples
+[13:17:31] FETCH ok (5.6s, 137 chars): https://www.akusherstvo.ru/examples
+[13:17:31] FETCH err (5.6s): https://www.akusherstvo.ru/examples -> Page too short (137 chars)
+[13:17:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.0s, step=1)
+USE_CASES_OK akusherstvo: status=partial supported=0 partial=1 alts=0
+(node:401821) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
+[13:17:36] models.list key#23ea73: selected=21
+[13:17:36] models.list key#d4230f: selected=21
+[13:17:36] models.list key#1f2837: selected=21
+[13:17:37]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+akusherstvo (20261223-131650-833078): chunk 1 (6 claims, 6 assessed) -> semantic-assessments.json
+akusherstvo (20261223-131650-833078): model=gemini-3.5-flash-lite counts={'inconclusive': 1, 'entailed': 5} assessed=6 -> semantic-assessments.json
+[13:17:37] models.list key#23ea73: selected=21
+[13:17:37] models.list key#d4230f: selected=21
+[13:17:37] models.list key#1f2837: selected=21
+[13:17:40]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+detmir (20261223-131540-276235): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:17:45]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:17:52]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.4s, step=2)
+detmir (20261223-131540-276235): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:18:01]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.2s, step=1)
+detmir (20261223-131540-276235): chunk 3 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:18:06]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.4s, step=1)
+detmir (20261223-131540-276235): chunk 4 (6 claims, 6 assessed) -> semantic-assessments.json
+detmir (20261223-131540-276235): model=gemini-3.5-flash-lite counts={'entailed': 15, 'inconclusive': 18} assessed=33 -> semantic-assessments.json
+QUARANTINED   | Акушерство | supported=6 rejected=1 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: capability',
+  'Required section lacks current supported coverage: capability',
+  'Latest seo_review decision is REVISE'
+]
+QUARANTINED   | Детский мир | supported=15 rejected=18 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: pricing',
+  'Required section lacks current supported coverage: pricing',
+  'Latest seo_review decision is REVISE'
+]
 EXPORT_CACHE: cached=0 new_or_updated=0
-EXPORT_OK: approved=0 quarantined=0 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
+EXPORT_OK: approved=0 quarantined=2 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
 BUILT FULL CARDS: 0 []
 SEO_OK: linked=0 sitemap_urls=1 origin=https://megacatalog-ai.vercel.app
-[13:10:11] models.list key#23ea73: selected=21
-[13:10:11] models.list key#d4230f: selected=21
-[13:10:11] models.list key#1f2837: selected=21
-[13:10:14]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.2s, step=1)
 I18N_OK: langs=ru,uk,en pages_per_lang=1 sitemap_urls=3
-ARCHIVE_OK: {"approved": 0, "archived": [], "archive_dir": null, "queue_kept": 4}
+ARCHIVE_OK: {"approved": 0, "archived": ["akusherstvo", "detmir"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261223-131807Z", "queue_kept": 2}
 Vercel CLI 69.8.0
 Retrieving project…
 Deploying kostruband-blip/megacatalog-kids-products
-✗ Resource is limited - try again in 24 hours (more than 100, code: "api-deployments-free-per-day").
-  Check the billing or feature requirement reported above with a team owner. Retry after that requirement is resolved.
+  Inspect         https://vercel.com/kostruband-blip/megacatalog-kids-products/A1UFL3h14rUqxHxBbCpG5FEkJh7b
+  Production      https://megacatalog-kids-products-9a7wvgcab-kostruband-blip.vercel.app
+https://megacatalog-kids-products-9a7wvgcab-kostruband-blip.vercel.appBuilding…
+Building…
+[2K[1A[2K[G  Production      https://megacatalog-kids-products-9a7wvgcab-kostruband-blip.vercel.app
+Completing…
+▲ Aliased         https://megacatalog-kids-products.vercel.app
+
+✓ Ready in 2m
+
+This directory is not linked. Run vercel link --scope kostruband-blip --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products to link it.
+
+Next steps:
+- Check the production response:
+  vercel curl https://megacatalog-kids-products.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+- View build logs:
+  vercel inspect megacatalog-kids-products-9a7wvgcab-kostruband-blip.vercel.app --logs --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+- Create a new deployment from the same source:
+  vercel redeploy megacatalog-kids-products-9a7wvgcab-kostruband-blip.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products

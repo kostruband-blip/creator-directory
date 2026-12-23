@@ -13,6 +13,14 @@ if qp.exists():
     raw = json.loads(qp.read_text(encoding="utf-8"))
 else:
     raw = {"schema": "candidate-queue-v1", "items": []}
+# Нормализация: candidate_queue.py ждёт именно dict-схему. Старые queue.json
+# (список иль dict без "schema") приводим к каноническому виду, иначе
+# claim_next упадёт на «Invalid queue schema».
+if isinstance(raw, list):
+    raw = {"schema": "candidate-queue-v1", "items": raw}
+if not isinstance(raw, dict) or "items" not in raw:
+    raw = {"schema": "candidate-queue-v1", "items": []}
+raw.setdefault("schema", "candidate-queue-v1")
 xs = raw if isinstance(raw, list) else (raw.get("items") or raw.get("queue") or raw.get("candidates") or [])
 existing = {(x.get("slug") or "").lower() for x in xs} | {(x.get("name") or "").strip().lower() for x in xs}
 n = int(os.environ["MC_COUNT"])

@@ -1,0 +1,62 @@
+{
+  "evidence_status": "supported",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Покупка товаров для детей и выбора адреса доставки",
+      "target_user": "Покупатель интернет-магазина",
+      "workflow": [
+        "Выбор адреса доставки"
+      ],
+      "expected_output": "Оформление заказа с учетом региона",
+      "required_features": [
+        "Выбор адреса доставки"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.detmir.ru/",
+          "source_type": "official",
+          "exact_quote": "Выбор адреса доставки. Москва и область Ваш регион Верно! Нет, другой",
+          "supports": "Позволяет пользователю выбрать регион и адрес доставки"
+        }
+      ],
+      "evidence_status": "supported",
+      "missing_evidence": []
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Необходимость обмена или возврата приобретенного товара",
+      "target_user": "Покупатель интернет-магазина",
+      "workflow": [
+        "Переход в раздел обмена и возврата"
+      ],
+      "expected_output": "Информация о процедуре обмена и возврата товара",
+      "required_features": [
+        "Обмен и возврат"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.detmir.ru/",
+          "source_type": "official",
+          "exact_quote": "Обмен и возврат",
+          "supports": "Предоставляет доступ к информации об обмене и возврате"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_1"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Зоозавр",
+      "note": "Зоомагазин для покупки товаров для животных",
+      "exact_quote": "Зоомагазин Зоозавр",
+      "source_url": "https://zoozavr.ru/"
+    }
+  ],
+  "missing_evidence": []
+}
