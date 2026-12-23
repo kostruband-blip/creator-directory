@@ -2,11 +2,11 @@
   "candidate_id": "36118961bd594d01e8dd",
   "item_id": "audible-kids",
   "item_name": "Audible Kids",
-  "fetched_at": "2026-12-23T14:19:26Z",
+  "fetched_at": "2026-12-23T19:07:17Z",
   "fetch_results": [
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=",
-      "text_length": 8388,
+      "text_length": 7329,
       "status": "fetched"
     },
     {
@@ -16,8 +16,9 @@
     },
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=about-us",
+      "status": "duplicate_text",
       "text_length": 7329,
-      "status": "fetched"
+      "reason": "identical_text_as_earlier_page"
     },
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=",
@@ -26,13 +27,13 @@
     },
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=ep%2Faudiobook-deals",
-      "text_length": 7301,
+      "text_length": 8322,
       "status": "fetched"
     },
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=categories",
       "status": "duplicate_text",
-      "text_length": 7329,
+      "text_length": 8360,
       "reason": "identical_text_as_earlier_page"
     },
     {
@@ -43,74 +44,74 @@
     },
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=payment",
-      "status": "duplicate_text",
-      "text_length": 8388,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.audible.com/return",
-      "text_length": 41919,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=at%2Fdrtvpromo15%3Fsource_code%3DATVGBTV042716000C",
       "text_length": 8350,
       "status": "fetched"
     },
     {
+      "url": "https://www.audible.com/return",
+      "text_length": 47844,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=at%2Fdrtvpromo15%3Fsource_code%3DATVGBTV042716000C",
+      "status": "duplicate_text",
+      "text_length": 8350,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=goods",
       "status": "duplicate_text",
-      "text_length": 7329,
+      "text_length": 8322,
       "reason": "identical_text_as_earlier_page"
     },
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=faq",
       "status": "duplicate_text",
-      "text_length": 8388,
+      "text_length": 8350,
       "reason": "identical_text_as_earlier_page"
     },
     {
       "url": "https://www.audible.de/?ref=Adbl_ip_rdr_from_US&source_code=ADEFAHP082615903W&ipRedirectFrom=US&ipRedirectOriginalURL=pricing",
       "status": "duplicate_text",
-      "text_length": 7301,
+      "text_length": 8360,
       "reason": "identical_text_as_earlier_page"
     }
   ],
-  "duplicate_text_pages_skipped": 6,
-  "gemini_model": "gemini-3.1-flash-lite",
+  "duplicate_text_pages_skipped": 7,
+  "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 35396,
-    "candidatesTokenCount": 655,
-    "totalTokenCount": 36051,
+    "promptTokenCount": 37360,
+    "candidatesTokenCount": 4,
+    "totalTokenCount": 37364,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 35396
+        "tokenCount": 37360
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 26,
-  "claims_accepted_after_exact_quote_check": 19,
-  "claims_linked_to_evidence": 19,
+  "gemini_claims_returned": 17,
+  "claims_accepted_after_exact_quote_check": 14,
+  "claims_linked_to_evidence": 14,
   "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 26,
+  "quote_match_exact": 15,
   "quote_match_fuzzy": 0,
   "dropped_claims_by_reason": {
     "bad_category": 0,
     "url_not_fetched": 0,
     "missing_text_fields": 0,
     "malformed_claim": 0,
-    "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 0,
-    "duplicate_quote": 7
+    "quote_or_statement_too_short": 1,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 1
   },
-  "evidence_count": 24,
+  "evidence_count": 18,
   "missing_sections": [
-    "capability"
+    "alternative"
   ],
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/audible-kids/gemini-runs/20261223-141926-108436"
+  "output": "/var/lib/megacatalog-kids-products/research/audible-kids/gemini-runs/20261223-190717-363323"
 }

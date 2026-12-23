@@ -1,0 +1,110 @@
+{
+  "candidate_id": "8e8bbc824fadbf3ffc1d",
+  "item_id": "duolingo-abc",
+  "item_name": "Duolingo ABC",
+  "fetched_at": "2026-12-23T19:05:59Z",
+  "fetch_results": [
+    {
+      "url": "https://www.duolingo.com/abc",
+      "text_length": 3761,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about",
+      "text_length": 1922,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about-us",
+      "status": "failed",
+      "error": "Page too short (180 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/catalog",
+      "status": "failed",
+      "error": "Page too short (430 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/collections",
+      "status": "failed",
+      "error": "Page too short (434 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/categories",
+      "status": "failed",
+      "error": "Page too short (433 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/delivery",
+      "status": "failed",
+      "error": "Page too short (431 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/payment",
+      "status": "failed",
+      "error": "Page too short (430 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/return",
+      "status": "failed",
+      "error": "Page too short (429 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/promo",
+      "status": "failed",
+      "error": "Page too short (428 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/goods",
+      "status": "failed",
+      "error": "Page too short (428 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/faq",
+      "status": "failed",
+      "error": "Page too short (426 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/pricing",
+      "status": "failed",
+      "error": "Page too short (430 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 2531,
+    "candidatesTokenCount": 210,
+    "totalTokenCount": 2741,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2531
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 19,
+  "claims_accepted_after_exact_quote_check": 16,
+  "claims_linked_to_evidence": 16,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 19,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 16,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/duolingo-abc/gemini-runs/20261223-190559-494338"
+}

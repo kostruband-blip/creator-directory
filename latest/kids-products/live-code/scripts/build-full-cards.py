@@ -38,8 +38,108 @@ def _fix_lead(v):
     s = str(v or "")
     return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
 
-from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_root, mc_site
+from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_profile, mc_root, mc_site
 import html, json, pathlib, re, shutil
+
+# Декларативные вкладки витрины из профиля (storefront.tabs).
+# Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
+# в profiles/*.json ключами, ключевыми словами и переводами ru/uk/en, без
+# изменения контрактов фактов.
+def _load_storefront_tabs():
+    prof_id = mc_profile()
+    prof_path = mc_root() / "profiles" / f"{prof_id}.json"
+    if not prof_path.exists():
+        return []
+    try:
+        prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return []
+    tabs = (prof.get("storefront") or {}).get("tabs") or []
+    out = []
+    for t in tabs:
+        if not isinstance(t, dict) or not t.get("key"):
+            continue
+        out.append({
+            "key": str(t.get("key")).strip(),
+            "label_ru": str(t.get("label_ru") or t["key"]).strip(),
+            "label_uk": str(t.get("label_uk") or t.get("label_ru") or t["key"]).strip(),
+            "label_en": str(t.get("label_en") or t.get("label_ru") or t["key"]).strip(),
+            "keywords": [str(k).lower() for k in (t.get("keywords") or []) if str(k).strip()],
+        })
+    return out
+
+STOREFRONT_TABS = _load_storefront_tabs()
+
+# Заголовок каталога — декларативно из профиля (storefront.title), чтобы
+# при дублировании каталога на новую тематику название переносилось автоматически
+# (иначе каждый каталог назывался бы "MegaCatalog — каталог AI-инструментов").
+# Структура: {"ru": "...", "uk": "...", "en": "..."}; дефолт — AI-инструментов.
+_DEFAULT_TITLES = {
+    "ru": "MegaCatalog — каталог AI-инструментов",
+    "uk": "MegaCatalog — каталог AI-інструментів",
+    "en": "MegaCatalog — AI Tools Directory",
+}
+
+def _apply_title_dict(merged, title):
+    """Слияние заголовка из dict {"ru","uk","en"} или простой строки."""
+    if isinstance(title, dict):
+        for lang in ("ru", "uk", "en"):
+            v = str(title.get(lang) or "").strip()
+            if v:
+                merged[lang] = v
+    elif isinstance(title, str) and title.strip():
+        # Одна строка — применяем для всех языков; i18n-хук потом
+        # переведёт её в uk/en и сохранит в i18n-cache.json.
+        for lang in ("ru", "uk", "en"):
+            merged[lang] = title.strip()
+    return merged
+
+
+def _load_catalog_title():
+    # Приоритет: MC_SITE_TITLE (env) > $MC_DATA/site.json > профиль > дефолт.
+    # Так для каждого каталога достаточно одной строки MC_SITE_TITLE="..."
+    # в .env (или в заявке batch-request*.json), и заголовок не «залипает»
+    # на "MegaCatalog — каталог AI-інструментів" из шаблона.
+    merged = dict(_DEFAULT_TITLES)
+    import os
+    env_title = (os.environ.get("MC_SITE_TITLE") or "").strip()
+    if env_title:
+        try:
+            parsed = json.loads(env_title)
+            merged = _apply_title_dict(merged, parsed)
+        except Exception:
+            merged = _apply_title_dict(merged, env_title)
+        # MC_SITE_TITLE — наивысший приоритет: не перезаписываем профилем/дефолтом.
+        return merged
+    site_title = None
+    if not env_title:
+        try:
+            site_p = mc_data() / "site.json"
+            if site_p.exists():
+                sj = json.loads(site_p.read_text(encoding="utf-8-sig"))
+                title = sj.get("title") if isinstance(sj, dict) else None
+                merged = _apply_title_dict(merged, title)
+                site_title = title
+        except Exception:
+            pass
+    # Профиль применяется только если env и site.json не задали заголовок.
+    if not env_title and not site_title:
+        prof_id = mc_profile()
+        prof_path = mc_root() / "profiles" / f"{prof_id}.json"
+        if prof_path.exists():
+            try:
+                prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
+                title = (prof.get("storefront") or {}).get("title")
+                if isinstance(title, dict):
+                    merged = _apply_title_dict(merged, title)
+            except Exception:
+                pass
+    return merged
+
+CATALOG_TITLE = _load_catalog_title()
+
+def _catalog_title(lang):
+    return CATALOG_TITLE.get(lang) or _DEFAULT_TITLES.get(lang, "MegaCatalog")
 
 root = mc_root()
 ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
@@ -58,6 +158,11 @@ CAT_LBL = {
     "editing": "Видеомонтаж",
     "telegram": "Telegram-боты",
 }
+# Декларативные вкладки профиля накладываются на CAT_LBL (группировочный
+# слой — build-full-cards.py, не src/lib/*).
+for _t in STOREFRONT_TABS:
+    if _t["key"] not in CAT_LBL:
+        CAT_LBL[_t["key"]] = _t["label_ru"]
 PRICE_LBL = {"free": "Бесплатно", "freemium": "Freemium", "paid": "Платный"}
 SRC_LBL = {
     "official": "официальный сайт",
@@ -85,6 +190,21 @@ def detect_cat(raw):
     ).lower()
     if 'telegram' in f'{slug} {name}' or 't.me/' in caps or 'koshorts' in slug:
         return 'telegram'
+    # Декларативные вкладки из профиля (storefront.tabs): ключевые слова
+    # по slug/name/lead/capability — приоритетнее захардкоженных правил.
+    # Выбираем вкладку с максимальным score (head_hits*3 + cap_hits).
+    best_tab, best_tab_score = None, 0
+    for tab in STOREFRONT_TABS:
+        kws = tab.get("keywords") or []
+        if not kws:
+            continue
+        head_hits = sum(head.count(kw) for kw in kws)
+        cap_hits = sum(caps.count(kw) for kw in kws)
+        score = head_hits * 3 + cap_hits
+        if score > best_tab_score:
+            best_tab, best_tab_score = tab["key"], score
+    if best_tab:
+        return best_tab
     rules = [
         ('shorts', ('opus', 'repurpos', 'long video to short', 'long-to-short', 'viral clip', 'shorts', 'нарезк', 'клип')),
         ('avatars', ('heygen', 'avatar', 'lip-sync', 'lipsync', 'talking head', 'аватар')),
@@ -148,7 +268,12 @@ CSS = (
 )
 
 def shell(title, body):
-    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>'
+    # Загрузка шрифта Inter (иначе font-family:Inter падает на system-ui и
+    # шрифты на сайте не меняются). Preconnect + stylesheet.
+    fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+             '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
+    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>{fonts}<style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>'
 
 import os as _os
 def _load_use_cases(sl):
@@ -264,8 +389,9 @@ _filter_js = (
     "if(q)q.oninput=go;"
     "})();</script>"
 )
+_ru_title = _catalog_title("ru")
 (out_dir / "ru" / "index.html").write_text(
-    shell("MegaCatalog — каталог AI-инструментов", f'<main><h1>MegaCatalog — каталог AI-инструментов</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}'),
+    shell(_ru_title, f'<main><h1>{esc(_ru_title)}</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}'),
     encoding="utf-8",
 )
 print("BUILT FULL CARDS:", len(cards), [c[0] for c in cards])
@@ -401,7 +527,7 @@ def _mc_build_i18n():
 
     uk_map = [
         ('lang="ru"', 'lang="uk"'),
-        ("MegaCatalog — каталог AI-инструментов", "MegaCatalog — каталог AI-інструментів"),
+        (_catalog_title("ru"), _catalog_title("uk")),
         ("Любая цена", "Будь-яка ціна"),
         ("Бесплатно", "Безкоштовно"),
         ("Платный", "Платний"),
@@ -412,6 +538,14 @@ def _mc_build_i18n():
         ("Shorts и нарезка", "Shorts та нарізка"),
         ("Telegram-боты", "Telegram-боти"),
         ("Озвучка и дубляж", "Озвучка та дубляж"),
+        # Декларативные вкладки профиля (storefront.tabs)
+        ("Приложения и платформы", "Застосунки та платформи"),
+        ("Образование и обучение", "Освіта та навчання"),
+        ("Аудиосказки и контент", "Аудіосказки та контент"),
+        ("Родительский контроль", "Родительський контроль"),
+        ("Подписки и боксы", "Підписки та бокси"),
+        ("Игрушки и товары", "Іграшки та товари"),
+        ("Семейные сервисы", "Сімейні сервіси"),
         ("Показано:", "Показано:"),
         (" из ", " із "),
         ("Фактов:", "Фактів:"),
@@ -425,7 +559,7 @@ def _mc_build_i18n():
     ]
     en_map = [
         ('lang="ru"', 'lang="en"'),
-        ("MegaCatalog — каталог AI-инструментов", "MegaCatalog — AI Tools Directory"),
+        (_catalog_title("ru"), _catalog_title("en")),
         ("Любая цена", "Any price"),
         ("Бесплатно", "Free"),
         ("Платный", "Paid"),
@@ -436,6 +570,14 @@ def _mc_build_i18n():
         ("Shorts и нарезка", "Shorts & Clipping"),
         ("Telegram-боты", "Telegram Bots"),
         ("Озвучка и дубляж", "Voice & Dubbing"),
+        # Декларативные вкладки профиля (storefront.tabs)
+        ("Приложения и платформы", "Apps & Platforms"),
+        ("Образование и обучение", "Education & Learning"),
+        ("Аудиосказки и контент", "Audio Stories & Content"),
+        ("Родительский контроль", "Parental Control"),
+        ("Подписки и боксы", "Subscriptions & Boxes"),
+        ("Игрушки и товары", "Toys & Goods"),
+        ("Семейные сервисы", "Family Services"),
         ("Показано:", "Showing:"),
         (" из ", " of "),
         ("Фактов:", "Facts:"),
