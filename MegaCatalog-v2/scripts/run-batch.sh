@@ -19,7 +19,16 @@ export PATH="$MC_ROOT/node/bin:$PATH"
 export NODE_OPTIONS="--experimental-strip-types"
 export MC_PYTHON="$MC_ROOT/.venv/bin/python"
 export PYTHONPATH="$MC_ROOT"
+_MC_DATA="$MC_DATA"
+_MC_EXPORTS_DIR="$MC_EXPORTS_DIR"
 if [ -f /etc/megacatalog.env ]; then set -a; source /etc/megacatalog.env; set +a; fi
+# Защита путей параллельного каталога: после загрузки secrets-файла
+# восстанавливаем MC_DATA/MC_EXPORTS_DIR по catalog, чтобы env-файл
+# не переопределил их на путь основного каталога.
+if [ -n "$MC_CATALOG" ]; then
+  export MC_DATA="${MC_CATALOG_DATA:-/var/lib/megacatalog-$MC_CATALOG}"
+  export MC_EXPORTS_DIR="${MC_CATALOG_EXPORTS:-$MC_DATA/exports}"
+fi
 cd "$MC_ROOT"
 PY="$MC_PYTHON"
 TOPIC="${1:-AI video editing, subtitles, dubbing and shorts generators}"
