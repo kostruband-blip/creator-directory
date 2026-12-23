@@ -1,0 +1,1528 @@
+{
+  "schema_version": "1.0",
+  "item_id": "chessity",
+  "catalog": "classes",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-23T08:39:27Z",
+  "checked_at": "2026-12-23T08:49:40Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.chessity.com/",
+      "title": "The most enjoyable place to learn chess",
+      "type": "official_website",
+      "retrieved_at": "2026-12-23T08:39:27Z",
+      "last_checked_at": "2026-12-23T08:39:27Z",
+      "http_status": 200,
+      "final_url": "https://www.chessity.com/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Create free account Learning has never been this fun! Learning has never been this fun! Experience the magic of chess with Chessity Try it yourself For adults At Chessity, learning chess is fun! Start with the basics or jump in at your level. Our method …"
+        },
+        {
+          "id": "s2",
+          "text": "The most enjoyable place to learn chess"
+        },
+        {
+          "id": "s3",
+          "text": "Learn to play chess in a fun way with Chessity. For young and old, beginner and advanced. With our step-by-step, interactive method, learning becomes as fun as playing!"
+        },
+        {
+          "id": "s4",
+          "text": "… Contact us English &bull; Nederlands &bull; Deutsch &bull; Français &bull; Svenska &bull; Espagnol &bull; Czech © 2011 - 2026 Chessity B.V. &bull; Privacy &bull; Imprint &bull; Cookie settings"
+        },
+        {
+          "id": "s5",
+          "text": "The most enjoyable place to learn chess Player Teacher About us Login Create free account Home For adults For kids Prices Player Player Teacher About us Home For …"
+        },
+        {
+          "id": "s6",
+          "text": "page language: en"
+        }
+      ],
+      "content_sha256": "2e9cd3487857f7c2f4329c1d4141bcd2fd9129ce52f811686b4e905c9756d364"
+    },
+    {
+      "id": "src-002",
+      "url": "https://www.chessity.com/en/prices",
+      "title": "Get full access to Chessity",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-23T08:39:27Z",
+      "last_checked_at": "2026-12-23T08:39:27Z",
+      "http_status": 200,
+      "final_url": "https://www.chessity.com/en/prices",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Contact us English &bull; Nederlands &bull; Deutsch &bull; Français &bull; Svenska &bull; Espagnol &bull; Czech © 2011 - 2026 Chessity B.V. &bull; Privacy &bull; Imprint &bull; Cookie settings"
+        },
+        {
+          "id": "s2",
+          "text": "… Up to 5 players: Create five profiles at no extra cost Parental control over profiles Unlimited learning Access to over 500 chess lessons 60,000 exercises used in personalized lessons AI customizes your learning experience Unlimited Playing Challenge …"
+        },
+        {
+          "id": "s3",
+          "text": "… € 7,75 per month € 7,75 monthly select 3 months most popular € 7,00 per month € 21,00 quarterly select 1 year best price € 6,25 per month € 75,00 anually select On expiration of the chosen period, your subscription will be automatically renewed for the same …"
+        }
+      ],
+      "content_sha256": "d9a2885124d7a2f887dc16ddc240d79b77192648ff608153db29b210c2b9a64b"
+    },
+    {
+      "id": "src-003",
+      "url": "https://www.chessity.com/en/faq",
+      "title": "Chessity",
+      "type": "official_faq",
+      "retrieved_at": "2026-12-23T08:39:27Z",
+      "last_checked_at": "2026-12-23T08:39:27Z",
+      "http_status": 200,
+      "final_url": "https://www.chessity.com/faq",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Contact us English &bull; Nederlands &bull; Deutsch &bull; Français &bull; Svenska &bull; Espagnol &bull; Czech © 2011 - 2026 Chessity B.V. &bull; Privacy &bull; Imprint &bull; Cookie settings"
+        },
+        {
+          "id": "s2",
+          "text": "… or use the search field to find what you are looking for. Still having questions? Send an e-mail to contact@chessity.com Chess for you For school Free workshop for schools Why Chessity Blogs About Chessity Chess lessons The team Help centre Terms of …"
+        }
+      ],
+      "content_sha256": "7ba3afe350bc19990312dee7fd127bf0f532ac76d257de3c165cd939f82ef0c8"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "learning_lang",
+      "value": "english-lang",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s6"
+      ],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "low",
+      "notes": "only the site's interface language is known; the language of the lessons is not stated"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "Chessity",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "medium",
+      "notes": "the name is in the text, not in the page title"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "price",
+      "value": "€ 6,25 per month",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "publisher",
+      "value": "Chessity B",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s1",
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "purpose",
+      "value": "Learn to play chess in a fun way with Chessity. For young and old, beginner and advanced. With our step-by-step, interactive method, learning becomes as fun as playing!",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "subject",
+      "value": [
+        "chess"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s5",
+        "src-002#s2",
+        "src-003#s2"
+      ],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "high",
+      "notes": "subjects named on the page"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://www.chessity.com/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-23T08:39:27Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-23T08:39:48Z",
+    "profile": "classes",
+    "model_version": "gemini-3.1-flash-lite",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "381e00fc6ba0eec65f4932aded1e13aabab67656c21d5c0708a0df209cba96de",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "The site describes Chessity as a chess platform with a step-by-step, interactive method for learning to play chess, for beginner and advanced players. Its copyright line lists Chessity B.V.",
+          "claims": [
+            "claim-002",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Listed by the site as for young and old, from beginner to advanced levels.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Accessed through a website using a step-by-step, interactive method.",
+            "claims": [
+              "claim-005",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "On the inspected page, the interface language appears as English, and the footer lists Dutch, German, French, Swedish, Spanish, and Czech.",
+            "claims": [
+              "claim-001",
+              "claim-004"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "According to the pricing page, subscriptions are €7.75 monthly, €7.00/month (€21.00 quarterly), or €6.25/month (€75.00 annually). Subscriptions renew automatically for the same period.",
+          "claims": [
+            "claim-003"
+          ]
+        },
+        "limitations": [
+          {
+            "text": "According to the pricing page, subscriptions automatically renew for the same period when the chosen term ends.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "According to the pricing page, the €6.25 per month rate requires an annual €75.00 payment.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "before_signup": [
+          {
+            "text": "Confirm the language of the lessons, as only the site's English interface language is noted.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Check whether the quoted subscription prices are per user, whether taxes apply, and how to cancel automatic renewal.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Сайт описывает Chessity как шахматную платформу с пошаговым интерактивным методом обучения игре в шахматы для начинающих и опытных игроков. В строке авторских прав указана компания Chessity B.V.",
+          "claims": [
+            "claim-002",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Сайт указывает, что платформа подходит для молодых и пожилых, от начального до продвинутого уровня.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Доступ осуществляется через веб-сайт с использованием пошагового интерактивного метода.",
+            "claims": [
+              "claim-005",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На просмотренной странице язык интерфейса указан как английский, а в футере перечислены нидерландский, немецкий, французский, шведский, испанский и чешский языки.",
+            "claims": [
+              "claim-001",
+              "claim-004"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Согласно странице с ценами, подписка стоит €7.75 в месяц, €7.00 в месяц (€21.00 за квартал) или €6.25 в месяц (€75.00 в год). Подписки продлеваются автоматически на тот же период.",
+          "claims": [
+            "claim-003"
+          ]
+        },
+        "limitations": [
+          {
+            "text": "Согласно странице с ценами, подписки автоматически продлеваются на тот же период по истечении выбранного срока.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, тариф €6.25 в месяц требует ежегодного платежа в размере €75.00.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "before_signup": [
+          {
+            "text": "Уточните язык уроков, так как отмечен только английский язык интерфейса сайта.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Проверьте, указаны ли цены на подписку за одного пользователя, применяются ли налоги и как отменить автоматическое продление.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Сайт описує Chessity як шахову платформу з покроковим інтерактивним методом навчання грі в шахи для початківців та досвідчених гравців. У рядку авторських прав вказана компанія Chessity B.V.",
+          "claims": [
+            "claim-002",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Сайт вказує, що платформа підходить для молодих і літніх, від початкового до просунутого рівня.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Доступ здійснюється через веб-сайт з використанням покрокового інтерактивного методу.",
+            "claims": [
+              "claim-005",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На переглянутій сторінці мова інтерфейсу вказана як англійська, а у футері перераховані нідерландська, німецька, французька, шведська, іспанська та чеська мови.",
+            "claims": [
+              "claim-001",
+              "claim-004"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Згідно зі сторінкою з цінами, підписка коштує €7.75 на місяць, €7.00 на місяць (€21.00 за квартал) або €6.25 на місяць (€75.00 на рік). Підписки подовжуються автоматично на той самий період.",
+          "claims": [
+            "claim-003"
+          ]
+        },
+        "limitations": [
+          {
+            "text": "Згідно зі сторінкою з цінами, підписки автоматично подовжуються на той самий період після закінчення обраного терміну.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, тариф €6.25 на місяць вимагає щорічного платежу у розмірі €75.00.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "before_signup": [
+          {
+            "text": "Уточніть мову уроків, оскільки відзначена лише англійська мова інтерфейсу сайту.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Перевірте, чи вказані ціни на підписку за одного користувача, чи застосовуються податки та як скасувати автоматичне подовження.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [
+      "chesskid",
+      "chess-com",
+      "lichess"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: trial_lesson, ages",
+      "partially verified (hedged in the text): learning_lang, name, price, publisher",
+      "no licence found: texts, images and fragments of the source are not copied (own wording only)",
+      "no safety, medical or educational promises are made (nothing in the sources can prove them)"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005",
+      "claim-006",
+      "claim-007"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-23T08:49:21Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-flash-lite-latest",
+      "writer_model_version": "gemini-3.1-flash-lite",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "381e00fc6ba0eec65f4932aded1e13aabab67656c21d5c0708a0df209cba96de",
+      "summary": {
+        "verified": 2,
+        "partially_verified": 3,
+        "unverified": 1,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 1,
+        "needs_human_review": 2,
+        "checked": 9
+      },
+      "critical_errors": [
+        {
+          "id": "before_signup.2",
+          "kind": "unsupported",
+          "text": "before_signup.2: states facts, so it needs a source"
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "summary: a person decides - a licence needs the official licence statement; a person decides",
+        "limitations.1: a person decides - a licence needs the official licence statement; a person decides",
+        "before_signup.2: remove it or leave the field empty ('not established') until a source confirms it; a new text version is checked again"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "The site describes Chessity as a chess platform with a step-by-step, interactive method for learning to play chess, for beginner and advanced players. Its copyright line lists Chessity B.V.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim",
+            "legal_claim"
+          ],
+          "critical": true,
+          "status": "NEEDS_HUMAN_REVIEW",
+          "kind": "licence",
+          "claim_ids": [
+            "claim-004",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-004",
+            "claim-005",
+            "claim-006"
+          ],
+          "values": [
+            "Learn to play chess in a fun way with Chessity. For young and old, beginner and advanced. With our step-by-step, interactive method, learning becomes as fun as playing!",
+            "Chessity B"
+          ],
+          "source_refs": [
+            "src-001#s3",
+            "src-001#s4"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/"
+          ],
+          "evidence_quote": "step-by-step, interactive method",
+          "checker_verdict": "supported",
+          "explanation": "The quotes confirm the step-by-step interactive method, beginner and advanced levels, and the copyright listing for Chessity B.V.",
+          "rule_notes": [
+            "an educational statement is at most partially verified by the product's own pages",
+            "a licence needs the official licence statement; a person decides"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": true
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "Listed by the site as for young and old, from beginner to advanced levels.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "Learn to play chess in a fun way with Chessity. For young and old, beginner and advanced. With our step-by-step, interactive method, learning becomes as fun as playing!"
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/"
+          ],
+          "evidence_quote": "For young and old, beginner and advanced.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly lists these exact target groups.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "format.1",
+          "section": "format",
+          "lang": "en",
+          "text": "Accessed through a website using a step-by-step, interactive method.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005",
+            "claim-007"
+          ],
+          "values": [
+            "Learn to play chess in a fun way with Chessity. For young and old, beginner and advanced. With our step-by-step, interactive method, learning becomes as fun as playing!"
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/"
+          ],
+          "evidence_quote": "step-by-step, interactive method",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms the step-by-step, interactive method used on the website.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "format.2",
+          "section": "format",
+          "lang": "en",
+          "text": "On the inspected page, the interface language appears as English, and the footer lists Dutch, German, French, Swedish, Spanish, and Czech.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001",
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-004"
+          ],
+          "values": [
+            "Chessity B",
+            "english-lang"
+          ],
+          "source_refs": [
+            "src-001#s4",
+            "src-001#s6"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/"
+          ],
+          "evidence_quote": "English &bull; Nederlands &bull; Deutsch &bull; Français &bull; Svenska &bull; Espagnol &bull; Czech",
+          "checker_verdict": "supported",
+          "explanation": "The quotes verify the English page language indicator and the listed languages in the footer.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "According to the pricing page, subscriptions are €7.75 monthly, €7.00/month (€21.00 quarterly), or €6.25/month (€75.00 annually). Subscriptions renew automatically for the same period.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "€ 6,25 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/en/prices"
+          ],
+          "evidence_quote": "€ 7,75 per month € 7,75 monthly select 3 months most popular € 7,00 per month € 21,00 quarterly select 1 year best price € 6,25 per month € 75,00 anually",
+          "checker_verdict": "supported",
+          "explanation": "All stated subscription rates and automatic renewal terms match the pricing quote.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.1",
+          "section": "limitations",
+          "lang": "en",
+          "text": "According to the pricing page, subscriptions automatically renew for the same period when the chosen term ends.",
+          "type": "legal_claim",
+          "types": [
+            "legal_claim",
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "NEEDS_HUMAN_REVIEW",
+          "kind": "licence",
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "€ 6,25 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/en/prices"
+          ],
+          "evidence_quote": "On expiration of the chosen period, your subscription will be automatically renewed for the same",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly confirms automatic renewal for the same period upon expiration.",
+          "rule_notes": [
+            "the quoted facts are only partially verified",
+            "a licence needs the official licence statement; a person decides"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": true
+        },
+        {
+          "id": "limitations.2",
+          "section": "limitations",
+          "lang": "en",
+          "text": "According to the pricing page, the €6.25 per month rate requires an annual €75.00 payment.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "€ 6,25 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/en/prices"
+          ],
+          "evidence_quote": "€ 6,25 per month € 75,00 anually",
+          "checker_verdict": "supported",
+          "explanation": "The quote connects the €6.25 monthly rate to the annual payment of €75.00.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "before_signup.1",
+          "section": "before_signup",
+          "lang": "en",
+          "text": "Confirm the language of the lessons, as only the site's English interface language is noted.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "NOT_APPLICABLE",
+          "kind": null,
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "This is advice and contains no factual checkable claims from the quotes.",
+          "rule_notes": [
+            "editorial advice without a fact of its own"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "before_signup.2",
+          "section": "before_signup",
+          "lang": "en",
+          "text": "Check whether the quoted subscription prices are per user, whether taxes apply, and how to cancel automatic renewal.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "This is purely editorial advice directing the user what to check.",
+          "rule_notes": [
+            "states facts, so it needs a source"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.subject",
+          "field": "subject",
+          "card_value": "chess",
+          "evidence_values": [
+            [
+              "chess"
+            ]
+          ],
+          "claim_ids": [
+            "claim-006"
+          ],
+          "status": "VERIFIED",
+          "critical": false,
+          "explanation": ""
+        },
+        {
+          "id": "card.learning_lang",
+          "field": "learning_lang",
+          "card_value": "english-lang",
+          "evidence_values": [
+            "english-lang"
+          ],
+          "claim_ids": [
+            "claim-001"
+          ],
+          "status": "PARTIALLY_VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Gamified online chess platform designed for kids and schools, teaching chess strategy through interactive mini-games, lessons, and tactical puzzles.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            [
+              "chess"
+            ],
+            [
+              "chess"
+            ]
+          ],
+          "source_refs": [
+            "src-001#s5",
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://www.chessity.com/",
+            "https://www.chessity.com/en/prices"
+          ],
+          "evidence_quote": "For kids",
+          "checker_verdict": "partially_supported",
+          "explanation": "While it mentions kids and lessons, terms like mini-games and tactical puzzles are not explicitly in the text.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-23T08:49:40Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "381e00fc6ba0eec65f4932aded1e13aabab67656c21d5c0708a0df209cba96de",
+      "fact_check_version": 1,
+      "review_key": "1:381e00fc6ba0eec6:1",
+      "scores": {
+        "information_value": {
+          "score": 7.3,
+          "explanation": "3 of 5 key facts in the text (subject, language of the lessons, price); unknown in the sources: ages, format",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.4,
+          "explanation": "closest card: Art Classes for Kids, 5% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 11 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 10.0,
+          "explanation": "171 words, 6 of 6 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 8.0,
+          "explanation": "answers 4 of 5 questions of a visitor (not: by age)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 2 of 9 statements verified, 3 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: before_signup.2: states facts, so it needs a source"
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.9,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: before_signup.2: states facts, so it needs a source"
+        }
+      ],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: ages, format - research again instead of writing more",
+        "fix the Fact Checker's critical errors first"
+      ],
+      "similar_cards": [
+        {
+          "id": "art-classes-for-kids",
+          "name": "Art Classes for Kids",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        },
+        {
+          "id": "art-for-kids-hub",
+          "name": "Art for Kids Hub",
+          "similarity": 0.045,
+          "compared_with": "published description"
+        },
+        {
+          "id": "sparketh",
+          "name": "Sparketh",
+          "similarity": 0.031,
+          "compared_with": "published description"
+        },
+        {
+          "id": "masterpiece-society",
+          "name": "Masterpiece Society",
+          "similarity": 0.005,
+          "compared_with": "text"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://talenook.vercel.app/classes/chessity/",
+          "ru": "https://talenook.vercel.app/ru/classes/chessity/",
+          "uk": "https://talenook.vercel.app/uk/classes/chessity/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-23T08:39:27Z",
+      "pages": [
+        {
+          "url": "https://www.chessity.com/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.chessity.com/en/prices",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.chessity.com/en/faq",
+          "kind": "faq",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "chessity",
+      "catalog": "classes",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-23T08:49:40Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:381e00fc6ba0:4393e5a12409:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 78,
+        "parts": {
+          "facts": 50,
+          "value": 76,
+          "editing": 100,
+          "originality": 94,
+          "technical": 100,
+          "structure": 100
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "fact_errors",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "before_signup.2: states facts, so it needs a source",
+          "action": "a new text version without the unsupported / wrong statements"
+        },
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: summary, limitations.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (educational_claim): The site describes Chessity as a chess platform with a step-; card.desc.1 (educational_claim): Gamified online chess platform designed for kids and schools",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: summary, limitations.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (educational_claim): The site describes Chessity as a chess platform with a step-; card.desc.1 (educational_claim): Gamified online chess platform designed for kids and schools",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "actions": [
+        "a new text version without the unsupported / wrong statements",
+        "a person decides the statements the Fact Checker could not",
+        "a person decides the age / safety / learning statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-23T08:39:27Z",
+          "sources": 3,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.1-flash-lite",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-flash-lite-latest",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/classes/chessity.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "created",
+      "target": "chessity"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.chessity.com/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://www.chessity.com/en/prices",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://www.chessity.com/en/faq",
+        "type": "official_faq"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "learning_lang",
+        "value": "english-lang",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "Chessity",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "price",
+        "value": "€ 6,25 per month",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "publisher",
+        "value": "Chessity B",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "purpose",
+        "value": "Learn to play chess in a fun way with Chessity. For young and old, beginner and advanced. With our step-by-step, interactive method, learning becomes as fun as playing!",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "subject",
+        "value": [
+          "chess"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://www.chessity.com/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:27Z",
+      "event": "status_changed",
+      "target": "chessity",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:48Z",
+      "event": "enrichment_saved",
+      "target": "chessity",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-23T08:39:48Z",
+      "event": "status_changed",
+      "target": "chessity",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-23T08:49:21Z",
+      "event": "fact_check_saved",
+      "target": "chessity",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-flash-lite-latest",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-23T08:49:40Z",
+      "event": "seo_review_saved",
+      "target": "chessity",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-23T08:49:40Z",
+      "event": "quality_decision",
+      "target": "chessity",
+      "new": {
+        "decision": "HUMAN_REVIEW_REQUIRED",
+        "score": 78
+      },
+      "reason": "Quality Controller (quality-1): child_safety, fact_errors, fact_human"
+    }
+  ]
+}

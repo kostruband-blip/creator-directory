@@ -1,0 +1,14 @@
+﻿{
+  "profile_id": "music",
+  "label": "узыка, исполнители и релизы",
+  "url_suffixes": ["/about", "/releases"],
+  "external_sources": [],
+  "content_rules": "Neutral encyclopedic Russian tone grounded strictly in verbatim quotes.",
+  "passes": [
+    ["capability", ["official", "docs"], "genre, instruments, lineup, notable releases, recording format"],
+    ["pricing", ["pricing", "official"], "streaming availability, digital or physical purchase, licensing terms"],
+    ["limit", ["pricing", "docs", "official"], "track or album duration, regional availability, usage or broadcast restrictions"],
+    ["caveat", ["docs", "official", "independent", "community"], "edition differences, bonus-track exclusions, explicit-content notes"],
+    ["alternative", ["official", "docs", "independent", "community"], "related artists, side projects, or comparable releases mentioned on the page"]
+  ]
+}

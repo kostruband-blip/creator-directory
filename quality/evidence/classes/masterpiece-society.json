@@ -1,0 +1,1154 @@
+{
+  "schema_version": "1.0",
+  "item_id": "masterpiece-society",
+  "catalog": "classes",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-23T08:39:35Z",
+  "checked_at": "2026-12-23T08:49:40Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://masterpiecesociety.com/",
+      "title": "Masterpiece Society Homeschool Art Curriculum",
+      "type": "official_website",
+      "retrieved_at": "2026-12-23T08:39:35Z",
+      "last_checked_at": "2026-12-23T08:39:35Z",
+      "http_status": 200,
+      "final_url": "https://masterpiecesociety.com/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Masterpiece Society Homeschool Art Curriculum"
+        },
+        {
+          "id": "s2",
+          "text": "An engaging homeschool art curriculum with step-by-step lessons in drawing, painting, mixed media, art expression and more for kids and teens."
+        },
+        {
+          "id": "s3",
+          "text": "… Let's make something beautiful together! Explore the Art Curriculum Try a Free Sample Lesson Facebook Instagram © Alisha Gratehouse Designs, Inc., Masterpiece Society. All rights reserved. | Privacy Policy | Terms of Service | Contact …"
+        },
+        {
+          "id": "s4",
+          "text": "… art history and art appreciation. Integrate with other schools subjects such as literature, history, geography, cultures, math, and nature. Create beautiful handicrafts as treasured keepsakes or to give as gifts. ❤️ Created by Homeschoolers Designed by …"
+        },
+        {
+          "id": "s5",
+          "text": "… A-La-Carte Art My Courses Member Login 0 Items ART CURRICULUM The Complete Guide to Homeschool Art Curriculum Online Art Classes for Homeschoolers | Kids & Teens Elementary Homeschool Art: A Creative Approach Your Family Will Love Middle School Art …"
+        },
+        {
+          "id": "s6",
+          "text": "page language: en"
+        },
+        {
+          "id": "s7",
+          "text": "… that introduce young artists to art materials, techniques, creativity, & artistic confidence. Explore Early Elementary Art Ages 8+ Build skills and confidence through step-by-step drawing, painting, mixed media, seasonal art, literature-inspired projects, …"
+        }
+      ],
+      "content_sha256": "48c295eb902931314e8d3a475af008719d245e3c53da88c047aa05c5d647490b"
+    },
+    {
+      "id": "src-002",
+      "url": "https://masterpiecesociety.com/about/",
+      "title": "About Masterpiece Society | Meet Our Homeschool Art Family",
+      "type": "official_website",
+      "retrieved_at": "2026-12-23T08:39:35Z",
+      "last_checked_at": "2026-12-23T08:39:35Z",
+      "http_status": 200,
+      "final_url": "https://masterpiecesociety.com/about/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… guides, creative affirmations, digital artist prints, and more! Get the FREE Bluebird Lesson Facebook Instagram © Alisha Gratehouse Designs, Inc., Masterpiece Society. All rights reserved. | Privacy Policy | Terms of Service | Contact"
+        },
+        {
+          "id": "s2",
+          "text": "… A-La-Carte Art My Courses Member Login 0 Items ART CURRICULUM The Complete Guide to Homeschool Art Curriculum Online Art Classes for Homeschoolers | Kids & Teens Elementary Homeschool Art: A Creative Approach Your Family Will Love Middle School Art …"
+        }
+      ],
+      "content_sha256": "026e1db135c20f80c72fd721858368bb52c6f98bd9b5e5ff17256f6461ea9b95"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "ages",
+      "value": "8+",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s7"
+      ],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "medium",
+      "notes": "only the lower age is stated"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "learning_lang",
+      "value": "english-lang",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s6"
+      ],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "low",
+      "notes": "only the site's interface language is known; the language of the lessons is not stated"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "name",
+      "value": "Masterpiece Society",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "publisher",
+      "value": "Alisha Gratehouse Designs",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "purpose",
+      "value": "An engaging homeschool art curriculum with step-by-step lessons in drawing, painting, mixed media, art expression and more for kids and teens.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "subject",
+      "value": [
+        "art",
+        "math"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-001#s5",
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "high",
+      "notes": "subjects named on the page; subjects named on the page: art, math"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://masterpiecesociety.com/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-23T08:39:35Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-23T08:43:17Z",
+    "profile": "classes",
+    "model_version": "gemini-3.1-flash-lite-preview",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "beeb452365233a5c096ca4f4db5ee5a919db0fdf5d6f18136384a8950b607c52",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Masterpiece Society is a homeschool art curriculum that provides step-by-step lessons in drawing, painting, mixed media, and art expression.",
+          "claims": [
+            "claim-003",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "The site says this is for ages 8 and up.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "The site interface is in English.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "Check the site for full details on lesson language and specific age requirements.",
+            "claims": [
+              "claim-001",
+              "claim-002"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Masterpiece Society — это учебная программа по искусству для домашнего обучения, которая предоставляет пошаговые уроки по рисованию, живописи, смешанной технике и художественному самовыражению.",
+          "claims": [
+            "claim-003",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Сайт сообщает, что это предназначено для возраста от 8 лет и старше.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Интерфейс сайта на английском языке.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "Проверьте сайт для получения полной информации о языке уроков и конкретных возрастных требованиях.",
+            "claims": [
+              "claim-001",
+              "claim-002"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Masterpiece Society — це навчальна програма з мистецтва для домашнього навчання, яка надає покрокові уроки з малювання, живопису, змішаної техніки та мистецького самовираження.",
+          "claims": [
+            "claim-003",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Сайт повідомляє, що це призначено для віку від 8 років і старше.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Інтерфейс сайту англійською мовою.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "Перевірте сайт для отримання повної інформації про мову уроків та конкретні вікові вимоги.",
+            "claims": [
+              "claim-001",
+              "claim-002"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [
+      "art-classes-for-kids",
+      "art-for-kids-hub",
+      "drawspace"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: trial_lesson, price",
+      "partially verified (hedged in the text): ages, learning_lang, publisher",
+      "no licence found: texts, images and fragments of the source are not copied (own wording only)",
+      "no safety, medical or educational promises are made (nothing in the sources can prove them)"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-005"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_human_review",
+      "checked_at": "2026-12-23T08:49:33Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-flash-lite-latest",
+      "writer_model_version": "gemini-3.1-flash-lite-preview",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "beeb452365233a5c096ca4f4db5ee5a919db0fdf5d6f18136384a8950b607c52",
+      "summary": {
+        "verified": 0,
+        "partially_verified": 3,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 1,
+        "checked": 4
+      },
+      "critical_errors": [],
+      "warnings": [],
+      "recommendations": [
+        "before_signup.1: a person decides - unconfirmed age on a children's card - a person checks"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "Masterpiece Society is a homeschool art curriculum that provides step-by-step lessons in drawing, painting, mixed media, and art expression.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-005",
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-005"
+          ],
+          "values": [
+            "Masterpiece Society",
+            "https://masterpiecesociety.com/",
+            "An engaging homeschool art curriculum with step-by-step lessons in drawing, painting, mixed media, art expression and more for kids and teens."
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://masterpiecesociety.com/"
+          ],
+          "evidence_quote": "An engaging homeschool art curriculum with step-by-step lessons in drawing, painting, mixed media, art expression and more for kids and teens.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly confirms the name and describes it as a homeschool art curriculum with step-by-step lessons in drawing, painting, mixed media, and art expression.",
+          "rule_notes": [
+            "an educational statement is at most partially verified by the product's own pages"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "The site says this is for ages 8 and up.",
+          "type": "age_claim",
+          "types": [
+            "age_claim",
+            "audience_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            "8+"
+          ],
+          "source_refs": [
+            "src-001#s7"
+          ],
+          "source_urls": [
+            "https://masterpiecesociety.com/"
+          ],
+          "evidence_quote": "Explore Early Elementary Art Ages 8+",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quote mentions ages 8+ specifically for 'Early Elementary Art', but does not state that the entire platform is exclusively for ages 8 and up.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "format.1",
+          "section": "format",
+          "lang": "en",
+          "text": "The site interface is in English.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            "english-lang"
+          ],
+          "source_refs": [
+            "src-001#s6"
+          ],
+          "source_urls": [
+            "https://masterpiecesociety.com/"
+          ],
+          "evidence_quote": "page language: en",
+          "checker_verdict": "supported",
+          "explanation": "The source metadata explicitly indicates the page language is English.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "before_signup.1",
+          "section": "before_signup",
+          "lang": "en",
+          "text": "Check the site for full details on lesson language and specific age requirements.",
+          "type": "age_claim",
+          "types": [
+            "age_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "NEEDS_HUMAN_REVIEW",
+          "kind": "age",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-001",
+            "claim-002"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "This statement is pure editorial advice instructing the user to check the site.",
+          "rule_notes": [
+            "states facts, so it needs a source",
+            "unconfirmed age on a children's card - a person checks"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": true
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.subject",
+          "field": "subject",
+          "card_value": "art",
+          "evidence_values": [
+            [
+              "art",
+              "math"
+            ]
+          ],
+          "claim_ids": [
+            "claim-006"
+          ],
+          "status": "VERIFIED",
+          "critical": false,
+          "explanation": ""
+        },
+        {
+          "id": "card.learning_lang",
+          "field": "learning_lang",
+          "card_value": "english-lang",
+          "evidence_values": [
+            "english-lang"
+          ],
+          "claim_ids": [
+            "claim-002"
+          ],
+          "status": "PARTIALLY_VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Online art studio for kids and teens featuring guided video courses in acrylics, watercolor, pastels, and art history exploration.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005",
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            "An engaging homeschool art curriculum with step-by-step lessons in drawing, painting, mixed media, art expression and more for kids and teens.",
+            [
+              "art",
+              "math"
+            ]
+          ],
+          "source_refs": [
+            "src-001#s2",
+            "src-001#s5"
+          ],
+          "source_urls": [
+            "https://masterpiecesociety.com/"
+          ],
+          "evidence_quote": "Online Art Classes for Homeschoolers | Kids & Teens",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quotes support online art classes for kids and teens, but do not mention specific materials like acrylics, watercolor, or pastels in this context.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_human_review",
+      "reviewed_at": "2026-12-23T08:49:40Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "beeb452365233a5c096ca4f4db5ee5a919db0fdf5d6f18136384a8950b607c52",
+      "fact_check_version": 1,
+      "review_key": "1:beeb452365233a5c:1",
+      "scores": {
+        "information_value": {
+          "score": 7.3,
+          "explanation": "3 of 5 key facts in the text (subject, language of the lessons, ages); unknown in the sources: format, price",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.4,
+          "explanation": "closest card: Sparketh, 6% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 4 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 5.3,
+          "explanation": "48 words, 4 of 6 sections filled (length is not a goal)",
+          "issues": [
+            {
+              "criterion": "content_depth",
+              "kind": "short",
+              "severity": "warning",
+              "text": "only 48 words in 4 sections"
+            }
+          ]
+        },
+        "search_intent_match": {
+          "score": 8.0,
+          "explanation": "answers 4 of 5 questions of a visitor (not: the price)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 3.8,
+          "explanation": "fact_check_human_review: 0 of 4 statements verified, 3 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_human_review",
+              "severity": "human",
+              "text": "the Fact Checker wants a person to decide"
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.8,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [],
+      "human_review": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_human_review",
+          "severity": "human",
+          "text": "the Fact Checker wants a person to decide"
+        }
+      ],
+      "warnings": [
+        {
+          "criterion": "content_depth",
+          "kind": "short",
+          "severity": "warning",
+          "text": "only 48 words in 4 sections"
+        }
+      ],
+      "weak_criteria": [
+        "content_depth",
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: format, price - research again instead of writing more",
+        "more confirmed facts would help - research, not longer wording"
+      ],
+      "similar_cards": [
+        {
+          "id": "sparketh",
+          "name": "Sparketh",
+          "similarity": 0.062,
+          "compared_with": "published description"
+        },
+        {
+          "id": "art-classes-for-kids",
+          "name": "Art Classes for Kids",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        },
+        {
+          "id": "beast-academy",
+          "name": "Beast Academy",
+          "similarity": 0.048,
+          "compared_with": "published description"
+        },
+        {
+          "id": "art-for-kids-hub",
+          "name": "Art for Kids Hub",
+          "similarity": 0.045,
+          "compared_with": "published description"
+        },
+        {
+          "id": "mathema",
+          "name": "Mathema",
+          "similarity": 0.043,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://talenook.vercel.app/classes/masterpiece-society/",
+          "ru": "https://talenook.vercel.app/ru/classes/masterpiece-society/",
+          "uk": "https://talenook.vercel.app/uk/classes/masterpiece-society/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-23T08:39:35Z",
+      "pages": [
+        {
+          "url": "https://masterpiecesociety.com/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://masterpiecesociety.com/about/",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "masterpiece-society",
+      "catalog": "classes",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-23T08:49:40Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:beeb45236523:15203428db02:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 72,
+        "parts": {
+          "facts": 38,
+          "value": 76,
+          "editing": 100,
+          "originality": 94,
+          "technical": 100,
+          "structure": 53
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: before_signup.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (educational_claim): Masterpiece Society is a homeschool art curriculum that prov; audience.1 (age_claim): The site says this is for ages 8 and up.; before_signup.1 (age_claim): Check the site for full details on lesson language and speci",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "D",
+          "kind": "seo_short",
+          "route": null,
+          "severity": "warning",
+          "text": "only 48 words in 4 sections",
+          "action": ""
+        },
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: before_signup.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (educational_claim): Masterpiece Society is a homeschool art curriculum that prov; audience.1 (age_claim): The site says this is for ages 8 and up.; before_signup.1 (age_claim): Check the site for full details on lesson language and speci",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "actions": [
+        "a person decides the statements the Fact Checker could not",
+        "a person decides the age / safety / learning statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-23T08:39:35Z",
+          "sources": 2,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.1-flash-lite-preview",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_human_review",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-flash-lite-latest",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_human_review",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/classes/masterpiece-society.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "created",
+      "target": "masterpiece-society"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://masterpiecesociety.com/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://masterpiecesociety.com/about/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "ages",
+        "value": "8+",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "learning_lang",
+        "value": "english-lang",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "name",
+        "value": "Masterpiece Society",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "publisher",
+        "value": "Alisha Gratehouse Designs",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "purpose",
+        "value": "An engaging homeschool art curriculum with step-by-step lessons in drawing, painting, mixed media, art expression and more for kids and teens.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "subject",
+        "value": [
+          "art",
+          "math"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://masterpiecesociety.com/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:39:35Z",
+      "event": "status_changed",
+      "target": "masterpiece-society",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-23T08:43:17Z",
+      "event": "enrichment_saved",
+      "target": "masterpiece-society",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.1-flash-lite-preview",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-23T08:43:17Z",
+      "event": "status_changed",
+      "target": "masterpiece-society",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-23T08:49:33Z",
+      "event": "fact_check_saved",
+      "target": "masterpiece-society",
+      "new": {
+        "version": 1,
+        "status": "fact_check_human_review"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-flash-lite-latest",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-23T08:49:40Z",
+      "event": "seo_review_saved",
+      "target": "masterpiece-society",
+      "new": {
+        "version": 1,
+        "status": "seo_human_review"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-23T08:49:40Z",
+      "event": "quality_decision",
+      "target": "masterpiece-society",
+      "new": {
+        "decision": "HUMAN_REVIEW_REQUIRED",
+        "score": 72
+      },
+      "reason": "Quality Controller (quality-1): child_safety, fact_human"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<style id="mc-dark-theme">
+html,body,body>div,header,main,section,.wrap,.container,.hero,.topbar{background:#090a12!important;color:#e5e7eb!important;font-family:Inter,system-ui,-apple-system,sans-serif!important}
+h1,h2,h3,.ct{color:#f8fafc!important}
+.ct{font-size:18px!important;font-weight:700!important}
+p,.sub,.muted,.cd,#cnt{color:#94a3b8!important}
+.cd{font-size:14px!important;line-height:1.5!important}
+.cf{color:#60a5fa!important;margin-top:auto!important;padding-top:8px!important;font-size:13px!important}
+#q,input[type="search"],input[type="text"]{background:#121422!important;color:#f8fafc!important;border:1px solid #2b2f47!important;border-radius:12px!important;padding:10px 14px!important;width:min(520px,100%)!important;margin:10px 0 12px!important}
+#q::placeholder,input::placeholder{color:#64748b!important}
+button,[data-c],[data-p]{background:#151829!important;color:#cbd5e1!important;border:1px solid #2b2f47!important;border-radius:999px!important;padding:6px 12px!important;margin:3px 4px 3px 0!important;font-size:13px!important;cursor:pointer}
+button.active,[data-c].active,[data-p].active{background:#6d28d9!important;color:#fff!important;border-color:#7c3aed!important}
+.badges{display:flex;flex-wrap:wrap!important;gap:6px!important}
+.b{background:#1b1f33!important;color:#cbd5e1!important;border:1px solid #2e3452!important;border-radius:999px!important;padding:3px 9px!important;font-size:12px!important}
+.b.p-free{background:rgba(16,185,129,.16)!important;color:#6ee7b7!important;border-color:rgba(16,185,129,.45)!important}
+.b.p-freemium{background:rgba(59,130,246,.16)!important;color:#93c5fd!important;border-color:rgba(59,130,246,.45)!important}
+.b.p-paid{background:rgba(245,158,11,.15)!important;color:#fcd34d!important;border-color:rgba(245,158,11,.45)!important}
+a.card[style*="display: none"],a.card[style*="display:none"]{display:none!important}
+a.card[style*="display: none"],a.card[style*="display:none"]{display:none!important}
+a.card{background:#121422!important;color:#e2e8f0!important;border:1px solid #25283d!important;border-radius:16px!important;padding:18px!important;display:flex;flex-direction:column!important;gap:10px!important;text-decoration:none!important;transition:transform .15s ease,border-color .15s ease}
+a.card:hover{transform:translateY(-2px);border-color:#4c527a!important}
+a.card.mc-own{border:1.5px solid #eab308!important;box-shadow:0 0 0 1px rgba(234,179,8,.32),0 12px 30px rgba(234,179,8,.14)!important;order:-10!important}
+.mc-pin{display:inline-flex;align-items:center;align-self:flex-start;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(234,179,8,.16);border:1px solid rgba(234,179,8,.65);color:#facc15;font-size:11.5px;font-weight:600}
+.mc-head{display:flex;align-items:center;gap:10px}
+.mc-ava{width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:#1e233a;color:#e2e8f0;border:1px solid #343b5c;flex-shrink:0}
+.mc-own .mc-ava{background:#f59e0b;color:#111827;border-color:#facc15}
+
+.verdict{background:#15192b!important;color:#e2e8f0!important;border:1px solid #334155!important}
+.verdict strong{color:#f8fafc!important}
+a.back,.back{background:#151829!important;color:#e2e8f0!important;border:1px solid #2b2f47!important}
+</style>
+<script id="mc-own-boost">
+document.addEventListener("DOMContentLoaded",function(){
+  var own=["koshorts-ai-studio","nicheradar-ai","thumbnail-title-lab","content-repurposer"];
+  document.querySelectorAll("a.card").forEach(function(el){
+    var href=(el.getAttribute("href")||"").toLowerCase();
+    var isOwn=own.some(function(s){return href.indexOf("/"+s+"/")!==-1||href.endsWith("/"+s);});
+    var ct=el.querySelector(".ct");
+    if(ct&&!el.querySelector(".mc-head")){
+      var w=(ct.textContent||"").trim().split(/\s+/);
+      var ini=((w[0]||"")[0]||"")+((w[1]||w[0]||"")[1]||"");
+      var wrap=document.createElement("div");wrap.className="mc-head";
+      var ava=document.createElement("div");ava.className="mc-ava";
+      ava.textContent=ini.toUpperCase()||"AI";
+      ct.parentNode.insertBefore(wrap,ct);wrap.appendChild(ava);wrap.appendChild(ct);
+    }
+    if(isOwn){
+      el.classList.add("mc-own");
+      if(el.parentElement)el.parentElement.prepend(el);
+      if(!el.querySelector(".mc-pin")){
+        var b=document.createElement("div");b.className="mc-pin";
+        b.textContent="★ Закреплено · Лучший продукт";
+        el.prepend(b);
+      }
+    }
+  });
+});
+</script>
