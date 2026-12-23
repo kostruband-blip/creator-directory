@@ -18,8 +18,8 @@ chmod +x "$MC_ROOT"/scripts/*.sh
 [ -f "$REQ" ] || exit 0
 
 # Разделение по '|' — темы содержат пробелы, поэтому read по пробелам склеивал
-# TOPIC/PROFILE. Поля topic/profile/catalog не содержат '|'.
-IFS='|' read -r REQ_ID COUNT TOPIC PROFILE CATALOG REDEPLOY < <("$MC_ROOT/.venv/bin/python" -c "
+# TOPIC/PROFILE. Поля topic/profile/catalog/site_title не содержат '|'.
+IFS='|' read -r REQ_ID COUNT TOPIC PROFILE CATALOG REDEPLOY SITE_TITLE < <("$MC_ROOT/.venv/bin/python" -c "
 import json, sys
 d = json.loads(open(sys.argv[1], encoding=\"utf-8\").read())
 rid = str(d.get(\"id\") or \"\").strip()
@@ -31,8 +31,14 @@ cat = str(d.get(\"catalog\") or \"\").strip()
 # auto-approved-dataset.json + деплой на Vercel (redeploy-site.sh), без
 # полноценного прогона конвейера (no Gemini, no regeneration карточек).
 rd = str(d.get(\"redeploy\") or \"\").strip().lower() in (\"1\", \"true\", \"yes\", \"on\")
-print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}\")
+st = str(d.get(\"site_title\") or \"\").strip()
+print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}\")
 " "$REQ")
+
+# site_title из заявки → MC_SITE_TITLE (высший приоритет заголовка). Так
+# заголовок живого сайта детерминирован и не «залипает» на старое
+# $MC_DATA/site.json или дефолт шаблона.
+[ -n \"$SITE_TITLE\" ] && export MC_SITE_TITLE=\"$SITE_TITLE\"
 
 # Выбор путей: если заявка задаёт catalog (отдельный каталог), пути каталога
 # принудительно изолируются от env (crontab/megacatalog.env могут переопределить
