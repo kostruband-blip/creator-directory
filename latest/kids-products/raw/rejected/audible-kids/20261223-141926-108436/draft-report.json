@@ -1,0 +1,114 @@
+{
+  "slug": "audible-kids",
+  "itemName": "Audible Kids",
+  "runId": "20261223-141926-108436",
+  "evaluatedAt": "2026-12-23T14:20:53Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 15,
+  "rejectedCount": 4,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Audible Kids — позиция каталога, разобранная по 6 проверенным источникам и 15 подтверждённым фактам. Условия доступа: Оба варианта подписки включают 30-дневный бесплатный пробный период для новых пользователей.",
+    "pros": [],
+    "tradeoffs": [
+      "После отмены подписки заблокированные названия помечаются в библиотеке значком замка, но доступ к ним восстанавливается при возобновлении подписки.",
+      "После истечения пробного периода с пользователя автоматически взимается ежемесячная абонентская плата.",
+      "Das Audible-Abonnement kann monatlich gekündigt werden.",
+      "Nach einer Kündigung des Abos verliert der Nutzer den Zugriff auf Titel aus dem unbegrenzten Hörkatalog sowie auf die monatlichen Auswahlmöglichkeiten des Standard-Abos."
+    ],
+    "verdict": "одойдёт тем, кому нужны подтверждённые возможности Audible Kids, если заранее учесть ограничения: После отмены подписки заблокированные названия помечаются в библиотеке значком замка, но доступ к ним восстанавливается при возобновлении подписки.",
+    "faq": [
+      {
+        "q": "акие условия доступа и оплаты у Audible Kids?",
+        "a": "Оба варианта подписки включают 30-дневный бесплатный пробный период для новых пользователей."
+      },
+      {
+        "q": "акие ограничения и нюансы стоит учесть?",
+        "a": "Das Audible-Abonnement kann monatlich gekündigt werden."
+      },
+      {
+        "q": "ем можно заменить Audible Kids?",
+        "a": "Audible предлагает специализированную категорию «Kinder-Hörbücher» (детские аудиокниги) для семейного прослушивания."
+      }
+    ],
+    "disclosure": "роверено по первоисточникам (6) на 2026-12-23; допущены только подтверждённые цитатами факты."
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-ac21391b3d4a",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Audible предлагает два варианта ежемесячной подписки: Audible Standard за 6,99 € в месяц и Audible Premium за 9,95 € в месяц.",
+      "reason": "missing_numbers_in_excerpt:6.99,9.95"
+    },
+    {
+      "id": "clm-dc712553d958",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Das Audible Standard-Abo kostet 6,99 € pro Monat.",
+      "reason": "missing_numbers_in_excerpt:6.99"
+    },
+    {
+      "id": "clm-47d9c62d7928",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Das Audible Premium-Abo kostet 9,95 € pro Monat.",
+      "reason": "missing_numbers_in_excerpt:9.95"
+    },
+    {
+      "id": "clm-416713f966a3",
+      "category": "alternative",
+      "status": "insufficient",
+      "statement": "В ассортименте Audible присутствуют детские аудиокниги, такие как «Der Schulausflug» автора Elfie Donnelly.",
+      "reason": "В выписке не упоминается Audible."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-audible-kids-1",
+    "itemId": "audible-kids",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Audible Kids: draft v1 (15 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-015743cb3fba",
+      "clm-8f9daf4f1897",
+      "clm-0976e0acc512",
+      "clm-d48d97b76a16",
+      "clm-847f1cf7de9d",
+      "clm-94dc2764ce17",
+      "clm-1e134baf81ec",
+      "clm-d85f95516f9e",
+      "clm-ef32d0252159",
+      "clm-fa216e55445f",
+      "clm-957346e23aea",
+      "clm-8876998af089",
+      "clm-71c407ceb4a4",
+      "clm-2e867a163e59",
+      "clm-17fbf041b5a5"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      }
+    ],
+    "createdAt": "2026-12-23T14:20:53Z"
+  }
+}
