@@ -1,10 +1,19 @@
-import datetime as dt, json, pathlib, shutil, subprocess, sys
+import datetime as dt, json, os, pathlib, shutil, subprocess, sys
 
 req_id = sys.argv[1] if len(sys.argv) > 1 else "manual"
+
+# Multi-catalog: пути из env с дефолтами, защищающими текущий каталог.
+MC_ROOT = pathlib.Path(os.environ.get("MC_ROOT", "/opt/megacatalog"))
+MC_DATA = pathlib.Path(os.environ.get("MC_DATA", "/var/lib/megacatalog"))
+MC_EXPORTS_DIR = pathlib.Path(os.environ.get("MC_EXPORTS_DIR", str(MC_ROOT / "data" / "exports")))
+MC_CATALOG = (os.environ.get("MC_CATALOG", "").strip() or "").strip()
+
 out_root = pathlib.Path("/tmp/mc-status-export")
 if out_root.exists():
     shutil.rmtree(out_root)
-run_dir = out_root / "latest"
+# А namespace: для отдельного каталога всё идёт в latest/<catalog>/,
+# чтобы не перезаписывать отчёт основного каталога в latest/.
+run_dir = out_root / "latest" / (MC_CATALOG if MC_CATALOG else "")
 raw_dir = run_dir / "raw"
 raw_dir.mkdir(parents=True, exist_ok=True)
 
@@ -33,13 +42,13 @@ def copy_latest_run(slug: str, runs_root: pathlib.Path, bucket: str):
         if src.exists() and src.stat().st_size <= MAX_BYTES:
             shutil.copy2(src, dst / fn)
 
-ds_p = pathlib.Path("/opt/megacatalog/data/exports/auto-approved-dataset.json")
+ds_p = MC_EXPORTS_DIR / "auto-approved-dataset.json"
 ds = json.loads(ds_p.read_text(encoding="utf-8")) if ds_p.exists() else {}
 items = ds if isinstance(ds, list) else (ds.get("items") or [])
 approved_slugs = [x.get("slug") for x in items if isinstance(x, dict) and x.get("slug")]
 
 approved_runs = []
-res_root = pathlib.Path("/var/lib/megacatalog/research")
+res_root = MC_DATA / "research"
 for sl in approved_slugs:
     gr = res_root / sl / "gemini-runs"
     if gr.exists():
@@ -49,7 +58,7 @@ for sl in approved_slugs:
 for _, sl, gr in sorted(approved_runs, reverse=True)[:5]:
     copy_latest_run(sl, gr, "approved")
 
-rej_root = pathlib.Path("/var/lib/megacatalog/rejected-runs")
+rej_root = MC_DATA / "rejected-runs"
 rej_dirs = sorted(p for p in rej_root.iterdir() if p.is_dir()) if rej_root.exists() else []
 rejected_report = []
 if rej_dirs:
@@ -61,12 +70,14 @@ if rej_dirs:
     for sub in sorted(p for p in last_rej.iterdir() if p.is_dir()):
         copy_latest_run(sub.name, sub / "gemini-runs", "rejected")
 
-lt_p = pathlib.Path("/var/lib/megacatalog/discovery/legacy-targets.json")
+lt_p = MC_DATA / "discovery" / "legacy-targets.json"
 lt = json.loads(lt_p.read_text(encoding="utf-8")) if lt_p.exists() else {}
 
 status = {
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "catalog": MC_CATALOG or "main",
+    "profile": os.environ.get("MC_PROFILE", "saas"),
     "approved_count": len(approved_slugs),
     "approved_slugs": approved_slugs,
     "last_rejected": rejected_report,
@@ -82,7 +93,7 @@ live_dst.mkdir(parents=True, exist_ok=True)
 skip_dirs = {".git", ".venv", "node", "node_modules", "__pycache__", "data"}
 skip_exts = {".pyc", ".bak", ".env", ".key", ".pem", ".log"}
 allow_exts = {".py", ".mjs", ".ts", ".js", ".sh", ".json", ".html", ".css", ".md", ".txt", ".yml", ".yaml"}
-src_root = pathlib.Path("/opt/megacatalog")
+src_root = MC_ROOT
 manifest = []
 for p in sorted(src_root.rglob("*")):
     if not p.is_file():
@@ -115,7 +126,7 @@ sync_proc = subprocess.run(
         "--exclude", "*.env",
         "--exclude", "data/",
         "/opt/creator-directory-git/MegaCatalog-v2/",
-        "/opt/megacatalog/",
+        str(MC_ROOT) + "/",
     ],
     capture_output=True,
     text=True,
@@ -137,7 +148,11 @@ if not (wt / ".git").exists():
     subprocess.run(["git", "-C", str(wt), "remote", "add", "origin",
                     "git@creator-directory-mega:kostruband-blip/creator-directory.git"], check=True)
 
+# Для отдельного каталога удалим только его подпапку, оставляя отчёт
+# основного каталога (и других каталогов) в server-status нетронутым.
 target = wt / "latest"
+if MC_CATALOG:
+    target = target / MC_CATALOG
 if target.exists():
     shutil.rmtree(target)
 shutil.copytree(run_dir, target)
@@ -146,6 +161,7 @@ subprocess.run(["git", "-C", str(wt), "config", "user.email", "oracle-megacatalo
 subprocess.run(["git", "-C", str(wt), "add", "-A"], check=True)
 diff = subprocess.run(["git", "-C", str(wt), "diff", "--cached", "--quiet"])
 if diff.returncode != 0:
-    subprocess.run(["git", "-C", str(wt), "commit", "-m", "report: " + req_id + " (" + status["updated_at"] + ")"], check=True)
+    label = ("[" + MC_CATALOG + "] ") if MC_CATALOG else ""
+    subprocess.run(["git", "-C", str(wt), "commit", "-m", "report: " + label + req_id + " (" + status["updated_at"] + ")"], check=True)
     subprocess.run(["git", "-C", str(wt), "push", "--force", "origin", "server-status"], check=True)
-print("REPORT_PUBLISHED:", req_id)
+print("REPORT_PUBLISHED:", req_id, "catalog:", MC_CATALOG or "main")

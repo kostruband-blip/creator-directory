@@ -7,6 +7,14 @@ export MC_ROOT="${MC_ROOT:-/opt/megacatalog}"
 export MC_DATA="${MC_DATA:-/var/lib/megacatalog}"
 export MC_EXPORTS_DIR="${MC_EXPORTS_DIR:-$MC_ROOT/data/exports}"
 export MC_PROFILE="${MC_PROFILE:-saas}"
+export MC_CATALOG="${MC_CATALOG:-}"
+# Vercel-проект зависит от каталога: для основного — megacatalog-ai,
+# для параллельного — megacatalog-<catalog> (или явное VERCEL_PROJECT).
+if [ -n "$MC_CATALOG" ]; then
+  export VERCEL_PROJECT="${VERCEL_PROJECT:-megacatalog-$MC_CATALOG}"
+else
+  export VERCEL_PROJECT="${VERCEL_PROJECT:-megacatalog-ai}"
+fi
 export PATH="$MC_ROOT/node/bin:$PATH"
 export NODE_OPTIONS="--experimental-strip-types"
 export MC_PYTHON="$MC_ROOT/.venv/bin/python"
