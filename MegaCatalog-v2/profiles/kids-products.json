@@ -1,14 +1,42 @@
 {
   "profile_id": "kids-products",
-  "label": "детские товары, игрушки, товары для детей и подростков",
-  "url_suffixes": ["/about", "/catalog", "/collections", "/pricing"],
+  "label": "детские товары, игрушки, магазины детских товаров",
+  "url_suffixes": [
+    "/about",
+    "/about-us",
+    "/catalog",
+    "/collections",
+    "/categories",
+    "/goods",
+    "/pricing"
+  ],
   "external_sources": [],
-  "content_rules": "Family-safe Russian tone for children's products; exclude adult content, heated disputes, and unsafe recommendations; focus on age ranges, safety and suitability for children.",
+  "content_rules": "Family-safe Russian tone for children's product stores. Extract POLICY-level facts, not dynamic product prices: for pricing use delivery cost, payment methods, free-delivery thresholds, loyalty/discount programs, return policy costs. Do NOT quote promotional discount percentages or exact product prices (they are dynamic and will fail quote-check). For capability use product categories, brands, assortment, age ranges, materials, and safety standards. Exclude profanity, adult content, and unsafe recommendations.",
   "passes": [
-    ["capability", ["official", "docs"], "what the store/brand offers: product categories, brands, age ranges, materials and safety standards"],
-    ["pricing", ["pricing", "official"], "any pricing, free start, discounts, delivery cost and payment terms"],
-    ["limit", ["pricing", "docs", "official"], "delivery regions, availability, age restrictions, return policy, order limits"],
-    ["caveat", ["docs", "official", "independent", "community"], "safety notes, complaints, quality concerns, parental guidance"],
-    ["alternative", ["official", "docs", "independent", "community"], "similar stores or brands of children's products by age group and category"]
+    [
+      "capability",
+      ["official", "docs"],
+      "product categories, brands offered, assortment range, age ranges, available formats (text, audio, illustrations, physical goods), materials and safety standards, registration or account requirements"
+    ],
+    [
+      "pricing",
+      ["pricing", "official"],
+      "delivery cost and regions, payment methods, free-delivery threshold, loyalty or discount programs, subscription or purchase terms, return policy costs, registration requirements — policy-level pricing only, not dynamic promotional prices"
+    ],
+    [
+      "limit",
+      ["pricing", "docs", "official"],
+      "delivery regions, availability, age restrictions, return windows, order limits, offline availability, any numeric or policy limits"
+    ],
+    [
+      "caveat",
+      ["docs", "official", "independent", "community"],
+      "safety notes, quality complaints, parental guidance, age-suitability caveats, discrepancies between store claims and external reviews"
+    ],
+    [
+      "alternative",
+      ["official", "docs", "independent", "community"],
+      "similar stores, brands, or product lines of children's goods matched by age group and category"
+    ]
   ]
 }
