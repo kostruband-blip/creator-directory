@@ -1,0 +1,66 @@
+{
+  "candidate_id": "cff90b466dcd6d31f4ee",
+  "item_id": "1of10",
+  "item_name": "1of10",
+  "fetched_at": "2026-12-23T11:18:30Z",
+  "fetch_results": [
+    {
+      "url": "https://1of10.com",
+      "text_length": 18268,
+      "status": "fetched"
+    },
+    {
+      "url": "https://1of10.com/pricing",
+      "text_length": 11478,
+      "status": "fetched"
+    },
+    {
+      "url": "https://1of10.com/docs",
+      "text_length": 1792,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.trustpilot.com/review/1of10.com",
+      "status": "failed",
+      "error": "Page too short (277 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3-flash-preview",
+  "gemini_usage": {
+    "promptTokenCount": 7977,
+    "candidatesTokenCount": 315,
+    "totalTokenCount": 16155,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 7977
+      }
+    ],
+    "thoughtsTokenCount": 7863,
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 34,
+  "claims_accepted_after_exact_quote_check": 30,
+  "claims_linked_to_evidence": 30,
+  "claims_unlinked_from_evidence": 1,
+  "quote_match_exact": 26,
+  "quote_match_fuzzy": 5,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 3,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 32,
+  "missing_sections": [
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog/research/1of10/gemini-runs/20261223-111830-340429"
+}

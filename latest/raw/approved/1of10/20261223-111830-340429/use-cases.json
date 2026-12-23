@@ -1,0 +1,146 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Поиск идей для видео, которые гарантированно станут виральными, вместо того чтобы угадывать, что понравится аудитории.",
+      "target_user": "YouTube-креаторы в любых нишах (образование, развлечения, гейминг, безликие каналы).",
+      "workflow": [
+        "Использовать YouTube Outlier Finder для поиска видео, которые превзошли средние показатели своего канала в 5 и более раз",
+        "Применить фильтры поиска по нише, количеству подписчиков и дате публикации",
+        "Использовать YouTube Idea Generator для создания идей, адаптированных под конкретный канал на основе реальных данных"
+      ],
+      "expected_output": "Список проверенных данных идей для видео, которые имеют высокий потенциал стать виральными в выбранной нише.",
+      "required_features": [
+        "YouTube Outlier Finder",
+        "YouTube Idea Generator",
+        "Search Filters"
+      ],
+      "limitations": [
+        "На бесплатном тарифе доступно только 5 результатов поиска аутсайдеров",
+        "Лимит в 60 кредитов в месяц на бесплатном плане"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://1of10.com/",
+          "source_type": "Class A",
+          "exact_quote": "Find outlier videos and generate viral ideas, titles, and thumbnails based on what's actually working on YouTube.",
+          "supports": "Возможность поиска виральных идей на основе данных."
+        },
+        {
+          "source_url": "https://1of10.com/",
+          "source_type": "Class B",
+          "exact_quote": "What a great tool for finding YouTube video ideas! Great work @Richard_YTS and the rest of the team.",
+          "supports": "Подтверждение эффективности инструмента для поиска идей от пользователя Max Fosh."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Низкий показатель кликабельности (CTR) из-за неэффективных заголовков и обложек.",
+      "target_user": "YouTube-креаторы, стремящиеся увеличить количество просмотров через оптимизацию упаковки видео.",
+      "workflow": [
+        "Ввести название или тему видео в AI Thumbnail Generator",
+        "Сгенерировать обложки в стиле канала без навыков дизайна",
+        "Использовать YouTube Title Generator для создания заголовков, смоделированных на основе успешных видео-аутсайдеров"
+      ],
+      "expected_output": "Набор виральных заголовков и обложек, готовых к загрузке на YouTube для повышения CTR.",
+      "required_features": [
+        "AI Thumbnail Generator",
+        "YouTube Title Generator"
+      ],
+      "limitations": [
+        "Генерация одной обложки стоит 4 кредита",
+        "Один запуск генератора заголовков стоит 8 кредитов"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://1of10.com/",
+          "source_type": "Class A",
+          "exact_quote": "Generate YouTube thumbnails in seconds with AI. Boost your CTR and drive more views. No design skills needed.",
+          "supports": "Функционал создания обложек для роста CTR."
+        },
+        {
+          "source_url": "https://1of10.com/",
+          "source_type": "Class B",
+          "exact_quote": "I used the thumbnail generator for my latest video, which is already at 1.2 million views. I’ve also used the title generator for multiple videos to great success.",
+          "supports": "Пользовательский опыт Jesse Enkamp подтверждает рост просмотров до 1.2 млн."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Трудоемкий и долгий процесс монтажа видео, включающий удаление пауз, неудачных дублей и лишних слов.",
+      "target_user": "Креаторы, которые самостоятельно монтируют говорящие головы или влоги.",
+      "workflow": [
+        "Загрузить необработанный видеоматериал в AI Video Editor",
+        "Запустить функцию AutoCut для автоматического удаления тишины и повторов",
+        "Применить автоматическую цветокоррекцию, обработку аудио и добавление анимаций"
+      ],
+      "expected_output": "Готовое к публикации видео с чистым монтажом без пауз и ошибок.",
+      "required_features": [
+        "AI Video Editor",
+        "AutoCut"
+      ],
+      "limitations": [
+        "Монтаж одного видео до 30 минут стоит 40 кредитов",
+        "На бесплатном плане на видео накладывается водяной знак"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://1of10.com/",
+          "source_type": "Class A",
+          "exact_quote": "The Video Editor cuts the silences, retakes and rambles, then handles color, audio and animations.",
+          "supports": "Автоматизация процесса монтажа видео."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "Старые или недавно опубликованные видео не набирают ожидаемого количества просмотров.",
+      "target_user": "YouTube-креаторы, желающие реанимировать контент с плохими показателями.",
+      "workflow": [
+        "Выбрать видео с низкими показателями в инструменте Optimize",
+        "Изучить раздел Thumbnail Winners, чтобы увидеть, какие изменения обложек помогли другим видео вырасти",
+        "Переупаковать видео с новыми заголовками и обложками, предложенными ИИ"
+      ],
+      "expected_output": "Обновленная упаковка видео, приводящая к росту просмотров в час (VPH).",
+      "required_features": [
+        "Optimize",
+        "Thumbnail Winners"
+      ],
+      "limitations": [
+        "Один запуск Optimize (4 варианта упаковки) стоит 27 кредитов",
+        "На бесплатном плане доступна оптимизация только 10 последних видео"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://1of10.com/",
+          "source_type": "Class A",
+          "exact_quote": "See which thumbnail and title changes brought videos back to life, and copy what worked.",
+          "supports": "Анализ успешных изменений упаковки видео."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
