@@ -7,31 +7,34 @@
     "/catalog",
     "/collections",
     "/categories",
-    "/goods",
-    "/pricing"
+    "/delivery",
+    "/payment",
+    "/return",
+    "/promo",
+    "/goods"
   ],
   "external_sources": [],
-  "content_rules": "Family-safe Russian tone for children's product stores. Extract POLICY-level facts, not dynamic product prices: for pricing use delivery cost, payment methods, free-delivery thresholds, loyalty/discount programs, return policy costs. Do NOT quote promotional discount percentages or exact product prices (they are dynamic and will fail quote-check). For capability use product categories, brands, assortment, age ranges, materials, and safety standards. Exclude profanity, adult content, and unsafe recommendations.",
+  "content_rules": "Family-safe Russian tone for children's product stores. Extract STATIC POLICY-level facts from page text, never dynamic product prices. For pricing use delivery cost and regions, payment methods, minimum order amount, loyalty or discount programs, return rules — all policy text that is stable and passes quote-check. Do NOT quote promotional discount percentages or exact product prices (dynamic, fail quote-check). For capability use product categories, age ranges, brands, own trademarks, filtering options, assortment. Exclude profanity, adult content, and unsafe recommendations.",
   "passes": [
     [
       "capability",
       ["official", "docs"],
-      "product categories, brands offered, assortment range, age ranges, available formats (text, audio, illustrations, physical goods), materials and safety standards, registration or account requirements"
+      "product categories and departments, age ranges for goods, brands offered, own trademarks, filtering and search options, assortment range, available formats and product types"
     ],
     [
       "pricing",
       ["pricing", "official"],
-      "delivery cost and regions, payment methods, free-delivery threshold, loyalty or discount programs, subscription or purchase terms, return policy costs, registration requirements — policy-level pricing only, not dynamic promotional prices"
+      "delivery cost and delivery regions, payment methods, minimum order amount, free-delivery threshold, loyalty or discount programs, subscription or purchase terms, return policy costs — static policy text only, never promotional discount prices"
     ],
     [
       "limit",
       ["pricing", "docs", "official"],
-      "delivery regions, availability, age restrictions, return windows, order limits, offline availability, any numeric or policy limits"
+      "delivery regions and shipping time, availability by region, age restrictions, return windows per product category, order limits, free-delivery thresholds, any numeric or policy limits"
     ],
     [
       "caveat",
       ["docs", "official", "independent", "community"],
-      "safety notes, quality complaints, parental guidance, age-suitability caveats, discrepancies between store claims and external reviews"
+      "safety notes, quality complaints, parental guidance, age-suitability caveats, buyer reviews, discrepancies between store claims and external reviews"
     ],
     [
       "alternative",
