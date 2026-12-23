@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
-export PATH="/opt/megacatalog/node/bin:$PATH"
+# Multi-catalog: все пути и профиль — из env с дефолтами, защищающими текущий
+# каталог. Второй каталог задаёт MC_DATA/MC_EXPORTS_DIR/MC_PROFILE и не
+# перезаписывает датасет и site-live первого.
+export MC_ROOT="${MC_ROOT:-/opt/megacatalog}"
+export MC_DATA="${MC_DATA:-/var/lib/megacatalog}"
+export MC_EXPORTS_DIR="${MC_EXPORTS_DIR:-$MC_ROOT/data/exports}"
+export MC_PROFILE="${MC_PROFILE:-saas}"
+export PATH="$MC_ROOT/node/bin:$PATH"
 export NODE_OPTIONS="--experimental-strip-types"
-export MC_PYTHON="/opt/megacatalog/.venv/bin/python"
-export MC_ROOT=/opt/megacatalog
-export MC_DATA=/var/lib/megacatalog
-export PYTHONPATH=/opt/megacatalog
+export MC_PYTHON="$MC_ROOT/.venv/bin/python"
+export PYTHONPATH="$MC_ROOT"
 if [ -f /etc/megacatalog.env ]; then set -a; source /etc/megacatalog.env; set +a; fi
 cd "$MC_ROOT"
 PY="$MC_PYTHON"
@@ -24,7 +29,7 @@ node "$MC_ROOT/scripts/run-draft-pipeline.mjs"
 node "$MC_ROOT/scripts/export-approved-dataset.mjs"
 "$PY" -u "$MC_ROOT/scripts/build-full-cards.py"
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" archive
-SITE="$MC_ROOT/data/exports/site-live"
+SITE="$MC_EXPORTS_DIR/site-live"
 printf '{"cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/","destination":"/ru/","permanent":false}]}\n' > "$SITE/vercel.json"
 if [ -n "${VERCEL_TOKEN:-}" ]; then
   npx --yes vercel --cwd "$SITE" --prod --yes --project "${VERCEL_PROJECT:-megacatalog-ai}" --create-if-missing --token "$VERCEL_TOKEN"

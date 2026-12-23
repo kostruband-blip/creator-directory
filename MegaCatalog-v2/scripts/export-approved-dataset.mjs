@@ -2,8 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
+const MC_EXPORTS_DIR = process.env.MC_EXPORTS_DIR || path.join(process.env.MC_ROOT || "/opt/megacatalog", "data", "exports");
 const base = path.join(MC_DATA_DIR, "research");
-const outDir = path.resolve("data", "exports");
+const outDir = MC_EXPORTS_DIR;
 fs.mkdirSync(outDir, { recursive: true });
 
 const items = [];
@@ -66,7 +67,7 @@ const outPath = path.join(outDir, "auto-approved-dataset.json");
 fs.writeFileSync(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), approvedCount: items.length, quarantinedCount: quarantined.length, items, quarantined }, null, 2), "utf8");
 console.log(`EXPORT_OK: approved=${items.length} quarantined=${quarantined.length} -> ${outPath}`);
 ;(() => {
-  const outFile = path.join(process.cwd(), "data", "exports", "auto-approved-dataset.json");
+  const outFile = outPath;
   if (!fs.existsSync(outFile)) return;
   const payload = JSON.parse(fs.readFileSync(outFile, "utf8"));
   const list = Array.isArray(payload)
