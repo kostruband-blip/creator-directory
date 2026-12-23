@@ -1,0 +1,57 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Массовое редактирование фотографий продуктов для торговых каталогов",
+      "target_user": "Розничные продавцы",
+      "workflow": [
+        "Перенести каждое изображение каталога к стандарту категории с помощью Photoroom API, из DAM или PIM и обратно, без очереди на ретушь"
+      ],
+      "expected_output": "Изображения каталога, приведенные к стандарту категории",
+      "required_features": [
+        "Photoroom API"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.photoroom.com/use-cases",
+          "source_type": "official",
+          "exact_quote": "Retailers bring every catalog image to their category standard with the Photoroom API, from DAM or PIM and back, without a retouch queue.",
+          "supports": "Bulk product photo editing for retail catalogs"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_1"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Создание фуд-фотографии для сервисов доставки",
+      "target_user": "Сервисы доставки и предприятия питания",
+      "workflow": [
+        "Превратить сырые снимки из кухни в аппетитные изображения меню в больших объемах для каждой используемой платформы"
+      ],
+      "expected_output": "Аппетитные изображения меню для платформ доставки",
+      "required_features": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.photoroom.com/use-cases",
+          "source_type": "official",
+          "exact_quote": "Turn raw kitchen shots into appetizing menu images, at scale, across every platform you serve.",
+          "supports": "Food photography for delivery services"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_1"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

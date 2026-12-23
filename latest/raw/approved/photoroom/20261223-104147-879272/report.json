@@ -1,0 +1,66 @@
+{
+  "candidate_id": "955d6bb09450a0ba874a",
+  "item_id": "photoroom",
+  "item_name": "Photoroom",
+  "fetched_at": "2026-12-23T10:41:47Z",
+  "fetch_results": [
+    {
+      "url": "https://www.photoroom.com",
+      "text_length": 14071,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.photoroom.com/pricing",
+      "text_length": 19944,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.photoroom.com/docs",
+      "text_length": 8856,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.trustpilot.com/review/photoroom.com",
+      "status": "failed",
+      "error": "Page too short (281 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3-flash-preview",
+  "gemini_usage": {
+    "promptTokenCount": 8492,
+    "candidatesTokenCount": 1252,
+    "totalTokenCount": 11057,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8492
+      }
+    ],
+    "thoughtsTokenCount": 1313,
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 35,
+  "claims_accepted_after_exact_quote_check": 31,
+  "claims_linked_to_evidence": 31,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 34,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 32,
+  "missing_sections": [
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog/research/photoroom/gemini-runs/20261223-104147-879272"
+}
