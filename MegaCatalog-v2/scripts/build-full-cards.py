@@ -38,12 +38,12 @@ def _fix_lead(v):
     s = str(v or "")
     return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
 
-from scripts.paths_cfg import mc_data, mc_root
+from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_root, mc_site
 import html, json, pathlib, re, shutil
 
 root = mc_root()
-ds = json.loads((root / "data" / "exports" / "auto-approved-dataset.json").read_text(encoding="utf-8"))
-out_dir = root / "data" / "exports" / "site-live"
+ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
+out_dir = mc_site()
 if out_dir.exists():
     shutil.rmtree(out_dir)
 (out_dir / "ru" / "items").mkdir(parents=True, exist_ok=True)
@@ -274,8 +274,8 @@ print("BUILT FULL CARDS:", len(cards), [c[0] for c in cards])
 # MC_SEO_POST_HOOK
 def _mc_write_seo_and_related():
     import datetime as _dt, html as _html, json as _json, os as _os, pathlib as _pl, re as _re
-    site = mc_root() / "data" / "exports" / "site-live"
-    ds_path = mc_root() / "data" / "exports" / "auto-approved-dataset.json"
+    site = mc_site()
+    ds_path = mc_dataset()
     if not site.exists() or not ds_path.exists():
         return
     origin = _os.environ.get("SITE_ORIGIN", "https://megacatalog-ai.vercel.app").rstrip("/")
@@ -340,7 +340,7 @@ _mc_write_seo_and_related()
 # MC_THEME_POST_HOOK
 import pathlib as _mp, re as _mr
 _mt = _mp.Path(mc_root() / 'scripts' / 'mc-theme.html').read_text(encoding='utf-8')
-for _hf in _mp.Path(mc_root() / 'data' / 'exports' / 'site-live').rglob('*.html'):
+for _hf in _mp.Path(mc_site()).rglob('*.html'):
     _hh = _mr.sub(r'<style id="mc-dark-theme">.*?</style>\s*(?:<script id="mc-own-boost">.*?</script>)?', '', _hf.read_text(encoding='utf-8'), flags=_mr.S).replace('{DARK_CSS}', '')
     _hf.write_text(_hh.replace('</head>', _mt + '</head>', 1), encoding='utf-8')
 
@@ -393,7 +393,7 @@ def _mc_translate_batch(texts, target_lang):
 # MC_I18N_POST_HOOK
 def _mc_build_i18n():
     import datetime as _dt, html as _html, os as _os, pathlib as _pl, re as _re
-    site = mc_root() / "data" / "exports" / "site-live"
+    site = mc_site()
     ru_dir = site / "ru"
     if not ru_dir.exists():
         return
