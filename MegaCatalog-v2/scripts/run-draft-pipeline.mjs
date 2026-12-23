@@ -49,12 +49,23 @@ for (const slug of slugs) {
       return false;
     }
   };
+  let semanticVerifierFailed = false;
+  let semanticVerifierReason = null;
   if (!_hasValidSem() || args.includes("--reverify")) {
+    // Пробрасываем --reverify в verifier: при явном принудительном пересчёте
+    // он очищает старые вердикты для этого прогона.
+    const forceFlags = args.includes("--reverify") ? ["--reverify"] : [];
     for (let _try = 1; _try <= 3; _try++) {
-      spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.semantic_verifier", slug], { stdio: "inherit" });
+      spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.semantic_verifier", slug, ...forceFlags], { stdio: "inherit" });
       if (_hasValidSem()) break;
       console.log(`SEMANTIC_RETRY: ${slug} attempt=${_try}/3`);
       spawnSync(process.env.MC_PYTHON || "py", ["-c", "import time; time.sleep(3)"]);
+    }
+    // Если после всех 3 попыток assessments всё равно пуст — явная диагностика.
+    if (!_hasValidSem()) {
+      semanticVerifierFailed = true;
+      semanticVerifierReason = "semantic-assessments.json не создан/остался пустым после 3 попыток (probable model timeout or unrecoverable JSON truncation)";
+      console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${semanticVerifierReason}`);
     }
   }
   const dossier = JSON.parse(fs.readFileSync(path.join(runDir, "stage4-dossier.json"), "utf8"));
@@ -62,7 +73,7 @@ for (const slug of slugs) {
   const sem = fs.existsSync(semPath)
     ? JSON.parse(fs.readFileSync(semPath, "utf8"))
     : { assessments: {} };
-  entries.push({ slug, latest, runDir, dossier, bundle, sem });
+  entries.push({ slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason });
 }
 
 const SLOP_WORDS = ["инновационн", "революционн", "лучший на рынке", "идеальное решение", "уникальная платформа"];
@@ -125,7 +136,7 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
 }
 
 for (const entry of entries) {
-  const { slug, latest, runDir, dossier, bundle, sem } = entry;
+  const { slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason } = entry;
   const item = {
     ...dossier.item,
     slug: dossier.item.slug ?? dossier.item.id,
@@ -251,6 +262,8 @@ for (const entry of entries) {
     qualityGateReasons: (gate.review ?? gate).reasons,
     indexabilityPassed: polish.indexabilityPassed,
     indexabilityIssues: polish.indexabilityIssues,
+    semanticVerifierFailed: Boolean(semanticVerifierFailed),
+    semanticVerifierReason: semanticVerifierReason || null,
     editorial: polish.editorial,
     rejectedClaims,
     cardVersion: composed.cardVersion,

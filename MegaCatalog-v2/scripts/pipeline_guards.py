@@ -2,25 +2,68 @@ from scripts.paths_cfg import mc_data, mc_root
 import json, os, pathlib, re, shutil, sys, urllib.request
 from datetime import datetime, timezone
 
+# Ключи, которые идентифицируют «понятную» запись при fallback-parse.
+_RECORD_KEYS = ("quote", "statement", "slug", "lead", "use_case_id", "problem", "id", "name")
+
+
+def _clean_json_text(text: str) -> str:
+    """Нормализация сырого Gemini-ответа перед парсингом.
+
+    - убирает ```json-fences;
+    - заменяет raw управляющие символы (U+0000-U+001F) на пробелы: в JSON
+      строковые значения не могут содержать неэкранированные переносы строк
+      и другие управляющие символы — это частая причина ошибок вида
+      "Expecting ',' delimiter";
+    - удаляет висячие запятые перед } / ].
+    """
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", (text or "").strip())
+    # Управляющие символы невалидны в JSON вне escape — заменяем пробелом,
+    # чтобы не сливать токены и исправить raw-переносы строк внутри строк.
+    text = re.sub(r"[\x00-\x1f]", " ", text)
+    # Висячие запятые перед закрывающими скобками.
+    text = re.sub(r",\s*([}\]])", r"\1", text)
+    return text
+
+
+def _is_record(obj):
+    return isinstance(obj, dict) and any(obj.get(k) for k in _RECORD_KEYS)
+
+
 def parse_json_resilient(raw_text: str):
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", (raw_text or "").strip())
-    cleaned = re.sub(r",\s*([}\]])", r"\1", cleaned)
+    cleaned = _clean_json_text(raw_text)
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
         dec = json.JSONDecoder()
-        items, idx, n = [], 0, len(cleaned)
+        items = []
+        idx, n = 0, len(cleaned)
+        # Fallback: поиск сбалансированного объекта {...} или массива [...]
+        # и extraction «понятных» записей.
         while idx < n:
-            pos = cleaned.find("{", idx)
-            if pos == -1:
+            open_pos = -1
+            open_char = None
+            # Ищем следующую открывающую скобку: объект или массив.
+            for ch in ("{", "["):
+                p = cleaned.find(ch, idx)
+                if p != -1 and (open_pos == -1 or p < open_pos):
+                    open_pos = p
+                    open_char = ch
+            if open_pos == -1:
                 break
             try:
-                obj, end = dec.raw_decode(cleaned, pos)
-                if isinstance(obj, dict) and (obj.get("quote") or obj.get("statement") or obj.get("slug") or obj.get("lead") or obj.get("use_case_id") or obj.get("problem")):
-                    items.append(obj)
-                idx = end
+                obj, end = dec.raw_decode(cleaned, open_pos)
             except json.JSONDecodeError:
-                idx = pos + 1
+                idx = open_pos + 1
+                continue
+            if open_char == "{" and _is_record(obj):
+                items.append(obj)
+            elif open_char == "[":
+                arr = obj
+                if isinstance(arr, list):
+                    for el in arr:
+                        if _is_record(el):
+                            items.append(el)
+            idx = end
         if items:
             return items
         raise
