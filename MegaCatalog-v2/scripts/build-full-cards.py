@@ -80,23 +80,61 @@ _DEFAULT_TITLES = {
     "en": "MegaCatalog — AI Tools Directory",
 }
 
+def _apply_title_dict(merged, title):
+    """Слияние заголовка из dict {"ru","uk","en"} или простой строки."""
+    if isinstance(title, dict):
+        for lang in ("ru", "uk", "en"):
+            v = str(title.get(lang) or "").strip()
+            if v:
+                merged[lang] = v
+    elif isinstance(title, str) and title.strip():
+        # Одна строка — применяем для всех языков; i18n-хук потом
+        # переведёт её в uk/en и сохранит в i18n-cache.json.
+        for lang in ("ru", "uk", "en"):
+            merged[lang] = title.strip()
+    return merged
+
+
 def _load_catalog_title():
-    prof_id = mc_profile()
-    prof_path = mc_root() / "profiles" / f"{prof_id}.json"
-    if prof_path.exists():
+    # Приоритет: MC_SITE_TITLE (env) > $MC_DATA/site.json > профиль > дефолт.
+    # Так для каждого каталога достаточно одной строки MC_SITE_TITLE="..."
+    # в .env (или в заявке batch-request*.json), и заголовок не «залипает»
+    # на "MegaCatalog — каталог AI-інструментів" из шаблона.
+    merged = dict(_DEFAULT_TITLES)
+    import os
+    env_title = (os.environ.get("MC_SITE_TITLE") or "").strip()
+    if env_title:
         try:
-            prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
-            title = (prof.get("storefront") or {}).get("title")
-            if isinstance(title, dict):
-                merged = dict(_DEFAULT_TITLES)
-                for lang in ("ru", "uk", "en"):
-                    v = str(title.get(lang) or "").strip()
-                    if v:
-                        merged[lang] = v
-                return merged
+            parsed = json.loads(env_title)
+            merged = _apply_title_dict(merged, parsed)
+        except Exception:
+            merged = _apply_title_dict(merged, env_title)
+        # MC_SITE_TITLE — наивысший приоритет: не перезаписываем профилем/дефолтом.
+        return merged
+    site_title = None
+    if not env_title:
+        try:
+            site_p = mc_data() / "site.json"
+            if site_p.exists():
+                sj = json.loads(site_p.read_text(encoding="utf-8-sig"))
+                title = sj.get("title") if isinstance(sj, dict) else None
+                merged = _apply_title_dict(merged, title)
+                site_title = title
         except Exception:
             pass
-    return dict(_DEFAULT_TITLES)
+    # Профиль применяется только если env и site.json не задали заголовок.
+    if not env_title and not site_title:
+        prof_id = mc_profile()
+        prof_path = mc_root() / "profiles" / f"{prof_id}.json"
+        if prof_path.exists():
+            try:
+                prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
+                title = (prof.get("storefront") or {}).get("title")
+                if isinstance(title, dict):
+                    merged = _apply_title_dict(merged, title)
+            except Exception:
+                pass
+    return merged
 
 CATALOG_TITLE = _load_catalog_title()
 

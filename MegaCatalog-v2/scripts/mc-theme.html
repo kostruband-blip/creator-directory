@@ -39,6 +39,20 @@ a:hover,nav a:hover,.btn:hover,.cf:hover{color:#bfdbfe!important}
 nav a{background:#151829!important;border:1px solid #2b2f47!important;color:#93c5fd!important}
 .btn{background:#1e3a8a!important;border:1px solid #1e3a8a!important;color:#fff!important}
 .btn:hover{background:#1d4ed8!important;color:#fff!important}
+
+/* Финальное перекрытие: сбросы built-in CSS build-full-cards.py, которые
+   либо идут с более высоким приоритетом, либо после тега, куда добавлялся
+  базовый фикс. Жёстко задаём тёмный фон и светлый текст для всех блоков
+  предупреждений/описков, details/summary и мягкий светло-голубой
+  #7dd3fc для всех ссылок. Это последний стиль в head. */
+.caveat,.box,.pros,.cons,.verdict,.exp-badge,details,summary{background:#121422!important;color:#e2e8f0!important}
+.caveat blockquote{background:transparent!important;color:#e2e8f0!important;border-left:3px solid #fb923c!important}
+.caveat,blockquote{background:#121422!important;color:#e2e8f0!important}
+.box,.pros,.cons,.verdict,details,summary{border-color:#25283d!important}
+details p{color:#cbd5e1!important}
+summary::marker{color:#7dd3fc!important}
+a{color:#7dd3fc!important;text-decoration:none!important}
+a:hover{color:#bae6fd!important;text-decoration:none!important}
 a.card[style*="display: none"],a.card[style*="display:none"]{display:none!important}
 a.card[style*="display: none"],a.card[style*="display:none"]{display:none!important}
 a.card{background:#121422!important;color:#e2e8f0!important;border:1px solid #25283d!important;border-radius:16px!important;padding:18px!important;display:flex;flex-direction:column!important;gap:10px!important;text-decoration:none!important;transition:transform .15s ease,border-color .15s ease}
