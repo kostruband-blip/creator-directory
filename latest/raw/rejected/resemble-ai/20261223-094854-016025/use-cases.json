@@ -1,0 +1,56 @@
+{
+  "evidence_status": "supported",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Contact center fraud",
+      "target_user": "Fraud & Identity, Security & Risk, Trust & Safety teams",
+      "workflow": [
+        "Integrate directly into carrier call infrastructure.",
+        "Alert your team before the call ends."
+      ],
+      "expected_output": "Real-time detection alerts before the call ends",
+      "required_features": [
+        "Contact center fraud workflow",
+        "Real-time APIs"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.resemble.ai/",
+          "source_type": "official",
+          "exact_quote": "Integrate directly into carrier call infrastructure. Alert your team before the call ends.",
+          "supports": "Contact center fraud workflow"
+        }
+      ],
+      "evidence_status": "supported",
+      "missing_evidence": []
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Meetings protection",
+      "target_user": "Security & Risk, Trust & Safety teams",
+      "workflow": [
+        "Detect synthetic voices and faces in real time on all major meeting platforms."
+      ],
+      "expected_output": "Detect deepfaked participants in real time before sensitive information is shared",
+      "required_features": [
+        "Meetings protection",
+        "Real-time detection for meetings"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.resemble.ai/",
+          "source_type": "official",
+          "exact_quote": "Detect synthetic voices and faces in real time on all major meeting platforms.",
+          "supports": "Meetings protection workflow"
+        }
+      ],
+      "evidence_status": "supported",
+      "missing_evidence": []
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": []
+}

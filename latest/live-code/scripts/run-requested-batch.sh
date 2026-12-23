@@ -10,6 +10,7 @@ DONE=/var/lib/megacatalog/.last-batch-request-id
 sudo -u ubuntu git -C "$REPO" fetch --quiet origin main
 sudo -u ubuntu git -C "$REPO" reset --quiet --hard origin/main
 rsync -a --exclude ".venv/" --exclude "node/" --exclude "node_modules/" --exclude "__pycache__/" --exclude "*.pyc" --exclude "*.bak" --exclude ".env" --exclude "*.env" --exclude "data/" "$REPO/MegaCatalog-v2/" /opt/megacatalog/
+chmod +x /opt/megacatalog/scripts/*.sh
 [ -f "$REQ" ] || exit 0
 
 read -r REQ_ID COUNT TOPIC < <(/opt/megacatalog/.venv/bin/python -c "
