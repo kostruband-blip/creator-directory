@@ -1,0 +1,65 @@
+{
+  "candidate_id": "9ac439c556af523ea46f",
+  "item_id": "ideogram",
+  "item_name": "Ideogram",
+  "fetched_at": "2026-12-23T10:18:53Z",
+  "fetch_results": [
+    {
+      "url": "https://ideogram.ai",
+      "text_length": 17844,
+      "status": "fetched"
+    },
+    {
+      "url": "https://ideogram.ai/pricing/",
+      "text_length": 65172,
+      "status": "fetched"
+    },
+    {
+      "url": "https://ideogram.ai/docs",
+      "text_length": 1495,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.trustpilot.com/review/ideogram.ai",
+      "status": "failed",
+      "error": "Page too short (279 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 5994,
+    "candidatesTokenCount": 137,
+    "totalTokenCount": 6131,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5994
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 26,
+  "claims_accepted_after_exact_quote_check": 25,
+  "claims_linked_to_evidence": 25,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 26,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 1
+  },
+  "evidence_count": 26,
+  "missing_sections": [
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog/research/ideogram/gemini-runs/20261223-101853-173803"
+}

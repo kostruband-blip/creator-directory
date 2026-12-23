@@ -1,0 +1,66 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Создание читаемого текста внутри изображений для плакатов, постеров, логотипов и упаковок",
+      "target_user": "Дизайнеры, маркетологи и создатели контента",
+      "workflow": [
+        "Создание изображений из текстового описания с помощью генератора"
+      ],
+      "expected_output": "Изображения с четким и читаемым текстом",
+      "required_features": [
+        "Text rendering"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://ideogram.ai/",
+          "source_type": "official",
+          "exact_quote": "Ideogram's text-to-image models render legible text for posters, logos and other graphic design work, and Ideogram Vector turns a prompt or an image into editable SVG.",
+          "supports": "Показывает возможность генерации читаемого текста для дизайна и векторной графики"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_1"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Удаление фона с изображений для получения прозрачного PNG",
+      "target_user": "Дизайнеры и продавцы на маркетплейсах",
+      "workflow": [
+        "Использование инструмента Background Remover для изоляции объекта в один клик"
+      ],
+      "expected_output": "Изображение без фона в формате прозрачного PNG",
+      "required_features": [
+        "Background remover"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://ideogram.ai/",
+          "source_type": "official",
+          "exact_quote": "Remove the background from an image and download a transparent PNG.",
+          "supports": "Описывает функцию удаления фона и выгрузку в прозрачный PNG"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_1"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Seedance",
+      "note": "Инструмент для генерации видео на базе текста и изображений",
+      "exact_quote": "Seedance 2.5 Text to video and image to video. Up to 30 seconds. From US $0.103 per second at 480p",
+      "source_url": "https://ideogram.ai/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
