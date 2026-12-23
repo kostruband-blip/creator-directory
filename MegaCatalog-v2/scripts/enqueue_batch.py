@@ -5,7 +5,8 @@ from research.gemini_dispatcher import generate_content
 from scripts.pipeline_guards import parse_json_resilient, probe_candidate_url
 
 qp = mc_data() / "discovery" / "queue.json"
-raw = json.loads(qp.read_text(encoding="utf-8"))
+qp.parent.mkdir(parents=True, exist_ok=True)
+raw = json.loads(qp.read_text(encoding="utf-8")) if qp.exists() else []
 xs = raw if isinstance(raw, list) else (raw.get("items") or raw.get("queue") or raw.get("candidates") or [])
 existing = {(x.get("slug") or "").lower() for x in xs} | {(x.get("name") or "").strip().lower() for x in xs}
 n = int(os.environ["MC_COUNT"])
