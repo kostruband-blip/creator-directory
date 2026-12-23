@@ -2,7 +2,8 @@
 # new-catalog.sh — инициализация нового каталога MegaCatalog (третья тема и дальше).
 #
 # Делает дублирование каталога тривиальной, повторяемой процедурой в 2 минуты:
-#   1) создаёт профиль    profiles/<catalog>.json  (по шаблону, с правильным profile_id);
+#   1) создаёт профиль    profiles/<catalog>.json  (по шаблону, с правильным profile_id
+#                          и заголовком каталога storefront.title — переносится автоматически);
 #   2) добавляет слоты    в deploy/schedule.json  (идемпотентно, не ломает существующие);
 #   3) создаёт серверные папки MC_DATA и exports со структурой конвейера;
 #   4) печатает cron-строку и systemd-юнит для отдельной API (по желанию).
@@ -13,12 +14,31 @@
 # Пример:
 #   bash scripts/new-catalog.sh --catalog music2 \
 #       --base kids-products --label "Музыка и релизы" \
+#       --title-ru "MegaCatalog Music — каталог музыки и релизов" \
+#       --title-uk "MegaCatalog Music — каталог музыки і релизів" \
+#       --title-en "MegaCatalog Music — Music & Releases Directory" \
 #       --topic "music streaming, artists and releases" \
 #       --slots 04:09,12:09,20:09 --count 3
 set -euo pipefail
 
 usage() {
-    sed -n '2,25p' "$0" >&2
+    cat >&2 <<'USAGE'
+new-catalog.sh — инициализация нового каталога MegaCatalog (третья тема и дальше).
+
+Параметры:
+  --catalog <id>        имя каталога (обязательно) — используется в пути данных,
+                         Vercel-проекте и slot-id.
+  --base <profile>      шаблон профиля: saas | kids-products | kids-stories | music
+  --label "<text>"      человеческое название темы (профиль.label)
+  --title-ru <text>     заголовок каталога (storefront.title.ru) — переносится
+  --title-uk <text>     при дублировании; при опустошении — дефолт AI-инструментов
+  --title-en <text>
+  --topic "<text>"      тема discovery
+  --slots HH:MM,HH:MM   слоты планировщика (по умолчанию 04:09,12:09,20:09)
+  --count <n>           размер пачки карточек
+  --root <dir>          MC_ROOT (по умолчанию /opt/megacatalog)
+  --data-prefix <dir>   prefix путей данных (по умолчанию /var/lib)
+USAGE
     exit 2
 }
 
@@ -30,6 +50,9 @@ LABEL=""
 TOPIC=""
 SLOTS="04:09,12:09,20:09"
 COUNT="3"
+TITLE_RU=""
+TITLE_UK=""
+TITLE_EN=""
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -41,6 +64,9 @@ while [[ $# -gt 0 ]]; do
         --count)   COUNT="${2:-}"; shift 2 ;;
         --root)    MC_ROOT="${2:-}"; shift 2 ;;
         --data-prefix) DATA_PREFIX="${2:-}"; shift 2 ;;
+        --title-ru) TITLE_RU="${2:-}"; shift 2 ;;
+        --title-uk) TITLE_UK="${2:-}"; shift 2 ;;
+        --title-en) TITLE_EN="${2:-}"; shift 2 ;;
         -h|--help) usage ;;
         *) echo "unknown arg: $1" >&2; usage ;;
     esac
@@ -69,13 +95,20 @@ PROFILE="profiles/$CATALOG.json"
 if [[ -f "$PROFILE" ]]; then
     echo "[1] профиль уже существует — пропускаю: $PROFILE"
 else
-    "$PY" - "$BASE" "$CATALOG" "$LABEL" "$PROFILE" <<'PYEOF'
+    "$PY" - "$BASE" "$CATALOG" "$LABEL" "$TITLE_RU" "$TITLE_UK" "$TITLE_EN" "$PROFILE" <<'PYEOF'
 import json, sys
-base, catalog, label, out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+base, catalog, label, tro, tuak, ten, out = sys.argv[1:8]
 d = json.load(open(f"profiles/{base}.json", encoding="utf-8"))
 d["profile_id"] = catalog
 if label:
     d["label"] = label
+# Заголовок каталога (storefront.title) — декларативно, переносится при дублировании.
+title = {}
+if tro: title["ru"] = tro
+if tuak: title["uk"] = tuak
+if ten: title["en"] = ten
+if title:
+    d.setdefault("storefront", {})["title"] = title
 with open(out, "w", encoding="utf-8") as f:
     json.dump(d, f, ensure_ascii=False, indent=2)
     f.write("\n")
