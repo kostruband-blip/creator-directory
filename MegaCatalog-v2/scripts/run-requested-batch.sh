@@ -30,19 +30,23 @@ cat = str(d.get(\"catalog\") or \"\").strip()
 print(f\"{rid}|{cnt}|{top}|{prof}|{cat}\")
 " "$REQ")
 
-# Сортировка путей: если заявка задаёт catalog (отдельный каталог), пуляются
-# его MC_DATA и MC_EXPORTS_DIR, чтобы не затрагивать данные и экспорт
-# основного каталога. Env-переопределения остаются в силе.
+# Выбор путей: если заявка задаёт catalog (отдельный каталог), пути каталога
+# принудительно изолируются от env (crontab/megacatalog.env могут переопределить
+# MC_DATA), иначе второй каталог попал бы в данные первого.
 if [ -n "${CATALOG:-}" ]; then
   export MC_CATALOG="$CATALOG"
-  MC_DATA="${MC_DATA:-/var/lib/megacatalog-$CATALOG}"
-  MC_EXPORTS_DIR="${MC_EXPORTS_DIR:-$MC_DATA/exports}"
+  MC_DATA="${MC_CATALOG_DATA:-/var/lib/megacatalog-$CATALOG}"
+  MC_EXPORTS_DIR="${MC_CATALOG_EXPORTS:-$MC_DATA/exports}"
 else
   export MC_CATALOG=""
   MC_DATA="${MC_DATA:-/var/lib/megacatalog}"
   MC_EXPORTS_DIR="${MC_EXPORTS_DIR:-$MC_ROOT/data/exports}"
 fi
 export MC_DATA MC_EXPORTS_DIR
+
+# Создаём структуру каталога до flock — lock-файл лежит в $MC_DATA,
+# который для нового каталога может ещё не существовать.
+mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_EXPORTS_DIR"
 
 DONE="$MC_DATA/.last-batch-request-id"
 
