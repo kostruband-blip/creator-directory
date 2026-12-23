@@ -1,0 +1,14 @@
+{
+  "profile_id": "kids-products",
+  "label": "детские товары, игрушки, товары для детей и подростков",
+  "url_suffixes": ["/about", "/catalog", "/collections", "/pricing"],
+  "external_sources": [],
+  "content_rules": "Family-safe Russian tone for children's products; exclude adult content, heated disputes, and unsafe recommendations; focus on age ranges, safety and suitability for children.",
+  "passes": [
+    ["capability", ["official", "docs"], "what the store/brand offers: product categories, brands, age ranges, materials and safety standards"],
+    ["pricing", ["pricing", "official"], "any pricing, free start, discounts, delivery cost and payment terms"],
+    ["limit", ["pricing", "docs", "official"], "delivery regions, availability, age restrictions, return policy, order limits"],
+    ["caveat", ["docs", "official", "independent", "community"], "safety notes, complaints, quality concerns, parental guidance"],
+    ["alternative", ["official", "docs", "independent", "community"], "similar stores or brands of children's products by age group and category"]
+  ]
+}

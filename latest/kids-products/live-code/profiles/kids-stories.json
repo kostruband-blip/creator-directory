@@ -1,0 +1,14 @@
+﻿{
+  "profile_id": "kids-stories",
+  "label": "етские сказки, книги и аудиоистории",
+  "url_suffixes": ["/about", "/audio"],
+  "external_sources": [],
+  "content_rules": "Calm, family-safe Russian tone; exclude profanity, heated disputes, and adult complaints.",
+  "passes": [
+    ["capability", ["official", "docs"], "plot premise, main characters, moral or theme, available formats (text, audio, illustrations), language"],
+    ["pricing", ["pricing", "official"], "free access, subscription, book or audio purchase terms, registration requirements"],
+    ["limit", ["pricing", "docs", "official"], "recommended age group, reading or audio duration, ads or in-app purchases, offline availability"],
+    ["caveat", ["docs", "official", "independent", "community"], "potentially frightening scenes, complex vocabulary, parental guidance notes"],
+    ["alternative", ["official", "docs", "independent", "community"], "similar stories, series, or authors matched by age group and theme"]
+  ]
+}
