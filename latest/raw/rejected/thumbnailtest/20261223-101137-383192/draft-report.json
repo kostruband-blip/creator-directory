@@ -1,0 +1,70 @@
+{
+  "slug": "thumbnailtest",
+  "itemName": "ThumbnailTest",
+  "runId": "20261223-101137-383192",
+  "evaluatedAt": "2026-12-23T10:12:02Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 1,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability, limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": false,
+  "indexabilityIssues": [
+    "insufficient_faq_for_indexability"
+  ],
+  "semanticVerifierFailed": true,
+  "semanticVerifierReason": "semantic-assessments.json не создан/остался пустым после 3 попыток (probable model timeout or unrecoverable JSON truncation)",
+  "editorial": {
+    "lead": "ThumbnailTest — позиция каталога, разобранная по 3 проверенным источникам и 1 подтверждённым фактам.",
+    "pros": [],
+    "tradeoffs": [],
+    "verdict": "одойдёт для задач, закрытых подтверждённым описанием ThumbnailTest; перед выбором стоит сверить актуальные условия на странице источника.",
+    "faq": [
+      {
+        "q": "ем можно заменить ThumbnailTest?",
+        "a": " качестве близкой альтернативы в каталоге представлена позиция CapCut."
+      }
+    ],
+    "disclosure": "роверено по первоисточникам (3) на 2026-12-23; допущены только подтверждённые цитатами факты."
+  },
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-thumbnailtest-1",
+    "itemId": "thumbnailtest",
+    "version": 1,
+    "locale": "ru",
+    "summary": "ThumbnailTest: draft v1 (1 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-peer-thumbnailtest-capcut"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-23T10:12:02Z"
+  }
+}

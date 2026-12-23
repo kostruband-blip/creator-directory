@@ -1,6 +1,6 @@
 {
-  "request_id": "2026-12-23-batch-09",
-  "updated_at": "2026-12-23T10:05:51Z",
+  "request_id": "2026-12-23-batch-10",
+  "updated_at": "2026-12-23T10:13:19Z",
   "approved_count": 24,
   "approved_slugs": [
     "capcut",
@@ -30,16 +30,19 @@
   ],
   "last_rejected": [
     {
-      "slug": "camb-ai",
+      "slug": "thumbnailtest",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
-        "Required sections lacking supported Claim coverage: capability",
+        "Required sections lacking supported Claim coverage: capability, limit, pricing",
         "Required section lacks current supported coverage: capability",
-        "Latest seo_review decision is REVISE"
+        "Required section lacks current supported coverage: limit",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE",
+        "insufficient_faq_for_indexability"
       ]
     }
   ],
-  "legacy_missing_count": 121,
-  "legacy_attempted_count": 18
+  "legacy_missing_count": 120,
+  "legacy_attempted_count": 19
 }

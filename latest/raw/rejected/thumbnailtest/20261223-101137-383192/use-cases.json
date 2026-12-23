@@ -1,0 +1,48 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Видео на YouTube имеет недостаточные просмотры, застревает в просмотрах или не достигает своего максимального потенциала из-за неоптимальных миниатюр или заголовков.",
+      "target_user": "YouTube-креаторы, команды каналов и маркетологи.",
+      "workflow": [
+        "Добавить миниатюры и заголовки",
+        "Наши роботы тестируют разные версии",
+        "Проанализировать комбинации-победители"
+      ],
+      "expected_output": "Определение наиболее эффективной миниатюры, заголовка или их комбинации для увеличения кликабельности (CTR) и просмотров видео.",
+      "required_features": [
+        "Thumbnail A/B Testing",
+        "Title A/B Testing",
+        "Hourly or Daily Tests",
+        "Analytics for Tests",
+        "Revive Old Videos",
+        "Collaborate with Teammates"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://thumbnailtest.com/",
+          "source_type": "official",
+          "exact_quote": "Run different thumbnails (titles too!) for your video and reach your max potential of views, clicks and earnings.",
+          "supports": "Описывает общую цель и ожидаемый результат использования инструмента для максимизации потенциала видео."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "YouTube's Test & Compare",
+      "note": "Внутренний инструмент YouTube для сплит-тестирования, по сравнению с которым Thumbnail Test позиционируется как более мощное решение с поддержкой более чем 3 миниатюр, тестов заголовков и гибкой настройкой длительности и метрик.",
+      "exact_quote": "I prefer it over YouTube's internal split testing feature.",
+      "source_url": "https://thumbnailtest.com/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

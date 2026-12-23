@@ -15,6 +15,7 @@ RAW_FILES = (
     "use-cases.json",
     "draft-report.json",
     "report.json",
+    "dropped-claims.json",
 )
 MAX_BYTES = 2 * 1024 * 1024
 
