@@ -97,7 +97,12 @@ def main():
         res = generate_content(prompt, temperature=0.3, max_output_tokens=4096,
                                system_instruction="Return valid JSON only.")
         parsed = parse_json_resilient(res.get("text", ""))
-        tabs = parsed.get("tabs") if isinstance(parsed, dict) else []
+        if isinstance(parsed, dict):
+            tabs = parsed.get("tabs") or parsed.get("suggested_tabs") or []
+        else:
+            tabs = []
+        if not isinstance(tabs, list):
+            tabs = []
     except Exception as exc:
         print(f"TAB_SUGGEST_WARN: gemini call failed: {exc}")
         return 0
