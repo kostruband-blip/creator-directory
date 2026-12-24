@@ -1,0 +1,137 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Необходимость защиты детей от цифровых угроз, таких как кибербуллинг, контент с самоповреждением и насилие в социальных сетях и мессенджерах.",
+      "target_user": "Родители детей и подростков в возрасте от 8 до 17 лет.",
+      "workflow": [
+        "Установка приложения Bark на устройства ребенка или покупка Bark Phone.",
+        "Подключение аккаунтов социальных сетей (более 30 платформ), электронной почты и браузеров.",
+        "Искусственный интеллект Bark сканирует сообщения и контент на наличие потенциальных проблем.",
+        "Родитель получает автоматические уведомления через панель управления при обнаружении опасных ситуаций.",
+        "Родитель просматривает отчеты об активности и рекомендации экспертов."
+      ],
+      "expected_output": "Своевременные оповещения о критических ситуациях и понимание онлайн-мира ребенка без необходимости постоянного ручного контроля.",
+      "required_features": [
+        "AI-powered safety alerts",
+        "Monitor texts, social media, search, and more",
+        "Parent dashboard"
+      ],
+      "limitations": [
+        "Требуется подписка (от $14/мес для приложения или от $29/мес для телефона)."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "Class A",
+          "exact_quote": "Bark scans texts, 30+ social media apps, browsers, and emails.",
+          "supports": "Возможности мониторинга контента."
+        },
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "Class B",
+          "exact_quote": "Bark saved my daughter’s life. So, I’m a real-life account of the benefits of this monitoring program.",
+          "supports": "Эффективность системы в критических ситуациях."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_5"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Потребность в безопасном средстве связи для маленьких детей, которые еще не готовы к смартфону с интернетом и социальными сетями.",
+      "target_user": "Родители детей в возрасте от 5 до 13 лет.",
+      "workflow": [
+        "Приобретение и активация Bark Watch.",
+        "Настройка списка доверенных контактов для звонков и сообщений.",
+        "Отслеживание местоположения ребенка в реальном времени через GPS.",
+        "Использование функции связи (звонки/текст) для координации действий."
+      ],
+      "expected_output": "Постоянная связь с ребенком и знание его местоположения без рисков, связанных с открытым интернетом.",
+      "required_features": [
+        "GPS location tracking",
+        "Calls and texts",
+        "Contact management"
+      ],
+      "limitations": [
+        "No browser, no social media, no games.",
+        "Требуется сервисный план Bark ($15/мес)."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "Class A",
+          "exact_quote": "A smartwatch for kids with calls, texts, and GPS location tracking. No browser, no social media, no games.",
+          "supports": "Функционал и ограничения детских часов."
+        },
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "Class B",
+          "exact_quote": "My son can play in the neighborhood without me having to hover.",
+          "supports": "Свобода передвижения ребенка при сохранении контроля родителем."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ]
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Обеспечение безопасности учащихся в школьной цифровой среде и предотвращение трагедий.",
+      "target_user": "Администрация K-12 школ (государственных и частных).",
+      "workflow": [
+        "Подключение школы к бесплатной программе Bark for Schools.",
+        "Интеграция системы мониторинга с школьными аккаунтами учащихся.",
+        "Автоматическое сканирование на предмет угроз насилия, кибербуллинга и признаков самоповреждения.",
+        "Оповещение школьной администрации о выявленных рисках."
+      ],
+      "expected_output": "Повышение безопасности образовательной среды и возможность раннего вмешательства в кризисных ситуациях.",
+      "required_features": [
+        "Free monitoring for all K-12 schools",
+        "Cyberbullying and self-harm detection"
+      ],
+      "limitations": [
+        "Предложение ограничено школами K-12 в США."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/about/",
+          "source_type": "Class A",
+          "exact_quote": "Bark offers free monitoring to all K-12 schools in the U.S. — no strings attached.",
+          "supports": "Бесплатный доступ для школ."
+        },
+        {
+          "source_url": "https://www.bark.us/about/",
+          "source_type": "Class A",
+          "exact_quote": "Today, more than 3,400 school districts rely on Bark for Schools to help protect their students from cyberbullying, self-harm, threats of violence, and other digital dangers.",
+          "supports": "Масштаб использования и типы отслеживаемых угроз."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Popular kids’ phones",
+      "note": "Упоминаются пользователями как альтернативные устройства для детей, однако Bark Phone позиционируется как лучшее решение.",
+      "exact_quote": "I’ve tried many popular kids’ phones and this one is the best.",
+      "source_url": "https://www.bark.us/"
+    },
+    {
+      "name": "Other options out there",
+      "note": "Общая категория конкурирующих решений для родительского контроля.",
+      "exact_quote": "There are so many options out there. But when I learned about the Bark Phone, I knew — this is the one I’d actually trust.",
+      "source_url": "https://www.bark.us/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

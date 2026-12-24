@@ -1,35 +1,31 @@
 {
-  "request_id": "2026-12-24-kids-10",
-  "updated_at": "2026-12-24T09:51:54Z",
+  "request_id": "2026-12-24-kids-tabs-parental-subscriptions-01",
+  "updated_at": "2026-12-24T10:09:30Z",
   "catalog": "kids-products",
   "profile": "kids-products",
-  "approved_count": 5,
+  "approved_count": 6,
   "approved_slugs": [
     "audible-kids",
     "detmir",
     "khan-academy-kids",
+    "kiwico",
     "toca-boca",
     "vozrast"
   ],
   "last_rejected": [
     {
-      "slug": "duolingo-abc",
+      "slug": "bark",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
-        "Required sections lacking supported Claim coverage: pricing",
+        "Required sections lacking supported Claim coverage: capability, pricing",
+        "Required section lacks current supported coverage: capability",
         "Required section lacks current supported coverage: pricing",
         "Latest seo_review decision is REVISE"
       ]
     },
     {
-      "slug": "pbs-kids-games",
-      "stage": "collect",
-      "error": "No source pages could be collected",
-      "reasons": []
-    },
-    {
-      "slug": "storyberries",
+      "slug": "qustodio",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
