@@ -1,0 +1,50 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет защитить ребенка от опасного контента в интернете, ограничить экранное время и следить за активностью на всех устройствах.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Начать защищать и контролировать ребенка за считанные минуты, перейдя к началу работы с сервисом.",
+        "Управлять активностью детей на всех устройствах, фильтровать веб-сайты и блокировать нежелательные приложения.",
+        "Устанавливать лимиты времени, настраивать запланированные перерывы и паузы для интернета."
+      ],
+      "expected_output": "Создана безопасная среда для ребенка, сбалансировано экранное время и настроены фильтры контента.",
+      "required_features": [
+        "Filter content & apps",
+        "Set time limits",
+        "Monitor activity"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Begin protecting and supervising your child within minutes.",
+          "supports": "Быстрый старт защиты и надзора за ребенком"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Block or limit inappropriate apps and websites, allowing your kids to safely explore child-friendly content.",
+          "supports": "Фильтрация и блокировка контента и приложений"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Establish healthy habits with time limits, scheduled breaks, and internet pauses.",
+          "supports": "Установка лимитов времени и пауз"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

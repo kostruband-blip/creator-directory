@@ -1,0 +1,36 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет быстро найти сказку на вечер для ребенка определенного возраста и с ограничением по времени чтения.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Пользователь заходит на главную страницу сайта.",
+        "Находит разделы поиска по возрасту (например, Age 0-3, Age 4-6, Age 7-12) или по времени чтения (например, 5 Min, 10 Min, 15 Min, 20 Min+)."
+      ],
+      "expected_output": "Список подходящих по возрасту и времени бесплатных детских историй, сказок или аудиокниг.",
+      "required_features": [
+        "Search by Age",
+        "Time"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.storyberries.com/",
+          "source_type": "official",
+          "exact_quote": "Free Bedtime Stories, Fairy Tales, Online Storybooks and Audio Books for Kids! | Bedtime Stories Skip to content Menu Menu Search by Age Age 0-3 Age 4-6 Age 7-12 Time 5 Min 10 Min 15 Min 20 Min+",
+          "supports": "Показывает наличие бесплатного контента, сказок и фильтрации по возрасту и времени чтения."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

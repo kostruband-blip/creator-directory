@@ -1,0 +1,59 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет помочь ребенку научиться читать и писать в игровой форме, используя принципы фоникса.",
+      "target_user": "Родитель дошкольника или младшего школьника",
+      "workflow": [
+        "Родитель открывает приложение Duolingo ABC, где ребенок изучает звуки букв и декодирование в коротких уроках.",
+        "Ребенок практикует написание строчных и заглавных букв, а также изучает сложные слова и словарный запас."
+      ],
+      "expected_output": "Ребенок осваивает базовые навыки чтения, написания букв и расширяет словарный запас в процессе увлекательной игры.",
+      "required_features": [
+        "Phonics",
+        "Handwriting",
+        "Sight words",
+        "Vocabulary"
+      ],
+      "limitations": [
+        "На основе имеющихся страниц невозможно полностью описать интерфейс регистрации и выбора профиля ребенка."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.duolingo.com/abc",
+          "source_type": "official",
+          "exact_quote": "A comprehensive phonics curriculum that feels like a game",
+          "supports": "Обучение чтению через игру на основе фоникса"
+        },
+        {
+          "source_url": "https://www.duolingo.com/abc",
+          "source_type": "official",
+          "exact_quote": "Phonics Learn letter sounds and decoding with bite-sized lessons",
+          "supports": "Изучение звуков букв и декодирования в коротких уроках"
+        },
+        {
+          "source_url": "https://www.duolingo.com/abc",
+          "source_type": "official",
+          "exact_quote": "Handwriting Practice writing lowercase and capital letters",
+          "supports": "Практика написания заглавных и строчных букв"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Использование других курсов Duolingo",
+      "note": "Платформа также предлагает другие направления, такие как математика, музыка и шахматы, однако для обучения чтению детей используется именно специализированный курс Duolingo ABC.",
+      "exact_quote": "Duolingo Math Duolingo’s Math course makes learning easy as pi(e).",
+      "source_url": "https://www.duolingo.com/about"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

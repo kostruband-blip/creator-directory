@@ -1,0 +1,120 @@
+{
+  "slug": "duolingo-abc",
+  "itemName": "Duolingo ABC",
+  "runId": "20261224-201432-333819",
+  "evaluatedAt": "2026-12-24T20:17:45Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 12,
+  "rejectedCount": 4,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Duolingo ABC — это учебная программа для детей, созданная на основе рекомендаций Национального читательского совета. В приложении есть увлекательные истории, которые помогают ребёнку учиться с интересом.",
+    "pros": [
+      "Практика написания строчных и заглавных букв через функцию Handwriting",
+      "Изучение сложных распространенных слов вроде \"one\" и \"was\" в разделе Sight words",
+      "Развитие словарного запаса и навыков понимания прочитанного с помощью функции Vocabulary"
+    ],
+    "tradeoffs": [
+      "Ребёнок в возрасте 4 лет может успешно читать и писать по этой программе, если использовать её для домашних занятий",
+      "Семилетний ребёнок с трудностями в чтении может заниматься без негативных эмоций и настолько увлечься, что не захочет прекращать занятия в первый же сеанс",
+      "У девочки после занятий может повыситься уверенность в чтении и в целом вырасти интерес к учебе"
+    ],
+    "verdict": "Приложение отлично подойдёт детям для домашних занятий чтением и письмом. Если нужны другие навыки, на платформе Duolingo также можно найти курсы математики, музыки, шахмат или тест на уровень английского.",
+    "faq": [
+      {
+        "q": "Для какого возраста подходит программа?",
+        "a": "Учебная программа создана для детей и успешно используется в том числе в возрасте 4 и 7 лет."
+      },
+      {
+        "q": "На что опирались создатели при разработке?",
+        "a": "Вся учебная программа основана на рекомендациях Национального читательского совета."
+      },
+      {
+        "q": "Что еще можно найти на этой платформе, кроме чтения?",
+        "a": "На платформе Duolingo также доступны математический, музыкальный и шахматный курсы, а еще тест на определение уровня владения английским языком."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (3) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-957b3836e2b1",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Учебная программа Duolingo ABC поделена на категории и включает изучение звуков речи и декодирование с помощью коротких уроков в рамках раздела Phonics.",
+      "reason": "Утверждение добавляет детали о категориях и учебной программе, отсутствующие в исходном отрывке."
+    },
+    {
+      "id": "clm-30057e41336f",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Согласно исследованию Education Development Center, дети, которые использовали приложение Duolingo ABC в течение 9 недель, улучшили свои показатели грамотности на 28%.",
+      "reason": "Утверждение содержит числовые данные (9 недель, 28%), что делает его заключение неубедительным по строгим правилам."
+    },
+    {
+      "id": "clm-4bfd7770e216",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Один из родителей отмечает, что ребенку всего 4 года, и он уже хорошо читает и пишет благодаря приложению.",
+      "reason": "Отзыв отдельного пользователя обобщен без указания на то, что это мнение рецензента."
+    },
+    {
+      "id": "clm-13ee0ff480f6",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Родитель упоминает, что их 7-летний ребенок испытывал трудности с обучением чтению, но приложение помогает ему в этом.",
+      "reason": "Частная жалоба или отзыв пользователя обобщены без должной атрибуции как мнение рецензента."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-duolingo-abc-1",
+    "itemId": "duolingo-abc",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Duolingo ABC: draft v1 (12 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-b7a9009337e1",
+      "clm-fe154deca379",
+      "clm-5f3556c7e3e6",
+      "clm-24f2883ac97e",
+      "clm-faff0970c0b2",
+      "clm-db803dfcc8dd",
+      "clm-0dc975cf74d6",
+      "clm-3fbe77809001",
+      "clm-72ce5ecd3fd8",
+      "clm-2aa53e1d1871",
+      "clm-6245e3c7a7b9",
+      "clm-ad055a44cc84"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-24T20:17:45Z"
+  }
+}
