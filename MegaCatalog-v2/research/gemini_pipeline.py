@@ -164,6 +164,15 @@ def _collect_candidate_urls(item: dict, record: dict) -> list[str]:
         origin = f"{parsed.scheme}://{parsed.netloc}"
         for suf in (prof.get("url_suffixes") or []):
             add(origin + str(suf))
+        # Сайт может использовать префикс языка/раздела в пути (например,
+        # qustodio.com/en/): suffix'ы, подставленные к корню домена, попадают
+        # в страницу-заглушку/редирект, а реальные страницы лежат под префиксом
+        # (https://www.qustodio.com/en/pricing/). Поэтому suffix'ы подставляем
+        # и к base-path, если он — каталог (заканчивается на /).
+        bpath = (parsed.path or "").strip()
+        if bpath and bpath != "/" and bpath.endswith("/"):
+            for suf in (prof.get("url_suffixes") or []):
+                add(origin + bpath.rstrip("/") + str(suf))
         hb = (parsed.hostname or "").lower().removeprefix("www.")
         if hb:
             for tmpl in (prof.get("external_sources") or []):
@@ -392,7 +401,14 @@ def process_one():
                 page = _fetch_with_fallback(url)
                 if not page["text"].strip():
                     raise RuntimeError("No readable page text")
-                text_hash = hashlib.sha256(page["text"].encode("utf-8")).hexdigest()
+                # Дедупликация по нормализованному тексту: страницы-заглушки
+                # (SPA-shell / языковой редирект) могут отличаться только
+                # вставленным URL в теле на 2–16 байт, поэтому точный SHA их
+                # не схлопывал. Нормализация (URL и пробелы убраны) объединяет
+                # такие shell'ы в одну страницу и правильный контент остаётся.
+                norm_text = re.sub(r"https?://\S+", " ", page["text"])
+                norm_text = re.sub(r"\s+", " ", norm_text).strip()
+                text_hash = hashlib.sha256(norm_text.encode("utf-8")).hexdigest()
                 if text_hash in seen_text_hashes:
                     # SPA/JS-rendered (или fetcher вернул одинаковый shell для разных
                     # страниц): цитата из этой страницы не будет совпадать с реальным
