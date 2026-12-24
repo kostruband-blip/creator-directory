@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlparse
 from discovery.candidate_queue import CandidateQueue
 from discovery.discovery_collector import collect_one
 from research.automatic_pipeline import (
-    app_data_root, fetch_page, safe_filename, utc_now
+    _is_url_safe, app_data_root, fetch_page, safe_filename, utc_now
 )
 from research.gemini_dispatcher import generate_content
 from research.research_engine import (
@@ -42,19 +42,33 @@ CATEGORY_SYNONYMS = {
 _CATEGORY_MAPPINGS: list[dict] = []
 
 
+def _category_audit_record(category) -> dict:
+    """Аудит-запись преобразования категории (Fix #3 hardening).
+    Возвращает структуру для итогового отчёта по каждому claim:
+    original_category, normalized_category, mapping_applied, mapping_rule.
+    Неизвестная категория сохраняется с mapping_applied=False и будет
+    отклонена на следующей проверке (bad_category). Маппинг не меняет
+    статус доказательства Claim."""
+    cat = str(category or "").strip().lower()
+    if cat in ALLOWED_CATEGORIES:
+        return {"original_category": cat, "normalized_category": cat,
+                "mapping_applied": False, "mapping_rule": None}
+    target = CATEGORY_SYNONYMS.get(cat)
+    if target:
+        rule = f"{cat}_to_{target}"
+        _CATEGORY_MAPPINGS.append({"original": cat, "normalized": target, "rule": rule})
+        return {"original_category": cat, "normalized_category": target,
+                "mapping_applied": True, "mapping_rule": rule}
+    return {"original_category": cat, "normalized_category": cat,
+            "mapping_applied": False, "mapping_rule": None}
+
+
 def _normalize_category(category) -> str:
     """Привести категорию к допустимой через узкий словарь синонимов.
     Маппинг не меняет статус доказательства Claim: evidenceClass считается
     из итоговой категории, а subscription->pricing / feature->capability
     дают тот же класс (fact), что и непреобразованная категория."""
-    cat = str(category or "").strip().lower()
-    if cat in ALLOWED_CATEGORIES:
-        return cat
-    target = CATEGORY_SYNONYMS.get(cat)
-    if target:
-        _CATEGORY_MAPPINGS.append({"original": cat, "normalized": target})
-        return target
-    return cat
+    return _category_audit_record(category)["normalized_category"]
 ALLOWED_KINDS = {"tool", "ai_service", "automation_platform"}
 
 # A/B/C классификация (doc §"разделение факта, опыта и вывода").
@@ -218,25 +232,35 @@ def _collect_candidate_urls(item: dict, record: dict) -> list[str]:
 MAX_AUTO_DISCOVERED_URLS = 8
 MAX_TOTAL_FETCH = 16
 _LINK_KEYWORDS = re.compile(
-    r"(pricing|plans?|subscribe|subscription|faq|help|support|delivery|payment|return|getting-started|parent-guide)",
+    r"(pricing|plans?|subscribe|subscription|faq|help|support|delivery|payment|return|parents|parent-guide|getting-started)",
     re.IGNORECASE,
 )
 
 
-def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = MAX_AUTO_DISCOVERED_URLS) -> list[str]:
-    """Извлечь целевые ссылки навигации из HTML главной страницы.
-    Относительные ссылки разрешаются относительно base_url; посторонние
-    домены отбрасываются. Найденная ссылка — только кандидат для fetch,
-    а не доказательство доступности (claim строится из успешно fetched
-    и проверенной подстроки страницы)."""
+def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = MAX_AUTO_DISCOVERED_URLS) -> list[dict]:
+    """Извлечь целевые ссылки навигации из HTML и Markdown главной страницы.
+
+    Fix #4 (P0): парсинг <a href> (HTML) и [text](url) (Markdown); относительные
+    ссылки разрешаются; посторонние домены отбрасываются; проверка безопасности
+    URL (SSRF, IP). Найденная ссылка — только кандидат для fetch, не доказательство
+    доступности (claim строится из успешно fetched и проверенной подстроки).
+
+    Возвращает список {url, text, reason} (reason — ключевое слово-отбор)."""
     if not html_text or not base_url:
         return []
     base_host = (urlparse(base_url).hostname or "").lower().removeprefix("www.")
     if not base_host:
         return []
-    out: list[str] = []
+    candidates: list[tuple[str, str]] = []  # (href, link_text)
+    # HTML: <a href="...">text</a>
+    for m in re.finditer(r'<a\b[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', html_text, flags=re.IGNORECASE | re.DOTALL):
+        candidates.append((m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()))
+    # Markdown: [text](url)
+    for m in re.finditer(r"\[([^\]]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", html_text):
+        candidates.append((m.group(2), m.group(1).strip()))
+    out: list[dict] = []
     seen: set[str] = set()
-    for href in re.findall(r'href\s*=\s*["\']([^"\']+)["\']', html_text, flags=re.IGNORECASE):
+    for href, text in candidates:
         href = _mc_html.unescape(str(href).strip())
         absolute = urljoin(base_url, href)
         parsed = urlparse(absolute)
@@ -247,14 +271,23 @@ def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = 
             continue
         if not _LINK_KEYWORDS.search(parsed.path or ""):
             continue
+        # Fix #4 (P0): безопасность URL (SSRF, IP) на этапе обнаружения
+        if not _is_url_safe(absolute, base_host):
+            continue
         key = absolute.split("#")[0].rstrip("/")
         if key in seen:
             continue
         seen.add(key)
-        out.append(absolute)
+        out.append({
+            "url": absolute,
+            "text": text,
+            "reason": (_LINK_KEYWORDS.search(parsed.path or "").group(0).lower()),
+        })
         if len(out) >= max_links:
             break
     return out
+
+
 
 def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> list[dict]:
     found: list[dict] = []
@@ -553,8 +586,8 @@ def process_one():
                         for _cand in _extract_discoverable_links(
                             html_body, final_url or url, MAX_AUTO_DISCOVERED_URLS
                         ):
-                            if _cand not in urls:
-                                urls.append(_cand)
+                            if _cand["url"] not in urls:
+                                urls.append(_cand["url"])
                     if len(urls) > MAX_TOTAL_FETCH:
                         urls = urls[:MAX_TOTAL_FETCH]
                 if not page["text"].strip():
@@ -651,7 +684,8 @@ def process_one():
                 _STAGE1_DROPPED.append({"reason": "malformed_claim", "claim": claim})
                 continue
 
-            category = _normalize_category(claim.get("category"))
+            category_audit = _category_audit_record(claim.get("category"))
+            category = category_audit["normalized_category"]
             url = claim.get("source_url")
             quote = claim.get("quote")
             statement = claim.get("statement")
@@ -711,6 +745,7 @@ def process_one():
             )
             accepted.append({
                 "category": category,
+                "category_audit": category_audit,
                 "statement": statement,
                 "source_url": url,
                 "source_type": _pg_obj.get("type") or _classify_source_type(url, item.get("url")),
@@ -768,6 +803,12 @@ def process_one():
             if evidence_id:
                 candidate_claims.append({
                     "category": claim["category"],
+                    "category_audit": claim.get("category_audit") or {
+                        "original_category": claim["category"],
+                        "normalized_category": claim["category"],
+                        "mapping_applied": False,
+                        "mapping_rule": None,
+                    },
                     "statement": claim["statement"],
                     "evidenceIds": [evidence_id],
                     "volatile": claim["volatile"],
@@ -825,6 +866,13 @@ def process_one():
             "claims_accepted_after_exact_quote_check": len(claims),
             "claims_linked_to_evidence": len(candidate_claims),
             "claims_unlinked_from_evidence": claims_unlinked,
+            "category_audit_journal": [
+                c.get("category_audit") for c in candidate_claims
+            ],
+            "category_mappings_applied": sum(
+                1 for c in candidate_claims
+                if (c.get("category_audit") or {}).get("mapping_applied")
+            ),
             "quote_match_exact": quote_match_exact,
             "quote_match_fuzzy": quote_match_fuzzy,
             "dropped_claims_by_reason": dropped_reasons,

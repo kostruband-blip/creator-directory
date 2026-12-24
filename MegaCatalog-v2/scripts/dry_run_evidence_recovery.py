@@ -40,9 +40,16 @@ def old_missing_numbers(statement: str, excerpt: str) -> set[str]:
     return st_nums - ex_norm
 
 
+def new_missing_numbers(statement: str, excerpt: str):
+    """NEW (Fix #1 hardening) логика. Возвращает (missing, ambiguous)."""
+    st_norm, st_amb = _normalize_numbers(statement)
+    ex_norm, ex_amb = _normalize_numbers(excerpt)
+    return st_norm - ex_norm, st_amb
+
+
 def classify_claim(statement: str, excerpt: str) -> str:
     old_miss = old_missing_numbers(statement, excerpt)
-    new_miss = _normalize_numbers(statement) - _normalize_numbers(excerpt)
+    new_miss, _amb = new_missing_numbers(statement, excerpt)
     if old_miss and not new_miss:
         return "recovered"
     if old_miss and new_miss:
@@ -62,6 +69,9 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
         "still_missing": [],
         "new_error": [],
         "unchanged": 0,
+        "ambiguous_downgraded": [],
+        "category_mappings": [],
+        "anchor_context_present": 0,
         "old_inconclusive_numbers": 0,
         "assessments_verdicts": {},
     }
@@ -70,6 +80,10 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
         return result
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     claims = bundle.get("claims") or []
+    ev_full_map = {
+        e["id"]: {"excerpt": e.get("excerpt", ""), "context_excerpt": e.get("context_excerpt", "")}
+        for e in bundle.get("evidence") or []
+    }
     ev_map = {e["id"]: e["excerpt"] for e in bundle.get("evidence") or []}
 
     assessments = {}
@@ -88,6 +102,31 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
         rec = assessments.get(c.get("id")) or {}
         verdict = rec.get("verdict")
         result["assessments_verdicts"][str(c.get("id"))] = verdict
+
+        # Full-pipeline hardening: anchor/context разделены.
+        has_context = any(ev_full_map.get(i, {}).get("context_excerpt") for i in c.get("evidenceIds") or [])
+        if has_context:
+            result["anchor_context_present"] += 1
+
+        # Full-pipeline hardening: категория маппится через Fix #3.
+        from research.gemini_pipeline import _category_audit_record
+        cat_rec = _category_audit_record(c.get("category"))
+        if cat_rec["mapping_applied"]:
+            result["category_mappings"].append({
+                "original": cat_rec["original_category"],
+                "normalized": cat_rec["normalized_category"],
+                "rule": cat_rec["mapping_rule"],
+            })
+
+        # Full-pipeline hardening: ambiguous numbers → downgrade (Fix #1).
+        _new_miss, new_amb = new_missing_numbers(statement, excerpt)
+        if verdict == "entailed" and new_amb:
+            result["ambiguous_downgraded"].append({
+                "id": c.get("id"),
+                "statement": statement[:120],
+                "ambiguous": sorted(new_amb),
+            })
+
         if verdict == "entailed" and cls == "new_error":
             result["new_error"].append({"id": c.get("id"), "statement": statement, "excerpt": excerpt})
         if cls == "recovered":
@@ -148,13 +187,20 @@ def main() -> int:
         print(f"\n[{r['slug']}] claims={r['claims_total']} "
               f"old_inconclusive_numbers={r['old_inconclusive_numbers']} "
               f"recovered={len(r['recovered'])} still_missing={len(r['still_missing'])} "
-              f"new_error={len(r['new_error'])} unchanged={r['unchanged']}")
+              f"new_error={len(r['new_error'])} unchanged={r['unchanged']} "
+              f"ambiguous_downgraded={len(r['ambiguous_downgraded'])} "
+              f"category_mappings={len(r['category_mappings'])} "
+              f"anchor_context={r['anchor_context_present']}")
         for item in r["recovered"][:8]:
             print(f"  RECOVERED  [{item['category']}] {item['statement']}  (old_verdict={item['old_verdict']})")
         for item in r["still_missing"][:5]:
             print(f"  STILL-MISS {item['statement']}")
         for item in r["new_error"][:5]:
             print(f"  NEW-ERROR  {item['statement']}")
+        for item in r["ambiguous_downgraded"][:5]:
+            print(f"  AMBIGUOUS  {item['statement']}  -> {item['ambiguous']}")
+        for m in r["category_mappings"][:5]:
+            print(f"  CAT-MAP    {m['original']} -> {m['normalized']} ({m['rule']})")
         if r.get("dropped_claims"):
             d = r["dropped_claims"]
             print(f"  dropped-claims: total={d['total_dropped']} bad_category={len(d['bad_category'])}")

@@ -32,10 +32,23 @@ export function sanitizeFaqList(faq) {
       removed.push({ index: i, reason: "not_object" });
       continue;
     }
-    const q = String(entry.q ?? "").trim();
-    const a = String(entry.a ?? "").trim();
+    // Evidence Recovery Fix #5 (P1): строковые q/a, без коэрсии.
+    // String() превратит объект/массив/число в "[object Object]"/"1" — ложный PASS.
+    // Только настоящие строки принимаются; остальное удаляется (not_string_q/a).
+    const hasQ = typeof entry.q === "string";
+    const hasA = typeof entry.a === "string";
+    const q = hasQ ? entry.q.trim() : "";
+    const a = hasA ? entry.a.trim() : "";
+    if (!hasQ) {
+      removed.push({ index: i, reason: "not_string_q" });
+      continue;
+    }
     if (!q) {
       removed.push({ index: i, reason: "empty_q" });
+      continue;
+    }
+    if (!hasA) {
+      removed.push({ index: i, reason: "not_string_a" });
       continue;
     }
     if (!a) {

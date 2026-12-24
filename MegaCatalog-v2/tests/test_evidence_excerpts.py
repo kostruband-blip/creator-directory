@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from research.gemini_pipeline import _build_raw_sources, _snippet_context
-from research.semantic_verifier import _row_for
+from research.semantic_verifier import _assess_one, _row_for
 
 
 def _page(url: str, text: str) -> dict:
@@ -94,33 +94,97 @@ class BuildRawSourcesTests(unittest.TestCase):
         self.assertEqual(snips["Update: 9 weeks."]["context_excerpt"], "Price: 13,000 RUB. B. Update: 9 weeks.")
 
 
-class VerifierUsesAnchorOnlyTests(unittest.TestCase):
-    """Защита от ложного PASS: верификатор читает только excerpt (anchor),
-    context_excerpt не может подтвердить Claim сам по себе."""
+def _full_ev_map(evidence: list[dict]) -> dict:
+    """ev_map для `_row_for`: id -> {excerpt, context_excerpt}."""
+    return {
+        e["id"]: {"excerpt": e.get("excerpt", ""), "context_excerpt": e.get("context_excerpt", "")}
+        for e in evidence
+    }
 
-    def test_row_excerpt_uses_excerpt_not_context(self) -> None:
+
+class VerifierUsesAnchorOnlyTests(unittest.TestCase):
+    """Fix #2 hardening: верификатор получает anchor и context раздельно,
+    подтверждение возможно только по anchor. Контекст не подменяет доказательство."""
+
+    def test_row_has_both_fields_and_scope(self) -> None:
         evidence = [{
             "id": "ev1",
-            "excerpt": "Price: 13,000 RUB per month.",
-            "context_excerpt": "Adjacent tariff: 29,000 RUB for families.",
+            "excerpt": "The plan costs $14.99 per month.",
+            "context_excerpt": "The plan costs $14.99 per month. Annual billing is available at a different rate.",
         }]
-        ev_map = {e["id"]: e["excerpt"] for e in evidence}
-        c = {"id": "c1", "category": "pricing", "statement": "Стоимость 29 000 ₽ в месяц.", "evidenceIds": ["ev1"]}
-        row = _row_for(c, ev_map)
-        # В строку проверки попадает только excerpt (anchor), не context
-        self.assertIn("Price: 13,000 RUB per month.", row["excerpt"])
-        self.assertNotIn("Adjacent tariff", row["excerpt"])
+        c = {"id": "c1", "category": "pricing", "statement": "План стоит $14.99 в месяц.", "evidenceIds": ["ev1"]}
+        row = _row_for(c, _full_ev_map(evidence))
+        self.assertEqual(row["anchor_excerpt"], "The plan costs $14.99 per month.")
+        self.assertIn("Annual billing", row["context_excerpt"])
+        self.assertEqual(row["verification_scope"], {"anchor": "evidence", "context": "interpretation_only"})
 
-    def test_adjacent_tariff_context_does_not_change_evidence_pair(self) -> None:
-        # evidence-pair ключ: (sourceId, excerpt) — контекст в него не идёт,
-        # claim с соседним тарифом не привязывается к этой evidence.
-        evidence = [{"id": "ev1", "excerpt": "Price: 13,000 RUB.", "context_excerpt": "29,000 for families."}]
-        ev_map = {e["id"]: e["excerpt"] for e in evidence}
-        c = {"id": "c1", "category": "pricing", "statement": "Стоимость 29 000 ₽.", "evidenceIds": ["ev1"]}
-        row = _row_for(c, ev_map)
-        # У claim есть только одна evidence — та, у которой excerpt == 13,000.
-        # Число 29,000 не попадает в проверяемый excerpt.
-        self.assertNotIn("29,000", row["excerpt"])
+    def test_anchor_is_evidence_context_is_interpretation_only(self) -> None:
+        evidence = [{"id": "ev1", "excerpt": "Free plan.", "context_excerpt": "Paid subscription required for premium."}]
+        c = {"id": "c1", "category": "pricing", "statement": "Нужна платная подписка.", "evidenceIds": ["ev1"]}
+        row = _row_for(c, _full_ev_map(evidence))
+        # anchor — бесплатный план, контекст — платная подписка: разные роли
+        self.assertEqual(row["anchor_excerpt"], "Free plan.")
+        self.assertIn("Paid subscription", row["context_excerpt"])
+        self.assertEqual(row["verification_scope"]["anchor"], "evidence")
+        self.assertEqual(row["verification_scope"]["context"], "interpretation_only")
+
+    def test_neighbor_tariff_price_only_in_context_not_in_anchor(self) -> None:
+        # Anchor $14.99, контекст — цена соседнего тарифа. Контекст не может
+        # подтвердить claim о цене соседнего тарифа.
+        evidence = [{
+            "id": "ev1",
+            "excerpt": "The plan costs $14.99 per month.",
+            "context_excerpt": "The plan costs $14.99 per month. The family plan costs $29.99 per month.",
+        }]
+        c = {"id": "c1", "category": "pricing", "statement": "Семейный план стоит $29.99 в месяц.", "evidenceIds": ["ev1"]}
+        row = _row_for(c, _full_ev_map(evidence))
+        # $29.99 только в контексте — не в anchor
+        self.assertNotIn("$29.99", row["anchor_excerpt"])
+        self.assertIn("$29.99", row["context_excerpt"])
+
+    def test_anchor_free_context_paid(self) -> None:
+        evidence = [{"id": "ev1", "excerpt": "The basic plan is free.", "context_excerpt": "The basic plan is free. Premium requires a paid subscription."}]
+        c = {"id": "c1", "category": "pricing", "statement": "Премиум требует платную подписку.", "evidenceIds": ["ev1"]}
+        row = _row_for(c, _full_ev_map(evidence))
+        self.assertEqual(row["anchor_excerpt"], "The basic plan is free.")
+        self.assertNotIn("Premium", row["anchor_excerpt"])
+
+    def test_anchor_one_limitation_context_another(self) -> None:
+        evidence = [{"id": "ev1", "excerpt": "Export is limited to 30 minutes per month.", "context_excerpt": "Export is limited to 30 minutes per month. Downloads are unlimited on paid plans."}]
+        c = {"id": "c1", "category": "limit", "statement": "Скачивания не ограничены.", "evidenceIds": ["ev1"]}
+        row = _row_for(c, _full_ev_map(evidence))
+        self.assertIn("30 minutes", row["anchor_excerpt"])
+        self.assertNotIn("unlimited", row["anchor_excerpt"])
+
+    def test_context_number_absent_from_anchor(self) -> None:
+        # Число в контексте, но отсутствующее в anchor — не подтверждает claim
+        evidence = [{"id": "ev1", "excerpt": "The plan costs $14.99 per month.", "context_excerpt": "Over 10,000 schools use it."}]
+        c = {"id": "c1", "category": "audience", "statement": "Используют 10 000 школ.", "evidenceIds": ["ev1"]}
+        row = _row_for(c, _full_ev_map(evidence))
+        self.assertNotIn("10,000", row["anchor_excerpt"])
+        self.assertIn("10,000", row["context_excerpt"])
+
+    def test_context_ad_claim_not_transferable(self) -> None:
+        # Рекламное утверждение в контексте не переносится на проверяемый claim
+        evidence = [{"id": "ev1", "excerpt": "The app has a free tier.", "context_excerpt": "The app has a free tier. Best in class, unmatched value, the ultimate solution."}]
+        c = {"id": "c1", "category": "capability", "statement": "Лучшее в классе решение.", "evidenceIds": ["ev1"]}
+        row = _row_for(c, _full_ev_map(evidence))
+        self.assertNotIn("Best in class", row["anchor_excerpt"])
+
+    def test_assess_one_basis_is_anchor(self) -> None:
+        # Жёсткая числовая проверка — по anchor; basis фиксирует это
+        c = {"id": "c1", "category": "pricing", "statement": "Стоимость 13 000 ₽.", "evidenceIds": ["ev1"]}
+        ev_excerpt_map = {"ev1": "Cost: 13,000 RUB."}
+        out = _assess_one(c, {"verdict": "entailed", "reason": ""}, ev_excerpt_map)
+        self.assertEqual(out["basis"], "anchor_excerpt")
+
+    def test_assess_one_ignores_context_for_numbers(self) -> None:
+        # Число есть только в контексте — числовая проверка по anchor отвергает
+        c = {"id": "c1", "category": "audience", "statement": "10 000 школ.", "evidenceIds": ["ev1"]}
+        ev_excerpt_map = {"ev1": "The plan costs $14.99 per month."}  # anchor без 10 000
+        out = _assess_one(c, {"verdict": "entailed", "reason": ""}, ev_excerpt_map)
+        self.assertEqual(out["verdict"], "inconclusive")
+        self.assertIn("missing_numbers_in_excerpt", out["reason"])
 
 
 if __name__ == "__main__":

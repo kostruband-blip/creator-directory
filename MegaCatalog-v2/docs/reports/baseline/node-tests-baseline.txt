@@ -1,0 +1,1059 @@
+TAP version 13
+# Subtest: audit: validateWindowsPathSegment rejects ADS, trailing chars, and extended device names
+ok 1 - audit: validateWindowsPathSegment rejects ADS, trailing chars, and extended device names
+  ---
+  duration_ms: 1.098283
+  type: 'test'
+  ...
+# Subtest: audit: evaluateOsPreflight fails closed on prototype keys, non-strict values, and empty evidence
+ok 2 - audit: evaluateOsPreflight fails closed on prototype keys, non-strict values, and empty evidence
+  ---
+  duration_ms: 0.449261
+  type: 'test'
+  ...
+# Subtest: audit: verifySourceSnapshotAtomicity rejects undefined fields and case-insensitive duplicates
+ok 3 - audit: verifySourceSnapshotAtomicity rejects undefined fields and case-insensitive duplicates
+  ---
+  duration_ms: 0.228712
+  type: 'test'
+  ...
+# Subtest: audit: validatePathFamily blocks prototype names, missing link booleans, and sourceCopySubset .next
+ok 4 - audit: validatePathFamily blocks prototype names, missing link booleans, and sourceCopySubset .next
+  ---
+  duration_ms: 0.459722
+  type: 'test'
+  ...
+# Subtest: audit: path matrix rejects mismatched existingChain and non-object nodeMap
+ok 5 - audit: path matrix rejects mismatched existingChain and non-object nodeMap
+  ---
+  duration_ms: 0.656492
+  type: 'test'
+  ...
+# Subtest: audit: HTML validator rejects substring canonical match and backslash relative link
+ok 6 - audit: HTML validator rejects substring canonical match and backslash relative link
+  ---
+  duration_ms: 1.492247
+  type: 'test'
+  ...
+# Subtest: audit: materializeVerifiedReleaseInput enforces arity and rejects untrusted token
+ok 7 - audit: materializeVerifiedReleaseInput enforces arity and rejects untrusted token
+  ---
+  duration_ms: 0.4332
+  type: 'test'
+  ...
+# Subtest: buildAndWriteStaticSite writes deterministic bundle and refuses non-empty outDir
+not ok 8 - buildAndWriteStaticSite writes deterministic bundle and refuses non-empty outDir
+  ---
+  duration_ms: 6.894489
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/build-static-site.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'ru',
+    -   'en'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ru'
+    1: 'en'
+  actual:
+    0: 'ru'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/build-static-site.test.mjs:32:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: buildStaticSiteFromVerifiedRelease rejects untrusted token fail-closed before creating outDir
+ok 9 - buildStaticSiteFromVerifiedRelease rejects untrusted token fail-closed before creating outDir
+  ---
+  duration_ms: 0.838802
+  type: 'test'
+  ...
+# Subtest: buildStaticSiteFromVerifiedRelease builds site from materialized release input
+ok 10 - buildStaticSiteFromVerifiedRelease builds site from materialized release input
+  ---
+  duration_ms: 1.962829
+  type: 'test'
+  ...
+# Subtest: parseCliArgs accepts either --input or --export-dir and rejects ambiguity
+ok 11 - parseCliArgs accepts either --input or --export-dir and rejects ambiguity
+  ---
+  duration_ms: 0.664615
+  type: 'test'
+  ...
+# Subtest: R6-01: validates editorialNotes strictly and defaults when omitted
+ok 12 - R6-01: validates editorialNotes strictly and defaults when omitted
+  ---
+  duration_ms: 3.823168
+  type: 'test'
+  ...
+# Subtest: R6-02: checks volatile reviewAfter against calendar date(createdAt) without mutating inputs
+ok 13 - R6-02: checks volatile reviewAfter against calendar date(createdAt) without mutating inputs
+  ---
+  duration_ms: 0.390977
+  type: 'test'
+  ...
+# Subtest: CardComposer: rejects cross-item claims, duplicate IDs, and invalid metadata
+ok 14 - CardComposer: rejects cross-item claims, duplicate IDs, and invalid metadata
+  ---
+  duration_ms: 0.400566
+  type: 'test'
+  ...
+# Subtest: Source and Evidence validators
+ok 15 - Source and Evidence validators
+  ---
+  duration_ms: 2.079592
+  type: 'test'
+  ...
+# Subtest: Claim statuses, duplicates, overlaps, and calendar date
+ok 16 - Claim statuses, duplicates, overlaps, and calendar date
+  ---
+  duration_ms: 0.506297
+  type: 'test'
+  ...
+# Subtest: CatalogItem, CardVersion, Review, and Dataset integrity
+ok 17 - CatalogItem, CardVersion, Review, and Dataset integrity
+  ---
+  duration_ms: 1.855919
+  type: 'test'
+  ...
+# Subtest: Audit hardening: nulls, dates, duplicates, broken links, and synthetic publish chain
+ok 18 - Audit hardening: nulls, dates, duplicates, broken links, and synthetic publish chain
+  ---
+  duration_ms: 2.309204
+  type: 'test'
+  ...
+# Subtest: Follow-up audit fixes: latest human_review, cross-item publishedVersionId, and equal Source timestamps
+ok 19 - Follow-up audit fixes: latest human_review, cross-item publishedVersionId, and equal Source timestamps
+  ---
+  duration_ms: 0.599636
+  type: 'test'
+  ...
+# Subtest: Stage 2 finalization: human_review ordering, tie conflict, invalid review, role, version, cross-item, Source timestamps
+ok 20 - Stage 2 finalization: human_review ordering, tie conflict, invalid review, role, version, cross-item, Source timestamps
+  ---
+  duration_ms: 0.714596
+  type: 'test'
+  ...
+# Subtest: A/B/C evidence classes: fact separated from experience and inference
+ok 21 - A/B/C evidence classes: fact separated from experience and inference
+  ---
+  duration_ms: 0.279942
+  type: 'test'
+  ...
+# Subtest: Synthetic review guard: excludes synthetic reviews regardless of allowSynthetic
+ok 22 - Synthetic review guard: excludes synthetic reviews regardless of allowSynthetic
+  ---
+  duration_ms: 0.369981
+  type: 'test'
+  ...
+# Subtest: 1. rejects forged verification result
+ok 23 - 1. rejects forged verification result
+  ---
+  duration_ms: 2.150317
+  type: 'test'
+  ...
+# Subtest: 2. mutating caller Buffer after verification does not affect staged output
+ok 24 - 2. mutating caller Buffer after verification does not affect staged output
+  ---
+  duration_ms: 4.276481
+  type: 'test'
+  ...
+# Subtest: 3. modifying release.json on disk after verification does not affect staged bytes
+ok 25 - 3. modifying release.json on disk after verification does not affect staged bytes
+  ---
+  duration_ms: 2.717854
+  type: 'test'
+  ...
+# Subtest: 4. modifying manifest.json on disk after verification does not affect staged bytes
+ok 26 - 4. modifying manifest.json on disk after verification does not affect staged bytes
+  ---
+  duration_ms: 1.830952
+  type: 'test'
+  ...
+# Subtest: 5. rejects wrong sha256
+ok 27 - 5. rejects wrong sha256
+  ---
+  duration_ms: 0.861146
+  type: 'test'
+  ...
+# Subtest: 6. rejects wrong byteLength
+ok 28 - 6. rejects wrong byteLength
+  ---
+  duration_ms: 1.058389
+  type: 'test'
+  ...
+# Subtest: 7. rejects wrong schemaVersion in release.json and manifest.json
+ok 29 - 7. rejects wrong schemaVersion in release.json and manifest.json
+  ---
+  duration_ms: 4.585634
+  type: 'test'
+  ...
+# Subtest: 8. rejects releaseId and builtAt mismatch between release.json and manifest.json
+ok 30 - 8. rejects releaseId and builtAt mismatch between release.json and manifest.json
+  ---
+  duration_ms: 1.522938
+  type: 'test'
+  ...
+# Subtest: 9. rejects wrong publishedCount
+ok 31 - 9. rejects wrong publishedCount
+  ---
+  duration_ms: 1.247235
+  type: 'test'
+  ...
+# Subtest: 10. rejects synthetic records in dataset via validateDataset({ allowSynthetic: false })
+ok 32 - 10. rejects synthetic records in dataset via validateDataset({ allowSynthetic: false })
+  ---
+  duration_ms: 1.562526
+  type: 'test'
+  ...
+# Subtest: 11. rejects extra files and missing required files
+ok 33 - 11. rejects extra files and missing required files
+  ---
+  duration_ms: 1.034788
+  type: 'test'
+  ...
+# Subtest: 12. rejects symlink and file identity mismatch between lstat and fstat
+ok 34 - 12. rejects symlink and file identity mismatch between lstat and fstat
+  ---
+  duration_ms: 0.871703
+  type: 'test'
+  ...
+# Subtest: 13. concurrent target creation fails with STAGING_TARGET_EXISTS
+ok 35 - 13. concurrent target creation fails with STAGING_TARGET_EXISTS
+  ---
+  duration_ms: 0.977649
+  type: 'test'
+  ...
+# Subtest: 14. real staging directory replacement (rename + recreate) aborts and preserves foreign dir
+ok 36 - 14. real staging directory replacement (rename + recreate) aborts and preserves foreign dir
+  ---
+  duration_ms: 1.682931
+  type: 'test'
+  ...
+# Subtest: 15. failure writing second file triggers clean rollback of first file and directory
+ok 37 - 15. failure writing second file triggers clean rollback of first file and directory
+  ---
+  duration_ms: 1.57418
+  type: 'test'
+  ...
+# Subtest: 16 & 17. rollback error and temp unlink error propagate primary error without crashing
+ok 38 - 16 & 17. rollback error and temp unlink error propagate primary error without crashing
+  ---
+  duration_ms: 1.71388
+  type: 'test'
+  ...
+# Subtest: 18. foreign file appearing during staging triggers FOREIGN_ARTIFACT_DETECTED and keeps foreign file
+ok 39 - 18. foreign file appearing during staging triggers FOREIGN_ARTIFACT_DETECTED and keeps foreign file
+  ---
+  duration_ms: 1.947812
+  type: 'test'
+  ...
+# Subtest: 19. nested directory replacement is detected via per-directory identity verification
+ok 40 - 19. nested directory replacement is detected via per-directory identity verification
+  ---
+  duration_ms: 1.936325
+  type: 'test'
+  ...
+# Subtest: 20. valid Stage 12 export delivers cleanly and all customOps stay isolated per call
+ok 41 - 20. valid Stage 12 export delivers cleanly and all customOps stay isolated per call
+  ---
+  duration_ms: 1.514001
+  type: 'test'
+  ...
+# Subtest: 21. R13-08-01: accepts fractional seconds in ISO timestamp and rejects non-dot separator
+ok 42 - 21. R13-08-01: accepts fractional seconds in ISO timestamp and rejects non-dot separator
+  ---
+  duration_ms: 1.438761
+  type: 'test'
+  ...
+# Subtest: 22. R13-08-02: rejects invalid UTF-8 bytes separately in release.json and manifest.json
+ok 43 - 22. R13-08-02: rejects invalid UTF-8 bytes separately in release.json and manifest.json
+  ---
+  duration_ms: 1.144421
+  type: 'test'
+  ...
+# Subtest: 23. R13-08-03: detects concurrent file modification during read via post-read fstat
+ok 44 - 23. R13-08-03: detects concurrent file modification during read via post-read fstat
+  ---
+  duration_ms: 0.732684
+  type: 'test'
+  ...
+# Subtest: 24. R13-08-04: rejects foreign file appearing in inputDir during verification
+ok 45 - 24. R13-08-04: rejects foreign file appearing in inputDir during verification
+  ---
+  duration_ms: 0.754216
+  type: 'test'
+  ...
+# Subtest: 25. R13-12: verifies and delivers genuine Stage 12 exportCatalogRelease() output byte-for-byte
+ok 46 - 25. R13-12: verifies and delivers genuine Stage 12 exportCatalogRelease() output byte-for-byte
+  ---
+  duration_ms: 5.455041
+  type: 'test'
+  ...
+# Subtest: 26. R13-13: rejects missing input directory (ENOENT) and corrupted JSON inputs (DeliveryError)
+ok 47 - 26. R13-13: rejects missing input directory (ENOENT) and corrupted JSON inputs (DeliveryError)
+  ---
+  duration_ms: 2.006775
+  type: 'test'
+  ...
+# Subtest: 27. R13-13: handles openSync, fstatSync, writeFileSync, closeSync faults and restores mocks in finally
+ok 48 - 27. R13-13: handles openSync, fstatSync, writeFileSync, closeSync faults and restores mocks in finally
+  ---
+  duration_ms: 5.446164
+  type: 'test'
+  ...
+# Subtest: 28. R13-13: rolls back partial write while preserving foreign files and handling cleanup errors
+ok 49 - 28. R13-13: rolls back partial write while preserving foreign files and handling cleanup errors
+  ---
+  duration_ms: 3.654512
+  type: 'test'
+  ...
+# Subtest: 29. R13-13: isolates customOps across consecutive calls without leaking overrides
+ok 50 - 29. R13-13: isolates customOps across consecutive calls without leaking overrides
+  ---
+  duration_ms: 4.221216
+  type: 'test'
+  ...
+# Subtest: EvidenceStore: saves Source -> Evidence -> Claim and archives prior revisions
+ok 51 - EvidenceStore: saves Source -> Evidence -> Claim and archives prior revisions
+  ---
+  duration_ms: 17.394275
+  type: 'test'
+  ...
+# Subtest: EvidenceStore final: archive rollback on crash and safe retry
+ok 52 - EvidenceStore final: archive rollback on crash and safe retry
+  ---
+  duration_ms: 6.833405
+  type: 'test'
+  ...
+# Subtest: EvidenceStore final: lock ownership, lock write failure, operation failure, and foreign lock preservation
+ok 53 - EvidenceStore final: lock ownership, lock write failure, operation failure, and foreign lock preservation
+  ---
+  duration_ms: 3.16176
+  type: 'test'
+  ...
+# Subtest: EvidenceStore final: domain contract validation in validIds and filesystem error propagation
+ok 54 - EvidenceStore final: domain contract validation in validIds and filesystem error propagation
+  ---
+  duration_ms: 1.451442
+  type: 'test'
+  ...
+# Subtest: EvidenceStore final: real multi-process lock contention
+ok 55 - EvidenceStore final: real multi-process lock contention
+  ---
+  duration_ms: 393.106613
+  type: 'test'
+  ...
+# Subtest: EvidenceStore crash recovery: resumes rev 2 after hard child process exit
+ok 56 - EvidenceStore crash recovery: resumes rev 2 after hard child process exit
+  ---
+  duration_ms: 219.32151
+  type: 'test'
+  ...
+# Subtest: EvidenceStore lock release safety: preserves .release.* and foreign .writer.lock when restore fails
+ok 57 - EvidenceStore lock release safety: preserves .release.* and foreign .writer.lock when restore fails
+  ---
+  duration_ms: 3.202914
+  type: 'test'
+  ...
+# Subtest: R5-01 & R5-04: without semantic assessment, neither supported nor contradicted is assigned
+ok 58 - R5-01 & R5-04: without semantic assessment, neither supported nor contradicted is assigned
+  ---
+  duration_ms: 2.645384
+  type: 'test'
+  ...
+# Subtest: R5-02: rejects duplicate Source and Evidence IDs including valid+invalid pairs
+ok 59 - R5-02: rejects duplicate Source and Evidence IDs including valid+invalid pairs
+  ---
+  duration_ms: 0.646888
+  type: 'test'
+  ...
+# Subtest: R5-03 & R5-05: rejects invalid entries with entity type, index, and reasons; keeps stale transition
+ok 60 - R5-03 & R5-05: rejects invalid entries with entity type, index, and reasons; keeps stale transition
+  ---
+  duration_ms: 0.919911
+  type: 'test'
+  ...
+# Subtest: keeps valid faq entries
+ok 61 - keeps valid faq entries
+  ---
+  duration_ms: 1.424522
+  type: 'test'
+  ...
+# Subtest: removes non-object and malformed entries
+ok 62 - removes non-object and malformed entries
+  ---
+  duration_ms: 0.299686
+  type: 'test'
+  ...
+# Subtest: removes entries with empty q or a
+ok 63 - removes entries with empty q or a
+  ---
+  duration_ms: 0.35938
+  type: 'test'
+  ...
+# Subtest: removes non-question q
+ok 64 - removes non-question q
+  ---
+  duration_ms: 1.444298
+  type: 'test'
+  ...
+# Subtest: does not mutate input array
+ok 65 - does not mutate input array
+  ---
+  duration_ms: 0.411143
+  type: 'test'
+  ...
+# Subtest: handles empty, missing and non-array input
+ok 66 - handles empty, missing and non-array input
+  ---
+  duration_ms: 0.342348
+  type: 'test'
+  ...
+# Subtest: two bare strings leave zero valid faq — quarantine condition
+ok 67 - two bare strings leave zero valid faq — quarantine condition
+  ---
+  duration_ms: 0.127551
+  type: 'test'
+  ...
+# Subtest: Pipeline: keeps prior publishedVersionId without Human Review and publishes only with ordered human_review APPROVE
+ok 68 - Pipeline: keeps prior publishedVersionId without Human Review and publishes only with ordered human_review APPROVE
+  ---
+  duration_ms: 6.535574
+  type: 'test'
+  ...
+# Subtest: R10-01: enforces strict numeric timestamp chronology and valid calendar dates
+ok 69 - R10-01: enforces strict numeric timestamp chronology and valid calendar dates
+  ---
+  duration_ms: 1.147185
+  type: 'test'
+  ...
+# Subtest: R10-02: validates humanReviews strictly and enforces Human Review ordering after Quality Gate
+ok 70 - R10-02: validates humanReviews strictly and enforces Human Review ordering after Quality Gate
+  ---
+  duration_ms: 2.541905
+  type: 'test'
+  ...
+# Subtest: R11-03: PipelineRunResult exposes input publicationEvaluatedAt
+ok 71 - R11-03: PipelineRunResult exposes input publicationEvaluatedAt
+  ---
+  duration_ms: 0.482662
+  type: 'test'
+  ...
+# Subtest: PublicationGate: authorizes publication only when seo_review, quality_gate, and human_review APPROVE without mutating input item
+ok 72 - PublicationGate: authorizes publication only when seo_review, quality_gate, and human_review APPROVE without mutating input item
+  ---
+  duration_ms: 3.788608
+  type: 'test'
+  ...
+# Subtest: PublicationGate: blocks missing stages, synthetic human_review, future approval, tie conflict, and synthetic records
+ok 73 - PublicationGate: blocks missing stages, synthetic human_review, future approval, tie conflict, and synthetic records
+  ---
+  duration_ms: 1.390919
+  type: 'test'
+  ...
+# Subtest: R9-01..R9-03: preserves prior publishedVersionId on REVISE/REJECT and updates on APPROVE
+ok 74 - R9-01..R9-03: preserves prior publishedVersionId on REVISE/REJECT and updates on APPROVE
+  ---
+  duration_ms: 4.335093
+  type: 'test'
+  ...
+# Subtest: R9-02..R9-03: enforces strict approval order and ignores earlier APPROVE after later REJECT
+ok 75 - R9-02..R9-03: enforces strict approval order and ignores earlier APPROVE after later REJECT
+  ---
+  duration_ms: 0.645463
+  type: 'test'
+  ...
+# Subtest: runEndToEndPublish passes BuildReleaseInput and (targetDir, snapshot) in contract order
+ok 76 - runEndToEndPublish passes BuildReleaseInput and (targetDir, snapshot) in contract order
+  ---
+  duration_ms: 1.741047
+  type: 'test'
+  ...
+# Subtest: runEndToEndPublish works with real exportCatalogRelease and verifyExportedRelease
+ok 77 - runEndToEndPublish works with real exportCatalogRelease and verifyExportedRelease
+  ---
+  duration_ms: 11.052884
+  type: 'test'
+  ...
+# Subtest: runEndToEndPublish stops before site build if export fails
+ok 78 - runEndToEndPublish stops before site build if export fails
+  ---
+  duration_ms: 0.48222
+  type: 'test'
+  ...
+# Subtest: parsePublishCliArgs parses all required flags and rejects missing ones
+ok 79 - parsePublishCliArgs parses all required flags and rejects missing ones
+  ---
+  duration_ms: 0.590337
+  type: 'test'
+  ...
+# Subtest: R8-01, R8-02 & R8-04: approves without Human Review at exact evaluatedAt, ignores future reviews, keeps humanApproved=false and readyForPublication=false
+ok 80 - R8-01, R8-02 & R8-04: approves without Human Review at exact evaluatedAt, ignores future reviews, keeps humanApproved=false and readyForPublication=false
+  ---
+  duration_ms: 3.585799
+  type: 'test'
+  ...
+# Subtest: R8-03: SEO review states, synthetic exclusion, wrong version, and invalid human_review role
+ok 81 - R8-03: SEO review states, synthetic exclusion, wrong version, and invalid human_review role
+  ---
+  duration_ms: 1.278907
+  type: 'test'
+  ...
+# Subtest: R8-03: rejects duplicate/malformed entries, blocks empty/unsupported/unknown sections, synthetic records, and keeps inputs immutable
+ok 82 - R8-03: rejects duplicate/malformed entries, blocks empty/unsupported/unknown sections, synthetic records, and keeps inputs immutable
+  ---
+  duration_ms: 2.530534
+  type: 'test'
+  ...
+# Subtest: R8-05: rejects input.reviewId colliding with any incoming Review regardless of stage or synthetic flag
+ok 83 - R8-05: rejects input.reviewId colliding with any incoming Review regardless of stage or synthetic flag
+  ---
+  duration_ms: 0.402918
+  type: 'test'
+  ...
+# Subtest: R8-05: blocks when two valid non-synthetic seo_review records conflict at the same latest createdAt
+ok 84 - R8-05: blocks when two valid non-synthetic seo_review records conflict at the same latest createdAt
+  ---
+  duration_ms: 0.387272
+  type: 'test'
+  ...
+# Subtest: R14-B01: 13 fixed nodes yield 78 pairs (11 ancestor/descendant, 67 disjoint)
+ok 85 - R14-B01: 13 fixed nodes yield 78 pairs (11 ancestor/descendant, 67 disjoint)
+  ---
+  duration_ms: 3.141878
+  type: 'test'
+  ...
+# Subtest: R14-B01: stagingRoot inside sourceProjectRoot fails disjoint requirement
+ok 86 - R14-B01: stagingRoot inside sourceProjectRoot fails disjoint requirement
+  ---
+  duration_ms: 0.583526
+  type: 'test'
+  ...
+# Subtest: R14-B01: Windows reserved segment yields fail_closed
+ok 87 - R14-B01: Windows reserved segment yields fail_closed
+  ---
+  duration_ms: 0.565583
+  type: 'test'
+  ...
+# Subtest: R14-B02: valid family passes all 9 checks
+ok 88 - R14-B02: valid family passes all 9 checks
+  ---
+  duration_ms: 2.409418
+  type: 'test'
+  ...
+# Subtest: R14-B02: rejects case-insensitive duplicate, file-as-ancestor, symlink and .next overlap
+ok 89 - R14-B02: rejects case-insensitive duplicate, file-as-ancestor, symlink and .next overlap
+  ---
+  duration_ms: 0.569271
+  type: 'test'
+  ...
+# Subtest: R14-B03: rejects advisory lock and accepts verified readonly snapshot
+ok 90 - R14-B03: rejects advisory lock and accepts verified readonly snapshot
+  ---
+  duration_ms: 0.896182
+  type: 'test'
+  ...
+# Subtest: R14-B04/B05: enforces FAIL_CLOSED on elevated Windows privileges, POSIX caps and unknowns
+ok 91 - R14-B04/B05: enforces FAIL_CLOSED on elevated Windows privileges, POSIX caps and unknowns
+  ---
+  duration_ms: 0.376407
+  type: 'test'
+  ...
+# Subtest: Exports Stage 12/13 intact
+ok 92 - Exports Stage 12/13 intact
+  ---
+  duration_ms: 0.917373
+  type: 'test'
+  ...
+# Subtest: B06-T01: real token passes WeakMap check
+ok 93 - B06-T01: real token passes WeakMap check
+  ---
+  duration_ms: 4.384172
+  type: 'test'
+  ...
+# Subtest: B06-T02..T03: spread and deserialized tokens rejected
+ok 94 - B06-T02..T03: spread and deserialized tokens rejected
+  ---
+  duration_ms: 1.475999
+  type: 'test'
+  ...
+# Subtest: B06-T04..T05: frozen token fields and integrity recheck
+ok 95 - B06-T04..T05: frozen token fields and integrity recheck
+  ---
+  duration_ms: 1.284578
+  type: 'test'
+  ...
+# Subtest: B06-T06..T07: basename, dot segments and control chars rejected
+ok 96 - B06-T06..T07: basename, dot segments and control chars rejected
+  ---
+  duration_ms: 1.427992
+  type: 'test'
+  ...
+# Subtest: B06-T08..T12: arity and fail-closed platform boundary
+ok 97 - B06-T08..T12: arity and fail-closed platform boundary
+  ---
+  duration_ms: 1.895606
+  type: 'test'
+  ...
+# Subtest: B06-T13: existing build-input.json preserved untouched
+ok 98 - B06-T13: existing build-input.json preserved untouched
+  ---
+  duration_ms: 1.203284
+  type: 'test'
+  ...
+# Subtest: B06-T14..T15: EEXIST/partial-write/close guards present, no temp files or payload leak
+ok 99 - B06-T14..T15: EEXIST/partial-write/close guards present, no temp files or payload leak
+  ---
+  duration_ms: 1.098948
+  type: 'test'
+  ...
+# Subtest: B07-T01..T09: grammar intersection and C0/DEL
+ok 100 - B07-T01..T09: grammar intersection and C0/DEL
+  ---
+  duration_ms: 0.641712
+  type: 'test'
+  ...
+# Subtest: B07-T10: full COM1-COM9, LPT1-LPT9, CON, PRN, AUX, NUL and dot segments
+ok 101 - B07-T10: full COM1-COM9, LPT1-LPT9, CON, PRN, AUX, NUL and dot segments
+  ---
+  duration_ms: 0.869517
+  type: 'test'
+  ...
+# Subtest: R14-B12: UTF-8 byte order and locales
+ok 102 - R14-B12: UTF-8 byte order and locales
+  ---
+  duration_ms: 1.46266
+  type: 'test'
+  ...
+# Subtest: R14-B13: HTML robots, canonical, lang and brokenInternalLinks
+ok 103 - R14-B13: HTML robots, canonical, lang and brokenInternalLinks
+  ---
+  duration_ms: 1.28894
+  type: 'test'
+  ...
+# Subtest: R14-B15: exclusive write on POSIX or fail-closed without O_NOFOLLOW
+ok 104 - R14-B15: exclusive write on POSIX or fail-closed without O_NOFOLLOW
+  ---
+  duration_ms: 2.179278
+  type: 'test'
+  ...
+# Subtest: ReleaseBuilder: builds validated CatalogReleaseSnapshot from approved pipeline results
+ok 105 - ReleaseBuilder: builds validated CatalogReleaseSnapshot from approved pipeline results
+  ---
+  duration_ms: 9.824279
+  type: 'test'
+  ...
+# Subtest: ReleaseBuilder: rejects unapproved entries, duplicate slugs, and synthetic records
+ok 106 - ReleaseBuilder: rejects unapproved entries, duplicate slugs, and synthetic records
+  ---
+  duration_ms: 4.551784
+  type: 'test'
+  ...
+# Subtest: R11-01: rejects forged flags, missing/wrong reviews, later REJECT, and equal-timestamp tie conflicts
+ok 107 - R11-01: rejects forged flags, missing/wrong reviews, later REJECT, and equal-timestamp tie conflicts
+  ---
+  duration_ms: 8.330625
+  type: 'test'
+  ...
+# Subtest: R11-02: rejects malformed structures with entry index, field name, and reason without mutating inputs
+ok 108 - R11-02: rejects malformed structures with entry index, field name, and reason without mutating inputs
+  ---
+  duration_ms: 4.127753
+  type: 'test'
+  ...
+# Subtest: R11-03: rejects late APPROVE created after publicationEvaluatedAt even when builtAt is later
+ok 109 - R11-03: rejects late APPROVE created after publicationEvaluatedAt even when builtAt is later
+  ---
+  duration_ms: 1.668015
+  type: 'test'
+  ...
+# Subtest: R11-05: rejects release entry when publicationEvaluatedAt is later than builtAt
+ok 110 - R11-05: rejects release entry when publicationEvaluatedAt is later than builtAt
+  ---
+  duration_ms: 0.613712
+  type: 'test'
+  ...
+# Subtest: ReleaseExporter: exports exclusively, verifies SHA-256 and manifest rules, and preserves existing files
+ok 111 - ReleaseExporter: exports exclusively, verifies SHA-256 and manifest rules, and preserves existing files
+  ---
+  duration_ms: 12.825032
+  type: 'test'
+  ...
+# Subtest: R12-05: real FS faults on second linkSync, temp unlinks, rollback failure, and EEXIST race
+ok 112 - R12-05: real FS faults on second linkSync, temp unlinks, rollback failure, and EEXIST race
+  ---
+  duration_ms: 17.401138
+  type: 'test'
+  ...
+# Subtest: R12-06: verifies directory state on rollback EIO, stageTempFile double EIO, and EEXIST cleanup
+ok 113 - R12-06: verifies directory state on rollback EIO, stageTempFile double EIO, and EEXIST cleanup
+  ---
+  duration_ms: 7.440166
+  type: 'test'
+  ...
+# Subtest: R12-07: does not delete pre-existing foreign temp file when openSync(wx) fails with EEXIST
+ok 114 - R12-07: does not delete pre-existing foreign temp file when openSync(wx) fails with EEXIST
+  ---
+  duration_ms: 1.782164
+  type: 'test'
+  ...
+# Subtest: normalizeReleaseToDataset supports direct and nested dataset snapshots
+ok 115 - normalizeReleaseToDataset supports direct and nested dataset snapshots
+  ---
+  duration_ms: 1.166608
+  type: 'test'
+  ...
+# Subtest: buildStaticSiteFromExportDir verifies export directory before building site
+not ok 116 - buildStaticSiteFromExportDir verifies export directory before building site
+  ---
+  duration_ms: 6.987537
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/release-to-site.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'ru',
+    -   'en'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ru'
+    1: 'en'
+  actual:
+    0: 'ru'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/release-to-site.test.mjs:63:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R7-01..R7-04: boundary reviewAfter === date(reviewedAt) and non-volatile claims pass while publishable=false
+ok 117 - R7-01..R7-04: boundary reviewAfter === date(reviewedAt) and non-volatile claims pass while publishable=false
+  ---
+  duration_ms: 2.953844
+  type: 'test'
+  ...
+# Subtest: R7-04 & R7-05: expired volatile claim and synthetic supported claim do not cover sections
+ok 118 - R7-04 & R7-05: expired volatile claim and synthetic supported claim do not cover sections
+  ---
+  duration_ms: 0.927818
+  type: 'test'
+  ...
+# Subtest: R7-06 & R7-02: validates independent validEvidenceIds (support + contradicting), Claim consistency, and synthetic card REJECT
+ok 119 - R7-06 & R7-02: validates independent validEvidenceIds (support + contradicting), Claim consistency, and synthetic card REJECT
+  ---
+  duration_ms: 1.000242
+  type: 'test'
+  ...
+# Subtest: R7-08 (R7-02): enforces all Claim reference integrity and malformed element checks
+not ok 120 - R7-08 (R7-02): enforces all Claim reference integrity and malformed element checks
+  ---
+  duration_ms: 2.776505
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/seo-reviewer.test.mjs:166:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'capability',
+        'limit',
+        'pricing',
+    -   'alternative'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'capability'
+    1: 'limit'
+    2: 'pricing'
+    3: 'alternative'
+  actual:
+    0: 'capability'
+    1: 'limit'
+    2: 'pricing'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/seo-reviewer.test.mjs:244:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R7-08: does not mutate deeply frozen item, cardVersion, or claims
+ok 121 - R7-08: does not mutate deeply frozen item, cardVersion, or claims
+  ---
+  duration_ms: 0.348194
+  type: 'test'
+  ...
+# Subtest: posix-adapter: rejects win32 fail-closed even when binding looks complete
+ok 122 - posix-adapter: rejects win32 fail-closed even when binding looks complete
+  ---
+  duration_ms: 1.205165
+  type: 'test'
+  ...
+# Subtest: posix-adapter: rejects missing O_NOFOLLOW or missing descriptor method
+ok 123 - posix-adapter: rejects missing O_NOFOLLOW or missing descriptor method
+  ---
+  duration_ms: 0.217121
+  type: 'test'
+  ...
+# Subtest: posix-adapter: returns frozen ops object on linux when all capabilities are confirmed
+ok 124 - posix-adapter: returns frozen ops object on linux when all capabilities are confirmed
+  ---
+  duration_ms: 0.246358
+  type: 'test'
+  ...
+# Subtest: posix-loader: fails closed on win32 without calling requireFn
+ok 125 - posix-loader: fails closed on win32 without calling requireFn
+  ---
+  duration_ms: 1.125419
+  type: 'test'
+  ...
+# Subtest: posix-loader: binds validated addon on linux and rejects incomplete addon
+ok 126 - posix-loader: binds validated addon on linux and rejects incomplete addon
+  ---
+  duration_ms: 0.316251
+  type: 'test'
+  ...
+# Subtest: stage14-site-generator: empty catalog produces empty output
+ok 127 - stage14-site-generator: empty catalog produces empty output
+  ---
+  duration_ms: 1.517965
+  type: 'test'
+  ...
+# Subtest: stage14-site-generator: deterministic locales, slug filter, sitemap and manifest
+not ok 128 - stage14-site-generator: deterministic locales, slug filter, sitemap and manifest
+  ---
+  duration_ms: 4.067529
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:18:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: stage14-site-generator: rejects non-https origin
+not ok 129 - stage14-site-generator: rejects non-https origin
+  ---
+  duration_ms: 0.309199
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception (TypeError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:27:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: stage14-site-generator: adaptDatasetToSiteItems filters unpublished, synthetic and bad slugs
+not ok 130 - stage14-site-generator: adaptDatasetToSiteItems filters unpublished, synthetic and bad slugs
+  ---
+  duration_ms: 1.430611
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+          id: 'it-1',
+          locales: [
+            'uk'
+    ...
+        },
+    +   {
+    +     id: 'it-2',
+    +     locales: [
+    +       'ru'
+    +     ],
+    +     name: 'Demo',
+    +     slug: 'demo-tool',
+    +     summariesByLocale: {
+    +       ru: ''
+    +     }
+    +   },
+    +   {
+    +     id: 'it-4',
+    +     locales: [
+    +       'ru'
+    +     ],
+    +     name: 'Bad',
+    +     slug: 'Bad_Slug',
+    +     summariesByLocale: {
+    +       ru: ''
+    +     }
+    +   }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: 'it-1'
+      slug: 'real-tool'
+      name: 'Real Tool'
+      locales:
+        0: 'uk'
+      summariesByLocale:
+        uk: 'ok'
+  actual:
+    0:
+      id: 'it-1'
+      slug: 'real-tool'
+      name: 'Real Tool'
+      locales:
+        0: 'uk'
+      summariesByLocale:
+        uk: 'ok'
+    1:
+      id: 'it-2'
+      slug: 'demo-tool'
+      name: 'Demo'
+      locales:
+        0: 'ru'
+      summariesByLocale:
+        ru: ''
+    2:
+      id: 'it-4'
+      slug: 'Bad_Slug'
+      name: 'Bad'
+      locales:
+        0: 'ru'
+      summariesByLocale:
+        ru: ''
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:42:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: stage14-site-generator: renders escaped item title and localized summary in memory
+not ok 131 - stage14-site-generator: renders escaped item title and localized summary in memory
+  ---
+  duration_ms: 4.955701
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(page.html.includes("<p>Summary &quot;quoted&quot; &amp; &lt;b&gt;bold&lt;/b&gt;</p>"))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:54:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: stage14-site-generator: buildInMemoryArtifactBundle returns validated UTF-8 sorted Map
+not ok 132 - stage14-site-generator: buildInMemoryArtifactBundle returns validated UTF-8 sorted Map
+  ---
+  duration_ms: 1.528428
+  type: 'test'
+  location: '/home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'uk/index.html',
+    +   'uk/items/real-tool/index.html',
+        'manifest.json',
+        'sitemap.xml',
+    -   'uk/index.html',
+    -   'uk/items/real-tool/index.html'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'manifest.json'
+    1: 'sitemap.xml'
+    2: 'uk/index.html'
+    3: 'uk/items/real-tool/index.html'
+  actual:
+    0: 'uk/index.html'
+    1: 'uk/items/real-tool/index.html'
+    2: 'manifest.json'
+    3: 'sitemap.xml'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/creator-directory/MegaCatalog-v2/tests/stage14-site-generator.test.mjs:65:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..132
+# tests 132
+# suites 0
+# pass 124
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3363.935503

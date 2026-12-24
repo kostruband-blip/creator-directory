@@ -9,9 +9,11 @@ def _clean_item_slug(slug: str, item_name: str) -> str:
 
 
 import argparse
+import ipaddress
 import json
 import os
 import re
+import socket
 import sys
 import urllib.error
 import urllib.request
@@ -26,6 +28,79 @@ from research.research_engine import build_dossier, export_store_bundle, write_d
 MAX_BYTES = 1_500_000
 TIMEOUT = 20
 USER_AGENT = "MegaCatalog-v2-ResearchCollector/1.0"
+
+# --- Evidence Recovery Fix #4 (P0): защита загрузчика от SSRF / redirect ---
+# Запрет на обращение к localhost, private/link-local/multicast/reserved IP
+# и переход на чужой домен. Проверка домена после каждого redirect.
+MAX_REDIRECTS = 5
+
+
+def _is_forbidden_ip(ip_str: str) -> bool:
+    """IP считать запрещённым, если не глобально бродируемый
+    (localhost, private, link-local, multicast, reserved, unspecified)
+    или не распарсился. Мультикаст запрещён явно (is_global для мультикста
+    может быть True, но он не допустим для загрузчика)."""
+    try:
+        ip = ipaddress.ip_address(ip_str)
+    except ValueError:
+        return True
+    return (not ip.is_global) or ip.is_multicast
+
+
+def _check_hostname_ips(hostname: str) -> bool:
+    """Все IP хоста должны быть допустимы (SSRF). DNS-неразрешение — отказ."""
+    if not hostname:
+        return False
+    try:
+        infos = socket.getaddrinfo(hostname, None)
+    except (socket.gaierror, OSError):
+        return False
+    for info in infos:
+        ip = info[4][0]
+        if _is_forbidden_ip(ip):
+            return False
+    return True
+
+
+def _is_url_safe(url: str, allowed_host: str | None = None) -> bool:
+    """Проверка безопасности URL: HTTP/HTTPS, наличие host, доменная граница
+    (не подстрока), запрет localhost, проверка IP (SSRF), IPv4/IPv6."""
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return False
+    host_no_www = host.removeprefix("www.")
+    if (host_no_www == "localhost"
+            or host_no_www.endswith(".localhost")
+            or host_no_www.endswith(".localdomain")
+            or host_no_www.endswith(".local")):
+        return False
+    if allowed_host:
+        ah = allowed_host.lower().removeprefix("www.")
+        if host_no_www != ah and not host_no_www.endswith("." + ah):
+            return False
+    return _check_hostname_ips(host)
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Проверяет каждую перенаправленную строку: домен не должен выходить за
+    границу allowed_host, IP должен быть допустим, лимит количества redirect."""
+
+    def __init__(self, allowed_host: str, max_redirects: int = MAX_REDIRECTS):
+        super().__init__()
+        self._allowed_host = allowed_host
+        self._max = max_redirects
+        self._count = 0
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self._count += 1
+        if self._count > self._max:
+            raise urllib.error.HTTPError(newurl, code, "too many redirects", headers, fp)
+        if not _is_url_safe(newurl, self._allowed_host):
+            raise urllib.error.HTTPError(newurl, code, "redirect to forbidden URL", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 class TextExtractor(HTMLParser):
@@ -61,8 +136,13 @@ def _fetch_page_direct(url):
     parsed = urlparse(url)
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         raise ValueError("Only absolute HTTP(S) URLs are allowed: " + url)
+    # Fix #4 (P0): проверка безопасности исходного URL (SSRF, домен, IP).
+    allowed_host = parsed.hostname
+    if not _is_url_safe(url, allowed_host):
+        raise ValueError("URL rejected by safety check: " + url)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+    opener = urllib.request.build_opener(_SafeRedirectHandler(allowed_host))
+    with opener.open(request, timeout=TIMEOUT) as response:
         final_url = response.geturl()
         content_type = response.headers.get_content_type()
         if content_type not in {"text/html", "application/xhtml+xml", "text/plain"}:
@@ -90,12 +170,19 @@ def _fetch_page_direct(url):
 
 
 def _jina_fallback_raw(target_url: str) -> str:
+    # Fix #4 (P0): прокси-загрузка НЕ наследует ограничения прямого загрузчика.
+    # Проверяем адрес target_url до обращения к прокси и лимитируем размер ответа.
+    if not _is_url_safe(target_url):
+        raise ValueError("Jina fallback target rejected by safety check: " + target_url)
     req = urllib.request.Request(
         ("https://" + "r" + "." + "jina" + "." + "ai" + "/") + target_url,
         headers={"User-Agent": "Mozilla/5.0"},
     )
     with urllib.request.urlopen(req, timeout=25) as resp:
-        raw = resp.read().decode("utf-8", errors="replace")
+        data = resp.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            raise ValueError("Jina fallback response exceeds collection limit: " + target_url)
+        raw = data.decode("utf-8", errors="replace")
     return raw
 
 def _jina_fallback(target_url: str) -> str:

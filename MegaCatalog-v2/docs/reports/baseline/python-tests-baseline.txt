@@ -1,0 +1,78 @@
+test_extra_urls_and_tg_still_collected (test_auto_links.CollectCandidateUrlsRegressionTests.test_extra_urls_and_tg_still_collected) ... ok
+test_profile_suffixes_still_collected (test_auto_links.CollectCandidateUrlsRegressionTests.test_profile_suffixes_still_collected) ... ok
+test_cap_constant_is_reasonable (test_auto_links.ExtractDiscoverableLinksTests.test_cap_constant_is_reasonable) ... ok
+test_deduplication (test_auto_links.ExtractDiscoverableLinksTests.test_deduplication) ... ok
+test_empty_or_bad_html (test_auto_links.ExtractDiscoverableLinksTests.test_empty_or_bad_html) ... ok
+test_foreign_domains_excluded (test_auto_links.ExtractDiscoverableLinksTests.test_foreign_domains_excluded) ... ok
+test_keyword_filter (test_auto_links.ExtractDiscoverableLinksTests.test_keyword_filter) ... ok
+test_max_links_cap (test_auto_links.ExtractDiscoverableLinksTests.test_max_links_cap) ... ok
+test_only_http_https (test_auto_links.ExtractDiscoverableLinksTests.test_only_http_https) ... ok
+test_relative_links_resolved (test_auto_links.ExtractDiscoverableLinksTests.test_relative_links_resolved) ... ok
+test_mapping_keeps_evidence_class (test_category_synonyms.EvidenceStatusNotChangedTests.test_mapping_keeps_evidence_class) ... ok
+test_normalized_category_still_in_allowed_set (test_category_synonyms.EvidenceStatusNotChangedTests.test_normalized_category_still_in_allowed_set) ... ok
+test_allowed_categories_unchanged (test_category_synonyms.NormalizeCategoryTests.test_allowed_categories_unchanged) ... ok
+test_allowed_category_not_logged (test_category_synonyms.NormalizeCategoryTests.test_allowed_category_not_logged) ... ok
+test_feature_synonyms_map_to_capability (test_category_synonyms.NormalizeCategoryTests.test_feature_synonyms_map_to_capability) ... ok
+test_mapping_logged_with_original_and_final (test_category_synonyms.NormalizeCategoryTests.test_mapping_logged_with_original_and_final) ... ok
+test_normalized_categories_are_allowed (test_category_synonyms.NormalizeCategoryTests.test_normalized_categories_are_allowed) ... ok
+test_subscription_synonyms_map_to_pricing (test_category_synonyms.NormalizeCategoryTests.test_subscription_synonyms_map_to_pricing) ... ok
+test_unknown_categories_not_mapped (test_category_synonyms.NormalizeCategoryTests.test_unknown_categories_not_mapped) ... ok
+test_fallback_excerpt_has_empty_context (test_evidence_excerpts.BuildRawSourcesTests.test_fallback_excerpt_has_empty_context) ... ok
+test_multiple_snippets_keep_own_context (test_evidence_excerpts.BuildRawSourcesTests.test_multiple_snippets_keep_own_context) ... ok
+test_snippet_keeps_excerpt_and_anchor (test_evidence_excerpts.BuildRawSourcesTests.test_snippet_keeps_excerpt_and_anchor) ... ok
+test_context_contains_quote_and_surroundings (test_evidence_excerpts.SnippetContextTests.test_context_contains_quote_and_surroundings) ... ok
+test_margin_is_about_140_each_side (test_evidence_excerpts.SnippetContextTests.test_margin_is_about_140_each_side) ... ok
+test_returns_empty_when_quote_absent (test_evidence_excerpts.SnippetContextTests.test_returns_empty_when_quote_absent) ... ok
+test_short_page_context_clamped (test_evidence_excerpts.SnippetContextTests.test_short_page_context_clamped) ... ok
+test_adjacent_tariff_context_does_not_change_evidence_pair (test_evidence_excerpts.VerifierUsesAnchorOnlyTests.test_adjacent_tariff_context_does_not_change_evidence_pair) ... ok
+test_row_excerpt_uses_excerpt_not_context (test_evidence_excerpts.VerifierUsesAnchorOnlyTests.test_row_excerpt_uses_excerpt_not_context) ... ok
+test_comma_statement_matches_space_excerpt (test_number_normalization.AssessOneNumberTests.test_comma_statement_matches_space_excerpt) ... ok
+test_decimals_do_not_cause_false_rejection (test_number_normalization.AssessOneNumberTests.test_decimals_do_not_cause_false_rejection) ... ok
+test_mismatched_number_still_rejected (test_number_normalization.AssessOneNumberTests.test_mismatched_number_still_rejected) ... ok
+test_multiple_statement_numbers_all_must_match (test_number_normalization.AssessOneNumberTests.test_multiple_statement_numbers_all_must_match) ... ok
+test_non_entailed_verdict_not_downgraded_twice (test_number_normalization.AssessOneNumberTests.test_non_entailed_verdict_not_downgraded_twice) ... ok
+test_percent_and_simple_numbers_regression (test_number_normalization.AssessOneNumberTests.test_percent_and_simple_numbers_regression) ... ok
+test_space_statement_matches_comma_excerpt (test_number_normalization.AssessOneNumberTests.test_space_statement_matches_comma_excerpt) ... ok
+test_normalizes_numbers_in_text (test_number_normalization.NormalizeNumbersTests.test_normalizes_numbers_in_text) ... ok
+test_returns_set_of_normalized_tokens (test_number_normalization.NormalizeNumbersTests.test_returns_set_of_normalized_tokens) ... ok
+test_compound_thousands_plus_decimal (test_number_normalization.StripThousandsTests.test_compound_thousands_plus_decimal) ... ok
+test_decimals_not_distorted (test_number_normalization.StripThousandsTests.test_decimals_not_distorted) ... ok
+test_multiple_groups (test_number_normalization.StripThousandsTests.test_multiple_groups) ... ok
+test_nbsp_thousands (test_number_normalization.StripThousandsTests.test_nbsp_thousands) ... ok
+test_plain_and_negative_integers_unchanged (test_number_normalization.StripThousandsTests.test_plain_and_negative_integers_unchanged) ... ok
+test_space_and_comma_thousands_are_symmetric (test_number_normalization.StripThousandsTests.test_space_and_comma_thousands_are_symmetric) ... ok
+test_build_dossier_and_bundle_preserve_evidence_class (test_research_engine.EvidenceClassPropagationTests.test_build_dossier_and_bundle_preserve_evidence_class) ... ok
+test_build_dossier_rejects_invalid_evidence_class (test_research_engine.EvidenceClassPropagationTests.test_build_dossier_rejects_invalid_evidence_class) ... ok
+test_gemini_mapping_caveat_is_experience (test_research_engine.EvidenceClassPropagationTests.test_gemini_mapping_caveat_is_experience) ... ok
+test_r408_repeated_query_param_order_preserved (test_research_engine.ResearchEngineReworkTests.test_r408_repeated_query_param_order_preserved) ... ok
+test_r409_hostname_ipv4_ipv6_idn_ports_and_unicode (test_research_engine.ResearchEngineReworkTests.test_r409_hostname_ipv4_ipv6_idn_ports_and_unicode) ... ok
+test_r410_concurrent_multiprocess_dossier_writes (test_research_engine.ResearchEngineReworkTests.test_r410_concurrent_multiprocess_dossier_writes) ... ok
+test_r411_validation_matrix_and_conflict_export_block (test_research_engine.ResearchEngineReworkTests.test_r411_validation_matrix_and_conflict_export_block) ... ok
+test_r412_r413_r414_hostname_port_and_export_integrity (test_research_engine.ResearchEngineReworkTests.test_r412_r413_r414_hostname_port_and_export_integrity) ... ok
+test_r415_item_identity_and_unique_canonical_source_urls (test_research_engine.ResearchEngineReworkTests.test_r415_item_identity_and_unique_canonical_source_urls) ... FAIL
+test_safe_write_and_stage2_stage3_integration (test_research_engine.ResearchEngineReworkTests.test_safe_write_and_stage2_stage3_integration) ... ok
+test_source_metadata_conflict_recorded_and_blocks_export (test_research_engine.ResearchEngineReworkTests.test_source_metadata_conflict_recorded_and_blocks_export) ... ok
+test_strict_evidence_ids_types_dates_and_quota (test_research_engine.ResearchEngineReworkTests.test_strict_evidence_ids_types_dates_and_quota) ... ok
+test_url_canonicalization_rules (test_research_engine.ResearchEngineReworkTests.test_url_canonicalization_rules) ... ok
+test_missing_problem_is_insufficient (test_research_engine.UseCaseSemanticWorkflowTests.test_missing_problem_is_insufficient) ... ok
+test_strongly_grounded_workflow_is_supported (test_research_engine.UseCaseSemanticWorkflowTests.test_strongly_grounded_workflow_is_supported) ... ok
+test_ungrounded_step_yields_partial_not_supported (test_research_engine.UseCaseSemanticWorkflowTests.test_ungrounded_step_yields_partial_not_supported) ... ok
+test_prompt_contains_rows (test_verify_prompt.BuildVerifyPromptTests.test_prompt_contains_rows) ... ok
+test_prompt_covers_full_meaning (test_verify_prompt.BuildVerifyPromptTests.test_prompt_covers_full_meaning) ... ok
+test_prompt_does_not_drop_evidence_check (test_verify_prompt.BuildVerifyPromptTests.test_prompt_does_not_drop_evidence_check) ... ok
+test_prompt_keeps_inconclusive_rule (test_verify_prompt.BuildVerifyPromptTests.test_prompt_keeps_inconclusive_rule) ... ok
+test_prompt_keeps_json_output_contract (test_verify_prompt.BuildVerifyPromptTests.test_prompt_keeps_json_output_contract) ... ok
+test_prompt_states_number_match_is_not_confirmation (test_verify_prompt.BuildVerifyPromptTests.test_prompt_states_number_match_is_not_confirmation) ... ok
+
+======================================================================
+FAIL: test_r415_item_identity_and_unique_canonical_source_urls (test_research_engine.ResearchEngineReworkTests.test_r415_item_identity_and_unique_canonical_source_urls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/creator-directory/MegaCatalog-v2/tests/test_research_engine.py", line 280, in test_r415_item_identity_and_unique_canonical_source_urls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 65 tests in 0.260s
+
+FAILED (failures=1)
