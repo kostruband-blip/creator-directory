@@ -1,6 +1,6 @@
 {
-  "request_id": "2026-12-23-kids-single-01",
-  "updated_at": "2026-12-23T19:28:37Z",
+  "request_id": "2026-12-24-kids-10",
+  "updated_at": "2026-12-24T09:51:54Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "approved_count": 5,
@@ -13,10 +13,30 @@
   ],
   "last_rejected": [
     {
+      "slug": "duolingo-abc",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: pricing",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
       "slug": "pbs-kids-games",
       "stage": "collect",
-      "error": "Expecting ',' delimiter: line 1 column 13 (char 12)",
+      "error": "No source pages could be collected",
       "reasons": []
+    },
+    {
+      "slug": "storyberries",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: pricing",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
     }
   ],
   "legacy_missing_count": 0,

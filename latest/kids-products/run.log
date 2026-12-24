@@ -1,109 +1,506 @@
 CLEAN_START_OK: {"archive_wiped": 1, "stale_queue_removed": 0}
-[19:26:05] models.list key#23ea73: selected=21
-[19:26:05] models.list key#d4230f: selected=21
-[19:26:05] models.list key#1f2837: selected=21
-[19:26:07]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[19:26:14]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.7s, step=2)
-BATCH QUEUED: 1
-[19:26:16] FETCH start: https://pbskids.org
-[19:26:16] FETCH ok (0.7s, 22257 chars): https://pbskids.org
-[19:26:16] FETCH start: https://pbskids.org/about
-[19:26:18] FETCH ok (1.6s, 569 chars): https://pbskids.org/about
-[19:26:18] FETCH err (1.6s): https://pbskids.org/about -> Page too short (569 chars)
-[19:26:18] FETCH start: https://pbskids.org/about-us
-[19:26:23] FETCH ok (4.8s, 572 chars): https://pbskids.org/about-us
-[19:26:23] FETCH err (4.8s): https://pbskids.org/about-us -> Page too short (572 chars)
-[19:26:23] FETCH start: https://pbskids.org/catalog
-[19:26:25] FETCH ok (2.1s, 571 chars): https://pbskids.org/catalog
-[19:26:25] FETCH err (2.1s): https://pbskids.org/catalog -> Page too short (571 chars)
-[19:26:25] FETCH start: https://pbskids.org/collections
-[19:26:27] FETCH ok (1.8s, 575 chars): https://pbskids.org/collections
-[19:26:27] FETCH err (1.8s): https://pbskids.org/collections -> Page too short (575 chars)
-[19:26:27] FETCH start: https://pbskids.org/categories
-[19:26:29] FETCH ok (2.1s, 574 chars): https://pbskids.org/categories
-[19:26:29] FETCH err (2.1s): https://pbskids.org/categories -> Page too short (574 chars)
-[19:26:29] FETCH start: https://pbskids.org/delivery
-[19:26:31] FETCH ok (2.1s, 572 chars): https://pbskids.org/delivery
-[19:26:31] FETCH err (2.1s): https://pbskids.org/delivery -> Page too short (572 chars)
-[19:26:31] FETCH start: https://pbskids.org/payment
-[19:26:35] FETCH ok (3.9s, 571 chars): https://pbskids.org/payment
-[19:26:35] FETCH err (3.9s): https://pbskids.org/payment -> Page too short (571 chars)
-[19:26:35] FETCH start: https://pbskids.org/return
-[19:26:36] FETCH ok (1.6s, 570 chars): https://pbskids.org/return
-[19:26:36] FETCH err (1.6s): https://pbskids.org/return -> Page too short (570 chars)
-[19:26:36] FETCH start: https://pbskids.org/promo
-[19:26:38] FETCH ok (1.7s, 569 chars): https://pbskids.org/promo
-[19:26:38] FETCH err (1.7s): https://pbskids.org/promo -> Page too short (569 chars)
-[19:26:38] FETCH start: https://pbskids.org/goods
-[19:26:40] FETCH ok (1.7s, 569 chars): https://pbskids.org/goods
-[19:26:40] FETCH err (1.7s): https://pbskids.org/goods -> Page too short (569 chars)
-[19:26:40] FETCH start: https://pbskids.org/faq
-[19:26:42] FETCH ok (2.7s, 567 chars): https://pbskids.org/faq
-[19:26:42] FETCH err (2.7s): https://pbskids.org/faq -> Page too short (567 chars)
-[19:26:42] FETCH start: https://pbskids.org/pricing
-[19:26:44] FETCH ok (1.8s, 571 chars): https://pbskids.org/pricing
-[19:26:44] FETCH err (1.8s): https://pbskids.org/pricing -> Page too short (571 chars)
+[09:44:03] models.list key#23ea73: selected=21
+[09:44:03] models.list key#d4230f: selected=21
+[09:44:03] models.list key#1f2837: selected=21
+[09:44:03]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[09:44:11]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.0s, step=2)
+BATCH QUEUED: 3
+[09:44:16] FETCH start: https://pbskids.org/apps
+[09:44:18] FETCH ok (2.0s, 582 chars): https://pbskids.org/apps
+[09:44:18] FETCH err (2.0s): https://pbskids.org/apps -> Page too short (582 chars)
+[09:44:18] FETCH start: https://pbskids.org/about
+[09:44:20] FETCH ok (2.1s, 569 chars): https://pbskids.org/about
+[09:44:20] FETCH err (2.1s): https://pbskids.org/about -> Page too short (569 chars)
+[09:44:20] FETCH start: https://pbskids.org/about-us
+[09:44:22] FETCH ok (2.0s, 572 chars): https://pbskids.org/about-us
+[09:44:22] FETCH err (2.0s): https://pbskids.org/about-us -> Page too short (572 chars)
+[09:44:22] FETCH start: https://pbskids.org/catalog
+[09:44:25] FETCH ok (3.1s, 571 chars): https://pbskids.org/catalog
+[09:44:25] FETCH err (3.1s): https://pbskids.org/catalog -> Page too short (571 chars)
+[09:44:25] FETCH start: https://pbskids.org/collections
+[09:44:27] FETCH ok (2.2s, 575 chars): https://pbskids.org/collections
+[09:44:27] FETCH err (2.2s): https://pbskids.org/collections -> Page too short (575 chars)
+[09:44:27] FETCH start: https://pbskids.org/categories
+[09:44:29] FETCH ok (2.4s, 574 chars): https://pbskids.org/categories
+[09:44:29] FETCH err (2.4s): https://pbskids.org/categories -> Page too short (574 chars)
+[09:44:29] FETCH start: https://pbskids.org/delivery
+[09:44:32] FETCH ok (2.2s, 572 chars): https://pbskids.org/delivery
+[09:44:32] FETCH err (2.2s): https://pbskids.org/delivery -> Page too short (572 chars)
+[09:44:32] FETCH start: https://pbskids.org/payment
+[09:44:34] FETCH ok (2.3s, 571 chars): https://pbskids.org/payment
+[09:44:34] FETCH err (2.3s): https://pbskids.org/payment -> Page too short (571 chars)
+[09:44:34] FETCH start: https://pbskids.org/return
+[09:44:37] FETCH ok (3.1s, 570 chars): https://pbskids.org/return
+[09:44:37] FETCH err (3.1s): https://pbskids.org/return -> Page too short (570 chars)
+[09:44:37] FETCH start: https://pbskids.org/promo
+[09:44:39] FETCH ok (2.1s, 569 chars): https://pbskids.org/promo
+[09:44:39] FETCH err (2.1s): https://pbskids.org/promo -> Page too short (569 chars)
+[09:44:39] FETCH start: https://pbskids.org/goods
+[09:44:42] FETCH ok (2.4s, 569 chars): https://pbskids.org/goods
+[09:44:42] FETCH err (2.4s): https://pbskids.org/goods -> Page too short (569 chars)
+[09:44:42] FETCH start: https://pbskids.org/faq
+[09:44:44] FETCH ok (2.3s, 567 chars): https://pbskids.org/faq
+[09:44:44] FETCH err (2.3s): https://pbskids.org/faq -> Page too short (567 chars)
+[09:44:44] FETCH start: https://pbskids.org/pricing
+[09:44:46] FETCH ok (2.1s, 571 chars): https://pbskids.org/pricing
+[09:44:46] FETCH err (2.1s): https://pbskids.org/pricing -> Page too short (571 chars)
+PROCESSING_FAILED: RuntimeError('No source pages could be collected')
+[09:44:46] FETCH start: https://www.duolingo.com/abc
+[09:44:49] FETCH ok (2.6s, 3761 chars): https://www.duolingo.com/abc
+[09:44:49] FETCH start: https://www.duolingo.com/about
+[09:44:49] FETCH ok (0.8s, 1968 chars): https://www.duolingo.com/about
+[09:44:49] FETCH start: https://www.duolingo.com/about-us
+[09:44:51] FETCH ok (1.9s, 431 chars): https://www.duolingo.com/about-us
+[09:44:51] FETCH err (1.9s): https://www.duolingo.com/about-us -> Page too short (431 chars)
+[09:44:51] FETCH start: https://www.duolingo.com/catalog
+[09:44:52] FETCH ok (0.7s, 179 chars): https://www.duolingo.com/catalog
+[09:44:52] FETCH err (0.7s): https://www.duolingo.com/catalog -> Page too short (179 chars)
+[09:44:52] FETCH start: https://www.duolingo.com/collections
+[09:44:53] FETCH ok (0.9s, 183 chars): https://www.duolingo.com/collections
+[09:44:53] FETCH err (0.9s): https://www.duolingo.com/collections -> Page too short (183 chars)
+[09:44:53] FETCH start: https://www.duolingo.com/categories
+[09:44:54] FETCH ok (0.8s, 182 chars): https://www.duolingo.com/categories
+[09:44:54] FETCH err (0.8s): https://www.duolingo.com/categories -> Page too short (182 chars)
+[09:44:54] FETCH start: https://www.duolingo.com/delivery
+[09:44:54] FETCH ok (0.7s, 180 chars): https://www.duolingo.com/delivery
+[09:44:54] FETCH err (0.7s): https://www.duolingo.com/delivery -> Page too short (180 chars)
+[09:44:54] FETCH start: https://www.duolingo.com/payment
+[09:44:55] FETCH ok (1.0s, 179 chars): https://www.duolingo.com/payment
+[09:44:55] FETCH err (1.0s): https://www.duolingo.com/payment -> Page too short (179 chars)
+[09:44:55] FETCH start: https://www.duolingo.com/return
+[09:44:56] FETCH ok (1.0s, 178 chars): https://www.duolingo.com/return
+[09:44:56] FETCH err (1.0s): https://www.duolingo.com/return -> Page too short (178 chars)
+[09:44:56] FETCH start: https://www.duolingo.com/promo
+[09:44:57] FETCH ok (0.5s, 177 chars): https://www.duolingo.com/promo
+[09:44:57] FETCH err (0.5s): https://www.duolingo.com/promo -> Page too short (177 chars)
+[09:44:57] FETCH start: https://www.duolingo.com/goods
+[09:44:58] FETCH ok (0.9s, 177 chars): https://www.duolingo.com/goods
+[09:44:58] FETCH err (0.9s): https://www.duolingo.com/goods -> Page too short (177 chars)
+[09:44:58] FETCH start: https://www.duolingo.com/faq
+[09:44:58] FETCH ok (0.6s, 175 chars): https://www.duolingo.com/faq
+[09:44:58] FETCH err (0.6s): https://www.duolingo.com/faq -> Page too short (175 chars)
+[09:44:58] FETCH start: https://www.duolingo.com/pricing
+[09:44:59] FETCH ok (0.7s, 179 chars): https://www.duolingo.com/pricing
+[09:44:59] FETCH err (0.7s): https://www.duolingo.com/pricing -> Page too short (179 chars)
 PROFILE active: kids-products
-[19:26:44] PASS start 'capability' on 1 page(s)
-[19:26:44] models.list key#23ea73: selected=21
-[19:26:44] models.list key#d4230f: selected=21
-[19:26:44] models.list key#1f2837: selected=21
-[19:26:50]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.4s, step=1)
-  PASS done 'capability': raw=3 sample_url=https://pbskids.org
-[19:26:50] PASS start 'pricing' on 1 page(s)
-[19:26:52]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
-[19:27:04]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.3s, step=1)
+[09:44:59] PASS start 'capability' on 2 page(s)
+[09:44:59] models.list key#23ea73: selected=21
+[09:44:59] models.list key#d4230f: selected=21
+[09:44:59] models.list key#1f2837: selected=21
+[09:45:01]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.8s, step=1)
+  PASS done 'capability': raw=5 sample_url=https://www.duolingo.com/abc
+[09:45:01] PASS start 'pricing' on 2 page(s)
+[09:45:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+[09:45:14]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
   PASS done 'pricing': raw=0 sample_url=None
-[19:27:04] PASS start 'limit' on 1 page(s)
-[19:27:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
-[19:27:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.3s, step=1)
-  PASS done 'limit': raw=3 sample_url=https://pbskids.org
-[19:27:17] PASS start 'audience' on 1 page(s)
-[19:27:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
-  PASS done 'audience': raw=1 sample_url=https://pbskids.org
-[19:27:20] PASS start 'caveat' on 1 page(s)
-[19:27:28]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
-  PASS done 'caveat': raw=3 sample_url=https://pbskids.org
-[19:27:28] PASS start 'alternative' on 1 page(s)
-[19:27:38]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.2s, step=1)
-PROCESSING_FAILED: JSONDecodeError("Expecting ',' delimiter: line 1 column 13 (char 12)")
-(node:415998) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+[09:45:14] PASS start 'limit' on 2 page(s)
+[09:45:21]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+  PASS done 'limit': raw=1 sample_url=https://www.duolingo.com/abc
+[09:45:21] PASS start 'audience' on 2 page(s)
+[09:45:29]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[09:45:36]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.6s, step=2)
+  PASS done 'audience': raw=5 sample_url=https://www.duolingo.com/abc
+[09:45:36] PASS start 'caveat' on 2 page(s)
+[09:45:43]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[09:45:50]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (1.8s, step=2)
+  PASS done 'caveat': raw=3 sample_url=https://www.duolingo.com/abc
+[09:45:50] PASS start 'alternative' on 2 page(s)
+[09:45:57]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[09:46:18]   OK  #2 key#23ea73 | gemini-3-flash-preview (15.8s, step=2)
+  PASS done 'alternative': raw=13 sample_url=https://www.duolingo.com/about
+{
+  "candidate_id": "8e8bbc824fadbf3ffc1d",
+  "item_id": "duolingo-abc",
+  "item_name": "Duolingo ABC",
+  "fetched_at": "2026-12-24T09:46:18Z",
+  "fetch_results": [
+    {
+      "url": "https://www.duolingo.com/abc",
+      "text_length": 3761,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about",
+      "text_length": 1968,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about-us",
+      "status": "failed",
+      "error": "Page too short (431 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/catalog",
+      "status": "failed",
+      "error": "Page too short (179 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/collections",
+      "status": "failed",
+      "error": "Page too short (183 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/categories",
+      "status": "failed",
+      "error": "Page too short (182 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/delivery",
+      "status": "failed",
+      "error": "Page too short (180 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/payment",
+      "status": "failed",
+      "error": "Page too short (179 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/return",
+      "status": "failed",
+      "error": "Page too short (178 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/promo",
+      "status": "failed",
+      "error": "Page too short (177 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/goods",
+      "status": "failed",
+      "error": "Page too short (177 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/faq",
+      "status": "failed",
+      "error": "Page too short (175 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/pricing",
+      "status": "failed",
+      "error": "Page too short (179 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3-flash-preview",
+  "gemini_usage": {
+    "promptTokenCount": 2543,
+    "candidatesTokenCount": 1162,
+    "totalTokenCount": 6585,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2543
+      }
+    ],
+    "thoughtsTokenCount": 2880,
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 27,
+  "claims_accepted_after_exact_quote_check": 22,
+  "claims_linked_to_evidence": 22,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 27,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 5
+  },
+  "evidence_count": 22,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/duolingo-abc/gemini-runs/20261224-094618-911706"
+}
+[09:46:18] FETCH start: https://www.storyberries.com
+[09:46:19] FETCH ok (0.7s, 12000 chars): https://www.storyberries.com
+[09:46:19] FETCH start: https://www.storyberries.com/about
+[09:46:24] FETCH ok (5.2s, 50340 chars): https://www.storyberries.com/about
+[09:46:24] FETCH start: https://www.storyberries.com/about-us
+[09:46:29] FETCH ok (4.4s, 50391 chars): https://www.storyberries.com/about-us
+[09:46:29] FETCH start: https://www.storyberries.com/catalog
+[09:46:35] FETCH ok (5.9s, 50374 chars): https://www.storyberries.com/catalog
+[09:46:35] FETCH start: https://www.storyberries.com/collections
+[09:46:40] FETCH ok (5.5s, 50442 chars): https://www.storyberries.com/collections
+[09:46:40] FETCH start: https://www.storyberries.com/categories
+[09:46:44] FETCH ok (4.3s, 50425 chars): https://www.storyberries.com/categories
+[09:46:44] FETCH start: https://www.storyberries.com/delivery
+[09:46:50] FETCH ok (5.1s, 50391 chars): https://www.storyberries.com/delivery
+[09:46:50] FETCH start: https://www.storyberries.com/payment
+[09:46:57] FETCH ok (7.3s, 50374 chars): https://www.storyberries.com/payment
+[09:46:57] FETCH start: https://www.storyberries.com/return
+[09:47:04] FETCH ok (6.7s, 50357 chars): https://www.storyberries.com/return
+[09:47:04] FETCH start: https://www.storyberries.com/promo
+[09:47:10] FETCH ok (6.3s, 50340 chars): https://www.storyberries.com/promo
+[09:47:10] FETCH start: https://www.storyberries.com/goods
+[09:47:15] FETCH ok (5.3s, 50340 chars): https://www.storyberries.com/goods
+[09:47:15] FETCH start: https://www.storyberries.com/faq
+[09:47:20] FETCH ok (4.4s, 50306 chars): https://www.storyberries.com/faq
+[09:47:20] FETCH start: https://www.storyberries.com/pricing
+[09:47:25] FETCH ok (5.3s, 50374 chars): https://www.storyberries.com/pricing
+PROFILE active: kids-products
+[09:47:25] PASS start 'capability' on 12 page(s)
+[09:47:25] models.list key#23ea73: selected=21
+[09:47:25] models.list key#d4230f: selected=21
+[09:47:25] models.list key#1f2837: selected=21
+[09:47:27]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
+  PASS done 'capability': raw=6 sample_url=https://www.storyberries.com
+[09:47:27] PASS start 'pricing' on 13 page(s)
+[09:47:32]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 429 (scope=model, cd=27s)
+[09:47:40]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.0s, step=2)
+[09:47:47]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 429 (scope=model, cd=12s)
+[09:47:55]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (1.6s, step=2)
+  PASS done 'pricing': raw=1 sample_url=https://www.storyberries.com
+[09:47:55] PASS start 'limit' on 13 page(s)
+[09:48:00]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 429 (scope=model, cd=59s)
+[09:48:46]   OK  #2 key#23ea73 | gemini-3-flash-preview (38.6s, step=2)
+  PASS done 'limit': raw=14 sample_url=https://www.storyberries.com
+[09:48:46] PASS start 'audience' on 12 page(s)
+[09:48:46]   ERR #1 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=13s)
+[09:49:31]   OK  #2 key#d4230f | gemini-3-flash-preview (38.2s, step=2)
+  PASS done 'audience': raw=12 sample_url=https://www.storyberries.com
+[09:49:31] PASS start 'caveat' on 12 page(s)
+[09:49:31]   ERR #1 key#d4230f | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=28s)
+[09:49:39]   ERR #2 key#1f2837 | gemini-3-flash-preview -> HTTP 503 (scope=model, cd=60s)
+[09:49:49]   OK  #3 key#23ea73 | gemini-3.1-flash-lite (4.2s, step=3)
+  PASS done 'caveat': raw=6 sample_url=https://www.storyberries.com/about
+[09:49:49] PASS start 'alternative' on 12 page(s)
+[09:49:52]   ERR #1 key#23ea73 | gemini-3.1-flash-lite -> HTTP 429 (scope=model, cd=7s)
+[09:50:07]   OK  #2 key#d4230f | gemini-3.1-flash-lite (7.4s, step=2)
+  PASS done 'alternative': raw=10 sample_url=https://www.storyberries.com
+{
+  "candidate_id": "5d6406b38c44fde5101f",
+  "item_id": "storyberries",
+  "item_name": "Storyberries",
+  "fetched_at": "2026-12-24T09:50:08Z",
+  "fetch_results": [
+    {
+      "url": "https://www.storyberries.com",
+      "text_length": 13814,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/about",
+      "text_length": 50340,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/about-us",
+      "text_length": 50391,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/catalog",
+      "text_length": 50374,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/collections",
+      "text_length": 50442,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/categories",
+      "text_length": 50425,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/delivery",
+      "text_length": 50391,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/payment",
+      "text_length": 50374,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/return",
+      "text_length": 50357,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/promo",
+      "text_length": 50340,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/goods",
+      "text_length": 50340,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/faq",
+      "text_length": 50306,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storyberries.com/pricing",
+      "text_length": 50374,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.1-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 174333,
+    "candidatesTokenCount": 1196,
+    "totalTokenCount": 175529,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 174333
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 49,
+  "claims_accepted_after_exact_quote_check": 29,
+  "claims_linked_to_evidence": 29,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 48,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 19
+  },
+  "evidence_count": 40,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/storyberries/gemini-runs/20261224-095008-455167"
+}
+[09:50:08] FETCH start: https://www.duolingo.com/abc
+[09:50:09] FETCH ok (0.5s, 3807 chars): https://www.duolingo.com/abc
+[09:50:09] FETCH start: https://www.duolingo.com/about
+[09:50:09] FETCH ok (0.6s, 1968 chars): https://www.duolingo.com/about
+[09:50:09] FETCH start: https://www.duolingo.com/tutorials
+[09:50:10] FETCH ok (0.6s, 181 chars): https://www.duolingo.com/tutorials
+[09:50:10] FETCH err (0.6s): https://www.duolingo.com/tutorials -> Page too short (181 chars)
+[09:50:10] FETCH start: https://www.duolingo.com/guides
+[09:50:11] FETCH ok (0.9s, 178 chars): https://www.duolingo.com/guides
+[09:50:11] FETCH err (0.9s): https://www.duolingo.com/guides -> Page too short (178 chars)
+[09:50:11] FETCH start: https://www.duolingo.com/use-cases
+[09:50:11] FETCH ok (0.6s, 181 chars): https://www.duolingo.com/use-cases
+[09:50:11] FETCH err (0.6s): https://www.duolingo.com/use-cases -> Page too short (181 chars)
+[09:50:11] FETCH start: https://www.duolingo.com/examples
+[09:50:12] FETCH ok (0.6s, 180 chars): https://www.duolingo.com/examples
+[09:50:12] FETCH err (0.6s): https://www.duolingo.com/examples -> Page too short (180 chars)
+[09:50:12] models.list key#23ea73: selected=21
+[09:50:12] models.list key#d4230f: selected=21
+[09:50:12] models.list key#1f2837: selected=21
+[09:50:13]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+USE_CASES_OK duolingo-abc: status=partial supported=0 partial=1 alts=0
+[09:50:13] FETCH start: https://www.storyberries.com/
+[09:50:14] FETCH ok (0.4s, 12000 chars): https://www.storyberries.com/
+[09:50:14] FETCH start: https://www.storyberries.com/about
+[09:50:15] FETCH ok (1.3s, 50340 chars): https://www.storyberries.com/about
+[09:50:15] FETCH start: https://www.storyberries.com/about-us
+[09:50:16] FETCH ok (1.4s, 50391 chars): https://www.storyberries.com/about-us
+[09:50:16] FETCH start: https://www.storyberries.com/catalog
+[09:50:19] FETCH ok (2.1s, 50374 chars): https://www.storyberries.com/catalog
+[09:50:19] FETCH start: https://www.storyberries.com/collections
+[09:50:20] FETCH ok (1.3s, 50442 chars): https://www.storyberries.com/collections
+[09:50:20] FETCH start: https://www.storyberries.com/categories
+[09:50:21] FETCH ok (1.4s, 50425 chars): https://www.storyberries.com/categories
+[09:50:24]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.5s, step=1)
+USE_CASES_OK storyberries: status=partial supported=0 partial=1 alts=0
+(node:446558) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-[19:27:38] models.list key#23ea73: selected=21
-[19:27:38] models.list key#d4230f: selected=21
-[19:27:38] models.list key#1f2837: selected=21
-[19:27:44]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.8s, step=1)
-EDITORIAL_OK Audible Kids: model=gemini-3.5-flash-lite -> editorial.json
+[09:50:24] models.list key#23ea73: selected=21
+[09:50:24] models.list key#d4230f: selected=21
+[09:50:24] models.list key#1f2837: selected=21
+[09:50:26]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+duolingo-abc (20261224-094618-911706): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[09:50:32]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[09:50:42]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[09:50:47]   OK  #3 key#1f2837 | gemini-3.5-flash-lite (1.9s, step=3)
+duolingo-abc (20261224-094618-911706): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
+[09:50:53]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (0.8s, step=1)
+duolingo-abc (20261224-094618-911706): chunk 3 (4 claims, 4 assessed) -> semantic-assessments.json
+duolingo-abc (20261224-094618-911706): model=gemini-3.5-flash-lite counts={'entailed': 19, 'inconclusive': 3} assessed=22 -> semantic-assessments.json
+[09:50:53] models.list key#23ea73: selected=21
+[09:50:53] models.list key#d4230f: selected=21
+[09:50:53] models.list key#1f2837: selected=21
+[09:50:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+storyberries (20261224-095008-455167): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[09:51:02]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.7s, step=1)
+storyberries (20261224-095008-455167): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
+[09:51:08]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[09:51:16]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.9s, step=2)
+storyberries (20261224-095008-455167): chunk 3 (9 claims, 9 assessed) -> semantic-assessments.json
+[09:51:23]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.9s, step=1)
+storyberries (20261224-095008-455167): chunk 4 (2 claims, 2 assessed) -> semantic-assessments.json
+storyberries (20261224-095008-455167): model=gemini-3.5-flash-lite counts={'entailed': 27, 'inconclusive': 2} assessed=29 -> semantic-assessments.json
 AUTO_APPROVED | Audible Kids | supported=14 rejected=1 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Detmir     | supported=19 rejected=11 | seo=APPROVE qg=APPROVE index=true
+QUARANTINED   | Duolingo ABC | supported=19 rejected=3 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: pricing',
+  'Required section lacks current supported coverage: pricing',
+  'Latest seo_review decision is REVISE'
+]
 AUTO_APPROVED | Khan Academy Kids | supported=27 rejected=0 | seo=APPROVE qg=APPROVE index=true
+QUARANTINED   | Storyberries | supported=27 rejected=2 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: pricing',
+  'Required section lacks current supported coverage: pricing',
+  'Latest seo_review decision is REVISE'
+]
 AUTO_APPROVED | Toca Boca  | supported=22 rejected=9 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Vozrast    | supported=10 rejected=4 | seo=APPROVE qg=APPROVE index=true
 EXPORT_CACHE: cached=5 new_or_updated=0
-EXPORT_OK: approved=5 quarantined=0 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
+EXPORT_OK: approved=5 quarantined=2 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
 TAB_SUGGEST_IDLE: new=5 < 8
 BUILT FULL CARDS: 5 ['audible-kids', 'detmir', 'khan-academy-kids', 'toca-boca', 'vozrast']
 SEO_OK: linked=5 sitemap_urls=6 origin=https://megacatalog-ai.vercel.app
-[19:27:44] models.list key#23ea73: selected=21
-[19:27:44] models.list key#d4230f: selected=21
-[19:27:45] models.list key#1f2837: selected=21
-[19:27:45]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.7s, step=1)
-[19:27:53]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
-[19:27:59]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
-[19:28:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
-[19:28:14]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
-[19:28:22]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.5s, step=1)
-[19:28:28]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
-[19:28:34]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.7s, step=1)
 I18N_OK: langs=ru,uk,en pages_per_lang=6 sitemap_urls=18
-ARCHIVE_OK: {"approved": 5, "archived": ["pbs-kids-games"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261223-192834Z", "queue_kept": 5}
-Vercel CLI 69.8.0
+ARCHIVE_OK: {"approved": 5, "archived": ["duolingo-abc", "pbs-kids-games", "storyberries"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261224-095124Z", "queue_kept": 5}
+Vercel CLI 69.10.0
 Retrieving project…
 Deploying kostruband-blip/megacatalog-kids-products
-Uploading [--------------------] (0.0B/108.7KB)
-Uploading [======--------------] (33.7KB/108.7KB)
-Uploading [==========----------] (54.5KB/108.7KB)
-Uploading [================----] (87.3KB/108.7KB)
-Uploading [====================] (108.7KB/108.7KB)
-✗ Resource is limited - try again in 24 hours (more than 100, code: "api-deployments-free-per-day").
-  Check the billing or feature requirement reported above with a team owner. Retry after that requirement is resolved.
+Uploading [--------------------] (0.0B/394.4KB)
+Uploading [=====---------------] (99.7KB/394.4KB)
+Uploading [==========----------] (202.9KB/394.4KB)
+Uploading [===============-----] (299.3KB/394.4KB)
+Uploading [====================] (394.4KB/394.4KB)
+  Inspect         https://vercel.com/kostruband-blip/megacatalog-kids-products/3C7ccmmkjctkPzBu2Fc5EwNbgbZh
+  Production      https://megacatalog-kids-products-efhignc4m-kostruband-blip.vercel.app
+https://megacatalog-kids-products-efhignc4m-kostruband-blip.vercel.appBuilding…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Previous build caches not available.
+Downloading 21 deployment files...
+Downloaded 21 deployment files: 99.000ms
+[2K[1A[2K[G  Production      https://megacatalog-kids-products-efhignc4m-kostruband-blip.vercel.app
+Completing…
+▲ Aliased         https://megacatalog-kids-products.vercel.app
+
+✓ Ready in 5s
+
+This directory is not linked. Run vercel link --scope kostruband-blip --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products to link it.
+
+Next steps:
+- Check the production response:
+  vercel curl https://megacatalog-kids-products.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+- View build logs:
+  vercel inspect megacatalog-kids-products-efhignc4m-kostruband-blip.vercel.app --logs --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+- Create a new deployment from the same source:
+  vercel redeploy megacatalog-kids-products-efhignc4m-kostruband-blip.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
