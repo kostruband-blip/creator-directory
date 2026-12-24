@@ -161,11 +161,30 @@ if not (wt / ".git").exists():
 
 # Для отдельного каталога удалим только его подпапку, оставляя отчёт
 # основного каталога (и других каталогов) в server-status нетронутым.
+# Для основного каталога (MC_CATALOG="") удаляем только свои файлы в
+# latest/ — иначе переpublish основного каталога стирает сырые данные и
+# отчёты параллельных каталогов (latest/<catalog>/), как случилось с
+# kids-products при redeploy saas.
 target = wt / "latest"
 if MC_CATALOG:
     target = target / MC_CATALOG
-if target.exists():
-    shutil.rmtree(target)
+    if target.exists():
+        shutil.rmtree(target)
+else:
+    # Основной каталог: удаляем только свои файлы в latest/, сохраняя
+    # подпапки других каталогов (latest/kids-products/ и т.д.).
+    latest_dir = wt / "latest"
+    if latest_dir.exists():
+        main_entries = {
+            "status.json", "run.log", "rejected-report.json", "sync-diff.txt",
+            "live-code", "live-manifest.json", "raw", "tab-suggestions.json",
+        }
+        for entry in latest_dir.iterdir():
+            if entry.name in main_entries:
+                if entry.is_dir():
+                    shutil.rmtree(entry)
+                else:
+                    entry.unlink()
 shutil.copytree(run_dir, target)
 subprocess.run(["git", "-C", str(wt), "config", "user.name", "oracle-megacatalog"], check=True)
 subprocess.run(["git", "-C", str(wt), "config", "user.email", "oracle-megacatalog@local"], check=True)
