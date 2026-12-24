@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 
 import argparse
+import difflib
 import hashlib
 import json
 import re
@@ -17,7 +18,7 @@ from research.automatic_pipeline import (
 )
 from research.gemini_dispatcher import generate_content
 from research.research_engine import (
-    build_dossier, export_store_bundle, write_dossier
+    build_dossier, canonicalize_url, export_store_bundle, write_dossier
 )
 
 
@@ -35,6 +36,67 @@ _EVIDENCE_CLASS_BY_CATEGORY = {"caveat": "experience"}
 
 def _evidence_class_for(category: str) -> str:
     return _EVIDENCE_CLASS_BY_CATEGORY.get(category, "fact")
+
+
+# --- робастная сверка цитаты против текста страницы ---
+# Gemini (особенно малые модели) при «копировании verbatim» часто меняет
+# умную пунктуацию (’ — «» –), пробелы вокруг пунктуации или немного парфразирует:
+# жёсткий substring-check отбрасывает такие claim-ы, хотя факт на странице есть
+# (это и было причиной capability=0: quote_not_in_page катил capability-claim-ы).
+# Сверка в нормализованном пространстве: сворачивание умной пунктуации в ASCII,
+# схлопывание пробелов и пробелов вокруг - ' ", затем фаззи-проверка по
+# самому длинному общему блоку с char-level ratio >= 0.85.
+_SMART_PUNCT_FOLD = {
+    " ": " ",
+    "‘": "'", "’": "'",
+    "“": '"', "”": '"',
+    "–": "-", "—": "-",
+}
+
+
+def _fold_text(s: str) -> str:
+    """Нормализация для сверки цитат: сворачивание умной пунктуации в ASCII,
+    схлопывание пробелов и пробелов вокруг - ' " (дрейф пунктуации/пробелов
+    при «вербатальной копии» modèleй ведёт к false quote_not_in_page)."""
+    for src, dst in _SMART_PUNCT_FOLD.items():
+        s = s.replace(src, dst)
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s*([-'\"])\s*", r"\1", s)
+    return s.strip()
+
+
+def _quote_match(quote: str, page_text: str):
+    """Возвращает (mode, matched_text) или (None, None).
+
+    mode: "exact" — цитата точно подстрока в нормализованном пространстве;
+    "fuzzy" — окно страницы вокруг самого длинного общего блока с char-level
+    ratio >= 0.85 (пунктуация/пробелы/одна-две замены слов при «копировании»
+    modelom). matched_text — подстрока страницы (verbatim, в нормализованном
+    пространстве), которая хранится как цитата evidence, чтобы excerpt
+    оставался фрагментом страницы.
+    """
+    fq = _fold_text(quote)
+    ft = _fold_text(page_text)
+    if not fq or not ft:
+        return None, None
+    idx = ft.find(fq)
+    if idx >= 0:
+        return "exact", ft[idx: idx + len(fq)]
+    sm = difflib.SequenceMatcher(None, fq, ft, autojunk=False)
+    m = sm.find_longest_match(0, len(fq), 0, len(ft))
+    if m.size < 40:
+        return None, None
+    # Окно выравнивается по блоку: позиция m.a в цитате -> позиция 0 в окне.
+    start = max(0, m.b - m.a)
+    end = min(len(ft), start + len(fq))
+    if end - start < len(fq) * 0.6:
+        start = max(0, end - len(fq))
+        end = start + len(fq)
+    window = ft[start:end]
+    ratio = difflib.SequenceMatcher(None, fq, window, autojunk=False).ratio()
+    if ratio >= 0.85:
+        return "fuzzy", window
+    return None, None
 
 
 def _classify_source_type(source_url: str, candidate_url: str) -> str:
@@ -394,16 +456,22 @@ def process_one():
         ai_result = {"claims": combined_claims}
 
         pages_by_url = {page["url"]: page for page in pages}
+        folded_pages = {u: _fold_text(p["text"]) for u, p in pages_by_url.items()}
         snippets_by_url = {page["url"]: [] for page in pages}
         accepted = []
+        quote_match_exact = 0
+        quote_match_fuzzy = 0
         dropped_reasons = {
             "bad_category": 0, "url_not_fetched": 0, "missing_text_fields": 0,
+            "malformed_claim": 0,
             "quote_or_statement_too_short": 0, "quote_not_in_page": 0,
             "duplicate_quote": 0,
         }
 
         for claim in ai_result["claims"]:
             if not isinstance(claim, dict):
+                dropped_reasons["malformed_claim"] += 1
+                _STAGE1_DROPPED.append({"reason": "malformed_claim", "claim": claim})
                 continue
 
             category = claim.get("category")
@@ -429,14 +497,31 @@ def process_one():
             if len(quote) < 10 or len(statement) < 5:
                 dropped_reasons["quote_or_statement_too_short"] += 1
                 continue
-            if quote not in re.sub(r"\s+", " ", pages_by_url[url]["text"]):
-                dropped_reasons["quote_not_in_page"] += 1
-                continue
 
-            if any(a["source_url"] == url and a["quote"] == quote for a in accepted):
+            match_mode, matched_quote = _quote_match(quote, folded_pages[url])
+            if match_mode is None:
+                dropped_reasons["quote_not_in_page"] += 1
+                _STAGE1_DROPPED.append({
+                    "reason": "quote_not_in_page", "category": category,
+                    "url": url, "statement": statement, "quote": quote,
+                })
+                continue
+            if match_mode == "exact":
+                quote_match_exact += 1
+            else:
+                quote_match_fuzzy += 1
+            # Храним verbatim-подстроку страницы, чтобы excerpt evidence
+            # оставался точным фрагментом страницы (не с искажённой пунктуацией).
+            quote = matched_quote
+
+            folded_quote = _fold_text(quote)
+            if any(
+                a["source_url"] == url and _fold_text(a["quote"]) == folded_quote
+                for a in accepted
+            ):
                 dropped_reasons["duplicate_quote"] += 1
                 continue
-            if quote not in snippets_by_url[url]:
+            if folded_quote not in [_fold_text(s) for s in snippets_by_url[url]]:
                 snippets_by_url[url].append(quote)
 
             _pg_obj = pages_by_url[url]
@@ -477,7 +562,8 @@ def process_one():
                     {
                         "excerpt": excerpt,
                         "locator": (
-                            "Exact text substring from fetched webpage"
+                            "Text substring from fetched webpage "
+                            "(whitespace/punctuation-normalized)"
                         )
                     }
                     for excerpt in excerpts if len(excerpt) >= 10
@@ -512,7 +598,15 @@ def process_one():
 
         candidate_claims = []
         for claim in accepted:
-            source_id = source_by_url.get(claim["source_url"])
+            # source_by_url ключи — канонические URL (canonicalize_url strips
+            # trailing slash / добавляет "/" к корню), claim["source_url"] — raw:
+            # без каноникализации claim-ы с неканоничным URL теряли evidence-link
+            # и тихо выпадали из dossier (вплоть до 0 claims_accepted).
+            try:
+                lookup_url = canonicalize_url(claim["source_url"])
+            except Exception:
+                lookup_url = claim["source_url"]
+            source_id = source_by_url.get(lookup_url)
             evidence_id = evidence_by_pair.get(
                 (source_id, claim["quote"])
             )
@@ -524,6 +618,7 @@ def process_one():
                     "volatile": claim["volatile"],
                     "evidenceClass": _evidence_class_for(claim["category"]),
                 })
+        claims_unlinked = len(accepted) - len(candidate_claims)
 
         dossier = build_dossier(
             item_id=item_id,
@@ -573,6 +668,10 @@ def process_one():
             ),
             "gemini_claims_returned": len(ai_result["claims"]),
             "claims_accepted_after_exact_quote_check": len(claims),
+            "claims_linked_to_evidence": len(candidate_claims),
+            "claims_unlinked_from_evidence": claims_unlinked,
+            "quote_match_exact": quote_match_exact,
+            "quote_match_fuzzy": quote_match_fuzzy,
             "dropped_claims_by_reason": dropped_reasons,
             "evidence_count": len(dossier["evidence"]),
             "missing_sections": dossier["evidenceCoverage"]["missingSections"],
@@ -588,6 +687,12 @@ def process_one():
             json.dumps(report, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8"
         )
+
+        if _STAGE1_DROPPED:
+            (root / "dropped-claims.json").write_text(
+                json.dumps(_STAGE1_DROPPED, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8"
+            )
 
         queue.set_status(cid, "needs_review", error=None)
         print(json.dumps(report, ensure_ascii=False, indent=2))

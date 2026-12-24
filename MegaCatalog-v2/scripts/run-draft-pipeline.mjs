@@ -4,6 +4,10 @@ import { spawnSync } from "node:child_process";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
+// Защита: для нового каталога research/ может ещё не существовать
+// (ENOENT scandir). Создаём его заранее — конвейер дальше идёт с пустым
+// набором slug (ничего собрать — нормально для первого прогона).
+fs.mkdirSync(base, { recursive: true });
 const args = process.argv.slice(2);
 const requested = args.filter((a) => !a.startsWith("-"));
 const slugs =

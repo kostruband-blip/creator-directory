@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "item_id": "klap",
   "catalog": "creators",
-  "status": "enriched",
+  "status": "researched",
   "publication": "published",
   "created_at": "2026-12-15T21:08:27Z",
-  "checked_at": "2026-12-15T21:17:06Z",
+  "checked_at": "2026-12-24T08:44:12Z",
   "sources": [
     {
       "id": "src-001",
@@ -13,7 +13,7 @@
       "title": "Klap | Turn videos into viral TikToks, Reels & Shorts",
       "type": "official_website",
       "retrieved_at": "2026-12-15T21:08:27Z",
-      "last_checked_at": "2026-12-15T21:08:27Z",
+      "last_checked_at": "2026-12-24T08:44:12Z",
       "http_status": 200,
       "final_url": "https://klap.app/",
       "available": true,
@@ -34,7 +34,7 @@
           "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
         }
       ],
-      "content_sha256": "b7a8b90f26338249a144bbfbc521d668b69554488c392333a45c5dd0564b70f8"
+      "content_sha256": "bc73f9429d2ef4fa2ff513f6c25d670255bf678a1920b9838bdc5e1ebc722c00"
     },
     {
       "id": "src-002",
@@ -42,7 +42,7 @@
       "title": "Klap Pricing 2026: Official Plans, Free Trial and Refunds",
       "type": "official_pricing",
       "retrieved_at": "2026-12-15T21:08:27Z",
-      "last_checked_at": "2026-12-15T21:08:27Z",
+      "last_checked_at": "2026-12-24T08:44:12Z",
       "http_status": 200,
       "final_url": "https://klap.app/pricing",
       "available": true,
@@ -55,19 +55,11 @@
           "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
         },
         {
-          "id": "s2",
-          "text": "… up to 3 hours, and exports have no watermark. Is Klap free? You can try Klap free on 1 video with no credit card: create a free account and Klap turns that video into clips you can preview and edit. Downloading and posting clips needs a paid plan. Paid …"
-        },
-        {
-          "id": "s3",
-          "text": "Klap Pricing 2026: Official Plans, Free Trial and Refunds Resources Pricing Resources Pricing Log in Get started Plans Only pay for clips you generate. Choose a plan …"
-        },
-        {
           "id": "s4",
           "text": "… started Plans Only pay for clips you generate. Choose a plan Monthly Yearly Save 50% Basic For individuals 100 clips /mo $14.50 /mo $174 billed yearly Get started Pro Popular For professionals 300 clips /mo $29.50 /mo $354 billed yearly Get started Pro+ …"
         }
       ],
-      "content_sha256": "106de325b68fa7ec5ddc741812efb3e4d5d839e8204e26e58b2e31a351a13d4f"
+      "content_sha256": "783638a385d1e86e31a53557fb825019757e283ab723a23d54532d5b0c44ea6b"
     },
     {
       "id": "src-003",
@@ -75,7 +67,7 @@
       "title": "Klap API Documentation: AI Video Clipping API",
       "type": "official_documentation",
       "retrieved_at": "2026-12-15T21:08:27Z",
-      "last_checked_at": "2026-12-15T21:08:27Z",
+      "last_checked_at": "2026-12-24T08:44:12Z",
       "http_status": 200,
       "final_url": "https://docs.klap.app",
       "available": true,
@@ -111,7 +103,7 @@
         "src-002#s1",
         "src-003#s2"
       ],
-      "checked_at": "2026-12-15T21:08:27Z",
+      "checked_at": "2026-12-24T08:44:12Z",
       "confidence": "medium",
       "notes": "an API is named on the official site"
     },
@@ -126,7 +118,7 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:08:27Z",
+      "checked_at": "2026-12-24T08:44:12Z",
       "confidence": "high",
       "notes": "the name in the page title / site name"
     },
@@ -134,16 +126,14 @@
       "claim_id": "claim-003",
       "field": "pricing.free_plan",
       "value": true,
-      "status": "verified",
+      "status": "outdated",
       "source_ids": [
         "src-002"
       ],
-      "evidence": [
-        "src-002#s2"
-      ],
-      "checked_at": "2026-12-15T21:08:27Z",
-      "confidence": "high",
-      "notes": ""
+      "evidence": [],
+      "checked_at": "2026-12-24T08:44:12Z",
+      "confidence": "low",
+      "notes": "not found again on 2026-12-24"
     },
     {
       "claim_id": "claim-004",
@@ -156,7 +146,7 @@
       "evidence": [
         "src-002#s4"
       ],
-      "checked_at": "2026-12-15T21:08:27Z",
+      "checked_at": "2026-12-24T08:44:12Z",
       "confidence": "medium",
       "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
     },
@@ -164,31 +154,27 @@
       "claim_id": "claim-005",
       "field": "pricing.trial",
       "value": "free trial",
-      "status": "verified",
+      "status": "outdated",
       "source_ids": [
         "src-002"
       ],
-      "evidence": [
-        "src-002#s3"
-      ],
-      "checked_at": "2026-12-15T21:08:27Z",
-      "confidence": "high",
-      "notes": ""
+      "evidence": [],
+      "checked_at": "2026-12-24T08:44:12Z",
+      "confidence": "low",
+      "notes": "not found again on 2026-12-24"
     },
     {
       "claim_id": "claim-006",
       "field": "pricing.type",
       "value": "freemium",
-      "status": "verified",
+      "status": "outdated",
       "source_ids": [
         "src-002"
       ],
-      "evidence": [
-        "src-002#s2"
-      ],
-      "checked_at": "2026-12-15T21:08:27Z",
-      "confidence": "high",
-      "notes": "a free plan and paid prices on the same page"
+      "evidence": [],
+      "checked_at": "2026-12-24T08:44:12Z",
+      "confidence": "low",
+      "notes": "not found again on 2026-12-24"
     },
     {
       "claim_id": "claim-007",
@@ -201,7 +187,7 @@
       "evidence": [
         "src-003#s1"
       ],
-      "checked_at": "2026-12-15T21:08:27Z",
+      "checked_at": "2026-12-24T08:44:12Z",
       "confidence": "medium",
       "notes": "the copyright line of the site"
     },
@@ -216,7 +202,7 @@
       "evidence": [
         "src-001#s2"
       ],
-      "checked_at": "2026-12-15T21:08:27Z",
+      "checked_at": "2026-12-24T08:44:12Z",
       "confidence": "high",
       "notes": "the site's own description of itself (marketing text, not a review)"
     },
@@ -231,9 +217,24 @@
       "evidence": [
         "src-001#s1"
       ],
-      "checked_at": "2026-12-15T21:08:27Z",
+      "checked_at": "2026-12-24T08:44:12Z",
       "confidence": "high",
       "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-010",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s4"
+      ],
+      "checked_at": "2026-12-24T08:44:12Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
     }
   ],
   "conflicts": [],
@@ -746,7 +747,8 @@
       "claim-008"
     ],
     "problems": [],
-    "previous": []
+    "previous": [],
+    "stale": true
   },
   "reviews": {
     "fact_check": {
@@ -2150,7 +2152,7 @@
   "quality": {
     "research": {
       "engine": "research-1",
-      "at": "2026-12-15T21:08:27Z",
+      "at": "2026-12-24T08:44:12Z",
       "pages": [
         {
           "url": "https://klap.app/",
@@ -2175,13 +2177,7 @@
         }
       ],
       "blocked": [],
-      "mismatches": [
-        {
-          "field": "pricing.type",
-          "card": "paid",
-          "evidence": "freemium"
-        }
-      ],
+      "mismatches": [],
       "unconfirmed": [],
       "claims": [
         "claim-001",
@@ -2192,7 +2188,8 @@
         "claim-006",
         "claim-007",
         "claim-008",
-        "claim-009"
+        "claim-009",
+        "claim-010"
       ]
     },
     "controller": {
@@ -2302,6 +2299,61 @@
       },
       "technical_checks": "not run (only in the daily update)",
       "revision": {},
+      "previous": []
+    },
+    "monitoring": {
+      "monitor_version": "monitor-1",
+      "checked_at": "2026-12-24T08:44:12Z",
+      "kind": "deep",
+      "action": "UPDATE_REQUIRED",
+      "changes": [
+        {
+          "kind": "page_changed",
+          "target": "src-001",
+          "url": "https://klap.app/"
+        },
+        {
+          "kind": "page_changed",
+          "target": "src-002",
+          "url": "https://klap.app/pricing"
+        },
+        {
+          "kind": "claim_outdated",
+          "target": "pricing.free_plan",
+          "old": "verified",
+          "new": "outdated"
+        },
+        {
+          "kind": "claim_outdated",
+          "target": "pricing.trial",
+          "old": "verified",
+          "new": "outdated"
+        },
+        {
+          "kind": "claim_outdated",
+          "target": "pricing.type",
+          "old": "verified",
+          "new": "outdated"
+        },
+        {
+          "kind": "claim_changed",
+          "target": "pricing.type",
+          "new": "paid"
+        },
+        {
+          "kind": "facts_changed",
+          "target": "klap"
+        }
+      ],
+      "failures": 0,
+      "due": [
+        "pricing"
+      ],
+      "next_due": {
+        "pricing": "2026-12-31",
+        "features": "2027-01-23",
+        "basics": "2027-03-24"
+      },
       "previous": []
     }
   },
@@ -2499,6 +2551,181 @@
         "score": 88
       },
       "reason": "Quality Controller (quality-1): card_field_contradicted, fact_errors"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "source_updated",
+      "target": "src-001",
+      "old": {
+        "http_status": 200,
+        "available": true,
+        "content_sha256": "b7a8b90f26338249a144bbfbc521d668b69554488c392333a45c5dd0564b70f8",
+        "snippets": [
+          {
+            "id": "s1",
+            "text": "Klap | Turn videos into viral TikToks, Reels & Shorts"
+          },
+          {
+            "id": "s2",
+            "text": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          },
+          {
+            "id": "s3",
+            "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
+          }
+        ]
+      },
+      "new": {
+        "content_sha256": "bc73f9429d2ef4fa2ff513f6c25d670255bf678a1920b9838bdc5e1ebc722c00",
+        "snippets": [
+          {
+            "id": "s1",
+            "text": "Klap | Turn videos into viral TikToks, Reels & Shorts"
+          },
+          {
+            "id": "s2",
+            "text": "Klap is an AI video clipping tool that turns long videos into vertical shorts with virality scores, active-speaker reframing, captions and scheduling."
+          },
+          {
+            "id": "s3",
+            "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
+          }
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "source_updated",
+      "target": "src-002",
+      "old": {
+        "http_status": 200,
+        "available": true,
+        "content_sha256": "106de325b68fa7ec5ddc741812efb3e4d5d839e8204e26e58b2e31a351a13d4f",
+        "snippets": [
+          {
+            "id": "s1",
+            "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
+          },
+          {
+            "id": "s2",
+            "text": "… up to 3 hours, and exports have no watermark. Is Klap free? You can try Klap free on 1 video with no credit card: create a free account and Klap turns that video into clips you can preview and edit. Downloading and posting clips needs a paid plan. Paid …"
+          },
+          {
+            "id": "s3",
+            "text": "Klap Pricing 2026: Official Plans, Free Trial and Refunds Resources Pricing Resources Pricing Log in Get started Plans Only pay for clips you generate. Choose a plan …"
+          },
+          {
+            "id": "s4",
+            "text": "… started Plans Only pay for clips you generate. Choose a plan Monthly Yearly Save 50% Basic For individuals 100 clips /mo $14.50 /mo $174 billed yearly Get started Pro Popular For professionals 300 clips /mo $29.50 /mo $354 billed yearly Get started Pro+ …"
+          }
+        ]
+      },
+      "new": {
+        "content_sha256": "783638a385d1e86e31a53557fb825019757e283ab723a23d54532d5b0c44ea6b",
+        "snippets": [
+          {
+            "id": "s1",
+            "text": "… ZIGG SAS doing business as Klap Terms of services Privacy policy Français Turn videos into viral shorts Resources Blog Tools API Docs Discord For clippers Mobile app iPhone app Android app Services Become an affiliate API MCP server Integrations Zapier Make …"
+          },
+          {
+            "id": "s4",
+            "text": "… started Plans Only pay for clips you generate. Choose a plan Monthly Yearly Save 50% Basic For individuals 100 clips /mo $14.50 /mo $174 billed yearly Get started Pro Popular For professionals 300 clips /mo $29.50 /mo $354 billed yearly Get started Pro+ …"
+          }
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "claim_added",
+      "target": "claim-010",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "claim_changed",
+      "target": "claim-003",
+      "old": {
+        "value": true,
+        "status": "verified",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "new": {
+        "value": true,
+        "status": "outdated",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "claim_changed",
+      "target": "claim-005",
+      "old": {
+        "value": "free trial",
+        "status": "verified",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "new": {
+        "value": "free trial",
+        "status": "outdated",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "claim_changed",
+      "target": "claim-006",
+      "old": {
+        "value": "freemium",
+        "status": "verified",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "new": {
+        "value": "freemium",
+        "status": "outdated",
+        "source_ids": [
+          "src-002"
+        ]
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "status_changed",
+      "target": "klap",
+      "old": "enriched",
+      "new": "researched",
+      "reason": "research (research-1): the facts changed after the text was written - the text needs a new version"
+    },
+    {
+      "at": "2026-12-24T08:44:12Z",
+      "event": "monitoring_check",
+      "target": "klap",
+      "old": {
+        "action": null
+      },
+      "new": {
+        "action": "UPDATE_REQUIRED"
+      },
+      "reason": "Quality Monitoring (monitor-1): claim_changed, claim_outdated, facts_changed, page_changed"
     }
   ]
 }
