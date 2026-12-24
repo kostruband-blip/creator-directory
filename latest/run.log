@@ -1,0 +1,43 @@
+== redeploy-site: профиль=saas catalog=main ==
+   MC_DATA=/var/lib/megacatalog
+   MC_EXPORTS_DIR=/opt/megacatalog/data/exports
+   VERCEL_PROJECT=megacatalog-ai
+[1] пересборка site-live ...
+BUILT FULL CARDS: 28 ['1of10', 'capcut', 'captions', 'content-repurposer', 'descript', 'elevenlabs', 'gling', 'heygen', 'ideogram', 'kapwing', 'klap', 'koshorts-ai-studio', 'maestra', 'munch', 'nicheradar-ai', 'opus-clip', 'photoroom', 'pikzels', 'premiere-pro', 'rev', 'shotcut', 'spikes-studio', 'submagic', 'thumbnail-title-lab', 'veed-io', 'viewstats', 'vizard', 'zebracat']
+SEO_OK: linked=28 sitemap_urls=29 origin=https://megacatalog-ai.vercel.app
+I18N_OK: langs=ru,uk,en pages_per_lang=29 sitemap_urls=87
+[2] деплой на Vercel (megacatalog-ai) ...
+Vercel CLI 69.10.0
+Retrieving project…
+Deploying kostruband-blip/megacatalog-ai
+Uploading [--------------------] (0.0B/2.1MB)
+Uploading [=====---------------] (552.7KB/2.1MB)
+Uploading [==========----------] (1.1MB/2.1MB)
+Uploading [===============-----] (1.6MB/2.1MB)
+Uploading [====================] (2.1MB/2.1MB)
+  Inspect         https://vercel.com/kostruband-blip/megacatalog-ai/AmZpfQ3D2hpYxsjh8yd8zfyQej5K
+  Production      https://megacatalog-5nchxdz0x-kostruband-blip.vercel.app
+https://megacatalog-5nchxdz0x-kostruband-blip.vercel.appBuilding…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Previous build caches not available.
+Downloading 90 deployment files...
+Downloaded 90 deployment files: 243.000ms
+[2K[1A[2K[G  Production      https://megacatalog-5nchxdz0x-kostruband-blip.vercel.app
+Completing…
+▲ Aliased         https://megacatalog-ai.vercel.app
+
+✓ Ready in 7s
+
+This directory is not linked. Run vercel link --scope kostruband-blip --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai to link it.
+
+Next steps:
+- Check the production response:
+  vercel curl https://megacatalog-ai.vercel.app --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai
+- View build logs:
+  vercel inspect megacatalog-5nchxdz0x-kostruband-blip.vercel.app --logs --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai
+- Create a new deployment from the same source:
+  vercel redeploy megacatalog-5nchxdz0x-kostruband-blip.vercel.app --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai
+REDEPLOY_OK: site-live пересобран и деплой завершён

@@ -14,6 +14,45 @@ button.active,[data-c].active,[data-p].active{background:#6d28d9!important;color
 .b.p-free{background:rgba(16,185,129,.16)!important;color:#6ee7b7!important;border-color:rgba(16,185,129,.45)!important}
 .b.p-freemium{background:rgba(59,130,246,.16)!important;color:#93c5fd!important;border-color:rgba(59,130,246,.45)!important}
 .b.p-paid{background:rgba(245,158,11,.15)!important;color:#fcd34d!important;border-color:rgba(245,158,11,.45)!important}
+/* Полное перекрытие светлых фонов тёмной темой (иначе светлый текст на светлом фоне — нечитаемо) */
+.box,.pros,.cons{background:#121422!important;border-color:#25283d!important}
+.pros{background:rgba(16,185,129,.10)!important;border-color:rgba(16,185,129,.32)!important}
+.cons{background:rgba(248,113,113,.10)!important;border-color:rgba(248,113,113,.32)!important}
+.pros h3,.cons h3,.box h3{color:#f8fafc!important}
+.caveat{background:rgba(251,146,60,.10)!important;border-color:rgba(251,146,60,.40)!important}
+.caveat blockquote{color:#cbd5e1!important}
+.exp-badge{background:rgba(250,204,21,.14)!important;border-color:rgba(250,204,21,.45)!important;color:#fde68a!important}
+.verdict{background:#15192b!important;color:#e2e8f0!important;border:1px solid #334155!important}
+.verdict strong{color:#f8fafc!important}
+table,th,td{background:transparent!important}
+th{color:#94a3b8!important}
+td{color:#e2e8f0!important}
+ul.clean,ul.clean li{color:#cbd5e1!important}
+.meta{color:#94a3b8!important}
+details,summary{background:#121422!important;color:#e2e8f0!important}
+summary{color:#e2e8f0!important}
+.lead{color:#94a3b8!important}
+strong{color:#f8fafc!important}
+/* Ссылки: читаемый голубой, не «ядовитый» яркий синий; навигация — тёмные пилюли */
+a,nav a,.btn,.cf{color:#93c5fd!important;text-decoration:none!important}
+a:hover,nav a:hover,.btn:hover,.cf:hover{color:#bfdbfe!important}
+nav a{background:#151829!important;border:1px solid #2b2f47!important;color:#93c5fd!important}
+.btn{background:#1e3a8a!important;border:1px solid #1e3a8a!important;color:#fff!important}
+.btn:hover{background:#1d4ed8!important;color:#fff!important}
+
+/* Финальное перекрытие: сбросы built-in CSS build-full-cards.py, которые
+   либо идут с более высоким приоритетом, либо после тега, куда добавлялся
+  базовый фикс. Жёстко задаём тёмный фон и светлый текст для всех блоков
+  предупреждений/описков, details/summary и мягкий светло-голубой
+  #7dd3fc для всех ссылок. Это последний стиль в head. */
+.caveat,.box,.pros,.cons,.verdict,.exp-badge,details,summary{background:#121422!important;color:#e2e8f0!important}
+.caveat blockquote{background:transparent!important;color:#e2e8f0!important;border-left:3px solid #fb923c!important}
+.caveat,blockquote{background:#121422!important;color:#e2e8f0!important}
+.box,.pros,.cons,.verdict,details,summary{border-color:#25283d!important}
+details p{color:#cbd5e1!important}
+summary::marker{color:#7dd3fc!important}
+a{color:#7dd3fc!important;text-decoration:none!important}
+a:hover{color:#bae6fd!important;text-decoration:none!important}
 a.card[style*="display: none"],a.card[style*="display:none"]{display:none!important}
 a.card[style*="display: none"],a.card[style*="display:none"]{display:none!important}
 a.card{background:#121422!important;color:#e2e8f0!important;border:1px solid #25283d!important;border-radius:16px!important;padding:18px!important;display:flex;flex-direction:column!important;gap:10px!important;text-decoration:none!important;transition:transform .15s ease,border-color .15s ease}
@@ -55,3 +94,4 @@ document.addEventListener("DOMContentLoaded",function(){
   });
 });
 </script>
+<!--MC_ANALYTICS_SCRIPT-->

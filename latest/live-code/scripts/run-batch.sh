@@ -7,13 +7,33 @@ export MC_ROOT="${MC_ROOT:-/opt/megacatalog}"
 export MC_DATA="${MC_DATA:-/var/lib/megacatalog}"
 export MC_EXPORTS_DIR="${MC_EXPORTS_DIR:-$MC_ROOT/data/exports}"
 export MC_PROFILE="${MC_PROFILE:-saas}"
+export MC_CATALOG="${MC_CATALOG:-}"
+# Vercel-проект зависит от каталога: для основного — megacatalog-ai,
+# для параллельного — megacatalog-<catalog> (или явное VERCEL_PROJECT).
+if [ -n "$MC_CATALOG" ]; then
+  export VERCEL_PROJECT="${VERCEL_PROJECT:-megacatalog-$MC_CATALOG}"
+else
+  export VERCEL_PROJECT="${VERCEL_PROJECT:-megacatalog-ai}"
+fi
 export PATH="$MC_ROOT/node/bin:$PATH"
 export NODE_OPTIONS="--experimental-strip-types"
 export MC_PYTHON="$MC_ROOT/.venv/bin/python"
 export PYTHONPATH="$MC_ROOT"
+_MC_DATA="$MC_DATA"
+_MC_EXPORTS_DIR="$MC_EXPORTS_DIR"
 if [ -f /etc/megacatalog.env ]; then set -a; source /etc/megacatalog.env; set +a; fi
+# Защита путей параллельного каталога: после загрузки secrets-файла
+# восстанавливаем MC_DATA/MC_EXPORTS_DIR по catalog, чтобы env-файл
+# не переопределил их на путь основного каталога.
+if [ -n "$MC_CATALOG" ]; then
+  export MC_DATA="${MC_CATALOG_DATA:-/var/lib/megacatalog-$MC_CATALOG}"
+  export MC_EXPORTS_DIR="${MC_CATALOG_EXPORTS:-$MC_DATA/exports}"
+fi
 cd "$MC_ROOT"
 PY="$MC_PYTHON"
+# Гарантируем структуру каталога до конвейера: run-draft-pipeline.mjs читает
+# $MC_DATA/research, pipeline_guards/enqueue — discovery и rejected-runs.
+mkdir -p "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 TOPIC="${1:-AI video editing, subtitles, dubbing and shorts generators}"
 COUNT="${2:-5}"
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" clean
@@ -27,6 +47,9 @@ if [ -n "${NEW_SLUGS:-}" ]; then
 fi
 node "$MC_ROOT/scripts/run-draft-pipeline.mjs"
 node "$MC_ROOT/scripts/export-approved-dataset.mjs"
+# Предложения новых вкладок витрины: запуск только при >= 8 новых одобренных
+# карточек (черновик, без переименования существующих вкладок).
+nice -n 15 "$PY" -u "$MC_ROOT/scripts/suggest_tabs.py" || true
 "$PY" -u "$MC_ROOT/scripts/build-full-cards.py"
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" archive
 SITE="$MC_EXPORTS_DIR/site-live"

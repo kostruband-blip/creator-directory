@@ -1,8 +1,0 @@
-# EvidenceStore (Stage 3)
-- Directories: sources/, evidence/, claims/, history/<bucket>/<id>.rev-<N>.json
-- StoredRecord: { id, revision (>=1 integer), updatedAt (ISO timestamp), data (object with matching id) }
-- Interrupted archive recovery: if rev-<N>.json already exists before active replacement, it is validated and compared byte-for-byte with the active record; byte-identical archives allow retry to proceed to rev-(N+1) without overwriting the archive.
-- Archive conflict: if an existing archive is corrupted or differs from the active revision, saveVersioned() fails closed without modifying either file.
-- Single-writer lock guarantees and limitations: .writer.lock uses wx and a UUID ownerId; unlock verifies ownerId before and after renaming to .release.<ownerId>. If ownerId no longer matches, restore is attempted via non-overwriting linkSync; only if linkSync succeeds is the temporary .release.<ownerId> hardlink unlinked. If restore fails (for example, .writer.lock is already occupied by another lock), .release.<ownerId> is preserved on disk, the foreign .writer.lock is untouched, and a diagnostic error is thrown for manual recovery. Because path-based filesystem operations cannot provide kernel compare-and-swap against arbitrary external interference, this guarantee applies strictly to cooperative writers on a local filesystem. Stale crash locks are never auto-deleted.
-- Reference integrity: validIds() checks StoredRecord envelope plus validateSource()/validateEvidence() and rethrows filesystem errors.
-- Deployment note: local filesystem storage is NOT persistent storage for Vercel Static Export.
