@@ -1,0 +1,101 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет защитить ребенка от кибербуллинга и опасных переписок в играх и соцсетях",
+      "target_user": "Родитель, который переживает за безопасность ребенка в интернете",
+      "workflow": [
+        "Настроить мониторинг сообщений и социальных сетей ребенка, таких как WhatsApp, Instagram, TikTok, Snapchat, X и Line",
+        "Получать мгновенные оповещения при обнаружении потенциально опасных или тревожных сообщений",
+        "Использовать оповещения о голосовых чатах в играх для отслеживания рискованных или небезопасных разговоров"
+      ],
+      "expected_output": "Родитель вовремя узнает о кибербуллинге, грубых высказываниях или нежелательных контактах и сможет сразу заблокировать подорозрительные контакты",
+      "required_features": [
+        "Gaming voice alerts",
+        "Social monitoring",
+        "Track calls & messages"
+      ],
+      "limitations": [
+        "Panic Button доступен только для устройств на Android",
+        "Функция отслеживания звонков и сообщений для iOS требует наличия компьютера под управлением Windows или Mac"
+      ],
+      "missing_evidence": [
+        "partial_workflow_2_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Gaming voice alerts Get alerts when risky or unsafe conversations occur in your child’s in-game voice chat, helping you stay aware of bullying, explicit language, or other concerning interactions.",
+          "supports": "Оповещения о голосовых чатах в играх для отслеживания буллинга и ненормативной лексики"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Social monitoring Track your child's social messages on WhatsApp, Instagram, TikTok, Snapchat, X* and Line, and receive instant alerts for anything concerning.",
+          "supports": "Мониторинг социальных сетей и мессенджеров с мгновенными оповещениями"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Track calls & messages Monitor your child's calls and messages, receive instant alerts for any concerning messages and block specific contacts.",
+          "supports": "Отслеживание звонков и сообщений с возможностью блокировки контактов"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель хочет оградить ребенка от взрослого контента и снизить нагрузку на зрение перед сном",
+      "target_user": "Родитель, который хочет контролировать экранное время и фильтровать контент",
+      "workflow": [
+        "Настроить фильтрацию веб-сайтов и приложений для блокировки нежелательного контента",
+        "Установить лимиты времени на использование устройств и настроить расписание экранного времени",
+        "Задать периоды без экранов перед сном, чтобы избежать влияния синего света на сон ребенка"
+      ],
+      "expected_output": "Ребенок защищен от взрослого контента, а также соблюдает здоровый баланс между цифровым миром и сном",
+      "required_features": [
+        "Filter content & apps",
+        "Set time limits",
+        "Set custom routines"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Filter content & apps Block or limit inappropriate apps and websites, allowing your kids to safely explore child-friendly content.",
+          "supports": "Блокировка и ограничение неподходящих приложений и сайтов"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Set time limits Establish healthy habits with time limits, scheduled breaks, and internet pauses.",
+          "supports": "Установка лимитов времени и пауз для интернета"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Set custom routines Set screen-free times for activities like study or bedtime to help your child focus.",
+          "supports": "Настройка времени без экранов для учебы или отхода ко сну"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Другие приложения для родительского контроля",
+      "note": "На рынке существуют иные решения для цифрового благополучия семей, однако Qustodio объединяет функции фильтрации, мониторинга соцсетей и контроля времени в едином решении с миллионами доверившихся пользователей",
+      "exact_quote": "Over 9 million parents trust Qustodio’s parental control tools to keep their kids’ screen time safe and balanced on every device—from one easy-to-use dashboard",
+      "source_url": "https://www.qustodio.com/en/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

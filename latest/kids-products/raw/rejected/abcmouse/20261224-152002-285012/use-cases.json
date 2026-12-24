@@ -1,0 +1,44 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет занять ребенка возрастом от 2 до 8 лет полезным интерактивным обучением чтению и математике, пока сам занят своими делами.",
+      "target_user": "Родитель ребенка 2–8 лет",
+      "workflow": [
+        "Ребенок или родитель заходит на сайт ABCmouse и выбирает обучающие активности.",
+        "Ребенок проходит занятия по индивидуальным образовательным маршрутам в чтении и математике (Custom Learning Paths in Reading and Math).",
+        "Ребенок зарабатывает билеты за успехи в обучении и тратит их на виртуальные активности в Пет-Тауне и других мирах."
+      ],
+      "expected_output": "Ребенок самостоятельно и с интересом учится, ребенок подготовлен к школе, родитель получает свободное время.",
+      "required_features": [
+        "Custom Learning Paths",
+        "Tickets and Rewards System",
+        "Library of activities"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.abcmouse.com/",
+          "source_type": "official",
+          "exact_quote": "Educator-designed paths in Reading and Math make learning feel like an adventure, with purposeful guidance to ensure children are always moving on to the appropriate next step.",
+          "supports": "Подтверждает наличие разработанных педагогами путей обучения по чтению и математике."
+        },
+        {
+          "source_url": "https://www.ageoflearning.com/",
+          "source_type": "independent",
+          "exact_quote": "My 3 year old loves it, and honestly, it’s been a game changer. She’s able to navigate the app completely on her own, which is a huge relief... I'm a busy mom of 5 and sometimes I just need something good to keep my girl busy while I am doing something else.",
+          "supports": "Подтверждает сценарий самостоятельного использования ребенком и высвобождения времени у занятого родителя."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

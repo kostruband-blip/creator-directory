@@ -1,0 +1,132 @@
+{
+  "candidate_id": "067535c3eeb5bb85776a",
+  "item_id": "minecraft",
+  "item_name": "Minecraft",
+  "fetched_at": "2026-12-24T15:23:09Z",
+  "fetch_results": [
+    {
+      "url": "https://www.minecraft.net/en-us",
+      "text_length": 16896,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/about",
+      "text_length": 23494,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/about-us",
+      "text_length": 23500,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/en-us/marketplace",
+      "text_length": 11209,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/collections",
+      "text_length": 23506,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/categories",
+      "status": "duplicate_text",
+      "text_length": 23504,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/delivery",
+      "status": "duplicate_text",
+      "text_length": 23500,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/payment",
+      "status": "duplicate_text",
+      "text_length": 23498,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/return",
+      "status": "duplicate_text",
+      "text_length": 23496,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/promo",
+      "status": "duplicate_text",
+      "text_length": 23494,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/goods",
+      "status": "duplicate_text",
+      "text_length": 23494,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/faq",
+      "status": "duplicate_text",
+      "text_length": 23490,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/pricing",
+      "status": "duplicate_text",
+      "text_length": 23498,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/help",
+      "text_length": 9135,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/getting-started",
+      "text_length": 23468,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 23462,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 38013,
+    "candidatesTokenCount": 370,
+    "totalTokenCount": 38383,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 38013
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 20,
+  "claims_accepted_after_exact_quote_check": 15,
+  "claims_linked_to_evidence": 15,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 15,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 3,
+    "url_not_fetched": 2,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 20,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/minecraft/gemini-runs/20261224-152309-658604"
+}

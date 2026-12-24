@@ -1,0 +1,128 @@
+{
+  "candidate_id": "6ef347b672879b7ef27d",
+  "item_id": "pbs-kids-games",
+  "item_name": "PBS KIDS Games",
+  "fetched_at": "2026-12-24T15:21:45Z",
+  "fetch_results": [
+    {
+      "url": "https://pbskids.org",
+      "text_length": 22257,
+      "status": "fetched"
+    },
+    {
+      "url": "https://pbskids.org/about",
+      "status": "failed",
+      "error": "Page too short (569 chars)"
+    },
+    {
+      "url": "https://pbskids.org/about-us",
+      "status": "failed",
+      "error": "Page too short (572 chars)"
+    },
+    {
+      "url": "https://pbskids.org/catalog",
+      "status": "failed",
+      "error": "Page too short (571 chars)"
+    },
+    {
+      "url": "https://pbskids.org/collections",
+      "status": "failed",
+      "error": "Page too short (575 chars)"
+    },
+    {
+      "url": "https://pbskids.org/categories",
+      "status": "failed",
+      "error": "Page too short (574 chars)"
+    },
+    {
+      "url": "https://pbskids.org/delivery",
+      "status": "failed",
+      "error": "Page too short (572 chars)"
+    },
+    {
+      "url": "https://pbskids.org/payment",
+      "status": "failed",
+      "error": "Page too short (571 chars)"
+    },
+    {
+      "url": "https://pbskids.org/return",
+      "status": "failed",
+      "error": "Page too short (570 chars)"
+    },
+    {
+      "url": "https://pbskids.org/promo",
+      "status": "failed",
+      "error": "Page too short (569 chars)"
+    },
+    {
+      "url": "https://pbskids.org/goods",
+      "status": "failed",
+      "error": "Page too short (569 chars)"
+    },
+    {
+      "url": "https://pbskids.org/faq",
+      "status": "failed",
+      "error": "Page too short (567 chars)"
+    },
+    {
+      "url": "https://pbskids.org/pricing",
+      "status": "failed",
+      "error": "Page too short (571 chars)"
+    },
+    {
+      "url": "https://help.pbs.org/support/solutions/12000004780",
+      "text_length": 2672,
+      "status": "fetched"
+    },
+    {
+      "url": "https://pbskids.org/getting-started",
+      "status": "failed",
+      "error": "Page too short (579 chars)"
+    },
+    {
+      "url": "https://pbskids.org/parent-guide",
+      "status": "failed",
+      "error": "Page too short (576 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 11264,
+    "candidatesTokenCount": 4,
+    "totalTokenCount": 11268,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 11264
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 2,
+  "claims_accepted_after_exact_quote_check": 1,
+  "claims_linked_to_evidence": 1,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 1,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 2,
+  "missing_sections": [
+    "capability",
+    "limit",
+    "pricing",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/pbs-kids-games/gemini-runs/20261224-152145-842747"
+}

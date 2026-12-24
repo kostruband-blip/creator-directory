@@ -1,0 +1,42 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "хочется поиграть с друзьями на собственном персональном сервере",
+      "target_user": "игрок Minecraft",
+      "workflow": [
+        "открыть информацию о сервисе личных серверов",
+        "перейти к разделу настройки или управления своим сервером"
+      ],
+      "expected_output": "возможность играть с друзьями на своем персональном сервере",
+      "required_features": [
+        "Minecraft Realms"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.minecraft.net/en-us",
+          "source_type": "official",
+          "exact_quote": "Minecraft Realms Play with your friends on your own personal server.",
+          "supports": "описание возможности игры с друзьями на персональном сервере"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Minecraft Education",
+      "note": "использование для обучения и освоения навыков дома и в школе",
+      "exact_quote": "Minecraft Education Unlock a world of learning at school and home!",
+      "source_url": "https://www.minecraft.net/en-us"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
