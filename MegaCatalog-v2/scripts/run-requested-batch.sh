@@ -8,6 +8,7 @@ export MC_ROOT
 
 REPO=/opt/creator-directory-git
 REQ="$REPO/MegaCatalog-v2/deploy/batch-request.json"
+REQ_MC="$MC_ROOT/deploy/batch-request.json"
 
 [ -d "$REPO/.git" ] || exit 0
 sudo -u ubuntu git -C "$REPO" fetch --quiet origin main
@@ -15,7 +16,22 @@ sudo -u ubuntu git -C "$REPO" reset --quiet --hard origin/main
 rsync -a --exclude ".venv/" --exclude "node/" --exclude "node_modules/" --exclude "__pycache__/" --exclude "*.pyc" --exclude "*.bak" --exclude ".env" --exclude "*.env" --exclude "data/" "$REPO/MegaCatalog-v2/" "$MC_ROOT/"
 # Права исполнения .sh не сбрасываем при синхронизации с Git.
 chmod +x "$MC_ROOT"/scripts/*.sh
-[ -f "$REQ" ] || exit 0
+# scheduler.py ниже может dispatch'нуть слоты и перезаписать заявку в $REQ_MC
+# (MC_ROOT). Поэтому заявку читаем из $REQ_MC — после scheduler.
+[ -f "$REQ_MC" ] || [ -f "$REQ" ] || exit 0
+
+# Планировщик: при наступлении слота deploy/schedule.json пишет новую
+# batch-request.json (редкий ритм, 2-4 слота/день, разнесены от 04:09 UTC).
+# Идемпотентно: слоты не отправляются повторно, не перекрывают вручную
+# поставленную заявку, которая ещё не прошла.
+# Запускаем ДО разбора полей — scheduler может dispatch'нуть заявку в $REQ_MC.
+if [ -f "$MC_ROOT/scripts/scheduler.py" ]; then
+  mkdir -p "$MC_ROOT/data"
+  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$REQ_MC" 2>&1 | tee -a "$MC_ROOT/data/scheduler.log" || true
+fi
+# scheduler писал в $REQ_MC; если он его не создал/не перезаписал — берём из REPO.
+_REQ_FINAL="$REQ_MC"
+[ -f "$REQ_MC" ] || _REQ_FINAL="$REQ"
 
 # Разделение по '|' — темы содержат пробелы, поэтому read по пробелам склеивал
 # TOPIC/PROFILE. Поля topic/profile/catalog/site_title не содержат '|'.
@@ -33,7 +49,7 @@ cat = str(d.get(\"catalog\") or \"\").strip()
 rd = str(d.get(\"redeploy\") or \"\").strip().lower() in (\"1\", \"true\", \"yes\", \"on\")
 st = str(d.get(\"site_title\") or \"\").strip()
 print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}\")
-" "$REQ")
+" "$_REQ_FINAL")
 
 # site_title из заявки → MC_SITE_TITLE (высший приоритет заголовка). Так
 # заголовок живого сайта детерминирован и не «залипает» на старое
@@ -58,14 +74,6 @@ export MC_DATA MC_EXPORTS_DIR
 # а run-draft-pipeline.mjs читает $MC_DATA/research (ENOENT при первом запуске
 # нового каталога). Все рабочие подпапки создаются заранее.
 mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
-
-# Планировщик: при наступлении слота deploy/schedule.json пишет новую
-# batch-request.json (редкий ритм, 2-4 слота/день, разнесены от 04:09 UTC).
-# Идемпотентно: слоты не отправляются повторно, не перекрывают вручную
-# поставленную заявку, которая ещё не прошла.
-if [ -f "$MC_ROOT/scripts/scheduler.py" ]; then
-  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$MC_ROOT/deploy/batch-request.json" 2>&1 | tee -a "$MC_DATA/scheduler.log" || true
-fi
 
 DONE="$MC_DATA/.last-batch-request-id"
 
