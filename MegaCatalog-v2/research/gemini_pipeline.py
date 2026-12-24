@@ -394,11 +394,30 @@ def process_one():
         seen_text_hashes = set()
         duplicate_text_count = 0
 
+        base_url = urls[0] if urls else ""
+
         for url in urls:
             if not url:
                 continue
             try:
                 page = _fetch_with_fallback(url)
+                # base-URL может редиректить на префикс языка (qustodio.com →
+                # /en/): после первого fetch'а учитываем финальную структуру
+                # пути и добавляем suffix'ы под префиксом, чтобы реально
+                # читать /en/pricing/, /en/faq/ и т.д. (раньше все suffix'ы
+                # попадали в страницу-заглушку на корне домена).
+                if url == base_url:
+                    final_url = str(page.get("url") or "").strip()
+                    fp = urlparse(final_url)
+                    fpath = (fp.path or "").strip()
+                    if (fp.scheme in {"http", "https"} and fp.netloc
+                            and fpath and fpath != "/" and fpath.endswith("/")):
+                        _prof = _active_profile()
+                        _origin = f"{fp.scheme}://{fp.netloc}"
+                        for _suf in (_prof.get("url_suffixes") or []):
+                            _cand = _origin + fpath.rstrip("/") + str(_suf)
+                            if _cand not in urls:
+                                urls.append(_cand)
                 if not page["text"].strip():
                     raise RuntimeError("No readable page text")
                 # Дедупликация по нормализованному тексту: страницы-заглушки
