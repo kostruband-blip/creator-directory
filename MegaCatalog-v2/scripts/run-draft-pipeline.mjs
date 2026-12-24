@@ -229,7 +229,10 @@ for (const entry of entries) {
   const seoDecision = (seo.review ?? seo).decision;
   const qgDecision = (gate.review ?? gate).decision;
   const edPath = path.join(runDir, "editorial.json");
-  if (!fs.existsSync(edPath) || args.includes("--rewrite")) {
+  // --refresh-editorial: пересоздать editorial.json для уже кэшированных
+  // карточек (editorial есть, но старый — до очеловечения). Не меняет
+  // структуру: тот же editorial_writer, тот же формат.
+  if (!fs.existsSync(edPath) || args.includes("--rewrite") || args.includes("--refresh-editorial")) {
     spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug], { stdio: "inherit" });
   }
   let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
@@ -246,6 +249,22 @@ for (const entry of entries) {
     if (extraNums.length > 0) edIssues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
     if ((ed.faq || []).length < 2) edIssues.push("insufficient_faq_for_indexability");
     polish = { editorial: ed, indexabilityPassed: edIssues.length === 0, indexabilityIssues: edIssues };
+  }
+  // Мягкий lint: стилистическая шероховатость — как предупреждения в
+  // отчёте (editorial_warnings). НЕ влияет на indexabilityPassed/AUTO_APPROVED:
+  // готовая подтверждённая карточка не выбрасывается в карантин из-за
+  // мелкой стилистики. Проверки на разрыв фактов остаются жёсткими.
+  const SOFT_PHRASES = ["позиция каталога", "представляет собой", "обеспечивает", "предназначен"];
+  const editorialWarnings = [];
+  const _edText = [(polish.editorial.lead || ""), ...(polish.editorial.pros || []), ...(polish.editorial.tradeoffs || []), (polish.editorial.verdict || "")].join(" ");
+  const _lower = _edText.toLowerCase();
+  for (const ph of SOFT_PHRASES) {
+    if (_lower.includes(ph)) editorialWarnings.push(`template_phrase:${ph}`);
+  }
+  for (const [i, f] of (polish.editorial.faq || []).entries()) {
+    const q = String((f && f.q) || "").trim();
+    if (!q) editorialWarnings.push(`empty_faq_q:${i}`);
+    else if (!q.endsWith("?") && !q.endsWith("？")) editorialWarnings.push(`faq_not_question:${i}`);
   }
   const autoApproved = seoDecision === "APPROVE" && qgDecision === "APPROVE" && polish.indexabilityPassed;
   const status = autoApproved ? "AUTO_APPROVED" : "QUARANTINED";
@@ -269,6 +288,7 @@ for (const entry of entries) {
     semanticVerifierFailed: Boolean(semanticVerifierFailed),
     semanticVerifierReason: semanticVerifierReason || null,
     editorial: polish.editorial,
+    editorial_warnings: editorialWarnings,
     rejectedClaims,
     cardVersion: composed.cardVersion,
   };
@@ -277,6 +297,9 @@ for (const entry of entries) {
   console.log(
     `${status.padEnd(13)} | ${item.name.padEnd(10)} | supported=${supportedClaims.length} rejected=${rejectedClaims.length} | seo=${seoDecision} qg=${qgDecision} index=${polish.indexabilityPassed}`
   );
+  if (report.editorial_warnings.length > 0) {
+    console.log(`   editorial_warnings: ${report.editorial_warnings.join(", ")}`);
+  }
   if (!autoApproved) {
     console.log("   reasons:", [...report.seoReasons, ...report.qualityGateReasons, ...report.indexabilityIssues]);
   }
