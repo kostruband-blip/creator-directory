@@ -1,0 +1,117 @@
+{
+  "candidate_id": "2d26f038b08c48b86857",
+  "item_id": "green-kid-crafts",
+  "item_name": "Green Kid Crafts",
+  "fetched_at": "2026-12-24T11:16:05Z",
+  "fetch_results": [
+    {
+      "url": "https://www.greenkidcrafts.com",
+      "text_length": 15306,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/about-green-kid-crafts/",
+      "text_length": 9645,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/about-us",
+      "text_length": 4358,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 4353,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/collections",
+      "status": "duplicate_text",
+      "text_length": 4373,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/categories",
+      "status": "duplicate_text",
+      "text_length": 4368,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 4358,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/payment",
+      "status": "duplicate_text",
+      "text_length": 4353,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/return",
+      "status": "duplicate_text",
+      "text_length": 4348,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/promo",
+      "status": "duplicate_text",
+      "text_length": 4343,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/goods",
+      "status": "duplicate_text",
+      "text_length": 4343,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/faq/",
+      "text_length": 25484,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.greenkidcrafts.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 4353,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 8927,
+    "candidatesTokenCount": 561,
+    "totalTokenCount": 9488,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8927
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 40,
+  "claims_accepted_after_exact_quote_check": 32,
+  "claims_linked_to_evidence": 32,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 38,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 1,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 7
+  },
+  "evidence_count": 33,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/green-kid-crafts/gemini-runs/20261224-111605-277715"
+}

@@ -1,0 +1,121 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родителям сложно найти время на исследование и поиск идей для творческих проектов, а также на сбор всех необходимых материалов.",
+      "target_user": "Родители, которые хотят обеспечить своим детям обогащающий опыт.",
+      "workflow": [
+        "Выберите подписку (Pick a subscription)",
+        "Получайте ежемесячную посылку (Receive a monthly crate)",
+        "Продолжайте веселье (Continue the fun)"
+      ],
+      "expected_output": "Ежемесячный новый проект со всеми материалами и инструкциями для многочасового практического веселья и обучения.",
+      "required_features": [
+        "Monthly crate",
+        "Materials and instructions",
+        "Age-appropriate projects"
+      ],
+      "limitations": [
+        "FREE shipping for U.S. subscribers",
+        "exclusions apply (for discounts)"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.kiwico.com/about-us",
+          "source_type": "official",
+          "exact_quote": "It was tough to find the time to do the research and come up with a great idea, let alone gather all the materials. KiwiCo was created to celebrate kids' natural creativity and curiosity , while helping parents who want to bring enriching experiences to their children.",
+          "supports": "target_user"
+        },
+        {
+          "source_url": "https://www.kiwico.com/",
+          "source_type": "official",
+          "exact_quote": "1 Pick a subscription 2 Receive a monthly crate 3 Continue the fun",
+          "supports": "workflow"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_2_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Занятым педагогам требуется курируемая подборка простых в реализации практических проектов.",
+      "target_user": "Школы и группы (педагоги).",
+      "workflow": [
+        "Просмотр каталога (Browse our collection/catalog)",
+        "Запрос коммерческого предложения (Request a quote)",
+        "Подача заказа на закупку (Submit a purchase order)",
+        "Бронирование консультации (Book a consultation)"
+      ],
+      "expected_output": "Наборы для классов (Classroom packs) и тематические программы обучения (STEAM programs).",
+      "required_features": [
+        "NGSS standards alignment",
+        "Bulk orders",
+        "Classroom packs"
+      ],
+      "limitations": [
+        "Educators get 10% off with code EDU10 (Applies to orders of 10+ eligible crates)"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://education.kiwico.com/catalog",
+          "source_type": "official",
+          "exact_quote": "Curated selection of easy-to-implement, hands-on projects for the busy educator",
+          "supports": "problem"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ]
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Поиск подарка, который вдохновляет на открытия и развитие творческой уверенности.",
+      "target_user": "Дарители подарков (на дни рождения, праздники).",
+      "workflow": [
+        "Использование гида по подаркам (Gift guide)",
+        "Покупка подарочной карты (Buy a gift card) или подписки",
+        "Активация карты получателем (Redeem a gift card)"
+      ],
+      "expected_output": "Подарочный набор или кредит на покупку развивающих проектов.",
+      "required_features": [
+        "Gift guide",
+        "Gift cards",
+        "Baby registry"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.kiwico.com/",
+          "source_type": "official",
+          "exact_quote": "Give the gift of wonder and discovery | KiwiCo",
+          "supports": "problem"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Individual kits",
+      "note": "Возможность попробовать один набор перед оформлением подписки.",
+      "exact_quote": "Can I try a single crate before I commit to the subscription?",
+      "source_url": "https://www.kiwico.com/"
+    },
+    {
+      "name": "Fan favorite bundles",
+      "note": "Тематические коллекции проектов, соответствующие академическим стандартам.",
+      "exact_quote": "Topic-specific collections of kid-approved projects that align with academic standards",
+      "source_url": "https://education.kiwico.com/catalog"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
