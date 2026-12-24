@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0",
+  "item_id": "castmagic",
+  "catalog": "creators",
+  "status": "researched",
+  "publication": "published",
+  "created_at": "2026-12-24T08:39:16Z",
+  "checked_at": "2026-12-24T08:44:07Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.castmagic.io",
+      "title": "Castmagic | Connect Your Media Library to Claude and ChatGPT",
+      "type": "official_website",
+      "retrieved_at": "2026-12-24T08:39:16Z",
+      "last_checked_at": "2026-12-24T08:39:16Z",
+      "http_status": 200,
+      "final_url": "https://www.castmagic.io",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Castmagic | Connect Your Media Library to Claude and ChatGPT"
+        },
+        {
+          "id": "s2",
+          "text": "Bring every podcast, video and call into one library, transcribed and connected to Claude and ChatGPT. Search it, quote it, and turn it into show notes, clips, posts and newsletters."
+        },
+        {
+          "id": "s3",
+          "text": "… Uploading... Uploading Community Newsletter Submit You’re on the list. We’ll send you the good stuff — never spam. © 2026 Castmagic. All rights reserved."
+        },
+        {
+          "id": "s4",
+          "text": "… ✂ Clips ✎ Edit transcription Speakers 2 Get Started → Product Sign In Features Transcription For Teams Tools Pricing API Documentation Company Customers Get a demo Contact Privacy Terms Resources Blog Support Affiliate Program Affiliate Terms Friends of …"
+        }
+      ],
+      "content_sha256": "5b6848c1a675cac405f628654f89ad90b7e3fcb347b13da2a53d942113a3af64"
+    },
+    {
+      "id": "src-002",
+      "url": "https://www.castmagic.io/pricing",
+      "title": "Pricing | Castmagic - 10x your content with AI",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-24T08:39:16Z",
+      "last_checked_at": "2026-12-24T08:39:16Z",
+      "http_status": 200,
+      "final_url": "https://www.castmagic.io/pricing",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Uploading... Uploading Community Newsletter Submit You’re on the list. We’ll send you the good stuff — never spam. © 2026 Castmagic. All rights reserved."
+        },
+        {
+          "id": "s2",
+          "text": "… & blocks ✓ ✓ ✓ Integrations Zoom ✓ ✓ ✓ Google Drive ✓ ✓ ✓ Zapier ✓ ✓ ✓ RSS ✓ ✓ ✓ YouTube / TikTok / Instagram import ✓ ✓ ✓ API access ✕ ✓ ✓ Support Support level Standard Standard Priority Slack community (1.7k+ members) ✓ ✓ ✓ Live chat support ✓ ✓ ✓ …"
+        },
+        {
+          "id": "s3",
+          "text": "… Monthly Annually Save 30% Annually Flexible Pricing Options Upgrade or downgrade at any time. Hobby Try it for real $ 19 per month, billed annually · $239/yr Try Castmagic Starter Your content home $ 48 per month, billed annually · $579/yr Try …"
+        }
+      ],
+      "content_sha256": "948130834f3365868cca7ab02086d8d396d967bd68256907f7a638e2d2f4595a"
+    },
+    {
+      "id": "src-003",
+      "url": "https://www.castmagic.io/about",
+      "title": "About | Castmagic - 10x your content with AI",
+      "type": "official_website",
+      "retrieved_at": "2026-12-24T08:39:16Z",
+      "last_checked_at": "2026-12-24T08:39:16Z",
+      "http_status": 200,
+      "final_url": "https://www.castmagic.io/about",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Uploading... Uploading Community Newsletter Submit You’re on the list. We’ll send you the good stuff — never spam. © 2026 Castmagic. All rights reserved."
+        },
+        {
+          "id": "s2",
+          "text": "… ✂ Clips ✎ Edit transcription Speakers 2 Get Started → Product Sign In Features Transcription For Teams Tools Pricing API Documentation Company Customers Get a demo Contact Privacy Terms Resources Blog Support Affiliate Program Affiliate Terms Friends of …"
+        }
+      ],
+      "content_sha256": "1128f8d72e9a9cebf53837b6d7ac0783d49f9c1a9d6ea1931296164b6572819e"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "api",
+      "value": true,
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s2",
+        "src-003#s2"
+      ],
+      "checked_at": "2026-12-24T08:39:16Z",
+      "confidence": "medium",
+      "notes": "an API is named on the official site"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "Castmagic",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-24T08:39:16Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.paid_from",
+      "value": "$ 19 per month",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-24T08:39:16Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-24T08:39:16Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "publisher",
+      "value": "Castmagic",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1",
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-24T08:39:16Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "purpose",
+      "value": "Bring every podcast, video and call into one library, transcribed and connected to Claude and ChatGPT. Search it, quote it, and turn it into show notes, clips, posts and newsletters.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-24T08:39:16Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://www.castmagic.io",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-24T08:39:16Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-24T08:39:16Z",
+      "pages": [
+        {
+          "url": "https://www.castmagic.io",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.castmagic.io/pricing",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://api.castmagic.io/docs",
+          "kind": "docs",
+          "status": 0,
+          "read": false,
+          "why": "robots.txt did not answer: the site is not read (RFC 9309)"
+        },
+        {
+          "url": "https://www.castmagic.io/about",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [
+        {
+          "url": "https://api.castmagic.io/docs",
+          "why": "robots.txt did not answer: the site is not read (RFC 9309)"
+        }
+      ],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007"
+      ]
+    },
+    "controller": {
+      "item_id": "castmagic",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-24T08:44:07Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "researched:None:None:None:None:cd844632c94f:074cfbd878ca:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "B",
+          "kind": "no_text",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "no text written yet",
+          "action": "wait for the Enrichment Engine (text not written yet)"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "wait for the Enrichment Engine (text not written yet)"
+      ],
+      "components": {
+        "research": {
+          "status": "researched",
+          "engine": "research-1",
+          "at": "2026-12-24T08:39:16Z",
+          "sources": 3,
+          "claims": 7,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/castmagic.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "created",
+      "target": "castmagic"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.castmagic.io",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://www.castmagic.io/pricing",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://www.castmagic.io/about",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "api",
+        "value": true,
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "Castmagic",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$ 19 per month",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "publisher",
+        "value": "Castmagic",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "purpose",
+        "value": "Bring every podcast, video and call into one library, transcribed and connected to Claude and ChatGPT. Search it, quote it, and turn it into show notes, clips, posts and newsletters.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://www.castmagic.io",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:16Z",
+      "event": "status_changed",
+      "target": "castmagic",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:07Z",
+      "event": "quality_decision",
+      "target": "castmagic",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): no_text"
+    }
+  ]
+}

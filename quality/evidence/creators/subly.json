@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "item_id": "subly",
+  "catalog": "creators",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2026-12-24T08:38:55Z",
+  "checked_at": "2026-12-24T08:44:07Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.getsubly.com",
+      "title": "",
+      "type": "official_website",
+      "retrieved_at": "2026-12-24T08:38:55Z",
+      "last_checked_at": "2026-12-24T08:38:55Z",
+      "http_status": 200,
+      "final_url": "https://www.accessiway.com/solutions/video-and-audio-accessibility",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": ".StylableButton2545352419__root{-archetype:box;cursor:pointer;box-sizing:border-box;touch-action:manipulation;border:0;width:100%;min-width:10px;height:100%;min-height:10px;padding:0;display:block}.St"
+        }
+      ],
+      "content_sha256": "f9339856832d94f474e5a24f73cf32685fb13e365bba358822c94023838d705f"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "url",
+      "value": "https://www.accessiway.com/solutions/video-and-audio-accessibility",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-24T08:38:55Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-24T08:38:55Z",
+      "pages": [
+        {
+          "url": "https://www.getsubly.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [
+        "name",
+        "purpose",
+        "pricing.type"
+      ],
+      "claims": [
+        "claim-001"
+      ]
+    },
+    "controller": {
+      "item_id": "subly",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-24T08:44:07Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:2226a3defc4f:5220c0b73c46:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "research_incomplete",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "required facts not confirmed: name, purpose, pricing.type",
+          "action": "research again: required facts are not confirmed"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "research again: required facts are not confirmed"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2026-12-24T08:38:55Z",
+          "sources": 1,
+          "claims": 1,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/subly.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-24T08:38:55Z",
+      "event": "created",
+      "target": "subly"
+    },
+    {
+      "at": "2026-12-24T08:38:55Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.getsubly.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:55Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "url",
+        "value": "https://www.accessiway.com/solutions/video-and-audio-accessibility",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:55Z",
+      "event": "status_changed",
+      "target": "subly",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:44:07Z",
+      "event": "quality_decision",
+      "target": "subly",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): research_incomplete"
+    }
+  ]
+}

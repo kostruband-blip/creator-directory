@@ -1,0 +1,2711 @@
+{
+  "schema_version": "1.0",
+  "item_id": "sendshort",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-24T08:38:48Z",
+  "checked_at": "2026-12-24T08:44:07Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://sendshort.ai",
+      "title": "SendShort: Create Viral Shorts Instantly with AI",
+      "type": "official_website",
+      "retrieved_at": "2026-12-24T08:38:48Z",
+      "last_checked_at": "2026-12-24T08:38:48Z",
+      "http_status": 200,
+      "final_url": "https://sendshort.ai",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "SendShort: Create Viral Shorts Instantly with AI"
+        },
+        {
+          "id": "s2",
+          "text": "Turn long videos into viral short clips with SendShort AI. It works for any video."
+        },
+        {
+          "id": "s3",
+          "text": "… vs Captions App SendShort vs Klap.app SendShort vs Submagic SendShort vs VEED.io The Best Opus Clip Alternative © 2026 SendShort, PXCH Holding I, LLC. All rights reserved. 100% safe payments via | Need help? Call us: +1 877-812-8378 Accepting + …"
+        },
+        {
+          "id": "s4",
+          "text": "… · video → moments[] clip_video · moments → shorts schedule_short · TikTok, YouTube Grok Bot Codex Cursor Hermes n8n Zapier REST API Also works with Features Edit faster. Create more. Turn raw footage into polished, engaging videos in minutes, not hours. …"
+        }
+      ],
+      "content_sha256": "e98e4bf4c29982191290cd89915cadb2965ff30ec4f1e826813b25e23805251e"
+    },
+    {
+      "id": "src-002",
+      "url": "https://sendshort.ai/pricing/",
+      "title": "SendShort Pricing: Plans from $15/month",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-24T08:38:48Z",
+      "last_checked_at": "2026-12-24T08:38:48Z",
+      "http_status": 200,
+      "final_url": "https://sendshort.ai/pricing/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… vs Captions App SendShort vs Klap.app SendShort vs Submagic SendShort vs VEED.io The Best Opus Clip Alternative © 2026 SendShort, PXCH Holding I, LLC. All rights reserved. 100% safe payments via | Need help? Call us: +1 877-812-8378 Accepting + …"
+        },
+        {
+          "id": "s2",
+          "text": "SendShort Pricing: Plans from $15/month Skip to content AI Agents Our Product Create Viral captions Animated styles in 100+ languages Long video to shorts AI picks …"
+        },
+        {
+          "id": "s3",
+          "text": "… Each finished clip you create or import counts as one. A 60-minute podcast that becomes 8 clips uses 8 shorts. Is there a free trial? Not at the moment. If SendShort isn't right for you, ask for a refund within 24 hours of paying. Do unused shorts roll …"
+        },
+        {
+          "id": "s4",
+          "text": "… 60 fps Convert to 9:16, 1:1 and 16:9 More AI & Automations 10 Automated Series Team Owner + 2 Team Members Up to 10 People, $10/mo per Extra Seat Starter Perfect for getting started with short-form content $15 / Per Month Get Started Cancel anytime Import …"
+        }
+      ],
+      "content_sha256": "64cf96477f56a53ec0b91ef8d50ffafbfb1f51b492b5d31aad32a519396ce0c0"
+    },
+    {
+      "id": "src-003",
+      "url": "https://sendshort.ai/api/",
+      "title": "Video Editing API | SendShort",
+      "type": "official_documentation",
+      "retrieved_at": "2026-12-24T08:38:48Z",
+      "last_checked_at": "2026-12-24T08:38:48Z",
+      "http_status": 200,
+      "final_url": "https://sendshort.ai/api/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… vs Captions App SendShort vs Klap.app SendShort vs Submagic SendShort vs VEED.io The Best Opus Clip Alternative © 2026 SendShort, PXCH Holding I, LLC. All rights reserved. 100% safe payments via | Need help? Call us: +1 877-812-8378 Accepting + …"
+        },
+        {
+          "id": "s2",
+          "text": "… editing to your product. Send a video link, get short clips with captions back, and schedule them to TikTok and YouTube. A REST API with webhooks, from Professional ($29/month). Get started Use it from an AI agent POST /api/v1/import cURL JavaScript Python …"
+        }
+      ],
+      "content_sha256": "9ca0f14f3659f7421f60bee9c8979b9f38f5ef641fa758593f50c79b55227a4b"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "api",
+      "value": true,
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-003#s2"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "medium",
+      "notes": "an API is named on the official site"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "SendShort",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.paid_from",
+      "value": "$10/mo",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s4"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.trial",
+      "value": "free trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "publisher",
+      "value": "SendShort",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1",
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "purpose",
+      "value": "Turn long videos into viral short clips with SendShort AI. It works for any video.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "url",
+      "value": "https://sendshort.ai",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-24T08:38:48Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-24T08:39:22Z",
+    "profile": "creators",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "724be8640ba8ade2ffe42ccd5f53d4ed53627a7f021c28409a58175afcf73751",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "SendShort is an AI tool that turns long videos into short clips, and the site says it works for any video.",
+          "claims": [
+            "claim-002",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Users who want to turn long videos into short clips using AI.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "The site says teams can use it, mentioning an owner with team members and extra seats.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "According to the site, developers can connect it to products or AI agents through its API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Turning long videos into short clips with AI.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "The site says users can send a video link via API to receive short clips with captions.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "According to the pricing page, converting videos to 9:16, 1:1, and 16:9 formats.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "The site says it can schedule short clips to TikTok and YouTube via its API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Turns long videos into short clips using AI.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "The site says it offers a REST API with webhooks starting from the Professional plan at $29/month.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "According to the pricing page, it provides captions with animated styles in 100+ languages.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "According to the pricing page, it supports 60 fps output and conversion to 9:16, 1:1, and 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "According to the pricing page, it offers automated series and team seats.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "According to the pricing page, plans are paid from $15/month, with extra seats at $10/mo. There is currently no trial, but refunds can be requested within 24 hours of paying.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "The site says it works for any video when turning long videos into short clips.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Offers a 24-hour refund window after paying if the product is not right for you.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "The site says a REST API with webhooks is available for automation and product integrations.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "According to the pricing page, subscriptions can be canceled anytime.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "There is no trial available at the moment.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "According to the pricing page, it requires a paid plan.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "The site says the REST API is only available starting from the Professional plan at $29/month.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "When you want to turn long videos into short clips with AI.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "According to the site, when you need a REST API to generate captioned clips and schedule them.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "According to the pricing page, when you need team seats or video format conversion to 9:16, 1:1, or 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "When you want a trial before paying.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "According to the pricing page, when you do not want a paid subscription.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "The site says API access starts at $29/month, so another option may fit if you need lower-cost API access.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "SendShort — это ИИ-инструмент, который превращает длинные видео в короткие клипы, и на сайте указано, что он работает для любого видео.",
+          "claims": [
+            "claim-002",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Пользователи, которые хотят превращать длинные видео в короткие клипы с помощью ИИ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На сайте указано, что команды могут использовать его, и упоминается владелец с участниками команды и дополнительными местами.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Согласно сайту, разработчики могут подключать его к продуктам или ИИ-агентам через его API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Превращение длинных видео в короткие клипы с помощью ИИ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На сайте указано, что пользователи могут отправить ссылку на видео через API, чтобы получить короткие клипы с субтитрами.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, конвертация видео в форматы 9:16, 1:1 и 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "На сайте указано, что он может планировать короткие клипы в TikTok и YouTube через свой API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Превращает длинные видео в короткие клипы с помощью ИИ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На сайте указано, что он предлагает REST API с вебхуками начиная с плана Professional за $29/month.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, он предоставляет субтитры с анимированными стилями на 100+ языках.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, он поддерживает вывод 60 fps и конвертацию в 9:16, 1:1 и 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, он предлагает автоматизированные серии и командные места.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Согласно странице с ценами, тарифы оплачиваются от $15/month, а дополнительные места — по $10/mo. В настоящее время пробной версии нет, но возврат средств можно запросить в течение 24 часов после оплаты.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "На сайте указано, что он работает для любого видео при превращении длинных видео в короткие клипы.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Предлагает 24-часовое окно для возврата средств после оплаты, если продукт вам не подходит.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "На сайте указано, что REST API с вебхуками доступен для автоматизации и интеграций с продуктами.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, подписки можно отменить в любое время.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "В настоящее время пробная версия недоступна.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, требуется платный тариф.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "На сайте указано, что REST API доступен только начиная с плана Professional за $29/month.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Когда вы хотите превращать длинные видео в короткие клипы с помощью ИИ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Согласно сайту, когда вам нужен REST API для создания клипов с субтитрами и их планирования.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, когда вам нужны командные места или конвертация формата видео в 9:16, 1:1 или 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Когда вы хотите пробную версию перед оплатой.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "Согласно странице с ценами, когда вы не хотите платную подписку.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "На сайте указано, что доступ к API начинается от $29/month, поэтому другой вариант может подойти, если вам нужен более дешевый доступ к API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "SendShort — це ШІ-інструмент, який перетворює довгі відео на короткі кліпи, і на сайті зазначено, що він працює для будь-якого відео.",
+          "claims": [
+            "claim-002",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Користувачі, які хочуть перетворювати довгі відео на короткі кліпи за допомогою ШІ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На сайті зазначено, що команди можуть використовувати його, згадуючи власника з членами команди та додатковими місцями.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Згідно з сайтом, розробники можуть підключати його до продуктів або ШІ-агентів через його API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Перетворення довгих відео на короткі кліпи за допомогою ШІ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На сайті зазначено, що користувачі можуть надіслати посилання на відео через API, щоб отримати короткі кліпи із субтитрами.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, конвертація відео у формати 9:16, 1:1 та 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "На сайті зазначено, що він може планувати короткі кліпи у TikTok та YouTube через свій API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Перетворює довгі відео на короткі кліпи за допомогою ШІ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "На сайті зазначено, що він пропонує REST API з вебхуками починаючи з плану Professional за $29/month.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, він надає субтитри з анімованими стилями 100+ мовами.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, він підтримує вивід 60 fps та конвертацію у 9:16, 1:1 та 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, він пропонує автоматизовані серії та командні місця.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Згідно зі сторінкою з цінами, плани оплачуються від $15/month, з додатковими місцями по $10/mo. Наразі немає пробної версії, але повернення коштів можна запросити протягом 24 годин після оплати.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "На сайті зазначено, що він працює для будь-якого відео під час перетворення довгих відео на короткі кліпи.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Пропонує 24-годинний період для повернення коштів після оплати, якщо продукт вам не підходить.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "На сайті зазначено, що REST API з вебхуками доступний для автоматизації та інтеграцій з продуктами.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, передплати можна скасувати у будь-який час.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Наразі пробна версія недоступна.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, потрібен платний план.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "На сайті зазначено, що REST API доступний лише починаючи з плану Professional за $29/month.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Коли ви хочете перетворювати довгі відео на короткі кліпи за допомогою ШІ.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Згідно з сайтом, коли вам потрібен REST API для створення кліпів із субтитрами та їхнього планування.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, коли вам потрібні командні місця або конвертація формату відео у 9:16, 1:1 або 16:9.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Коли ви хочете пробну версію перед оплатою.",
+            "claims": [
+              "claim-004"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з цінами, коли ви не хочете платну передплату.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "На сайті зазначено, що доступ до API починається від $29/month, тому інший варіант може підійти, якщо вам потрібен дешевший доступ до API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [
+      "2short-ai",
+      "koshorts-ai-studio",
+      "autoshorts-ai"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: platforms, pricing.free_plan, audience, features",
+      "partially verified (hedged in the text): api, pricing.paid_from, pricing.type, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005",
+      "claim-007"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-24T08:43:44Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.5-flash-lite",
+      "writer_model_version": "gemini-3.6-flash",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "724be8640ba8ade2ffe42ccd5f53d4ed53627a7f021c28409a58175afcf73751",
+      "summary": {
+        "verified": 7,
+        "partially_verified": 13,
+        "unverified": 5,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 2,
+        "needs_human_review": 0,
+        "checked": 27
+      },
+      "critical_errors": [
+        {
+          "id": "when_alternative.1",
+          "kind": "unsupported",
+          "text": "when_alternative.1: states facts, so it needs a source"
+        },
+        {
+          "id": "when_alternative.2",
+          "kind": "unsupported",
+          "text": "when_alternative.2: states facts, so it needs a source"
+        },
+        {
+          "id": "when_alternative.3",
+          "kind": "unsupported",
+          "text": "when_alternative.3: states facts, so it needs a source"
+        }
+      ],
+      "warnings": [
+        "audience.1: no source (audience_claim)",
+        "when_to_choose.3: no source (editorial_interpretation)"
+      ],
+      "recommendations": [
+        "audience.1: remove or neutralise (no source; it is not a fact the card needs)",
+        "when_to_choose.3: remove or neutralise (no source; it is not a fact the card needs)",
+        "when_alternative.1: remove it or leave the field empty ('not established') until a source confirms it; a new text version is checked again",
+        "when_alternative.2: remove it or leave the field empty ('not established') until a source confirms it; a new text version is checked again",
+        "when_alternative.3: remove it or leave the field empty ('not established') until a source confirms it; a new text version is checked again"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "SendShort is an AI tool that turns long videos into short clips, and the site says it works for any video.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-007"
+          ],
+          "values": [
+            "Turn long videos into viral short clips with SendShort AI. It works for any video."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai"
+          ],
+          "evidence_quote": "Turn long videos into viral short clips with SendShort AI. It works for any video.",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly confirms it turns long videos into short clips and works for any video.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "Users who want to turn long videos into short clips using AI.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "This is a descriptive summary of user intent rather than an explicit factual claim from the text.",
+          "rule_notes": [
+            "states facts, so it needs a source"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.2",
+          "section": "audience",
+          "lang": "en",
+          "text": "The site says teams can use it, mentioning an owner with team members and extra seats.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$10/mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Team Owner + 2 Team Members Up to 10 People, $10/mo per Extra Seat",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page explicitly mentions team owners, team members, and extra seats.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.3",
+          "section": "audience",
+          "lang": "en",
+          "text": "According to the site, developers can connect it to products or AI agents through its API.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim",
+            "audience_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/api/"
+          ],
+          "evidence_quote": "A REST API with webhooks, from Professional ($29/month). Get started Use it from an AI agent POST /api/v1/import cURL JavaScript Python",
+          "checker_verdict": "supported",
+          "explanation": "The documentation mentions developers tools like API, cURL, JavaScript, Python, and AI agents.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Turning long videos into short clips with AI.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "Turn long videos into viral short clips with SendShort AI. It works for any video."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai"
+          ],
+          "evidence_quote": "Turn long videos into viral short clips with SendShort AI.",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms turning long videos into short clips using AI.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.2",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "The site says users can send a video link via API to receive short clips with captions.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/api/"
+          ],
+          "evidence_quote": "Send a video link, get short clips with captions back",
+          "checker_verdict": "supported",
+          "explanation": "The documentation explicitly states sending a video link via API and getting captioned clips back.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.3",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "According to the pricing page, converting videos to 9:16, 1:1, and 16:9 formats.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$10/mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Convert to 9:16, 1:1 and 16:9",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page lists video format conversions to 9:16, 1:1, and 16:9.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.4",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "The site says it can schedule short clips to TikTok and YouTube via its API.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/api/"
+          ],
+          "evidence_quote": "schedule them to TikTok and YouTube",
+          "checker_verdict": "supported",
+          "explanation": "The documentation confirms scheduling short clips to TikTok and YouTube.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "Turns long videos into short clips using AI.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "Turn long videos into viral short clips with SendShort AI. It works for any video."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai"
+          ],
+          "evidence_quote": "Turn long videos into viral short clips with SendShort AI.",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly supports AI-based long-to-short video conversion.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "The site says it offers a REST API with webhooks starting from the Professional plan at $29/month.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/api/"
+          ],
+          "evidence_quote": "A REST API with webhooks, from Professional ($29/month).",
+          "checker_verdict": "supported",
+          "explanation": "The pricing and API details match the statement precisely.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.3",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the pricing page, it provides captions with animated styles in 100+ languages.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "paid"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Animated styles in 100+ languages",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page confirms animated caption styles in 100+ languages.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.4",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the pricing page, it supports 60 fps output and conversion to 9:16, 1:1, and 16:9.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$10/mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "60 fps Convert to 9:16, 1:1 and 16:9",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly mentions 60 fps output and format conversions.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.5",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the pricing page, it offers automated series and team seats.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$10/mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "10 Automated Series Team Owner + 2 Team Members Up to 10 People",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page mentions automated series and team seats.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "According to the pricing page, plans are paid from $15/month, with extra seats at $10/mo. There is currently no trial, but refunds can be requested within 24 hours of paying.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ],
+          "values": [
+            "$10/mo",
+            "free trial"
+          ],
+          "source_refs": [
+            "src-002#s4",
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "$15 / Per Month",
+          "checker_verdict": "supported",
+          "explanation": "The pricing details for plans starting at $15/month, extra seats at $10/mo, lack of a trial, and 24-hour refunds are all supported.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "The site says it works for any video when turning long videos into short clips.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "Turn long videos into viral short clips with SendShort AI. It works for any video."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai"
+          ],
+          "evidence_quote": "It works for any video.",
+          "checker_verdict": "supported",
+          "explanation": "The site explicitly states it works for any video.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.2",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Offers a 24-hour refund window after paying if the product is not right for you.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "free trial"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "If SendShort isn't right for you, ask for a refund within 24 hours of paying.",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page explicitly offers a refund within 24 hours of paying.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.3",
+          "section": "advantages",
+          "lang": "en",
+          "text": "The site says a REST API with webhooks is available for automation and product integrations.",
+          "type": "availability_claim",
+          "types": [
+            "availability_claim",
+            "feature_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/api/"
+          ],
+          "evidence_quote": "A REST API with webhooks",
+          "checker_verdict": "supported",
+          "explanation": "The documentation mentions a REST API with webhooks for integrations.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.4",
+          "section": "advantages",
+          "lang": "en",
+          "text": "According to the pricing page, subscriptions can be canceled anytime.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$10/mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Cancel anytime",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page explicitly states you can cancel anytime.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.1",
+          "section": "limitations",
+          "lang": "en",
+          "text": "There is no trial available at the moment.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "free trial"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Is there a free trial? Not at the moment.",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly confirms there is no free trial available right now.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.2",
+          "section": "limitations",
+          "lang": "en",
+          "text": "According to the pricing page, it requires a paid plan.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "$10/mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Starter Perfect for getting started with short-form content $15 / Per Month",
+          "checker_verdict": "supported",
+          "explanation": "The pricing structure requires a paid subscription plan.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.3",
+          "section": "limitations",
+          "lang": "en",
+          "text": "The site says the REST API is only available starting from the Professional plan at $29/month.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai/api/"
+          ],
+          "evidence_quote": "A REST API with webhooks, from Professional ($29/month).",
+          "checker_verdict": "supported",
+          "explanation": "The documentation states the API starts from the Professional plan at $29/month.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.1",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "When you want to turn long videos into short clips with AI.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "NOT_APPLICABLE",
+          "kind": null,
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "This is editorial guidance rather than an explicit factual claim.",
+          "rule_notes": [
+            "editorial advice without a fact of its own"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.2",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "According to the site, when you need a REST API to generate captioned clips and schedule them.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "NOT_APPLICABLE",
+          "kind": null,
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "This is a conditional recommendation formulated by the editor.",
+          "rule_notes": [
+            "editorial advice without a fact of its own"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.3",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "According to the pricing page, when you need team seats or video format conversion to 9:16, 1:1, or 16:9.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "This is editorial advice based on feature availability.",
+          "rule_notes": [
+            "states facts, so it needs a source"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_alternative.1",
+          "section": "when_alternative",
+          "lang": "en",
+          "text": "When you want a trial before paying.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "Editorial advice regarding alternatives.",
+          "rule_notes": [
+            "states facts, so it needs a source"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_alternative.2",
+          "section": "when_alternative",
+          "lang": "en",
+          "text": "According to the pricing page, when you do not want a paid subscription.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "Editorial advice regarding paid subscriptions.",
+          "rule_notes": [
+            "states facts, so it needs a source"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_alternative.3",
+          "section": "when_alternative",
+          "lang": "en",
+          "text": "The site says API access starts at $29/month, so another option may fit if you need lower-cost API access.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "feature_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "no_fact",
+          "explanation": "Editorial recommendation based on pricing tiers.",
+          "rule_notes": [
+            "states facts, so it needs a source"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "paid",
+          "evidence_values": [
+            "paid"
+          ],
+          "claim_ids": [
+            "claim-005"
+          ],
+          "status": "PARTIALLY_VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "SendShort automatically turns long YouTube videos into vertical Shorts, Reels, and TikToks with AI clipping, animated captions, and reframing.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005",
+            "claim-007"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Turn long videos into viral short clips with SendShort AI. It works for any video.",
+            "paid"
+          ],
+          "source_refs": [
+            "src-001#s2",
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://sendshort.ai",
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Turn long videos into viral short clips with SendShort AI.",
+          "checker_verdict": "partially_supported",
+          "explanation": "While turning long videos into short clips with AI is supported, specific mentions of 'YouTube videos', 'vertical Shorts, Reels, and TikToks' are extrapolated beyond direct quotes.",
+          "rule_notes": [
+            "the checker named quotes that do not exist: src-004#s4"
+          ],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "It saves short-form creators hours of manual cutting and subtitling every week.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001",
+            "claim-003"
+          ],
+          "writer_claims": [],
+          "values": [
+            true,
+            "$10/mo"
+          ],
+          "source_refs": [
+            "src-001#s4",
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://sendshort.ai",
+            "https://sendshort.ai/pricing/"
+          ],
+          "evidence_quote": "Edit faster. Create more. Turn raw footage into polished, engaging videos in minutes, not hours.",
+          "checker_verdict": "partially_supported",
+          "explanation": "The text states editing faster and saving hours, but 'short-form creators' and 'every week' add specific unquoted details.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 2
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.4",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.4",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.4",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.4",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.5",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.5",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.4",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.4",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.3",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.3",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-24T08:44:07Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "724be8640ba8ade2ffe42ccd5f53d4ed53627a7f021c28409a58175afcf73751",
+      "fact_check_version": 1,
+      "review_key": "1:724be8640ba8ade2:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 8.8,
+          "explanation": "closest card: Suno, 11% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 28 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 10.0,
+          "explanation": "406 words, 9 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 10.0,
+          "explanation": "answers 6 of 6 questions of a visitor",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 7 of 27 statements verified, 13 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: when_alternative.1: states facts, so it needs a source; when_alternative.2: states facts, so it needs a source"
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.9,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: when_alternative.1: states facts, so it needs a source; when_alternative.2: states facts, so it needs a source"
+        }
+      ],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more",
+        "fix the Fact Checker's critical errors first"
+      ],
+      "similar_cards": [
+        {
+          "id": "suno",
+          "name": "Suno",
+          "similarity": 0.118,
+          "compared_with": "published description"
+        },
+        {
+          "id": "blotato",
+          "name": "Blotato",
+          "similarity": 0.091,
+          "compared_with": "published description"
+        },
+        {
+          "id": "remove-bg",
+          "name": "remove.bg",
+          "similarity": 0.071,
+          "compared_with": "published description"
+        },
+        {
+          "id": "copy-ai",
+          "name": "Copy.ai",
+          "similarity": 0.069,
+          "compared_with": "published description"
+        },
+        {
+          "id": "socialinsider",
+          "name": "Socialinsider",
+          "similarity": 0.067,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/sendshort/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/sendshort/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/sendshort/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-24T08:38:48Z",
+      "pages": [
+        {
+          "url": "https://sendshort.ai",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://sendshort.ai/pricing/",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://sendshort.ai/api/",
+          "kind": "docs",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ]
+    },
+    "controller": {
+      "item_id": "sendshort",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-24T08:44:07Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REVISE",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:724be8640ba8:cea5a7516ee6:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 80,
+        "parts": {
+          "facts": 57,
+          "value": 80,
+          "editing": 100,
+          "originality": 88,
+          "technical": 100,
+          "structure": 100
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "fact_errors",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "when_alternative.1: states facts, so it needs a source; when_alternative.2: states facts, so it needs a source; when_alternative.3: states facts, so it needs a source",
+          "action": "a new text version without the unsupported / wrong statements"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "C",
+          "kind": "fact_warning",
+          "route": null,
+          "severity": "warning",
+          "text": "audience.1: no source (audience_claim)",
+          "action": ""
+        },
+        {
+          "group": "C",
+          "kind": "fact_warning",
+          "route": null,
+          "severity": "warning",
+          "text": "when_to_choose.3: no source (editorial_interpretation)",
+          "action": ""
+        }
+      ],
+      "questions": [],
+      "actions": [
+        "a new text version without the unsupported / wrong statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-24T08:38:48Z",
+          "sources": 3,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.6-flash",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.5-flash-lite",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/sendshort.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {
+        "requested": true,
+        "attempt": 1,
+        "for_version": 1,
+        "fact_base_sha256": "724be8640ba8ade2ffe42ccd5f53d4ed53627a7f021c28409a58175afcf73751",
+        "requested_at": "2026-12-24T08:44:07Z",
+        "problems": [
+          "fact_errors: when_alternative.1: states facts, so it needs a source; when_alternative.2: states facts, so it needs a source; when_alternative.3: states facts, so it needs a source",
+          "fix the Fact Checker's critical errors first"
+        ]
+      },
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "created",
+      "target": "sendshort"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://sendshort.ai",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://sendshort.ai/pricing/",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://sendshort.ai/api/",
+        "type": "official_documentation"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "api",
+        "value": true,
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "SendShort",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$10/mo",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.trial",
+        "value": "free trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "publisher",
+        "value": "SendShort",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "purpose",
+        "value": "Turn long videos into viral short clips with SendShort AI. It works for any video.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "url",
+        "value": "https://sendshort.ai",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:38:48Z",
+      "event": "status_changed",
+      "target": "sendshort",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:22Z",
+      "event": "enrichment_saved",
+      "target": "sendshort",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.6-flash",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-24T08:39:22Z",
+      "event": "status_changed",
+      "target": "sendshort",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-24T08:43:44Z",
+      "event": "fact_check_saved",
+      "target": "sendshort",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-24T08:44:07Z",
+      "event": "seo_review_saved",
+      "target": "sendshort",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-24T08:44:07Z",
+      "event": "quality_decision",
+      "target": "sendshort",
+      "new": {
+        "decision": "REVISE",
+        "score": 80
+      },
+      "reason": "Quality Controller (quality-1): fact_errors"
+    }
+  ]
+}

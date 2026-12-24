@@ -1,0 +1,1453 @@
+{
+  "schema_version": "1.0",
+  "item_id": "missrose",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-24T08:39:04Z",
+  "checked_at": "2026-12-24T08:44:07Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://missrose.org",
+      "title": "Home - MissRose",
+      "type": "official_website",
+      "retrieved_at": "2026-12-24T08:39:04Z",
+      "last_checked_at": "2026-12-24T08:39:04Z",
+      "http_status": 200,
+      "final_url": "https://missrose.org",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Home - MissRose"
+        },
+        {
+          "id": "s2",
+          "text": "Documentation for @MissRose_bot"
+        },
+        {
+          "id": "s3",
+          "text": "… Advanced Advanced features Silent Actions Bot To Bot FAQ About us Custom Rose Bots Back to top Copyright © 2018-2026 Believable Bots Made with Material for MkDocs"
+        }
+      ],
+      "content_sha256": "6274848e46c42f1dcbabff49ea3976b6c83a233068703f97e5c734370c3fb6da"
+    },
+    {
+      "id": "src-002",
+      "url": "https://missrose.org/FAQ/",
+      "title": "FAQ - MissRose",
+      "type": "official_faq",
+      "retrieved_at": "2026-12-24T08:39:04Z",
+      "last_checked_at": "2026-12-24T08:39:04Z",
+      "http_status": 200,
+      "final_url": "https://missrose.org/FAQ/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… with any token, including any listed here. Back to top Previous Bot To Bot Next About us Copyright © 2018-2026 Believable Bots Made with Material for MkDocs"
+        },
+        {
+          "id": "s2",
+          "text": "… their own private Rose instances, with lots of added customisation options, and features which cannot be added to Rose's free version for logistical or performance reasons. More details are available on our business website ! How do you make money? Spam is …"
+        }
+      ],
+      "content_sha256": "d69bcf50421539a8c64a4cefa7577f880f4607ef648e8e59aeaeacbb7d497869"
+    },
+    {
+      "id": "src-003",
+      "url": "https://missrose.org/docs/",
+      "title": "Introduction - MissRose",
+      "type": "official_documentation",
+      "retrieved_at": "2026-12-24T08:39:04Z",
+      "last_checked_at": "2026-12-24T08:39:04Z",
+      "http_status": 200,
+      "final_url": "https://missrose.org/docs/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… or use the search above. Cheers, and good luck! Back to top Previous Home Next Getting started Copyright © 2018-2026 Believable Bots Made with Material for MkDocs"
+        }
+      ],
+      "content_sha256": "e33ebd6f5249467ace17cc2cb271fc679c99303039f39f581bbf9c03a6af5401"
+    },
+    {
+      "id": "src-004",
+      "url": "https://missrose.org/about-us/",
+      "title": "About us - MissRose",
+      "type": "official_website",
+      "retrieved_at": "2026-12-24T08:39:04Z",
+      "last_checked_at": "2026-12-24T08:39:04Z",
+      "http_status": 200,
+      "final_url": "https://missrose.org/about-us/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… like to extend a big thank you to them all! Back to top Previous FAQ Next Custom Rose Bots Copyright © 2018-2026 Believable Bots Made with Material for MkDocs"
+        }
+      ],
+      "content_sha256": "14c03f943fc975935f6419dbc0b51ef2b1cf9d9cdebf214128bb0bc4aeb45f35"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "MissRose",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-24T08:39:04Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "pricing.free_plan",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-24T08:39:04Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.type",
+      "value": "freemium",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-24T08:39:04Z",
+      "confidence": "medium",
+      "notes": "a free plan is named, paid plans were not found on this page"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "publisher",
+      "value": "Believable Bots Made with Material for MkDocs",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003",
+        "src-004"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1",
+        "src-003#s1",
+        "src-004#s1"
+      ],
+      "checked_at": "2026-12-24T08:39:04Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "purpose",
+      "value": "Documentation for @MissRose_bot",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-24T08:39:04Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "url",
+      "value": "https://missrose.org",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-24T08:39:04Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-24T08:43:01Z",
+    "profile": "creators",
+    "model_version": "gemini-helium",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "cfe3482c9616683acd66abdeb129a990d74abf3e9273b3ec9df8ea52de57fde8",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "MissRose is documentation for @MissRose_bot.",
+          "claims": [
+            "claim-001",
+            "claim-005"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Accessing documentation for @MissRose_bot.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Documentation for @MissRose_bot.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Private instances with added customization options and features not available in the free version.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "MissRose includes a free version. According to the site, it operates on a freemium model.",
+          "claims": [
+            "claim-002",
+            "claim-003"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Offers a free version.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Provides private instances with extra customization options.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Certain customization options and features cannot be added to the free version for logistical or performance reasons.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "When seeking documentation for @MissRose_bot or requiring private instances with added customization options.",
+            "claims": [
+              "claim-002",
+              "claim-005"
+            ]
+          }
+        ],
+        "when_alternative": []
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "MissRose — это документация для @MissRose_bot.",
+          "claims": [
+            "claim-001",
+            "claim-005"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Доступ к документации для @MissRose_bot.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Документация для @MissRose_bot.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Приватные экземпляры с дополнительными параметрами настройки и функциями, недоступными в бесплатной версии.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "MissRose включает бесплатную версию. Согласно сайту, она работает по модели freemium.",
+          "claims": [
+            "claim-002",
+            "claim-003"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Предлагает бесплатную версию.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Предоставляет приватные экземпляры с дополнительными параметрами настройки.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Определенные параметры настройки и функции не могут быть добавлены в бесплатную версию по логистическим причинам или соображениям производительности.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "При поиске документации для @MissRose_bot или при необходимости в приватных экземплярах с дополнительными параметрами настройки.",
+            "claims": [
+              "claim-002",
+              "claim-005"
+            ]
+          }
+        ],
+        "when_alternative": []
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "MissRose — це документація для @MissRose_bot.",
+          "claims": [
+            "claim-001",
+            "claim-005"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Доступ до документації для @MissRose_bot.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Документація для @MissRose_bot.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Приватні екземпляри з додатковими параметрами налаштування та функціями, недоступними у безкоштовній версії.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "MissRose включає безкоштовну версію. Згідно з сайтом, вона працює за моделлю freemium.",
+          "claims": [
+            "claim-002",
+            "claim-003"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Пропонує безкоштовну версію.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Надає приватні екземпляри з додатковими параметрами налаштування.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Певні параметри налаштування та функції не можуть бути додані до безкоштовної версії з логістичних причин або міркувань продуктивності.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Під час пошуку документації для @MissRose_bot або за потреби у приватних екземплярах з додатковими параметрами налаштування.",
+            "claims": [
+              "claim-002",
+              "claim-005"
+            ]
+          }
+        ],
+        "when_alternative": []
+      }
+    },
+    "alternatives": [],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: platforms, pricing.paid_from, audience, features",
+      "partially verified (hedged in the text): pricing.type, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-005"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-24T08:43:59Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.1-flash-lite",
+      "writer_model_version": "gemini-helium",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "cfe3482c9616683acd66abdeb129a990d74abf3e9273b3ec9df8ea52de57fde8",
+      "summary": {
+        "verified": 5,
+        "partially_verified": 4,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 9
+      },
+      "critical_errors": [
+        {
+          "id": "card.pricing_type",
+          "kind": "card_field",
+          "text": "card.pricing_type: the card says \"free\", the sources say \"freemium\""
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "card.pricing_type: the card's value differs from the sources - a person checks and fixes the card"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "MissRose is documentation for @MissRose_bot.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-005"
+          ],
+          "values": [
+            "Documentation for @MissRose_bot"
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org"
+          ],
+          "evidence_quote": "Documentation for @MissRose_bot",
+          "checker_verdict": "supported",
+          "explanation": "The documentation explicitly identifies itself as documentation for @MissRose_bot.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Accessing documentation for @MissRose_bot.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "Documentation for @MissRose_bot"
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org"
+          ],
+          "evidence_quote": "Documentation for @MissRose_bot",
+          "checker_verdict": "supported",
+          "explanation": "The site serves as documentation for the specified bot.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "Documentation for @MissRose_bot.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "Documentation for @MissRose_bot"
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org"
+          ],
+          "evidence_quote": "Documentation for @MissRose_bot",
+          "checker_verdict": "supported",
+          "explanation": "The site identifies itself as documentation for the bot.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "Private instances with added customization options and features not available in the free version.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org/FAQ/"
+          ],
+          "evidence_quote": "their own private Rose instances, with lots of added customisation options, and features which cannot be added to Rose's free version",
+          "checker_verdict": "supported",
+          "explanation": "The FAQ confirms the existence of private instances with extra features not in the free version.",
+          "rule_notes": [
+            "a price is fully verified only by a pricing page or a store listing"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "MissRose includes a free version. According to the site, it operates on a freemium model.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-003"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org/FAQ/"
+          ],
+          "evidence_quote": "Rose's free version",
+          "checker_verdict": "partially_supported",
+          "explanation": "The site mentions a free version, but does not explicitly state it operates on a 'freemium model'.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Offers a free version.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org/FAQ/"
+          ],
+          "evidence_quote": "Rose's free version",
+          "checker_verdict": "supported",
+          "explanation": "The FAQ explicitly references a free version.",
+          "rule_notes": [
+            "a price is fully verified only by a pricing page or a store listing"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.2",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Provides private instances with extra customization options.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org/FAQ/"
+          ],
+          "evidence_quote": "their own private Rose instances, with lots of added customisation options",
+          "checker_verdict": "supported",
+          "explanation": "The FAQ describes private instances with customization options.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.1",
+          "section": "limitations",
+          "lang": "en",
+          "text": "Certain customization options and features cannot be added to the free version for logistical or performance reasons.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org/FAQ/"
+          ],
+          "evidence_quote": "features which cannot be added to Rose's free version for logistical or performance reasons",
+          "checker_verdict": "supported",
+          "explanation": "The FAQ explicitly cites logistical or performance reasons for feature limitations in the free version.",
+          "rule_notes": [
+            "a price is fully verified only by a pricing page or a store listing"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.1",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "When seeking documentation for @MissRose_bot or requiring private instances with added customization options.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-003",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-005"
+          ],
+          "values": [
+            "Documentation for @MissRose_bot",
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-001#s2",
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://missrose.org",
+            "https://missrose.org/FAQ/"
+          ],
+          "evidence_quote": "Documentation for @MissRose_bot",
+          "checker_verdict": "supported",
+          "explanation": "The site provides documentation and information on private instances.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "free",
+          "evidence_values": [
+            "freemium"
+          ],
+          "claim_ids": [
+            "claim-003"
+          ],
+          "status": "CONTRADICTED",
+          "critical": true,
+          "explanation": "the card says \"free\", the sources say \"freemium\""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "MissRose is a widely used Telegram moderation bot built to manage spam, welcome new members, set automated filters, and enforce rules.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "The provided quotes do not mention moderation, spam management, or automated filters.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "It helps Telegram channel owners keep linked discussion groups clean, safe, and organized at scale.",
+          "type": "safety_claim",
+          "types": [
+            "safety_claim",
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "safety",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "The provided quotes do not describe the bot's purpose regarding Telegram channel management.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "unverified": 2
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-24T08:44:07Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "cfe3482c9616683acd66abdeb129a990d74abf3e9273b3ec9df8ea52de57fde8",
+      "fact_check_version": 1,
+      "review_key": "1:cfe3482c9616683a:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.7,
+          "explanation": "closest card: OpusClip, 2% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 7 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 7.3,
+          "explanation": "82 words, 7 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 8.3,
+          "explanation": "answers 5 of 6 questions of a visitor (not: alternatives)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 5 of 9 statements verified, 4 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: card.pricing_type: the card says \"free\", the sources say \"freemium\""
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.5,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: card.pricing_type: the card says \"free\", the sources say \"freemium\""
+        }
+      ],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more",
+        "fix the Fact Checker's critical errors first"
+      ],
+      "similar_cards": [
+        {
+          "id": "opus-clip",
+          "name": "OpusClip",
+          "similarity": 0.026,
+          "compared_with": "text"
+        },
+        {
+          "id": "klap",
+          "name": "Klap",
+          "similarity": 0.007,
+          "compared_with": "text"
+        },
+        {
+          "id": "descript",
+          "name": "Descript",
+          "similarity": 0.006,
+          "compared_with": "text"
+        },
+        {
+          "id": "sendshort",
+          "name": "SendShort",
+          "similarity": 0.005,
+          "compared_with": "text"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/missrose/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/missrose/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/missrose/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-24T08:39:04Z",
+      "pages": [
+        {
+          "url": "https://missrose.org",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://missrose.org/FAQ/",
+          "kind": "faq",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://missrose.org/docs/",
+          "kind": "docs",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://missrose.org/about-us/",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [
+        {
+          "field": "pricing.type",
+          "card": "free",
+          "evidence": "freemium"
+        }
+      ],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006"
+      ]
+    },
+    "controller": {
+      "item_id": "missrose",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-24T08:44:07Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REJECT",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:cfe3482c9616:fcc5bf2a1802:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 84,
+        "parts": {
+          "facts": 78,
+          "value": 72,
+          "editing": 100,
+          "originality": 97,
+          "technical": 100,
+          "structure": 73
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "card_field_contradicted",
+          "route": "reject",
+          "severity": "blocking",
+          "text": "card.pricing_type: the card says \"free\", the sources say \"freemium\"",
+          "action": "a person corrects the card's field from the sources (or drops the card)"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "a person corrects the card's field from the sources (or drops the card)"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-24T08:39:04Z",
+          "sources": 4,
+          "claims": 6,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-helium",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.1-flash-lite",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/missrose.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "created",
+      "target": "missrose"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://missrose.org",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://missrose.org/FAQ/",
+        "type": "official_faq"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://missrose.org/docs/",
+        "type": "official_documentation"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "source_added",
+      "target": "src-004",
+      "new": {
+        "url": "https://missrose.org/about-us/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "MissRose",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "pricing.free_plan",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.type",
+        "value": "freemium",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "publisher",
+        "value": "Believable Bots Made with Material for MkDocs",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "purpose",
+        "value": "Documentation for @MissRose_bot",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "url",
+        "value": "https://missrose.org",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:39:04Z",
+      "event": "status_changed",
+      "target": "missrose",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-24T08:43:01Z",
+      "event": "enrichment_saved",
+      "target": "missrose",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-helium",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-24T08:43:01Z",
+      "event": "status_changed",
+      "target": "missrose",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-24T08:43:59Z",
+      "event": "fact_check_saved",
+      "target": "missrose",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-24T08:44:07Z",
+      "event": "seo_review_saved",
+      "target": "missrose",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-24T08:44:07Z",
+      "event": "quality_decision",
+      "target": "missrose",
+      "new": {
+        "decision": "REJECT",
+        "score": 84
+      },
+      "reason": "Quality Controller (quality-1): card_field_contradicted"
+    }
+  ]
+}
