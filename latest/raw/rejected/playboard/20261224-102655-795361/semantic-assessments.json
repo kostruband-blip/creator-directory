@@ -1,0 +1,37 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "counts": {
+    "inconclusive": 5,
+    "entailed": 2
+  },
+  "assessments": {
+    "clm-38d0c336b3cc": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:26"
+    },
+    "clm-062d4415b313": {
+      "verdict": "entailed",
+      "reason": "Информация в утверждении полностью подтверждается текстом."
+    },
+    "clm-3b37ba07f50b": {
+      "verdict": "entailed",
+      "reason": "Утверждение прямо следует из текста."
+    },
+    "clm-b4e7740939a7": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:26,346"
+    },
+    "clm-48715ffc8132": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:3,765,893,944"
+    },
+    "clm-a1710e21c425": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:407,660"
+    },
+    "clm-4f17e9abdb8b": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:124,29"
+    }
+  }
+}

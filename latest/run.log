@@ -1,35 +1,264 @@
-== redeploy-site: профиль=saas catalog=main ==
-   MC_DATA=/var/lib/megacatalog
-   MC_EXPORTS_DIR=/opt/megacatalog/data/exports
-   VERCEL_PROJECT=megacatalog-ai
-[1] пересборка site-live ...
+CLEAN_START_OK: {"archive_wiped": 0, "stale_queue_removed": 0}
+[10:26:02] models.list key#23ea73: selected=21
+[10:26:02] models.list key#d4230f: selected=21
+[10:26:03] models.list key#1f2837: selected=21
+[10:26:03]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+SKIP_URL: tgstat https://tgstat.com fetch_err_HTTPError
+BATCH QUEUED: 2
+[10:26:08] FETCH start: https://playboard.co
+[10:26:12] FETCH ok (4.2s, 3614 chars): https://playboard.co
+[10:26:12] FETCH start: https://playboard.co/pricing
+[10:26:17] FETCH ok (5.7s, 895 chars): https://playboard.co/pricing
+[10:26:17] FETCH err (5.7s): https://playboard.co/pricing -> Page too short (895 chars)
+[10:26:17] FETCH start: https://playboard.co/docs
+[10:26:22] FETCH ok (4.3s, 889 chars): https://playboard.co/docs
+[10:26:22] FETCH err (4.3s): https://playboard.co/docs -> Page too short (889 chars)
+[10:26:22] FETCH start: https://www.trustpilot.com/review/playboard.co
+[10:26:27] FETCH ok (4.8s, 280 chars): https://www.trustpilot.com/review/playboard.co
+[10:26:27] FETCH err (4.8s): https://www.trustpilot.com/review/playboard.co -> Page too short (280 chars)
+PROFILE active: saas
+[10:26:27] PASS start 'capability' on 1 page(s)
+[10:26:27] models.list key#23ea73: selected=21
+[10:26:27] models.list key#d4230f: selected=21
+[10:26:27] models.list key#1f2837: selected=21
+[10:26:30]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.9s, step=1)
+  PASS done 'capability': raw=2 sample_url=https://playboard.co
+[10:26:30] PASS start 'pricing' on 1 page(s)
+[10:26:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
+  PASS done 'pricing': raw=1 sample_url=https://playboard.co
+[10:26:35] PASS start 'limit' on 1 page(s)
+[10:26:42]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
+  PASS done 'limit': raw=4 sample_url=https://playboard.co
+[10:26:42] PASS start 'caveat' on 1 page(s)
+[10:26:48]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+[10:26:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.3s, step=1)
+  PASS done 'caveat': raw=0 sample_url=None
+{
+  "candidate_id": "6fd117dbf1cd8db956f4",
+  "item_id": "playboard",
+  "item_name": "Playboard",
+  "fetched_at": "2026-12-24T10:26:55Z",
+  "fetch_results": [
+    {
+      "url": "https://playboard.co",
+      "text_length": 3614,
+      "status": "fetched"
+    },
+    {
+      "url": "https://playboard.co/pricing",
+      "status": "failed",
+      "error": "Page too short (895 chars)"
+    },
+    {
+      "url": "https://playboard.co/docs",
+      "status": "failed",
+      "error": "Page too short (889 chars)"
+    },
+    {
+      "url": "https://www.trustpilot.com/review/playboard.co",
+      "status": "failed",
+      "error": "Page too short (280 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 1888,
+    "candidatesTokenCount": 9,
+    "totalTokenCount": 1897,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1888
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 7,
+  "claims_accepted_after_exact_quote_check": 7,
+  "claims_linked_to_evidence": 7,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 7,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 7,
+  "missing_sections": [
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog/research/playboard/gemini-runs/20261224-102655-795361"
+}
+[10:26:55] FETCH start: https://www.hootsuite.com
+[10:26:55] FETCH ok (0.1s, 9509 chars): https://www.hootsuite.com
+[10:26:55] FETCH start: https://www.hootsuite.com/pricing
+[10:26:59] FETCH ok (4.0s, 36037 chars): https://www.hootsuite.com/pricing
+[10:26:59] FETCH start: https://www.hootsuite.com/docs
+[10:27:00] FETCH ok (0.2s, 6205 chars): https://www.hootsuite.com/docs
+[10:27:00] FETCH start: https://www.trustpilot.com/review/hootsuite.com
+[10:27:05] FETCH ok (5.0s, 281 chars): https://www.trustpilot.com/review/hootsuite.com
+[10:27:05] FETCH err (5.0s): https://www.trustpilot.com/review/hootsuite.com -> Page too short (281 chars)
+PROFILE active: saas
+[10:27:05] PASS start 'capability' on 2 page(s)
+[10:27:05] models.list key#23ea73: selected=21
+[10:27:05] models.list key#d4230f: selected=21
+[10:27:05] models.list key#1f2837: selected=21
+[10:27:09]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.7s, step=1)
+  PASS done 'capability': raw=10 sample_url=https://www.hootsuite.com
+[10:27:09] PASS start 'pricing' on 2 page(s)
+[10:27:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.8s, step=1)
+  PASS done 'pricing': raw=9 sample_url=https://www.hootsuite.com/pricing
+[10:27:16] PASS start 'limit' on 3 page(s)
+[10:27:22]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.1s, step=1)
+  PASS done 'limit': raw=11 sample_url=https://www.hootsuite.com/pricing
+[10:27:22] PASS start 'caveat' on 3 page(s)
+[10:27:27]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:27:34]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:27:41]   OK  #3 key#1f2837 | gemini-3.5-flash-lite (0.8s, step=3)
+[10:27:48]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:28:22]   OK  #2 key#23ea73 | gemini-3-flash-preview (27.5s, step=2)
+PROCESSING_FAILED: AttributeError("'list' object has no attribute 'get'")
+[10:28:22] FETCH start: https://playboard.co/
+[10:28:24] FETCH ok (2.7s, 3203 chars): https://playboard.co/
+[10:28:24] FETCH start: https://playboard.co/tutorials
+[10:28:28] FETCH ok (4.2s, 899 chars): https://playboard.co/tutorials
+[10:28:28] FETCH err (4.2s): https://playboard.co/tutorials -> Page too short (899 chars)
+[10:28:28] FETCH start: https://playboard.co/guides
+[10:28:33] FETCH ok (4.3s, 893 chars): https://playboard.co/guides
+[10:28:33] FETCH err (4.3s): https://playboard.co/guides -> Page too short (893 chars)
+[10:28:33] FETCH start: https://playboard.co/use-cases
+[10:28:37] FETCH ok (4.1s, 899 chars): https://playboard.co/use-cases
+[10:28:37] FETCH err (4.1s): https://playboard.co/use-cases -> Page too short (899 chars)
+[10:28:37] FETCH start: https://playboard.co/examples
+[10:28:41] FETCH ok (4.1s, 897 chars): https://playboard.co/examples
+[10:28:41] FETCH err (4.1s): https://playboard.co/examples -> Page too short (897 chars)
+[10:28:41] FETCH start: https://playboard.co/docs
+[10:28:46] FETCH ok (5.0s, 889 chars): https://playboard.co/docs
+[10:28:46] FETCH err (5.0s): https://playboard.co/docs -> Page too short (889 chars)
+[10:28:46] models.list key#23ea73: selected=21
+[10:28:46] models.list key#d4230f: selected=21
+[10:28:46] models.list key#1f2837: selected=21
+[10:28:52]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.1s, step=1)
+USE_CASES_OK playboard: status=supported supported=1 partial=0 alts=0
+(node:448336) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10:28:53] models.list key#23ea73: selected=21
+[10:28:53] models.list key#d4230f: selected=21
+[10:28:53] models.list key#1f2837: selected=21
+[10:28:55]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:29:03]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:29:08]   OK  #3 key#1f2837 | gemini-3.5-flash-lite (1.1s, step=3)
+playboard (20261224-102655-795361): chunk 1 (7 claims, 7 assessed) -> semantic-assessments.json
+playboard (20261224-102655-795361): model=gemini-3.5-flash-lite counts={'inconclusive': 5, 'entailed': 2} assessed=7 -> semantic-assessments.json
+[10:29:08] models.list key#23ea73: selected=21
+[10:29:08] models.list key#d4230f: selected=21
+[10:29:08] models.list key#1f2837: selected=21
+[10:29:12]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.6s, step=1)
+EDITORIAL_OK 1of10: model=gemini-3.5-flash-lite -> editorial.json
+AUTO_APPROVED | 1of10      | supported=27 rejected=4 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | CapCut     | supported=23 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Captions   | supported=35 rejected=3 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Content Repurposer | supported=22 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Descript   | supported=32 rejected=7 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | ElevenLabs | supported=27 rejected=16 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Gling      | supported=28 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | HeyGen     | supported=27 rejected=5 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Ideogram   | supported=19 rejected=7 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Kapwing    | supported=25 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Klap       | supported=26 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | KoShorts AI Studio | supported=18 rejected=6 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Maestra    | supported=37 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Munch      | supported=14 rejected=13 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | NicheRadar AI | supported=11 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | OpusClip   | supported=26 rejected=10 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Photoroom  | supported=23 rejected=9 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Pikzels    | supported=10 rejected=3 | seo=APPROVE qg=APPROVE index=true
+QUARANTINED   | Playboard  | supported=3 rejected=5 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: limit',
+  'Required section lacks current supported coverage: limit',
+  'Latest seo_review decision is REVISE'
+]
+AUTO_APPROVED | Premiere Pro | supported=20 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Rev        | supported=34 rejected=6 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Shotcut    | supported=22 rejected=5 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Spikes Studio | supported=36 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Submagic   | supported=28 rejected=5 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Thumbnail & Title Lab | supported=19 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Veed.io    | supported=29 rejected=2 | seo=APPROVE qg=APPROVE index=true
+[10:29:12] models.list key#23ea73: selected=21
+[10:29:12] models.list key#d4230f: selected=21
+[10:29:12] models.list key#1f2837: selected=21
+[10:29:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.1s, step=1)
+EDITORIAL_OK ViewStats: model=gemini-3.5-flash-lite -> editorial.json
+AUTO_APPROVED | ViewStats  | supported=7 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Vizard     | supported=24 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Zebracat   | supported=30 rejected=0 | seo=APPROVE qg=APPROVE index=true
+EXPORT_CACHE: cached=28 new_or_updated=0
+EXPORT_OK: approved=28 quarantined=1 -> /opt/megacatalog/data/exports/auto-approved-dataset.json
+[10:29:17] models.list key#23ea73: selected=21
+[10:29:17] models.list key#d4230f: selected=21
+[10:29:17] models.list key#1f2837: selected=21
+[10:29:22]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:29:25]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:29:34]   ERR #3 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:29:44]   OK  #4 key#23ea73 | gemini-3-flash-preview (6.3s, step=4)
+TAB_SUGGEST_OK: new=28 tabs=5 -> /var/lib/megacatalog/tab-suggestions/tab-suggestions.json
 BUILT FULL CARDS: 28 ['1of10', 'capcut', 'captions', 'content-repurposer', 'descript', 'elevenlabs', 'gling', 'heygen', 'ideogram', 'kapwing', 'klap', 'koshorts-ai-studio', 'maestra', 'munch', 'nicheradar-ai', 'opus-clip', 'photoroom', 'pikzels', 'premiere-pro', 'rev', 'shotcut', 'spikes-studio', 'submagic', 'thumbnail-title-lab', 'veed-io', 'viewstats', 'vizard', 'zebracat']
 SEO_OK: linked=28 sitemap_urls=29 origin=https://megacatalog-ai.vercel.app
+[10:29:44] models.list key#23ea73: selected=21
+[10:29:44] models.list key#d4230f: selected=21
+[10:29:44] models.list key#1f2837: selected=21
+[10:29:45]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:29:54]   OK  #2 key#d4230f | gemini-3.5-flash-lite (2.9s, step=2)
+[10:29:59]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:30:06]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (0.7s, step=2)
+[10:30:13]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (0.6s, step=1)
+[10:30:25]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[10:30:33]   OK  #2 key#23ea73 | gemini-3-flash-preview (6.1s, step=2)
+[10:30:42]   OK  #1 key#23ea73 | gemini-3-flash-preview (8.2s, step=1)
+[10:30:51]   OK  #1 key#23ea73 | gemini-3-flash-preview (9.3s, step=1)
+[10:30:58]   OK  #1 key#23ea73 | gemini-3-flash-preview (7.4s, step=1)
+[10:31:01]   OK  #1 key#23ea73 | gemini-3-flash-preview (2.5s, step=1)
+[10:31:14]   OK  #1 key#23ea73 | gemini-3-flash-preview (8.5s, step=1)
+[10:31:39]   OK  #1 key#23ea73 | gemini-3-flash-preview (25.5s, step=1)
+[10:31:52]   OK  #1 key#23ea73 | gemini-3-flash-preview (12.9s, step=1)
+[10:31:52]   ERR #1 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=77287s)
+[10:32:02]   OK  #2 key#d4230f | gemini-3-flash-preview (2.7s, step=2)
 I18N_OK: langs=ru,uk,en pages_per_lang=29 sitemap_urls=87
-[2] деплой на Vercel (megacatalog-ai) ...
+ARCHIVE_OK: {"approved": 28, "archived": ["hootsuite", "playboard"], "archive_dir": "/var/lib/megacatalog/rejected-runs/20261224-103202Z", "queue_kept": 28}
 Vercel CLI 69.10.0
 Retrieving project…
 Deploying kostruband-blip/megacatalog-ai
-Uploading [--------------------] (0.0B/2.1MB)
-Uploading [=====---------------] (552.7KB/2.1MB)
-Uploading [==========----------] (1.1MB/2.1MB)
-Uploading [===============-----] (1.6MB/2.1MB)
-Uploading [====================] (2.1MB/2.1MB)
-  Inspect         https://vercel.com/kostruband-blip/megacatalog-ai/AmZpfQ3D2hpYxsjh8yd8zfyQej5K
-  Production      https://megacatalog-5nchxdz0x-kostruband-blip.vercel.app
-https://megacatalog-5nchxdz0x-kostruband-blip.vercel.appBuilding…
+Uploading [--------------------] (0.0B/230.7KB)
+Uploading [======--------------] (73.2KB/230.7KB)
+Uploading [===========---------] (129.2KB/230.7KB)
+Uploading [===============-----] (180.4KB/230.7KB)
+Uploading [====================] (230.7KB/230.7KB)
+  Inspect         https://vercel.com/kostruband-blip/megacatalog-ai/E7ajmMbKTUGhtAtrY2S7JP7KNddP
+  Production      https://megacatalog-fi4isivs0-kostruband-blip.vercel.app
+https://megacatalog-fi4isivs0-kostruband-blip.vercel.appBuilding…
 Building…
 Running build in Washington, D.C., USA (East) – iad1
 Build machine configuration: 2 cores, 8 GB
 Retrieving list of deployment files...
 Previous build caches not available.
 Downloading 90 deployment files...
-Downloaded 90 deployment files: 243.000ms
-[2K[1A[2K[G  Production      https://megacatalog-5nchxdz0x-kostruband-blip.vercel.app
+Downloaded 90 deployment files: 283.000ms
+[2K[1A[2K[G  Production      https://megacatalog-fi4isivs0-kostruband-blip.vercel.app
 Completing…
 ▲ Aliased         https://megacatalog-ai.vercel.app
 
-✓ Ready in 7s
+✓ Ready in 5s
 
 This directory is not linked. Run vercel link --scope kostruband-blip --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai to link it.
 
@@ -37,7 +266,6 @@ Next steps:
 - Check the production response:
   vercel curl https://megacatalog-ai.vercel.app --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai
 - View build logs:
-  vercel inspect megacatalog-5nchxdz0x-kostruband-blip.vercel.app --logs --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai
+  vercel inspect megacatalog-fi4isivs0-kostruband-blip.vercel.app --logs --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai
 - Create a new deployment from the same source:
-  vercel redeploy megacatalog-5nchxdz0x-kostruband-blip.vercel.app --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai
-REDEPLOY_OK: site-live пересобран и деплой завершён
+  vercel redeploy megacatalog-fi4isivs0-kostruband-blip.vercel.app --cwd /opt/megacatalog/data/exports/site-live --project megacatalog-ai

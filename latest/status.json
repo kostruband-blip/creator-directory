@@ -1,6 +1,6 @@
 {
-  "request_id": "2026-12-24-saas-redeploy-fonts-01",
-  "updated_at": "2026-12-24T10:24:13Z",
+  "request_id": "2026-12-24-batch-18",
+  "updated_at": "2026-12-24T10:32:09Z",
   "catalog": "main",
   "profile": "saas",
   "approved_count": 28,
@@ -34,7 +34,24 @@
     "vizard",
     "zebracat"
   ],
-  "last_rejected": [],
-  "legacy_missing_count": 101,
-  "legacy_attempted_count": 38
+  "last_rejected": [
+    {
+      "slug": "hootsuite",
+      "stage": "collect",
+      "error": "'list' object has no attribute 'get'",
+      "reasons": []
+    },
+    {
+      "slug": "playboard",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: limit",
+        "Required section lacks current supported coverage: limit",
+        "Latest seo_review decision is REVISE"
+      ]
+    }
+  ],
+  "legacy_missing_count": 95,
+  "legacy_attempted_count": 44
 }
