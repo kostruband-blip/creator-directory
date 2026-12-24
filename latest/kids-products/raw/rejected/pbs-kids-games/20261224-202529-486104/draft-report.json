@@ -1,0 +1,87 @@
+{
+  "slug": "pbs-kids-games",
+  "itemName": "PBS KIDS Games",
+  "runId": "20261224-202529-486104",
+  "evaluatedAt": "2026-12-24T20:31:56Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 3,
+  "rejectedCount": 1,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Это приложение предлагает детям множество способов весело и интересно отпраздновать самые разные праздники вместе с Артуром. Отличный вариант для семей, которые ищут добрые и полезные детские развлечения.",
+    "pros": [
+      "Множество праздничных тем с Артуром"
+    ],
+    "tradeoffs": [
+      "Приложение PBS KIDS Video выдает сообщение о том, что пользователь находится вне зоны обслуживания, а значит, в нашей поездке или дома оно просто не будет работать."
+    ],
+    "verdict": "Подойдет для знакомства с праздничными сюжетами, но если вы живете не там, где нужно для работы видеоверсии, придется учитывать ограничения.",
+    "faq": [
+      {
+        "q": "А где приложение выдает ошибку, если мы за границей?",
+        "a": "Приложение PBS KIDS Video выдает сообщение о том, что пользователь находится вне зоны обслуживания."
+      },
+      {
+        "q": "Что делает Артур в приложении?",
+        "a": "Артур показывает детям множество способов отпраздновать праздники."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (2) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-91054c800d64",
+      "category": "alternative",
+      "status": "insufficient",
+      "statement": "На странице справки PBS Help пользователи могут найти раздел с часто задаваемыми вопросами о мобильных приложениях PBS KIDS Apps.",
+      "reason": "Отрывок содержит только вопрос, но не утверждает наличие конкретного раздела с часто задаваемыми вопросами на странице справки."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-pbs-kids-games-1",
+    "itemId": "pbs-kids-games",
+    "version": 1,
+    "locale": "ru",
+    "summary": "PBS KIDS Games: draft v1 (3 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-eca391af7425",
+      "clm-3f2da0ca828f",
+      "clm-peer-pbs-kids-games-abcmouse"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-24T20:31:56Z"
+  }
+}

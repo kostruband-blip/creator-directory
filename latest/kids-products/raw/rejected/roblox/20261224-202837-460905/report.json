@@ -1,0 +1,126 @@
+{
+  "candidate_id": "50365222bdc83bb1419d",
+  "item_id": "roblox",
+  "item_name": "Roblox",
+  "fetched_at": "2026-12-24T20:28:37Z",
+  "fetch_results": [
+    {
+      "url": "https://www.roblox.com",
+      "status": "failed",
+      "error": "Page too short (211 chars)"
+    },
+    {
+      "url": "https://about.roblox.com/",
+      "text_length": 3051,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.roblox.com/about-us",
+      "status": "failed",
+      "error": "Page too short (562 chars)"
+    },
+    {
+      "url": "https://www.roblox.com/catalog",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/collections",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/categories",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/delivery",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/payment",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/return",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/promo",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/goods",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/faq",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/pricing",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/help",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/getting-started",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.roblox.com/parent-guide",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 795,
+    "candidatesTokenCount": 231,
+    "totalTokenCount": 1026,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 795
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 10,
+  "claims_accepted_after_exact_quote_check": 7,
+  "claims_linked_to_evidence": 7,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 10,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 7,
+  "missing_sections": [
+    "limit",
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261224-202837-460905"
+}

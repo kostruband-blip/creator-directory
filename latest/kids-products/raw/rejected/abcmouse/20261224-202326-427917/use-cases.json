@@ -1,0 +1,59 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет занять ребенка полезным и безопасным обучением, пока сам занят своими делами, но переживает за самостоятельность малыша.",
+      "target_user": "Родитель детей в возрасте от 2 до 8 лет",
+      "workflow": [
+        "Ребенок открывает приложение и самостоятельно начинает навигацию по обучающей платформе.",
+        "Ребенок проходит занятия по образовательным траекториям в чтении и математике.",
+        "Ребенок получает билеты за успехи в учебе и тратит их на творческие игры в Пет-Тауне или Аквариуме."
+      ],
+      "expected_output": "Ребенок увлечен безопасным процессом обучения и может самостоятельно ориентироваться в приложении.",
+      "required_features": [
+        "Custom Learning Paths in Reading and Math",
+        "Tickets and Rewards System",
+        "Child profiles"
+      ],
+      "limitations": [
+        "Описаны общие шаги взаимодействия по материалам сайта, детальная последовательность кликов в интерфейсе на страницах не представлена."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.ageoflearning.com/",
+          "source_type": "independent",
+          "exact_quote": "My 3 year old loves it, and honestly, it’s been a game changer. She’s able to navigate the app completely on her own, which is a huge relief... I'm a busy mom of 5 and sometimes I just need something good to keep my girl busy while I am doing something else.",
+          "supports": "Подтверждает сценарий самостоятельного использования ребенком и разгрузки родителя."
+        },
+        {
+          "source_url": "https://www.abcmouse.com/",
+          "source_type": "official",
+          "exact_quote": "ABCmouse rewards progress with tickets that kids use to expand their experiences in Pet Town, Aquarium, and Hamster Maze — supporting creative play, responsibility, and problem-solving skills along the way.",
+          "supports": "Подтверждает использование системы наград и билетов для игрового процесса."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Adventure Academy",
+      "note": "Образовательная платформа для детей школьного возраста от того же разработчика.",
+      "exact_quote": "Adventure Academy",
+      "source_url": "https://www.ageoflearning.com/"
+    },
+    {
+      "name": "My Math Academy",
+      "note": "Специализированная цифровая платформа для изучения математики.",
+      "exact_quote": "My Math Academy",
+      "source_url": "https://www.ageoflearning.com/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

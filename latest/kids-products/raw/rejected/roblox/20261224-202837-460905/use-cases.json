@@ -1,0 +1,45 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет найти новые игры и приключения или создать собственный проект.",
+      "target_user": "Геймер или разработчик",
+      "workflow": [
+        "Перейти на главную страницу платформы.",
+        "Исследовать библиотеку игр и открыть новые приключения или использовать инструменты для создания контента."
+      ],
+      "expected_output": "Найденная интересная игра или запуск процесса создания собственного проекта.",
+      "required_features": [
+        "Библиотека игр",
+        "Инструменты для создания"
+      ],
+      "limitations": [
+        "Невозможно полностью описать интерфейс редактора на основе только общей обзорной страницы."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://about.roblox.com/",
+          "source_type": "official",
+          "exact_quote": "Find your game Explore our vast library of games and discover new adventures all the time. Join now Daily Active Users 0 M Q2 2026 Engagement Hours 0 B Q2 2026 Create anything you can imagine Everything you need to start creating on Roblox.",
+          "supports": "Подтверждает наличие библиотеки игр для поиска и возможностей для создания контента."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Использование родительского контроля и настроек безопасности",
+      "note": "Родители могут использовать функции родительского контроля для настройки безопасной среды для ребенка.",
+      "exact_quote": "Safety Overview Parental Controls Roblox for Parents & Guardians Safety Innovation Online Well-Being Community Standards Safety FAQ Report an Issue",
+      "source_url": "https://about.roblox.com/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

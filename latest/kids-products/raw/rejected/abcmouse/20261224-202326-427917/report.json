@@ -1,0 +1,133 @@
+{
+  "candidate_id": "f1781768e0b47796ccca",
+  "item_id": "abcmouse",
+  "item_name": "ABCmouse",
+  "fetched_at": "2026-12-24T20:23:26Z",
+  "fetch_results": [
+    {
+      "url": "https://www.abcmouse.com",
+      "text_length": 3401,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/about",
+      "text_length": 10476,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.ageoflearning.com/",
+      "text_length": 6624,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/collections",
+      "status": "duplicate_text",
+      "text_length": 10488,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/categories",
+      "status": "duplicate_text",
+      "text_length": 10486,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 10483,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/payment",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/return",
+      "text_length": 10524,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/promo",
+      "status": "failed",
+      "error": "Page too short (348 chars)"
+    },
+    {
+      "url": "https://www.abcmouse.com/goods",
+      "status": "duplicate_text",
+      "text_length": 10476,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/faq",
+      "text_length": 2546,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/help",
+      "status": "duplicate_text",
+      "text_length": 10474,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 10496,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 10490,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 10,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 8593,
+    "candidatesTokenCount": 326,
+    "totalTokenCount": 8919,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8593
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 26,
+  "claims_accepted_after_exact_quote_check": 19,
+  "claims_linked_to_evidence": 19,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 26,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 7
+  },
+  "evidence_count": 21,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/abcmouse/gemini-runs/20261224-202326-427917"
+}

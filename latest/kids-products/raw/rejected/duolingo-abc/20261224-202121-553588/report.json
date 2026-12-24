@@ -1,0 +1,125 @@
+{
+  "candidate_id": "8e8bbc824fadbf3ffc1d",
+  "item_id": "duolingo-abc",
+  "item_name": "Duolingo ABC",
+  "fetched_at": "2026-12-24T20:21:21Z",
+  "fetch_results": [
+    {
+      "url": "https://www.duolingo.com/abc",
+      "text_length": 3807,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about",
+      "text_length": 1968,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about-us",
+      "status": "failed",
+      "error": "Page too short (274 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/catalog",
+      "status": "failed",
+      "error": "Page too short (273 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/collections",
+      "status": "failed",
+      "error": "Page too short (277 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/categories",
+      "status": "failed",
+      "error": "Page too short (276 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/delivery",
+      "status": "failed",
+      "error": "Page too short (274 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/payment",
+      "status": "failed",
+      "error": "Page too short (273 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/return",
+      "status": "failed",
+      "error": "Page too short (272 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/promo",
+      "status": "failed",
+      "error": "Page too short (271 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/goods",
+      "status": "failed",
+      "error": "Page too short (271 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/faq",
+      "status": "failed",
+      "error": "Page too short (269 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/pricing",
+      "status": "failed",
+      "error": "Page too short (273 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/help",
+      "text_length": 2549,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/getting-started",
+      "status": "failed",
+      "error": "Page too short (281 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/parent-guide",
+      "status": "failed",
+      "error": "Page too short (278 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 3788,
+    "candidatesTokenCount": 443,
+    "totalTokenCount": 4231,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3788
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 17,
+  "claims_accepted_after_exact_quote_check": 14,
+  "claims_linked_to_evidence": 14,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 17,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 15,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/duolingo-abc/gemini-runs/20261224-202121-553588"
+}
