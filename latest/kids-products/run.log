@@ -1,94 +1,311 @@
 CLEAN_START_OK: {"archive_wiped": 1, "stale_queue_removed": 0}
-[12:24:03] models.list key#23ea73: selected=21
-[12:24:03] models.list key#d4230f: selected=21
-[12:24:03] models.list key#1f2837: selected=21
-[12:24:05]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
+[13:30:05] models.list key#23ea73: selected=21
+[13:30:05] models.list key#d4230f: selected=21
+[13:30:05] models.list key#1f2837: selected=21
+[13:30:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+SKIP_URL: routerhero https://www.routerhero.com fetch_err_HTTPError
+SKIP_URL: mindware https://www.mindware.orientaltrading.com fetch_err_HTTPError
 SKIP_URL: norton-family https://family.norton.com thin_page_215
-SKIP_URL: life360 https://www.life360.com fetch_err_HTTPError
-SKIP_URL: sensorywize https://sensorywize.com fetch_err_URLError
-SKIP_URL: universal-yums https://www.universalyums.com fetch_err_HTTPError
-SKIP_URL: youtube-kids https://www.youtubekids.com thin_page_873
-BATCH QUEUED: 5
-[12:24:10] FETCH start: https://www.qustodio.com
-[12:24:10] FETCH ok (0.1s, 9913 chars): https://www.qustodio.com
-[12:24:10] FETCH start: https://www.qustodio.com/about
-[12:24:12] FETCH ok (1.6s, 57811 chars): https://www.qustodio.com/about
-[12:24:12] FETCH start: https://www.qustodio.com/about-us
-[12:24:12] FETCH ok (0.0s, 6164 chars): https://www.qustodio.com/about-us
-[12:24:12] FETCH start: https://www.qustodio.com/catalog
-[12:24:14] FETCH ok (2.2s, 57815 chars): https://www.qustodio.com/catalog
-[12:24:14] FETCH start: https://www.qustodio.com/collections
-[12:24:15] FETCH ok (1.7s, 57823 chars): https://www.qustodio.com/collections
-[12:24:15] FETCH start: https://www.qustodio.com/categories
-[12:24:17] FETCH ok (1.7s, 57821 chars): https://www.qustodio.com/categories
-[12:24:17] FETCH start: https://www.qustodio.com/delivery
-[12:24:19] FETCH ok (1.5s, 57817 chars): https://www.qustodio.com/delivery
-[12:24:19] FETCH start: https://www.qustodio.com/payment
-[12:24:19] FETCH ok (0.8s, 369 chars): https://www.qustodio.com/payment
-[12:24:19] FETCH err (0.8s): https://www.qustodio.com/payment -> Page too short (369 chars)
-[12:24:19] FETCH start: https://www.qustodio.com/return
-[12:24:21] FETCH ok (1.4s, 57813 chars): https://www.qustodio.com/return
-[12:24:21] FETCH start: https://www.qustodio.com/promo
-[12:24:23] FETCH ok (1.8s, 57811 chars): https://www.qustodio.com/promo
-[12:24:23] FETCH start: https://www.qustodio.com/goods
-[12:24:24] FETCH ok (1.7s, 57811 chars): https://www.qustodio.com/goods
-[12:24:24] FETCH start: https://www.qustodio.com/faq
-[12:24:26] FETCH ok (2.0s, 57807 chars): https://www.qustodio.com/faq
-[12:24:26] FETCH start: https://www.qustodio.com/pricing
-[12:24:28] FETCH ok (1.6s, 57815 chars): https://www.qustodio.com/pricing
-[12:24:28] FETCH start: https://www.qustodio.com/en/about
-[12:24:30] FETCH ok (1.7s, 57768 chars): https://www.qustodio.com/en/about
-[12:24:30] FETCH start: https://www.qustodio.com/en/about-us
-[12:24:30] FETCH ok (0.0s, 6164 chars): https://www.qustodio.com/en/about-us
-[12:24:30] FETCH start: https://www.qustodio.com/en/catalog
-[12:24:31] FETCH ok (1.6s, 57770 chars): https://www.qustodio.com/en/catalog
-[12:24:31] FETCH start: https://www.qustodio.com/en/collections
-[12:24:33] FETCH ok (1.7s, 57774 chars): https://www.qustodio.com/en/collections
-[12:24:33] FETCH start: https://www.qustodio.com/en/categories
-[12:24:35] FETCH ok (1.7s, 57773 chars): https://www.qustodio.com/en/categories
-[12:24:35] FETCH start: https://www.qustodio.com/en/delivery
-[12:24:36] FETCH ok (1.5s, 57771 chars): https://www.qustodio.com/en/delivery
-[12:24:36] FETCH start: https://www.qustodio.com/en/payment
-[12:24:37] FETCH ok (0.8s, 397 chars): https://www.qustodio.com/en/payment
-[12:24:37] FETCH err (0.8s): https://www.qustodio.com/en/payment -> Page too short (397 chars)
-[12:24:37] FETCH start: https://www.qustodio.com/en/return
-[12:24:39] FETCH ok (2.0s, 57769 chars): https://www.qustodio.com/en/return
-[12:24:39] FETCH start: https://www.qustodio.com/en/promo
-[12:24:41] FETCH ok (1.7s, 57768 chars): https://www.qustodio.com/en/promo
-[12:24:41] FETCH start: https://www.qustodio.com/en/goods
-[12:24:42] FETCH ok (1.6s, 57768 chars): https://www.qustodio.com/en/goods
-[12:24:42] FETCH start: https://www.qustodio.com/en/faq
-[12:24:44] FETCH ok (1.4s, 57766 chars): https://www.qustodio.com/en/faq
-[12:24:44] FETCH start: https://www.qustodio.com/en/pricing
-[12:24:46] FETCH ok (2.5s, 57770 chars): https://www.qustodio.com/en/pricing
+SKIP_URL: cognitoys https://www.cognitoys.com fetch_err_URLError
+SKIP_URL: ranger-rick https://www.rangerrick.org fetch_err_HTTPError
+SKIP_URL: tonies https://tonies.com fetch_err_HTTPError
+BATCH QUEUED: 6
+[13:30:14] FETCH start: https://www.abcmouse.com
+[13:30:19] FETCH ok (5.0s, 3401 chars): https://www.abcmouse.com
+[13:30:19] FETCH start: https://www.abcmouse.com/about
+[13:30:23] FETCH ok (4.1s, 10476 chars): https://www.abcmouse.com/about
+[13:30:23] FETCH start: https://www.abcmouse.com/about-us
+[13:30:24] FETCH ok (0.9s, 6624 chars): https://www.abcmouse.com/about-us
+[13:30:24] FETCH start: https://www.abcmouse.com/catalog
+[13:30:28] FETCH ok (3.9s, 10480 chars): https://www.abcmouse.com/catalog
+[13:30:28] FETCH start: https://www.abcmouse.com/collections
+[13:30:31] FETCH ok (3.9s, 10487 chars): https://www.abcmouse.com/collections
+[13:30:31] FETCH start: https://www.abcmouse.com/categories
+[13:30:37] FETCH ok (5.8s, 10486 chars): https://www.abcmouse.com/categories
+[13:30:37] FETCH start: https://www.abcmouse.com/delivery
+[13:30:41] FETCH ok (3.6s, 10482 chars): https://www.abcmouse.com/delivery
+[13:30:41] FETCH start: https://www.abcmouse.com/payment
+[13:30:45] FETCH ok (3.7s, 10480 chars): https://www.abcmouse.com/payment
+[13:30:45] FETCH start: https://www.abcmouse.com/return
+[13:30:52] FETCH ok (7.8s, 10478 chars): https://www.abcmouse.com/return
+[13:30:52] FETCH start: https://www.abcmouse.com/promo
+[13:30:58] FETCH ok (5.2s, 3406 chars): https://www.abcmouse.com/promo
+[13:30:58] FETCH start: https://www.abcmouse.com/goods
+[13:31:01] FETCH ok (3.5s, 10476 chars): https://www.abcmouse.com/goods
+[13:31:01] FETCH start: https://www.abcmouse.com/faq
+[13:31:11] FETCH ok (10.3s, 1610 chars): https://www.abcmouse.com/faq
+[13:31:11] FETCH start: https://www.abcmouse.com/pricing
+[13:31:15] FETCH ok (3.9s, 10480 chars): https://www.abcmouse.com/pricing
 PROFILE active: kids-products
-[12:24:46] PASS start 'capability' on 4 page(s)
-[12:24:46] models.list key#23ea73: selected=21
-[12:24:46] models.list key#d4230f: selected=21
-[12:24:46] models.list key#1f2837: selected=21
-[12:24:49]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.0s, step=1)
-  PASS done 'capability': raw=8 sample_url=https://www.qustodio.com/en/
-[12:24:49] PASS start 'pricing' on 4 page(s)
-[12:24:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
-[12:25:02]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.9s, step=1)
+[13:31:15] PASS start 'capability' on 3 page(s)
+[13:31:15] models.list key#23ea73: selected=21
+[13:31:15] models.list key#d4230f: selected=21
+[13:31:16] models.list key#1f2837: selected=21
+[13:31:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.9s, step=1)
+  PASS done 'capability': raw=8 sample_url=https://www.abcmouse.com
+[13:31:17] PASS start 'pricing' on 3 page(s)
+[13:31:24]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
+  PASS done 'pricing': raw=1 sample_url=https://www.abcmouse.com
+[13:31:24] PASS start 'limit' on 3 page(s)
+[13:31:31]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
+  PASS done 'limit': raw=5 sample_url=https://www.abcmouse.com
+[13:31:31] PASS start 'audience' on 3 page(s)
+[13:31:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.6s, step=1)
+  PASS done 'audience': raw=10 sample_url=https://www.abcmouse.com
+[13:31:39] PASS start 'caveat' on 4 page(s)
+[13:31:45]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.8s, step=1)
+  PASS done 'caveat': raw=1 sample_url=https://www.ageoflearning.com/
+[13:31:45] PASS start 'alternative' on 4 page(s)
+[13:31:51]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+  PASS done 'alternative': raw=1 sample_url=https://www.ageoflearning.com/
+{
+  "candidate_id": "f1781768e0b47796ccca",
+  "item_id": "abcmouse",
+  "item_name": "ABCmouse",
+  "fetched_at": "2026-12-24T13:31:52Z",
+  "fetch_results": [
+    {
+      "url": "https://www.abcmouse.com",
+      "text_length": 3401,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/about",
+      "text_length": 10476,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.ageoflearning.com/",
+      "text_length": 6624,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/collections",
+      "status": "duplicate_text",
+      "text_length": 10487,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/categories",
+      "status": "duplicate_text",
+      "text_length": 10486,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 10482,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/payment",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/return",
+      "status": "duplicate_text",
+      "text_length": 10478,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/promo",
+      "status": "duplicate_text",
+      "text_length": 3406,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/goods",
+      "status": "duplicate_text",
+      "text_length": 10476,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/faq",
+      "text_length": 1610,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 5542,
+    "candidatesTokenCount": 109,
+    "totalTokenCount": 5651,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5542
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 26,
+  "claims_accepted_after_exact_quote_check": 18,
+  "claims_linked_to_evidence": 18,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 26,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 8
+  },
+  "evidence_count": 20,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/abcmouse/gemini-runs/20261224-133152-002318"
+}
+[13:31:52] FETCH start: https://www.getepic.com
+[13:31:55] FETCH ok (3.4s, 1324 chars): https://www.getepic.com
+[13:31:55] FETCH start: https://www.getepic.com/about
+[13:31:55] FETCH ok (0.4s, 3539 chars): https://www.getepic.com/about
+[13:31:55] FETCH start: https://www.getepic.com/about-us
+[13:32:12] FETCH ok (16.2s, 4236 chars): https://www.getepic.com/about-us
+[13:32:12] FETCH start: https://www.getepic.com/catalog
+[13:32:28] FETCH ok (15.9s, 4184 chars): https://www.getepic.com/catalog
+[13:32:28] FETCH start: https://www.getepic.com/collections
+[13:32:43] FETCH ok (15.9s, 4240 chars): https://www.getepic.com/collections
+[13:32:43] FETCH start: https://www.getepic.com/categories
+[13:32:59] FETCH ok (15.9s, 4191 chars): https://www.getepic.com/categories
+[13:32:59] FETCH start: https://www.getepic.com/delivery
+[13:33:15] FETCH ok (15.9s, 4187 chars): https://www.getepic.com/delivery
+[13:33:15] FETCH start: https://www.getepic.com/payment
+[13:33:32] FETCH ok (16.6s, 4184 chars): https://www.getepic.com/payment
+[13:33:32] FETCH start: https://www.getepic.com/return
+[13:33:48] FETCH ok (16.0s, 4181 chars): https://www.getepic.com/return
+[13:33:48] FETCH start: https://www.getepic.com/promo
+[13:34:04] FETCH ok (16.1s, 4362 chars): https://www.getepic.com/promo
+[13:34:04] FETCH start: https://www.getepic.com/goods
+[13:34:20] FETCH ok (15.8s, 4180 chars): https://www.getepic.com/goods
+[13:34:20] FETCH start: https://www.getepic.com/faq
+[13:34:26] FETCH ok (5.8s, 1602 chars): https://www.getepic.com/faq
+[13:34:26] FETCH start: https://www.getepic.com/pricing
+[13:34:42] FETCH ok (15.9s, 4184 chars): https://www.getepic.com/pricing
+PROFILE active: kids-products
+[13:34:42] PASS start 'capability' on 6 page(s)
+[13:34:42] models.list key#23ea73: selected=21
+[13:34:42] models.list key#d4230f: selected=21
+[13:34:42] models.list key#1f2837: selected=21
+[13:34:44]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+  PASS done 'capability': raw=9 sample_url=https://www.getepic.com
+[13:34:44] PASS start 'pricing' on 6 page(s)
+[13:34:52]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.8s, step=1)
+  PASS done 'pricing': raw=1 sample_url=https://www.getepic.com/promo
+[13:34:52] PASS start 'limit' on 6 page(s)
+[13:34:59]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.9s, step=1)
+  PASS done 'limit': raw=2 sample_url=https://www.getepic.com/about
+[13:34:59] PASS start 'audience' on 6 page(s)
+[13:35:04]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
+  PASS done 'audience': raw=2 sample_url=https://www.getepic.com/about
+[13:35:04] PASS start 'caveat' on 6 page(s)
+[13:35:11]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+  PASS done 'caveat': raw=1 sample_url=https://www.getepic.com/about
+[13:35:11] PASS start 'alternative' on 6 page(s)
+[13:35:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+[13:35:24]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:35:33]   OK  #2 key#d4230f | gemini-3.5-flash-lite (2.5s, step=2)
+PROCESSING_FAILED: AttributeError("'list' object has no attribute 'get'")
+[13:35:33] FETCH start: https://www.qustodio.com
+[13:35:34] FETCH ok (0.2s, 9913 chars): https://www.qustodio.com
+[13:35:34] FETCH start: https://www.qustodio.com/about
+[13:35:43] FETCH ok (9.5s, 57811 chars): https://www.qustodio.com/about
+[13:35:43] FETCH start: https://www.qustodio.com/about-us
+[13:35:43] FETCH ok (0.0s, 6164 chars): https://www.qustodio.com/about-us
+[13:35:43] FETCH start: https://www.qustodio.com/catalog
+[13:35:48] FETCH ok (4.4s, 57815 chars): https://www.qustodio.com/catalog
+[13:35:48] FETCH start: https://www.qustodio.com/collections
+[13:35:53] FETCH ok (5.5s, 57823 chars): https://www.qustodio.com/collections
+[13:35:53] FETCH start: https://www.qustodio.com/categories
+[13:35:58] FETCH ok (4.5s, 57821 chars): https://www.qustodio.com/categories
+[13:35:58] FETCH start: https://www.qustodio.com/delivery
+[13:36:03] FETCH ok (5.5s, 57817 chars): https://www.qustodio.com/delivery
+[13:36:03] FETCH start: https://www.qustodio.com/payment
+[13:36:09] FETCH ok (5.4s, 299 chars): https://www.qustodio.com/payment
+[13:36:09] FETCH err (5.4s): https://www.qustodio.com/payment -> Page too short (299 chars)
+[13:36:09] FETCH start: https://www.qustodio.com/return
+[13:36:14] FETCH ok (5.8s, 57813 chars): https://www.qustodio.com/return
+[13:36:14] FETCH start: https://www.qustodio.com/promo
+[13:36:18] FETCH ok (3.9s, 57811 chars): https://www.qustodio.com/promo
+[13:36:18] FETCH start: https://www.qustodio.com/goods
+[13:36:25] FETCH ok (6.2s, 57811 chars): https://www.qustodio.com/goods
+[13:36:25] FETCH start: https://www.qustodio.com/faq
+[13:36:29] FETCH ok (4.8s, 57807 chars): https://www.qustodio.com/faq
+[13:36:29] FETCH start: https://www.qustodio.com/pricing
+[13:36:34] FETCH ok (4.7s, 57815 chars): https://www.qustodio.com/pricing
+[13:36:34] FETCH start: https://www.qustodio.com/en/about
+[13:36:44] FETCH ok (10.1s, 3792 chars): https://www.qustodio.com/en/about
+[13:36:44] FETCH start: https://www.qustodio.com/en/about-us
+[13:36:44] FETCH ok (0.0s, 6164 chars): https://www.qustodio.com/en/about-us
+[13:36:44] FETCH start: https://www.qustodio.com/en/catalog
+[13:36:49] FETCH ok (4.4s, 57770 chars): https://www.qustodio.com/en/catalog
+[13:36:49] FETCH start: https://www.qustodio.com/en/collections
+[13:36:53] FETCH ok (4.4s, 57774 chars): https://www.qustodio.com/en/collections
+[13:36:53] FETCH start: https://www.qustodio.com/en/categories
+[13:36:58] FETCH ok (4.9s, 57773 chars): https://www.qustodio.com/en/categories
+[13:36:58] FETCH start: https://www.qustodio.com/en/delivery
+[13:37:03] FETCH ok (4.9s, 57771 chars): https://www.qustodio.com/en/delivery
+[13:37:03] FETCH start: https://www.qustodio.com/en/payment
+[13:37:07] FETCH ok (4.7s, 261 chars): https://www.qustodio.com/en/payment
+[13:37:07] FETCH err (4.7s): https://www.qustodio.com/en/payment -> Page too short (261 chars)
+[13:37:07] FETCH start: https://www.qustodio.com/en/return
+[13:37:12] FETCH ok (4.4s, 57769 chars): https://www.qustodio.com/en/return
+[13:37:12] FETCH start: https://www.qustodio.com/en/promo
+[13:37:17] FETCH ok (4.7s, 57768 chars): https://www.qustodio.com/en/promo
+[13:37:17] FETCH start: https://www.qustodio.com/en/goods
+[13:37:22] FETCH ok (5.5s, 3792 chars): https://www.qustodio.com/en/goods
+[13:37:22] FETCH start: https://www.qustodio.com/en/faq
+[13:37:26] FETCH ok (4.1s, 57766 chars): https://www.qustodio.com/en/faq
+[13:37:26] FETCH start: https://www.qustodio.com/en/pricing
+[13:37:31] FETCH ok (4.7s, 57770 chars): https://www.qustodio.com/en/pricing
+PROFILE active: kids-products
+[13:37:31] PASS start 'capability' on 5 page(s)
+[13:37:31] models.list key#23ea73: selected=21
+[13:37:31] models.list key#d4230f: selected=21
+[13:37:31] models.list key#1f2837: selected=21
+[13:37:34]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.0s, step=1)
+  PASS done 'capability': raw=10 sample_url=https://www.qustodio.com/en/
+[13:37:34] PASS start 'pricing' on 5 page(s)
+[13:37:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+[13:37:47]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.7s, step=1)
   PASS done 'pricing': raw=0 sample_url=None
-[12:25:02] PASS start 'limit' on 4 page(s)
-[12:25:09]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
+[13:37:47] PASS start 'limit' on 5 page(s)
+[13:37:56]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.9s, step=1)
   PASS done 'limit': raw=2 sample_url=https://www.qustodio.com/en/
-[12:25:09] PASS start 'audience' on 4 page(s)
-[12:25:19]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.4s, step=1)
-  PASS done 'audience': raw=5 sample_url=https://www.qustodio.com/en/
-[12:25:19] PASS start 'caveat' on 4 page(s)
-[12:25:23]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+[13:37:56] PASS start 'audience' on 5 page(s)
+[13:37:59]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 429 (scope=model, cd=0s)
+[13:38:08]   OK  #2 key#d4230f | gemini-3.5-flash-lite (2.2s, step=2)
+  PASS done 'audience': raw=4 sample_url=https://www.qustodio.com/en/
+[13:38:08] PASS start 'caveat' on 5 page(s)
+[13:38:16]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.1s, step=1)
   PASS done 'caveat': raw=2 sample_url=https://www.qustodio.com/en/
-[12:25:23] PASS start 'alternative' on 4 page(s)
-[12:25:30]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
+[13:38:16] PASS start 'alternative' on 5 page(s)
+[13:38:22]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.4s, step=1)
   PASS done 'alternative': raw=1 sample_url=https://www.qustodio.com/en/
 {
   "candidate_id": "80bc119a6a31067f3a24",
   "item_id": "qustodio",
   "item_name": "Qustodio",
-  "fetched_at": "2026-12-24T12:25:30Z",
+  "fetched_at": "2026-12-24T13:38:22Z",
   "fetch_results": [
     {
       "url": "https://www.qustodio.com/en/",
@@ -132,7 +349,7 @@ PROFILE active: kids-products
     {
       "url": "https://www.qustodio.com/payment",
       "status": "failed",
-      "error": "Page too short (369 chars)"
+      "error": "Page too short (299 chars)"
     },
     {
       "url": "https://www.qustodio.com/return",
@@ -166,7 +383,7 @@ PROFILE active: kids-products
     },
     {
       "url": "https://www.qustodio.com/en/about",
-      "text_length": 57768,
+      "text_length": 3792,
       "status": "fetched"
     },
     {
@@ -177,9 +394,8 @@ PROFILE active: kids-products
     },
     {
       "url": "https://www.qustodio.com/en/catalog",
-      "status": "duplicate_text",
       "text_length": 57770,
-      "reason": "identical_text_as_earlier_page"
+      "status": "fetched"
     },
     {
       "url": "https://www.qustodio.com/en/collections",
@@ -202,7 +418,7 @@ PROFILE active: kids-products
     {
       "url": "https://www.qustodio.com/en/payment",
       "status": "failed",
-      "error": "Page too short (397 chars)"
+      "error": "Page too short (261 chars)"
     },
     {
       "url": "https://www.qustodio.com/en/return",
@@ -219,7 +435,7 @@ PROFILE active: kids-products
     {
       "url": "https://www.qustodio.com/en/goods",
       "status": "duplicate_text",
-      "text_length": 57768,
+      "text_length": 3792,
       "reason": "identical_text_as_earlier_page"
     },
     {
@@ -235,28 +451,28 @@ PROFILE active: kids-products
       "reason": "identical_text_as_earlier_page"
     }
   ],
-  "duplicate_text_pages_skipped": 19,
+  "duplicate_text_pages_skipped": 18,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 56219,
-    "candidatesTokenCount": 118,
-    "totalTokenCount": 56337,
+    "promptTokenCount": 57495,
+    "candidatesTokenCount": 109,
+    "totalTokenCount": 57604,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 56219
+        "tokenCount": 57495
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 18,
-  "claims_accepted_after_exact_quote_check": 15,
-  "claims_linked_to_evidence": 15,
+  "gemini_claims_returned": 19,
+  "claims_accepted_after_exact_quote_check": 17,
+  "claims_linked_to_evidence": 17,
   "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 17,
+  "quote_match_exact": 19,
   "quote_match_fuzzy": 0,
   "dropped_claims_by_reason": {
-    "bad_category": 1,
+    "bad_category": 0,
     "url_not_fetched": 0,
     "missing_text_fields": 0,
     "malformed_claim": 0,
@@ -264,871 +480,342 @@ PROFILE active: kids-products
     "quote_not_in_page": 0,
     "duplicate_quote": 2
   },
-  "evidence_count": 17,
+  "evidence_count": 20,
   "missing_sections": [
     "pricing"
   ],
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/qustodio/gemini-runs/20261224-122530-336005"
+  "output": "/var/lib/megacatalog-kids-products/research/qustodio/gemini-runs/20261224-133822-151410"
 }
-[12:25:30] FETCH start: https://families.google.com
-[12:25:30] FETCH ok (0.1s, 5656 chars): https://families.google.com
-[12:25:30] FETCH start: https://families.google.com/about
-[12:25:31] FETCH ok (1.2s, 266 chars): https://families.google.com/about
-[12:25:31] FETCH err (1.2s): https://families.google.com/about -> Page too short (266 chars)
-[12:25:31] FETCH start: https://families.google.com/about-us
-[12:25:33] FETCH ok (1.5s, 269 chars): https://families.google.com/about-us
-[12:25:33] FETCH err (1.5s): https://families.google.com/about-us -> Page too short (269 chars)
-[12:25:33] FETCH start: https://families.google.com/catalog
-[12:25:34] FETCH ok (1.2s, 268 chars): https://families.google.com/catalog
-[12:25:34] FETCH err (1.2s): https://families.google.com/catalog -> Page too short (268 chars)
-[12:25:34] FETCH start: https://families.google.com/collections
-[12:25:35] FETCH ok (1.1s, 272 chars): https://families.google.com/collections
-[12:25:35] FETCH err (1.1s): https://families.google.com/collections -> Page too short (272 chars)
-[12:25:35] FETCH start: https://families.google.com/categories
-[12:25:36] FETCH ok (1.1s, 271 chars): https://families.google.com/categories
-[12:25:36] FETCH err (1.1s): https://families.google.com/categories -> Page too short (271 chars)
-[12:25:36] FETCH start: https://families.google.com/delivery
-[12:25:37] FETCH ok (1.0s, 269 chars): https://families.google.com/delivery
-[12:25:37] FETCH err (1.0s): https://families.google.com/delivery -> Page too short (269 chars)
-[12:25:37] FETCH start: https://families.google.com/payment
-[12:25:38] FETCH ok (1.2s, 268 chars): https://families.google.com/payment
-[12:25:38] FETCH err (1.2s): https://families.google.com/payment -> Page too short (268 chars)
-[12:25:38] FETCH start: https://families.google.com/return
-[12:25:40] FETCH ok (1.6s, 267 chars): https://families.google.com/return
-[12:25:40] FETCH err (1.6s): https://families.google.com/return -> Page too short (267 chars)
-[12:25:40] FETCH start: https://families.google.com/promo
-[12:25:41] FETCH ok (1.1s, 266 chars): https://families.google.com/promo
-[12:25:41] FETCH err (1.1s): https://families.google.com/promo -> Page too short (266 chars)
-[12:25:41] FETCH start: https://families.google.com/goods
-[12:25:43] FETCH ok (1.6s, 266 chars): https://families.google.com/goods
-[12:25:43] FETCH err (1.6s): https://families.google.com/goods -> Page too short (266 chars)
-[12:25:43] FETCH start: https://families.google.com/faq
-[12:25:44] FETCH ok (1.2s, 264 chars): https://families.google.com/faq
-[12:25:44] FETCH err (1.2s): https://families.google.com/faq -> Page too short (264 chars)
-[12:25:44] FETCH start: https://families.google.com/pricing
-[12:25:45] FETCH ok (1.1s, 268 chars): https://families.google.com/pricing
-[12:25:45] FETCH err (1.1s): https://families.google.com/pricing -> Page too short (268 chars)
-[12:25:45] FETCH start: https://families.google/families/about
-[12:25:47] FETCH ok (2.2s, 289 chars): https://families.google/families/about
-[12:25:47] FETCH err (2.2s): https://families.google/families/about -> Page too short (289 chars)
-[12:25:47] FETCH start: https://families.google/families/about-us
-[12:25:49] FETCH ok (1.6s, 295 chars): https://families.google/families/about-us
-[12:25:49] FETCH err (1.6s): https://families.google/families/about-us -> Page too short (295 chars)
-[12:25:49] FETCH start: https://families.google/families/catalog
-[12:25:50] FETCH ok (1.0s, 293 chars): https://families.google/families/catalog
-[12:25:50] FETCH err (1.0s): https://families.google/families/catalog -> Page too short (293 chars)
-[12:25:50] FETCH start: https://families.google/families/collections
-[12:25:51] FETCH ok (1.3s, 301 chars): https://families.google/families/collections
-[12:25:51] FETCH err (1.3s): https://families.google/families/collections -> Page too short (301 chars)
-[12:25:51] FETCH start: https://families.google/families/categories
-[12:25:52] FETCH ok (1.1s, 299 chars): https://families.google/families/categories
-[12:25:52] FETCH err (1.1s): https://families.google/families/categories -> Page too short (299 chars)
-[12:25:52] FETCH start: https://families.google/families/delivery
-[12:25:53] FETCH ok (1.0s, 295 chars): https://families.google/families/delivery
-[12:25:53] FETCH err (1.0s): https://families.google/families/delivery -> Page too short (295 chars)
-[12:25:53] FETCH start: https://families.google/families/payment
-[12:25:55] FETCH ok (1.2s, 293 chars): https://families.google/families/payment
-[12:25:55] FETCH err (1.2s): https://families.google/families/payment -> Page too short (293 chars)
-[12:25:55] FETCH start: https://families.google/families/return
-[12:25:56] FETCH ok (1.1s, 291 chars): https://families.google/families/return
-[12:25:56] FETCH err (1.1s): https://families.google/families/return -> Page too short (291 chars)
-[12:25:56] FETCH start: https://families.google/families/promo
-[12:25:57] FETCH ok (1.3s, 289 chars): https://families.google/families/promo
-[12:25:57] FETCH err (1.3s): https://families.google/families/promo -> Page too short (289 chars)
-[12:25:57] FETCH start: https://families.google/families/goods
-[12:25:58] FETCH ok (1.1s, 289 chars): https://families.google/families/goods
-[12:25:58] FETCH err (1.1s): https://families.google/families/goods -> Page too short (289 chars)
-[12:25:58] FETCH start: https://families.google/families/faq
-[12:25:59] FETCH ok (1.3s, 285 chars): https://families.google/families/faq
-[12:25:59] FETCH err (1.3s): https://families.google/families/faq -> Page too short (285 chars)
-[12:25:59] FETCH start: https://families.google/families/pricing
-[12:26:00] FETCH ok (1.1s, 293 chars): https://families.google/families/pricing
-[12:26:00] FETCH err (1.1s): https://families.google/families/pricing -> Page too short (293 chars)
+[13:38:22] FETCH start: https://www.playosmo.com
+[13:38:22] FETCH ok (0.2s, 5114 chars): https://www.playosmo.com
+[13:38:22] FETCH start: https://www.playosmo.com/about
+[13:38:31] FETCH ok (8.7s, 9736 chars): https://www.playosmo.com/about
+[13:38:31] FETCH start: https://www.playosmo.com/about-us
+[13:38:36] FETCH ok (5.4s, 9742 chars): https://www.playosmo.com/about-us
+[13:38:36] FETCH start: https://www.playosmo.com/catalog
+[13:38:47] FETCH ok (10.9s, 9740 chars): https://www.playosmo.com/catalog
+[13:38:47] FETCH start: https://www.playosmo.com/collections
+[13:38:57] FETCH ok (9.6s, 7185 chars): https://www.playosmo.com/collections
+[13:38:57] FETCH start: https://www.playosmo.com/categories
+[13:39:09] FETCH ok (12.7s, 9746 chars): https://www.playosmo.com/categories
+[13:39:09] FETCH start: https://www.playosmo.com/delivery
+[13:39:19] FETCH ok (9.5s, 9742 chars): https://www.playosmo.com/delivery
+[13:39:19] FETCH start: https://www.playosmo.com/payment
+[13:39:30] FETCH ok (11.3s, 9740 chars): https://www.playosmo.com/payment
+[13:39:30] FETCH start: https://www.playosmo.com/return
+[13:39:37] FETCH ok (6.8s, 9738 chars): https://www.playosmo.com/return
+[13:39:37] FETCH start: https://www.playosmo.com/promo
+[13:39:48] FETCH ok (10.6s, 9736 chars): https://www.playosmo.com/promo
+[13:39:48] FETCH start: https://www.playosmo.com/goods
+[13:39:57] FETCH ok (9.9s, 9736 chars): https://www.playosmo.com/goods
+[13:39:57] FETCH start: https://www.playosmo.com/faq
+[13:40:03] FETCH ok (5.4s, 9732 chars): https://www.playosmo.com/faq
+[13:40:03] FETCH start: https://www.playosmo.com/pricing
+[13:40:08] FETCH ok (5.7s, 9740 chars): https://www.playosmo.com/pricing
 PROFILE active: kids-products
-[12:26:00] PASS start 'capability' on 1 page(s)
-[12:26:00] models.list key#23ea73: selected=21
-[12:26:01] models.list key#d4230f: selected=21
-[12:26:01] models.list key#1f2837: selected=21
-[12:26:02]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:26:11]   OK  #2 key#d4230f | gemini-3.5-flash-lite (3.2s, step=2)
-  PASS done 'capability': raw=2 sample_url=https://families.google/families/
-[12:26:11] PASS start 'pricing' on 1 page(s)
-[12:26:18]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.4s, step=1)
-  PASS done 'pricing': raw=1 sample_url=https://families.google/families/
-[12:26:18] PASS start 'limit' on 1 page(s)
-[12:26:25]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.4s, step=1)
-  PASS done 'limit': raw=5 sample_url=https://families.google/families/
-[12:26:25] PASS start 'audience' on 1 page(s)
-[12:26:30]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.5s, step=1)
-  PASS done 'audience': raw=5 sample_url=https://families.google/families/
-[12:26:30] PASS start 'caveat' on 1 page(s)
-[12:26:37]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:26:43]   ERR #2 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:26:50]   ERR #3 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=70389s)
-[12:27:05]   OK  #4 key#d4230f | gemini-3-flash-preview (8.5s, step=4)
-  PASS done 'caveat': raw=11 sample_url=https://families.google/families/
-[12:27:05] PASS start 'alternative' on 1 page(s)
-[12:27:14]   OK  #1 key#d4230f | gemini-3-flash-preview (8.6s, step=1)
-  PASS done 'alternative': raw=10 sample_url=https://families.google/families/
+[13:40:08] PASS start 'capability' on 3 page(s)
+[13:40:09] models.list key#23ea73: selected=21
+[13:40:09] models.list key#d4230f: selected=21
+[13:40:09] models.list key#1f2837: selected=21
+[13:40:12]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.9s, step=1)
+  PASS done 'capability': raw=11 sample_url=https://www.playosmo.com
+[13:40:12] PASS start 'pricing' on 3 page(s)
+[13:40:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
+  PASS done 'pricing': raw=2 sample_url=https://www.playosmo.com
+[13:40:17] PASS start 'limit' on 3 page(s)
+[13:40:23]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:40:31]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.3s, step=2)
+  PASS done 'limit': raw=4 sample_url=https://www.playosmo.com
+[13:40:31] PASS start 'audience' on 3 page(s)
+[13:40:39]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.6s, step=1)
+  PASS done 'audience': raw=9 sample_url=https://www.playosmo.com
+[13:40:39] PASS start 'caveat' on 3 page(s)
+[13:40:48]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.8s, step=1)
+  PASS done 'caveat': raw=6 sample_url=https://www.playosmo.com
+[13:40:48] PASS start 'alternative' on 3 page(s)
+[13:40:53]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.2s, step=1)
+  PASS done 'alternative': raw=5 sample_url=https://www.playosmo.com
 {
-  "candidate_id": "2e870aefb1b7ee1d4a85",
-  "item_id": "google-family-link",
-  "item_name": "Google Family Link",
-  "fetched_at": "2026-12-24T12:27:14Z",
+  "candidate_id": "a7035ad4f19d4d5f78f9",
+  "item_id": "osmo",
+  "item_name": "Osmo",
+  "fetched_at": "2026-12-24T13:40:53Z",
   "fetch_results": [
     {
-      "url": "https://families.google/families/",
-      "text_length": 5656,
+      "url": "https://www.playosmo.com",
+      "text_length": 5114,
       "status": "fetched"
     },
     {
-      "url": "https://families.google.com/about",
-      "status": "failed",
-      "error": "Page too short (266 chars)"
+      "url": "https://www.playosmo.com/about",
+      "text_length": 9736,
+      "status": "fetched"
     },
     {
-      "url": "https://families.google.com/about-us",
-      "status": "failed",
-      "error": "Page too short (269 chars)"
+      "url": "https://www.playosmo.com/about-us",
+      "status": "duplicate_text",
+      "text_length": 9742,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/catalog",
-      "status": "failed",
-      "error": "Page too short (268 chars)"
+      "url": "https://www.playosmo.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 9740,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/collections",
-      "status": "failed",
-      "error": "Page too short (272 chars)"
+      "url": "https://www.playosmo.com/collections",
+      "text_length": 7185,
+      "status": "fetched"
     },
     {
-      "url": "https://families.google.com/categories",
-      "status": "failed",
-      "error": "Page too short (271 chars)"
+      "url": "https://www.playosmo.com/categories",
+      "status": "duplicate_text",
+      "text_length": 9746,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/delivery",
-      "status": "failed",
-      "error": "Page too short (269 chars)"
+      "url": "https://www.playosmo.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 9742,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/payment",
-      "status": "failed",
-      "error": "Page too short (268 chars)"
+      "url": "https://www.playosmo.com/payment",
+      "status": "duplicate_text",
+      "text_length": 9740,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/return",
-      "status": "failed",
-      "error": "Page too short (267 chars)"
+      "url": "https://www.playosmo.com/return",
+      "status": "duplicate_text",
+      "text_length": 9738,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/promo",
-      "status": "failed",
-      "error": "Page too short (266 chars)"
+      "url": "https://www.playosmo.com/promo",
+      "status": "duplicate_text",
+      "text_length": 9736,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/goods",
-      "status": "failed",
-      "error": "Page too short (266 chars)"
+      "url": "https://www.playosmo.com/goods",
+      "status": "duplicate_text",
+      "text_length": 9736,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/faq",
-      "status": "failed",
-      "error": "Page too short (264 chars)"
+      "url": "https://www.playosmo.com/faq",
+      "status": "duplicate_text",
+      "text_length": 9732,
+      "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://families.google.com/pricing",
-      "status": "failed",
-      "error": "Page too short (268 chars)"
+      "url": "https://www.playosmo.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 9740,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 10,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 8366,
+    "candidatesTokenCount": 505,
+    "totalTokenCount": 8871,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8366
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 37,
+  "claims_accepted_after_exact_quote_check": 23,
+  "claims_linked_to_evidence": 23,
+  "claims_unlinked_from_evidence": 1,
+  "quote_match_exact": 36,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 13
+  },
+  "evidence_count": 26,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/osmo/gemini-runs/20261224-134053-978031"
+}
+[13:40:54] FETCH start: https://www.storytel.com
+[13:40:54] FETCH ok (0.2s, 12000 chars): https://www.storytel.com
+[13:40:54] FETCH start: https://www.storytel.com/about
+[13:40:56] FETCH ok (2.2s, 217 chars): https://www.storytel.com/about
+[13:40:56] FETCH err (2.2s): https://www.storytel.com/about -> Page too short (217 chars)
+[13:40:56] FETCH start: https://www.storytel.com/about-us
+[13:41:00] FETCH ok (3.6s, 327 chars): https://www.storytel.com/about-us
+[13:41:00] FETCH err (3.6s): https://www.storytel.com/about-us -> Page too short (327 chars)
+[13:41:00] FETCH start: https://www.storytel.com/catalog
+[13:41:02] FETCH ok (2.2s, 219 chars): https://www.storytel.com/catalog
+[13:41:02] FETCH err (2.2s): https://www.storytel.com/catalog -> Page too short (219 chars)
+[13:41:02] FETCH start: https://www.storytel.com/collections
+[13:41:08] FETCH ok (5.7s, 330 chars): https://www.storytel.com/collections
+[13:41:08] FETCH err (5.7s): https://www.storytel.com/collections -> Page too short (330 chars)
+[13:41:08] FETCH start: https://www.storytel.com/categories
+[13:41:10] FETCH ok (2.1s, 329 chars): https://www.storytel.com/categories
+[13:41:10] FETCH err (2.1s): https://www.storytel.com/categories -> Page too short (329 chars)
+[13:41:10] FETCH start: https://www.storytel.com/delivery
+[13:41:16] FETCH ok (6.1s, 327 chars): https://www.storytel.com/delivery
+[13:41:16] FETCH err (6.1s): https://www.storytel.com/delivery -> Page too short (327 chars)
+[13:41:16] FETCH start: https://www.storytel.com/payment
+[13:41:19] FETCH ok (3.4s, 85848 chars): https://www.storytel.com/payment
+[13:41:19] FETCH start: https://www.storytel.com/return
+[13:41:23] FETCH ok (3.5s, 218 chars): https://www.storytel.com/return
+[13:41:23] FETCH err (3.5s): https://www.storytel.com/return -> Page too short (218 chars)
+[13:41:23] FETCH start: https://www.storytel.com/promo
+[13:41:27] FETCH ok (4.8s, 324 chars): https://www.storytel.com/promo
+[13:41:27] FETCH err (4.8s): https://www.storytel.com/promo -> Page too short (324 chars)
+[13:41:27] FETCH start: https://www.storytel.com/goods
+[13:41:30] FETCH ok (2.7s, 324 chars): https://www.storytel.com/goods
+[13:41:30] FETCH err (2.7s): https://www.storytel.com/goods -> Page too short (324 chars)
+[13:41:30] FETCH start: https://www.storytel.com/faq
+[13:41:30] FETCH ok (0.2s, 1308 chars): https://www.storytel.com/faq
+[13:41:30] FETCH start: https://www.storytel.com/pricing
+[13:41:33] FETCH ok (2.6s, 326 chars): https://www.storytel.com/pricing
+[13:41:33] FETCH err (2.6s): https://www.storytel.com/pricing -> Page too short (326 chars)
+PROFILE active: kids-products
+[13:41:33] PASS start 'capability' on 3 page(s)
+[13:41:33] models.list key#23ea73: selected=21
+[13:41:33] models.list key#d4230f: selected=21
+[13:41:33] models.list key#1f2837: selected=21
+[13:41:38]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.5s, step=1)
+  PASS done 'capability': raw=10 sample_url=https://www.storytel.com/de
+[13:41:38] PASS start 'pricing' on 3 page(s)
+[13:41:44]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.9s, step=1)
+  PASS done 'pricing': raw=2 sample_url=https://www.storytel.com/de
+[13:41:44] PASS start 'limit' on 3 page(s)
+[13:41:50]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.1s, step=1)
+  PASS done 'limit': raw=6 sample_url=https://www.storytel.com/de
+[13:41:50] PASS start 'audience' on 3 page(s)
+[13:41:59]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.2s, step=1)
+  PASS done 'audience': raw=2 sample_url=https://www.storytel.com/de
+[13:41:59] PASS start 'caveat' on 3 page(s)
+[13:42:03]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:42:09]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.0s, step=2)
+[13:42:19]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.6s, step=1)
+  PASS done 'caveat': raw=1 sample_url=https://www.storytel.com/de
+[13:42:19] PASS start 'alternative' on 3 page(s)
+[13:42:24]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.2s, step=1)
+  PASS done 'alternative': raw=1 sample_url=https://www.storytel.com/de
+{
+  "candidate_id": "87a3fc0d45b544c0db16",
+  "item_id": "storytel",
+  "item_name": "Storytel",
+  "fetched_at": "2026-12-24T13:42:24Z",
+  "fetch_results": [
+    {
+      "url": "https://www.storytel.com/de",
+      "text_length": 14447,
+      "status": "fetched"
     },
     {
-      "url": "https://families.google/families/about",
+      "url": "https://www.storytel.com/about",
       "status": "failed",
-      "error": "Page too short (289 chars)"
+      "error": "Page too short (217 chars)"
     },
     {
-      "url": "https://families.google/families/about-us",
+      "url": "https://www.storytel.com/about-us",
       "status": "failed",
-      "error": "Page too short (295 chars)"
+      "error": "Page too short (327 chars)"
     },
     {
-      "url": "https://families.google/families/catalog",
+      "url": "https://www.storytel.com/catalog",
       "status": "failed",
-      "error": "Page too short (293 chars)"
+      "error": "Page too short (219 chars)"
     },
     {
-      "url": "https://families.google/families/collections",
+      "url": "https://www.storytel.com/collections",
       "status": "failed",
-      "error": "Page too short (301 chars)"
+      "error": "Page too short (330 chars)"
     },
     {
-      "url": "https://families.google/families/categories",
+      "url": "https://www.storytel.com/categories",
       "status": "failed",
-      "error": "Page too short (299 chars)"
+      "error": "Page too short (329 chars)"
     },
     {
-      "url": "https://families.google/families/delivery",
+      "url": "https://www.storytel.com/delivery",
       "status": "failed",
-      "error": "Page too short (295 chars)"
+      "error": "Page too short (327 chars)"
     },
     {
-      "url": "https://families.google/families/payment",
-      "status": "failed",
-      "error": "Page too short (293 chars)"
+      "url": "https://www.storytel.com/payment",
+      "text_length": 85848,
+      "status": "fetched"
     },
     {
-      "url": "https://families.google/families/return",
+      "url": "https://www.storytel.com/return",
       "status": "failed",
-      "error": "Page too short (291 chars)"
+      "error": "Page too short (218 chars)"
     },
     {
-      "url": "https://families.google/families/promo",
+      "url": "https://www.storytel.com/promo",
       "status": "failed",
-      "error": "Page too short (289 chars)"
+      "error": "Page too short (324 chars)"
     },
     {
-      "url": "https://families.google/families/goods",
+      "url": "https://www.storytel.com/goods",
       "status": "failed",
-      "error": "Page too short (289 chars)"
+      "error": "Page too short (324 chars)"
     },
     {
-      "url": "https://families.google/families/faq",
-      "status": "failed",
-      "error": "Page too short (285 chars)"
+      "url": "https://www.storytel.com/de/subscriptions",
+      "text_length": 1308,
+      "status": "fetched"
     },
     {
-      "url": "https://families.google/families/pricing",
+      "url": "https://www.storytel.com/pricing",
       "status": "failed",
-      "error": "Page too short (293 chars)"
+      "error": "Page too short (326 chars)"
     }
   ],
   "duplicate_text_pages_skipped": 0,
-  "gemini_model": "gemini-3-flash-preview",
-  "gemini_usage": {
-    "promptTokenCount": 1281,
-    "candidatesTokenCount": 1001,
-    "totalTokenCount": 3396,
-    "promptTokensDetails": [
-      {
-        "modality": "TEXT",
-        "tokenCount": 1281
-      }
-    ],
-    "thoughtsTokenCount": 1114,
-    "serviceTier": "standard"
-  },
-  "gemini_claims_returned": 34,
-  "claims_accepted_after_exact_quote_check": 25,
-  "claims_linked_to_evidence": 25,
-  "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 34,
-  "quote_match_fuzzy": 0,
-  "dropped_claims_by_reason": {
-    "bad_category": 0,
-    "url_not_fetched": 0,
-    "missing_text_fields": 0,
-    "malformed_claim": 0,
-    "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 0,
-    "duplicate_quote": 9
-  },
-  "evidence_count": 25,
-  "missing_sections": [],
-  "publishable": false,
-  "all_claims_pending": true,
-  "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/google-family-link/gemini-runs/20261224-122714-533447"
-}
-[12:27:14] FETCH start: https://www.mobicip.com
-[12:27:15] FETCH ok (0.9s, 4498 chars): https://www.mobicip.com
-[12:27:15] FETCH start: https://www.mobicip.com/about
-[12:27:16] FETCH ok (0.8s, 2548 chars): https://www.mobicip.com/about
-[12:27:16] FETCH start: https://www.mobicip.com/about-us
-[12:27:22] FETCH ok (5.7s, 12100 chars): https://www.mobicip.com/about-us
-[12:27:22] FETCH start: https://www.mobicip.com/catalog
-[12:27:24] FETCH ok (2.8s, 12099 chars): https://www.mobicip.com/catalog
-[12:27:24] FETCH start: https://www.mobicip.com/collections
-[12:27:28] FETCH ok (3.5s, 12103 chars): https://www.mobicip.com/collections
-[12:27:28] FETCH start: https://www.mobicip.com/categories
-[12:27:31] FETCH ok (2.9s, 12102 chars): https://www.mobicip.com/categories
-[12:27:31] FETCH start: https://www.mobicip.com/delivery
-[12:27:35] FETCH ok (3.9s, 12100 chars): https://www.mobicip.com/delivery
-[12:27:35] FETCH start: https://www.mobicip.com/payment
-[12:27:38] FETCH ok (3.1s, 12099 chars): https://www.mobicip.com/payment
-[12:27:38] FETCH start: https://www.mobicip.com/return
-[12:27:42] FETCH ok (4.1s, 12098 chars): https://www.mobicip.com/return
-[12:27:42] FETCH start: https://www.mobicip.com/promo
-[12:27:45] FETCH ok (2.8s, 12097 chars): https://www.mobicip.com/promo
-[12:27:45] FETCH start: https://www.mobicip.com/goods
-[12:27:48] FETCH ok (3.3s, 12097 chars): https://www.mobicip.com/goods
-[12:27:48] FETCH start: https://www.mobicip.com/faq
-[12:27:50] FETCH ok (2.6s, 12095 chars): https://www.mobicip.com/faq
-[12:27:50] FETCH start: https://www.mobicip.com/pricing
-[12:27:52] FETCH ok (1.1s, 5768 chars): https://www.mobicip.com/pricing
-PROFILE active: kids-products
-[12:27:52] PASS start 'capability' on 3 page(s)
-[12:27:52] models.list key#23ea73: selected=21
-[12:27:52] models.list key#d4230f: selected=21
-[12:27:52] models.list key#1f2837: selected=21
-[12:27:56]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.7s, step=1)
-  PASS done 'capability': raw=10 sample_url=https://www.mobicip.com
-[12:27:56] PASS start 'pricing' on 4 page(s)
-[12:28:03]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.7s, step=1)
-  PASS done 'pricing': raw=9 sample_url=https://www.mobicip.com/pricing
-[12:28:03] PASS start 'limit' on 4 page(s)
-[12:28:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
-  PASS done 'limit': raw=6 sample_url=https://www.mobicip.com/pricing
-[12:28:07] PASS start 'audience' on 3 page(s)
-[12:28:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.5s, step=1)
-  PASS done 'audience': raw=2 sample_url=https://www.mobicip.com
-[12:28:17] PASS start 'caveat' on 3 page(s)
-[12:28:27]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (7.3s, step=1)
-  PASS done 'caveat': raw=5 sample_url=https://www.mobicip.com
-[12:28:27] PASS start 'alternative' on 3 page(s)
-[12:28:28]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:28:35]   OK  #2 key#d4230f | gemini-3.5-flash-lite (0.9s, step=2)
-  PASS done 'alternative': raw=1 sample_url=https://www.mobicip.com
-{
-  "candidate_id": "5df02e197f972f988e61",
-  "item_id": "mobicip",
-  "item_name": "Mobicip",
-  "fetched_at": "2026-12-24T12:28:35Z",
-  "fetch_results": [
-    {
-      "url": "https://www.mobicip.com",
-      "text_length": 4498,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.mobicip.com/about",
-      "text_length": 2548,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.mobicip.com/about-us",
-      "text_length": 12100,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.mobicip.com/catalog",
-      "status": "duplicate_text",
-      "text_length": 12099,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/collections",
-      "status": "duplicate_text",
-      "text_length": 12103,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/categories",
-      "status": "duplicate_text",
-      "text_length": 12102,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/delivery",
-      "status": "duplicate_text",
-      "text_length": 12100,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/payment",
-      "status": "duplicate_text",
-      "text_length": 12099,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/return",
-      "status": "duplicate_text",
-      "text_length": 12098,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/promo",
-      "status": "duplicate_text",
-      "text_length": 12097,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/goods",
-      "status": "duplicate_text",
-      "text_length": 12097,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/faq",
-      "status": "duplicate_text",
-      "text_length": 12095,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.mobicip.com/pricing",
-      "text_length": 5768,
-      "status": "fetched"
-    }
-  ],
-  "duplicate_text_pages_skipped": 9,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 5773,
-    "candidatesTokenCount": 115,
-    "totalTokenCount": 5888,
+    "promptTokenCount": 52086,
+    "candidatesTokenCount": 122,
+    "totalTokenCount": 52208,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 5773
+        "tokenCount": 52086
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 33,
-  "claims_accepted_after_exact_quote_check": 29,
-  "claims_linked_to_evidence": 29,
-  "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 32,
-  "quote_match_fuzzy": 0,
-  "dropped_claims_by_reason": {
-    "bad_category": 0,
-    "url_not_fetched": 0,
-    "missing_text_fields": 0,
-    "malformed_claim": 0,
-    "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 1,
-    "duplicate_quote": 3
-  },
-  "evidence_count": 31,
-  "missing_sections": [],
-  "publishable": false,
-  "all_claims_pending": true,
-  "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/mobicip/gemini-runs/20261224-122835-540524"
-}
-[12:28:35] FETCH start: https://www.littlepassports.com
-[12:28:40] FETCH ok (5.3s, 18077 chars): https://www.littlepassports.com
-[12:28:40] FETCH start: https://www.littlepassports.com/about
-[12:28:45] FETCH ok (4.2s, 10764 chars): https://www.littlepassports.com/about
-[12:28:45] FETCH start: https://www.littlepassports.com/about-us
-[12:28:49] FETCH ok (4.7s, 2783 chars): https://www.littlepassports.com/about-us
-[12:28:49] FETCH start: https://www.littlepassports.com/catalog
-[12:28:54] FETCH ok (4.6s, 18128 chars): https://www.littlepassports.com/catalog
-[12:28:54] FETCH start: https://www.littlepassports.com/collections
-[12:28:58] FETCH ok (4.4s, 10824 chars): https://www.littlepassports.com/collections
-[12:28:58] FETCH start: https://www.littlepassports.com/categories
-[12:29:02] FETCH ok (3.4s, 10814 chars): https://www.littlepassports.com/categories
-[12:29:02] FETCH start: https://www.littlepassports.com/delivery
-[12:29:07] FETCH ok (4.8s, 10794 chars): https://www.littlepassports.com/delivery
-[12:29:07] FETCH start: https://www.littlepassports.com/payment
-[12:29:11] FETCH ok (4.4s, 10784 chars): https://www.littlepassports.com/payment
-[12:29:11] FETCH start: https://www.littlepassports.com/return
-[12:29:16] FETCH ok (4.7s, 10774 chars): https://www.littlepassports.com/return
-[12:29:16] FETCH start: https://www.littlepassports.com/promo
-[12:29:20] FETCH ok (4.2s, 10764 chars): https://www.littlepassports.com/promo
-[12:29:20] FETCH start: https://www.littlepassports.com/goods
-[12:29:27] FETCH ok (7.0s, 10764 chars): https://www.littlepassports.com/goods
-[12:29:27] FETCH start: https://www.littlepassports.com/faq
-[12:29:31] FETCH ok (3.8s, 10744 chars): https://www.littlepassports.com/faq
-[12:29:31] FETCH start: https://www.littlepassports.com/pricing
-[12:29:36] FETCH ok (5.2s, 18128 chars): https://www.littlepassports.com/pricing
-PROFILE active: kids-products
-[12:29:36] PASS start 'capability' on 4 page(s)
-[12:29:36] models.list key#23ea73: selected=21
-[12:29:36] models.list key#d4230f: selected=21
-[12:29:36] models.list key#1f2837: selected=21
-[12:29:43]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (7.0s, step=1)
-  PASS done 'capability': raw=13 sample_url=https://www.littlepassports.com
-[12:29:43] PASS start 'pricing' on 4 page(s)
-[12:29:45]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
-  PASS done 'pricing': raw=6 sample_url=https://www.littlepassports.com
-[12:29:45] PASS start 'limit' on 4 page(s)
-[12:29:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.4s, step=1)
-  PASS done 'limit': raw=8 sample_url=https://www.littlepassports.com
-[12:29:55] PASS start 'audience' on 4 page(s)
-[12:30:03]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.9s, step=1)
-  PASS done 'audience': raw=12 sample_url=https://www.littlepassports.com
-[12:30:03] PASS start 'caveat' on 4 page(s)
-[12:30:08]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:30:16]   OK  #2 key#d4230f | gemini-3.5-flash-lite (4.4s, step=2)
-  PASS done 'caveat': raw=9 sample_url=https://www.littlepassports.com
-[12:30:16] PASS start 'alternative' on 4 page(s)
-[12:30:19]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.1s, step=1)
-  PASS done 'alternative': raw=1 sample_url=https://www.littlepassports.com/about-us
-{
-  "candidate_id": "19b4a6892415d5523909",
-  "item_id": "little-passports",
-  "item_name": "Little Passports",
-  "fetched_at": "2026-12-24T12:30:19Z",
-  "fetch_results": [
-    {
-      "url": "https://www.littlepassports.com",
-      "text_length": 18077,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.littlepassports.com/about",
-      "text_length": 10764,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.littlepassports.com/about-us",
-      "text_length": 2783,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.littlepassports.com/catalog",
-      "text_length": 18128,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.littlepassports.com/collections",
-      "status": "duplicate_text",
-      "text_length": 10824,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/categories",
-      "status": "duplicate_text",
-      "text_length": 10814,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/delivery",
-      "status": "duplicate_text",
-      "text_length": 10794,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/payment",
-      "status": "duplicate_text",
-      "text_length": 10784,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/return",
-      "status": "duplicate_text",
-      "text_length": 10774,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/promo",
-      "status": "duplicate_text",
-      "text_length": 10764,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/goods",
-      "status": "duplicate_text",
-      "text_length": 10764,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/faq",
-      "status": "duplicate_text",
-      "text_length": 10744,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.littlepassports.com/pricing",
-      "status": "duplicate_text",
-      "text_length": 18128,
-      "reason": "identical_text_as_earlier_page"
-    }
-  ],
-  "duplicate_text_pages_skipped": 9,
-  "gemini_model": "gemini-3.5-flash-lite",
-  "gemini_usage": {
-    "promptTokenCount": 15217,
-    "candidatesTokenCount": 145,
-    "totalTokenCount": 15362,
-    "promptTokensDetails": [
-      {
-        "modality": "TEXT",
-        "tokenCount": 15217
-      }
-    ],
-    "serviceTier": "standard"
-  },
-  "gemini_claims_returned": 49,
-  "claims_accepted_after_exact_quote_check": 33,
-  "claims_linked_to_evidence": 33,
-  "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 49,
-  "quote_match_fuzzy": 0,
-  "dropped_claims_by_reason": {
-    "bad_category": 0,
-    "url_not_fetched": 0,
-    "missing_text_fields": 0,
-    "malformed_claim": 0,
-    "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 0,
-    "duplicate_quote": 16
-  },
-  "evidence_count": 35,
-  "missing_sections": [],
-  "publishable": false,
-  "all_claims_pending": true,
-  "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/little-passports/gemini-runs/20261224-123019-919697"
-}
-[12:30:20] FETCH start: https://melscience.com
-[12:30:20] FETCH ok (0.4s, 4701 chars): https://melscience.com
-[12:30:20] FETCH start: https://melscience.com/about
-[12:30:20] FETCH ok (0.3s, 6874 chars): https://melscience.com/about
-[12:30:20] FETCH start: https://melscience.com/about-us
-[12:30:36] FETCH ok (16.2s, 4191 chars): https://melscience.com/about-us
-[12:30:36] FETCH start: https://melscience.com/catalog
-[12:30:58] FETCH ok (22.0s, 4189 chars): https://melscience.com/catalog
-[12:30:58] FETCH start: https://melscience.com/collections
-[12:31:15] FETCH ok (16.6s, 4197 chars): https://melscience.com/collections
-[12:31:15] FETCH start: https://melscience.com/categories
-[12:31:31] FETCH ok (16.2s, 4195 chars): https://melscience.com/categories
-[12:31:31] FETCH start: https://melscience.com/delivery
-[12:31:47] FETCH ok (16.1s, 4191 chars): https://melscience.com/delivery
-[12:31:47] FETCH start: https://melscience.com/payment
-[12:32:03] FETCH ok (16.0s, 4189 chars): https://melscience.com/payment
-[12:32:03] FETCH start: https://melscience.com/return
-[12:32:19] FETCH ok (15.9s, 4187 chars): https://melscience.com/return
-[12:32:19] FETCH start: https://melscience.com/promo
-[12:32:35] FETCH ok (15.9s, 4186 chars): https://melscience.com/promo
-[12:32:35] FETCH start: https://melscience.com/goods
-[12:32:52] FETCH ok (17.0s, 4186 chars): https://melscience.com/goods
-[12:32:52] FETCH start: https://melscience.com/faq
-[12:33:08] FETCH ok (16.1s, 4181 chars): https://melscience.com/faq
-[12:33:08] FETCH start: https://melscience.com/pricing
-[12:33:24] FETCH ok (15.9s, 4189 chars): https://melscience.com/pricing
-[12:33:24] FETCH start: https://melscience.com/DE-en/about
-[12:33:24] FETCH ok (0.2s, 6874 chars): https://melscience.com/DE-en/about
-[12:33:24] FETCH start: https://melscience.com/DE-en/about-us
-[12:33:40] FETCH ok (15.8s, 3994 chars): https://melscience.com/DE-en/about-us
-[12:33:40] FETCH start: https://melscience.com/DE-en/catalog
-[12:33:56] FETCH ok (15.9s, 3989 chars): https://melscience.com/DE-en/catalog
-[12:33:56] FETCH start: https://melscience.com/DE-en/collections
-[12:34:12] FETCH ok (15.8s, 4006 chars): https://melscience.com/DE-en/collections
-[12:34:12] FETCH start: https://melscience.com/DE-en/categories
-[12:34:28] FETCH ok (16.3s, 4002 chars): https://melscience.com/DE-en/categories
-[12:34:28] FETCH start: https://melscience.com/DE-en/delivery
-[12:34:44] FETCH ok (16.3s, 3994 chars): https://melscience.com/DE-en/delivery
-[12:34:44] FETCH start: https://melscience.com/DE-en/payment
-[12:35:01] FETCH ok (17.0s, 3990 chars): https://melscience.com/DE-en/payment
-[12:35:01] FETCH start: https://melscience.com/DE-en/return
-[12:35:17] FETCH ok (15.9s, 3986 chars): https://melscience.com/DE-en/return
-[12:35:17] FETCH start: https://melscience.com/DE-en/promo
-[12:35:33] FETCH ok (15.9s, 3982 chars): https://melscience.com/DE-en/promo
-[12:35:33] FETCH start: https://melscience.com/DE-en/goods
-[12:35:49] FETCH ok (16.2s, 3982 chars): https://melscience.com/DE-en/goods
-[12:35:49] FETCH start: https://melscience.com/DE-en/faq
-[12:36:05] FETCH ok (15.9s, 3974 chars): https://melscience.com/DE-en/faq
-[12:36:05] FETCH start: https://melscience.com/DE-en/pricing
-[12:36:22] FETCH ok (16.7s, 3989 chars): https://melscience.com/DE-en/pricing
-PROFILE active: kids-products
-[12:36:22] PASS start 'capability' on 4 page(s)
-[12:36:22] models.list key#23ea73: selected=21
-[12:36:22] models.list key#d4230f: selected=21
-[12:36:22] models.list key#1f2837: selected=21
-[12:36:23]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:36:34]   OK  #2 key#d4230f | gemini-3.5-flash-lite (4.5s, step=2)
-  PASS done 'capability': raw=9 sample_url=https://melscience.com/DE-en/
-[12:36:34] PASS start 'pricing' on 4 page(s)
-[12:36:37]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.9s, step=1)
-  PASS done 'pricing': raw=2 sample_url=https://melscience.com/DE-en/
-[12:36:37] PASS start 'limit' on 4 page(s)
-[12:36:44]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:36:53]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (2.2s, step=2)
-  PASS done 'limit': raw=8 sample_url=https://melscience.com/DE-en/
-[12:36:53] PASS start 'audience' on 4 page(s)
-[12:36:59]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (1.9s, step=1)
-  PASS done 'audience': raw=7 sample_url=https://melscience.com/DE-en/
-[12:36:59] PASS start 'caveat' on 4 page(s)
-[12:37:11]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (6.9s, step=1)
-  PASS done 'caveat': raw=3 sample_url=https://melscience.com/DE-en/
-[12:37:11] PASS start 'alternative' on 4 page(s)
-[12:37:13]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (1.2s, step=1)
-  PASS done 'alternative': raw=1 sample_url=https://melscience.com/DE-en/
-{
-  "candidate_id": "597b302449b5bdf43633",
-  "item_id": "mel-science",
-  "item_name": "Mel Science",
-  "fetched_at": "2026-12-24T12:37:13Z",
-  "fetch_results": [
-    {
-      "url": "https://melscience.com/DE-en/",
-      "text_length": 4701,
-      "status": "fetched"
-    },
-    {
-      "url": "https://melscience.com/DE-en/about/",
-      "text_length": 6874,
-      "status": "fetched"
-    },
-    {
-      "url": "https://melscience.com/about-us",
-      "text_length": 4191,
-      "status": "fetched"
-    },
-    {
-      "url": "https://melscience.com/catalog",
-      "status": "duplicate_text",
-      "text_length": 4189,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/collections",
-      "status": "duplicate_text",
-      "text_length": 4197,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/categories",
-      "status": "duplicate_text",
-      "text_length": 4195,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/delivery",
-      "status": "duplicate_text",
-      "text_length": 4191,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/payment",
-      "status": "duplicate_text",
-      "text_length": 4189,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/return",
-      "status": "duplicate_text",
-      "text_length": 4187,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/promo",
-      "status": "duplicate_text",
-      "text_length": 4186,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/goods",
-      "status": "duplicate_text",
-      "text_length": 4186,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/faq",
-      "status": "duplicate_text",
-      "text_length": 4181,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/pricing",
-      "status": "duplicate_text",
-      "text_length": 4189,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/about/",
-      "status": "duplicate_text",
-      "text_length": 6874,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/about-us",
-      "text_length": 3994,
-      "status": "fetched"
-    },
-    {
-      "url": "https://melscience.com/DE-en/catalog",
-      "status": "duplicate_text",
-      "text_length": 3989,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/collections",
-      "status": "duplicate_text",
-      "text_length": 4006,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/categories",
-      "status": "duplicate_text",
-      "text_length": 4002,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/delivery",
-      "status": "duplicate_text",
-      "text_length": 3994,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/payment",
-      "status": "duplicate_text",
-      "text_length": 3990,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/return",
-      "status": "duplicate_text",
-      "text_length": 3986,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/promo",
-      "status": "duplicate_text",
-      "text_length": 3982,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/goods",
-      "status": "duplicate_text",
-      "text_length": 3982,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/faq",
-      "status": "duplicate_text",
-      "text_length": 3974,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://melscience.com/DE-en/pricing",
-      "status": "duplicate_text",
-      "text_length": 3989,
-      "reason": "identical_text_as_earlier_page"
-    }
-  ],
-  "duplicate_text_pages_skipped": 21,
-  "gemini_model": "gemini-3.5-flash-lite",
-  "gemini_usage": {
-    "promptTokenCount": 5764,
-    "candidatesTokenCount": 281,
-    "totalTokenCount": 6045,
-    "promptTokensDetails": [
-      {
-        "modality": "TEXT",
-        "tokenCount": 5764
-      }
-    ],
-    "serviceTier": "standard"
-  },
-  "gemini_claims_returned": 30,
+  "gemini_claims_returned": 22,
   "claims_accepted_after_exact_quote_check": 14,
   "claims_linked_to_evidence": 14,
-  "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 23,
-  "quote_match_fuzzy": 0,
+  "claims_unlinked_from_evidence": 1,
+  "quote_match_exact": 21,
+  "quote_match_fuzzy": 1,
   "dropped_claims_by_reason": {
     "bad_category": 0,
-    "url_not_fetched": 2,
+    "url_not_fetched": 0,
     "missing_text_fields": 0,
     "malformed_claim": 0,
     "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 5,
-    "duplicate_quote": 9
+    "quote_not_in_page": 0,
+    "duplicate_quote": 7
   },
   "evidence_count": 17,
   "missing_sections": [
@@ -1137,239 +824,419 @@ PROFILE active: kids-products
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/mel-science/gemini-runs/20261224-123713-251573"
+  "output": "/var/lib/megacatalog-kids-products/research/storytel/gemini-runs/20261224-134224-267050"
 }
-[12:37:13] FETCH start: https://www.qustodio.com/en
-[12:37:13] FETCH ok (0.1s, 9913 chars): https://www.qustodio.com/en
-[12:37:13] FETCH start: https://www.qustodio.com/about
-[12:37:15] FETCH ok (1.7s, 57811 chars): https://www.qustodio.com/about
-[12:37:15] FETCH start: https://www.qustodio.com/en/about-us
-[12:37:15] FETCH ok (0.0s, 6164 chars): https://www.qustodio.com/en/about-us
-[12:37:15] FETCH start: https://www.qustodio.com/en/about
-[12:37:16] FETCH ok (1.6s, 57768 chars): https://www.qustodio.com/en/about
-[12:37:16] FETCH start: https://www.qustodio.com/tutorials
-[12:37:19] FETCH ok (2.8s, 57819 chars): https://www.qustodio.com/tutorials
-[12:37:19] FETCH start: https://www.qustodio.com/guides
-[12:37:23] FETCH ok (4.1s, 57813 chars): https://www.qustodio.com/guides
-[12:37:23] models.list key#23ea73: selected=21
-[12:37:23] models.list key#d4230f: selected=21
-[12:37:23] models.list key#1f2837: selected=21
-[12:37:26]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.8s, step=1)
-USE_CASES_OK qustodio: status=partial supported=0 partial=5 alts=0
-[12:37:26] FETCH start: https://families.google/families
-[12:37:26] FETCH ok (0.2s, 5656 chars): https://families.google/families
-[12:37:31]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:37:39]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.0s, step=2)
-USE_CASES_OK google-family-link: status=partial supported=0 partial=1 alts=0
-[12:37:39] FETCH start: https://www.mobicip.com/
-[12:37:39] FETCH ok (0.9s, 4498 chars): https://www.mobicip.com/
-[12:37:39] FETCH start: https://www.mobicip.com/about
-[12:37:40] FETCH ok (0.9s, 2548 chars): https://www.mobicip.com/about
-[12:37:40] FETCH start: https://www.mobicip.com/about-us
-[12:37:41] FETCH ok (1.1s, 12102 chars): https://www.mobicip.com/about-us
-[12:37:41] FETCH start: https://www.mobicip.com/pricing
-[12:37:43] FETCH ok (1.2s, 5768 chars): https://www.mobicip.com/pricing
-[12:37:43] FETCH start: https://www.mobicip.com/tutorials
-[12:37:45] FETCH ok (2.7s, 12101 chars): https://www.mobicip.com/tutorials
-[12:37:45] FETCH start: https://www.mobicip.com/guides
-[12:37:48] FETCH ok (2.7s, 12098 chars): https://www.mobicip.com/guides
-[12:37:51]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.1s, step=1)
-USE_CASES_OK mobicip: status=partial supported=0 partial=3 alts=2
-[12:37:51] FETCH start: https://www.littlepassports.com/
-[12:37:52] FETCH ok (0.9s, 18077 chars): https://www.littlepassports.com/
-[12:37:52] FETCH start: https://www.littlepassports.com/about
-[12:37:53] FETCH ok (0.7s, 10764 chars): https://www.littlepassports.com/about
-[12:37:53] FETCH start: https://www.littlepassports.com/about-us
-[12:37:53] FETCH ok (0.7s, 2783 chars): https://www.littlepassports.com/about-us
-[12:37:53] FETCH start: https://www.littlepassports.com/catalog
-[12:37:54] FETCH ok (0.6s, 18128 chars): https://www.littlepassports.com/catalog
-[12:37:54] FETCH start: https://www.littlepassports.com/tutorials
-[12:37:59] FETCH ok (4.4s, 10804 chars): https://www.littlepassports.com/tutorials
-[12:37:59] FETCH start: https://www.littlepassports.com/guides
-[12:38:05] FETCH ok (6.5s, 10774 chars): https://www.littlepassports.com/guides
-[12:38:06]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.4s, step=1)
-USE_CASES_OK little-passports: status=partial supported=0 partial=1 alts=0
-[12:38:06] FETCH start: https://melscience.com/DE-en
-[12:38:07] FETCH ok (0.4s, 4701 chars): https://melscience.com/DE-en
-[12:38:07] FETCH start: https://melscience.com/DE-en/about
-[12:38:07] FETCH ok (0.3s, 6874 chars): https://melscience.com/DE-en/about
-[12:38:07] FETCH start: https://melscience.com/about-us
-[12:38:08] FETCH ok (0.7s, 4191 chars): https://melscience.com/about-us
-[12:38:08] FETCH start: https://melscience.com/DE-en/about-us
-[12:38:09] FETCH ok (0.7s, 3994 chars): https://melscience.com/DE-en/about-us
-[12:38:09] FETCH start: https://melscience.com/tutorials
-[12:38:26] FETCH ok (16.9s, 4193 chars): https://melscience.com/tutorials
-[12:38:26] FETCH start: https://melscience.com/guides
-[12:38:42] FETCH ok (16.0s, 4186 chars): https://melscience.com/guides
-[12:38:45]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.3s, step=1)
-USE_CASES_OK mel-science: status=partial supported=0 partial=2 alts=1
-(node:461328) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+[13:42:24] FETCH start: https://www.moonbug.com
+[13:42:32] FETCH ok (7.7s, 4174 chars): https://www.moonbug.com
+[13:42:32] FETCH start: https://www.moonbug.com/about
+[13:42:32] FETCH ok (0.1s, 2245 chars): https://www.moonbug.com/about
+[13:42:32] FETCH start: https://www.moonbug.com/about-us
+[13:42:39] FETCH ok (7.5s, 3116 chars): https://www.moonbug.com/about-us
+[13:42:39] FETCH start: https://www.moonbug.com/catalog
+[13:42:48] FETCH ok (9.3s, 3115 chars): https://www.moonbug.com/catalog
+[13:42:48] FETCH start: https://www.moonbug.com/collections
+[13:42:56] FETCH ok (7.1s, 3119 chars): https://www.moonbug.com/collections
+[13:42:56] FETCH start: https://www.moonbug.com/categories
+[13:43:03] FETCH ok (7.2s, 3118 chars): https://www.moonbug.com/categories
+[13:43:03] FETCH start: https://www.moonbug.com/delivery
+[13:43:16] FETCH ok (12.8s, 3116 chars): https://www.moonbug.com/delivery
+[13:43:16] FETCH start: https://www.moonbug.com/payment
+[13:43:25] FETCH ok (9.3s, 3115 chars): https://www.moonbug.com/payment
+[13:43:25] FETCH start: https://www.moonbug.com/return
+[13:43:33] FETCH ok (8.5s, 3114 chars): https://www.moonbug.com/return
+[13:43:33] FETCH start: https://www.moonbug.com/promo
+[13:43:40] FETCH ok (7.1s, 3113 chars): https://www.moonbug.com/promo
+[13:43:40] FETCH start: https://www.moonbug.com/goods
+[13:43:47] FETCH ok (6.5s, 3113 chars): https://www.moonbug.com/goods
+[13:43:47] FETCH start: https://www.moonbug.com/faq
+[13:43:47] FETCH ok (0.2s, 2548 chars): https://www.moonbug.com/faq
+[13:43:47] FETCH start: https://www.moonbug.com/pricing
+[13:43:53] FETCH ok (5.6s, 3115 chars): https://www.moonbug.com/pricing
+PROFILE active: kids-products
+[13:43:53] PASS start 'capability' on 4 page(s)
+[13:43:53] models.list key#23ea73: selected=21
+[13:43:53] models.list key#d4230f: selected=21
+[13:43:53] models.list key#1f2837: selected=21
+[13:43:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.5s, step=1)
+  PASS done 'capability': raw=10 sample_url=https://www.moonbug.com/faqs
+[13:43:55] PASS start 'pricing' on 4 page(s)
+[13:44:02]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.0s, step=1)
+[13:44:09]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+  PASS done 'pricing': raw=0 sample_url=None
+[13:44:09] PASS start 'limit' on 4 page(s)
+[13:44:15]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+[13:44:24]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+  PASS done 'limit': raw=2 sample_url=https://www.moonbug.com/faqs
+[13:44:24] PASS start 'audience' on 4 page(s)
+[13:44:30]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.9s, step=1)
+  PASS done 'audience': raw=8 sample_url=https://www.moonbug.com
+[13:44:30] PASS start 'caveat' on 4 page(s)
+[13:44:36]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
+  PASS done 'caveat': raw=2 sample_url=https://www.moonbug.com/about
+[13:44:36] PASS start 'alternative' on 4 page(s)
+[13:44:44]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.3s, step=1)
+  PASS done 'alternative': raw=2 sample_url=https://www.moonbug.com/about
+{
+  "candidate_id": "974708d67fa99de4a4c1",
+  "item_id": "moonbug-entertainment",
+  "item_name": "Moonbug Entertainment",
+  "fetched_at": "2026-12-24T13:44:44Z",
+  "fetch_results": [
+    {
+      "url": "https://www.moonbug.com",
+      "text_length": 4174,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/about",
+      "text_length": 2245,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/about-us",
+      "text_length": 3116,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 3115,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/collections",
+      "status": "duplicate_text",
+      "text_length": 3119,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/categories",
+      "status": "duplicate_text",
+      "text_length": 3118,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 3116,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/payment",
+      "status": "duplicate_text",
+      "text_length": 3115,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/return",
+      "status": "duplicate_text",
+      "text_length": 3114,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/promo",
+      "status": "duplicate_text",
+      "text_length": 3113,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/goods",
+      "status": "duplicate_text",
+      "text_length": 3113,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/faqs",
+      "text_length": 2548,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 3115,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 4178,
+    "candidatesTokenCount": 216,
+    "totalTokenCount": 4394,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4178
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 24,
+  "claims_accepted_after_exact_quote_check": 16,
+  "claims_linked_to_evidence": 16,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 23,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 8
+  },
+  "evidence_count": 17,
+  "missing_sections": [
+    "pricing",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/moonbug-entertainment/gemini-runs/20261224-134444-919165"
+}
+[13:44:45] FETCH start: https://www.abcmouse.com/
+[13:44:46] FETCH ok (1.5s, 3447 chars): https://www.abcmouse.com/
+[13:44:46] FETCH start: https://www.abcmouse.com/about
+[13:44:47] FETCH ok (1.3s, 10522 chars): https://www.abcmouse.com/about
+[13:44:47] FETCH start: https://www.ageoflearning.com/
+[13:44:48] FETCH ok (0.6s, 6624 chars): https://www.ageoflearning.com/
+[13:44:48] FETCH start: https://www.abcmouse.com/faq
+[13:44:50] FETCH ok (2.6s, 1610 chars): https://www.abcmouse.com/faq
+[13:44:50] FETCH start: https://www.abcmouse.com/tutorials
+[13:44:54] FETCH ok (3.3s, 10484 chars): https://www.abcmouse.com/tutorials
+[13:44:54] FETCH start: https://www.abcmouse.com/guides
+[13:44:58] FETCH ok (4.5s, 10478 chars): https://www.abcmouse.com/guides
+[13:44:58] models.list key#23ea73: selected=21
+[13:44:58] models.list key#d4230f: selected=21
+[13:44:58] models.list key#1f2837: selected=21
+[13:45:01]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.4s, step=1)
+USE_CASES_OK abcmouse: status=partial supported=0 partial=2 alts=2
+[13:45:01] FETCH start: https://www.qustodio.com/en
+[13:45:01] FETCH ok (0.2s, 9913 chars): https://www.qustodio.com/en
+[13:45:01] FETCH start: https://www.qustodio.com/about
+[13:45:03] FETCH ok (2.3s, 57811 chars): https://www.qustodio.com/about
+[13:45:03] FETCH start: https://www.qustodio.com/en/about-us
+[13:45:03] FETCH ok (0.0s, 6164 chars): https://www.qustodio.com/en/about-us
+[13:45:03] FETCH start: https://www.qustodio.com/en/about
+[13:45:05] FETCH ok (1.5s, 57768 chars): https://www.qustodio.com/en/about
+[13:45:05] FETCH start: https://www.qustodio.com/en/catalog
+[13:45:06] FETCH ok (1.5s, 57770 chars): https://www.qustodio.com/en/catalog
+[13:45:06] FETCH start: https://www.qustodio.com/tutorials
+[13:45:11] FETCH ok (4.5s, 57819 chars): https://www.qustodio.com/tutorials
+[13:45:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.7s, step=1)
+USE_CASES_OK qustodio: status=partial supported=0 partial=6 alts=0
+[13:45:17] FETCH start: https://www.playosmo.com/
+[13:45:17] FETCH ok (0.3s, 5114 chars): https://www.playosmo.com/
+[13:45:17] FETCH start: https://www.playosmo.com/about
+[13:45:18] FETCH ok (0.9s, 9736 chars): https://www.playosmo.com/about
+[13:45:18] FETCH start: https://www.playosmo.com/collections
+[13:45:19] FETCH ok (1.0s, 7185 chars): https://www.playosmo.com/collections
+[13:45:19] FETCH start: https://www.playosmo.com/tutorials
+[13:45:32] FETCH ok (13.3s, 9744 chars): https://www.playosmo.com/tutorials
+[13:45:32] FETCH start: https://www.playosmo.com/guides
+[13:45:38] FETCH ok (6.0s, 9738 chars): https://www.playosmo.com/guides
+[13:45:38] FETCH start: https://www.playosmo.com/use-cases
+[13:45:46] FETCH ok (8.2s, 9744 chars): https://www.playosmo.com/use-cases
+[13:45:48]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:45:56]   OK  #2 key#d4230f | gemini-3.5-flash-lite (2.2s, step=2)
+USE_CASES_OK osmo: status=partial supported=0 partial=2 alts=0
+[13:45:56] FETCH start: https://www.storytel.com/de
+[13:45:56] FETCH ok (0.1s, 12000 chars): https://www.storytel.com/de
+[13:45:56] FETCH start: https://www.storytel.com/payment
+[13:45:57] FETCH ok (1.2s, 85848 chars): https://www.storytel.com/payment
+[13:45:57] FETCH start: https://www.storytel.com/de/subscriptions
+[13:45:57] FETCH ok (0.1s, 1308 chars): https://www.storytel.com/de/subscriptions
+[13:45:57] FETCH start: https://www.storytel.com/tutorials
+[13:46:01] FETCH ok (3.9s, 221 chars): https://www.storytel.com/tutorials
+[13:46:01] FETCH err (3.9s): https://www.storytel.com/tutorials -> Page too short (221 chars)
+[13:46:01] FETCH start: https://www.storytel.com/guides
+[13:46:04] FETCH ok (2.9s, 218 chars): https://www.storytel.com/guides
+[13:46:04] FETCH err (2.9s): https://www.storytel.com/guides -> Page too short (218 chars)
+[13:46:04] FETCH start: https://www.storytel.com/use-cases
+[13:46:09] FETCH ok (5.1s, 221 chars): https://www.storytel.com/use-cases
+[13:46:09] FETCH err (5.1s): https://www.storytel.com/use-cases -> Page too short (221 chars)
+[13:46:13]   OK  #1 key#d4230f | gemini-3.5-flash-lite (4.7s, step=1)
+USE_CASES_OK storytel: status=partial supported=0 partial=4 alts=0
+[13:46:13] FETCH start: https://www.moonbug.com/
+[13:46:14] FETCH ok (0.6s, 19614 chars): https://www.moonbug.com/
+[13:46:14] FETCH start: https://www.moonbug.com/about
+[13:46:14] FETCH ok (0.0s, 2245 chars): https://www.moonbug.com/about
+[13:46:14] FETCH start: https://www.moonbug.com/about-us
+[13:46:15] FETCH ok (1.3s, 7953 chars): https://www.moonbug.com/about-us
+[13:46:15] FETCH start: https://www.moonbug.com/faqs
+[13:46:15] FETCH ok (0.1s, 2548 chars): https://www.moonbug.com/faqs
+[13:46:15] FETCH start: https://www.moonbug.com/tutorials
+[13:46:33] FETCH ok (17.4s, 7954 chars): https://www.moonbug.com/tutorials
+[13:46:33] FETCH start: https://www.moonbug.com/guides
+[13:46:47] FETCH ok (13.8s, 6581 chars): https://www.moonbug.com/guides
+[13:46:48]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.7s, step=1)
+USE_CASES_OK moonbug-entertainment: status=partial supported=0 partial=1 alts=1
+(node:463847) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-[12:38:45] models.list key#23ea73: selected=21
-[12:38:45] models.list key#d4230f: selected=21
-[12:38:45] models.list key#1f2837: selected=21
-[12:38:46]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:38:53]   ERR #2 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:39:00]   OK  #3 key#1f2837 | gemini-3.5-flash-lite (1.1s, step=3)
-google-family-link (20261224-122714-533447): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:39:07]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (1.1s, step=1)
-google-family-link (20261224-122714-533447): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:39:14]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (0.7s, step=1)
-google-family-link (20261224-122714-533447): chunk 3 (7 claims, 7 assessed) -> semantic-assessments.json
-google-family-link (20261224-122714-533447): model=gemini-3.5-flash-lite counts={'entailed': 25} assessed=25 -> semantic-assessments.json
-[12:39:14] models.list key#23ea73: selected=21
-[12:39:14] models.list key#d4230f: selected=21
-[12:39:14] models.list key#1f2837: selected=21
-[12:39:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
-little-passports (20261224-123019-919697): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:39:22]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
-little-passports (20261224-123019-919697): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:39:29]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:39:38]   OK  #2 key#d4230f | gemini-3.5-flash-lite (2.2s, step=2)
-little-passports (20261224-123019-919697): chunk 3 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:39:44]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.3s, step=1)
-little-passports (20261224-123019-919697): chunk 4 (6 claims, 6 assessed) -> semantic-assessments.json
-little-passports (20261224-123019-919697): model=gemini-3.5-flash-lite counts={'inconclusive': 8, 'entailed': 25} assessed=33 -> semantic-assessments.json
-[12:39:44] models.list key#23ea73: selected=21
-[12:39:44] models.list key#d4230f: selected=21
-[12:39:44] models.list key#1f2837: selected=21
-[12:39:46]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
-mel-science (20261224-123713-251573): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:39:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.4s, step=1)
-mel-science (20261224-123713-251573): chunk 2 (5 claims, 5 assessed) -> semantic-assessments.json
-mel-science (20261224-123713-251573): model=gemini-3.5-flash-lite counts={'entailed': 11, 'inconclusive': 3} assessed=14 -> semantic-assessments.json
-[12:39:55] models.list key#23ea73: selected=21
-[12:39:55] models.list key#d4230f: selected=21
-[12:39:55] models.list key#1f2837: selected=21
-[12:39:59]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.7s, step=1)
-mobicip (20261224-122835-540524): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:40:04]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
-mobicip (20261224-122835-540524): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:40:11]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
-mobicip (20261224-122835-540524): chunk 3 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:40:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.7s, step=1)
-mobicip (20261224-122835-540524): chunk 4 (2 claims, 2 assessed) -> semantic-assessments.json
-mobicip (20261224-122835-540524): model=gemini-3.5-flash-lite counts={'entailed': 24, 'inconclusive': 5} assessed=29 -> semantic-assessments.json
-[12:40:17] models.list key#23ea73: selected=21
-[12:40:17] models.list key#d4230f: selected=21
-[12:40:17] models.list key#1f2837: selected=21
-[12:40:19]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.3s, step=1)
-qustodio (20261224-122530-336005): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[12:40:26]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.0s, step=1)
-qustodio (20261224-122530-336005): chunk 2 (6 claims, 6 assessed) -> semantic-assessments.json
-qustodio (20261224-122530-336005): model=gemini-3.5-flash-lite counts={'entailed': 15} assessed=15 -> semantic-assessments.json
+[13:46:49] models.list key#23ea73: selected=21
+[13:46:49] models.list key#d4230f: selected=21
+[13:46:49] models.list key#1f2837: selected=21
+[13:46:53]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.3s, step=1)
+abcmouse (20261224-133152-002318): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:47:01]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.6s, step=1)
+abcmouse (20261224-133152-002318): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
+abcmouse (20261224-133152-002318): model=gemini-3.5-flash-lite counts={'entailed': 15, 'inconclusive': 3} assessed=18 -> semantic-assessments.json
+[13:47:02] models.list key#23ea73: selected=21
+[13:47:02] models.list key#d4230f: selected=21
+[13:47:02] models.list key#1f2837: selected=21
+[13:47:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.2s, step=1)
+moonbug-entertainment (20261224-134444-919165): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:47:13]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.1s, step=1)
+moonbug-entertainment (20261224-134444-919165): chunk 2 (7 claims, 7 assessed) -> semantic-assessments.json
+moonbug-entertainment (20261224-134444-919165): model=gemini-3.5-flash-lite counts={'entailed': 16} assessed=16 -> semantic-assessments.json
+[13:47:13] models.list key#23ea73: selected=21
+[13:47:13] models.list key#d4230f: selected=21
+[13:47:13] models.list key#1f2837: selected=21
+[13:47:15]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+osmo (20261224-134053-978031): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:47:25]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.8s, step=1)
+osmo (20261224-134053-978031): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:47:29]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
+osmo (20261224-134053-978031): chunk 3 (5 claims, 5 assessed) -> semantic-assessments.json
+osmo (20261224-134053-978031): model=gemini-3.5-flash-lite counts={'entailed': 20, 'inconclusive': 2, 'contradicted': 1} assessed=23 -> semantic-assessments.json
+[13:47:29] models.list key#23ea73: selected=21
+[13:47:30] models.list key#d4230f: selected=21
+[13:47:30] models.list key#1f2837: selected=21
+[13:47:36]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.4s, step=1)
+qustodio (20261224-133822-151410): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:47:38]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
+qustodio (20261224-133822-151410): chunk 2 (8 claims, 8 assessed) -> semantic-assessments.json
+qustodio (20261224-133822-151410): model=gemini-3.5-flash-lite counts={'entailed': 14, 'inconclusive': 3} assessed=17 -> semantic-assessments.json
+[13:47:38] models.list key#23ea73: selected=21
+[13:47:38] models.list key#d4230f: selected=21
+[13:47:38] models.list key#1f2837: selected=21
+[13:47:38]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:47:47]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.4s, step=2)
+storytel (20261224-134224-267050): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[13:47:56]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.3s, step=1)
+storytel (20261224-134224-267050): chunk 2 (5 claims, 5 assessed) -> semantic-assessments.json
+storytel (20261224-134224-267050): model=gemini-3.5-flash-lite counts={'inconclusive': 3, 'entailed': 11} assessed=14 -> semantic-assessments.json
+QUARANTINED   | ABCmouse   | supported=15 rejected=3 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: limit',
+  'Required section lacks current supported coverage: limit',
+  'Latest seo_review decision is REVISE'
+]
 AUTO_APPROVED | Audible Kids | supported=14 rejected=1 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Bark       | supported=33 rejected=0 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Detmir     | supported=19 rejected=11 | seo=APPROVE qg=APPROVE index=true
+[13:47:56] models.list key#23ea73: selected=21
+[13:47:56] models.list key#d4230f: selected=21
+[13:47:56] models.list key#1f2837: selected=21
+[13:47:58]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.8s, step=1)
+EDITORIAL_OK Google Family Link: model=gemini-3.5-flash-lite -> editorial.json
 AUTO_APPROVED | Google Family Link | supported=25 rejected=0 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Green Kid Crafts | supported=29 rejected=3 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Khan Academy Kids | supported=27 rejected=0 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | KiwiCo     | supported=8 rejected=0 | seo=APPROVE qg=APPROVE index=true
-AUTO_APPROVED | Little Passports | supported=25 rejected=8 | seo=APPROVE qg=APPROVE index=true
-AUTO_APPROVED | Mel Science | supported=12 rejected=3 | seo=APPROVE qg=APPROVE index=true
+[13:47:58] models.list key#23ea73: selected=21
+[13:47:58] models.list key#d4230f: selected=21
+[13:47:58] models.list key#1f2837: selected=21
+[13:48:03]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.6s, step=1)
+EDITORIAL_OK Little Passports: model=gemini-3.5-flash-lite -> editorial.json
+QUARANTINED   | Little Passports | supported=25 rejected=8 | seo=APPROVE qg=APPROVE index=false
+   reasons: [
+  'SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)',
+  'Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)',
+  'insufficient_faq_for_indexability'
+]
+[13:48:03] models.list key#23ea73: selected=21
+[13:48:03] models.list key#d4230f: selected=21
+[13:48:03] models.list key#1f2837: selected=21
+[13:48:04]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
+EDITORIAL_OK Mel Science: model=gemini-3.5-flash-lite -> editorial.json
+QUARANTINED   | Mel Science | supported=12 rejected=3 | seo=APPROVE qg=APPROVE index=false
+   reasons: [
+  'SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)',
+  'Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)',
+  'insufficient_faq_for_indexability'
+]
+[13:48:04] models.list key#23ea73: selected=21
+[13:48:04] models.list key#d4230f: selected=21
+[13:48:04] models.list key#1f2837: selected=21
+[13:48:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.8s, step=1)
+EDITORIAL_OK Mobicip: model=gemini-3.5-flash-lite -> editorial.json
 AUTO_APPROVED | Mobicip    | supported=24 rejected=5 | seo=APPROVE qg=APPROVE index=true
-[12:40:26] models.list key#23ea73: selected=21
-[12:40:26] models.list key#d4230f: selected=21
-[12:40:27] models.list key#1f2837: selected=21
-[12:40:28]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.7s, step=1)
-EDITORIAL_OK Prodigy Math: model=gemini-3.5-flash-lite -> editorial.json
+QUARANTINED   | Moonbug Entertainment | supported=17 rejected=0 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: pricing',
+  'Required section lacks current supported coverage: pricing',
+  'Latest seo_review decision is REVISE'
+]
+AUTO_APPROVED | Osmo       | supported=21 rejected=3 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Prodigy Math | supported=18 rejected=4 | seo=APPROVE qg=APPROVE index=true
-QUARANTINED   | Qustodio   | supported=15 rejected=0 | seo=REVISE qg=REVISE index=true
+QUARANTINED   | Qustodio   | supported=14 rejected=3 | seo=REVISE qg=REVISE index=true
    reasons: [
   'Required sections lacking supported Claim coverage: pricing',
   'Required section lacks current supported coverage: pricing',
   'Latest seo_review decision is REVISE'
 ]
 AUTO_APPROVED | Raddish Kids | supported=40 rejected=2 | seo=APPROVE qg=APPROVE index=true
+QUARANTINED   | Storytel   | supported=12 rejected=3 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: limit',
+  'Required section lacks current supported coverage: limit',
+  'Latest seo_review decision is REVISE'
+]
 AUTO_APPROVED | Toca Boca  | supported=22 rejected=9 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Vozrast    | supported=10 rejected=4 | seo=APPROVE qg=APPROVE index=true
-EXPORT_NEW: google-family-link (runId=20261224-122714-533447, facts=0)
-EXPORT_NEW: little-passports (runId=20261224-123019-919697, facts=0)
-EXPORT_NEW: mel-science (runId=20261224-123713-251573, facts=0)
-EXPORT_NEW: mobicip (runId=20261224-122835-540524, facts=0)
-EXPORT_CACHE: cached=10 new_or_updated=4
-EXPORT_OK: approved=14 quarantined=1 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
-TAB_SUGGEST_IDLE: new=5 < 8
-BUILT FULL CARDS: 14 ['audible-kids', 'bark', 'detmir', 'google-family-link', 'green-kid-crafts', 'khan-academy-kids', 'kiwico', 'little-passports', 'mel-science', 'mobicip', 'prodigy-math', 'raddish-kids', 'toca-boca', 'vozrast']
-SEO_OK: linked=14 sitemap_urls=15 origin=https://megacatalog-ai.vercel.app
-[12:40:29] models.list key#23ea73: selected=21
-[12:40:29] models.list key#d4230f: selected=21
-[12:40:29] models.list key#1f2837: selected=21
-[12:40:29]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:40:38]   OK  #2 key#d4230f | gemini-3.5-flash-lite (2.6s, step=2)
-[12:40:46]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.5s, step=1)
-[12:40:51]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.9s, step=1)
-[12:40:58]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.0s, step=1)
-[12:41:06]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.8s, step=1)
-[12:41:11]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.6s, step=1)
-[12:41:21]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.8s, step=1)
-[12:41:28]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.4s, step=1)
-[12:41:33]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.6s, step=1)
-[12:41:40]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.0s, step=1)
-[12:41:47]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:41:53]   ERR #2 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:42:00]   ERR #3 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=69479s)
-[12:42:07]   ERR #4 key#d4230f | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=69472s)
-[12:42:27]   OK  #5 key#1f2837 | gemini-3-flash-preview (13.1s, step=5)
-[12:42:27]   ERR #1 key#1f2837 | gemini-3-flash-preview -> HTTP 429 (scope=model, cd=69452s)
-[12:42:35]   ERR #2 key#23ea73 | gemini-3.1-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:42:45]   OK  #3 key#d4230f | gemini-3.1-flash-lite (3.4s, step=3)
-[12:42:51]   OK  #1 key#d4230f | gemini-3.1-flash-lite (3.0s, step=1)
-[12:42:58]   OK  #1 key#d4230f | gemini-3.1-flash-lite (2.9s, step=1)
-[12:43:37]   ERR #1 key#d4230f | gemini-3.1-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:43:46]   ERR #2 key#1f2837 | gemini-3.1-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[12:44:31]   ERR #3 key#23ea73 | gemini-3.1-flash-lite-preview -> TimeoutError: The read operation timed out
-[12:44:37]   OK  #4 key#d4230f | gemini-3.1-flash-lite-preview (6.3s, step=4)
-[12:44:40]   OK  #1 key#d4230f | gemini-3.1-flash-lite-preview (1.9s, step=1)
-[12:44:48]   OK  #1 key#d4230f | gemini-3.1-flash-lite-preview (3.5s, step=1)
-[12:44:56]   OK  #1 key#d4230f | gemini-3.1-flash-lite-preview (4.4s, step=1)
-[12:45:01]   OK  #1 key#d4230f | gemini-3.1-flash-lite-preview (2.6s, step=1)
-[12:45:51]   ERR #1 key#d4230f | gemini-3.1-flash-lite-preview -> TimeoutError: The read operation timed out
-[12:46:36]   ERR #2 key#1f2837 | gemini-3.1-flash-lite-preview -> TimeoutError: The read operation timed out
-[12:46:41]   ERR #3 key#23ea73 | gemini-3.5-flash -> HTTP 503 (scope=model, cd=60s)
-[12:46:44]   ERR #4 key#d4230f | gemini-3.5-flash -> HTTP 503 (scope=model, cd=60s)
-[12:47:15]   OK  #5 key#1f2837 | gemini-3.5-flash (25.3s, step=5)
-[12:47:59]   OK  #1 key#1f2837 | gemini-3.5-flash (43.7s, step=1)
-[12:48:37]   OK  #1 key#1f2837 | gemini-3.5-flash (37.5s, step=1)
-[12:49:11]   OK  #1 key#1f2837 | gemini-3.5-flash (34.4s, step=1)
-[12:49:36]   OK  #1 key#1f2837 | gemini-3.5-flash (24.9s, step=1)
-[12:49:36]   ERR #1 key#1f2837 | gemini-3.5-flash -> HTTP 503 (scope=model, cd=60s)
-[12:49:45]   ERR #2 key#23ea73 | gemini-3.6-flash -> HTTP 503 (scope=model, cd=60s)
-[12:50:16]   OK  #3 key#d4230f | gemini-3.6-flash (25.8s, step=3)
-[12:50:36]   OK  #1 key#d4230f | gemini-3.6-flash (20.7s, step=1)
-[12:50:58]   OK  #1 key#d4230f | gemini-3.6-flash (21.4s, step=1)
-[12:51:17]   OK  #1 key#d4230f | gemini-3.6-flash (19.5s, step=1)
-[12:51:26]   OK  #1 key#d4230f | gemini-3.6-flash (8.1s, step=1)
-[12:52:11]   ERR #1 key#d4230f | gemini-3.6-flash -> TimeoutError: The read operation timed out
-[12:52:33]   OK  #2 key#1f2837 | gemini-3.6-flash (22.2s, step=2)
-[12:52:35]   ERR #1 key#1f2837 | gemini-3.6-flash -> HTTP 503 (scope=model, cd=60s)
-[12:53:25]   ERR #2 key#23ea73 | gemini-3.7-flash -> TimeoutError: The read operation timed out
-[12:54:10]   ERR #3 key#d4230f | gemini-3.7-flash -> TimeoutError: The read operation timed out
-[12:54:13]   ERR #4 key#1f2837 | gemini-3.7-flash -> HTTP 503 (scope=model, cd=60s)
-[12:54:18]   ERR #5 key#23ea73 | gemini-3.8-flash -> HTTP 503 (scope=model, cd=60s)
-[12:55:09]   ERR #6 key#d4230f | gemini-3.8-flash -> TimeoutError: The read operation timed out
-[12:55:19]   OK  #7 key#1f2837 | gemini-3.8-flash (10.3s, step=7)
-I18N_OK: langs=ru,uk,en pages_per_lang=15 sitemap_urls=45
-ARCHIVE_OK: {"approved": 14, "archived": ["qustodio"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261224-125520Z", "queue_kept": 14}
+EXPORT_NEW: osmo (runId=20261224-134053-978031, facts=0)
+EXPORT_CACHE: cached=12 new_or_updated=1
+EXPORT_OK: approved=13 quarantined=6 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
+TAB_SUGGEST_IDLE: new=4 < 8
+BUILT FULL CARDS: 13 ['audible-kids', 'bark', 'detmir', 'google-family-link', 'green-kid-crafts', 'khan-academy-kids', 'kiwico', 'mobicip', 'osmo', 'prodigy-math', 'raddish-kids', 'toca-boca', 'vozrast']
+SEO_OK: linked=13 sitemap_urls=14 origin=https://megacatalog-ai.vercel.app
+[13:48:08] models.list key#23ea73: selected=21
+[13:48:08] models.list key#d4230f: selected=21
+[13:48:08] models.list key#1f2837: selected=21
+[13:48:11]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.3s, step=1)
+[13:48:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
+[13:48:23]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+[13:48:30]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
+[13:48:37]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[13:48:45]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.8s, step=2)
+[13:48:51]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.3s, step=1)
+[13:49:00]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.9s, step=1)
+[13:49:05]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.5s, step=1)
+[13:49:13]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.4s, step=1)
+[13:49:19]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.2s, step=1)
+[13:49:26]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.1s, step=1)
+[13:49:33]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.5s, step=1)
+[13:49:41]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.8s, step=1)
+[13:49:51]   OK  #1 key#d4230f | gemini-3.5-flash-lite (4.3s, step=1)
+[13:49:56]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.9s, step=1)
+[13:50:01]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.7s, step=1)
+[13:50:09]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.0s, step=1)
+[13:50:18]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.5s, step=1)
+[13:50:23]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.7s, step=1)
+I18N_OK: langs=ru,uk,en pages_per_lang=14 sitemap_urls=42
+ARCHIVE_OK: {"approved": 13, "archived": ["abcmouse", "epic", "little-passports", "mel-science", "moonbug-entertainment", "qustodio", "storytel"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261224-135023Z", "queue_kept": 13}
 Vercel CLI 69.10.0
 Retrieving project…
 Deploying kostruband-blip/megacatalog-kids-products
-Uploading [--------------------] (0.0B/1MB)
-Uploading [=====---------------] (274.2KB/1MB)
-Uploading [==========----------] (530.1KB/1MB)
-Uploading [===============-----] (802.5KB/1MB)
-Uploading [====================] (1.0MB/1MB)
-  Inspect         https://vercel.com/kostruband-blip/megacatalog-kids-products/BDbYWw5C4TH27PM6DW5GVbmrb17R
-  Production      https://megacatalog-kids-products-119iml9e0-kostruband-blip.vercel.app
-https://megacatalog-kids-products-119iml9e0-kostruband-blip.vercel.appBuilding…
+Uploading [--------------------] (0.0B/492.7KB)
+Uploading [=====---------------] (132.8KB/492.7KB)
+Uploading [==========----------] (249.9KB/492.7KB)
+Uploading [===============-----] (377.6KB/492.7KB)
+Uploading [====================] (492.7KB/492.7KB)
+  Inspect         https://vercel.com/kostruband-blip/megacatalog-kids-products/3xE2APjheyfCY1BYbTymJVEgKKXH
+  Production      https://megacatalog-kids-products-ct38yt425-kostruband-blip.vercel.app
+https://megacatalog-kids-products-ct38yt425-kostruband-blip.vercel.appBuilding…
 Building…
 Running build in Washington, D.C., USA (East) – iad1
 Build machine configuration: 2 cores, 8 GB
 Retrieving list of deployment files...
 Previous build caches not available.
-Downloading 48 deployment files...
-Downloaded 48 deployment files: 224.000ms
-[2K[1A[2K[G  Production      https://megacatalog-kids-products-119iml9e0-kostruband-blip.vercel.app
+Downloading 45 deployment files...
+Downloaded 45 deployment files: 257.000ms
+[2K[1A[2K[G  Production      https://megacatalog-kids-products-ct38yt425-kostruband-blip.vercel.app
 Completing…
 ▲ Aliased         https://megacatalog-kids-products.vercel.app
 
@@ -1381,6 +1248,6 @@ Next steps:
 - Check the production response:
   vercel curl https://megacatalog-kids-products.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
 - View build logs:
-  vercel inspect megacatalog-kids-products-119iml9e0-kostruband-blip.vercel.app --logs --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+  vercel inspect megacatalog-kids-products-ct38yt425-kostruband-blip.vercel.app --logs --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
 - Create a new deployment from the same source:
-  vercel redeploy megacatalog-kids-products-119iml9e0-kostruband-blip.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products
+  vercel redeploy megacatalog-kids-products-ct38yt425-kostruband-blip.vercel.app --cwd /var/lib/megacatalog-kids-products/exports/site-live --project megacatalog-kids-products

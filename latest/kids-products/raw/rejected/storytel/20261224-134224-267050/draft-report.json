@@ -1,0 +1,99 @@
+{
+  "slug": "storytel",
+  "itemName": "Storytel",
+  "runId": "20261224-134224-267050",
+  "evaluatedAt": "2026-12-24T13:46:49Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 12,
+  "rejectedCount": 3,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Storytel — позиция каталога, разобранная по 4 проверенным источникам и 12 подтверждённым фактам. лючевая задача: Пользователи могут скачивать заголовки с помощью автономного режима для использования в любое время и в любом месте. Условия доступа: Тариф Unlimited предлагает пользователям неограниченное прослушивание и чтение за 18,90 евро в месяц на одном аккаунте.",
+    "pros": [
+      "Пользователи могут скачивать заголовки с помощью автономного режима для использования в любое время и в любом месте.",
+      "Платформа предоставляет доступ к эксклюзивным заголовкам и собственным произведениям Storytel Originals.",
+      "Сервис предлагает безопасный режим для детей под названием Kindermodus."
+    ],
+    "tradeoffs": [],
+    "verdict": "одойдёт для задач, закрытых подтверждённым описанием Storytel; перед выбором стоит сверить актуальные условия на странице источника.",
+    "faq": [
+      {
+        "q": "акие условия доступа и оплаты у Storytel?",
+        "a": "Тариф Unlimited предлагает пользователям неограниченное прослушивание и чтение за 18,90 евро в месяц на одном аккаунте."
+      },
+      {
+        "q": "ем можно заменить Storytel?",
+        "a": " качестве близкой альтернативы в каталоге представлена позиция ABCmouse."
+      }
+    ],
+    "disclosure": "роверено по первоисточникам (4) на 2026-12-24; допущены только подтверждённые цитатами факты."
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-41ab8d129818",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Storytel предлагает выбор из более чем 600 000 аудиокниг и электронных книг с возможностью прослушивания без ограничения по времени.",
+      "reason": "missing_numbers_in_excerpt:000,600"
+    },
+    {
+      "id": "clm-f9f20966c705",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Storytel является одним из крупнейших в мире стриминговых сервисов для аудиокниг, электронных книг и подкастов с более чем 1,8 миллионами наименований по всему миру.",
+      "reason": "missing_numbers_in_excerpt:1.8"
+    },
+    {
+      "id": "clm-e931c10fba1b",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Storytel предлагает выбор из более чем 600 000 аудиокниг и электронных книг с возможностью прослушивания без ограничения по времени. Акция предлагает 6 месяцев за полцены по цене 9,45 € в месяц.",
+      "reason": "missing_numbers_in_excerpt:000,600,9.45"
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-storytel-1",
+    "itemId": "storytel",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Storytel: draft v1 (12 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-70600c89b9df",
+      "clm-35502eda7bce",
+      "clm-e507a6bb3477",
+      "clm-68b435dd91bc",
+      "clm-8ee37fc08af5",
+      "clm-4f133d5c249a",
+      "clm-a6efec2aa8cd",
+      "clm-3441dc4a4f7e",
+      "clm-dced416b3347",
+      "clm-0c45be6d3cfa",
+      "clm-85bd353f991d",
+      "clm-peer-storytel-abcmouse"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      }
+    ],
+    "createdAt": "2026-12-24T13:46:49Z"
+  }
+}

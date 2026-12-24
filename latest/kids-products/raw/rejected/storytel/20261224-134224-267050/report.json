@@ -1,0 +1,110 @@
+{
+  "candidate_id": "87a3fc0d45b544c0db16",
+  "item_id": "storytel",
+  "item_name": "Storytel",
+  "fetched_at": "2026-12-24T13:42:24Z",
+  "fetch_results": [
+    {
+      "url": "https://www.storytel.com/de",
+      "text_length": 14447,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storytel.com/about",
+      "status": "failed",
+      "error": "Page too short (217 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/about-us",
+      "status": "failed",
+      "error": "Page too short (327 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/catalog",
+      "status": "failed",
+      "error": "Page too short (219 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/collections",
+      "status": "failed",
+      "error": "Page too short (330 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/categories",
+      "status": "failed",
+      "error": "Page too short (329 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/delivery",
+      "status": "failed",
+      "error": "Page too short (327 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/payment",
+      "text_length": 85848,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storytel.com/return",
+      "status": "failed",
+      "error": "Page too short (218 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/promo",
+      "status": "failed",
+      "error": "Page too short (324 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/goods",
+      "status": "failed",
+      "error": "Page too short (324 chars)"
+    },
+    {
+      "url": "https://www.storytel.com/de/subscriptions",
+      "text_length": 1308,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.storytel.com/pricing",
+      "status": "failed",
+      "error": "Page too short (326 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 52086,
+    "candidatesTokenCount": 122,
+    "totalTokenCount": 52208,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 52086
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 22,
+  "claims_accepted_after_exact_quote_check": 14,
+  "claims_linked_to_evidence": 14,
+  "claims_unlinked_from_evidence": 1,
+  "quote_match_exact": 21,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 7
+  },
+  "evidence_count": 17,
+  "missing_sections": [
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/storytel/gemini-runs/20261224-134224-267050"
+}

@@ -1,0 +1,120 @@
+{
+  "candidate_id": "974708d67fa99de4a4c1",
+  "item_id": "moonbug-entertainment",
+  "item_name": "Moonbug Entertainment",
+  "fetched_at": "2026-12-24T13:44:44Z",
+  "fetch_results": [
+    {
+      "url": "https://www.moonbug.com",
+      "text_length": 4174,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/about",
+      "text_length": 2245,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/about-us",
+      "text_length": 3116,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 3115,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/collections",
+      "status": "duplicate_text",
+      "text_length": 3119,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/categories",
+      "status": "duplicate_text",
+      "text_length": 3118,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 3116,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/payment",
+      "status": "duplicate_text",
+      "text_length": 3115,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/return",
+      "status": "duplicate_text",
+      "text_length": 3114,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/promo",
+      "status": "duplicate_text",
+      "text_length": 3113,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/goods",
+      "status": "duplicate_text",
+      "text_length": 3113,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.moonbug.com/faqs",
+      "text_length": 2548,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.moonbug.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 3115,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 4178,
+    "candidatesTokenCount": 216,
+    "totalTokenCount": 4394,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4178
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 24,
+  "claims_accepted_after_exact_quote_check": 16,
+  "claims_linked_to_evidence": 16,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 23,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 8
+  },
+  "evidence_count": 17,
+  "missing_sections": [
+    "pricing",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/moonbug-entertainment/gemini-runs/20261224-134444-919165"
+}

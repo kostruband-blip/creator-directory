@@ -1,9 +1,9 @@
 {
-  "request_id": "2026-12-24-kids-five-cards-01",
-  "updated_at": "2026-12-24T12:55:27Z",
+  "request_id": "2026-12-24-kids-six-cards-01",
+  "updated_at": "2026-12-24T13:50:31Z",
   "catalog": "kids-products",
   "profile": "kids-products",
-  "approved_count": 14,
+  "approved_count": 13,
   "approved_slugs": [
     "audible-kids",
     "bark",
@@ -12,9 +12,8 @@
     "green-kid-crafts",
     "khan-academy-kids",
     "kiwico",
-    "little-passports",
-    "mel-science",
     "mobicip",
+    "osmo",
     "prodigy-math",
     "raddish-kids",
     "toca-boca",
@@ -22,12 +21,68 @@
   ],
   "last_rejected": [
     {
+      "slug": "abcmouse",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: limit",
+        "Required section lacks current supported coverage: limit",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
+      "slug": "epic",
+      "stage": "collect",
+      "error": "'list' object has no attribute 'get'",
+      "reasons": []
+    },
+    {
+      "slug": "little-passports",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
+        "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
+        "insufficient_faq_for_indexability"
+      ]
+    },
+    {
+      "slug": "mel-science",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
+        "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
+        "insufficient_faq_for_indexability"
+      ]
+    },
+    {
+      "slug": "moonbug-entertainment",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: pricing",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
       "slug": "qustodio",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
         "Required sections lacking supported Claim coverage: pricing",
         "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
+      "slug": "storytel",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: limit",
+        "Required section lacks current supported coverage: limit",
         "Latest seo_review decision is REVISE"
       ]
     }

@@ -575,8 +575,8 @@ for raw in ds.get("items") or []:
     _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'supported']
     if _sup_ucs:
         parts.append('<h2>Какие задачи решает</h2><ul class="clean">' + ''.join(f'<li>{esc(x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
-        parts.append('<h2>Практические сценарии использования</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
-        parts.append('<h2>Пошаговые рабочие процессы</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' for x in _sup_ucs))
+        parts.append('<h2>Как это помогает</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
+        parts.append('<h2>Как это работает по шагам</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' for x in _sup_ucs))
     _alts = _uc_data.get('alternatives') or []
     if _alts:
         parts.append('<h2>Альтернативы и сравнение</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(a.get("name"))}:</strong> {esc(a.get("note") or "")}</li>' for a in _alts) + '</ul>')

@@ -1,0 +1,102 @@
+{
+  "slug": "abcmouse",
+  "itemName": "ABCmouse",
+  "runId": "20261224-133152-002318",
+  "evaluatedAt": "2026-12-24T13:46:49Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 15,
+  "rejectedCount": 3,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "ABCmouse — позиция каталога, разобранная по 4 проверенным источникам и 15 подтверждённым фактам. лючевая задача: Платформа ABCmouse предлагает онлайн-обучение для детей в возрасте от 2 до 8 лет. Условия доступа: Стоимость подписки ABCmouse составляет 14.99 долларов США в месяц до момента ее отмены.",
+    "pros": [
+      "Платформа ABCmouse предлагает онлайн-обучение для детей в возрасте от 2 до 8 лет.",
+      "На платформе представлены такие учебные предметы и направления, как чтение, математика, естественные науки, искусство и цвета, а также музыка.",
+      "ABCmouse предлагает разработанные преподавателями индивидуальные траектории обучения по чтению и математике."
+    ],
+    "tradeoffs": [],
+    "verdict": "одойдёт для задач, закрытых подтверждённым описанием ABCmouse; перед выбором стоит сверить актуальные условия на странице источника.",
+    "faq": [
+      {
+        "q": "акие условия доступа и оплаты у ABCmouse?",
+        "a": "Стоимость подписки ABCmouse составляет 14.99 долларов США в месяц до момента ее отмены."
+      },
+      {
+        "q": "ем можно заменить ABCmouse?",
+        "a": "Цифровые обучающие программы компании Age of Learning включают в себя такие продукты, как ABCmouse, Adventure Academy, My Math Academy, My Reading Academy и My Reading Academy Español."
+      }
+    ],
+    "disclosure": "роверено по первоисточникам (4) на 2026-12-24; допущены только подтверждённые цитатами факты."
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-0fedc7383196",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Премиум-подписка предоставляет неограниченный доступ к полной библиотеке, насчитывающей более 13 000 материалов.",
+      "reason": "missing_numbers_in_excerpt:000,13"
+    },
+    {
+      "id": "clm-5e1b8e7b06de",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "В исследовании Age of Learning принимали участие дети дошкольного возраста (PreK) при минимальном использовании ABCmouse Premium 2 дня в неделю по 1 часу в неделю.",
+      "reason": "Утверждение инога нарушает условие про часовые/количественные добавления или неточности"
+    },
+    {
+      "id": "clm-f3eee60ee4bd",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Родитель отмечает, что трехлетний ребенок может самостоятельно управлять приложением, что удобно для многодетных родителей.",
+      "reason": "Отзыв одного родителя подан как общее утверждение без аттрибуции родителя"
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-abcmouse-1",
+    "itemId": "abcmouse",
+    "version": 1,
+    "locale": "ru",
+    "summary": "ABCmouse: draft v1 (15 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-7f8903ebcd8e",
+      "clm-b5d478ab6e1a",
+      "clm-ede8632998af",
+      "clm-61c4ebdb59f9",
+      "clm-6a03a23a0a43",
+      "clm-cfd921068cb8",
+      "clm-c06b68717d89",
+      "clm-31ed7bed7b24",
+      "clm-11a2eab2188c",
+      "clm-e61b23eb09d7",
+      "clm-81ec842f71dc",
+      "clm-db221b83a9d7",
+      "clm-4e50fa3aaf80",
+      "clm-db575264f2ff",
+      "clm-72124f170095"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      }
+    ],
+    "createdAt": "2026-12-24T13:46:49Z"
+  }
+}

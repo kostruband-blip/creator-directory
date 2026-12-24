@@ -1,0 +1,95 @@
+{
+  "slug": "mel-science",
+  "itemName": "Mel Science",
+  "runId": "20261224-123713-251573",
+  "evaluatedAt": "2026-12-24T13:46:49Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 12,
+  "rejectedCount": 3,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": false,
+  "indexabilityIssues": [
+    "insufficient_faq_for_indexability"
+  ],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Mel Science помогает детям самим разбираться в науке с помощью практических наборов и цифровых технологий. Здесь есть занятия для разных возрастов, начиная с пяти лет.",
+    "pros": [
+      "Можно выбирать темы по своему вкусу и смешивать наборы для разных предметов.",
+      "В приложении есть понятные видеоинструкции, которые сопровождают ребёнка во время опытов.",
+      "Подписку легко в любой момент поставить на паузу или совсем отменить в личном кабинете."
+    ],
+    "tradeoffs": [
+      "Пока нельзя купить какой-то один проект отдельно, только подписку на наборы.",
+      "В каталоге нет взрывчатых веществ, так как химические опыты сделаны безопасными по стандартам США и Европы."
+    ],
+    "verdict": "Сервис подойдёт семьям, которые хотят увлечь ребёнка наукой дома через практику и виртуальную реальность. Тем не менее стоит учесть, что покупать отдельные наборы поштучно сейчас не получится.",
+    "faq": [
+      {
+        "q": "Как отменить подписку, если ребёнок потеряет интерес?",
+        "a": "Её можно остановить или отменить в любой момент в один клик прямо во вкладке My Account."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (4) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-13b0278370aa",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Подписка на сервисы MEL Science начинается от 29,90 евро в месяц. Наборы доставляются ежемесячно прямо на дом.",
+      "reason": "missing_numbers_in_excerpt:29.90"
+    },
+    {
+      "id": "clm-aed2820f3d81",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Стоимость подписки на MEL Science начинается от 29,90 евро в месяц.",
+      "reason": "missing_numbers_in_excerpt:29.90"
+    },
+    {
+      "id": "clm-c3ae239ab9d6",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Все наборы MEL Science проходят лабораторные испытания и сертифицируются как боеприпасы безопасные для домашнего использования и доступные для детей. При этом указаны возрастные ограничения: STEM 5+, Physics 8+, Chemistry 10+.",
+      "reason": "В утверждении добавлено слово 'боеприпасы', отсутствующее в отрывке."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-mel-science-1",
+    "itemId": "mel-science",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Mel Science: draft v1 (12 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-df9f6bd4f99f",
+      "clm-56258432e5b0",
+      "clm-13834645c083",
+      "clm-b9ef35c98f65",
+      "clm-3070bedd2faf",
+      "clm-cc9a351b5662",
+      "clm-ae2b53cf8858",
+      "clm-63431eb6a29a",
+      "clm-825aee356487",
+      "clm-40d625ed43bd",
+      "clm-553caa0066af",
+      "clm-peer-mel-science-abcmouse"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-24T13:46:49Z"
+  }
+}

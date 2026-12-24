@@ -119,11 +119,15 @@ def run_for_slug(slug: str) -> dict:
         "RULES: Never invent a use case, feature, workflow step, or metric. "
         "Copy exact_quote verbatim from SOURCES below. "
         "Separate confirmed developer docs (class A) from user experience (class B). "
+        "Опиши use cases как реальные жизненные ситуации пользователя — естественным, "
+        "разговорным языком, без канцелярских и шаблонных формулировок; каждый workflow — "
+        "как шаги, которые человек реально делает. "
         "Return JSON object only: "
-        '{"use_cases":[{"use_case_id":"uc-1","problem":"in Russian","target_user":"in Russian",'
-        '"workflow":["step in Russian"],"expected_output":"in Russian","required_features":[],'
+        '{"use_cases":[{"use_case_id":"uc-1","problem":"проблема пользователя, естественный русский",'
+        '"target_user":"кто это","workflow":["шаги на естественном русском"],'
+        '"expected_output":"что получает пользователь","required_features":[],'
         '"limitations":[],"evidence":[{"source_url":"","source_type":"","exact_quote":"","supports":""}]}],'
-        '"alternatives":[{"name":"","note":"in Russian","exact_quote":"","source_url":""}]}\n'
+        '"alternatives":[{"name":"","note":"на естественном русском","exact_quote":"","source_url":""}]}\n'
         "SOURCES:\n" + json.dumps(pages, ensure_ascii=False)
     )
     res = generate_content(

@@ -1,0 +1,117 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-2",
+      "problem": "Пользователь слушает аудиокниги лишь изредка и хочет платить меньше за ограниченное количество часов.",
+      "target_user": "Редкий слушатель",
+      "workflow": [
+        "Выбрать тарифный план Basic",
+        "Активировать предложение за 8.90 € в месяц"
+      ],
+      "expected_output": "Доступ к каталогу с лимитом 20 часов прослушивания в месяц",
+      "required_features": [
+        "Basic subscription"
+      ],
+      "limitations": [
+        "20 Stunden/pro Monat",
+        "1 Konto"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.storytel.com/de",
+          "source_type": "official",
+          "exact_quote": "Basic Für alle, die gelegentlich hören und lesen. 8.90 € /Monat 1 Konto 20 Stunden/pro Monat Jederzeit kündbar Abo-Upgrade jederzeit möglich Angebot jetzt aktivieren",
+          "supports": "Поддерживает сценарий с лимитом по часам для периодического использования."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Родитель хочет оградить ребенка от взрослого контента и предоставить ему безопасное пространство для прослушивания книг.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Включить Kindermodus (детский режим)",
+        "Позволить ребенку выбирать книги в безопасном пространстве с собственным книжным полоком"
+      ],
+      "expected_output": "Отображение исключительно детских книг и рекомендаций, подходящих по возрасту",
+      "required_features": [
+        "Kindermodus"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.storytel.com/de",
+          "source_type": "official",
+          "exact_quote": "Kindermodus – für kleine Zuhörer Im Kindermodus werden ausschließlich Kinderbücher angezeigt, sodass die Kleinen einen eigenen, sicheren Raum zum Entdecken haben.",
+          "supports": "Описывает работу безопасного детского режима."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "Пользователь хочет найти конкретную аудиокнигу по бумажному изданию, которое есть у него в руках.",
+      "target_user": "Читатель бумажных книг",
+      "workflow": [
+        "Открыть функцию Story Scan",
+        "Сфотографировать обложку печатной книги",
+        "Найти аудиокнигу в приложении"
+      ],
+      "expected_output": "Быстрый поиск аудиокниги в приложении по фотографии обложки",
+      "required_features": [
+        "Story Scan"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.storytel.com/de",
+          "source_type": "official",
+          "exact_quote": "Finde Bücher mit Story Scan Möchtest du wissen, ob ein gedrucktes Buch auf Storytel verfügbar ist? Fotografiere einfach das Buchcover, um nach dem Hörbuch in der App zu suchen.",
+          "supports": "Описывает сканирование обложки для поиска книги."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_1_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-5",
+      "problem": "У пользователя нет подключения к интернету в дороге или в путешествии, но он хочет продолжать слушать книги.",
+      "target_user": "Путешественник / пользователь в дороге",
+      "workflow": [
+        "Перейти в офлайн-режим",
+        "Скачать аудиокниги и электронные книги на любимое устройство"
+      ],
+      "expected_output": "Доступ к скачанным книгам без интернета",
+      "required_features": [
+        "Offline Modus"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.storytel.com/de",
+          "source_type": "official",
+          "exact_quote": "Jederzeit und überall Im Bett lesen - unterwegs hören. Lade Hörbücher und E-Books offline auf deine Lieblingsgeräte herunter.",
+          "supports": "Описывает скачивание контента для офлайн-прослушивания."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
