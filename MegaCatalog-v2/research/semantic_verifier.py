@@ -35,15 +35,53 @@ def _parse_results(raw_text):
     return by_id
 
 
+# --- Evidence Recovery Fix #1: симметричная нормализация чисел ---
+# Раньше statement «13 000» (пробел-разделитель) и excerpt «13,000»
+# (запятая-разделитель) сравнивались как разные числа: regex ловил из
+# «13 000» два токена {"13", "000"}, а из «13,000» один {"13000"} -> ложное
+# missing_numbers_in_excerpt (abcmouse / qustodio, six-cards-03).
+# `_strip_thousands` нормализует один числовой токен симметрично для обеих
+# сторон. Разделитель + группа из 3 цифр — разделитель тысяч (удаляется);
+# любое другое разделение — десятичная точка (не склеиваются цифры,
+# «1,5» не становится «15»). Неизвестные/неоднозначные форматы —
+# детерминированное значение (пробел + 3 цифры = тысячи по правилу RU).
+_THOUSANDS_SEPS = (",", " ", "\u00a0")
+
+
+def _strip_thousands(token: str) -> str:
+    """Нормализовать числовой токен: разделители тысяч убраны, десятичные
+    разделители приведены к точке. Пример: 13 000 / 13,000 / 13\u00a0000 ->
+    13000; 1,5 / 1.5 / 1 5 -> 1.5; 13 000,50 -> 13000.50."""
+    m = re.match(r"^(\d+)((?:[.,\s\u00a0]\d+)+)$", token)
+    if not m:
+        return token
+    out = m.group(1)
+    decimal = None
+    for sep, grp in re.findall(r"([.,\s\u00a0])(\d+)", m.group(2)):
+        if decimal is None and len(grp) == 3 and sep in _THOUSANDS_SEPS:
+            # Разделитель тысяч: цифры идут к integer-части
+            out += grp
+        else:
+            if decimal is None:
+                decimal = "." + grp
+            else:
+                decimal += grp
+    return out + (decimal or "")
+
+
+def _normalize_numbers(text: str) -> set[str]:
+    """Набор нормализованных числовых токены текста (statement/excerpt)."""
+    return {_strip_thousands(t) for t in re.findall(r"\d+(?:[.,\s\u00a0]\d+)*", text or "")}
+
+
 def _assess_one(c, rec, ev_map):
     cid = c["id"]
     verdict = rec.get("verdict") if rec.get("verdict") in ALLOWED else "inconclusive"
     reason = str(rec.get("reason") or "")
     ex_text = " ".join(ev_map.get(i, "") for i in c["evidenceIds"])
-    ex_nums = {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)?", ex_text)}
-    st_nums = {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", c["statement"])}
-    ex_norm = {n.replace(",", ".") for n in ex_nums}
-    missing_nums = sorted(st_nums - ex_norm)
+    ex_norm = _normalize_numbers(ex_text)
+    st_norm = _normalize_numbers(c["statement"])
+    missing_nums = sorted(st_norm - ex_norm)
     if verdict == "entailed" and missing_nums:
         verdict = "inconclusive"
         reason = f"missing_numbers_in_excerpt:{','.join(missing_nums)}"
@@ -78,6 +116,27 @@ def _save(out_path: Path, model, counts, assessments):
     )
 
 
+def build_verify_prompt(rows: list) -> str:
+    """Промпт семантического верификатора (Evidence Recovery Fix #6).
+
+    Уточнённое правило чисел: совпадение числового значения НЕ является
+    подтверждением — проверяется весь смысл Claim (валюта, период, условия,
+    ограничения). Жёсткая кодовая проверка чисел (`_assess_one`) сохраняется.
+    Доказательная часть — excerpt (anchor), контекст в строку не попадает."""
+    return (
+        "For each item, check if statement is strictly entailed by the excerpt alone. "
+        "Verify the FULL MEANING of the statement - currency, period, conditions and "
+        "limitations - not just its numbers. A matching number alone is NOT confirmation: "
+        "if the excerpt confirms the number but does not confirm the condition, period, "
+        "currency or limitation that the statement claims, mark it inconclusive. "
+        "Mark as inconclusive if statement adds any number, currency amount, UI menu path, "
+        "or condition absent from excerpt, or if a single user review complaint is "
+        "generalized as a universal fact about the product without attribution to a reviewer. "
+        'Return JSON only: {"results":[{"id":"...","verdict":"entailed|inconclusive|contradicted","reason":"short Russian note"}]}\n'
+        + json.dumps(rows, ensure_ascii=False)
+    )
+
+
 def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
     claims = bundle.get("claims") or []
@@ -109,13 +168,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     for start in range(0, len(pending), CHUNK_SIZE):
         chunk = pending[start : start + CHUNK_SIZE]
         rows = [_row_for(c, ev_map) for c in chunk]
-        prompt = (
-            "For each item, check if statement is strictly entailed by excerpt alone. "
-            "Mark as inconclusive if statement adds any number, currency amount, UI menu path, or condition absent from excerpt, "
-            "or if a single user review complaint is generalized as a universal fact about the product without attribution to a reviewer. "
-            'Return JSON only: {"results":[{"id":"...","verdict":"entailed|inconclusive|contradicted","reason":"short Russian note"}]}\n'
-            + json.dumps(rows, ensure_ascii=False)
-        )
+        prompt = build_verify_prompt(rows)
         res = generate_content(
             prompt,
             temperature=0.0,
