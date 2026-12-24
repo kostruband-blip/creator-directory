@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import re
 import sys
@@ -9,21 +9,25 @@ from scripts.pipeline_guards import parse_json_resilient
 def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str, sources_count: int, checked_date: str) -> dict:
     facts = [{"cat": c["category"], "text": c["statement"]} for c in supported_claims]
     prompt = (
-        f"Write a natural, calm, helpful Russian editorial summary for '{item_name}' using ONLY the facts below. "
-        "Rules: do not invent any new numbers, prices, features, or claims; do not repeat the same fact across lead, tradeoffs, verdict, and faq; "
-        "avoid marketing cliches and robotic phrasing like 'позиция каталога'. "
-        'Return JSON only: {"lead":"2 natural sentences","pros":["up to 3 short distinct points"],'
-        '"tradeoffs":["up to 3 distinct caveats or limits"],"verdict":"1-2 practical sentences on who it fits and who should skip it",'
-        '"faq":[{"q":"...","a":"..."}]}\n'
+        f"Ты опытный редактор каталога family-friendly продуктов. Напиши для '{item_name}' "
+        "естественный, тёплый, практичный текст для родителей — будто объясняешь сервис "
+        "знакомому человеку. Используй ТОЛЬКО факты ниже: не придумывай числа, цены, функции "
+        "и утверждения. Избегай маркетинговых шаблонов и механичных слов («позиция каталога», "
+        "«представляет собой», «обеспечивает», «предназначен»). Каждая мысль — своя, конкретная, "
+        "разговорная; не повторяй один факт в lead, tradeoffs, verdict и faq.\n"
+        'Оформи JSON: {"lead":"2 естественных предложения — что это и для кого",'
+        '"pros":["до 3 коротких разговорных пунктов"],"tradeoffs":["до 3 конкретных нюансов или ограничений"],'
+        '"verdict":"1-2 практичных предложения — кому подойдёт и кому стоит подумать"],'
+        '"faq":[{"q":"вопрос, который действительно задают","a":"простой ответ"}]}\n'
         + json.dumps(facts, ensure_ascii=False)
     )
     data, res = None, {}
     for _att in range(2):
         res = generate_content(
             prompt,
-            temperature=0.2,
+            temperature=0.3,
             max_output_tokens=4096,
-            system_instruction="Return valid JSON only in natural Russian.",
+            system_instruction="Return valid JSON only, in natural warm Russian, no template phrases.",
         )
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", res["text"].strip())
         try:
