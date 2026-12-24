@@ -47,7 +47,9 @@ cat = str(d.get(\"catalog\") or \"\").strip()
 # auto-approved-dataset.json + деплой на Vercel (redeploy-site.sh), без
 # полноценного прогона конвейера (no Gemini, no regeneration карточек).
 rd = str(d.get(\"redeploy\") or \"\").strip().lower() in (\"1\", \"true\", \"yes\", \"on\")
-st = str(d.get(\"site_title\") or \"\").strip()
+st_raw = d.get(\"site_title\")
+st = (json.dumps(st_raw, ensure_ascii=False) if isinstance(st_raw, (dict, list))
+      else str(st_raw or \"\").strip())
 print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}\")
 " "$_REQ_FINAL")
 
