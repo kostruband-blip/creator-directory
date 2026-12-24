@@ -1,0 +1,38 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Необходимость устанавливать цифровые правила для детей и следить за их активностью в интернете",
+      "target_user": "Родитель или семейный менеджер",
+      "workflow": [
+        "Создать семейную группу",
+        "Создать детскую учетную запись",
+        "Настроить родительский контроль через Family Link"
+      ],
+      "expected_output": "Возможность ограничивать контент, одобрять загрузку приложений и покупки, а также настраивать экранное время для ребенка",
+      "required_features": [
+        "Family Link",
+        "управление приложениями",
+        "контроль экранного времени"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://families.google/families/",
+          "source_type": "independent",
+          "exact_quote": "Family Link allows you to set digital ground rules for your child’s account such as restricting content, approving app downloads and purchases, setting screen time and more.",
+          "supports": "Описывает возможности Family Link по установке цифровых правил, ограничению контента и управлению экранным временем."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

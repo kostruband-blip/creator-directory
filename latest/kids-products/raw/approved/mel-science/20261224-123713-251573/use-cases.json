@@ -1,0 +1,75 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Поиск безопасных и увлекательных практических занятий по естественным наукам для детей дома",
+      "target_user": "Родители детей от 5 до 14+ лет",
+      "workflow": [
+        "Оформить подписку на сайте",
+        "Получать ежемесячно наборы для проведения экспериментов на дом",
+        "Использовать мобильное приложение для просмотра интерактивных инструкций и погружения в виртуальную или дополненную реальность"
+      ],
+      "expected_output": "Получение ежемесячных наборов опытов и доступа к цифровым материалам (VR/AR) для изучения естественных наук",
+      "required_features": [
+        "hands-on kits",
+        "interactive mobile app",
+        "virtual and augmented reality",
+        "video guides"
+      ],
+      "limitations": [
+        "Currently there is no such option [to buy projects separately]"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://melscience.com/DE-en/",
+          "source_type": "official",
+          "exact_quote": "Hands-on kits delivered monthly to your home, plus digital experiences available anytime. From 29,90 €/month. Pause or cancel at any point.",
+          "supports": "Ежемесячная доставка наборов и доступ к цифровым материалам по подписке"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Потребность в альтернативе традиционным школьным лабораториям для домашнего обучения",
+      "target_user": "Родители на семейном обучении (homeschooling parents) и преподаватели",
+      "workflow": [
+        "Связаться со школьной командой или выбрать подходящую подписку под возраст детей",
+        "Использовать наборы и цифровые уроки в учебном процессе"
+      ],
+      "expected_output": "Качественное проведение практических занятий и экспериментов вне стен обычной школы",
+      "required_features": [
+        "School & bulk orders support",
+        "Lab-tested child-friendly kits"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://melscience.com/DE-en/about/",
+          "source_type": "official",
+          "exact_quote": "Tailored to aspiring scientists aged 5–14+ , our products are also a perfect match for science educators, schools, homeschooling parents, and everyone who wants to introduce their kids to science.",
+          "supports": "Использование продуктов для домашнего обучения и в школах"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Curiosity Box",
+      "note": "Подписка для мыслителей, приобретенная компанией MEL Science",
+      "exact_quote": "Curiosity Box, the subscription for thinkers.",
+      "source_url": "https://melscience.com/DE-en/about/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

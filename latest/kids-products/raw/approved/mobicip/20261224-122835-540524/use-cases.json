@@ -1,0 +1,106 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Управление экранным временем и предотвращение интернет-зависимости у детей",
+      "target_user": "Родители",
+      "workflow": [
+        "Установить лимиты экранного времени на день или неделю",
+        "Настроить ограничения для конкретных приложений",
+        "Создать индивидуальное расписание для доступа к приложениям и веб-сайтам в разное время дня и недели"
+      ],
+      "expected_output": "Контроль и ограничение времени использования устройств и приложений детьми",
+      "required_features": [
+        "Screen Time",
+        "App Limits",
+        "Schedules"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.mobicip.com/",
+          "source_type": "official",
+          "exact_quote": "Effectively manage screen addiction with healthy limits Set daily/weekly screen time limits, set app limits for using specific apps, and customize schedules to organize screen time and app usage at different times of the day/week.",
+          "supports": "Описывает функционал управления экранным временем, лимитами приложений и расписанием."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Защита детей от взрослого контента, нежелательных приложений и опасного поведения в сети",
+      "target_user": "Родители",
+      "workflow": [
+        "Включить интернет-фильтр для блокировки сайтов для взрослых",
+        "Заблокировать отвлекающие или нежелательные приложения и категории приложений",
+        "Использовать кнопку SOS для экстренных случаев"
+      ],
+      "expected_output": "Безопасный серфинг в интернете и блокировка опасного контента на устройстве ребенка",
+      "required_features": [
+        "Internet Filter",
+        "App Blocker"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.mobicip.com/",
+          "source_type": "official",
+          "exact_quote": "Filter inappropriate content on the internet, block apps, distracting games and provide an SOS button for your kids to instantly send a digital call for help in case of emergency.",
+          "supports": "Описывает фильтрацию контента, блокировку приложений и кнопку SOS."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Отслеживание местоположения ребенка и обеспечение безопасности перемещений",
+      "target_user": "Родители",
+      "workflow": [
+        "Просматривать текущее местоположение на карте",
+        "Создавать геозоны (geo-fences) для отслеживания посещаемых мест",
+        "Получать уведомления о прибытии и уходе ребенка"
+      ],
+      "expected_output": "Информация о передвижениях ребенка в реальном времени и оповещения о пересечении геозон",
+      "required_features": [
+        "Family Locator"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.mobicip.com/",
+          "source_type": "official",
+          "exact_quote": "View live location. Create geofences to know when your child enters & leaves from frequented spots.",
+          "supports": "Описывает просмотр локации в прямом эфире и создание геозон."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Microsoft Family",
+      "note": "Ограничены экосистемой собственной компании, в то время как Mobicip работает на любых устройствах.",
+      "exact_quote": "While Microsoft Family and Google Family Link work just fine, they are restricted to their own companies. Mobicip bridges the gap by applying the same settings per person on any device it has been installed on.",
+      "source_url": "https://www.mobicip.com/"
+    },
+    {
+      "name": "Google Family Link",
+      "note": "Привязаны к сервисам Google, в отличие от кроссплатформенного подхода Mobicip.",
+      "exact_quote": "While Microsoft Family and Google Family Link work just fine, they are restricted to their own companies. Mobicip bridges the gap by applying the same settings per person on any device it has been installed on.",
+      "source_url": "https://www.mobicip.com/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
