@@ -39,7 +39,7 @@ IFS='|' read -r REQ_ID COUNT TOPIC PROFILE CATALOG REDEPLOY SITE_TITLE < <("$MC_
 import json, sys
 d = json.loads(open(sys.argv[1], encoding=\"utf-8\").read())
 rid = str(d.get(\"id\") or \"\").strip()
-cnt = max(1, min(5, int(d.get(\"count\") or 1)))
+cnt = max(1, min(8, int(d.get(\"count\") or 1)))
 top = str(d.get(\"topic\") or \"AI video editing, subtitles, dubbing and shorts generators\").strip()
 prof = str(d.get(\"profile\") or \"saas\").strip() or \"saas\"
 cat = str(d.get(\"catalog\") or \"\").strip()
@@ -54,7 +54,31 @@ print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}\")
 # site_title из заявки → MC_SITE_TITLE (высший приоритет заголовка). Так
 # заголовок живого сайта детерминирован и не «залипает» на старое
 # $MC_DATA/site.json или дефолт шаблона.
-[ -n \"$SITE_TITLE\" ] && export MC_SITE_TITLE=\"$SITE_TITLE\"
+if [ -n "$SITE_TITLE" ]; then
+  export MC_SITE_TITLE="$SITE_TITLE"
+else
+  # Заяка (особенно от планировщика) не задаёт site_title: берём заголовок
+  # из профиля storefront.title. Профиль синхронизируется из repo при каждом
+  # запуске, поэтому каталог (kids → «MegaCatalog Kids…») и новые каталоги,
+  # созданные через new-catalog.sh, всегда получают свой заголовок — не
+  # «залипают» на дефолт шаблона или $MC_DATA/site.json.
+  _TITLE_JSON=$( "$MC_ROOT/.venv/bin/python" - "$MC_ROOT" "$PROFILE" <<'PYEOF' || true
+import json, os, sys
+root, prof = sys.argv[1], sys.argv[2]
+try:
+    p = os.path.join(root, "profiles", prof + ".json")
+    d = json.load(open(p, encoding="utf-8-sig"))
+    title = (d.get("storefront") or {}).get("title")
+    if isinstance(title, dict):
+        out = {k: str(v).strip() for k, v in title.items() if str(v).strip()}
+        if out:
+            print(json.dumps(out, ensure_ascii=False))
+except Exception:
+    pass
+PYEOF
+  )
+  [ -n "$_TITLE_JSON" ] && export MC_SITE_TITLE="$_TITLE_JSON"
+fi
 
 # Выбор путей: если заявка задаёт catalog (отдельный каталог), пути каталога
 # принудительно изолируются от env (crontab/megacatalog.env могут переопределить
