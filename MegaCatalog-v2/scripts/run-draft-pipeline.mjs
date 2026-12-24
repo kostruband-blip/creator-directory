@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { sanitizeFaqList } from "./faq-sanitize.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -236,8 +237,21 @@ for (const entry of entries) {
     spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug], { stdio: "inherit" });
   }
   let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
+  let faqSanitized = null;
   if (fs.existsSync(edPath)) {
     const ed = JSON.parse(fs.readFileSync(edPath, "utf8"));
+    // Fix #5: санитизация editorial.faq сразу после чтения, до lint /
+    // indexability. Некорректные элементы (голые строки, пустые q/a,
+    // не-вопросы) фильтруются; editorial.json на диске НЕ перезаписывается.
+    // Если после очистки осталось < 2 корректных FAQ — карантин ниже.
+    const faqSanitized = sanitizeFaqList(ed.faq || []);
+    if (faqSanitized.removed.length > 0) {
+      console.log(
+        `   editorial_faq_sanitized: removed=${faqSanitized.removed.length}`,
+        faqSanitized.removed.map((r) => `${r.index}:${r.reason}`).join(", ")
+      );
+    }
+    ed.faq = faqSanitized.faq;
     const edText = [ed.lead || "", ...(ed.pros || []), ...(ed.tradeoffs || []), ed.verdict || "", ...(ed.faq || []).map((f) => `${f.q} ${f.a}`)].join(" ");
     const lowerEd = edText.toLowerCase();
     const hitSlop = SLOP_WORDS.filter((w) => lowerEd.includes(w));
@@ -289,6 +303,7 @@ for (const entry of entries) {
     semanticVerifierReason: semanticVerifierReason || null,
     editorial: polish.editorial,
     editorial_warnings: editorialWarnings,
+    editorial_faq_sanitized: faqSanitized ? faqSanitized.removed : [],
     rejectedClaims,
     cardVersion: composed.cardVersion,
   };
