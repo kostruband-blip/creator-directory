@@ -1,0 +1,99 @@
+{
+  "slug": "minecraft",
+  "itemName": "Minecraft",
+  "runId": "20261224-141944-061823",
+  "evaluatedAt": "2026-12-24T14:22:43Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 10,
+  "rejectedCount": 3,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": false,
+  "indexabilityIssues": [
+    "insufficient_faq_for_indexability"
+  ],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Это отличное пространство для детей и всей семьи, где можно строить целые миры из блоков и воплощать любые задумки. Здесь найдутся интересные занятия и для тех, кто любит спокойное творчество, и для любителей приключений.",
+    "pros": [
+      "Наборы скинов меняют внешность персонажа под настроение.",
+      "Дополнения и текстуры преображают привычные миры новыми предметами и мобами.",
+      "Подписка Marketplace Pass регулярно добавляет свежий контент."
+    ],
+    "tradeoffs": [
+      "Для игры с друзьями на личном сервере понадобится подписка Realms.",
+      "Праздничные скидки действуют строго в определенный период зимой."
+    ],
+    "verdict": "Игра прекрасно подойдет для семейных вечеров и совместного творчества. Если вам по душе динамичные походы по подземельям, обратите внимание на Minecraft Dungeons.",
+    "faq": [
+      {
+        "q": "Можно ли играть вместе с друзьями?",
+        "a": "Да, для этого можно оформить подписку Realms или запустить собственный сервер на Java или Bedrock."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (4) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-891367798e4d",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Официальный магазин предлагает официальную одежду Minecraft для взрослых.",
+      "reason": "В отрывке не указано, что одежда предназначена именно для взрослых."
+    },
+    {
+      "id": "clm-4768090e052b",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Магазин Minecraft Marketplace предлагает новые платные и бесплатные дополнения для изменения игры в версии Bedrock. Игроки могут исследовать Marketplace Pass, чтобы каждый месяц получать новый контент по фиксированной цене.",
+      "reason": "В отрывке нет упоминания Marketplace Pass и фиксированной цены."
+    },
+    {
+      "id": "clm-0cdf2f7e6cf9",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Плащ Снежного Голема можно получить, введя слово ALWAYSFROSTY в Minecraft Dungeons II до 31 декабря 2026 года.",
+      "reason": "В отрывке не указано название игры Minecraft Dungeons II применительно к коду."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-minecraft-1",
+    "itemId": "minecraft",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Minecraft: draft v1 (10 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-d8945f5cff07",
+      "clm-6a10a353e82e",
+      "clm-e2d71b4e9776",
+      "clm-6a6b55fab4df",
+      "clm-4cc62fd1379b",
+      "clm-b3c2c354b38c",
+      "clm-2fd733065803",
+      "clm-02475afd9db3",
+      "clm-836084cd723e",
+      "clm-e9201deb42f9"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-24T14:22:43Z"
+  }
+}

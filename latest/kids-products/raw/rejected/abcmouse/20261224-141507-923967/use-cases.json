@@ -1,0 +1,79 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родителю нужно занять трехлетнего ребенка чем-то полезным и безопасным, пока он занят своими делами, чтобы ребенок мог сам разбираться в приложении.",
+      "target_user": "родитель пяти детей, чей трехлетний ребенок пользуется приложением",
+      "workflow": [
+        "дать ребенку устройство с запущенным приложением",
+        "ребенок самостоятельно навигирует по приложению",
+        "ребенок занимается в приложении, пока родитель занят другими делами"
+      ],
+      "expected_output": "ребенок увлеченно и самостоятельно занимается, а родитель может уделить время другим делам",
+      "required_features": [
+        "самостоятельная навигация для ребенка"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.ageoflearning.com/",
+          "source_type": "independent",
+          "exact_quote": "My 3 year old loves it, and honestly, it’s been a game changer. She’s able to navigate the app completely on her own, which is a huge relief... I'm a busy mom of 5 and sometimes I just need something good to keep my girl busy while I am doing something else.",
+          "supports": "Подтверждает сценарий использования занятым родителем, когда ребенок 3 лет самостоятельно пользуется приложением."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_1_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родителю необходимо подготовить ребенка к детскому саду или школе, обеспечив его качественным образовательным контентом по чтению и математике.",
+      "target_user": "родитель ребенка дошкольного возраста",
+      "workflow": [
+        "ребенок проходит персонализированные образовательные маршруты по чтению и математике",
+        "ребенок изучает различные темы, включая науку, искусство, музыку и кодинг",
+        "ребенок выполняет различные интерактивные задания и зарабатывает билеты",
+        "ребенок тратит заработанные билеты на интерактивные активности в Пет-Тауне, аквариуме или лабиринте для хомяков"
+      ],
+      "expected_output": "ребенок получает комплексную подготовку к школе и развивает ключевые навыки в игровой форме",
+      "required_features": [
+        "Custom Learning Paths in Reading and Math",
+        "Tickets and Rewards System",
+        "Unlimited access to our complete library of over 13,000 activities"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.abcmouse.com/",
+          "source_type": "official",
+          "exact_quote": "Join the millions of families who trust ABCmouse to prepare their children for school—and beyond!",
+          "supports": "Подтверждает цель подготовки детей к школе с помощью платформы."
+        },
+        {
+          "source_url": "https://www.abcmouse.com/",
+          "source_type": "official",
+          "exact_quote": "ABCmouse rewards progress with tickets that kids use to expand their experiences in Pet Town, Aquarium, and Hamster Maze — supporting creative play, responsibility, and problem-solving skills along the way.",
+          "supports": "Описывает систему наград и билетов за прогресс в обучении."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Adventure Academy",
+      "note": "Образовательная платформа для детей школьного возраста",
+      "exact_quote": "Adventure Academy Learn More",
+      "source_url": "https://www.ageoflearning.com/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

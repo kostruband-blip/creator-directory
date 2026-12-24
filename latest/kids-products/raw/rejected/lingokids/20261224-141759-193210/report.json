@@ -1,0 +1,109 @@
+{
+  "candidate_id": "eab0ae4ce9ae3548b128",
+  "item_id": "lingokids",
+  "item_name": "Lingokids",
+  "fetched_at": "2026-12-24T14:17:59Z",
+  "fetch_results": [
+    {
+      "url": "https://lingokids.com",
+      "text_length": 3706,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/about",
+      "status": "failed",
+      "error": "Page too short (200 chars)"
+    },
+    {
+      "url": "https://lingokids.com/about-us",
+      "text_length": 1861,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/catalog",
+      "status": "failed",
+      "error": "Page too short (202 chars)"
+    },
+    {
+      "url": "https://lingokids.com/collections",
+      "status": "failed",
+      "error": "Page too short (206 chars)"
+    },
+    {
+      "url": "https://lingokids.com/categories",
+      "status": "failed",
+      "error": "Page too short (205 chars)"
+    },
+    {
+      "url": "https://lingokids.com/delivery",
+      "status": "failed",
+      "error": "Page too short (203 chars)"
+    },
+    {
+      "url": "https://lingokids.com/payment",
+      "text_length": 1323,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/return",
+      "status": "failed",
+      "error": "Page too short (201 chars)"
+    },
+    {
+      "url": "https://lingokids.com/promo",
+      "text_length": 1869,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/goods",
+      "text_length": 5196,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/faq",
+      "status": "failed",
+      "error": "Page too short (198 chars)"
+    },
+    {
+      "url": "https://lingokids.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 5206,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 1,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 4707,
+    "candidatesTokenCount": 111,
+    "totalTokenCount": 4818,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4707
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 19,
+  "claims_accepted_after_exact_quote_check": 17,
+  "claims_linked_to_evidence": 17,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 19,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 2
+  },
+  "evidence_count": 20,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261224-141759-193210"
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "epic",
+  "itemName": "Epic",
+  "runId": "20261224-141600-394989",
+  "evaluatedAt": "2026-12-24T14:22:43Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 17,
+  "rejectedCount": 2,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Epic — это удобное приложение для детей до 12 лет, которое помогает сделать чтение частью каждого дня. Здесь собраны тысячи книг и видео для развития навыков и уверенности у ребенка.",
+    "pros": [
+      "Внутри нет рекламы, поэтому детям пользоваться безопасно.",
+      "Книги и видео подбираются по возрасту и растут вместе с ребенком.",
+      "Есть полезные инструменты для учителей и родителей."
+    ],
+    "tradeoffs": [
+      "Платформа подходит только детям до 12 лет.",
+      "Нужно учитывать возрастные рамки библиотеки при выборе контента."
+    ],
+    "verdict": "Сервис отлично подойдет семьям и педагогам, которые ищут безопасное пространство для детского чтения. Если вашему ребенку больше 12 лет, стоит поискать другие варианты.",
+    "faq": [
+      {
+        "q": "Для какого возраста подходит Epic?",
+        "a": "Платформа создана специально для детей в возрасте 12 лет и младше."
+      },
+      {
+        "q": "Безопасно ли приложение для детей?",
+        "a": "Да, библиотека полностью безопасна и не содержит рекламы, а родители могут управлять чтением каждого ребенка."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (6) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-acd88eedf9ec",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Библиотека Epic содержит более 40 000 книг, аудиокниг и обучающих видеороликов.",
+      "reason": "missing_numbers_in_excerpt:000,40"
+    },
+    {
+      "id": "clm-5fd91af0a5ee",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Платформа Epic предоставляет бесплатный доступ к классам для всех педагогов. Это предложение позволяет зарегистрироваться в качестве преподавателя и получить доступ к материалам в школе.",
+      "reason": "Утверждение добавляет детали об условиях регистрации в школе, отсутствующие в исходном отрывке."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-epic-1",
+    "itemId": "epic",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Epic: draft v1 (17 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-10c5974a4493",
+      "clm-35475b82ccee",
+      "clm-2cb4b3b5ce5d",
+      "clm-f00302d15ca7",
+      "clm-4b9cf7cd1a4b",
+      "clm-05fdfe85684f",
+      "clm-3ac1c3af1e7b",
+      "clm-dea6ceefccbb",
+      "clm-92d589027798",
+      "clm-7ab5bd2400ac",
+      "clm-41fc4b2568b6",
+      "clm-92ec336f7c56",
+      "clm-a7b65fe7ba26",
+      "clm-6eadc72238a0",
+      "clm-5580432abd26",
+      "clm-7d614cdaad4e",
+      "clm-peer-epic-abcmouse"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-24T14:22:43Z"
+  }
+}

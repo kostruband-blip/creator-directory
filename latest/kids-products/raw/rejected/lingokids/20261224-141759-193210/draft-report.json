@@ -1,0 +1,104 @@
+{
+  "slug": "lingokids",
+  "itemName": "Lingokids",
+  "runId": "20261224-141759-193210",
+  "evaluatedAt": "2026-12-24T14:22:43Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 14,
+  "rejectedCount": 4,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": false,
+  "indexabilityIssues": [
+    "insufficient_faq_for_indexability"
+  ],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Lingokids — это приложение с играми и занятиями для детей от двух до восьми лет, на которое подписаны уже миллионы семей по всему миру. Платформа помогает малышам учиться и развлекаться на английском, испанском и португальском языках.",
+    "pros": [
+      "Уроки и задания отбирают настоящие образовательные эксперты",
+      "Кроме собственных героев вроде Cowy и Billy, есть знаменитые персонажи вроде Sonic, а по подписке открываются миры Disney, Pixar, Marvel и Star Wars",
+      "Можно попробовать сервис бесплатно в течение первой недели и отменить подписку, если что-то не понравится"
+    ],
+    "tradeoffs": [
+      "Оплачивать годовой план нужно сразу всей суммой в 89,99 долларов",
+      "Контент строго ограничен возрастом от двух до восьми лет, для школьников постарше приложение уже не подойдет"
+    ],
+    "verdict": "Сервис отлично подойдет родителям малышей, которые хотят совместить экранное время с пользой и языковой практикой. Но если вам не подходит разовое списание за весь год вперёд, стоит внимательно взвесить покупку.",
+    "faq": [
+      {
+        "q": "Сколько стоит подписка и как она списывается?",
+        "a": "Годовой план стоит 5,99 долларов в месяц, но оплата списывается сразу общей суммой в 89,99 долларов каждые 12 месяцев."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (5) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-a51c209961c7",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Месячный план стоит 13,49 долларов в месяц и оплачивается каждый месяц. Он также включает бесплатный 7-дневный пробный период с возможностью отмены в любое время.",
+      "reason": "Сумма 13,49 долларов отличается от перечеркнутой цены 14,99 в отрывке или добавляет несоответствия."
+    },
+    {
+      "id": "clm-4c0a147ff4ba",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Подписка на годовой план Lingokids включает бесплатный 7-дневный пробный период.",
+      "reason": "В выдержке не указано, что бесплатный период относится именно к годовому плану."
+    },
+    {
+      "id": "clm-b3f1a0f307e0",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Месячный план подписки на Lingokids предусматривает оплату каждый месяц с возможностью отмены в любое время.",
+      "reason": "В выдержке нет упоминания месячного плана подписки."
+    },
+    {
+      "id": "clm-de6db37b1e2e",
+      "category": "alternative",
+      "status": "insufficient",
+      "statement": "Приложение Lingokids рассматривается пользователями как альтернатива YouTube для детей в возрасте от 5 лет, помогающая переключить внимание с пассивного просмотра на обучение в игровой форме.",
+      "reason": "Частное мнение одного пользователя обобщено как универсальный факт без должной атрибуции."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-lingokids-1",
+    "itemId": "lingokids",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Lingokids: draft v1 (14 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-0dbda7f15ea1",
+      "clm-55051cfdc273",
+      "clm-c6eaf6663ab6",
+      "clm-31086abaa60b",
+      "clm-8566c68485b6",
+      "clm-4115885e4068",
+      "clm-142fe93b0d56",
+      "clm-d4fee728e3c6",
+      "clm-ee89991db3da",
+      "clm-c78edb065a2f",
+      "clm-0550906837af",
+      "clm-51cae2d80081",
+      "clm-3a8bf98e633f",
+      "clm-peer-lingokids-abcmouse"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-24T14:22:43Z"
+  }
+}

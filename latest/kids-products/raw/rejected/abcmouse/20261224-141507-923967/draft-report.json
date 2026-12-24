@@ -1,0 +1,98 @@
+{
+  "slug": "abcmouse",
+  "itemName": "ABCmouse",
+  "runId": "20261224-141507-923967",
+  "evaluatedAt": "2026-12-24T14:22:43Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 21,
+  "rejectedCount": 2,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": false,
+  "indexabilityIssues": [
+    "insufficient_faq_for_indexability"
+  ],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "ABCmouse — это онлайн-платформа для занятий с детьми от двух до восьми лет, которую уже попробовали миллионы семей. Здесь собраны задания по чтению, математике, наукам и творчеству, чтобы помочь ребенку подготовиться к школе.",
+    "pros": [
+      "Программа охватывает сразу много тем: от музыки и цветов до программирования и естественных наук.",
+      "Внутри есть интерактивные виртуальные миры вроде зоопарков и лабиринтов, где дети исследуют пространство.",
+      "За успехи в учебе начисляются билеты, которые можно тратить на питомцев и развлечения в игре."
+    ],
+    "tradeoffs": [
+      "Подписка стоит 14,99 долларов в месяц и продлевается автоматически, пока вы ее не отмените.",
+      "Отказ от передачи личных данных сторонним компаниям лишает вас возможности получать специальные скидки и предложения.",
+      "Если вы запретите передачу данных, а потом зайдете с другого устройства или браузера, процедуру отказа придется повторять заново."
+    ],
+    "verdict": "Сервис хорошо подойдет для самостоятельных домашних занятий с детьми дошкольного и младшего школьного возраста. Если вам важна строгая экономия или вы не любите ежемесячные автоматические списания, стоит внимательно следить за условиями подписки.",
+    "faq": [
+      {
+        "q": "Сколько детских профилей можно завести в одной учетной записи?",
+        "a": "В аккаунте разрешается создать до трех отдельных профилей для детей."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (12) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "rejectedClaims": [
+    {
+      "id": "clm-0fedc7383196",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Премиум-подписка предоставляет неограниченный доступ к полной библиотеке, насчитывающей более 13 000 материалов.",
+      "reason": "missing_numbers_in_excerpt:000,13"
+    },
+    {
+      "id": "clm-e77e6ff919c9",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Пользователи имеют право отказаться от раскрытия персональной информации третьим лицам в обмен на денежное или иное ценное вознаграждение в соответствии с Законом о защите прав потребителей штата Калифорния (CCPA). Однако в случае такого отказа пользователи не будут получать специальные скидки или предложения, которые могут представлять для них интерес.",
+      "reason": "Добавлена ссылка на закон штата Калифорния (CCPA) и условия, отсутствующие в тексте."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-abcmouse-1",
+    "itemId": "abcmouse",
+    "version": 1,
+    "locale": "ru",
+    "summary": "ABCmouse: draft v1 (21 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-83bd4cffa1e0",
+      "clm-eb875055070a",
+      "clm-cd7123fe74ef",
+      "clm-5c2818178aac",
+      "clm-1ff9082e1ee3",
+      "clm-7a42dceef7c7",
+      "clm-e36e350818ab",
+      "clm-662246a8bc3f",
+      "clm-7e33fcba761e",
+      "clm-31ed7bed7b24",
+      "clm-19c04fdc4819",
+      "clm-a4f1c1e27573",
+      "clm-c659499e1ad7",
+      "clm-c337ccca15b5",
+      "clm-ff72e2f0e13c",
+      "clm-64793417a20c",
+      "clm-2d5883e95ee5",
+      "clm-c86f301f5cc1",
+      "clm-c35da4c4c979",
+      "clm-a23395a682aa",
+      "clm-7acf24cb9e28"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-24T14:22:43Z"
+  }
+}

@@ -51,11 +51,30 @@ if __name__ == "__main__":
     slug = sys.argv[1]
     base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research" / slug / "gemini-runs"
     run_dir = sorted(base.iterdir())[-1]
+    # Прямо из dossier (stage4-dossier.json) — он создаётся до вызова этого
+    # скрипта pipeline'ом. draft-report.json записывается ПОСЛЕ генерации
+    # editorial, поэтому для новой карточки его может ещё не быть.
+    item_name, checked_date = None, ""
+    dossier_fp = run_dir / "stage4-dossier.json"
+    if dossier_fp.exists():
+        ds = json.loads(dossier_fp.read_text(encoding="utf-8"))
+        item_name = (ds.get("item") or {}).get("name")
     dr_fp = run_dir / "draft-report.json"
-    if not dr_fp.exists():
+    if not item_name and dr_fp.exists():
+        rep = json.loads(dr_fp.read_text(encoding="utf-8"))
+        item_name = rep.get("itemName")
+    # Дата проверки: evaluatedAt из draft-report, иначе дату из имени
+    # run-директории (timestamp в формате YYYYMMDD-HHMMSS-...).
+    if not checked_date and dr_fp.exists():
+        rep = json.loads(dr_fp.read_text(encoding="utf-8"))
+        checked_date = str(rep.get("evaluatedAt") or "")[:10]
+    if not checked_date:
+        m = re.search(r"(\d{8})", run_dir.name)
+        if m:
+            checked_date = f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:8]}"
+    if not item_name:
         raise SystemExit(0)
-    rep = json.loads(dr_fp.read_text(encoding="utf-8"))
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
     sem = json.loads((run_dir / "semantic-assessments.json").read_text(encoding="utf-8"))
     sup = [c for c in bundle["claims"] if sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
-    write_editorial(run_dir, sup, rep["itemName"], len(bundle["sources"]), rep["evaluatedAt"][:10])
+    write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date)

@@ -91,8 +91,8 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
   const alts = byCat("alternative");
 
   const lead = [
-    `${itemName} — позиция каталога, разобранная по ${sourcesCount} проверенным источникам и ${supportedClaims.length} подтверждённым фактам.`,
-    caps[0] ? `лючевая задача: ${caps[0].replace(/\.$/, "")}.` : "",
+    `${itemName} — разбираем по ${sourcesCount} проверенным источникам и ${supportedClaims.length} подтверждённым фактам.`,
+    caps[0] ? `Главная задача: ${caps[0].replace(/\.$/, "")}.` : "",
     prices[0] ? `Условия доступа: ${prices[0].replace(/\.$/, "")}.` : "",
   ]
     .filter(Boolean)
@@ -102,13 +102,13 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
   const tradeoffs = [...caveats.slice(0, 2), ...limits.slice(0, 2)];
   const verdict =
     tradeoffs.length > 0
-      ? `одойдёт тем, кому нужны подтверждённые возможности ${itemName}, если заранее учесть ограничения: ${tradeoffs[0].replace(/\.$/, "")}.`
-      : `одойдёт для задач, закрытых подтверждённым описанием ${itemName}; перед выбором стоит сверить актуальные условия на странице источника.`;
+      ? `Подойдёт тем, кто ищет ${itemName} и готов заранее учесть ограничения: ${tradeoffs[0].replace(/\.$/, "")}.`
+      : `Подойдёт для задач, которые закрываются подтверждённым описанием ${itemName}; перед выбором стоит сверить актуальные условия на странице источника.`;
 
   const faq = [];
-  if (prices[0]) faq.push({ q: `акие условия доступа и оплаты у ${itemName}?`, a: prices[0] });
-  if (limits[0] || caveats[0]) faq.push({ q: `акие ограничения и нюансы стоит учесть?`, a: limits[0] || caveats[0] });
-  if (alts[0]) faq.push({ q: `ем можно заменить ${itemName}?`, a: alts[0] });
+  if (prices[0]) faq.push({ q: `Какие условия доступа и оплаты у ${itemName}?`, a: prices[0] });
+  if (limits[0] || caveats[0]) faq.push({ q: `Какие ограничения и нюансы стоит учесть?`, a: limits[0] || caveats[0] });
+  if (alts[0]) faq.push({ q: `Чем можно заменить ${itemName}?`, a: alts[0] });
 
   const combinedText = [lead, ...pros, ...tradeoffs, verdict, ...faq.map((f) => `${f.q} ${f.a}`)].join(" ");
   const lower = combinedText.toLowerCase();
@@ -132,7 +132,7 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
       tradeoffs,
       verdict,
       faq,
-      disclosure: `роверено по первоисточникам (${sourcesCount}) на ${today}; допущены только подтверждённые цитатами факты.`,
+      disclosure: `Проверено по первоисточникам (${sourcesCount}) на ${today}; допущены только подтверждённые цитатами факты.`,
     },
     indexabilityPassed: issues.length === 0,
     indexabilityIssues: issues,
