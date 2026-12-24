@@ -36,6 +36,10 @@ PY="$MC_PYTHON"
 mkdir -p "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 TOPIC="${1:-AI video editing, subtitles, dubbing and shorts generators}"
 COUNT="${2:-5}"
+# Дополнительные флаги конвейера (например, --refresh-editorial — пересоздавать
+# editorial.json для уже кэшированных карточек). Пробрасываются в
+# run-draft-pipeline.mjs.
+EXTRA_FLAGS="${3:-}"
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" clean
 MC_TOPIC="$TOPIC" MC_COUNT="$COUNT" "$PY" -u "$MC_ROOT/scripts/enqueue_batch.py"
 NEW_SLUGS=$("$PY" -c 'import json, os, pathlib; d=json.loads((pathlib.Path(os.environ["MC_DATA"])/"discovery"/"queue.json").read_text(encoding="utf-8")); xs=d if isinstance(d,list) else (d.get("items") or d.get("queue") or d.get("candidates") or []); print(" ".join(str(x.get("slug","")).strip() for x in xs if x.get("status")=="queued" and x.get("slug")))')
@@ -45,7 +49,7 @@ done
 if [ -n "${NEW_SLUGS:-}" ]; then
   nice -n 15 "$PY" -u -m research.use_case_agent $NEW_SLUGS || true
 fi
-node "$MC_ROOT/scripts/run-draft-pipeline.mjs"
+node "$MC_ROOT/scripts/run-draft-pipeline.mjs" ${EXTRA_FLAGS:-}
 node "$MC_ROOT/scripts/export-approved-dataset.mjs"
 # Предложения новых вкладок витрины: запуск только при >= 8 новых одобренных
 # карточек (черновик, без переименования существующих вкладок).

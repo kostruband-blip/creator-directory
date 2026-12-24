@@ -35,7 +35,7 @@ _REQ_FINAL="$REQ_MC"
 
 # Разделение по '|' — темы содержат пробелы, поэтому read по пробелам склеивал
 # TOPIC/PROFILE. Поля topic/profile/catalog/site_title не содержат '|'.
-IFS='|' read -r REQ_ID COUNT TOPIC PROFILE CATALOG REDEPLOY SITE_TITLE < <("$MC_ROOT/.venv/bin/python" -c "
+IFS='|' read -r REQ_ID COUNT TOPIC PROFILE CATALOG REDEPLOY SITE_TITLE EXTRA_FLAGS < <("$MC_ROOT/.venv/bin/python" -c "
 import json, sys
 d = json.loads(open(sys.argv[1], encoding=\"utf-8\").read())
 rid = str(d.get(\"id\") or \"\").strip()
@@ -47,10 +47,15 @@ cat = str(d.get(\"catalog\") or \"\").strip()
 # auto-approved-dataset.json + деплой на Vercel (redeploy-site.sh), без
 # полноценного прогона конвейера (no Gemini, no regeneration карточек).
 rd = str(d.get(\"redeploy\") or \"\").strip().lower() in (\"1\", \"true\", \"yes\", \"on\")
+# \"refresh_editorial\": true => пересоздавать editorial.json для уже
+# кэшированных карточек по новым промптам (без полной перегенерации
+# фактов). Пробрасывается как --refresh-editorial в run-batch.sh.
+re = str(d.get(\"refresh_editorial\") or \"\").strip().lower() in (\"1\", \"true\", \"yes\", \"on\")
+flags = \"--refresh-editorial\" if re else \"\"
 st_raw = d.get(\"site_title\")
 st = (json.dumps(st_raw, ensure_ascii=False) if isinstance(st_raw, (dict, list))
       else str(st_raw or \"\").strip())
-print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}\")
+print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}|{flags}\")
 " "$_REQ_FINAL")
 
 # site_title из заявки → MC_SITE_TITLE (высший приоритет заголовка). Так
@@ -114,7 +119,7 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
     # пересоздаются, заголовок/тема/шрифты пересбираются из текущего датасета.
     nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/redeploy-site.sh\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
   else
-    nice -n 15 ionice -c 3 env MC_PROFILE=\"$PROFILE\" MC_CATALOG=\"$MC_CATALOG\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
+    nice -n 15 ionice -c 3 env MC_PROFILE=\"$PROFILE\" MC_CATALOG=\"$MC_CATALOG\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
   fi
   sudo -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\"
 "
