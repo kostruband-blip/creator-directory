@@ -1,0 +1,88 @@
+{
+  "evidence_status": "supported",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Предотвращение кибербуллинга и контроль нежелательных взаимодействий в сообщениях и социальных сетях",
+      "target_user": "Родитель",
+      "workflow": [
+        "Отслеживать сообщения ребенка в социальных сетях",
+        "Получать мгновенные уведомления о подозрительных сообщениях",
+        "Блокировать определенные контакты"
+      ],
+      "expected_output": "Родители получают мгновенные уведомления о подозрительных взаимодействиях и могут вовремя заблокировать агрессоров.",
+      "required_features": [
+        "Social monitoring",
+        "Track calls & messages"
+      ],
+      "limitations": [
+        "Panic Button is only available for Android",
+        "Calls and messages for iOS requires a Windows or Mac computer"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Use Qustodio to monitor messages, social media posts, and phone contacts to catch and block bullies immediately.",
+          "supports": "Мониторинг сообщений и контактов для пресечения буллинга"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Управление экранным временем и предотвращение проблем со сном из-за синего света экранов",
+      "target_user": "Родитель",
+      "workflow": [
+        "Установить периоды без экранов перед сном"
+      ],
+      "expected_output": "Ребенок избегает использования устройств перед сном и не страдает от нарушения сна из-за синего света.",
+      "required_features": [
+        "Set custom routines",
+        "Set time limits"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Use Qustodio to set screen-free periods before bed so your child can avoid sleep-disrupting blue light.",
+          "supports": "Установка периодов без экранов перед сном"
+        }
+      ],
+      "evidence_status": "supported",
+      "missing_evidence": []
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Ограничение доступа к взрослому контенту и отслеживание просмотров на YouTube",
+      "target_user": "Родитель",
+      "workflow": [
+        "Блокировать сайты для взрослых",
+        "Мониторить просмотры на YouTube"
+      ],
+      "expected_output": "Предотвращение просмотра ребенком нежелательного или расстраивающего контента.",
+      "required_features": [
+        "Filter content & apps"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Use Qustodio to block adult websites and monitor your child’s YouTube views to prevent them from viewing upsetting content.",
+          "supports": "Блокировка сайтов для взрослых и мониторинг YouTube"
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": []
+}

@@ -1,0 +1,117 @@
+{
+  "candidate_id": "8aee2a52cd970735fb5e",
+  "item_id": "prodigy-math",
+  "item_name": "Prodigy Math",
+  "fetched_at": "2026-12-24T12:15:26Z",
+  "fetch_results": [
+    {
+      "url": "https://www.prodigygame.com/main-en",
+      "text_length": 7296,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.prodigygame.com/about",
+      "text_length": 12613,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.prodigygame.com/about-us",
+      "text_length": 11989,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.prodigygame.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 12625,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/collections",
+      "status": "duplicate_text",
+      "text_length": 12648,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/categories",
+      "status": "duplicate_text",
+      "text_length": 12643,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 12632,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/payment",
+      "text_length": 12241,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.prodigygame.com/return",
+      "status": "duplicate_text",
+      "text_length": 12620,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/promo",
+      "status": "duplicate_text",
+      "text_length": 12614,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/goods",
+      "status": "duplicate_text",
+      "text_length": 12614,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/faq",
+      "status": "duplicate_text",
+      "text_length": 12601,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.prodigygame.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 12625,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 16556,
+    "candidatesTokenCount": 3361,
+    "totalTokenCount": 19917,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16556
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 29,
+  "claims_accepted_after_exact_quote_check": 22,
+  "claims_linked_to_evidence": 22,
+  "claims_unlinked_from_evidence": 1,
+  "quote_match_exact": 27,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 5
+  },
+  "evidence_count": 26,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261224-121526-506001"
+}

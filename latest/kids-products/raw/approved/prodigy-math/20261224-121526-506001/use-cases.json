@@ -1,0 +1,67 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Помочь учащимся освоить стандарты по математике с помощью увлекательного игрового процесса",
+      "target_user": "Учителя",
+      "workflow": [
+        "Создать бесплатную учетную запись учителя",
+        "Настроить и согласовать математический контент в игре с планами уроков",
+        "Отслеживать развитие учеников, чтобы решить, на что лучше потратить время"
+      ],
+      "expected_output": "Учащиеся осваивают стандарты по математике в увлекательном игровом процессе, а преподаватели могут отслеживать их успехи без скрытых затрат",
+      "required_features": [
+        "инструменты для учителя",
+        "настройка и согласование математического контента",
+        "отслеживание развития учеников"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.prodigygame.com/main-en",
+          "source_type": "official",
+          "exact_quote": "Help students master math standards with a fun and engaging gameplay experience Adjust and align Prodigy's in-game math content with your lesson plans Track student development to decide where to best spend your time No trial period, no hidden costs for educators.",
+          "supports": "Описывает сценарий использования инструмента учителями для помощи ученикам в освоении стандартов через игровой процесс, настройку контента под план уроков и отслеживание прогресса."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Мотивация детей к обучению математике и улучшение их навыков и уверенности в безопасной и надежной среде",
+      "target_user": "Родители",
+      "workflow": [
+        "Использовать родительский аккаунт Prodigy",
+        "Мотивировать обучение, отслеживать прогресс ребенка и вдохновлять его на практику новых навыков",
+        "Получать информацию об успехах ребенка в классе"
+      ],
+      "expected_output": "Улучшение математических навыков и уверенности ребенка в безопасной среде с возможностью отслеживать прогресс",
+      "required_features": [
+        "родительский аккаунт",
+        "отслеживание прогресса",
+        "дополнительные функции членства (опционально)"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.prodigygame.com/main-en",
+          "source_type": "official",
+          "exact_quote": "Help your child improve their math skills and confidence in a fun, safe and secure environment Motivate learning, track their progress and inspire them to practice new skills Get insights into their classroom progress with a Prodigy parent account",
+          "supports": "Описывает использование платформы родителями для мотивации детей, отслеживания прогресса и получения отчетов об успеваемости."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
