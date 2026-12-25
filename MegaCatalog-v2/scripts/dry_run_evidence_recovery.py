@@ -100,15 +100,35 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
         cls = classify_claim(statement, excerpt)
         result["claims_total"] += 1
         rec = assessments.get(c.get("id")) or {}
-        verdict = rec.get("verdict")
+        # Re-run the deterministic verifier guard against the stored model output.
+        # This is an offline replay of the hard-check stage, NOT a fresh model run.
+        from research.semantic_verifier import _assess_one
+        replay = _assess_one(c, rec, ev_map) if rec else {
+            "verdict": "pending", "reason": "stored_assessment_missing"
+        }
+        verdict = replay["verdict"]
         result["assessments_verdicts"][str(c.get("id"))] = verdict
+        result.setdefault("replayed_assessments", 0)
+        result.setdefault("missing_assessments", 0)
+        result.setdefault("replay_downgraded", [])
+        if rec:
+            result["replayed_assessments"] += 1
+            if rec.get("verdict") == "entailed" and verdict != "entailed":
+                result["replay_downgraded"].append({
+                    "id": c.get("id"),
+                    "stored_verdict": rec.get("verdict"),
+                    "replayed_verdict": verdict,
+                    "reason": replay.get("reason", ""),
+                })
+        else:
+            result["missing_assessments"] += 1
 
-        # Full-pipeline hardening: anchor/context разделены.
+        # Anchor and context are counted separately; context never enters _assess_one.
         has_context = any(ev_full_map.get(i, {}).get("context_excerpt") for i in c.get("evidenceIds") or [])
         if has_context:
             result["anchor_context_present"] += 1
 
-        # Full-pipeline hardening: категория маппится через Fix #3.
+        # Category mapping is inspected for audit only; it does not alter evidence.
         from research.gemini_pipeline import _category_audit_record
         cat_rec = _category_audit_record(c.get("category"))
         if cat_rec["mapping_applied"]:
@@ -179,7 +199,7 @@ def main() -> int:
         report.append(r)
 
     print("=" * 72)
-    print("Evidence Recovery dry-run — OLD (six-cards-03) vs NEW (Fix #1/#6)")
+    print("Evidence Recovery offline replay — OLD numeric check vs current deterministic verifier")
     print("=" * 72)
     total_recovered = 0
     total_new_error = 0
@@ -190,13 +210,18 @@ def main() -> int:
               f"new_error={len(r['new_error'])} unchanged={r['unchanged']} "
               f"ambiguous_downgraded={len(r['ambiguous_downgraded'])} "
               f"category_mappings={len(r['category_mappings'])} "
-              f"anchor_context={r['anchor_context_present']}")
+              f"anchor_context={r['anchor_context_present']} "
+              f"replayed={r.get('replayed_assessments', 0)} "
+              f"missing_assessments={r.get('missing_assessments', 0)} "
+              f"replay_downgraded={len(r.get('replay_downgraded', []))}")
         for item in r["recovered"][:8]:
             print(f"  RECOVERED  [{item['category']}] {item['statement']}  (old_verdict={item['old_verdict']})")
         for item in r["still_missing"][:5]:
             print(f"  STILL-MISS {item['statement']}")
         for item in r["new_error"][:5]:
             print(f"  NEW-ERROR  {item['statement']}")
+        for item in r.get("replay_downgraded", [])[:10]:
+            print(f"  REPLAY-DOWNGRADE stored={item['stored_verdict']} -> {item['replayed_verdict']} {item['reason']}")
         for item in r["ambiguous_downgraded"][:5]:
             print(f"  AMBIGUOUS  {item['statement']}  -> {item['ambiguous']}")
         for m in r["category_mappings"][:5]:
@@ -212,6 +237,9 @@ def main() -> int:
     print("\n" + "=" * 72)
     print(f"TOTAL recovered={total_recovered} new_error={total_new_error}")
     print("=" * 72)
+    for r in report:
+        r["replay_mode"] = "offline_deterministic_guard_replay"
+        r["model_reexecuted"] = False
     out_path = ROOT / "docs" / "evidence-recovery-dryrun.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
