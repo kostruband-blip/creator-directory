@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родителю нужно организовать безопасное чтение для ребенка и помочь ему полюбить книги без лишних забот.\",\n      \"target_user\": \"Родитель ребенка 12 лет и младше\",\n      \"workflow\": [\n        \"Заходит на платформу Epic и выбирает раздел для семей.\",\n        \"Использует родительский контроль, чтобы направлять процесс чтения.\",\n        \"Предоставляет ребенку доступ к безопасной детской библиотеке с тысячами книг.\"\n      ],\n      \"expected_output\": \"Ребенок получает доступ к безопасной цифровой библиотеке, а родитель — инструменты контроля и помощи в развитии навыков чтения.\",\n      \"required_features\": [\n        \"parent controls\",\n        \"kid-safe library\"\n      ],\n      \"limitations\": [],\n      missing_evidence: [\n        \"Детальные пошаговые инструкции интерфейса настройки родительского контроля отсутствуют в источниках.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.getepic.com/about\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Epic helps families make reading a joyful part of everyday life, with a kid-safe library and parent controls that help guide each child’s reading experience.\",\n          \"supports\": \"Подтверждает наличие библиотеки с детской безопасностью и родительского контроля для помощи семье.\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Учителю требуется готовая библиотека для класса, чтобы поддерживать уровень каждого ученика и вдохновлять его на чтение.\",\n      \"target_user\": \"Учитель / преподаватель\",\n      \"workflow\": [\n        \"Регистрируется на платформе как преподаватель для получения бесплатного доступа к классу.\",\n        \"Использует готовые инструменты для назначения книг и отслеживания прогресса учеников.\"\n      ],\n      \"expected_output\": \"Учитель получает готовые инструменты для выдачи заданий по чтению и отслеживания успехов учеников в классе и за его пределами.\",\n      \"required_features\": [\n        \"assigning books\",\n        \"tracking progress\",\n        \"ready-to-go library\"\n      ],\n      \"limitations\": [],\n      missing_evidence: [\n        \"В тексте страниц нет точных шагов интерфейса создания класса преподавателем.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.getepic.com/about\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Epic gives teachers a ready-to-go library of high-quality books that spark learning, encourage independent reading and make it easy to support every student.\",\n          \"supports\": \"Подтверждает наличие готовой библиотеки для учителей для поддержки каждого ученика.\"\n        },\n        {\n          \"source_url\": \"https://www.getepic.com/promo\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Free classroom access for all educators! Sign Up as an Educator\",\n          \"supports\": \"Подтверждает бесплатный доступ к классным комнатам для всех преподавателей.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Другие цифровые читалки для детей\",\n      \"note\": \"На рынке могут быть другие приложения, но Epic выделяется огромной библиотекой из более чем 40 000 книг и видео от 250+ издателей.\",\n      \"exact_quote\": \"With a growing library of 40,000+ high-quality books, audiobooks and learning videos from more than 250 publishers, Epic keeps kids reading, exploring and coming back for more.\",\n      \"source_url\": \"https://www.getepic.com/about\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3v2exJHUef2kAnkEVRAX2pTDUIipTPNJCIEMG1EqzyxFqOavh63YBzam+e3X6/9CU+eAE//UDVZ/VsqXbAspjjxr04zxnA5Sn0e1TCvqRVXoercV3bYjRYJ7H7+utRP884hY4lQs72D+OLJOLVWPq0zKRf0FkKBZFIf8VG7Bi1lyn4KTU4rKbGDSTEFtE2FD1m3XcSRzTd5LeYlBJg="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 8358,
+    "candidatesTokenCount": 914,
+    "totalTokenCount": 9272,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8358
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "ONMua4ntEZ_qkdUPqMWv-Qo"
+}

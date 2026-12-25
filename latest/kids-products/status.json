@@ -1,47 +1,45 @@
 {
-  "request_id": "2026-12-25-kids-6-full",
-  "updated_at": "2026-12-25T09:41:34Z",
+  "request_id": "2026-12-25-kids-6-check-02",
+  "updated_at": "2026-12-25T20:40:03Z",
   "catalog": "kids-products",
-  "profile": "saas",
-  "approved_count": 28,
+  "profile": "kids-products",
+  "vercel_deploy_status": "deployed",
+  "deployment_id": "5WpTZ1yo1rvqAcMuCKTNqy5dvSEj",
+  "deployment_url": "https://megacatalog-kids-products-rd52mgp1e-kostruband-blip.vercel.app",
+  "production_verified": true,
+  "deployment_error": null,
+  "approved_count": 16,
   "approved_slugs": [
-    "1of10",
-    "capcut",
-    "captions",
-    "content-repurposer",
-    "descript",
-    "elevenlabs",
-    "gling",
-    "heygen",
-    "ideogram",
-    "kapwing",
-    "klap",
-    "koshorts-ai-studio",
-    "maestra",
-    "munch",
-    "nicheradar-ai",
-    "opus-clip",
-    "photoroom",
-    "pikzels",
-    "premiere-pro",
-    "rev",
-    "shotcut",
-    "spikes-studio",
-    "submagic",
-    "thumbnail-title-lab",
-    "veed-io",
-    "viewstats",
-    "vizard",
-    "zebracat"
+    "audible-kids",
+    "bark",
+    "detmir",
+    "epic",
+    "google-family-link",
+    "green-kid-crafts",
+    "homer",
+    "hooked-on-phonics",
+    "kahoot",
+    "lingokids",
+    "mobicip",
+    "outschool",
+    "prodigy-math",
+    "raddish-kids",
+    "toca-boca",
+    "vozrast"
   ],
   "last_rejected": [
     {
-      "slug": "epic",
+      "slug": "bedrock-learning",
+      "stage": "collect",
+      "error": "Invalid \\uXXXX escape: line 1 column 248 (char 247)",
+      "reasons": []
+    },
+    {
+      "slug": "catalyst",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
-        "Required sections lacking supported Claim coverage: limit, pricing",
-        "Required section lacks current supported coverage: limit",
+        "Required sections lacking supported Claim coverage: pricing",
         "Required section lacks current supported coverage: pricing",
         "Latest seo_review decision is REVISE"
       ]
@@ -51,9 +49,11 @@
       "stage": "quality_gate",
       "error": null,
       "reasons": [
-        "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
-        "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
-        "insufficient_faq_for_indexability"
+        "Required sections lacking supported Claim coverage: capability, limit, pricing",
+        "Required section lacks current supported coverage: capability",
+        "Required section lacks current supported coverage: limit",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
       ]
     },
     {
@@ -61,18 +61,8 @@
       "stage": "quality_gate",
       "error": null,
       "reasons": [
-        "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
-        "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
-        "insufficient_faq_for_indexability"
-      ]
-    },
-    {
-      "slug": "outschool",
-      "stage": "quality_gate",
-      "error": null,
-      "reasons": [
-        "Required sections lacking supported Claim coverage: pricing",
-        "Required section lacks current supported coverage: pricing",
+        "Required sections lacking supported Claim coverage: capability",
+        "Required section lacks current supported coverage: capability",
         "Latest seo_review decision is REVISE"
       ]
     }

@@ -101,6 +101,25 @@ else
 fi
 export MC_DATA MC_EXPORTS_DIR
 
+# A.3: Вычисляем VERCEL_PROJECT и SITE_ORIGIN для конкретного каталога, чтобы
+# второй каталог никогда не наследовал домен основного megacatalog-ai.vercel.app.
+# Приоритет: явная env -> https://<VERCEL_PROJECT>.vercel.app -> дефолт основного.
+if [ -n "${VERCEL_PROJECT:-}" ]; then
+  :
+elif [ -n "${MC_CATALOG:-}" ]; then
+  export VERCEL_PROJECT="megacatalog-$MC_CATALOG"
+else
+  export VERCEL_PROJECT="megacatalog-ai"
+fi
+if [ -n "${SITE_ORIGIN:-}" ]; then
+  :
+elif [ -n "${VERCEL_PROJECT:-}" ]; then
+  export SITE_ORIGIN="https://${VERCEL_PROJECT}.vercel.app"
+else
+  export SITE_ORIGIN="https://megacatalog-ai.vercel.app"
+fi
+export SITE_ORIGIN
+
 # Создаём полную структуру каталога до flock — lock-файл лежит в $MC_DATA,
 # а run-draft-pipeline.mjs читает $MC_DATA/research (ENOENT при первом запуске
 # нового каталога). Все рабочие подпапки создаются заранее.
@@ -113,14 +132,26 @@ PREV=$(cat "$DONE" 2>/dev/null || true)
 
 flock -n "$MC_DATA/megacatalog.lock" bash -c "
   echo \"$REQ_ID\" > \"$DONE\"
+  # A.2: перехватываем реальный код завершения пакета (set +e), пускаем
+  # отчёт, и только затем выходим с исходным BATCH_RC. Никакого безусловного
+  # || true — код сбоя пакета не теряется.
+  set +e
   if [ \"$REDEPLOY\" = \"1\" ]; then
     # Режим redeploy: пересоборка site-live из существующего датасета + деплой
     # на Vercel (redeploy-site.sh). Без прогона конвейера: карточки не
     # пересоздаются, заголовок/тема/шрифты пересбираются из текущего датасета.
-    nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/redeploy-site.sh\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
+    nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/redeploy-site.sh\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\"
   else
-    nice -n 15 ionice -c 3 env MC_PROFILE=\"$PROFILE\" MC_CATALOG=\"$MC_CATALOG\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
+    nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\"
   fi
-  sudo -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/chmod -R a+rX "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_DATA/raw-http" 2>/dev/null || true
-  publish-run-report.py\" \"$REQ_ID\"
+  BATCH_RC=\${PIPESTATUS[0]}
+  set -e
+  # A.1: три независимые команды — chmod, chown, publish-run-report.py.
+  # Сбой одной из них не затирает BATCH_RC (отчёт всё равно публикуется).
+  chmod -R a+rX \"$MC_DATA/research\" \"$MC_DATA/rejected-runs\" \"$MC_DATA/raw-http\" 2>/dev/null || true
+  chown -R ubuntu:ubuntu \"$MC_DATA\" 2>/dev/null || true
+  # A.3 + изоляция: передаем все переменные каталога, чтобы publish-run-report.py
+  # не откатывался к дефолтам основного каталога (profile=saas, exports основного).
+  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\" || true
+  exit \"\$BATCH_RC\"
 "

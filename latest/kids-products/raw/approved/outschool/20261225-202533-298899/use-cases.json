@@ -1,0 +1,77 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет найти интерактивные онлайн-занятия или репетиторов для ребенка по конкретным предметам или интересам.",
+      "target_user": "Родитель ребенка в возрасте от 3 до 18 лет",
+      "workflow": [
+        "Зайти на главную страницу сайта Outschool",
+        "Использовать поиск или выбрать нужную категорию занятий, такую как академическая программа, репетиторство или кружки",
+        "Просмотреть доступные варианты занятий и выбрать подходящие"
+      ],
+      "expected_output": "Найденные живые онлайн-занятия или репетиторы под конкретные интересы или потребности ребенка",
+      "required_features": [
+        "Search",
+        "Categories"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.outschool.com/",
+          "source_type": "official",
+          "exact_quote": "Browse Search for classes: * Spanish * Writing * Math * Reading * Coding * ADHD",
+          "supports": "Поиск по классам на главной странице"
+        },
+        {
+          "source_url": "https://www.outschool.com/",
+          "source_type": "official",
+          "exact_quote": "Pick the kind of learning you need — we’ll open the exact aisle of Outschool classes that fits. ### Academic Curriculum Core subjects, year-long, semester-long or by topic ### Tutoring One-on-one help, weekly or as needed ### Electives and Enrichment For all of your kids interests ### Social clubs Weekly meetups built around shared interests",
+          "supports": "Выбор направления обучения: академическая программа, репетиторство, элективные курсы или клубы"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель хочет оплатить занятия на платформе с помощью государственных средств или образовательных программ (например, South Carolina ESTF).",
+      "target_user": "Родитель, использующий государственную финансовую помощь на образование",
+      "workflow": [
+        "Перейти на страницу платформы Outschool",
+        "Найти информацию о поддержке государственных фондов и программ, таких как South Carolina ESTF",
+        "Использовать средства фонда для оплаты выбранных классов"
+      ],
+      "expected_output": "Успешная оплата занятий с использованием государственных образовательных средств",
+      "required_features": [
+        "ESA/ESTF integration"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_1_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.outschool.com/",
+          "source_type": "official",
+          "exact_quote": "Outschool is an approved vendor for South Carolina ESTF and many other state programs. Explore 140,000+ classes and pay with your state funds.",
+          "supports": "Использование средств региональных и государственных программ для оплаты"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Традиционные очные школы и кружки",
+      "note": "В отличие от интерактивных онлайн-занятий в малых группах на Outschool, традиционные кружки требуют поездок и не всегда предлагают такой же широкий выбор узкоспециализированных тем.",
+      "exact_quote": "Unlike traditional classes, Outschool classes give kids the unique opportunity to explore their interests in-depth via interactive, live video by experienced, independent educators.",
+      "source_url": "https://www.outschool.com/about"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

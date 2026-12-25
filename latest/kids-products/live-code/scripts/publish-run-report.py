@@ -5,8 +5,17 @@ req_id = sys.argv[1] if len(sys.argv) > 1 else "manual"
 # Multi-catalog: пути из env с дефолтами, защищающими текущий каталог.
 MC_ROOT = pathlib.Path(os.environ.get("MC_ROOT", "/opt/megacatalog"))
 MC_DATA = pathlib.Path(os.environ.get("MC_DATA", "/var/lib/megacatalog"))
-MC_EXPORTS_DIR = pathlib.Path(os.environ.get("MC_EXPORTS_DIR", str(MC_ROOT / "data" / "exports")))
 MC_CATALOG = (os.environ.get("MC_CATALOG", "").strip() or "").strip()
+
+# C.1: изоляция по MC_CATALOG. Если MC_CATALOG задан и MC_EXPORTS_DIR не
+# передан явно — дефолтим /var/lib/megacatalog-<MC_CATALOG>/exports (как в
+# run-batch.sh). Иначе publish-run-report.py читает датасет основного каталога
+# (MC_ROOT/data/exports) и смешивает прогоны — это и была причина смешения в
+# c33fc89 (MC_CATALOG=kids-products → status.json с approved=28 saas-инструментов).
+if MC_CATALOG and "MC_EXPORTS_DIR" not in os.environ:
+    MC_EXPORTS_DIR = pathlib.Path(f"/var/lib/megacatalog-{MC_CATALOG}/exports")
+else:
+    MC_EXPORTS_DIR = pathlib.Path(os.environ.get("MC_EXPORTS_DIR", str(MC_ROOT / "data" / "exports")))
 
 out_root = pathlib.Path("/tmp/mc-status-export")
 if out_root.exists():
@@ -84,11 +93,32 @@ sugg_p = MC_DATA / "tab-suggestions" / "tab-suggestions.json"
 if sugg_p.exists() and sugg_p.stat().st_size <= MAX_BYTES:
     shutil.copy2(sugg_p, run_dir / "tab-suggestions.json")
 
+# C.2: профиль — для непустого MC_CATALOG не подставляем дефолт "saas",
+# а используем MC_CATALOG (или явный MC_PROFILE). Иначе kids-прогон откатывался
+# к profile=saas и смешивался с основным каталогом.
+MC_PROFILE_VAL = os.environ.get("MC_PROFILE", "").strip()
+if not MC_PROFILE_VAL:
+    MC_PROFILE_VAL = MC_CATALOG or "saas"
+
+# C.3: перенос 5 полей из .last-deploy-status.json в status.json
+_deploy_status = {}
+_ds_status_p = MC_DATA / ".last-deploy-status.json"
+if _ds_status_p.exists():
+    try:
+        _deploy_status = json.loads(_ds_status_p.read_text(encoding="utf-8"))
+    except Exception:
+        _deploy_status = {}
+
 status = {
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "catalog": MC_CATALOG or "main",
-    "profile": os.environ.get("MC_PROFILE", "saas"),
+    "profile": MC_PROFILE_VAL,
+    "vercel_deploy_status": _deploy_status.get("vercel_deploy_status"),
+    "deployment_id": _deploy_status.get("deployment_id"),
+    "deployment_url": _deploy_status.get("deployment_url"),
+    "production_verified": _deploy_status.get("production_verified"),
+    "deployment_error": _deploy_status.get("deployment_error"),
     "approved_count": len(approved_slugs),
     "approved_slugs": approved_slugs,
     "last_rejected": rejected_report,

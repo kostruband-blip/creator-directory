@@ -1,11 +1,16 @@
 [
   {
-    "slug": "epic",
+    "slug": "bedrock-learning",
+    "stage": "collect",
+    "error": "Invalid \\uXXXX escape: line 1 column 248 (char 247)",
+    "reasons": []
+  },
+  {
+    "slug": "catalyst",
     "stage": "quality_gate",
     "error": null,
     "reasons": [
-      "Required sections lacking supported Claim coverage: limit, pricing",
-      "Required section lacks current supported coverage: limit",
+      "Required sections lacking supported Claim coverage: pricing",
       "Required section lacks current supported coverage: pricing",
       "Latest seo_review decision is REVISE"
     ]
@@ -15,9 +20,11 @@
     "stage": "quality_gate",
     "error": null,
     "reasons": [
-      "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
-      "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
-      "insufficient_faq_for_indexability"
+      "Required sections lacking supported Claim coverage: capability, limit, pricing",
+      "Required section lacks current supported coverage: capability",
+      "Required section lacks current supported coverage: limit",
+      "Required section lacks current supported coverage: pricing",
+      "Latest seo_review decision is REVISE"
     ]
   },
   {
@@ -25,18 +32,8 @@
     "stage": "quality_gate",
     "error": null,
     "reasons": [
-      "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
-      "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
-      "insufficient_faq_for_indexability"
-    ]
-  },
-  {
-    "slug": "outschool",
-    "stage": "quality_gate",
-    "error": null,
-    "reasons": [
-      "Required sections lacking supported Claim coverage: pricing",
-      "Required section lacks current supported coverage: pricing",
+      "Required sections lacking supported Claim coverage: capability",
+      "Required section lacks current supported coverage: capability",
       "Latest seo_review decision is REVISE"
     ]
   }

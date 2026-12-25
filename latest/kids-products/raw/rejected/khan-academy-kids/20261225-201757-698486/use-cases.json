@@ -1,0 +1,84 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители иучителя ищут бесплатную, безопасную и увлекательную образовательную платформу без рекламы и подписок для детей от 2 до 8 лет, которая помогала бы развивать базовые навыки чтения и счета.",
+      "target_user": "Родители детей раннего возраста иучителя начальных классов",
+      "workflow": [
+        "Установите приложение Khan Academy Kids на мобильное устройство или планшет.",
+        "Используйте приложение бесплатно и без оформления подписок или просмотра рекламы.",
+        "Позвольте ребенку исследовать интерактивные обучающие игры, книги и видеоролики под руководством персонажей вроде медведя Коди."
+      ],
+      "expected_output": "Ребенок развивает базовые навыки чтения, письменной речи, математики и навыки эмоционально-социального развития в игровом процессе.",
+      "required_features": [
+        "learning games",
+        "story-based lessons",
+        "interactive learning"
+      ],
+      "limitations": [
+        "Невозможно показать детальный пошаговый интерфейс выбора тем внутри самого приложения на основе предоставленных текстовых страниц."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.khanacademy.org/kids",
+          "source_type": "official",
+          "exact_quote": "100% free - forever No ads, no subscriptions - just high-quality learning for every child, at home or in the classroom.",
+          "supports": "Подтверждает отсутствие рекламы и подписок для дома и класса."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Преподавателям начальной школы необходимы инструменты для организации учебного процесса, выдачи заданий и мониторинга успеваемости учащихся в соответствии со стандартами.",
+      "target_user": "Учителя начальных классов ивоспитатели",
+      "workflow": [
+        "Настройте бесплатную учетную запись учителя для работы в классе.",
+        "Назначайте уроки ученикам и просматривайте учебные мероприятия, привязанные к стандартам.",
+        "Используйте классные отчеты для отслеживания успеваемости и получения полезных данных о студентах."
+      ],
+      "expected_output": "Учитель может эффективно управлять учебной программой, выдавать задания и контролировать успехи учеников с помощью аналитики.",
+      "required_features": [
+        "Classroom-ready features",
+        "Assign lessons",
+        "track student progress"
+      ],
+      "limitations": [
+        "В тексте отсутствуют скриншоты или детальные технические шаги настройки интерфейса панели учителя."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.khanacademy.org/kids",
+          "source_type": "official",
+          "exact_quote": "Classroom-ready features Assign lessons, track student progress, and teach with confidence with actionable insights.",
+          "supports": "Подтверждает наличие функций для учителей: назначение уроков и отслеживание прогресса."
+        },
+        {
+          "source_url": "https://www.khanacademy.org/kids",
+          "source_type": "official",
+          "exact_quote": "Is Khan Academy Kids really free? Yes. Any teacher can set up a free account, assign lessons, view activities by standard, and see class reports.",
+          "supports": "Подтверждает возможности для преподавателя в рамках бесплатного аккаунта."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Основная платформа Khan Academy (для старших возрастов)",
+      "note": "Подходит для учащихся более старших классов (от K до 12 и колледжа), содержит стандартные курсы и инструменты вроде Khanmigo.",
+      "exact_quote": "The foundation of Khan Academy is our free learning platform with 840+ free courses covering core academic subjects for K-12 and early college.",
+      "source_url": "https://www.khanacademy.org/about"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

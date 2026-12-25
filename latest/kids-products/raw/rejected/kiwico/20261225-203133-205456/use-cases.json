@@ -1,0 +1,87 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет заказать развивающие наборы для ребенка на регулярной основе, но не знает, с чего начать и как устроена подписка.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Зайти на главную страницу и выбрать подходящую подписку из предложенных вариантов возрастных категорий",
+        "Оформить подписку для получения ежемесячного набора",
+        "Получать ежемесячно новый набор с материалами и инструкциями для совместного творчества и обучения"
+      ],
+      "expected_output": "Регулярное получение ежемесячных наборов с проектами для развития ребенка",
+      "required_features": [
+        "Подписки по возрастным категориям",
+        "Доставка ежемесячных наборов"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_1_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.kiwico.com/",
+          "source_type": "official",
+          "exact_quote": "1 Pick a subscription 2 Receive a monthly crate 3 Continue the fun FREE shipping for U.S. subscribers 0–36 months Explore & Discover Ages 3–6 Play & Learn Ages 6–9 Science, Art & More Ages 6–12 Geography & Culture Ages 6–12 Create & Craft Ages 9–12 Science & Engineering Ages 12–100 Art & Design Ages 12–100 Engineering & Design",
+          "supports": "Показывает шаги выбора подписки и получения ежемесячного набора по возрастам"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учитель или организатор учебного процесса хочет подобрать готовые развивающие проекты и наборы для занятий с детьми в классе.",
+      "target_user": "Преподаватель / Организатор",
+      "workflow": [
+        "Перейти в каталог образовательных наборов и выбрать нужную категорию по классам или направлениям (например, STEM-программы)",
+        "Добавить выбранные наборы или классы в корзину для заказа"
+      ],
+      "expected_output": "Подобранные учебные наборы для реализации образовательных программ",
+      "required_features": [
+        "Образовательный каталог",
+        "Разделение наборов по классам и категориям"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.kiwico.com/catalog",
+          "source_type": "official",
+          "exact_quote": "Curated selection of easy-to-implement, hands-on projects for the busy educator",
+          "supports": "Описывает каталог для преподавателей с практическими проектами"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Покупатель хочет вернуть неиспользованный отдельный набор, купленный в магазине, так как он ему не подошел.",
+      "target_user": "Покупатель интернет-магазина",
+      "workflow": [
+        "Убедиться, что купленный отдельный набор находится в неиспользованном и неповрежденном состоянии и с момента покупки прошло не более 60 дней",
+        "Собрать посылку, положив туда номер заказа, имя аккаунта, причину возврата и товары в оригинальной упаковке",
+        "Отправить посылку по адресу возврата за свой счет"
+      ],
+      "expected_output": "Оформленный возврат товара и последующее получение средств",
+      "required_features": [
+        "Условия возврата для отдельных наборов",
+        "Правила отправки возврата"
+      ],
+      "limitations": [
+        "Подписные наборы и наборы со скидкой за опт возврату не подлежат"
+      ],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
