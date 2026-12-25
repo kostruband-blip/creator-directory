@@ -179,15 +179,18 @@ def _match_span(quote: str, page_text: str):
     return None
 
 
-def _match_claim_spans(claim: dict, folded_page: str):
+def _match_claim_spans(claim: dict, folded_page: str, *, source_url: str = "",
+                       final_url: str = "", raw_response_id: str = "",
+                       section: str = ""):
     """FIX-EVIDENCE-01 (Блок B): сопоставление всех фрагментов claim.
 
     Возвращает (claim_match_type, span_records) или None, если хотя бы один
     фрагмент не сопоставлен. Каждый фрагмент сопоставляется независимо —
     разрозненные куски НЕ склеиваются в одну непрерывную цитату.
 
-    span_records: original_quote (без изменений) / normalized_quote /
-    start_offset / end_offset / match_type.
+    span_records: span_id / source_url / final_url / raw_response_id /
+    original_quote (без изменений) / normalized_quote / start_offset /
+    end_offset / heading / section / match_type.
     """
     quote = claim.get("quote")
     evidence_spans = claim.get("evidence_spans")
@@ -215,6 +218,13 @@ def _match_claim_spans(claim: dict, folded_page: str):
             "end_offset": _m["end_offset"],
             "match_type": _m["mode"],
         })
+    for _i, _r in enumerate(span_records):
+        _r.setdefault("span_id", f"span-{_i}")
+        _r.setdefault("source_url", source_url)
+        _r.setdefault("final_url", final_url)
+        _r.setdefault("raw_response_id", raw_response_id)
+        _r.setdefault("heading", None)
+        _r.setdefault("section", section)
     modes = [r["match_type"] for r in span_records]
     if len(span_records) == 1:
         # Один фрагмент — тип совпадения берётся от фрагмента.
@@ -959,7 +969,22 @@ def process_one():
             # К нормализированному представлению сравниваем с исходным
             # текстом страницы: normalized_exact (пробелы/NBSP/переносы)
             # должен быть достижим независимо от fold.
-            matched = _match_claim_spans(claim, pages_by_url[url]["text"])
+            _pg_final_url = str(pages_by_url[url].get("url") or url)
+            _raw_resp_id = next(
+                (
+                    d.get("raw_response_file") or d.get("response_hash")
+                    for d in reversed(_STAGE1_JSON_DIAG)
+                    if d.get("section") == category and (
+                        d.get("raw_response_file") or d.get("response_hash")
+                    )
+                ),
+                None,
+            )
+            matched = _match_claim_spans(
+                claim, pages_by_url[url]["text"],
+                source_url=url, final_url=_pg_final_url,
+                raw_response_id=_raw_resp_id or "", section=category,
+            )
             if matched is None:
                 _not_found = next(
                     (t for t in span_texts if _match_span(t, folded_pages[url]) is None),

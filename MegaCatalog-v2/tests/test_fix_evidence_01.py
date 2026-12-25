@@ -206,6 +206,13 @@ class ETests(unittest.TestCase):
             self.assertIn("start_offset", span)
             self.assertIn("end_offset", span)
             self.assertIn(span["match_type"], ("exact", "normalized_exact"))
+            # FIX-EVIDENCE-01 (Блок B): полная структура фрагмента
+            self.assertIn("span_id", span)
+            self.assertIn("source_url", span)
+            self.assertIn("final_url", span)
+            self.assertIn("raw_response_id", span)
+            self.assertIn("heading", span)
+            self.assertIn("section", span)
 
     def test_e07_multi_span_one_missing(self):
         """E07: один из фрагментов не найден → None (claim не принимается)."""
