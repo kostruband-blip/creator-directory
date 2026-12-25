@@ -154,7 +154,8 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
                 "id": c.get("id"),
                 "category": c.get("category"),
                 "statement": statement[:120],
-                "old_verdict": verdict,
+                "stored_verdict": rec.get("verdict"),
+                "replayed_verdict": verdict,
             })
         elif cls == "still_missing":
             result["still_missing"].append({
@@ -215,7 +216,7 @@ def main() -> int:
               f"missing_assessments={r.get('missing_assessments', 0)} "
               f"replay_downgraded={len(r.get('replay_downgraded', []))}")
         for item in r["recovered"][:8]:
-            print(f"  RECOVERED  [{item['category']}] {item['statement']}  (old_verdict={item['old_verdict']})")
+            print(f"  RECOVERED  [{item['category']}] {item['statement']}  (stored={item['stored_verdict']} replayed={item['replayed_verdict']})")
         for item in r["still_missing"][:5]:
             print(f"  STILL-MISS {item['statement']}")
         for item in r["new_error"][:5]:
