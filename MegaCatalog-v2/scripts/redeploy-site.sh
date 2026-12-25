@@ -50,6 +50,21 @@ else
   export VERCEL_PROJECT="${VERCEL_PROJECT:-megacatalog-ai}"
 fi
 
+# B.1: обработчик прав при выходе — гарантированно убирает корень root:root,
+# не меняя код завершения скрипта (сохраняет исходный rc).
+trap 'rc=$?; chown -R ubuntu:ubuntu "${MC_DATA:-/var/lib/megacatalog}" 2>/dev/null || true; exit "$rc"' EXIT
+
+# B.5: SITE_ORIGIN в строгом порядке: env -> https://<VERCEL_PROJECT>.vercel.app
+# -> https://megacatalog-ai.vercel.app.
+if [ -n "${SITE_ORIGIN:-}" ]; then
+  export SITE_ORIGIN
+elif [ -n "${VERCEL_PROJECT:-}" ]; then
+  export SITE_ORIGIN="https://${VERCEL_PROJECT}.vercel.app"
+else
+  export SITE_ORIGIN="https://megacatalog-ai.vercel.app"
+fi
+export SITE_ORIGIN
+
 echo "== redeploy-site: профиль=$MC_PROFILE catalog=${MC_CATALOG:-main} =="
 echo "   MC_DATA=$MC_DATA"
 echo "   MC_EXPORTS_DIR=$MC_EXPORTS_DIR"
@@ -61,17 +76,75 @@ mkdir -p "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_
 echo "[1] пересборка site-live ..."
 "$PY" -u "$MC_ROOT/scripts/build-full-cards.py" || { echo "ERROR: build-full-cards.py упал"; exit 1; }
 
-# 2. Деплой на Vercel.
+# 2. Деплой на Vercel + подтверждение.
 SITE="$MC_EXPORTS_DIR/site-live"
 printf '{"cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/","destination":"/ru/","permanent":false}]}\n' > "$SITE/vercel.json"
-if [ -n "${VERCEL_TOKEN:-}" ]; then
+
+# --- B.3–B.7: статус деплоя в $MC_DATA/.last-deploy-status.json (ровно 5 полей).
+_status_file="$MC_DATA/.last-deploy-status.json"
+_write_status() {
+  "$MC_PYTHON" - "$_status_file" "$1" "$2" "$3" "$4" "$5" <<'PYEOF'
+import json, sys
+path, status, dep_id, dep_url, verified, error = sys.argv[1:7]
+payload = {
+    "vercel_deploy_status": status,
+    "deployment_id": dep_id if dep_id not in (None, "") else None,
+    "deployment_url": dep_url if dep_url not in (None, "") else None,
+    "production_verified": verified == "true",
+    "deployment_error": error or None,
+}
+open(path, "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+PYEOF
+}
+
+_ds="$MC_EXPORTS_DIR/auto-approved-dataset.json"
+_ds_sha=""
+if [ -f "$_ds" ]; then
+  _ds_sha="$("$MC_PYTHON" - "$_ds" <<'PYEOF'
+import hashlib, sys
+print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())
+PYEOF
+)"
+fi
+
+if [ -z "${VERCEL_TOKEN:-}" ]; then
+  # B.2: отсутствие токена — явный skipped_no_token, не молчаливый пропуск.
+  _write_status "skipped_no_token" "" "" "false" "VERCEL_TOKEN not set"
+  echo "[2] SKIP: нет VERCEL_TOKEN — site-live пересобран, но не деплойд (skipped_no_token)"
+else
+  # B.2: реальный деплой. Ошибки Vercel CLI не маскируем || true.
   echo "[2] деплой на Vercel ($VERCEL_PROJECT) ..."
   npx --yes vercel --cwd "$SITE" --prod --yes --project "$VERCEL_PROJECT" --create-if-missing --token "$VERCEL_TOKEN" || {
+    _write_status "failed" "" "" "false" "vercel deploy failed"
     echo "ERROR: vercel deploy упал"
     exit 1
   }
-else
-  echo "[2] SKIP: нет VERCEL_TOKEN — site-live пересобран, но не деплойд"
+  # B.6: проверка живой страницы ${SITE_ORIGIN}/ru/: HTTP 200 и нет
+  # x-vercel-error: NOT_FOUND.
+  _verify_ok="$("$MC_PYTHON" - "$SITE_ORIGIN" <<'PYEOF'
+import sys, urllib.request
+origin = sys.argv[1].rstrip("/")
+url = origin + "/ru/"
+try:
+    req = urllib.request.Request(url, headers={"User-Agent": "MegaCatalog-deploy-check/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        body = (r.read(512) or b"").decode("utf-8", errors="replace")
+        not_found = "NOT_FOUND" in body
+        print("true" if (r.status == 200 and not not_found) else "false")
+except Exception:
+    print("false")
+PYEOF
+)"
+  if [ "$_verify_ok" != "true" ]; then
+    _write_status "failed" "" "" "false" "production verification failed at ${SITE_ORIGIN}/ru/"
+    echo "ERROR: проверка production не прошла: ${SITE_ORIGIN}/ru/"
+    exit 1
+  fi
+  # B.3: успешный деплой + проверка → deployed, production_verified=true.
+  _write_status "deployed" "" "" "true" ""
+  # B.7: обновляем SHA-256 датасета ТОЛЬКО после подтверждённого деплоя.
+  [ -n "$_ds_sha" ] && printf '%s' "$_ds_sha" > "$MC_DATA/.last-deployed-dataset.sha256"
+  echo "[2] DEPLOY_OK: $SITE_ORIGIN verified"
 fi
 
 echo "REDEPLOY_OK: site-live пересобран и деплой завершён"
