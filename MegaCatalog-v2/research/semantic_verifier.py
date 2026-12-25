@@ -139,14 +139,20 @@ def _assess_one(c, rec, ev_map):
     ex_norm, ex_amb = _normalize_numbers(ex_text)
     st_norm, st_amb = _normalize_numbers(c["statement"])
     missing_nums = sorted(st_norm - ex_norm)
-    ambiguous_nums = sorted(st_amb)
-    if verdict == "entailed" and (missing_nums or ambiguous_nums):
+    ambiguous_claim_nums = sorted(st_amb)
+    # Evidence itself may contain locale-ambiguous numeric tokens (for example,
+    # claim "1234 users" vs anchor "1,234 users"). A normalized token match is
+    # not sufficient: never let an ambiguous anchor number support a claim.
+    ambiguous_evidence_nums = sorted(st_norm & ex_amb)
+    if verdict == "entailed" and (missing_nums or ambiguous_claim_nums or ambiguous_evidence_nums):
         verdict = "inconclusive"
         parts = []
         if missing_nums:
             parts.append(f"missing_numbers_in_excerpt:{','.join(missing_nums)}")
-        if ambiguous_nums:
-            parts.append(f"ambiguous_numbers:{','.join(ambiguous_nums)}")
+        if ambiguous_claim_nums:
+            parts.append(f"ambiguous_numbers_in_claim:{','.join(ambiguous_claim_nums)}")
+        if ambiguous_evidence_nums:
+            parts.append(f"ambiguous_numbers_in_evidence:{','.join(ambiguous_evidence_nums)}")
         reason = ";".join(parts)
     return {
         "verdict": verdict,
