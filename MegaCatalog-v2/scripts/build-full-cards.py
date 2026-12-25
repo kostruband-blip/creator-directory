@@ -719,7 +719,7 @@ def _mc_write_seo_and_related():
     ds_path = mc_dataset()
     if not site.exists() or not ds_path.exists():
         return
-    origin = __site_origin()
+    origin = _site_origin()
     raw = _json.loads(ds_path.read_text(encoding="utf-8"))
     rows = raw if isinstance(raw, list) else (raw.get("items") or raw.get("approved") or [])
     cards = []
