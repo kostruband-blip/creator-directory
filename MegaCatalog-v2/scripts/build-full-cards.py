@@ -109,6 +109,17 @@ def _load_catalog_title():
             merged = _apply_title_dict(merged, parsed)
         except Exception:
             merged = _apply_title_dict(merged, env_title)
+        # D.4: защита от потери заглавной «Д» (первого символа). Если после
+        # слияния заголовок RU остался пустым (например, dict без ru-ключа
+        # или потеря символа при round-trip), принудительно возвращаем
+        # исходный MC_SITE_TITLE как заголовок RU, не теряя «Д».
+        if not (merged.get("ru") or "").strip():
+            if isinstance(parsed, dict):
+                _fallback = str(parsed.get("ru") or "").strip()
+            else:
+                _fallback = env_title.strip()
+            if _fallback:
+                merged["ru"] = _fallback
         # MC_SITE_TITLE — наивысший приоритет: не перезаписываем профилем/дефолтом.
         return merged
     site_title = None
@@ -137,6 +148,20 @@ def _load_catalog_title():
     return merged
 
 CATALOG_TITLE = _load_catalog_title()
+
+# D.5: строгий порядок SITE_ORIGIN: env -> https://<VERCEL_PROJECT>.vercel.app
+# -> https://megacatalog-ai.vercel.app. Без завершающего /. Так второй каталог
+# никогда не наследует домен основного megacatalog-ai.vercel.app (и не
+# попадает на брошенный https://vercel.app).
+def _site_origin():
+    _o = (os.environ.get("SITE_ORIGIN") or "").strip()
+    if _o:
+        return _o.rstrip("/")
+    _v = (os.environ.get("VERCEL_PROJECT") or "").strip()
+    if _v:
+        return f"https://{_v}.vercel.app"
+    return "https://megacatalog-ai.vercel.app"
+
 
 def _catalog_title(lang):
     return CATALOG_TITLE.get(lang) or _DEFAULT_TITLES.get(lang, "MegaCatalog")
@@ -358,6 +383,17 @@ def _load_catalog_title():
             merged = _apply_title_dict(merged, parsed)
         except Exception:
             merged = _apply_title_dict(merged, env_title)
+        # D.4: защита от потери заглавной «Д» (первого символа). Если после
+        # слияния заголовок RU остался пустым (например, dict без ru-ключа
+        # или потеря символа при round-trip), принудительно возвращаем
+        # исходный MC_SITE_TITLE как заголовок RU, не теряя «Д».
+        if not (merged.get("ru") or "").strip():
+            if isinstance(parsed, dict):
+                _fallback = str(parsed.get("ru") or "").strip()
+            else:
+                _fallback = env_title.strip()
+            if _fallback:
+                merged["ru"] = _fallback
         # MC_SITE_TITLE — наивысший приоритет: не перезаписываем профилем/дефолтом.
         return merged
     site_title = None
@@ -623,7 +659,7 @@ for raw in ds.get("items") or []:
     ) + "</ul></main>")
     d = out_dir / "ru" / "items" / slug
     d.mkdir(parents=True, exist_ok=True)
-    _origin_ru = os.environ.get("SITE_ORIGIN", "https://megacatalog-ai.vercel.app").rstrip("/")
+    _origin_ru = _site_origin()
     _item_desc = (lead[:220] if lead else f"{name} — описание в каталоге MegaCatalog")
     _item_canon = f"{_origin_ru}/ru/items/{slug}/"
     (d / "index.html").write_text(
@@ -667,7 +703,7 @@ _filter_js = (
 )
 _ru_title = _catalog_title("ru")
 _index_desc = (_catalog_title("ru") + " — каталог с проверенными описаниями, тарифами и первоисточниками.")
-_index_canon = os.environ.get("SITE_ORIGIN", "https://megacatalog-ai.vercel.app").rstrip("/") + "/ru/"
+_index_canon = _site_origin() + "/ru/"
 (out_dir / "ru" / "index.html").write_text(
     shell(_ru_title, f'<main><h1>{esc(_ru_title)}</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}',
           description=_index_desc, canonical=_index_canon, og_type="website"),
@@ -683,7 +719,7 @@ def _mc_write_seo_and_related():
     ds_path = mc_dataset()
     if not site.exists() or not ds_path.exists():
         return
-    origin = _os.environ.get("SITE_ORIGIN", "https://megacatalog-ai.vercel.app").rstrip("/")
+    origin = __site_origin()
     raw = _json.loads(ds_path.read_text(encoding="utf-8"))
     rows = raw if isinstance(raw, list) else (raw.get("items") or raw.get("approved") or [])
     cards = []
@@ -817,7 +853,7 @@ def _mc_build_i18n():
     ru_dir = site / "ru"
     if not ru_dir.exists():
         return
-    origin = _os.environ.get("SITE_ORIGIN", "https://vercel.app").rstrip("/")
+    origin = _site_origin()
 
     uk_map = [
         ('lang="ru"', 'lang="uk"'),
@@ -968,6 +1004,17 @@ def _mc_build_i18n():
             page = page.replace("</head>", nav_css + hreflang + "</head>", 1)
             page = _re.sub(r'(<body[^>]*>)', r'\1' + sw, page, count=1)
             out_file.write_text(page, encoding="utf-8")
+
+    # D.2: корневой index.html — копируем ru/index.html, чтобы домен
+    # отображал русскую витрину по корню (редирект / -> /ru/ уже есть в
+    # vercel.json, но корневой index.html нужен как запасной вариант и для
+    # предпросмотра).
+    _ru_idx = ru_dir / "index.html"
+    if _ru_idx.exists():
+        _root_idx = site / "index.html"
+        _root_idx.parent.mkdir(parents=True, exist_ok=True)
+        _root_idx.write_text(_ru_idx.read_text(encoding="utf-8"), encoding="utf-8")
+        print("I18N_ROOT_INDEX: copied ru/index.html -> site-live/index.html")
 
     today = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d")
     idx_pr = ANALYTICS["indexing"].get("sitemap_priority", "1.0")
