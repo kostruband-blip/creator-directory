@@ -127,8 +127,8 @@
 ### Статус доказательств после этой корректировки
 
 - Изменения закоммичены в эту же ветку PR #152; `main` не менялся.
-- Добавлены тесты, но на момент записи этого раздела GitHub не возвращает Actions runs или commit status checks для нового head commit.
-- Локальное исполнение Python/Node suite, `py_compile`, `node --check` и повторный dry-run по исходным данным ещё не подтверждены.
+- Для head commit запустился GitHub Actions workflow `Validate catalog` (run #217), завершился успешно. Однако он выполняет только `python validate_tools.py` и `python build_seo.py` для корневого Creator Directory; тесты MegaCatalog-v2, Python/Node suite, `py_compile` и dry-run он **не запускает**. Отдельных status checks для MegaCatalog изменений нет.
+- Локальное исполнение Python/Node suite, `py_compile`, `node --check` и повторный offline replay по исходным данным ещё не подтверждены.
 - Новая реализация pinned transport требует запуска тестов на целевой версии Python проекта и проверки реальных redirect/TLS сценариев.
 - Отключение Jina fallback — намеренное ограничение функциональности ради закрытия непроверяемого удалённого fetch пути.
 
