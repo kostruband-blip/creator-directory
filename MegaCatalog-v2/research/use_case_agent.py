@@ -119,11 +119,21 @@ def run_for_slug(slug: str) -> dict:
         "RULES: Never invent a use case, feature, workflow step, or metric. "
         "Copy exact_quote verbatim from SOURCES below. "
         "Separate confirmed developer docs (class A) from user experience (class B). "
+        "Опиши use cases как реальные жизненные ситуации пользователя — естественным, "
+        "разговорным языком, без канцелярских и шаблонных формулировок; каждый workflow — "
+        "как шаги, которые человек реально делает.\n"
+        "В SOURCES обычно 1-3 реально загруженные страницы. Развивайте use case на их основе: "
+        "каждый workflow — 2-4 конкретных шага, сформулированных по тексту страниц (не "
+        "подставляйте дублирующие страницы и не придумывайте URL). Если по содержимому "
+        "страниц шагов для сценария не хватает — не выдумывайте шаги, заполните "
+        "limitations/missing_evidence указанием, каких страниц не хватает.\n"
         "Return JSON object only: "
-        '{"use_cases":[{"use_case_id":"uc-1","problem":"in Russian","target_user":"in Russian",'
-        '"workflow":["step in Russian"],"expected_output":"in Russian","required_features":[],'
-        '"limitations":[],"evidence":[{"source_url":"","source_type":"","exact_quote":"","supports":""}]}],'
-        '"alternatives":[{"name":"","note":"in Russian","exact_quote":"","source_url":""}]}\n'
+        '{"use_cases":[{"use_case_id":"uc-1","problem":"проблема пользователя, естественный русский",'
+        '"target_user":"кто это","workflow":["шаги на естественном русском"],'
+        '"expected_output":"что получает пользователь","required_features":[],'
+        '"limitations":[],"missing_evidence":["что не хватает для подтверждения"],'
+        '"evidence":[{"source_url":"","source_type":"","exact_quote":"","supports":""}]}],'
+        '"alternatives":[{"name":"","note":"на естественном русском","exact_quote":"","source_url":""}]}\n'
         "SOURCES:\n" + json.dumps(pages, ensure_ascii=False)
     )
     res = generate_content(

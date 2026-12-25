@@ -8,6 +8,7 @@ export MC_ROOT
 
 REPO=/opt/creator-directory-git
 REQ="$REPO/MegaCatalog-v2/deploy/batch-request.json"
+REQ_MC="$MC_ROOT/deploy/batch-request.json"
 
 [ -d "$REPO/.git" ] || exit 0
 sudo -u ubuntu git -C "$REPO" fetch --quiet origin main
@@ -15,15 +16,30 @@ sudo -u ubuntu git -C "$REPO" reset --quiet --hard origin/main
 rsync -a --exclude ".venv/" --exclude "node/" --exclude "node_modules/" --exclude "__pycache__/" --exclude "*.pyc" --exclude "*.bak" --exclude ".env" --exclude "*.env" --exclude "data/" "$REPO/MegaCatalog-v2/" "$MC_ROOT/"
 # Права исполнения .sh не сбрасываем при синхронизации с Git.
 chmod +x "$MC_ROOT"/scripts/*.sh
-[ -f "$REQ" ] || exit 0
+# scheduler.py ниже может dispatch'нуть слоты и перезаписать заявку в $REQ_MC
+# (MC_ROOT). Поэтому заявку читаем из $REQ_MC — после scheduler.
+[ -f "$REQ_MC" ] || [ -f "$REQ" ] || exit 0
+
+# Планировщик: при наступлении слота deploy/schedule.json пишет новую
+# batch-request.json (редкий ритм, 2-4 слота/день, разнесены от 04:09 UTC).
+# Идемпотентно: слоты не отправляются повторно, не перекрывают вручную
+# поставленную заявку, которая ещё не прошла.
+# Запускаем ДО разбора полей — scheduler может dispatch'нуть заявку в $REQ_MC.
+if [ -f "$MC_ROOT/scripts/scheduler.py" ]; then
+  mkdir -p "$MC_ROOT/data"
+  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$REQ_MC" 2>&1 | tee -a "$MC_ROOT/data/scheduler.log" || true
+fi
+# scheduler писал в $REQ_MC; если он его не создал/не перезаписал — берём из REPO.
+_REQ_FINAL="$REQ_MC"
+[ -f "$REQ_MC" ] || _REQ_FINAL="$REQ"
 
 # Разделение по '|' — темы содержат пробелы, поэтому read по пробелам склеивал
 # TOPIC/PROFILE. Поля topic/profile/catalog/site_title не содержат '|'.
-IFS='|' read -r REQ_ID COUNT TOPIC PROFILE CATALOG REDEPLOY SITE_TITLE < <("$MC_ROOT/.venv/bin/python" -c "
+IFS='|' read -r REQ_ID COUNT TOPIC PROFILE CATALOG REDEPLOY SITE_TITLE EXTRA_FLAGS < <("$MC_ROOT/.venv/bin/python" -c "
 import json, sys
 d = json.loads(open(sys.argv[1], encoding=\"utf-8\").read())
 rid = str(d.get(\"id\") or \"\").strip()
-cnt = max(1, min(5, int(d.get(\"count\") or 1)))
+cnt = max(1, min(8, int(d.get(\"count\") or 1)))
 top = str(d.get(\"topic\") or \"AI video editing, subtitles, dubbing and shorts generators\").strip()
 prof = str(d.get(\"profile\") or \"saas\").strip() or \"saas\"
 cat = str(d.get(\"catalog\") or \"\").strip()
@@ -31,14 +47,45 @@ cat = str(d.get(\"catalog\") or \"\").strip()
 # auto-approved-dataset.json + деплой на Vercel (redeploy-site.sh), без
 # полноценного прогона конвейера (no Gemini, no regeneration карточек).
 rd = str(d.get(\"redeploy\") or \"\").strip().lower() in (\"1\", \"true\", \"yes\", \"on\")
-st = str(d.get(\"site_title\") or \"\").strip()
-print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}\")
-" "$REQ")
+# \"refresh_editorial\": true => пересоздавать editorial.json для уже
+# кэшированных карточек по новым промптам (без полной перегенерации
+# фактов). Пробрасывается как --refresh-editorial в run-batch.sh.
+re = str(d.get(\"refresh_editorial\") or \"\").strip().lower() in (\"1\", \"true\", \"yes\", \"on\")
+flags = \"--refresh-editorial\" if re else \"\"
+st_raw = d.get(\"site_title\")
+st = (json.dumps(st_raw, ensure_ascii=False) if isinstance(st_raw, (dict, list))
+      else str(st_raw or \"\").strip())
+print(f\"{rid}|{cnt}|{top}|{prof}|{cat}|{'1' if rd else '0'}|{st}|{flags}\")
+" "$_REQ_FINAL")
 
 # site_title из заявки → MC_SITE_TITLE (высший приоритет заголовка). Так
 # заголовок живого сайта детерминирован и не «залипает» на старое
 # $MC_DATA/site.json или дефолт шаблона.
-[ -n \"$SITE_TITLE\" ] && export MC_SITE_TITLE=\"$SITE_TITLE\"
+if [ -n "$SITE_TITLE" ]; then
+  export MC_SITE_TITLE="$SITE_TITLE"
+else
+  # Заяка (особенно от планировщика) не задаёт site_title: берём заголовок
+  # из профиля storefront.title. Профиль синхронизируется из repo при каждом
+  # запуске, поэтому каталог (kids → «MegaCatalog Kids…») и новые каталоги,
+  # созданные через new-catalog.sh, всегда получают свой заголовок — не
+  # «залипают» на дефолт шаблона или $MC_DATA/site.json.
+  _TITLE_JSON=$( "$MC_ROOT/.venv/bin/python" - "$MC_ROOT" "$PROFILE" <<'PYEOF' || true
+import json, os, sys
+root, prof = sys.argv[1], sys.argv[2]
+try:
+    p = os.path.join(root, "profiles", prof + ".json")
+    d = json.load(open(p, encoding="utf-8-sig"))
+    title = (d.get("storefront") or {}).get("title")
+    if isinstance(title, dict):
+        out = {k: str(v).strip() for k, v in title.items() if str(v).strip()}
+        if out:
+            print(json.dumps(out, ensure_ascii=False))
+except Exception:
+    pass
+PYEOF
+  )
+  [ -n "$_TITLE_JSON" ] && export MC_SITE_TITLE="$_TITLE_JSON"
+fi
 
 # Выбор путей: если заявка задаёт catalog (отдельный каталог), пути каталога
 # принудительно изолируются от env (crontab/megacatalog.env могут переопределить
@@ -59,14 +106,6 @@ export MC_DATA MC_EXPORTS_DIR
 # нового каталога). Все рабочие подпапки создаются заранее.
 mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 
-# Планировщик: при наступлении слота deploy/schedule.json пишет новую
-# batch-request.json (редкий ритм, 2-4 слота/день, разнесены от 04:09 UTC).
-# Идемпотентно: слоты не отправляются повторно, не перекрывают вручную
-# поставленную заявку, которая ещё не прошла.
-if [ -f "$MC_ROOT/scripts/scheduler.py" ]; then
-  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$MC_ROOT/deploy/batch-request.json" 2>&1 | tee -a "$MC_DATA/scheduler.log" || true
-fi
-
 DONE="$MC_DATA/.last-batch-request-id"
 
 PREV=$(cat "$DONE" 2>/dev/null || true)
@@ -80,7 +119,7 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
     # пересоздаются, заголовок/тема/шрифты пересбираются из текущего датасета.
     nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/redeploy-site.sh\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
   else
-    nice -n 15 ionice -c 3 env MC_PROFILE=\"$PROFILE\" MC_CATALOG=\"$MC_CATALOG\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
+    nice -n 15 ionice -c 3 env MC_PROFILE=\"$PROFILE\" MC_CATALOG=\"$MC_CATALOG\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
   fi
   sudo -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\"
 "

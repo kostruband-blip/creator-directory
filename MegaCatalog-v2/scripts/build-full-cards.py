@@ -575,8 +575,19 @@ for raw in ds.get("items") or []:
     _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'supported']
     if _sup_ucs:
         parts.append('<h2>Какие задачи решает</h2><ul class="clean">' + ''.join(f'<li>{esc(x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
-        parts.append('<h2>Практические сценарии использования</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
-        parts.append('<h2>Пошаговые рабочие процессы</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' for x in _sup_ucs))
+        parts.append('<h2>Как это помогает</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
+        parts.append('<h2>Как это работает по шагам</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' for x in _sup_ucs))
+    _par_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'partial']
+    if _par_ucs:
+        # Честная пометка: шаги частично подтверждены по документации, но не все
+        # шаги workflow проверены exact_quote — показываем как сценарии, не
+        # гарантию. Используется тот же exp-badge, что и для опыта пользователя.
+        parts.append('<h2>Полезные сценарии</h2><div class="exp-badge">Шаги собраны по документации · не гарантия</div>' + ''.join(
+            f'<h3>{esc(x.get("problem") or "")}</h3>'
+            + (f'<p class="meta">{esc(x.get("target_user") or "")}: {esc(x.get("expected_output") or "")}</p>' if (x.get("target_user") or x.get("expected_output")) else '')
+            + ('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' if (x.get('workflow') or []) else '')
+            for x in _par_ucs
+        ))
     _alts = _uc_data.get('alternatives') or []
     if _alts:
         parts.append('<h2>Альтернативы и сравнение</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(a.get("name"))}:</strong> {esc(a.get("note") or "")}</li>' for a in _alts) + '</ul>')
@@ -835,6 +846,8 @@ def _mc_build_i18n():
         ("Подробнее →", "Детальніше →"),
         ("Похожие инструменты", "Схожі інструменти"),
         ("Опыт пользователя · не гарантия", "Досвід користувача · не гарантія"),
+        ("Полезные сценарии", "Корисні сценарії"),
+        ("Шаги собраны по документации · не гарантия", "Шаги зібрані за документацією · не гарантія"),
         ("Кому подойдёт:", "Кому підійде:"),
         ("★ Закреплено · Лучший продукт", "★ Закріплено · Найкращий продукт"),
         ("Поиск", "Пошук"),
@@ -867,6 +880,8 @@ def _mc_build_i18n():
         ("Подробнее →", "Details →"),
         ("Похожие инструменты", "Related Tools"),
         ("Опыт пользователя · не гарантия", "User experience · not a guarantee"),
+        ("Полезные сценарии", "Practical Scenarios"),
+        ("Шаги собраны по документации · не гарантия", "Steps compiled from documentation · not a guarantee"),
         ("Кому подойдёт:", "Best for:"),
         ("★ Закреплено · Лучший продукт", "★ Pinned · Top Pick"),
         ("Поиск", "Search"),

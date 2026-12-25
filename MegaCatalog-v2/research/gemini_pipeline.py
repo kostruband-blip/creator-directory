@@ -9,7 +9,7 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 from discovery.candidate_queue import CandidateQueue
 from discovery.discovery_collector import collect_one
@@ -26,6 +26,35 @@ ALLOWED_CATEGORIES = {
     "capability", "limit", "pricing",
     "audience", "alternative", "caveat"
 }
+# Evidence Recovery Fix #3: узкий словарь допустимых преобразований категорий.
+# Используют только близкие синонимы; `category` и другие неизвестные
+# категории НЕ маппятся — они отклоняются как bad_category.
+CATEGORY_SYNONYMS = {
+    "subscription": "pricing",
+    "plan": "pricing",
+    "plans": "pricing",
+    "cost": "pricing",
+    "fee": "pricing",
+    "feature": "capability",
+    "features": "capability",
+}
+# Журнал маппинга: original -> normalized (для аудита, не для доказательства)
+_CATEGORY_MAPPINGS: list[dict] = []
+
+
+def _normalize_category(category) -> str:
+    """Привести категорию к допустимой через узкий словарь синонимов.
+    Маппинг не меняет статус доказательства Claim: evidenceClass считается
+    из итоговой категории, а subscription->pricing / feature->capability
+    дают тот же класс (fact), что и непреобразованная категория."""
+    cat = str(category or "").strip().lower()
+    if cat in ALLOWED_CATEGORIES:
+        return cat
+    target = CATEGORY_SYNONYMS.get(cat)
+    if target:
+        _CATEGORY_MAPPINGS.append({"original": cat, "normalized": target})
+        return target
+    return cat
 ALLOWED_KINDS = {"tool", "ai_service", "automation_platform"}
 
 # A/B/C классификация (doc §"разделение факта, опыта и вывода").
@@ -164,6 +193,15 @@ def _collect_candidate_urls(item: dict, record: dict) -> list[str]:
         origin = f"{parsed.scheme}://{parsed.netloc}"
         for suf in (prof.get("url_suffixes") or []):
             add(origin + str(suf))
+        # Сайт может использовать префикс языка/раздела в пути (например,
+        # qustodio.com/en/): suffix'ы, подставленные к корню домена, попадают
+        # в страницу-заглушку/редирект, а реальные страницы лежат под префиксом
+        # (https://www.qustodio.com/en/pricing/). Поэтому suffix'ы подставляем
+        # и к base-path, если он — каталог (заканчивается на /).
+        bpath = (parsed.path or "").strip()
+        if bpath and bpath != "/" and bpath.endswith("/"):
+            for suf in (prof.get("url_suffixes") or []):
+                add(origin + bpath.rstrip("/") + str(suf))
         hb = (parsed.hostname or "").lower().removeprefix("www.")
         if hb:
             for tmpl in (prof.get("external_sources") or []):
@@ -171,6 +209,51 @@ def _collect_candidate_urls(item: dict, record: dict) -> list[str]:
     add(record.get("tg"))
     for extra in (record.get("extra_urls") or []):
         add(extra)
+    return out
+
+
+# Evidence Recovery Fix #4: автообнаружение ссылок с главной страницы.
+# Ограничения: только HTTP/HTTPS, только домен товара (с subdomain),
+# фильтр по ключевым словам, дедупликация, лимит URL и общий лимит fetch.
+MAX_AUTO_DISCOVERED_URLS = 8
+MAX_TOTAL_FETCH = 16
+_LINK_KEYWORDS = re.compile(
+    r"(pricing|plans?|subscribe|subscription|faq|help|support|delivery|payment|return|getting-started|parent-guide)",
+    re.IGNORECASE,
+)
+
+
+def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = MAX_AUTO_DISCOVERED_URLS) -> list[str]:
+    """Извлечь целевые ссылки навигации из HTML главной страницы.
+    Относительные ссылки разрешаются относительно base_url; посторонние
+    домены отбрасываются. Найденная ссылка — только кандидат для fetch,
+    а не доказательство доступности (claim строится из успешно fetched
+    и проверенной подстроки страницы)."""
+    if not html_text or not base_url:
+        return []
+    base_host = (urlparse(base_url).hostname or "").lower().removeprefix("www.")
+    if not base_host:
+        return []
+    out: list[str] = []
+    seen: set[str] = set()
+    for href in re.findall(r'href\s*=\s*["\']([^"\']+)["\']', html_text, flags=re.IGNORECASE):
+        href = _mc_html.unescape(str(href).strip())
+        absolute = urljoin(base_url, href)
+        parsed = urlparse(absolute)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            continue
+        host = (parsed.hostname or "").lower().removeprefix("www.")
+        if host != base_host and not host.endswith("." + base_host):
+            continue
+        if not _LINK_KEYWORDS.search(parsed.path or ""):
+            continue
+        key = absolute.split("#")[0].rstrip("/")
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(absolute)
+        if len(out) >= max_links:
+            break
     return out
 
 def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> list[dict]:
@@ -356,6 +439,58 @@ def ask_gemini(material):
     return parsed, result
 
 
+def _snippet_context(folded_text: str, quote: str, margin: int = 140) -> str:
+    """Дополнительный контекст вокруг цитаты в нормализованном пространстве
+    страницы (~margin символов по сторонам). Это контекст для семантической
+    проверки, НЕ доказательство: доказательная часть — только цитата
+    (anchor_excerpt), поэтому соседний тариф/блок в контексте не может
+    подтвердить нерелевантный Claim."""
+    if not folded_text or not quote:
+        return ""
+    idx = folded_text.find(quote)
+    if idx < 0:
+        return ""
+    start = max(0, idx - margin)
+    end = min(len(folded_text), idx + len(quote) + margin)
+    return folded_text[start:end]
+
+
+def _build_raw_sources(pages: list, snippets_by_url: dict, snippet_contexts: dict, item: dict) -> list:
+    """Сборка raw_sources для dossier. Evidence Recovery Fix #2: snippet-запись
+    хранит excerpt (старый контракт — точная подстрока страницы),
+    anchor_excerpt (проверенная исходная цитата) и context_excerpt
+    (дополнительный контекст страницы)."""
+    raw_sources = []
+    for page in pages:
+        excerpts = snippets_by_url[page["url"]]
+        if not excerpts:
+            excerpts = [page["text"][:12000]]
+        contexts = snippet_contexts.get(page["url"]) or {}
+        raw_sources.append({
+            "url": page["url"],
+            "type": _classify_source_type(page["url"], item.get("url")),
+            "publisher": urlparse(page["url"]).netloc.lower(),
+            "publishedAt": None,
+            "context": (
+                "Public webpage collected by MegaCatalog. "
+                "AI-generated claims require independent review."
+            ),
+            "snippets": [
+                {
+                    "excerpt": excerpt,
+                    "anchor_excerpt": excerpt,
+                    "context_excerpt": contexts.get(excerpt, ""),
+                    "locator": (
+                        "Text substring from fetched webpage "
+                        "(whitespace/punctuation-normalized)"
+                    )
+                }
+                for excerpt in excerpts if len(excerpt) >= 10
+            ]
+        })
+    return raw_sources
+
+
 def process_one():
     queue = CandidateQueue()
     item = queue.claim_next()
@@ -385,14 +520,53 @@ def process_one():
         seen_text_hashes = set()
         duplicate_text_count = 0
 
+        base_url = urls[0] if urls else ""
+
         for url in urls:
             if not url:
                 continue
             try:
                 page = _fetch_with_fallback(url)
+                # base-URL может редиректить на префикс языка (qustodio.com →
+                # /en/): после первого fetch'а учитываем финальную структуру
+                # пути и добавляем suffix'ы под префиксом, чтобы реально
+                # читать /en/pricing/, /en/faq/ и т.д. (раньше все suffix'ы
+                # попадали в страницу-заглушку на корне домена).
+                if url == base_url:
+                    final_url = str(page.get("url") or "").strip()
+                    fp = urlparse(final_url)
+                    fpath = (fp.path or "").strip()
+                    if (fp.scheme in {"http", "https"} and fp.netloc
+                            and fpath and fpath != "/" and fpath.endswith("/")):
+                        _prof = _active_profile()
+                        _origin = f"{fp.scheme}://{fp.netloc}"
+                        for _suf in (_prof.get("url_suffixes") or []):
+                            _cand = _origin + fpath.rstrip("/") + str(_suf)
+                            if _cand not in urls:
+                                urls.append(_cand)
+                    # Fix #4: автообнаружение ссылок с главной страницы.
+                    # Найденная ссылка — кандидат для fetch, не доказательство
+                    # доступности; claim строится только из успешно fetched
+                    # и проверенной подстроки страницы.
+                    html_body = page.get("html") or page.get("raw_html") or ""
+                    if html_body:
+                        for _cand in _extract_discoverable_links(
+                            html_body, final_url or url, MAX_AUTO_DISCOVERED_URLS
+                        ):
+                            if _cand not in urls:
+                                urls.append(_cand)
+                    if len(urls) > MAX_TOTAL_FETCH:
+                        urls = urls[:MAX_TOTAL_FETCH]
                 if not page["text"].strip():
                     raise RuntimeError("No readable page text")
-                text_hash = hashlib.sha256(page["text"].encode("utf-8")).hexdigest()
+                # Дедупликация по нормализованному тексту: страницы-заглушки
+                # (SPA-shell / языковой редирект) могут отличаться только
+                # вставленным URL в теле на 2–16 байт, поэтому точный SHA их
+                # не схлопывал. Нормализация (URL и пробелы убраны) объединяет
+                # такие shell'ы в одну страницу и правильный контент остаётся.
+                norm_text = re.sub(r"https?://\S+", " ", page["text"])
+                norm_text = re.sub(r"\s+", " ", norm_text).strip()
+                text_hash = hashlib.sha256(norm_text.encode("utf-8")).hexdigest()
                 if text_hash in seen_text_hashes:
                     # SPA/JS-rendered (или fetcher вернул одинаковый shell для разных
                     # страниц): цитата из этой страницы не будет совпадать с реальным
@@ -458,6 +632,9 @@ def process_one():
         pages_by_url = {page["url"]: page for page in pages}
         folded_pages = {u: _fold_text(p["text"]) for u, p in pages_by_url.items()}
         snippets_by_url = {page["url"]: [] for page in pages}
+        # Fix #2: контекст каждой цитаты по сторонам (для семантической проверки,
+        # не для доказательности — доказательная часть — цитата-anchor).
+        snippet_contexts = {page["url"]: {} for page in pages}
         accepted = []
         quote_match_exact = 0
         quote_match_fuzzy = 0
@@ -474,7 +651,7 @@ def process_one():
                 _STAGE1_DROPPED.append({"reason": "malformed_claim", "claim": claim})
                 continue
 
-            category = claim.get("category")
+            category = _normalize_category(claim.get("category"))
             url = claim.get("source_url")
             quote = claim.get("quote")
             statement = claim.get("statement")
@@ -523,6 +700,9 @@ def process_one():
                 continue
             if folded_quote not in [_fold_text(s) for s in snippets_by_url[url]]:
                 snippets_by_url[url].append(quote)
+                snippet_contexts.setdefault(url, {})[quote] = _snippet_context(
+                    folded_pages[url], quote
+                )
 
             _pg_obj = pages_by_url[url]
             _sd, _sd_orig = _mc_resolve_date(
@@ -543,32 +723,7 @@ def process_one():
                 )
             })
 
-        raw_sources = []
-        for page in pages:
-            excerpts = snippets_by_url[page["url"]]
-            if not excerpts:
-                excerpts = [page["text"][:12000]]
-
-            raw_sources.append({
-                "url": page["url"],
-                "type": _classify_source_type(page["url"], item.get("url")),
-                "publisher": urlparse(page["url"]).netloc.lower(),
-                "publishedAt": None,
-                "context": (
-                    "Public webpage collected by MegaCatalog. "
-                    "AI-generated claims require independent review."
-                ),
-                "snippets": [
-                    {
-                        "excerpt": excerpt,
-                        "locator": (
-                            "Text substring from fetched webpage "
-                            "(whitespace/punctuation-normalized)"
-                        )
-                    }
-                    for excerpt in excerpts if len(excerpt) >= 10
-                ]
-            })
+        raw_sources = _build_raw_sources(pages, snippets_by_url, snippet_contexts, item)
 
         fetched_at = utc_now()
         review_after = (

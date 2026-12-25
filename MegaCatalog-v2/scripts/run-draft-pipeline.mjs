@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { sanitizeFaqList } from "./faq-sanitize.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -91,8 +92,8 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
   const alts = byCat("alternative");
 
   const lead = [
-    `${itemName} — позиция каталога, разобранная по ${sourcesCount} проверенным источникам и ${supportedClaims.length} подтверждённым фактам.`,
-    caps[0] ? `лючевая задача: ${caps[0].replace(/\.$/, "")}.` : "",
+    `${itemName} — разбираем по ${sourcesCount} проверенным источникам и ${supportedClaims.length} подтверждённым фактам.`,
+    caps[0] ? `Главная задача: ${caps[0].replace(/\.$/, "")}.` : "",
     prices[0] ? `Условия доступа: ${prices[0].replace(/\.$/, "")}.` : "",
   ]
     .filter(Boolean)
@@ -102,13 +103,13 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
   const tradeoffs = [...caveats.slice(0, 2), ...limits.slice(0, 2)];
   const verdict =
     tradeoffs.length > 0
-      ? `одойдёт тем, кому нужны подтверждённые возможности ${itemName}, если заранее учесть ограничения: ${tradeoffs[0].replace(/\.$/, "")}.`
-      : `одойдёт для задач, закрытых подтверждённым описанием ${itemName}; перед выбором стоит сверить актуальные условия на странице источника.`;
+      ? `Подойдёт тем, кто ищет ${itemName} и готов заранее учесть ограничения: ${tradeoffs[0].replace(/\.$/, "")}.`
+      : `Подойдёт для задач, которые закрываются подтверждённым описанием ${itemName}; перед выбором стоит сверить актуальные условия на странице источника.`;
 
   const faq = [];
-  if (prices[0]) faq.push({ q: `акие условия доступа и оплаты у ${itemName}?`, a: prices[0] });
-  if (limits[0] || caveats[0]) faq.push({ q: `акие ограничения и нюансы стоит учесть?`, a: limits[0] || caveats[0] });
-  if (alts[0]) faq.push({ q: `ем можно заменить ${itemName}?`, a: alts[0] });
+  if (prices[0]) faq.push({ q: `Какие условия доступа и оплаты у ${itemName}?`, a: prices[0] });
+  if (limits[0] || caveats[0]) faq.push({ q: `Какие ограничения и нюансы стоит учесть?`, a: limits[0] || caveats[0] });
+  if (alts[0]) faq.push({ q: `Чем можно заменить ${itemName}?`, a: alts[0] });
 
   const combinedText = [lead, ...pros, ...tradeoffs, verdict, ...faq.map((f) => `${f.q} ${f.a}`)].join(" ");
   const lower = combinedText.toLowerCase();
@@ -132,7 +133,7 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
       tradeoffs,
       verdict,
       faq,
-      disclosure: `роверено по первоисточникам (${sourcesCount}) на ${today}; допущены только подтверждённые цитатами факты.`,
+      disclosure: `Проверено по первоисточникам (${sourcesCount}) на ${today}; допущены только подтверждённые цитатами факты.`,
     },
     indexabilityPassed: issues.length === 0,
     indexabilityIssues: issues,
@@ -229,12 +230,28 @@ for (const entry of entries) {
   const seoDecision = (seo.review ?? seo).decision;
   const qgDecision = (gate.review ?? gate).decision;
   const edPath = path.join(runDir, "editorial.json");
-  if (!fs.existsSync(edPath) || args.includes("--rewrite")) {
+  // --refresh-editorial: пересоздать editorial.json для уже кэшированных
+  // карточек (editorial есть, но старый — до очеловечения). Не меняет
+  // структуру: тот же editorial_writer, тот же формат.
+  if (!fs.existsSync(edPath) || args.includes("--rewrite") || args.includes("--refresh-editorial")) {
     spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug], { stdio: "inherit" });
   }
   let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
+  let faqSanitized = null;
   if (fs.existsSync(edPath)) {
     const ed = JSON.parse(fs.readFileSync(edPath, "utf8"));
+    // Fix #5: санитизация editorial.faq сразу после чтения, до lint /
+    // indexability. Некорректные элементы (голые строки, пустые q/a,
+    // не-вопросы) фильтруются; editorial.json на диске НЕ перезаписывается.
+    // Если после очистки осталось < 2 корректных FAQ — карантин ниже.
+    const faqSanitized = sanitizeFaqList(ed.faq || []);
+    if (faqSanitized.removed.length > 0) {
+      console.log(
+        `   editorial_faq_sanitized: removed=${faqSanitized.removed.length}`,
+        faqSanitized.removed.map((r) => `${r.index}:${r.reason}`).join(", ")
+      );
+    }
+    ed.faq = faqSanitized.faq;
     const edText = [ed.lead || "", ...(ed.pros || []), ...(ed.tradeoffs || []), ed.verdict || "", ...(ed.faq || []).map((f) => `${f.q} ${f.a}`)].join(" ");
     const lowerEd = edText.toLowerCase();
     const hitSlop = SLOP_WORDS.filter((w) => lowerEd.includes(w));
@@ -246,6 +263,22 @@ for (const entry of entries) {
     if (extraNums.length > 0) edIssues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
     if ((ed.faq || []).length < 2) edIssues.push("insufficient_faq_for_indexability");
     polish = { editorial: ed, indexabilityPassed: edIssues.length === 0, indexabilityIssues: edIssues };
+  }
+  // Мягкий lint: стилистическая шероховатость — как предупреждения в
+  // отчёте (editorial_warnings). НЕ влияет на indexabilityPassed/AUTO_APPROVED:
+  // готовая подтверждённая карточка не выбрасывается в карантин из-за
+  // мелкой стилистики. Проверки на разрыв фактов остаются жёсткими.
+  const SOFT_PHRASES = ["позиция каталога", "представляет собой", "обеспечивает", "предназначен"];
+  const editorialWarnings = [];
+  const _edText = [(polish.editorial.lead || ""), ...(polish.editorial.pros || []), ...(polish.editorial.tradeoffs || []), (polish.editorial.verdict || "")].join(" ");
+  const _lower = _edText.toLowerCase();
+  for (const ph of SOFT_PHRASES) {
+    if (_lower.includes(ph)) editorialWarnings.push(`template_phrase:${ph}`);
+  }
+  for (const [i, f] of (polish.editorial.faq || []).entries()) {
+    const q = String((f && f.q) || "").trim();
+    if (!q) editorialWarnings.push(`empty_faq_q:${i}`);
+    else if (!q.endsWith("?") && !q.endsWith("？")) editorialWarnings.push(`faq_not_question:${i}`);
   }
   const autoApproved = seoDecision === "APPROVE" && qgDecision === "APPROVE" && polish.indexabilityPassed;
   const status = autoApproved ? "AUTO_APPROVED" : "QUARANTINED";
@@ -269,6 +302,8 @@ for (const entry of entries) {
     semanticVerifierFailed: Boolean(semanticVerifierFailed),
     semanticVerifierReason: semanticVerifierReason || null,
     editorial: polish.editorial,
+    editorial_warnings: editorialWarnings,
+    editorial_faq_sanitized: faqSanitized ? faqSanitized.removed : [],
     rejectedClaims,
     cardVersion: composed.cardVersion,
   };
@@ -277,6 +312,9 @@ for (const entry of entries) {
   console.log(
     `${status.padEnd(13)} | ${item.name.padEnd(10)} | supported=${supportedClaims.length} rejected=${rejectedClaims.length} | seo=${seoDecision} qg=${qgDecision} index=${polish.indexabilityPassed}`
   );
+  if (report.editorial_warnings.length > 0) {
+    console.log(`   editorial_warnings: ${report.editorial_warnings.join(", ")}`);
+  }
   if (!autoApproved) {
     console.log("   reasons:", [...report.seoReasons, ...report.qualityGateReasons, ...report.indexabilityIssues]);
   }

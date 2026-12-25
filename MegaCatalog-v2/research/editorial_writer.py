@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import re
 import sys
@@ -9,21 +9,31 @@ from scripts.pipeline_guards import parse_json_resilient
 def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str, sources_count: int, checked_date: str) -> dict:
     facts = [{"cat": c["category"], "text": c["statement"]} for c in supported_claims]
     prompt = (
-        f"Write a natural, calm, helpful Russian editorial summary for '{item_name}' using ONLY the facts below. "
-        "Rules: do not invent any new numbers, prices, features, or claims; do not repeat the same fact across lead, tradeoffs, verdict, and faq; "
-        "avoid marketing cliches and robotic phrasing like 'позиция каталога'. "
-        'Return JSON only: {"lead":"2 natural sentences","pros":["up to 3 short distinct points"],'
-        '"tradeoffs":["up to 3 distinct caveats or limits"],"verdict":"1-2 practical sentences on who it fits and who should skip it",'
-        '"faq":[{"q":"...","a":"..."}]}\n'
+        f"Ты опытный редактор каталога family-friendly продуктов. Напиши для '{item_name}' "
+        "естественный, тёплый, практичный текст для родителей — будто объясняешь сервис "
+        "знакомому человеку. Используй ТОЛЬКО факты ниже: не придумывай числа, цены, функции "
+        "и утверждения. Избегай маркетинговых шаблонов и механичных слов («позиция каталога», "
+        "«представляет собой», «обеспечивает», «предназначен»). Каждая мысль — своя, конкретная, "
+        "разговорная; не повторяй один факт в lead, tradeoffs, verdict и faq.\n"
+        "TRADEOFFS: каждое ограничение опиши так, как это понимает родитель в практическом "
+        "смысле — что это значит для семьи в быту, строго по факту (не добавляй оценок и "
+        "не выдумывай последствий, которых в фактах нет).\n"
+        "FAQ: вопросы должны быть живыми, как их реально задают родители — по разным аспектам: "
+        "цена/оплата, возраст и лимиты, настройка или начало использования. Ответ — прямой и "
+        "простой, строго по факту из списка.\n"
+        'Оформи JSON: {"lead":"2 естественных предложения — что это и для кого",'
+        '"pros":["до 3 коротких разговорных пунктов"],"tradeoffs":["до 3 конкретных нюансов или ограничений, с практической расшифровкой"],'
+        '"verdict":"1-2 практичных предложения — кому подойдёт и кому стоит подумать"],'
+        '"faq":[{"q":"живой вопрос родителя (цена, возраст/лимиты, настройка)","a":"простой ответ по факту"}]} — faq обязательно 2-3 вопроса по разным аспектам, каждый по отдельному факту из списка.\n'
         + json.dumps(facts, ensure_ascii=False)
     )
     data, res = None, {}
     for _att in range(2):
         res = generate_content(
             prompt,
-            temperature=0.2,
+            temperature=0.3,
             max_output_tokens=4096,
-            system_instruction="Return valid JSON only in natural Russian.",
+            system_instruction="Return valid JSON only, in natural warm Russian, no template phrases.",
         )
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", res["text"].strip())
         try:
@@ -47,11 +57,30 @@ if __name__ == "__main__":
     slug = sys.argv[1]
     base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research" / slug / "gemini-runs"
     run_dir = sorted(base.iterdir())[-1]
+    # Прямо из dossier (stage4-dossier.json) — он создаётся до вызова этого
+    # скрипта pipeline'ом. draft-report.json записывается ПОСЛЕ генерации
+    # editorial, поэтому для новой карточки его может ещё не быть.
+    item_name, checked_date = None, ""
+    dossier_fp = run_dir / "stage4-dossier.json"
+    if dossier_fp.exists():
+        ds = json.loads(dossier_fp.read_text(encoding="utf-8"))
+        item_name = (ds.get("item") or {}).get("name")
     dr_fp = run_dir / "draft-report.json"
-    if not dr_fp.exists():
+    if not item_name and dr_fp.exists():
+        rep = json.loads(dr_fp.read_text(encoding="utf-8"))
+        item_name = rep.get("itemName")
+    # Дата проверки: evaluatedAt из draft-report, иначе дату из имени
+    # run-директории (timestamp в формате YYYYMMDD-HHMMSS-...).
+    if not checked_date and dr_fp.exists():
+        rep = json.loads(dr_fp.read_text(encoding="utf-8"))
+        checked_date = str(rep.get("evaluatedAt") or "")[:10]
+    if not checked_date:
+        m = re.search(r"(\d{8})", run_dir.name)
+        if m:
+            checked_date = f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:8]}"
+    if not item_name:
         raise SystemExit(0)
-    rep = json.loads(dr_fp.read_text(encoding="utf-8"))
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
     sem = json.loads((run_dir / "semantic-assessments.json").read_text(encoding="utf-8"))
     sup = [c for c in bundle["claims"] if sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
-    write_editorial(run_dir, sup, rep["itemName"], len(bundle["sources"]), rep["evaluatedAt"][:10])
+    write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date)
