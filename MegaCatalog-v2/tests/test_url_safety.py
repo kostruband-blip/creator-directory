@@ -11,6 +11,7 @@
 доступности тарифа/функции/услуги.
 """
 
+import socket
 import sys
 import unittest
 from pathlib import Path
