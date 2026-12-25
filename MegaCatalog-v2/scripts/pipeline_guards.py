@@ -29,11 +29,22 @@ def _is_record(obj):
     return isinstance(obj, dict) and any(obj.get(k) for k in _RECORD_KEYS)
 
 
-def parse_json_resilient(raw_text: str):
+def parse_json_resilient(raw_text: str, *, allow_partial_recovery: bool = True):
+    """Разбор JSON с отказом от опасного repair.
+
+    Параметр `allow_partial_recovery=True` (обратная совместимость для
+    существующих вызовов) позволяет частичному восстановлению через
+    raw_decode-скан «понятных» записей. Строгий режим
+    `allow_partial_recovery=False` используется при разборе ответов модели:
+    при ошибке декодирования разбор прерывается без извлечения обрывков,
+    и ошибка пробрасывается — данные не превращаются в неподтверждённые.
+    """
     cleaned = _clean_json_text(raw_text)
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
+        if not allow_partial_recovery:
+            raise
         dec = json.JSONDecoder()
         items = []
         idx, n = 0, len(cleaned)
@@ -67,6 +78,27 @@ def parse_json_resilient(raw_text: str):
         if items:
             return items
         raise
+
+
+def parse_json_diagnosed(raw_text: str) -> dict:
+    """FIX-EVIDENCE-01 (Блок A): диагностический разбор JSON-ответа модели.
+
+    Возвращает dict с полями: raw_text (точное содержимое ответа), cleaned
+    (очищенное представление), data (разобранные данные или None), error
+    (описание ошибки декодирования или None), recovered (False — строгий
+    режим: без извлечения обрывков через raw_decode).
+
+    Не меняет символы, числа, URL и цитаты в ответе. Если разбор не удался,
+    data=None, ошибка сохраняется, а не «ремонтируется» в неподтверждённые
+    данные.
+    """
+    raw = raw_text or ""
+    cleaned = _clean_json_text(raw)
+    try:
+        data = json.loads(cleaned)
+        return {"raw_text": raw, "cleaned": cleaned, "data": data, "error": None, "recovered": False}
+    except json.JSONDecodeError as exc:
+        return {"raw_text": raw, "cleaned": cleaned, "data": None, "error": str(exc), "recovered": False}
 
 def probe_candidate_url(url: str, min_chars: int = 1200, timeout: int = 12) -> tuple[bool, str]:
     if not re.match(r"^https?://", (url or "").strip(), re.I):

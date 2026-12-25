@@ -14,11 +14,34 @@ CHUNK_SIZE = 9
 
 
 def _row_for(c, ev_map):
+    """FIX-EVIDENCE-01 (Блок C): row для семантической оценки.
+
+    Все найденные фрагменты evidence_spans[] передаются на оценку (каждый
+    фрагмент как отдельный элемент). Обратная совместимость: при наличии
+    одного excerpt по старому контракту строка ведёт себя как раньше.
+    """
+    excerpts = []
+    spans = c.get("evidence_spans")
+    if isinstance(spans, list) and spans:
+        for _sp in spans:
+            if isinstance(_sp, dict):
+                _q = _sp.get("normalized_quote") or _sp.get("original_quote")
+            else:
+                _q = _sp
+            if _q and str(_q) not in excerpts:
+                excerpts.append(str(_q))
+    for i in c.get("evidenceIds") or []:
+        _ex = ev_map.get(i, "")
+        if _ex and _ex not in excerpts:
+            excerpts.append(_ex)
     return {
         "id": c["id"],
         "cat": c["category"],
         "statement": c["statement"],
-        "excerpt": " | ".join(ev_map.get(i, "") for i in c["evidenceIds"]),
+        "excerpt": " | ".join(excerpts),
+        # FIX-EVIDENCE-01 (Блок C): все найденные фрагменты — для оценки
+        # model-верификатором в полном объёме.
+        "evidence_spans": [{"quote": e} for e in excerpts],
     }
 
 
@@ -91,7 +114,13 @@ def _assess_one(c, rec, ev_map):
 def _read_existing(run_dir: Path) -> dict:
     out_path = run_dir / "semantic-assessments.json"
     if not out_path.exists():
-        return {"model": None, "counts": {}, "assessments": {}}
+        return {
+            "model": None, "counts": {}, "assessments": {},
+            # FIX-EVIDENCE-01 (Блок C): диагностические статусы
+            # (not_assessed / assessment_failed) — не часть контракта
+            # ClaimStatus, записываются отдельно.
+            "diagnostics": {},
+        }
     try:
         data = json.loads(out_path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and isinstance(data.get("assessments"), dict):
@@ -99,16 +128,27 @@ def _read_existing(run_dir: Path) -> dict:
                 "model": data.get("model"),
                 "counts": data.get("counts") or {},
                 "assessments": data["assessments"],
+                "diagnostics": data.get("diagnostics") or {},
             }
     except (json.JSONDecodeError, OSError):
         pass
-    return {"model": None, "counts": {}, "assessments": {}}
+    return {
+        "model": None, "counts": {}, "assessments": {},
+        "diagnostics": {},
+    }
 
 
-def _save(out_path: Path, model, counts, assessments):
+def _save(out_path: Path, model, counts, assessments, diagnostics=None):
     out_path.write_text(
         json.dumps(
-            {"model": model, "counts": counts, "assessments": assessments},
+            {
+                "model": model,
+                "counts": counts,
+                "assessments": assessments,
+                # FIX-EVIDENCE-01 (Блок C): диагностические статусы и их
+                # счётчики — отдельно от контракта ClaimStatus.
+                "diagnostics": diagnostics or {},
+            },
             ensure_ascii=False,
             indent=2,
         ),
@@ -137,6 +177,22 @@ def build_verify_prompt(rows: list) -> str:
     )
 
 
+def _finalize_diagnostics(pending: list, assessments: dict, diagnostics: dict) -> tuple[dict, dict]:
+    """FIX-EVIDENCE-01 (Блок C): финальная разметка диагностических статусов.
+
+    Claim, которые не дошли до оценки в этом прогоне, получают статус
+    not_assessed; claimed с оценкой остаются в assessments (контракт
+    ClaimStatus не меняется). Возвращает (diagnostics, diag_counts).
+    """
+    for c in pending:
+        if c["id"] not in assessments and c["id"] not in diagnostics:
+            diagnostics[c["id"]] = {"status": "not_assessed", "reason": "not_attempted"}
+    diag_counts = {}
+    for d in diagnostics.values():
+        diag_counts[d["status"]] = diag_counts.get(d["status"], 0) + 1
+    return diagnostics, diag_counts
+
+
 def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
     claims = bundle.get("claims") or []
@@ -151,6 +207,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
 
     assessments = state["assessments"]
     counts = dict(state["counts"])
+    diagnostics = dict(state["diagnostics"])
     pending = [c for c in claims if c["id"] not in assessments]
     model_used = state["model"]
 
@@ -169,12 +226,30 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
         chunk = pending[start : start + CHUNK_SIZE]
         rows = [_row_for(c, ev_map) for c in chunk]
         prompt = build_verify_prompt(rows)
-        res = generate_content(
-            prompt,
-            temperature=0.0,
-            max_output_tokens=4096,
-            system_instruction="Return valid JSON only.",
-        )
+        try:
+            res = generate_content(
+                prompt,
+                temperature=0.0,
+                max_output_tokens=4096,
+                system_instruction="Return valid JSON only.",
+            )
+        except Exception as exc:
+            # FIX-EVIDENCE-01 (Блок C): сбой чанка не роняет прогон —
+            # claim чанка отмечены assessment_failed (диагностика, не
+            # ClaimStatus), остальные чанки продолжаются.
+            for c in chunk:
+                diagnostics[c["id"]] = {
+                    "status": "assessment_failed",
+                    "reason": f"chunk_error:{type(exc).__name__}:{str(exc)[:200]}",
+                }
+            _save(out_path, model_used, counts, assessments, diagnostics)
+            print(
+                f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
+                f"{start // CHUNK_SIZE + 1} error {type(exc).__name__} — "
+                f"claims чанка отмечены assessment_failed",
+                flush=True,
+            )
+            continue
         model_used = res.get("model") or model_used
         by_id = _parse_results(res.get("text", ""))
 
@@ -184,6 +259,10 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             if rec is None:
                 # В этом чанке этот claim не вернулся — пропускаем (остаётся pending
                 # для следующего запуска / попытки). Не ставим fabricated verdict.
+                diagnostics[c["id"]] = {
+                    "status": "assessment_failed",
+                    "reason": "no_verdict_in_chunk",
+                }
                 continue
             assessments[c["id"]] = _assess_one(c, rec, ev_map)
             verdict = assessments[c["id"]]["verdict"]
@@ -191,7 +270,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             chunk_ok += 1
 
         # Сохраняем после каждого успешного чанка (добор при повторе).
-        _save(out_path, model_used, counts, assessments)
+        _save(out_path, model_used, counts, assessments, diagnostics)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
             f"{start // CHUNK_SIZE + 1} ({len(chunk)} claims, {chunk_ok} assessed) "
@@ -199,9 +278,14 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             flush=True,
         )
 
+    # FIX-EVIDENCE-01 (Блок C): claim, которые не дошли до оценки в этом
+    # прогоне, получают диагностический статус not_assessed.
+    diagnostics, diag_counts = _finalize_diagnostics(pending, assessments, diagnostics)
+    _save(out_path, model_used, counts, assessments, diagnostics)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
-        f"counts={counts} assessed={len(assessments)} -> {out_path.name}",
+        f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "
+        f"-> {out_path.name}",
         flush=True,
     )
     return out_path
