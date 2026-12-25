@@ -1,0 +1,137 @@
+{
+  "candidate_id": "0b4878e1a660bfc2f102",
+  "item_id": "homer",
+  "item_name": "HOMER",
+  "fetched_at": "2026-12-25T09:22:32Z",
+  "fetch_results": [
+    {
+      "url": "https://learnwithhomer.com",
+      "text_length": 3233,
+      "status": "fetched"
+    },
+    {
+      "url": "https://learnwithhomer.com/about",
+      "text_length": 3001,
+      "status": "fetched"
+    },
+    {
+      "url": "https://learnwithhomer.com/about-us",
+      "text_length": 4821,
+      "status": "fetched"
+    },
+    {
+      "url": "https://learnwithhomer.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 4810,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/collections",
+      "status": "duplicate_text",
+      "text_length": 4854,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/categories",
+      "status": "duplicate_text",
+      "text_length": 4843,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 4821,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/",
+      "status": "duplicate_text",
+      "text_length": 3233,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/return",
+      "status": "duplicate_text",
+      "text_length": 4799,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/promo",
+      "status": "duplicate_text",
+      "text_length": 4788,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/goods",
+      "status": "duplicate_text",
+      "text_length": 4788,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/faq",
+      "status": "duplicate_text",
+      "text_length": 4766,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 4810,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/help",
+      "status": "duplicate_text",
+      "text_length": 4777,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 4898,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://learnwithhomer.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 4865,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 13,
+  "gemini_model": "gemini-3-flash-preview",
+  "gemini_usage": {
+    "promptTokenCount": 2960,
+    "candidatesTokenCount": 868,
+    "totalTokenCount": 5408,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2960
+      }
+    ],
+    "thoughtsTokenCount": 1580,
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 54,
+  "claims_accepted_after_exact_quote_check": 36,
+  "claims_linked_to_evidence": 36,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 53,
+  "quote_match_fuzzy": 1,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 18
+  },
+  "evidence_count": 36,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/homer/gemini-runs/20261225-092232-395093"
+}

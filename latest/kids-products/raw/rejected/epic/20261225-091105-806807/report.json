@@ -1,0 +1,134 @@
+{
+  "candidate_id": "a6565a4620367b9c430f",
+  "item_id": "epic",
+  "item_name": "Epic",
+  "fetched_at": "2026-12-25T09:11:05Z",
+  "fetch_results": [
+    {
+      "url": "https://www.getepic.com",
+      "text_length": 1324,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.getepic.com/about",
+      "text_length": 3539,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.getepic.com/about-us",
+      "text_length": 4235,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.getepic.com/catalog",
+      "text_length": 4184,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.getepic.com/collections",
+      "status": "duplicate_text",
+      "text_length": 4242,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/categories",
+      "status": "duplicate_text",
+      "text_length": 4190,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 4187,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/payment",
+      "status": "duplicate_text",
+      "text_length": 4184,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/return",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.getepic.com/promo",
+      "text_length": 4361,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.getepic.com/goods",
+      "status": "duplicate_text",
+      "text_length": 4180,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/faq",
+      "text_length": 12362,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.getepic.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 4184,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/help",
+      "status": "duplicate_text",
+      "text_length": 4177,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 4201,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.getepic.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 4193,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 8514,
+    "candidatesTokenCount": 110,
+    "totalTokenCount": 8624,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8514
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 18,
+  "claims_accepted_after_exact_quote_check": 14,
+  "claims_linked_to_evidence": 14,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 12,
+  "quote_match_fuzzy": 5,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 1,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 19,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261225-091105-806807"
+}

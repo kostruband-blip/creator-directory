@@ -1,0 +1,82 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет научить ребенка читать по проверенной методике дома, но тратит много времени на подготовку уроков и не знает, с чего начать.",
+      "target_user": "Родитель ребенка в возрасте от 3 до 8 лет",
+      "workflow": [
+        "Использовать приложение для обучения и практики, где игры и песни учат одному звуку за раз и не двигаются дальше, пока ребенок не усвоит материал.",
+        "Получать по почте каждый месяц набор Practice Pack, содержащий рабочие тетради с карандашом для письма и рисования, а также сюжетные книги для чтения.",
+        "Заниматься по 15–20 минут в день, используя уже готовый урок на сегодняшний вечер без необходимости самостоятельно придумывать план."
+      ],
+      "expected_output": "Ребенок учится читать по шагам, используя цифровые и бумажные материалы, а родитель избавлен от необходимости самостоятельно составлять планы уроков.",
+      "required_features": [
+        "Digital learning app",
+        "Monthly Practice Pack delivery",
+        "Step-by-step reading curriculum"
+      ],
+      "limitations": [
+        "Ограничено возрастным диапазоном от 3 до 8 лет и детьми, читающими на уровне не выше 2 класса."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.hookedonphonics.com/",
+          "source_type": "official",
+          "exact_quote": "Every month, real books, workbooks and stickers come to your door, matched to the app lessons they’re working on.",
+          "supports": "Доставка ежемесячных материалов на дом, совпадающих с уроками в приложении."
+        },
+        {
+          "source_url": "https://www.hookedonphonics.com/",
+          "source_type": "official",
+          "exact_quote": "You never have to invent a lesson at seven o’clock. It tells you what’s next.",
+          "supports": "Отсутствие необходимости самостоятельно придумывать уроки по вечерам."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "В семье несколько детей разного возраста, которым нужно индивидуальное обучение чтению в рамках одной подписки.",
+      "target_user": "Родитель нескольких детей",
+      "workflow": [
+        "Оформить подписку, которая включает доступ к приложению для нескольких учеников.",
+        "Настроить индивидуальное отслеживание прогресса для каждого ребенка в личном кабинете."
+      ],
+      "expected_output": "Возможность заниматься с несколькими детьми в рамках одной подписки с раздельным трекингом прогресса.",
+      "required_features": [
+        "Multi-learner support",
+        "Individual progress tracking"
+      ],
+      "limitations": [
+        "Подписка включает доступ для трех учеников, а физические наборы приходят по одному на подписку (с возможностью докупить дополнительные)."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.hookedonphonics.com/access-resources/faqs/",
+          "source_type": "official",
+          "exact_quote": "Your subscription includes app access for up to three separate learners. Each learner’s progress is tracked individually.",
+          "supports": "Поддержка до трех учеников с индивидуальным отслеживанием прогресса в приложении."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "One-time purchase kits (Complete Phonics Bundle)",
+      "note": "Покупка готовых наборов разовым платежом без оформления ежемесячной подписки.",
+      "exact_quote": "Prefer to buy once ? No subscription needed — these bundles are yours to keep.",
+      "source_url": "https://www.hookedonphonics.com/pricing-page/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

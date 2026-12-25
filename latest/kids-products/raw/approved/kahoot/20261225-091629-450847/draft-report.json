@@ -1,0 +1,323 @@
+{
+  "slug": "kahoot",
+  "itemName": "Kahoot!",
+  "runId": "20261225-091629-450847",
+  "evaluatedAt": "2026-12-25T09:25:11Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "publishable": true,
+  "supportedCount": 30,
+  "rejectedCount": 31,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Kahoot! помогает превратить семейные вечера или занятия с детьми в весёлую игру с любимыми героями Disney. Здесь можно создавать собственные викторины из учебников или презентаций, используя фотографии и даже свои конспекты.",
+    "pros": [
+      "Праздничные зимние игры с персонажами Disney и Микки Маусом охватывают математику, науки и языки",
+      "Можно легко превратить готовые PDF-файлы или презентации Canva и PowerPoint в интерактивные вопросы с помощью искусственного интеллекта",
+      "Во время игры участники могут отправлять забавные эмодзи и задавать вопросы прямо со своих устройств"
+    ],
+    "tradeoffs": [
+      "На бесплатном тарифе Kahoot! Go в одной игре могут участвовать не больше 10 человек, поэтому для большой компании или класса этого не хватит",
+      "Если в вопросе с несколькими вариантами ответа ребёнок выберет хотя бы один неверный пункт, он теряет вообще все баллы за этот вопрос",
+      "При ответе текстом длина слова или фразы не должна превышать 20 символов, длинную мысль написать не получится"
+    ],
+    "verdict": "Сервис отлично подойдёт семьям, которые хотят совместить учёбу и весёлые игры с известными персонажами. Тем, кому нужны большие компании игроков или расширенные функции, стоит присмотреться к платным подпискам.",
+    "faq": [
+      {
+        "q": "Сколько стоит подписка и какие есть варианты оплаты?",
+        "a": "Базовый план Kahoot! Go полностью бесплатный. Платные подписки начинаются от 3 долларов в месяц при оплате сразу за год, а все указанные цены уже включают налог на добавленную стоимость."
+      },
+      {
+        "q": "Сколько людей может участвовать в одной игре на бесплатном тарифе?",
+        "a": "Бесплатный план для личного использования позволяет играть группам размером до 10 человек в одной сессии."
+      },
+      {
+        "q": "Как можно быстро сделать игру из своих материалов?",
+        "a": "В сервисе есть функция искусственного интеллекта, которая превращает PDF-файлы объемом до 1, 3 или 150 страниц в готовые интерактивные игры."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (11) на 2026-12-25.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-f914e1f76e5c",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Пользовательские тарифные планы и подписки Kahoot! предлагают различные лимиты участников на одну сессию, составляющие 10, 50, 100, 200 или 800 участников.",
+      "reason": "missing_numbers_in_excerpt:10,100,200,50,800"
+    },
+    {
+      "id": "clm-e18027275327",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Инструменты для командных режимов поддерживают создание групп или команд с лимитом участников от 3 до 25 человек в зависимости от выбранного плана.",
+      "reason": "missing_numbers_in_excerpt:25,3"
+    },
+    {
+      "id": "clm-2e7ef654caab",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Платформа поддерживает оплату в различных валютах, включая доллары США, евро, британские фунты, норвежские кроны, иены и бразильские реалы.",
+      "reason": "В выписке перечислены доллары США, евро, фунты, кроны, новозеландские, австралийские, канадские доллары, иены, песо, сингапурские доллары и реалы, но не утверждается явно весь список из текста."
+    },
+    {
+      "id": "clm-2ff007a953fd",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Бесплатный план Kahoot! Go для высшего образования ограничивает количество участников до 10 человек в одной игре.",
+      "reason": "Выписка упоминает лимит до 10 участников, но в ней отсутствует контекст высшего образования."
+    },
+    {
+      "id": "clm-b4695066a252",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "План Kahoot!+ Bronze устанавливает лимит в 50 участников для проведения живых сессий.",
+      "reason": "Выписка содержит лимит 50 участников, но название плана Kahoot!+ Bronze в ней не упомянуто."
+    },
+    {
+      "id": "clm-4a96622c95ab",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Подписка уровня Silver позволяет подключать до 100 участников к одной интерактивной игре.",
+      "reason": "Выписка содержит лимит 100 участников, но название уровня Silver в ней отсутствует."
+    },
+    {
+      "id": "clm-44f46883a8a5",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "В рамках плана Kahoot!+ Gold максимальное количество участников в одной сессии составляет 200 человек.",
+      "reason": "Выписка содержит лимит 200 участников, но название плана Kahoot!+ Gold не упомянуто."
+    },
+    {
+      "id": "clm-9f6bdd98213d",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "План Kahoot! One предусматривает лимит до 800 участников для проведения масштабных мероприятий.",
+      "reason": "Выписка подтверждает лимит 800 участников, но условие о 'масштабных мероприятиях' в тексте отсутствует."
+    },
+    {
+      "id": "clm-e2beef376e81",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Инструмент генерации вопросов из PDF-файлов в бесплатной версии и плане Bronze ограничен обработкой только одной страницы документа.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-ea4141292537",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Планы Gold и One поддерживают автоматическое создание вопросов из PDF-файлов объемом до 150 страниц.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-7805dd9af580",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Текст вопроса в викторинах и заданиях типа «верно/неверно» ограничен 120 символами.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-8c94ea02a942",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "В мобильном приложении Kahoot! пользователи плана Bronze могут пригласить в учебную группу не более 5 участников.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-218febf743f8",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Персональные планы подписки Kahoot! включают возможность создания до 5 детских профилей.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-1d112b336376",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "В бесплатной версии сервиса пользователю доступно добавление только одного изображения в создаваемую игру.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-6d34ea958969",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Подписка Kahoot!+ Bronze стоимостью 3 доллара в месяц требует ежегодной оплаты в размере 36 долларов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-6234267113c5",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Стоимость подписки Kahoot! One Ultra для сообществ составляет 49 долларов в месяц без учета скидок.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-1c8db54f797c",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Платформа Kahoot! предоставляет инструменты для преподавателей, студентов, друзей и семей.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-8d1c30506ba1",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Сервис используется миллионами профессионалов по всему миру для проведения презентаций, встреч, мероприятий и тренингов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-0960f33e3d48",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Kahoot! предлагает специализированные решения для бизнеса и профессионалов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-fa031d8bf0ce",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Платформу используют миллионы тренеров и руководителей команд для взаимодействия со своей аудиторией.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-f580d614beb0",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Сервис включает разделы, предназначенные специально для детей и родителей.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-480a65d89201",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Продукт предлагает решения для сферы высшего образования.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-dbcf63ef555e",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Контент платформы подходит для учащихся любого возраста.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-b2a1e45b1517",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Платформа Kahoot! Academy предназначена для учителей и издателей, позволяя им обмениваться контентом и инструментами для обучения.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-d3e7fa12340f",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Платформа предлагает тарифные планы, ориентированные на персональное использование и студентов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-527c569370ea",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Сервис предоставляет инструменты для подготовки к экзаменам и самостоятельного обучения.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-df778ad7562a",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Указанные цены на тарифные планы Kahoot! 360 не включают налог на добавленную стоимость (НДС).",
+      "reason": "missing_numbers_in_excerpt:360"
+    },
+    {
+      "id": "clm-adccdbf9d5a7",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Тарифный план Kahoot!+ Bronze для обучения имеет лимит в 50 участников для одной игровой сессии.",
+      "reason": "В тексте указан лимит в 50 участников, но не уточняется, что это именно план 'Kahoot!+ Bronze'."
+    },
+    {
+      "id": "clm-0412ea2937c1",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Доступ к премиальным игровым режимам и функции оценки уверенности (Confidence experience) в некоторых планах предоставляется только в рамках пробного периода (Trial).",
+      "reason": "В отрывке указано наличие пробного периода (Trial), но не утверждается, что это единственный способ доступа к данным функциям."
+    },
+    {
+      "id": "clm-54571f5c9e97",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Коммерческие права на использование платформы для проведения внешних вебинаров и конференций предоставляются только в плане Pro Ultra.",
+      "reason": "В отрывке упоминаются коммерческие права, но не указано, что они доступны исключительно в плане Pro Ultra."
+    },
+    {
+      "id": "clm-292ac76787da",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Функция автоматического создания игр на основе URL-адресов недоступна в тарифных планах Kahoot!+ Bronze и Silver.",
+      "reason": "Отрывок описывает функцию, но не содержит информации об ограничениях для планов Bronze и Silver."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-kahoot-1",
+    "itemId": "kahoot",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Kahoot!: draft v1 (30 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-7c44addd2914",
+      "clm-0ba940ecbe61",
+      "clm-692eaceb83b8",
+      "clm-86b531fb84c3",
+      "clm-0ecd8af64768",
+      "clm-ab82204f5dfb",
+      "clm-44187402deb5",
+      "clm-7860331a0817",
+      "clm-ea3bc9ce421e",
+      "clm-e963a325d18c",
+      "clm-4a5a619bb94c",
+      "clm-ac34a75ee30a",
+      "clm-d256286b1150",
+      "clm-c4b27354ee3c",
+      "clm-b572fe233d10",
+      "clm-67604c767e8d",
+      "clm-983fe05138ef",
+      "clm-f0a09ad92724",
+      "clm-e7b9bed606a8",
+      "clm-6ed4eea2f43c",
+      "clm-b0b45cfbc017",
+      "clm-b306105ac2b3",
+      "clm-5665daf91390",
+      "clm-52ab60022dcb",
+      "clm-43a1a554c347",
+      "clm-d8848c1dd608",
+      "clm-a9c9e8d77fa1",
+      "clm-7e593160a1dd",
+      "clm-085e1015d655",
+      "clm-49dcd9b0c613"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      }
+    ],
+    "createdAt": "2026-12-25T09:25:11Z"
+  }
+}

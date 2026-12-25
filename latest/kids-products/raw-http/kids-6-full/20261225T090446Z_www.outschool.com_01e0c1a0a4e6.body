@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+      <title>Outschool - Live Online Classes for Kids | Thousands of Classes, Ages 3-18</title>
+      
+      <meta name="fragment" content="!"/>
+      <meta charSet="utf-8"/>
+      <link rel="icon" type="image/png" href="https://static2.outschool.com/master/public/backend/OS_Favicon_32px.32397f0fed0452c617017cd97c5214d3.png" sizes="32x32" />
+      <link rel="icon" type="image/png" href="https://static2.outschool.com/master/public/backend/OS_Favicon_16px.08980ade53815047d28657ea63aa123f.png" sizes="16x16" />
+      <link rel="icon" type="image/svg+xml" href="https://static2.outschool.com/master/public/backend/OS_Favicon_32px.75e56fd0248e0ab17d2405baba9a49df.svg" />
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="dns-prefetch" href="https://browser.sentry-cdn.com">
+      <link rel="preconnect" href="https://browser.sentry-cdn.com" crossorigin>
+      <meta http-equiv="Pragma" content="no-cache"/>
+      <meta http-equiv="Expires" content="-1"/>
+      <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+      <meta property="fb:app_id" content="1220106531349298"/>
+      <meta property="og:site_name" content="Outschool"/>
+      <meta name="twitter:site" content="@outschooler"/>
+      <meta name="p:domain_verify" content="4713fbb84c1cbb710fc909c99eeec862"/>
+      <!-- IMPORTANT: When updating the version also update the integrity check -->
+      <script
+        src="https://browser.sentry-cdn.com/8.35.0/bundle.tracing.min.js"
+        integrity="sha384-HBQIJL+IrDbEVjgpc8++BYILkGtEDcGu4xpExrAPU+gUi/DgkMNYH2eE/m7lbHBz"
+        crossorigin="anonymous"
+      ></script>
+      <script
+        src="https://browser.sentry-cdn.com/8.35.0/captureconsole.min.js"
+        integrity="sha384-bk3ex/mihZnBB/z6ZEF/dSUxOilmWyeD2Ut0Shl7Jgk+A6YPwhSd7jetwyg48VQY"
+        crossorigin="anonymous"
+      ></script>
+
+      <script type="text/javascript">
+        function sentryBeforeNavigate(context) {
+          context.name = function sentryTransactionGrouper(location) {
+    // matches uuids anywhere in the string
+    const uuidMatcher = /[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}/gi;
+    let result = location.pathname;
+    if (/^\/online-classes\/[^/]+$/.test(result)) {
+        // matches '/online-classes/some-category
+        return "/online-classes/<category>";
+    } else if (/^\/classes\/.+-[0-9A-Za-z]{8}\/?$/.test(result)) {
+        // matches '/classes/some-class-Abcde123'
+        return "/classes/<activity_slug>";
+    } else if (/^\/classes\/.+-[0-9A-Za-z]{8}\/enroll\/?$/.test(result)) {
+        // matches '/classes/some-class-Abcde123/enroll
+        return "/classes/<activity_slug>/enroll";
+    } else if (/^\/classes\/[0-9A-Za-z]{8}\/?$/.test(result)) {
+        // matches '/classes/Abcde123'
+        return "/classes/<slug_id>";
+    } else if (/^\/classes\/[0-9A-Za-z]{8}\/[a-z]+\/?$/.test(result)) {
+        // matches '/classes/Abcde123/whatever'
+        return result.replace(/\/[0-9A-Za-z]{8}\//, "/<slug_id>/");
+    } else if (/^\/teachers\/[^/]+$/.test(result) && !uuidMatcher.test(result)) {
+        // matches '/teachers/whatever-name-but-no-more-slashes-and-not-uuid'
+        return "/teachers/<leader_link>";
+    }
+    // replace all uuids regardless of location
+    result = result.replace(uuidMatcher, "<uuid>");
+    return result;
+}(window.location);
+          return context;
+        }
+
+        window.Sentry && window.Sentry.captureConsoleIntegration && window.Sentry.init({
+          dsn: "https://78def03cb6344381bfe5f31eb31822f9@sentry.io/86709",
+          release: "dbd1612fd831b47e6fcc85b0c1bb4f10ce8828ad",
+          environment: "production",
+          enabled: true,
+          tracesSampleRate: 0.01, // send traces for 1% of traffic
+          attachStacktrace: true, // allows us to use thirdPartyFilters
+          integrations: function(integrations) {
+            integrations = true ? integrations : integrations.filter(function (integration) {return integration.name !== 'Breadcrumbs'});
+            integrations.push(window.Sentry.captureConsoleIntegration({
+              levels: ['error'] // don't send logs or warnings, just errors
+            }));
+            integrations.push(window.Sentry.browserTracingIntegration({
+              tracingOrigins: [], // don't attach sentry-trace header anywhere for now
+              beforeNavigate: sentryBeforeNavigate,
+            }));
+            return integrations;
+          },
+          beforeSend: function sentryEventFilter(event, hint) {
+    if (hint?.originalException instanceof window.Event && hint.originalException.name === "AbortError") {
+        return null;
+    }
+    if (hint?.originalException instanceof window.CustomEvent) {
+        try {
+            let stringifiedDetail = null;
+            try {
+                stringifiedDetail = JSON.stringify(hint.originalException.detail);
+            } catch (err) {
+                stringifiedDetail = "could not stringify... maybe recursion in detail object? " + (err instanceof Error ? err.message : String(err));
+            }
+            return new Error(`CustomEvent replacement. ${hint.originalException.type}; ${stringifiedDetail}`);
+        } catch (err) {
+            return new Error(`CustomEvent replacement. failure: ${err instanceof Error ? err.message : String(err)}`);
+        }
+    }
+    const versionString = window.navigator?.appVersion || window.navigator?.userAgent;
+    // Ignore Chrome 68.0.3440 because it is a bot from AWS causing too much noise
+    if (versionString && versionString.indexOf("Chrome/68.0.3440") > -1) {
+        return null;
+    }
+    return event;
+},
+          beforeBreadcrumb: function(breadcrumb, hint) {
+            if (breadcrumb.category === 'ui.click') {
+              const { target } = hint?.event;
+              if (target?.ariaLabel) {
+                breadcrumb.message = target.ariaLabel;
+              }
+            }
+            return breadcrumb;
+           },
+        });
+        window.Sentry && window.Sentry.getCurrentScope().setTag("logger", "javascript");
+        window.Sentry && window.Sentry.getCurrentScope().setTag("clientVersion", 435);
+        window.osSentryBotTags = {
+          cloudflare_bot_score: 1,
+          cloudflare_bot_verified: false,
+          likely_automated: true
+        };
+        // https://www.intercom.com/help/en/articles/2894-customize-the-intercom-messenger-technical
+        window.intercomSettings = {
+          // https://www.intercom.com/help/en/articles/180-localize-intercom-to-work-with-multiple-languages#:~:text=Can%20I%20control%20the%20language%20of%20the%20in%2Dapp%20Messenger%20UI%3F%C2%A0
+          language_override: "en",
+          hide_default_launcher: true
+        };
+        window.process = {env: {}}
+      </script>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+      <script id="os-segment" type="text/javascript">!function(){var analytics=window.analytics=window.analytics||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware"];analytics.factory=function(e){return function(){var t=Array.prototype.slice.call(arguments);t.unshift(e);analytics.push(t);return analytics}};for(var e=0;e<analytics.methods.length;e++){var key=analytics.methods[e];analytics[key]=analytics.factory(key)}analytics.load=function(key,e){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(t,n);analytics._loadOptions=e};analytics._writeKey="uVOA4hnLnRlen6OpDmuUubBN4xNb1fJF";analytics.SNIPPET_VERSION="4.15.3";}}();</script>
+      <meta name="google-site-verification" content="ev4qnj6LmR_kVzbLhm8ktrjOExJHSxBPIREO38rGDVA"/>
+      <script type="text/javascript">
+        (function() {
+          var TIMEOUT_SECONDS = 30;
+          var start = window.osJsStartedAt = (window.performance && window.performance.now ? window.performance.now() : Date.now());
+          window.osClientJsLoadedAt = null;
+          setTimeout(function() {
+            var difference = window.osClientJsLoadedAt === null ? undefined : window.osClientJsLoadedAt - start;
+            if (difference === undefined) {
+              var message = "OS Client JS did not execute after " + TIMEOUT_SECONDS + " seconds.";
+              console && console.log(message);
+              window.Sentry && window.Sentry.withScope(function(scope) {
+                scope.setLevel("info");
+                scope.setTags(window.osSentryBotTags);
+                scope.setTags({ load_failure: "react_app" });
+                window.Sentry.captureException(new Error(message));
+              });
+            } else if (difference > TIMEOUT_SECONDS * 1000) {
+              var message = "OS Client JS finished execution later than timeout of " + TIMEOUT_SECONDS + " seconds.";
+              console && console.log(message);
+              window.Sentry && window.Sentry.withScope(function(scope) {
+                scope.setLevel("info");
+                scope.setTags(window.osSentryBotTags);
+                scope.setTags({load_failure: "react_app" });
+                scope.setExtras({ execution_finished_after: difference });
+                window.Sentry.captureException(new Error(message));
+              });
+            }
+          }, TIMEOUT_SECONDS * 1000);
+        })();
+        function scriptLoaded(name) {
+          // noop
+        }
+        function scriptFailed(event, name, src) {
+          var now = window.performance && window.performance.now ? window.performance.now() : Date.now();
+          var difference = now - window.osClientJsLoadedAt;
+          var message = name + ".js script file has failed to load";
+          var eventType = (event || {}).type;
+          window.Sentry && window.Sentry.withScope(function(scope) {
+            scope.setLevel("info");
+            scope.setTags(window.osSentryBotTags);
+            scope.setTags({ load_failure: "script_tag" });
+            scope.setExtras({ execution_finished_after: difference, eventType: eventType });
+            window.Sentry.captureException(new Error(message));
+          });
+        }
+      </script>
+      <script type="text/javascript">
+        window.OUTSCHOOL_SERVER = {"OUTSCHOOL_ENV":"production","PLATFORM_ENV":{"envType":"prod","appName":"website","appWorker":"Marketplace","namespace":"website","workerType":"browser","appEnv":"Prod","alarmComponent":"Website","gitCommit":"dbd1612fd831b47e6fcc85b0c1bb4f10ce8828ad","osUserAgent":"Website-Marketplace/dbd1612fd831b47e6fcc85b0c1bb4f10ce8828ad (browser)"},"FEATURE_FLAGS":{"LEARNER_HOSTNAME":"outschool.com","EXPERIMENT_OVERRIDE":true,"ENABLE_PRERENDER":"enabled","CURRENCY_ENROLLMENT":true,"CLASSWALLET_REFUND_TO_ESA_CREDIT":false,"REFRESH_ERROR_REPORTING_TOGGLE":true,"GHOST_CONTENT_KEY":"3972e57d7ae6f1e7083ece210f","LOG_MISSING_REFRESH_TOKEN":true},"ENABLED_FEATURE_FLAGS":["discovery-contentful-home-page-banners","require-esa-membership-for-enrollment","track-location-info-on-session-refresh","require-membership-for-states","recommend-membership-tier-on-cdp-based-on-class-cost","pre-class-review-for-learner","subscribe-new-checkout-flow","preferred-payment-step","mon-pod-teacher-stripe-onboarding","sales-tax","classwallet-sales-tax","teacher-unified-messaging-inbox","esa-aggregator-page","esa-credits-to-wallet","back-to-school-homepage-2026","ca-mandated-reporter-training-credential","educator-esa-hub","esa-aggregator-browse-page","membership-20-off-first-month","esa-aggregator-vendor-directory","hybrid-classroom-v2","lms-teacher-homebase","esa-aggregator-curated-shelf","transcript-dashboard","away-mode-v2"],"ENABLED_USER_FEATURE_FLAGS":null,"FUNDING_PROGRAM_PROPERTIES":[{"__typename":"FundingProgramProperties","abbreviation":"SC","fundingState":"SC","isClassWallet":true,"institution":"SC - Education Scholarship Trust Fund","programName":"South Carolina ESTF","programNameLong":"Education Scholarship Trust Fund","programNameAbbr":"ESTF","programUrl":"https://www.classwallet.com/programs/southcarolinaestf/","programEndDate":null,"waitPeriodDays":2,"landingPagePath":"/online-classes/south-carolina-esa","programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"CA","fundingState":"CA","isClassWallet":false,"institution":null,"programName":"CA Charter Schools","programNameLong":"California Charter Schools","programNameAbbr":"CA Charters","programUrl":null,"programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"NC","fundingState":"NC","isClassWallet":true,"institution":"North Carolina State Education Assistance Authority","programName":"North Carolina ESA+","programNameLong":"Education Student Accounts (ESA+) program","programNameAbbr":"ESA+","programUrl":"https://k12.ncseaa.edu/the-education-student-accounts/","programEndDate":null,"waitPeriodDays":5,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"WY","fundingState":"WY","isClassWallet":false,"institution":null,"programName":"Wyoming ESA","programNameLong":"Education Savings Account","programNameAbbr":"ESA","programUrl":"https://edu.wyoming.gov/parents/education-savings-accounts","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"TEFA","fundingState":"TX","isClassWallet":false,"institution":null,"programName":"Texas EFA","programNameLong":"Texas Education Freedom Accounts","programNameAbbr":"TEFA","programUrl":"https://educationfreedom.texas.gov/","programEndDate":null,"waitPeriodDays":0,"landingPagePath":"/lp/texas-tefa","programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"AL","fundingState":"AL","isClassWallet":true,"institution":"Alabama Department of Revenue","programName":"CHOOSE Act","programNameLong":"Creating Hope and Opportunity for Our Students' Education","programNameAbbr":"CHOOSE","programUrl":null,"programEndDate":null,"waitPeriodDays":3,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"EMA","fundingState":"FL","isClassWallet":false,"institution":null,"programName":"Florida Scholarship","programNameLong":"Florida Scholarship Programs","programNameAbbr":"Scholarship","programUrl":"https://support.outschool.com/en/articles/8496249-how-to-purchase-classes-using-your-florida-esa-funds","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"WV","fundingState":"WV","isClassWallet":false,"institution":null,"programName":"West Virginia Hope","programNameLong":"Hope Scholarship","programNameAbbr":"Hope","programUrl":"https://hopescholarshipwv.gov/","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"TTS","fundingState":"NC","isClassWallet":false,"institution":null,"programName":"The Talent School","programNameLong":"The Talent School","programNameAbbr":"TTS","programUrl":null,"programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"NH","fundingState":"NH","isClassWallet":true,"institution":"Children's Scholarship Fund NH","programName":"New Hampshire EFA","programNameLong":"Education Freedom Accounts (EFA)","programNameAbbr":"EFA","programUrl":"https://nh.scholarshipfund.org/apply/nh-education-freedom-accounts/","programEndDate":null,"waitPeriodDays":2,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"CCCS","fundingState":"UT","isClassWallet":true,"institution":"Custom Class Charter School","programName":"Custom Class Charter School ","programNameLong":"Custom Class Charter School ","programNameAbbr":"CCCS","programUrl":"https://customclass.org/","programEndDate":null,"waitPeriodDays":5,"landingPagePath":"/category/cccs","programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"IHLA","fundingState":"ID","isClassWallet":false,"institution":null,"programName":"IHLA","programNameLong":"Idaho Home Learning Academy","programNameAbbr":"IHLA","programUrl":null,"programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"FPCS","fundingState":"CA","isClassWallet":false,"institution":null,"programName":"Family Partnership Charter School","programNameLong":"Family Partnership Charter School","programNameAbbr":"FPCS","programUrl":null,"programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"ID","fundingState":"ID","isClassWallet":true,"institution":"Idaho Office of the State Board of Education","programName":"Idaho EPP","programNameLong":"Empowering Parents Program","programNameAbbr":"EPP","programUrl":"https://empoweringparents.idaho.gov/","programEndDate":null,"waitPeriodDays":2,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"IN","fundingState":"IN","isClassWallet":true,"institution":"Indiana Office of the State Treasurer","programName":"Indiana ESA","programNameLong":"Education Scholarship Account","programNameAbbr":"INESA","programUrl":"https://www.in.gov/tos/inesa/","programEndDate":null,"waitPeriodDays":2,"landingPagePath":null,"programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"UT","fundingState":"UT","isClassWallet":false,"institution":null,"programName":"Utah FA","programNameLong":"Fits All Scholarship Program (UFA)","programNameAbbr":"UFA","programUrl":"https://ufascholarship.com/wp-content/uploads/2024/02/UFA_FamilyHandbook-4-1.pdf","programEndDate":null,"waitPeriodDays":0,"landingPagePath":"/online-classes/utah-esa","programRemoved":false},{"__typename":"FundingProgramProperties","abbreviation":"TX","fundingState":"TX","isClassWallet":true,"institution":"Texas Education Agency","programName":"Texas PDSES","programNameLong":"Parent-Directed Special Education Services (PDSES)","programNameAbbr":"PDSES","programUrl":"https://tea.texas.gov/academics/special-student-populations/special-education/parent-directed-special-education-services-pdses","programEndDate":null,"waitPeriodDays":2,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"PRM","fundingState":null,"isClassWallet":false,"institution":null,"programName":"Prisma","programNameLong":"Prisma","programNameAbbr":"Prisma","programUrl":"https://opened.co/login","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"OED","fundingState":null,"isClassWallet":false,"institution":null,"programName":"OpenEd","programNameLong":"OpenEd","programNameAbbr":"OpenEd","programUrl":"https://opened.co/login","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"NYSCIRS","fundingState":null,"isClassWallet":true,"institution":"NYSCIRS","programName":"New York State CIRS","programNameLong":"New York State Coalition for Independent and Religious Schools","programNameAbbr":"NYSCIRS","programUrl":null,"programEndDate":null,"waitPeriodDays":7,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"NY","fundingState":"NY","isClassWallet":true,"institution":"Children's Scholarship Fund NY","programName":"New York CSF","programNameLong":"Children's Scholarship Fund of NY","programNameAbbr":"CSF","programUrl":"https://scholarshipfund.org/new-york/","programEndDate":null,"waitPeriodDays":2,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"MO","fundingState":"MO","isClassWallet":true,"institution":null,"programName":"MOScholars","programNameLong":"Scholars K-12 Scholarship Program","programNameAbbr":"MOScholars","programUrl":"https://treasurer.mo.gov/MOScholars/","programEndDate":null,"waitPeriodDays":5,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"LA","fundingState":"LA","isClassWallet":false,"institution":null,"programName":"Louisiana GATOR","programNameLong":"Giving All True Opportunity to Rise (GATOR)","programNameAbbr":"GATOR","programUrl":"https://doe.louisiana.gov/topic-pages/louisiana-school-choice/la-gator","programEndDate":null,"waitPeriodDays":0,"landingPagePath":"/online-classes/louisiana-gator","programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"LPSD","fundingState":null,"isClassWallet":false,"institution":null,"programName":"Lake and Peninsula School District","programNameLong":"Lake and Peninsula School District","programNameAbbr":"LPSD","programUrl":"https://www.lpsd.com","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"KP","fundingState":null,"isClassWallet":false,"institution":null,"programName":"KaiPod Learning","programNameLong":"KaiPod Learning","programNameAbbr":"KP","programUrl":"https://kaipodlearning.com","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"GA","fundingState":"GA","isClassWallet":false,"institution":null,"programName":"Georgia Promise","programNameLong":"Promise Scholarship","programNameAbbr":"GPS","programUrl":"https://mygeorgiapromise.org","programEndDate":null,"waitPeriodDays":0,"landingPagePath":"/online-classes/georgia-promise","programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"AR","fundingState":"AR","isClassWallet":true,"institution":"Arkansas Education Freedom Account","programName":"Arkansas EFA","programNameLong":"Education Freedom Account","programNameAbbr":"EFA","programUrl":"https://dese.ade.arkansas.gov/offices/office-of-school-choice-and-parent-empowerment/education-freedom-accounts","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":null},{"__typename":"FundingProgramProperties","abbreviation":"AZ","fundingState":"AZ","isClassWallet":true,"institution":"Arizona Department of Education","programName":"Arizona ESA","programNameLong":"Empowerment Scholarship Account","programNameAbbr":"ESA","programUrl":"https://www.azed.gov/esa","programEndDate":null,"waitPeriodDays":0,"landingPagePath":null,"programRemoved":null}],"APP_NAME":"Prod","COMMIT_SHA":"dbd1612fd831b47e6fcc85b0c1bb4f10ce8828ad","APP_HOSTNAME":"outschool.com","LEARNER_HOSTNAME":"outschool.com","STRIPE_PUBLISHABLE_KEY":"pk_live_516ULSSI4hzsXqJKOWGmJacORlTjKTbh49Rwv916oWS5xagVOWwhWhs3X6pdYzJaULmYamWlq3PzC6Owzf1YzU9L000hr1JrF8e","STRIPE_CONNECTED_ACCOUNT_PUBLISHABLE_KEY":"pk_live_516ULSSI4hzsXqJKOWGmJacORlTjKTbh49Rwv916oWS5xagVOWwhWhs3X6pdYzJaULmYamWlq3PzC6Owzf1YzU9L000hr1JrF8e","SEGMENT_WRITE_KEY":"uVOA4hnLnRlen6OpDmuUubBN4xNb1fJF","AMPLITUDE_KEY":"a2d616efb31aaba2b97b80156581dee4","IS_PRERENDER_REQUEST":false,"IS_LANGJS_APP":true,"IS_REVIEW_APP":false,"IPLOOKUP_API_KEY":"69640653-54c2-487a-9599-07c037da8b7f","IPLOOKUP_API_BASE_URL":"iplookup.app.outschool.com","IPLOOKUP_INFO":{"city":{"names":{"en":"Frankfurt am Main"}},"country":{"isoCode":"DE","names":{"en":"Germany"},"isInEuropeanUnion":true},"location":{"timezone":"Europe/Berlin"},"subdivisions":[{"isoCode":"HE","names":{"en":"Hesse"}}],"postal":{"code":"60326"}},"GBP_EXCHANGE_RATE":"0.74","APPLE_SIGNIN_CLIENT_ID":"com.outschool.web.production","FACEBOOK_APP_ID":"1220106531349298","GOOGLE_CLIENT_ID":"879112074604-9b07jg79cmcckl3usm6k9ns887jmei7p.apps.googleusercontent.com","ORDERS_EMAIL_PREVIEW_URL":"https://orders-email-previews.app.outschool.com","EXPERIMENTS_SERVICE_URL":"https://experiments.outschool.com","EXPERIMENTS_API_KEY":"e92b825c-7143-4b6b-a852-bb2441ea33b2","TRANSLATION_SERVICE_URL":"https://translations.outschool.com","NOTIFICATIONS_SERVICE_URL":"https://notifications.app.outschool.com","MUX_DATA_ENV_KEY":"ujvmbtua570oujj9qsfjlsr88","CLIENT_VERSION":435,"CLASSWALLET_CALLBACK_URL":"https://outschool.com","CLASSWALLET_VENDOR_ID":"62ebde34c70c1833db194316","LOCALE":"en","SEARCH_LISTINGS_RATE_LIMIT_PER_MINUTE":120,"GOOGLE_AUTH_DISALLOW_WEBVIEW":true,"IS_READ_ONLY_MODE":false,"TNS_POINTS_SUSPENSION_THRESHOLD":3,"BACKGROUND_CHECK_EXPIRATION_MONTHS":13,"OUTSCHOOL_CDN":"cdn.outschool.com","TURNSTILE_SITEKEY":"0x4AAAAAABkwMXZAo1BM1JpZ","FF_USE_TURNSTILE_SIGNUP":true,"UPCOMING_MAINTENANCE_DATE":"2026-10-20"};
+      </script>
+      <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://static2.outschool.com/master/public/backend/normalize.c4bed11b421ba7f0a10cc8887da9c303.css"
+    />
+      
+  <link rel="preload" as="image" href="https://static2.outschool.com/master/public/backend/Outschool_Logo_Color.20da484d4bc88596df8af0c0f06036de.svg"/></head><body><div id="app-main"><div data-test-id="app-shell-skeleton" aria-busy="true" aria-label="Loading page"><style>
+          
+  
+  @keyframes app-shell-skeleton-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  .teacher-dashboard-static-skeleton-shape {
+    animation: app-shell-skeleton-pulse 1.5s ease-in-out 0.5s infinite;
+    background-color: rgba(0, 0, 0, 0.11);
+    border-radius: 4px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  .teacher-dashboard-static-text {
+    display: block;
+    height: auto;
+    transform: scale(1, 0.6);
+    transform-origin: 0 55%;
+  }
+  .teacher-dashboard-static-text::before {
+    content: "\00a0";
+  }
+  .teacher-dashboard-static-header {
+    background: #fff;
+    height: 64px;
+    overflow: hidden;
+  }
+  .teacher-dashboard-static-header-inner {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    gap: 32px;
+    height: 64px;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 1440px;
+    width: calc(100% - 48px);
+  }
+  .teacher-dashboard-static-logo-desktop {
+    display: block;
+    height: 26px;
+    width: 206px;
+  }
+  .teacher-dashboard-static-logo-mobile {
+    display: none;
+  }
+  @media (max-width: 574.95px) {
+    .teacher-dashboard-static-logo-desktop {
+      display: none;
+    }
+    .teacher-dashboard-static-logo-mobile {
+      display: block;
+      height: 42px;
+      width: 42px;
+    }
+  }
+
+          .app-shell-static-left {
+            align-items: center;
+            display: flex;
+            flex-shrink: 0;
+            gap: 16px;
+          }
+          .app-shell-static-header-inner {
+            justify-content: space-between;
+          }
+          .app-shell-static-browse {
+            display: none;
+          }
+          .app-shell-static-search {
+            flex-shrink: 1;
+            height: 48px;
+            width: 100%;
+          }
+          .app-shell-static-search > div {
+            border-radius: 24px;
+            height: 48px;
+            max-width: 600px;
+          }
+          .app-shell-static-desktop-nav,
+          .app-shell-static-tabs {
+            align-items: center;
+            display: flex;
+            flex-shrink: 0;
+          }
+          .app-shell-static-desktop-nav {
+            gap: 32px;
+          }
+          .app-shell-static-tabs {
+            gap: 16px;
+          }
+          .app-shell-static-mobile-nav {
+            align-items: center;
+            display: none;
+            gap: 4px;
+            padding: 8px 0;
+          }
+          @media (min-width: 768px) and (max-width: 999.95px) {
+            .app-shell-static-header-inner {
+              gap: 16px;
+            }
+            .app-shell-static-desktop-nav {
+              gap: 16px;
+            }
+          }
+          @media (max-width: 767.95px) {
+            .app-shell-static-browse {
+              display: block;
+            }
+            .app-shell-static-search,
+            .app-shell-static-desktop-nav {
+              display: none;
+            }
+            .app-shell-static-mobile-nav {
+              display: flex;
+            }
+          }
+          @media (max-width: 574.95px) {
+            .app-shell-static-header-inner {
+              gap: 8px;
+            }
+          }
+        </style><div class="teacher-dashboard-static-header"><div class="teacher-dashboard-static-header-inner app-shell-static-header-inner"><div class="app-shell-static-left"><img class="teacher-dashboard-static-logo-desktop" src="https://static2.outschool.com/master/public/backend/Outschool_Logo_Color.20da484d4bc88596df8af0c0f06036de.svg" width="206" height="26" alt="Outschool"/><svg class="teacher-dashboard-static-logo-mobile" width="42" height="42" viewBox="0 0 660 355" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M372.5 35.9902C409 9.99023 438.5 -0.00976562 480 -0.00976562C581 -0.00976562 660 77.9902 660 177.49C660 276.99 581 354.99 480 354.99C438.5 354.99 409 344.99 372.5 318.99C353 304.49 342.5 299.99 330 299.99C318 299.99 307.5 304.49 287.5 318.99C250.5 344.99 221 354.99 180 354.99C79 354.99 0 276.99 0 177.49C0 77.9902 79 -0.00976562 180 -0.00976562C221.5 -0.00976562 251 9.99023 287.5 35.9902C308 49.9902 318.5 54.9902 330 54.9902C339.5 54.9902 350.5 49.9902 372.5 35.9902ZM395 226.49C421 245.99 456 259.99 479.5 259.99C523 259.99 557.5 223.49 557.5 177.49C557.5 131.49 523 94.9902 479.5 94.9902C456 94.9902 421 108.99 395 128.49C370.5 146.99 351 154.99 330 154.99C310.5 154.99 290.5 146.99 265 127.99C239 108.49 204 94.9902 180.5 94.9902C137 94.9902 102.5 131.49 102.5 177.49C102.5 223.49 137 259.99 180.5 259.99C204 259.99 239 246.49 265 226.99C289.5 207.99 309.5 199.99 330 199.99C351 199.99 370.5 207.99 395 226.49Z" fill="#4B01D4"></path></svg><div class="teacher-dashboard-static-skeleton-shape teacher-dashboard-static-text app-shell-static-browse" style="width:66px;height:24px"></div></div><div class="app-shell-static-search"><div class="teacher-dashboard-static-skeleton-shape "></div></div><div class="app-shell-static-desktop-nav"><div class="teacher-dashboard-static-skeleton-shape " style="width:76px;height:20px"></div><div class="teacher-dashboard-static-skeleton-shape " style="width:153px;height:44px;border-radius:999px"></div></div><div class="app-shell-static-mobile-nav"><div class="teacher-dashboard-static-skeleton-shape " style="width:32px;height:32px;margin:2px;border-radius:50%"></div><div class="teacher-dashboard-static-skeleton-shape " style="width:26px;height:26px;margin:2px"></div></div></div></div></div></div><div id="fb-root"></div><div style="display:none"><script
+      src="https://static2.outschool.com/master/main/public/js/vendor.31ca9e0737b2a0ff.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("vendor");'
+      onerror='scriptFailed(event, "vendor", "https://static2.outschool.com/master/main/public/js/vendor.31ca9e0737b2a0ff.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/fortawesomeVendor.19d4b516fb5d6fbb.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("fortawesomeVendor");'
+      onerror='scriptFailed(event, "fortawesomeVendor", "https://static2.outschool.com/master/main/public/js/fortawesomeVendor.19d4b516fb5d6fbb.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/graphqlVendor.6279437112b83547.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("graphqlVendor");'
+      onerror='scriptFailed(event, "graphqlVendor", "https://static2.outschool.com/master/main/public/js/graphqlVendor.6279437112b83547.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/backpackVendor.3ba68a4617b6448b.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("backpackVendor");'
+      onerror='scriptFailed(event, "backpackVendor", "https://static2.outschool.com/master/main/public/js/backpackVendor.3ba68a4617b6448b.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/reactVendor.ac28477b88ff54e6.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("reactVendor");'
+      onerror='scriptFailed(event, "reactVendor", "https://static2.outschool.com/master/main/public/js/reactVendor.ac28477b88ff54e6.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/babelVendor.20037ceb19274435.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("babelVendor");'
+      onerror='scriptFailed(event, "babelVendor", "https://static2.outschool.com/master/main/public/js/babelVendor.20037ceb19274435.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/outschoolVendor.1dfe2e97521a5c6d.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("outschoolVendor");'
+      onerror='scriptFailed(event, "outschoolVendor", "https://static2.outschool.com/master/main/public/js/outschoolVendor.1dfe2e97521a5c6d.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/client.0ae592087cf41d23.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("client");'
+      onerror='scriptFailed(event, "client", "https://static2.outschool.com/master/main/public/js/client.0ae592087cf41d23.js");'
+    ></script>
+<script
+      src="https://static2.outschool.com/master/main/public/js/runtime~client.811542bccb084231.js"
+      crossorigin="anonymous"
+      onload='scriptLoaded("runtime~client");'
+      onerror='scriptFailed(event, "runtime~client", "https://static2.outschool.com/master/main/public/js/runtime~client.811542bccb084231.js");'
+    ></script></div></body></html>

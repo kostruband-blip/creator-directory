@@ -1,0 +1,102 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители испытывают трудности с обеспечением безопасности детей в цифровом пространстве, тратя слишком много времени на ручную проверку всех онлайн-взаимодействий ребенка.",
+      "target_user": "Родители (класс B)",
+      "workflow": [
+        "Подключить устройства и учетные записи ребенка к Bark",
+        "Bark выполняет мониторинг активности в фоновом режиме с помощью ИИ",
+        "Получение оповещений при обнаружении потенциальных проблем (кибербуллинг, хищники, суицидальные мысли, контент для взрослых)"
+      ],
+      "expected_output": "Родители получают оповещения только тогда, когда в сети происходит что-то потенциально проблематичное, без необходимости просматривать каждое взаимодействие.",
+      "required_features": [
+        "Мониторинг контента",
+        "ИИ-оповещения о безопасности",
+        "Родительская панель управления"
+      ],
+      "limitations": [
+        "Вы не получите полный доступ ко всему на телефоне вашего ребенка — только к тому, что вам может понадобиться знать."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/faq/",
+          "source_type": "official",
+          "exact_guide": "",
+          "exact_quote": "Parents receive text or email alerts only when something potentially problematic occurs online. You won’t have full access to everything on your child’s phone — just the things you might need to know about. This saves you countless hours of scrolling through every online interaction your child has",
+          "supports": "Показывает автоматизацию мониторинга и фильтрацию уведомлений для экономии времени родителей."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ]
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Необходимость контролировать экранное время детей и ограничивать доступ к нежелательным сайтам и приложениям.",
+      "target_user": "Родители (класс B)",
+      "workflow": [
+        "Настройка расписания экранного времени или пауза интернета в одно касание",
+        "Выбор подходящих для ребенка приложений и веб-сайтов для блокировки"
+      ],
+      "expected_output": "Ограничение доступа детей к интернету и определенным категориям контента по расписанию.",
+      "required_features": [
+        "Управление экранным временем",
+        "Блокировка сайтов и приложений"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "official",
+          "exact_quote": "Create custom schedules, or pause everything in one tap.",
+          "supports": "Позволяет настраивать расписание экранного времени или ставить паузу."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Переживания родителей о том, где находится ребенок, когда он вне дома.",
+      "target_user": "Родители (класс B)",
+      "workflow": [
+        "Отслеживание местоположения ребенка через GPS",
+        "Получение уведомлений при прибытии или уходе ребенка из определенного места"
+      ],
+      "expected_output": "Информация о текущем местоположении ребенка и уведомления о перемещениях.",
+      "required_features": [
+        "Отслеживание местоположения по GPS",
+        "Оповещения о местоположении"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/faq/",
+          "source_type": "official",
+          "exact_quote": "Through location tracking alerts, you can get notified when your child arrives at or leaves a specific place. With check-ins, you can see exactly where your kid is at a given time.",
+          "supports": "Показывает возможности отслеживания местоположения и чек-инов."
+        }
+      ],
+      "evidence_status": "partial",
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Другие детские телефоны и приложения для родительского контроля",
+      "note": "Пользователи отмечают, что пробовали множество популярных детских телефонов, но Bark превосходит их по удобству и надежности.",
+      "exact_quote": "“I’ve tried many popular kids’ phones and this one is the best.”",
+      "source_url": "https://www.bark.us/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

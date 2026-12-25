@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родитель хочет найти для ребенка безопасную цифровую библиотеку с проверенными книгами и аудиоматериалами, чтобы привить интерес к чтению без лишней рекламы и отвлекающих факторов.\",\n      \"target_user\": \"Родители детей до 12 лет\",\n      \"workflow\": [\n        \"Перейти на сайт платформы Epic и выбрать раздел для родителей\",\n        \"Ознакомиться с каталогом, включающим более 40 000 книг, аудиокниг и обучающих видео от издательств\",\n        \"Использовать встроенные инструменты контроля и функции вроде Read-To-Me книг с озвучкой и подсветкой текста для совместного чтения\"\n      ],\n      \"expected_output\": \"Ребенок получает доступ к безопасной и свободной от рекламы цифровой библиотеке, а родитель — надежный инструмент для развития навыков чтения\",\n      \"required_features\": [\n        \"Digital library\",\n        \"Read-To-Me books\",\n        \"Parent controls\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.getepic.com/about\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Our fun, safe reading app is designed to help kids discover the joy of books and build the literacy skills they need to succeed in school and beyond. With a growing library of 40,000+ high-quality books, audiobooks and learning videos from more than 250 publishers, Epic keeps kids reading, exploring and coming back for more.\",\n          \"supports\": \"Описывает библиотеку, количество книг и цель приложения для детей.\"\n        },\n        {\n          \"source_url\": \"https://www.getepic.com/faq\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Epic is the world's leading digital reading platform for kids 12 and under, offering immediate, on-demand access to over 40,000 high-quality illustrated books and chapter books. Our ever-expanding library also includes thousands of Read-to-Me books, audiobooks, educational videos and fun educational quizzes.\",\n          \"supports\": \"Подтверждает возрастную категорию и наличие Read-To-Me книг и аудиокниг.\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Учитель ищет готовую цифровую библиотеку и инструменты для организации чтения в классе и выдачи заданий ученикам.\",\n      \"target_user\": \"Учителя и педагоги\",\n      \"workflow\": [\n        \"Зайти на платформу Epic и выбрать опцию для преподавателей\",\n        \"Получить готовый доступ к библиотеке учебных материалов\",\n        \"Использовать инструменты для назначения книг и отслеживания прогресса учеников\"\n      ],\n      \"expected_output\": \"Преподаватель получает бесплатный доступ к классной библиотеке и инструменты для вовлечения учеников в чтение\",\n      \"required_features\": [\n        \"Educator tools\",\n        \"Assigning books\",\n        \"Tracking progress\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.getepic.com/about\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Epic gives teachers a ready-to-go library of high-quality books that spark learning, encourage independent reading and make it easy to support every student.\",\n          \"supports\": \"Подтверждает наличие готовой библиотеки для учителей.\"\n        },\n        {\n          \"source_url\": \"https://www.getepic.com/about\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"We support teachers with easy-to-use tools for assigning books, tracking progress and inspiring more reading in class and beyond.\",\n          \"supports\": \"Подтверждает инструменты для назначения книг и отслеживания прогресса.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Использование сторонних приложений доступности на iOS и Android\",\n      \"note\": \"Для пользователей с особыми потребностями по слуху или зрению платформа рекомендует сочетать встроенные функции с системными инструментами вроде VoiceOver, TalkBack или Seeing AI.\",\n      \"exact_quote\": \"In addition, we recommend exploring third-party apps available on both Apple and Google platforms. Here are a few apps and/or features for each platform that can address visual and hearing accessibility needs\",\n      \"source_url\": \"https://www.getepic.com/faq\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3u9DxZCRMuFZUFLS2ghmvChCHT566gFm/4R5eU04n9aCjjuD2SXw4mWoa0+dKnPz1J2w/3Jy6M+5w7kKur/qOECeX0NKtJ2vYcVwbGYc8yq3mq7z7tkoS5uWpNTznKK/vb3oPq/5fa/hfxk+Ie089M+zMjuBJQElqeGIxIRPvzEixeaCyZh0J8hZv3hHJFbGotZ1uB19bx5sHUiNrQ="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0,
+      "citationMetadata": {
+        "citationSources": [
+          {
+            "startIndex": 4034,
+            "endIndex": 4252,
+            "uri": "https://support.getepic.com/hc/en-us/articles/21405636781709-Enhancing-Accessibility-on-Epic-The-Best-Apps-Features",
+            "license": ""
+          }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 7618,
+    "candidatesTokenCount": 1106,
+    "totalTokenCount": 8724,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 7618
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "8jUua8PBKfWEkdUP6cPmoAk"
+}

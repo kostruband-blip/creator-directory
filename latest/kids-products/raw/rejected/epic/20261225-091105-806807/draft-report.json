@@ -1,0 +1,119 @@
+{
+  "slug": "epic",
+  "itemName": "Epic",
+  "runId": "20261225-091105-806807",
+  "evaluatedAt": "2026-12-25T09:25:11Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 10,
+  "rejectedCount": 4,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Epic — это большая цифровая библиотека для детей до 12 лет, где собраны тысячи книг, аудиокниг и познавательных видео. Сервис отлично выручает дома, когда хочется предложить ребенку безопасную и полезную замену обычным видео и играм.",
+    "pros": [
+      "Внутри больше 40 000 книг, комиксов и видео, включая материалы от издательств HarperCollins и National Geographic.",
+      "Книги с функцией Read-To-Me сами переворачивают страницы, подсвечивают слова и озвучены профессионалами с возможностью менять скорость.",
+      "Можно запустить на компьютере через браузер или скачать приложение на телефон и планшет на базе iOS или Android."
+    ],
+    "tradeoffs": [
+      "Голосовой поиск работает только на устройствах iOS, поэтому на Android-планшетах или компьютерах искать темы придется вручную с клавиатуры.",
+      "Аудиокниги идут только со звуком без картинок и текста, так что ребенок слушает их на слух без визуального сопровождения."
+    ],
+    "verdict": "Сервис подойдет родителям детей до 12 лет, которые ищут безопасное пространство для чтения и обучения. Если ребенок привык слушать аудиокниги на Android-устройствах, голосовой поиск там не сработает.",
+    "faq": [
+      {
+        "q": "На какой возраст рассчитана эта платформа?",
+        "a": "Сервис создан для детей в возрасте 12 лет и младше."
+      },
+      {
+        "q": "С каких устройств ребенок сможет зайти в библиотеку?",
+        "a": "Подойдет любой компьютер через веб-браузер, а также смартфоны и планшеты Apple или Android с установленным приложением Epic."
+      },
+      {
+        "q": "Что входит в подписку Epic Family?",
+        "a": "Она дает ребенку круглосуточный безлимитный доступ ко всей библиотеке из более чем 40 000 книг, видео, аудиокниг и комиксов."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (6) на 2026-12-25.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-bb86be0563af",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "При удаленном обучении использовать Epic с классом можно в учебные часы с 7:00 до 16:00 с понедельника по пятницу в местном часовом поясе.",
+      "reason": "missing_numbers_in_excerpt:00,16"
+    },
+    {
+      "id": "clm-a5098b77da27",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Доступ к Epic School разрешен с понедельника по пятницу с 7:00 до 16:00 по местному времени в дни занятий в школе.",
+      "reason": "missing_numbers_in_excerpt:00,16"
+    },
+    {
+      "id": "clm-f7cb804f0023",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Приложение Epic School предназначено для использования учителями начальных классов и библиотекарями начальных школ в традиционных классах или школьных библиотеках.",
+      "reason": "В отрывке не указано, что приложение предназначено именно для использования в традиционных классах или библиотеках, а также не упомянуты ограничения только очными занятиями."
+    },
+    {
+      "id": "clm-f6b0fd4af13f",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Версия Epic для педагогов (Epic School) предназначена для использования только в очных начальных школах или школьных библиотеках.",
+      "reason": "Отрывок обрывается на полуслове и не содержит подтверждения слова 'только' (only)."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-epic-1",
+    "itemId": "epic",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Epic: draft v1 (10 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-10c5974a4493",
+      "clm-b16b70424e94",
+      "clm-bc25324e2af8",
+      "clm-1d445bed0dfd",
+      "clm-fc2dbb51adf7",
+      "clm-a04b74a8388b",
+      "clm-97312bc6394c",
+      "clm-9a0823982bed",
+      "clm-d4517820586e",
+      "clm-e90951c7c155"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-25T09:25:11Z"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "candidate_id": "eab0ae4ce9ae3548b128",
+  "item_id": "lingokids",
+  "item_name": "Lingokids",
+  "fetched_at": "2026-12-25T09:18:42Z",
+  "fetch_results": [
+    {
+      "url": "https://lingokids.com",
+      "text_length": 3706,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/about",
+      "text_length": 5196,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/about-us",
+      "text_length": 1861,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 5206,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/collections",
+      "status": "duplicate_text",
+      "text_length": 5226,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/categories",
+      "status": "duplicate_text",
+      "text_length": 5221,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 5211,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/payment",
+      "text_length": 1323,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/return",
+      "status": "duplicate_text",
+      "text_length": 5201,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/promo",
+      "text_length": 2237,
+      "status": "fetched"
+    },
+    {
+      "url": "https://lingokids.com/goods",
+      "status": "duplicate_text",
+      "text_length": 5196,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/faq",
+      "status": "duplicate_text",
+      "text_length": 5186,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 5206,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/help",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://lingokids.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 5246,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://lingokids.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 5231,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 10,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 4889,
+    "candidatesTokenCount": 114,
+    "totalTokenCount": 5003,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4889
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 17,
+  "claims_accepted_after_exact_quote_check": 14,
+  "claims_linked_to_evidence": 14,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 15,
+  "quote_match_fuzzy": 2,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 16,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261225-091842-765206"
+}

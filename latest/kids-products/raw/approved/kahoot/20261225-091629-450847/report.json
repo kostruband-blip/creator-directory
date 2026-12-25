@@ -1,0 +1,159 @@
+{
+  "candidate_id": "5d08515e988222da319b",
+  "item_id": "kahoot",
+  "item_name": "Kahoot!",
+  "fetched_at": "2026-12-25T09:16:29Z",
+  "fetch_results": [
+    {
+      "url": "https://kahoot.com",
+      "text_length": 7558,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/about",
+      "text_length": 7938,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/about-us",
+      "status": "duplicate_text",
+      "text_length": 7956,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 7950,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/blog/2020/12/15/collections-disney-pour-les-fetes/",
+      "text_length": 8496,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/categories",
+      "status": "duplicate_text",
+      "text_length": 7968,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 7956,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/payment",
+      "status": "duplicate_text",
+      "text_length": 7950,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/return",
+      "status": "duplicate_text",
+      "text_length": 7944,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/promo",
+      "status": "duplicate_text",
+      "text_length": 7938,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/goods",
+      "status": "duplicate_text",
+      "text_length": 7938,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/faq",
+      "status": "duplicate_text",
+      "text_length": 7926,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot360.com/pricing/",
+      "text_length": 46992,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/help",
+      "text_length": 2712,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/library/getting-started-guide/",
+      "text_length": 5832,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 7980,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kahoot.com/schools/plans-get-started/",
+      "text_length": 33410,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/schools/plans/",
+      "text_length": 34050,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/schools/higher-ed/plans/",
+      "text_length": 27811,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/register/kahoot-study-pricing/",
+      "text_length": 27633,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kahoot.com/register/pricing-personal/",
+      "text_length": 29173,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 10,
+  "gemini_model": "gemini-3-flash-preview",
+  "gemini_usage": {
+    "promptTokenCount": 12869,
+    "candidatesTokenCount": 314,
+    "totalTokenCount": 21047,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12869
+      }
+    ],
+    "thoughtsTokenCount": 7864,
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 67,
+  "claims_accepted_after_exact_quote_check": 61,
+  "claims_linked_to_evidence": 61,
+  "claims_unlinked_from_evidence": 1,
+  "quote_match_exact": 61,
+  "quote_match_fuzzy": 4,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 2,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 65,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261225-091629-450847"
+}

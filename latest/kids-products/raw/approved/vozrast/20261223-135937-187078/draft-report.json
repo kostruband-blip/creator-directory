@@ -1,0 +1,103 @@
+{
+  "slug": "vozrast",
+  "itemName": "Vozrast",
+  "runId": "20261223-135937-187078",
+  "evaluatedAt": "2026-12-25T09:25:11Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "publishable": true,
+  "supportedCount": 10,
+  "rejectedCount": 4,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Слушай, в каталоге Vozrast можно подобрать автокресло под самые разные запросы. Это отличный вариант для родителей, которым нужно надежное решение для поездок с детьми.",
+    "pros": [
+      "Есть автокресла для малышей с рождения и весом до 13 кг",
+      "Можно подобрать модели групп 0+/1, 0/1/2 и даже универсальные от 0 до 36 кг",
+      "В наличии также есть кресла для детей весом от 9 до 25 кг"
+    ],
+    "tradeoffs": [
+      "Доставка и продажа работают не везде, а только в определенных регионах — например, в Астане, Семее, Кокшетау, Актобе и Атырау, так что нужно проверять свой город."
+    ],
+    "verdict": "Сервис отлично подойдет родителям из поддерживаемых регионов, которые подбирают автокресло для ребенка любого веса. Если вы живете в другом месте, заказать товары с доставкой не получится.",
+    "faq": [
+      {
+        "q": "В какие города вы доставляете заказы?",
+        "a": "Мы продаем и доставляем товары в Астане, Абайской области (Семей), Акмолинской области (Кокшетау), Актюбинской области (Актобе) и Атырауской области (Атырау)."
+      },
+      {
+        "q": "Какие варианты по весу ребенка есть в наличии?",
+        "a": "В каталоге собраны кресла для разных весовых категорий: от 0-13 кг, от 0-18 кг, от 0-25 кг, от 9-25 кг и самые универсальные модели, которые рассчитаны на вес от 0 до 36 кг."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (11) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-abaf63440731",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Интернет-магазин осуществляет продажу и доставку товаров в Акмолинской области (Кокшетау).",
+      "reason": "Утверждение добавляет информацию о продаже и доставке, которой нет в отрывке."
+    },
+    {
+      "id": "clm-5822dac9f0a6",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Интернет-магазин осуществляет продажу и доставку товаров в Актюбинской области (Актобе).",
+      "reason": "Утверждение добавляет информацию о продаже и доставке, отсутствующую в отрывке."
+    },
+    {
+      "id": "clm-e67572a208f6",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Интернет-магазин осуществляет продажу и доставку товаров в Алматинской области (Каскелен).",
+      "reason": "Утверждение добавляет информацию о продаже и доставке, которой нет в отрывке."
+    },
+    {
+      "id": "clm-ded9f69263ba",
+      "category": "alternative",
+      "status": "insufficient",
+      "statement": "В интернет-магазине Детский Мир Казахстан представлена детская одежда Acoola.",
+      "reason": "Утверждение добавляет контекст интернет-магазина Детский Мир Казахстан, отсутствующий в отрывке."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-vozrast-1",
+    "itemId": "vozrast",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Vozrast: draft v1 (10 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-900be90075de",
+      "clm-e63d2cc982d3",
+      "clm-0c24a97a4ac3",
+      "clm-a5054fa33e55",
+      "clm-80e8da05daf2",
+      "clm-63eb893ea00f",
+      "clm-8998587f3c2a",
+      "clm-1117c536ff49",
+      "clm-a39fbc6fdcb9",
+      "clm-peer-vozrast-audible-kids"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-25T09:25:11Z"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родители ищут увлекательные онлайн-занятия и репетиторство для детей в возрасте от 3 до 18 лет, включая академические предметы, творчество и социальные клубы.\",\n      \"target_user\": \"Родители детей от 3 до 18 лет, семьи на домашнем обучении\",\n      \"workflow\": [\n        \"Использовать строку поиска на сайте для выбора нужного направления обучения, такого как испанский язык, письмо, математика, чтение, программирование или поддержка при СДВГ.\",\n        \"Выбрать подходящий формат обучения из предложенных категорий: академическая программа, репетиторство, элективы и обогащающие курсы или социальные клубы.\",\n        \"Изучить информацию о классах с небольшим средним размером группы и квалифицированными преподавателями для детей от 3 до 18 лет.\"\n      ],\n      \"expected_output\": \"Ребенок получает доступ к интерактивным живым онлайн-занятиям в небольших группах по интересам или академическим предметам.\",\n      \"required_features\": [\n        \"Поиск по классам\",\n        \"Категории занятий\",\n        \"Живые видеоуроки\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.outschool.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Discover thousands of small-format, live classes taught by expert teachers, across academics and enrichment.\",\n          \"supports\": \"Подтверждает наличие живых занятий небольшого формата по академическим и развивающим направлениям.\"\n        },\n        {\n          \"source_url\": \"https://www.outschool.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Browse Search for classes: * Spanish * Writing * Math * Reading * Coding * ADHD\",\n          \"supports\": \"Показывает примеры поисковых запросов и категорий на платформе.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Традиционные очные кружки и репетиторы\",\n      \"note\": \"Требуют поездок на места проведения занятий и имеют меньшую гибкость по сравнению с глобальной онлайн-платформой живых уроков.\",\n      \"exact_quote\": \"Unlike traditional classes, Outschool classes give kids the unique opportunity to explore their interests in-depth via interactive, live video by experienced, independent educators.\",\n      \"source_url\": \"https://www.outschool.com/about\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3t09prjFgpEo52xxiNbiiF5oXh+bSL0xc8dbf91Aq6SW7RUh3enOhyUb+git28yDDiGwc+a6KQXGiAeS53CBD7yQLzNGMDhbzURPHd5nX4xzNwMQh4hYcuyJ49WOB7+7Y4gyO6jXj+yTGJf9m4Wo51ct1ccwmvjbYWBIvbwEWsDwlr0nDs7xgrjzs+ahCPgJl0z5cBYz1ePLPemUes="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15410,
+    "candidatesTokenCount": 636,
+    "totalTokenCount": 16046,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15410
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "CTYua-CPIeWD7M8PkZvl4Qw"
+}

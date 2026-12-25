@@ -500,6 +500,16 @@
     "sha256": "478466292c5f0421"
   },
   {
+    "path": "docs/evidence-recovery-dryrun.json",
+    "size": 4995,
+    "sha256": "3c0ea1ea67bef365"
+  },
+  {
+    "path": "docs/evidence-recovery-dryrun.md",
+    "size": 7463,
+    "sha256": "cd72512c7ea5825e"
+  },
+  {
     "path": "docs/РУКОВОДСТВО-ПО-МЕГАКАТАЛОГУ.md",
     "size": 27346,
     "sha256": "6ac04543bb69ea3b"
@@ -576,8 +586,8 @@
   },
   {
     "path": "research/gemini_pipeline.py",
-    "size": 36497,
-    "sha256": "4f69fae44bfd18ff"
+    "size": 43154,
+    "sha256": "758fb9d4d52deec0"
   },
   {
     "path": "research/gemini_state.py",
@@ -596,8 +606,8 @@
   },
   {
     "path": "research/semantic_verifier.py",
-    "size": 6842,
-    "sha256": "06a3455921170363"
+    "size": 10035,
+    "sha256": "436e8c8e171e09e4"
   },
   {
     "path": "research/use_case_agent.py",
@@ -630,6 +640,11 @@
     "sha256": "fda935ba1c51e34d"
   },
   {
+    "path": "scripts/dry_run_evidence_recovery.py",
+    "size": 7377,
+    "sha256": "6671a5062f7306e4"
+  },
+  {
     "path": "scripts/enqueue_batch.py",
     "size": 7938,
     "sha256": "b04c6a82aa52c0bf"
@@ -648,6 +663,11 @@
     "path": "scripts/export-approved-dataset.mjs",
     "size": 5137,
     "sha256": "ca8439bc5ced5652"
+  },
+  {
+    "path": "scripts/faq-sanitize.mjs",
+    "size": 2105,
+    "sha256": "8231e22a853a5d55"
   },
   {
     "path": "scripts/import-creator-directory.mjs",
@@ -681,8 +701,8 @@
   },
   {
     "path": "scripts/publish-run-report.py",
-    "size": 8870,
-    "sha256": "ae8d17096e4a521e"
+    "size": 11396,
+    "sha256": "ec1fd0ccf16be230"
   },
   {
     "path": "scripts/redeploy-site.sh",
@@ -696,13 +716,13 @@
   },
   {
     "path": "scripts/run-draft-pipeline.mjs",
-    "size": 14600,
-    "sha256": "24113381faa6fdb3"
+    "size": 15519,
+    "sha256": "1344b281cd0d87ab"
   },
   {
     "path": "scripts/run-requested-batch.sh",
-    "size": 7964,
-    "sha256": "3b3ecbb01f6bc6a8"
+    "size": 8065,
+    "sha256": "be39592800177050"
   },
   {
     "path": "scripts/scheduler.py",
@@ -738,6 +758,11 @@
     "path": "scripts/write-gen.mjs",
     "size": 7610,
     "sha256": "551ef77fe4f59796"
+  },
+  {
+    "path": "sitecustomize.py",
+    "size": 4505,
+    "sha256": "475a73402c25030c"
   },
   {
     "path": "src/lib/card-composer.mjs",
@@ -935,6 +960,11 @@
     "sha256": "fa29c9ef0efeec1c"
   },
   {
+    "path": "tests/faq-sanitize.test.mjs",
+    "size": 3685,
+    "sha256": "c7a5e8cd02f940bc"
+  },
+  {
     "path": "tests/pipeline.test.mjs",
     "size": 7727,
     "sha256": "a5509736dc4f671e"
@@ -1015,9 +1045,34 @@
     "sha256": "6043dde16e726a2e"
   },
   {
+    "path": "tests/test_auto_links.py",
+    "size": 5542,
+    "sha256": "e89cde6f48075937"
+  },
+  {
+    "path": "tests/test_category_synonyms.py",
+    "size": 4482,
+    "sha256": "eb6424b47590ac29"
+  },
+  {
+    "path": "tests/test_evidence_excerpts.py",
+    "size": 6890,
+    "sha256": "e163fd41ad97c805"
+  },
+  {
+    "path": "tests/test_number_normalization.py",
+    "size": 8129,
+    "sha256": "3bae617d98b5efb4"
+  },
+  {
     "path": "tests/test_research_engine.py",
     "size": 21983,
     "sha256": "3b52f94de4386075"
+  },
+  {
+    "path": "tests/test_verify_prompt.py",
+    "size": 3026,
+    "sha256": "697cf907f7504709"
   },
   {
     "path": "tsconfig.json",

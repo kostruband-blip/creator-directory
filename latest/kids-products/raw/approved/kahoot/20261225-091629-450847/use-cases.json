@@ -1,0 +1,143 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Скучные рабочие встречи и презентации, на которых участники не проявляют активности и просто слушают.",
+      "target_user": "Профессионалы, ведущие встреч, тимлиды",
+      "workflow": [
+        "Подготовить интерактивную презентацию, интегрировав в нее свои слайды из PowerPoint, Google Slides или Canva.",
+        "Во время выступления запустить быстрый опрос или «облако слов», чтобы в реальном времени собрать идеи и мнения коллег.",
+        "Провести сессию живых вопросов и ответов (Live Q&A), чтобы каждый участник мог высказаться и получить ответ.",
+        "После встречи изучить отчеты, чтобы понять, насколько аудитория была вовлечена и как усвоен материал."
+      ],
+      "expected_output": "Интерактивная сессия с обратной связью в реальном времени и аналитический отчет по итогам.",
+      "required_features": [
+        "Canva integration",
+        "Quick polls",
+        "Brainstorms and word clouds",
+        "Live Q&A",
+        "Meeting reports"
+      ],
+      "limitations": [
+        "Количество участников ограничено тарифным планом (например, до 50 в тарифе Start или до 1000 в Pro Plus)."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot360.com/pricing/",
+          "source_type": "class A",
+          "exact_quote": "Your PowerPoint, Google Slides and Canva decks, made interactive",
+          "supports": "Интеграция со сторонними сервисами презентаций."
+        },
+        {
+          "source_url": "https://kahoot360.com/pricing/",
+          "source_type": "class A",
+          "exact_quote": "Brainstorms and word clouds to gather ideas",
+          "supports": "Функции для сбора идей в реальном времени."
+        },
+        {
+          "source_url": "https://kahoot360.com/pricing/",
+          "source_type": "class A",
+          "exact_quote": "Meeting reports to keep track and everyone informed",
+          "supports": "Наличие аналитических отчетов после сессий."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Студенту трудно готовиться к экзаменам в одиночку и запоминать большие объемы информации.",
+      "target_user": "Студенты",
+      "workflow": [
+        "Создать персональный учебный путь или использовать готовые карточки (flashcards) для заучивания терминов.",
+        "Воспользоваться инструментами на базе ИИ для структурирования своих учебных заметок и подготовки к тестам.",
+        "Объединиться с друзьями в учебную группу (Study Groups), чтобы вместе проходить квизы и соревноваться в знаниях."
+      ],
+      "expected_output": "Персонализированный план подготовки и возможность совместного обучения с элементами игры.",
+      "required_features": [
+        "Flashcards",
+        "Study path",
+        "Studying with AI",
+        "Study Groups"
+      ],
+      "limitations": [
+        "Некоторые функции ИИ-обучения могут требовать подписки Kahoot!+."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot.com/",
+          "source_type": "class A",
+          "exact_quote": "Helps educators create engaging lessons, enables students to study smarter",
+          "supports": "Помощь студентам в более эффективном обучении."
+        },
+        {
+          "source_url": "https://kahoot.com/about",
+          "source_type": "class A",
+          "exact_quote": "Study path Studying with AI Study Groups",
+          "supports": "Наличие функций учебных путей, ИИ-помощника и групп для совместной учебы."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Нужно организовать веселое и познавательное развлечение для семьи или класса во время праздников.",
+      "target_user": "Учителя, родители, организаторы праздников",
+      "workflow": [
+        "Выбрать готовую тематическую игру из коллекции (например, Disney) на платформе Kahoot! Academy.",
+        "Запустить игру на большом экране или через мобильное приложение для участников, находящихся в комнате или удаленно.",
+        "Участники подключаются со своих устройств и отвечают на вопросы викторины, соревнуясь за место на подиуме."
+      ],
+      "expected_output": "Проведенная праздничная викторина с участием всех гостей или учеников.",
+      "required_features": [
+        "Ready-to-use collections",
+        "Mobile app",
+        "Kahoot! Academy"
+      ],
+      "limitations": [
+        "Для доступа к некоторым премиальным коллекциям может потребоваться Kahoot!+ AccessPass."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot.com/blog/2020/12/15/collections-disney-pour-les-fetes/",
+          "source_type": "class B",
+          "exact_quote": "Disney et Kahoot! Academy s’associent pour insuffler de la magie à vos festivités grâce à de nouvelles collections de kahoots sur le thème de l’hiver",
+          "supports": "Наличие готовых праздничных коллекций игр."
+        },
+        {
+          "source_url": "https://kahoot.com/blog/2020/12/15/collections-disney-pour-les-fetes/",
+          "source_type": "class B",
+          "exact_quote": "Que vos festivités se déroulent de façon classique ou à distance, cette collection ajoute de la joie à vos cours",
+          "supports": "Возможность играть как очно, так и дистанционно."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Actimo",
+      "note": "Платформа для вовлечения и обучения сотрудников, входящая в группу Kahoot!, ориентированная на передовых (frontline) сотрудников.",
+      "exact_quote": "Actimo Motimate For Schools Whiteboard.fi Clever",
+      "source_url": "https://kahoot.com/"
+    },
+    {
+      "name": "Motimate",
+      "note": "Решение для корпоративного обучения и внутренней коммуникации внутри экосистемы Kahoot!.",
+      "exact_quote": "Turn presentations, meetings, events, and training into engaging result-driven experiences",
+      "source_url": "https://kahoot.com/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

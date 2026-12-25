@@ -145,6 +145,71 @@ sync_proc = subprocess.run(
 )
 (run_dir / "sync-diff.txt").write_text((sync_proc.stdout or "") + (sync_proc.stderr or ""), encoding="utf-8")
 
+# MC_FULL_RAW_AND_HTTP_EXPORT
+import pathlib as _pl
+import shutil as _sh
+import os as _os
+import json as _js
+
+_mc_data = _pl.Path(_os.environ.get("MC_DATA") or "/var/lib/megacatalog")
+_max_file_bytes = 15 * 1024 * 1024
+_raw_manifest = {"copied": [], "skipped": []}
+
+for _sub in ("research", "rejected-runs"):
+    _base = _mc_data / _sub
+    if not _base.exists():
+        continue
+    _slug_dirs = set()
+    for _gr in _base.rglob("gemini-runs"):
+        if _gr.is_dir():
+            _slug_dirs.add(_gr.parent)
+    for _sd in sorted(_slug_dirs):
+        _runs = sorted(p for p in (_sd / "gemini-runs").iterdir() if p.is_dir())
+        if not _runs:
+            continue
+        _latest = _runs[-1]
+        _bucket = "rejected" if _sub == "rejected-runs" else "approved"
+        _dst = run_dir / "raw" / _bucket / _sd.name / _latest.name
+        _dst.mkdir(parents=True, exist_ok=True)
+        for _jf in sorted(_latest.glob("*.json")):
+            if not _jf.is_file():
+                continue
+            _sz = _jf.stat().st_size
+            _rel = str(_dst.relative_to(run_dir) / _jf.name).replace("\\", "/")
+            if _sz > _max_file_bytes:
+                _raw_manifest["skipped"].append({"path": _rel, "bytes": _sz, "reason": "exceeds_15mb"})
+                continue
+            _sh.copy2(_jf, _dst / _jf.name)
+            _raw_manifest["copied"].append({"path": _rel, "bytes": _sz})
+
+_http_env = _os.environ.get("MC_RAW_HTTP_DIR")
+_http_src = _pl.Path(_http_env) if _http_env else None
+if not _http_src or not _http_src.exists():
+    _http_root = _mc_data / "raw-http"
+    if _http_root.exists():
+        _cands = sorted((p for p in _http_root.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime)
+        if _cands:
+            _http_src = _cands[-1]
+
+if _http_src and _http_src.exists():
+    _http_dst = run_dir / "raw-http" / _http_src.name
+    _http_dst.mkdir(parents=True, exist_ok=True)
+    for _hf in sorted(_http_src.iterdir()):
+        if not _hf.is_file():
+            continue
+        _sz = _hf.stat().st_size
+        _rel = str(_http_dst.relative_to(run_dir) / _hf.name).replace("\\", "/")
+        if _sz > _max_file_bytes:
+            _raw_manifest["skipped"].append({"path": _rel, "bytes": _sz, "reason": "exceeds_15mb"})
+            continue
+        _sh.copy2(_hf, _http_dst / _hf.name)
+        _raw_manifest["copied"].append({"path": _rel, "bytes": _sz})
+
+(run_dir / "raw-manifest.json").write_text(
+    _js.dumps(_raw_manifest, ensure_ascii=False, indent=2) + "\n",
+    encoding="utf-8",
+)
+
 wt = pathlib.Path("/tmp/mc-status-wt")
 if wt.exists():
     shutil.rmtree(wt)

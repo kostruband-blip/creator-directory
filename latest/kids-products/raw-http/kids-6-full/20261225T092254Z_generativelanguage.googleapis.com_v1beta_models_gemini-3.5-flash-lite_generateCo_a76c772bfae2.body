@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родитель хочет научить ребенка читать по проверенной методике дома, но тратит много времени на подготовку уроков и не знает, с чего начать.\",\n      \"target_user\": \"Родитель ребенка в возрасте от 3 до 8 лет\",\n      \"workflow\": [\n        \"Использовать приложение для обучения и практики, где игры и песни учат одному звуку за раз и не двигаются дальше, пока ребенок не усвоит материал.\",\n        \"Получать по почте каждый месяц набор Practice Pack, содержащий рабочие тетради с карандашом для письма и рисования, а также сюжетные книги для чтения.\",\n        \"Заниматься по 15–20 минут в день, используя уже готовый урок на сегодняшний вечер без необходимости самостоятельно придумывать план.\"\n      ],\n      \"expected_output\": \"Ребенок учится читать по шагам, используя цифровые и бумажные материалы, а родитель избавлен от необходимости самостоятельно составлять планы уроков.\",\n      \"required_features\": [\n        \"Digital learning app\",\n        \"Monthly Practice Pack delivery\",\n        \"Step-by-step reading curriculum\"\n      ],\n      \"limitations\": [\n        \"Ограничено возрастным диапазоном от 3 до 8 лет и детьми, читающими на уровне не выше 2 класса.\"\n      ],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.hookedonphonics.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Every month, real books, workbooks and stickers come to your door, matched to the app lessons they’re working on.\",\n          \"supports\": \"Доставка ежемесячных материалов на дом, совпадающих с уроками в приложении.\"\n        },\n        {\n          \"source_url\": \"https://www.hookedonphonics.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"You never have to invent a lesson at seven o’clock. It tells you what’s next.\",\n          \"supports\": \"Отсутствие необходимости самостоятельно придумывать уроки по вечерам.\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"В семье несколько детей разного возраста, которым нужно индивидуальное обучение чтению в рамках одной подписки.\",\n      \"target_user\": \"Родитель нескольких детей\",\n      \"workflow\": [\n        \"Оформить подписку, которая включает доступ к приложению для нескольких учеников.\",\n        \"Настроить индивидуальное отслеживание прогресса для каждого ребенка в личном кабинете.\"\n      ],\n      \"expected_output\": \"Возможность заниматься с несколькими детьми в рамках одной подписки с раздельным трекингом прогресса.\",\n      \"required_features\": [\n        \"Multi-learner support\",\n        \"Individual progress tracking\"\n      ],\n      \"limitations\": [\n        \"Подписка включает доступ для трех учеников, а физические наборы приходят по одному на подписку (с возможностью докупить дополнительные).\"\n      ],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.hookedonphonics.com/access-resources/faqs/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Your subscription includes app access for up to three separate learners. Each learner’s progress is tracked individually.\",\n          \"supports\": \"Поддержка до трех учеников с индивидуальным отслеживанием прогресса в приложении.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"One-time purchase kits (Complete Phonics Bundle)\",\n      \"note\": \"Покупка готовых наборов разовым платежом без оформления ежемесячной подписки.\",\n      \"exact_quote\": \"Prefer to buy once ? No subscription needed — these bundles are yours to keep.\",\n      \"source_url\": \"https://www.hookedonphonics.com/pricing-page/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vyru7AKG1kqitHWqL21vKNnyRiZ3DixdKv9b+X0ShE7E9qnwoG3/SYyspr162rG9ETO2ZrCnNW/X+urGcWpsKHrXs2rLsjM/te3kxg2HF0fu+KwOps29sZZTZ5F52k67mvYYps1uQQih+CLp4Yt4NcJ9t4gOy5zw0EeiIpBRoz8dzgK+13720bm+NlbSzUu8dMUEfdAhvASV9IRt0="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 11691,
+    "candidatesTokenCount": 964,
+    "totalTokenCount": 12655,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 11691
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "6TUua7GjLu_NkdUP3vbmwQ8"
+}

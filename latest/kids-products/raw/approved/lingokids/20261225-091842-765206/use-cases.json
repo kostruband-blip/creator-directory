@@ -1,0 +1,122 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Чувствую вину, когда даю ребенку планшет, потому что он просто смотрит бесполезные видео на YouTube, которые ничему не учат.",
+      "target_user": "Родители детей от 2 до 8 лет",
+      "workflow": [
+        "Скачиваю приложение Lingokids как безопасную альтернативу YouTube",
+        "Выбираю одну из 1200 интерактивных активностей, созданных при участии экспертов по образованию",
+        "Оставляю ребенка играть самостоятельно, не беспокоясь о рекламе или внешних ссылках"
+      ],
+      "expected_output": "Ребенок занят полезным делом и учится в процессе игры, а родитель избавлен от чувства вины за экранное время",
+      "required_features": [
+        "No ads",
+        "1,200+ interactive activities",
+        "No external links",
+        "Safe Kids Games"
+      ],
+      "limitations": [
+        "Полный доступ к коллекции Disney требует платной подписки Lingokids Plus"
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://lingokids.com/",
+          "source_type": "Class B",
+          "exact_quote": "It helps my guilt about screen time because i feel she’s actually learning unlike other apps.",
+          "supports": "Помогает родителям избавиться от чувства вины за использование гаджетов"
+        },
+        {
+          "source_url": "https://lingokids.com/",
+          "source_type": "Class B",
+          "exact_quote": "How to get a 5yo from wanting to watch YouTube to wanting to learn by playing.",
+          "supports": "Является эффективной альтернативой YouTube для обучения"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Хочу, чтобы мой ребенок начал учить иностранные языки как можно раньше, но в игровой форме, а не через скучные уроки.",
+      "target_user": "Родители, заинтересованные в раннем развитии детей",
+      "workflow": [
+        "Запускаю приложение и выбираю один из доступных языков: английский, испанский или португальский",
+        "Включаю ребенку обучающие песни, шоу или игры с известными персонажами вроде Соника или Покойо",
+        "Ребенок погружается в языковую среду через методику Playlearning™"
+      ],
+      "expected_output": "Ребенок осваивает новые языки через развлекательный контент",
+      "required_features": [
+        "Multilanguage (English, Spanish, Portuguese)",
+        "Lingokids Originals",
+        "Playlearning™"
+      ],
+      "limitations": [
+        "На данный момент доступно только три языка"
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://lingokids.com/",
+          "source_type": "Class A",
+          "exact_quote": "Games, shows and songs kids love, now in English, Spanish and Portuguese.",
+          "supports": "Наличие контента на трех языках"
+        },
+        {
+          "source_url": "https://lingokids.com/promo",
+          "source_type": "Class A",
+          "exact_quote": "Give your child a head-start for school with 1,200+ interactive activities picked by educational experts.",
+          "supports": "Подготовка к школе через интерактивные задания"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Мне нужно следить за тем, как ребенок продвигается в обучении, и я хочу, чтобы прогресс сохранялся на всех наших домашних устройствах.",
+      "target_user": "Родители, которые хотят контролировать процесс обучения",
+      "workflow": [
+        "Регистрируюсь в системе, используя свой email или аккаунты Google/Apple",
+        "Устанавливаю приложение на планшет ребенка и свой телефон для синхронизации",
+        "Захожу в профиль, чтобы отслеживать успехи и пройденные темы"
+      ],
+      "expected_output": "Единый аккаунт с синхронизированными данными и возможностью мониторинга прогресса",
+      "required_features": [
+        "Sync devices",
+        "Track your kid's progress",
+        "Continue with Apple/Google"
+      ],
+      "limitations": [
+        "Для синхронизации и отслеживания требуется обязательная регистрация через email"
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://lingokids.com/payment",
+          "source_type": "Class A",
+          "exact_quote": "Sync devices and track your kid's progress.",
+          "supports": "Функция синхронизации устройств и отслеживания прогресса"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "YouTube",
+      "note": "Пользователи рассматривают Lingokids как прямую замену YouTube для более качественного времяпрепровождения.",
+      "exact_quote": "Super YouTube alternative!",
+      "source_url": "https://lingokids.com/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

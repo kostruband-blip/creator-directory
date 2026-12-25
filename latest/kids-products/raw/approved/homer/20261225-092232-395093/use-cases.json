@@ -1,0 +1,115 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят, чтобы обучение ребенка было не скучной зубрежкой, а увлекательным процессом, который подстраивается под его личные интересы и текущий уровень развития.",
+      "target_user": "Родители детей в возрасте от 2 до 8 лет",
+      "workflow": [
+        "Рассказать приложению немного о своем ребенке: указать его возраст и текущий уровень знаний.",
+        "Выбрать темы, которые больше всего нравятся ребенку, например, космос, динозавры или спорт.",
+        "Запустить персональный план обучения (learning journey), который объединяет интересы ребенка с уроками по чтению, математике и другим предметам."
+      ],
+      "expected_output": "Индивидуальный путь обучения, который развивает навыки для школы и жизни через любимые темы ребенка.",
+      "required_features": [
+        "Personalized Lessons",
+        "1,000+ Activities Across Subjects",
+        "Personalized to Age and Level"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://learnwithhomer.com/",
+          "source_type": "class A",
+          "exact_quote": "You tell us a little about your child, and we’ll come up with a learning journey made just for them! We combine your child’s unique interests with their age and current learning level to create a personalized learning journey they love that builds essential skills for school and life!",
+          "supports": "Персонализация обучения на основе возраста, уровня и интересов."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родителям нужно занять ребенка чем-то полезным, но они переживают из-за безопасности контента и навязчивой рекламы в обычных приложениях.",
+      "target_user": "Родители, ищущие безопасный цифровой контент для самостоятельной игры ребенка",
+      "workflow": [
+        "Открыть приложение HOMER и позволить ребенку самостоятельно выбирать игры и уроки.",
+        "Ребенок проходит активности в своем темпе в защищенной среде без рекламы.",
+        "Родитель может не контролировать каждое действие, зная, что контент проверен экспертами и безопасен."
+      ],
+      "expected_output": "Ребенок увлечен полезными играми, а родители уверены в его безопасности и качестве экранного времени.",
+      "required_features": [
+        "Ad-free",
+        "Safe and Easy for kids to use",
+        "Independent play"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://learnwithhomer.com/about",
+          "source_type": "class A",
+          "exact_quote": "Safe and Easy Perfect for independent play",
+          "supports": "Безопасность и пригодность для самостоятельной игры."
+        },
+        {
+          "source_url": "https://learnwithhomer.com/",
+          "source_type": "class B",
+          "exact_quote": "“HOMER is a parent’s dream! Kids are having fun, so they don’t know it’s learning. They ask to do more!”",
+          "supports": "Положительный опыт родителей: дети вовлечены и воспринимают обучение как игру."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Родители хотят развивать ребенка не только с помощью планшета, но и через обычные игры и занятия в реальном мире.",
+      "target_user": "Родители, стремящиеся к балансу между цифровым и офлайн-обучением",
+      "workflow": [
+        "Зайти в раздел ресурсов для родителей или центр активностей в HOMER.",
+        "Выбрать и распечатать готовые учебные материалы или задания для творчества.",
+        "Провести время с ребенком, выполняя задания на бумаге или играя в развивающие игры без использования гаджетов."
+      ],
+      "expected_output": "Закрепление навыков, полученных в приложении, через физические активности и печатные материалы.",
+      "required_features": [
+        "Offline activities and printables",
+        "Resources and tips from learning experts",
+        "Activity center"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://learnwithhomer.com/about",
+          "source_type": "class A",
+          "exact_quote": "That’s why we offer families access to activities, parent resources, and offline opportunities for learning and play, all thoughtfully curated by our learning experts.",
+          "supports": "Наличие офлайн-возможностей для обучения и игр."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Learn with Sesame Street",
+      "note": "Программа для раннего обучения, созданная в партнерстве с Sesame Workshop, доступная через ту же платформу Begin.",
+      "exact_quote": "HOMER Learn with Sesame Street",
+      "source_url": "https://learnwithhomer.com/"
+    },
+    {
+      "name": "codeSpark Academy",
+      "note": "Другой продукт компании Begin, ориентированный на обучение детей кодированию через игру.",
+      "exact_quote": "With play-based products including HOMER, KidPass, codeSpark Academy, and Little Passports, Begin builds the skills that matter most",
+      "source_url": "https://learnwithhomer.com/about"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
