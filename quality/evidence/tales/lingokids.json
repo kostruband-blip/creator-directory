@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.0",
+  "item_id": "lingokids",
+  "catalog": "tales",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2026-12-25T08:38:11Z",
+  "checked_at": "2026-12-25T08:38:26Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.lingokids.com/",
+      "title": "Lingokids: Safe Kids Games, Shows & Songs in 3 Languages",
+      "type": "official_website",
+      "retrieved_at": "2026-12-25T08:38:11Z",
+      "last_checked_at": "2026-12-25T08:38:11Z",
+      "http_status": 200,
+      "final_url": "https://lingokids.com/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Lingokids: Safe Kids Games, Shows & Songs in 3 Languages"
+        },
+        {
+          "id": "s2",
+          "text": "page language: en, es, pt"
+        },
+        {
+          "id": "s3",
+          "text": "… kids entertainment Games, shows and songs kids love, now in English, Spanish and Portuguese. Download free Multilanguage No ads 100% safe Ages 2 to 8 No external links FUN THIS WAY Incredible content. On demand. Start exploring LIVE NOW Happening now on …"
+        },
+        {
+          "id": "s4",
+          "text": "… Games, shows and songs kids love, now in English, Spanish and Portuguese. Download free Multilanguage No ads 100% safe Ages 2 to 8 No external links FUN THIS WAY Incredible content. On demand. Start exploring LIVE NOW Happening now on Lingokids New …"
+        }
+      ],
+      "content_sha256": "e89865984c3d34a46f49288efe18a2764c6ee3e3a544cfbf0b7892eb71e68dd3"
+    },
+    {
+      "id": "src-002",
+      "url": "https://lingokids.com/about-us",
+      "title": "About Lingokids: The Team and Mission Behind the App",
+      "type": "official_website",
+      "retrieved_at": "2026-12-25T08:38:11Z",
+      "last_checked_at": "2026-12-25T08:38:11Z",
+      "http_status": 200,
+      "final_url": "https://lingokids.com/about-us",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "page language: en, es, pt"
+        }
+      ],
+      "content_sha256": "9fe4f0615dbe83cc78b24e3326a9b2362e95197a507aa9388a2cff1a46f55ebc"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "ads",
+      "value": false,
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "high",
+      "notes": "the developer's own statement"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "ages",
+      "value": "2-8",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s4"
+      ],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "high",
+      "notes": "the age stated on the official page"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "langs",
+      "value": [
+        "en",
+        "es",
+        "pt"
+      ],
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s2",
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "medium",
+      "notes": "interface languages from the page markup (lang / hreflang); the language of the stories themselves is not checked"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "name",
+      "value": "LingoKids",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "platforms",
+      "value": [
+        "web"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "high",
+      "notes": "opens in the browser"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "type",
+      "value": "website",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "medium",
+      "notes": "the address is a website; no app-store link was seen in its HTML"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://lingokids.com/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-25T08:38:11Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-25T08:38:11Z",
+      "pages": [
+        {
+          "url": "https://www.lingokids.com/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://lingokids.com/about-us",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [
+        "pricing.type"
+      ],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "lingokids",
+      "catalog": "tales",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-25T08:38:26Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:b6012db6a6ac:3ffbeffeb59c:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "research_incomplete",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "required facts not confirmed: pricing.type",
+          "action": "research again: required facts are not confirmed"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [],
+      "actions": [
+        "research again: required facts are not confirmed"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2026-12-25T08:38:11Z",
+          "sources": 2,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/tales/lingokids.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "created",
+      "target": "lingokids"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.lingokids.com/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://lingokids.com/about-us",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "ads",
+        "value": false,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "ages",
+        "value": "2-8",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "langs",
+        "value": [
+          "en",
+          "es",
+          "pt"
+        ],
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "name",
+        "value": "LingoKids",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "platforms",
+        "value": [
+          "web"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "type",
+        "value": "website",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://lingokids.com/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:11Z",
+      "event": "status_changed",
+      "target": "lingokids",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-25T08:38:26Z",
+      "event": "quality_decision",
+      "target": "lingokids",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): research_incomplete"
+    }
+  ]
+}
