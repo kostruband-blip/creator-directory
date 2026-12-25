@@ -144,7 +144,7 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
   else
     nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" MC_SITE_TITLE=\"${MC_SITE_TITLE:-}\" SITE_ORIGIN=\"${SITE_ORIGIN:-}\" VERCEL_PROJECT=\"${VERCEL_PROJECT:-}\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\"
   fi
-  BATCH_RC=${PIPESTATUS[0]}
+  BATCH_RC=\${PIPESTATUS[0]}
   set -e
   # A.1: три независимые команды — chmod, chown, publish-run-report.py.
   # Сбой одной из них не затирает BATCH_RC (отчёт всё равно публикуется).
@@ -153,5 +153,5 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
   # A.3 + изоляция: передаем все переменные каталога, чтобы publish-run-report.py
   # не откатывался к дефолтам основного каталога (profile=saas, exports основного).
   sudo -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" MC_SITE_TITLE=\"${MC_SITE_TITLE:-}\" SITE_ORIGIN=\"${SITE_ORIGIN:-}\" VERCEL_PROJECT=\"${VERCEL_PROJECT:-}\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\" || true
-  exit \"$BATCH_RC\"
+  exit \"\$BATCH_RC\"
 "
