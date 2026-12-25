@@ -121,5 +121,6 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
   else
     nice -n 15 ionice -c 3 env MC_PROFILE=\"$PROFILE\" MC_CATALOG=\"$MC_CATALOG\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\" || true
   fi
-  sudo -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\"
+  sudo -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/chmod -R a+rX "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_DATA/raw-http" 2>/dev/null || true
+  publish-run-report.py\" \"$REQ_ID\"
 "
