@@ -31,6 +31,10 @@ export PATH="$MC_ROOT/node/bin:$PATH"
 cd "$MC_ROOT"
 PY="$MC_PYTHON"
 
+# FIX-1: сохраняем явно переданный вызывающей стороной SITE_ORIGIN до
+# загрузки /etc/megacatalog.env (глобальная строка SITE_ORIGIN в этом файле
+# перетирает домен дочернего каталога).
+_CALLER_SITE_ORIGIN="${SITE_ORIGIN:-}"
 if [ -f /etc/megacatalog.env ]; then set -a; source /etc/megacatalog.env; set +a; fi
 if [ -n "$MC_CATALOG" ]; then
   export MC_DATA="${MC_CATALOG_DATA:-/var/lib/megacatalog-$MC_CATALOG}"
@@ -54,16 +58,22 @@ fi
 # не меняя код завершения скрипта (сохраняет исходный rc).
 trap 'rc=$?; chown -R ubuntu:ubuntu "${MC_DATA:-/var/lib/megacatalog}" 2>/dev/null || true; exit "$rc"' EXIT
 
-# B.5: SITE_ORIGIN в строгом порядке: env -> https://<VERCEL_PROJECT>.vercel.app
-# -> https://megacatalog-ai.vercel.app.
-if [ -n "${SITE_ORIGIN:-}" ]; then
-  export SITE_ORIGIN
-elif [ -n "${VERCEL_PROJECT:-}" ]; then
-  export SITE_ORIGIN="https://${VERCEL_PROJECT}.vercel.app"
+# B.5 + FIX-1: SITE_ORIGIN не принимает унаследованный из /etc/megacatalog.env
+# домен основного каталога. Приоритет: 1) явно переданное вызывающей стороной
+# значение; 2) https://${VERCEL_PROJECT}.vercel.app, если задан MC_CATALOG или
+# VERCEL_PROJECT отличен от megacatalog-ai; 3) для основного каталога —
+# https://megacatalog-ai.vercel.app.
+# === FIX-1-START: восстановление SITE_ORIGIN после /etc/megacatalog.env (tests/test_fix_site_origin_deploy.py) ===
+if [ -n "$_CALLER_SITE_ORIGIN" ]; then
+  SITE_ORIGIN="$_CALLER_SITE_ORIGIN"
+elif [ -n "$MC_CATALOG" ] || { [ -n "${VERCEL_PROJECT:-}" ] && [ "${VERCEL_PROJECT:-}" != "megacatalog-ai" ]; }; then
+  SITE_ORIGIN="https://${VERCEL_PROJECT}.vercel.app"
 else
-  export SITE_ORIGIN="https://megacatalog-ai.vercel.app"
+  SITE_ORIGIN="https://megacatalog-ai.vercel.app"
 fi
 export SITE_ORIGIN
+unset _CALLER_SITE_ORIGIN
+# === FIX-1-END ===
 
 echo "== redeploy-site: профиль=$MC_PROFILE catalog=${MC_CATALOG:-main} =="
 echo "   MC_DATA=$MC_DATA"
@@ -113,12 +123,18 @@ if [ -z "${VERCEL_TOKEN:-}" ]; then
   echo "[2] SKIP: нет VERCEL_TOKEN — site-live пересобран, но не деплойд (skipped_no_token)"
 else
   # B.2: реальный деплой. Ошибки Vercel CLI не маскируем || true.
+  # FIX-2: вывод сохраняем в лог (tee), чтобы парсить deployment_id/
+  # deployment_url из строк Inspect/Production без ANSI escape-кодов.
   echo "[2] деплой на Vercel ($VERCEL_PROJECT) ..."
-  npx --yes vercel --cwd "$SITE" --prod --yes --project "$VERCEL_PROJECT" --create-if-missing --token "$VERCEL_TOKEN" || {
-    _write_status "failed" "" "" "false" "vercel deploy failed"
+  _deploy_log="$MC_DATA/.vercel-deploy-$$.log"
+  npx --yes vercel --cwd "$SITE" --prod --yes --project "$VERCEL_PROJECT" --create-if-missing --token "$VERCEL_TOKEN" 2>&1 | tee "$_deploy_log" || {
+    _write_status "failed" "" "" "false" "vercel deploy failed (rc=${PIPESTATUS[0]})"
     echo "ERROR: vercel deploy упал"
     exit 1
   }
+  _dep_info="$("$MC_PYTHON" "$MC_ROOT/scripts/parse_deploy_output.py" < "$_deploy_log")"
+  _dep_id="${_dep_info%%$'\t'*}"
+  _dep_url="${_dep_info#*$'\t'}"
   # B.6: проверка живой страницы ${SITE_ORIGIN}/ru/: HTTP 200 и нет
   # x-vercel-error: NOT_FOUND.
   _verify_ok="$("$MC_PYTHON" - "$SITE_ORIGIN" <<'PYEOF'
@@ -141,7 +157,8 @@ PYEOF
     exit 1
   fi
   # B.3: успешный деплой + проверка → deployed, production_verified=true.
-  _write_status "deployed" "" "" "true" ""
+  # FIX-2: передаём распарсенные deployment_id / deployment_url.
+  _write_status "deployed" "$_dep_id" "$_dep_url" "true" ""
   # B.7: обновляем SHA-256 датасета ТОЛЬКО после подтверждённого деплоя.
   [ -n "$_ds_sha" ] && printf '%s' "$_ds_sha" > "$MC_DATA/.last-deployed-dataset.sha256"
   echo "[2] DEPLOY_OK: $SITE_ORIGIN verified"
