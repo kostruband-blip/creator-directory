@@ -9,11 +9,13 @@ def _clean_item_slug(slug: str, item_name: str) -> str:
 
 
 import argparse
+import http.client
 import ipaddress
 import json
 import os
 import re
 import socket
+import ssl
 import sys
 import urllib.error
 import urllib.request
@@ -47,19 +49,70 @@ def _is_forbidden_ip(ip_str: str) -> bool:
     return (not ip.is_global) or ip.is_multicast
 
 
-def _check_hostname_ips(hostname: str) -> bool:
-    """Все IP хоста должны быть допустимы (SSRF). DNS-неразрешение — отказ."""
+def _resolve_public_ip(hostname: str, port: int) -> str:
+    """Resolve once, reject any non-public answer, and return the exact IP to pin."""
     if not hostname:
-        return False
+        raise ValueError("Missing hostname")
     try:
-        infos = socket.getaddrinfo(hostname, None)
-    except (socket.gaierror, OSError):
+        infos = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
+    except (socket.gaierror, OSError) as exc:
+        raise ValueError("DNS resolution failed: " + hostname) from exc
+    addresses = sorted({info[4][0] for info in infos})
+    if not addresses:
+        raise ValueError("DNS returned no addresses: " + hostname)
+    if any(_is_forbidden_ip(address) for address in addresses):
+        raise ValueError("DNS resolved to a non-public IP: " + hostname)
+    return addresses[0]
+
+
+def _check_hostname_ips(hostname: str) -> bool:
+    """Compatibility predicate. Actual requests use _resolve_public_ip at connect time."""
+    try:
+        _resolve_public_ip(hostname, 443)
+        return True
+    except ValueError:
         return False
-    for info in infos:
-        ip = info[4][0]
-        if _is_forbidden_ip(ip):
-            return False
-    return True
+
+
+def _pinned_connection_class(ip_address: str, use_tls: bool):
+    base = http.client.HTTPSConnection if use_tls else http.client.HTTPConnection
+
+    class _PinnedConnection(base):
+        def connect(self):
+            if self._tunnel_host:
+                raise OSError("Proxy tunnels are disabled for pinned fetches")
+            sock = socket.create_connection(
+                (ip_address, self.port), self.timeout, self.source_address
+            )
+            if use_tls:
+                context = self._context or ssl.create_default_context()
+                self.sock = context.wrap_socket(sock, server_hostname=self.host)
+            else:
+                self.sock = sock
+
+    return _PinnedConnection
+
+
+class _PinnedHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        parsed = urlparse(req.full_url)
+        ip_address = _resolve_public_ip(parsed.hostname, parsed.port or 80)
+        return self.do_open(_pinned_connection_class(ip_address, False), req)
+
+
+class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def __init__(self):
+        super().__init__(context=ssl.create_default_context(), check_hostname=True)
+
+    def https_open(self, req):
+        parsed = urlparse(req.full_url)
+        ip_address = _resolve_public_ip(parsed.hostname, parsed.port or 443)
+        return self.do_open(
+            _pinned_connection_class(ip_address, True),
+            req,
+            context=self._context,
+            check_hostname=self._check_hostname,
+        )
 
 
 def _is_url_safe(url: str, allowed_host: str | None = None) -> bool:
@@ -67,6 +120,8 @@ def _is_url_safe(url: str, allowed_host: str | None = None) -> bool:
     (не подстрока), запрет localhost, проверка IP (SSRF), IPv4/IPv6."""
     parsed = urlparse(url)
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return False
+    if parsed.username is not None or parsed.password is not None:
         return False
     host = (parsed.hostname or "").lower()
     if not host:
@@ -141,7 +196,13 @@ def _fetch_page_direct(url):
     if not _is_url_safe(url, allowed_host):
         raise ValueError("URL rejected by safety check: " + url)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
-    opener = urllib.request.build_opener(_SafeRedirectHandler(allowed_host))
+    # Disable environment proxies: the pinned connection must reach the validated IP.
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        _PinnedHTTPHandler(),
+        _PinnedHTTPSHandler(),
+        _SafeRedirectHandler(allowed_host),
+    )
     with opener.open(request, timeout=TIMEOUT) as response:
         final_url = response.geturl()
         content_type = response.headers.get_content_type()
@@ -170,36 +231,21 @@ def _fetch_page_direct(url):
 
 
 def _jina_fallback_raw(target_url: str) -> str:
-    # Fix #4 (P0): прокси-загрузка НЕ наследует ограничения прямого загрузчика.
-    # Проверяем адрес target_url до обращения к прокси и лимитируем размер ответа.
-    if not _is_url_safe(target_url):
-        raise ValueError("Jina fallback target rejected by safety check: " + target_url)
-    req = urllib.request.Request(
-        ("https://" + "r" + "." + "jina" + "." + "ai" + "/") + target_url,
-        headers={"User-Agent": "Mozilla/5.0"},
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        data = resp.read(MAX_BYTES + 1)
-        if len(data) > MAX_BYTES:
-            raise ValueError("Jina fallback response exceeds collection limit: " + target_url)
-        raw = data.decode("utf-8", errors="replace")
-    return raw
+    # A remote fetch proxy resolves target_url outside this process. We cannot
+    # pin or verify the actual destination IP, so fail closed.
+    raise RuntimeError("Remote Jina fallback disabled: destination IP cannot be pinned")
+
+
 
 def _jina_fallback(target_url: str) -> str:
     return re.sub(r"\s+", " ", _jina_fallback_raw(target_url)).strip()
 
 
 def fetch_page(url: str, *args, **kwargs):
-    try:
-        res = _fetch_page_direct(url, *args, **kwargs)
-        txt = res.get("text", "") if isinstance(res, dict) else (res if isinstance(res, str) else "")
-        if len(txt) >= 1200:
-            return res
-    except Exception:
-        pass
-    raw_text = _jina_fallback_raw(url)
-    text = re.sub(r"\s+", " ", raw_text).strip()
-    return {"url": url, "final_url": url, "status": 200, "content_type": "text/plain; charset=utf-8", "text": text, "raw_text": raw_text, "text_length": len(text)}
+    # No remote proxy fallback: all network fetches use the pinned transport.
+    # Short pages remain valid fetch results; they are not silently re-fetched elsewhere.
+    return _fetch_page_direct(url, *args, **kwargs)
+
 
 def app_data_root():
     if os.environ.get("MC_DATA"):
