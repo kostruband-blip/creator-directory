@@ -1,0 +1,56 @@
+{
+  "plan": "Evidence Recovery hardening",
+  "baseline_commit": "cbacae4ff2ca4c36639ede4f3ea8ed348fdb6b99",
+  "baseline_commit_short": "cbacae4",
+  "branch": "fix/evidence-recovery-hardening",
+  "base_branch": "main",
+  "baseline_commit_message": "Merge pull request #151 from kostruband-blip/arena/8ef994e3-creator-directory",
+  "created_at": "2026-12-25",
+  "working_tree": {
+    "clean": true,
+    "note": "git reset --hard origin/main на ветке fix/evidence-recovery-hardening; серверный sync-шум не фиксирован"
+  },
+  "tests": {
+    "python": {
+      "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+      "output_file": "docs/reports/baseline/python-tests-baseline.txt",
+      "total": 65,
+      "pass": 64,
+      "fail": 1,
+      "baseline_failures": [
+        "test_research_engine.ResearchEngineReworkTests.test_r415_item_identity_and_unique_canonical_source_urls"
+      ]
+    },
+    "node": {
+      "command": "node --test tests/*.test.mjs",
+      "output_file": "docs/reports/baseline/node-tests-baseline.txt",
+      "total": 132,
+      "pass": 124,
+      "fail": 8,
+      "baseline_failures": [
+        "buildAndWriteStaticSite writes deterministic bundle and refuses non-empty outDir",
+        "buildStaticSiteFromExportDir verifies export directory before building site",
+        "R7-08 (R7-02): enforces all Claim reference integrity and malformed element checks",
+        "stage14-site-generator: deterministic locales, slug filter, sitemap and manifest",
+        "stage14-site-generator: rejects non-https origin",
+        "stage14-site-generator: adaptDatasetToSiteItems filters unpublished, synthetic and bad slugs",
+        "stage14-site-generator: renders escaped item title and localized summary in memory",
+        "stage14-site-generator: buildInMemoryArtifactBundle returns validated UTF-8 sorted Map"
+      ]
+    }
+  },
+  "test_count_note": "Уникальных Python-тестов 65 (включая 59 новых Evidence Recovery из PR #151). Node-тестов 132. Сумма 59+16 в PR-отчёте была ошибочной; реальный общий набор — 65 Python-тестов.",
+  "six_cards_03_data": {
+    "source": "server-status ref, latest/kids-products/raw/rejected/<slug>/<ts>/",
+    "available_cards": ["abcmouse", "duolingo-abc", "minecraft", "pbs-kids-games", "qustodio"],
+    "unavailable_cards": ["little-passports"],
+    "local_copy": "docs/reports/baseline/six-cards-03-data/<slug>/{evidence-store-bundle.json,semantic-assessments.json,dropped-claims.json}",
+    "note": "Исходные bundle/assessments скачаны и зафиксированы локально; оригиналы в server-status не перезаписываются"
+  },
+  "acceptance": {
+    "source_sha": "cbacae4 зафиксирован",
+    "test_runs": "Python + Node baseline сохранины",
+    "baseline_failures": "Python test_r415 + 8 Node failures зафиксированы",
+    "six_cards_03_data": "5 из 6 доступны; little-passports отсутствует"
+  }
+}

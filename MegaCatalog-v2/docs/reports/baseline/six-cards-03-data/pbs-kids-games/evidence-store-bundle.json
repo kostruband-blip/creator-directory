@@ -1,0 +1,91 @@
+{
+  "sources": [
+    {
+      "id": "src-aaed101e75a4",
+      "url": "https://pbskids.org/",
+      "publisher": "pbskids.org",
+      "type": "official",
+      "publishedAt": null,
+      "fetchedAt": "2026-12-24T20:25:29Z",
+      "checkedAt": "2026-12-24T20:25:29Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    },
+    {
+      "id": "src-3a46d79d3f34",
+      "url": "https://help.pbs.org/support/solutions/12000004780",
+      "publisher": "help.pbs.org",
+      "type": "independent",
+      "publishedAt": null,
+      "fetchedAt": "2026-12-24T20:25:29Z",
+      "checkedAt": "2026-12-24T20:25:29Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-1fc8c9141ff4",
+      "sourceId": "src-aaed101e75a4",
+      "excerpt": "Arthur shows children many ways to celebrate\"the holidays.\"",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-24T20:25:29Z"
+    },
+    {
+      "id": "ev-c2351020ddd8",
+      "sourceId": "src-3a46d79d3f34",
+      "excerpt": "The PBS KIDS Video app returns an out-of-area message.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-24T20:25:29Z"
+    },
+    {
+      "id": "ev-c3dc4932d3ee",
+      "sourceId": "src-3a46d79d3f34",
+      "excerpt": "Where can I find PBS KIDS apps?",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-24T20:25:29Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm-eca391af7425",
+      "itemId": "pbs-kids-games",
+      "category": "audience",
+      "statement": "Артур показывает детям множество способов отпраздновать праздники.",
+      "volatile": true,
+      "reviewAfter": "2027-01-23",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-1fc8c9141ff4"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact"
+    },
+    {
+      "id": "clm-3f2da0ca828f",
+      "itemId": "pbs-kids-games",
+      "category": "caveat",
+      "statement": "Приложение PBS KIDS Video выдает сообщение о том, что пользователь находится вне зоны обслуживания.",
+      "volatile": true,
+      "reviewAfter": "2027-01-23",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-c2351020ddd8"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience"
+    },
+    {
+      "id": "clm-91054c800d64",
+      "itemId": "pbs-kids-games",
+      "category": "alternative",
+      "statement": "На странице справки PBS Help пользователи могут найти раздел с часто задаваемыми вопросами о мобильных приложениях PBS KIDS Apps.",
+      "volatile": false,
+      "reviewAfter": null,
+      "status": "pending",
+      "evidenceIds": [
+        "ev-c3dc4932d3ee"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact"
+    }
+  ]
+}

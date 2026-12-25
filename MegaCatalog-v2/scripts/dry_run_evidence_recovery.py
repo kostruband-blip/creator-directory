@@ -40,9 +40,16 @@ def old_missing_numbers(statement: str, excerpt: str) -> set[str]:
     return st_nums - ex_norm
 
 
+def new_missing_numbers(statement: str, excerpt: str):
+    """NEW (Fix #1 hardening) логика. Возвращает (missing, ambiguous)."""
+    st_norm, st_amb = _normalize_numbers(statement)
+    ex_norm, ex_amb = _normalize_numbers(excerpt)
+    return st_norm - ex_norm, st_amb
+
+
 def classify_claim(statement: str, excerpt: str) -> str:
     old_miss = old_missing_numbers(statement, excerpt)
-    new_miss = _normalize_numbers(statement) - _normalize_numbers(excerpt)
+    new_miss, _amb = new_missing_numbers(statement, excerpt)
     if old_miss and not new_miss:
         return "recovered"
     if old_miss and new_miss:
@@ -62,6 +69,9 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
         "still_missing": [],
         "new_error": [],
         "unchanged": 0,
+        "ambiguous_downgraded": [],
+        "category_mappings": [],
+        "anchor_context_present": 0,
         "old_inconclusive_numbers": 0,
         "assessments_verdicts": {},
     }
@@ -70,6 +80,10 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
         return result
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     claims = bundle.get("claims") or []
+    ev_full_map = {
+        e["id"]: {"excerpt": e.get("excerpt", ""), "context_excerpt": e.get("context_excerpt", "")}
+        for e in bundle.get("evidence") or []
+    }
     ev_map = {e["id"]: e["excerpt"] for e in bundle.get("evidence") or []}
 
     assessments = {}
@@ -86,8 +100,53 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
         cls = classify_claim(statement, excerpt)
         result["claims_total"] += 1
         rec = assessments.get(c.get("id")) or {}
-        verdict = rec.get("verdict")
+        # Re-run the deterministic verifier guard against the stored model output.
+        # This is an offline replay of the hard-check stage, NOT a fresh model run.
+        from research.semantic_verifier import _assess_one
+        replay = _assess_one(c, rec, ev_map) if rec else {
+            "verdict": "pending", "reason": "stored_assessment_missing"
+        }
+        verdict = replay["verdict"]
         result["assessments_verdicts"][str(c.get("id"))] = verdict
+        result.setdefault("replayed_assessments", 0)
+        result.setdefault("missing_assessments", 0)
+        result.setdefault("replay_downgraded", [])
+        if rec:
+            result["replayed_assessments"] += 1
+            if rec.get("verdict") == "entailed" and verdict != "entailed":
+                result["replay_downgraded"].append({
+                    "id": c.get("id"),
+                    "stored_verdict": rec.get("verdict"),
+                    "replayed_verdict": verdict,
+                    "reason": replay.get("reason", ""),
+                })
+        else:
+            result["missing_assessments"] += 1
+
+        # Anchor and context are counted separately; context never enters _assess_one.
+        has_context = any(ev_full_map.get(i, {}).get("context_excerpt") for i in c.get("evidenceIds") or [])
+        if has_context:
+            result["anchor_context_present"] += 1
+
+        # Category mapping is inspected for audit only; it does not alter evidence.
+        from research.gemini_pipeline import _category_audit_record
+        cat_rec = _category_audit_record(c.get("category"))
+        if cat_rec["mapping_applied"]:
+            result["category_mappings"].append({
+                "original": cat_rec["original_category"],
+                "normalized": cat_rec["normalized_category"],
+                "rule": cat_rec["mapping_rule"],
+            })
+
+        # Full-pipeline hardening: ambiguous numbers → downgrade (Fix #1).
+        _new_miss, new_amb = new_missing_numbers(statement, excerpt)
+        if verdict == "entailed" and new_amb:
+            result["ambiguous_downgraded"].append({
+                "id": c.get("id"),
+                "statement": statement[:120],
+                "ambiguous": sorted(new_amb),
+            })
+
         if verdict == "entailed" and cls == "new_error":
             result["new_error"].append({"id": c.get("id"), "statement": statement, "excerpt": excerpt})
         if cls == "recovered":
@@ -95,7 +154,8 @@ def analyze_slug(slug: str, slug_dir: Path) -> dict:
                 "id": c.get("id"),
                 "category": c.get("category"),
                 "statement": statement[:120],
-                "old_verdict": verdict,
+                "stored_verdict": rec.get("verdict"),
+                "replayed_verdict": verdict,
             })
         elif cls == "still_missing":
             result["still_missing"].append({
@@ -140,7 +200,7 @@ def main() -> int:
         report.append(r)
 
     print("=" * 72)
-    print("Evidence Recovery dry-run — OLD (six-cards-03) vs NEW (Fix #1/#6)")
+    print("Evidence Recovery offline replay — OLD numeric check vs current deterministic verifier")
     print("=" * 72)
     total_recovered = 0
     total_new_error = 0
@@ -148,13 +208,25 @@ def main() -> int:
         print(f"\n[{r['slug']}] claims={r['claims_total']} "
               f"old_inconclusive_numbers={r['old_inconclusive_numbers']} "
               f"recovered={len(r['recovered'])} still_missing={len(r['still_missing'])} "
-              f"new_error={len(r['new_error'])} unchanged={r['unchanged']}")
+              f"new_error={len(r['new_error'])} unchanged={r['unchanged']} "
+              f"ambiguous_downgraded={len(r['ambiguous_downgraded'])} "
+              f"category_mappings={len(r['category_mappings'])} "
+              f"anchor_context={r['anchor_context_present']} "
+              f"replayed={r.get('replayed_assessments', 0)} "
+              f"missing_assessments={r.get('missing_assessments', 0)} "
+              f"replay_downgraded={len(r.get('replay_downgraded', []))}")
         for item in r["recovered"][:8]:
-            print(f"  RECOVERED  [{item['category']}] {item['statement']}  (old_verdict={item['old_verdict']})")
+            print(f"  RECOVERED  [{item['category']}] {item['statement']}  (stored={item['stored_verdict']} replayed={item['replayed_verdict']})")
         for item in r["still_missing"][:5]:
             print(f"  STILL-MISS {item['statement']}")
         for item in r["new_error"][:5]:
             print(f"  NEW-ERROR  {item['statement']}")
+        for item in r.get("replay_downgraded", [])[:10]:
+            print(f"  REPLAY-DOWNGRADE stored={item['stored_verdict']} -> {item['replayed_verdict']} {item['reason']}")
+        for item in r["ambiguous_downgraded"][:5]:
+            print(f"  AMBIGUOUS  {item['statement']}  -> {item['ambiguous']}")
+        for m in r["category_mappings"][:5]:
+            print(f"  CAT-MAP    {m['original']} -> {m['normalized']} ({m['rule']})")
         if r.get("dropped_claims"):
             d = r["dropped_claims"]
             print(f"  dropped-claims: total={d['total_dropped']} bad_category={len(d['bad_category'])}")
@@ -166,6 +238,9 @@ def main() -> int:
     print("\n" + "=" * 72)
     print(f"TOTAL recovered={total_recovered} new_error={total_new_error}")
     print("=" * 72)
+    for r in report:
+        r["replay_mode"] = "offline_deterministic_guard_replay"
+        r["model_reexecuted"] = False
     out_path = ROOT / "docs" / "evidence-recovery-dryrun.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

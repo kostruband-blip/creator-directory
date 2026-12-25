@@ -238,13 +238,20 @@ for (const entry of entries) {
   }
   let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
   let faqSanitized = null;
+  let faqOriginalCount = 0;
+  let faqRemainingCount = 0;
   if (fs.existsSync(edPath)) {
     const ed = JSON.parse(fs.readFileSync(edPath, "utf8"));
     // Fix #5: санитизация editorial.faq сразу после чтения, до lint /
     // indexability. Некорректные элементы (голые строки, пустые q/a,
     // не-вопросы) фильтруются; editorial.json на диске НЕ перезаписывается.
     // Если после очистки осталось < 2 корректных FAQ — карантин ниже.
-    const faqSanitized = sanitizeFaqList(ed.faq || []);
+    // Присваиваем ВНЕШНЕЙ переменной (без затенения), чтобы журнал удалённых
+    // и счётчики сохранились в draft-report.json.
+    const rawFaq = ed.faq || [];
+    faqOriginalCount = Array.isArray(rawFaq) ? rawFaq.length : 0;
+    faqSanitized = sanitizeFaqList(rawFaq);
+    faqRemainingCount = faqSanitized.faq.length;
     if (faqSanitized.removed.length > 0) {
       console.log(
         `   editorial_faq_sanitized: removed=${faqSanitized.removed.length}`,
@@ -304,6 +311,8 @@ for (const entry of entries) {
     editorial: polish.editorial,
     editorial_warnings: editorialWarnings,
     editorial_faq_sanitized: faqSanitized ? faqSanitized.removed : [],
+    editorial_faq_original_count: faqOriginalCount,
+    editorial_faq_remaining_count: faqRemainingCount,
     rejectedClaims,
     cardVersion: composed.cardVersion,
   };
