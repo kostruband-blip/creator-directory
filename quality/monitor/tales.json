@@ -395,11 +395,122 @@
       "final_url": "https://stepread-app.vercel.app/",
       "http_status": 200,
       "ok": true
+    },
+    "story-pirates": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://www.storypirates.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "storyberries": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "site_down",
+          "new": 202,
+          "target": "https://www.storyberries.com/",
+          "why": ""
+        }
+      ],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 1,
+      "final_url": "https://www.storyberries.com/",
+      "http_status": 202,
+      "ok": false
+    },
+    "storybooks-ukraine": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://global-asp.github.io/storybooks-ukraine/",
+      "http_status": 200,
+      "ok": true
+    },
+    "storyline-online": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://storylineonline.net/",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://storylineonline.net/",
+      "http_status": 200,
+      "ok": false
+    },
+    "super-simple-songs": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://supersimple.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "suspilne-kazky": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://t.me/suspilne_kazky",
+      "http_status": 200,
+      "ok": true
+    },
+    "svit-kazok": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://open.spotify.com/show/5OvjWC2KgO6zizmjmKmE6w",
+      "http_status": 200,
+      "ok": true
+    },
+    "tonies": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://tonies.com/",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://us.tonies.com/",
+      "http_status": 200,
+      "ok": false
+    },
+    "ukr-audiokazky-android": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://play.google.com/store/apps/details?id=com.alterego.skazkaukr.forkids",
+      "http_status": 200,
+      "ok": true
+    },
+    "unite-for-literacy": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-25T08:38:31Z",
+      "failures": 0,
+      "final_url": "https://www.uniteforliteracy.com/",
+      "http_status": 200,
+      "ok": true
     }
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-22T08:39:22Z",
+    "checked_at": "2026-12-25T08:38:31Z",
     "duplicates": [],
     "issues": {
       "abuk": [
@@ -514,6 +625,13 @@
       "duplicates": 0,
       "pages_with_issues": 20,
       "problem_cards": 5
+    },
+    {
+      "avg_score": null,
+      "date": "2026-12-25",
+      "duplicates": 0,
+      "pages_with_issues": 20,
+      "problem_cards": 8
     }
   ]
 }
