@@ -16,3 +16,7 @@
 | [Chessity](items/classes--chessity.md) | classes | неподтверждённые существенные утверждения или низкая уверенность проверки фактов; сомнительные сведения о безопасности или обучающие обещания; неподтверждённые существенные утверждения или низкая уверенность проверки фактов | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Masterpiece Society](items/classes--masterpiece-society.md) | classes | неподтверждённые существенные утверждения или низкая уверенность проверки фактов; сомнительные сведения о безопасности или обучающие обещания; неподтверждённые существенные утверждения или низкая уверенность проверки фактов | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Iconosquare](items/creators--iconosquare.md) | creators | источники противоречат друг другу; источники противоречат друг другу | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Kazky dlya ditey](items/tales--kazky-dlya-ditey.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Kazky UA](items/tales--kazky-ua.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [LinguaKids](items/tales--linguakids.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Yakaboo](items/tales--yakaboo.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
