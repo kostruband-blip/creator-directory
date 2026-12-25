@@ -27,6 +27,9 @@ from research.automatic_pipeline import (
     _SafeRedirectHandler,
     _check_hostname_ips,
     _is_forbidden_ip,
+    _resolve_public_ip,
+    _pinned_connection_class,
+    fetch_page,
     _is_url_safe,
 )
 
@@ -58,6 +61,43 @@ class ForbiddenIpTests(unittest.TestCase):
     def test_garbage_forbidden(self) -> None:
         self.assertTrue(_is_forbidden_ip("not-an-ip"))
         self.assertTrue(_is_forbidden_ip(""))
+
+
+class PinnedDnsTests(unittest.TestCase):
+    def test_resolver_rejects_mixed_public_and_private_answers(self) -> None:
+        public = (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("8.8.8.8", 443))
+        private = (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 443))
+        with mock.patch("socket.getaddrinfo", return_value=[public, private]):
+            with self.assertRaises(ValueError):
+                _resolve_public_ip("example.com", 443)
+
+    def test_resolver_returns_the_validated_ip(self) -> None:
+        public = (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("8.8.8.8", 443))
+        with mock.patch("socket.getaddrinfo", return_value=[public]):
+            self.assertEqual(_resolve_public_ip("example.com", 443), "8.8.8.8")
+
+    def test_connection_uses_pinned_ip_not_hostname(self) -> None:
+        connection_class = _pinned_connection_class("8.8.8.8", False)
+        connection = connection_class("example.com", timeout=3)
+        fake_socket = object()
+        with mock.patch("socket.create_connection", return_value=fake_socket) as create:
+            connection.connect()
+        create.assert_called_once_with(("8.8.8.8", 80), 3, None)
+        self.assertIs(connection.sock, fake_socket)
+
+    def test_short_direct_page_does_not_use_remote_proxy_fallback(self) -> None:
+        direct = {
+            "url": "https://example.com/",
+            "content_type": "text/html",
+            "http_status": 200,
+            "text": "short but valid",
+            "text_length": 15,
+            "html": "<p>short but valid</p>",
+        }
+        with mock.patch("research.automatic_pipeline._fetch_page_direct", return_value=direct), \
+                mock.patch("research.automatic_pipeline._jina_fallback_raw") as fallback:
+            self.assertEqual(fetch_page("https://example.com/"), direct)
+            fallback.assert_not_called()
 
 
 class IsUrlSafeTests(unittest.TestCase):
