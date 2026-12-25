@@ -1,0 +1,1856 @@
+===== abcmouse (20261224-152002-285012) =====
+
+--- report.json ---
+{
+  "candidate_id": "f1781768e0b47796ccca",
+  "item_id": "abcmouse",
+  "item_name": "ABCmouse",
+  "fetched_at": "2026-12-24T15:20:02Z",
+  "fetch_results": [
+    {
+      "url": "https://www.abcmouse.com",
+      "text_length": 3401,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/about",
+      "text_length": 10476,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.ageoflearning.com/",
+      "text_length": 6624,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/collections",
+      "status": "duplicate_text",
+      "text_length": 10487,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/categories",
+      "status": "duplicate_text",
+      "text_length": 10486,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 10482,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/payment",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/return",
+      "status": "duplicate_text",
+      "text_length": 10478,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/promo",
+      "status": "duplicate_text",
+      "text_length": 3406,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/goods",
+      "status": "duplicate_text",
+      "text_length": 10476,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/faq",
+      "text_length": 2546,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 10480,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/help",
+      "status": "duplicate_text",
+      "text_length": 10474,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.abcmouse.com/getting-started",
+      "text_length": 10542,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.abcmouse.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 10490,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 11,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 8610,
+    "candidatesTokenCount": 256,
+    "totalTokenCount": 8866,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8610
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 22,
+  "claims_accepted_after_exact_quote_check": 18,
+  "claims_linked_to_evidence": 18,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 22,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 4
+  },
+  "evidence_count": 20,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/abcmouse/gemini-runs/20261224-152002-285012"
+}
+
+
+--- draft-report.json ---
+{
+  "slug": "abcmouse",
+  "itemName": "ABCmouse",
+  "runId": "20261224-152002-285012",
+  "evaluatedAt": "2026-12-24T15:29:54Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 16,
+  "rejectedCount": 2,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "ABCmouse — это онлайн-платформа для занятий с детьми от двух до восьми лет. Ей уже доверяют миллионы семей по всему миру.",
+    "pros": [
+      "Учебные планы по чтению и математике созданы преподавателями с учетом индивидуальных особенностей.",
+      "Кроме основных предметов, дети могут заниматься естественными науками, программированием, музыкой и искусством.",
+      "За успехи ребенок получает билеты, которые можно тратить на виртуальные локации вроде Pet Town и аквариума."
+    ],
+    "tradeoffs": [
+      "Подписка позволяет завести только до трех детских профилей, поэтому для четверых детей стандартного доступа уже не хватит.",
+      "Если отключить передачу персональных данных рекламным партнерам, перестанут приходить специальные скидки и предложения.",
+      "При смене браузера или устройства система забудет ваш отказ от передачи данных, и эту процедуру на сайте придется повторять заново."
+    ],
+    "verdict": "Сервис подойдет родителям, которые хотят заниматься с детьми от двух до восьми лет по готовым программам. Если у вас больше трех детей, стоит заранее продумать, как распределить профили.",
+    "faq": [
+      {
+        "q": "На какой возраст рассчитан сервис и сколько профилей можно сделать?",
+        "a": "Платформа создана для детей от двух до восьми лет, а одна подписка позволяет настроить до трех детских профилей."
+      },
+      {
+        "q": "Что будет, если отказаться от передачи персональных данных рекламным партнерам?",
+        "a": "Вы больше не сможете получать специальные скидки и предложения от сервиса."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (5) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-bd05a56a1152",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Премиум-подписка предоставляет неограниченный доступ к полной библиотеке, содержащей более 13 000 учебных материалов.",
+      "reason": "missing_numbers_in_excerpt:000,13"
+    },
+    {
+      "id": "clm-31ed7bed7b24",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Стоимость подписки ABCmouse составляет 14.99 долларов США в месяц до момента ее отмены.",
+      "reason": "Утверждение добавляет конкретную денежную сумму, которая отсутствует в самом отрывке (в правилах указано считать добавление суммы причиной для inconclusive)."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-abcmouse-1",
+    "itemId": "abcmouse",
+    "version": 1,
+    "locale": "ru",
+    "summary": "ABCmouse: draft v1 (16 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-08dd9358dc89",
+      "clm-68ea91895ce7",
+      "clm-c6fa1e37ded2",
+      "clm-9dd6c3d221d3",
+      "clm-4dd76b3865e2",
+      "clm-25c0a207c222",
+      "clm-366dffced6a9",
+      "clm-12be8fcde2e1",
+      "clm-c337ccca15b5",
+      "clm-dacda1cb45a8",
+      "clm-35ec06a54f04",
+      "clm-cfa802137fd6",
+      "clm-25f902d3b4bc",
+      "clm-4d0fd06af7ab",
+      "clm-e60ea70feeca",
+      "clm-9371bd05e8b3"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers requir
+
+--- use-cases.json ---
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет занять ребенка возрастом от 2 до 8 лет полезным интерактивным обучением чтению и математике, пока сам занят своими делами.",
+      "target_user": "Родитель ребенка 2–8 лет",
+      "workflow": [
+        "Ребенок или родитель заходит на сайт ABCmouse и выбирает обучающие активности.",
+        "Ребенок проходит занятия по индивидуальным образовательным маршрутам в чтении и математике (Custom Learning Paths in Reading and Math).",
+        "Ребенок зарабатывает билеты за успехи в обучении и тратит их на виртуальные активности в Пет-Тауне и других мирах."
+      ],
+      "expected_output": "Ребенок самостоятельно и с интересом учится, ребенок подготовлен к школе, родитель получает свободное время.",
+      "required_features": [
+        "Custom Learning Paths",
+        "Tickets and Rewards System",
+        "Library of activities"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.abcmouse.com/",
+          "source_type": "official",
+          "exact_quote": "Educator-designed paths in Reading and Math make learning feel like an adventure, with purposeful guidance to ensure children are always moving on to the appropriate next step.",
+          "supports": "Подтверждает наличие разработанных педагогами путей обучения по чтению и математике."
+        },
+        {
+          "source_url": "https://www.ageoflearning.com/",
+          "source_type": "independent",
+          "exact_quote": "My 3 year old loves it, and honestly, it’s been a game changer. She’s able to navigate the app completely on her own, which is a huge relief... I'm a busy mom of 5 and sometimes I just need something good to keep my girl busy while I am doing something else.",
+          "supports": "Подтверждает сценарий самостоятельного использования ребенком и высвобождения времени у занятого родителя."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
+
+--- source-materials.json ---
+[{"url": "https://www.abcmouse.com", "content_type": "text/plain; charset=utf-8", "text": "Title: ABCmouse: Online Learning for Ages 2–8 URL Source: https://www.abcmouse.com/ Final URL: https://www.abcmouse.com/abc/?8a08850bc2=T572711183.1798125486.4229 Markdown Content: Reading Math Science Art & Colors Music ## Educational Excellence Now modernized to better support the next generation of explorers, thinkers, and creators. [Video 3](https://www.abcmouse.com/assets-mkt/routes/home/nmhp_2_0_video_v4.mp4)![Image 1: ABCmouse with popcorn](https://www.abcmouse.com/assets-mkt/routes/home/abc_popcorn_v3.png) ![Image 2: Research-Backed Curriculum](https://www.abcmouse.com/assets-mkt/routes/home/prop_ice_game_v3.png) ### Research-Backed Curriculum — Expanded! With research studies informed by more than 15 years of experience, our learning experts have elevated the ABCmouse curriculum to help learners of every level achieve success. ![Image 3: Vibrant New Designs](https://www.abcmouse.com/assets-mkt/routes/home/prop_design_v2.png) ### Vibrant New Designs That Captivate Young Learners Every experience has been thoughtfully reimagined to create a world that's more immersive, interactive, and designed to delight your child in every way. ![Image 4: Custom Learning Paths](https://www.abcmouse.com/assets-mkt/routes/home/prop_reading_math_v2.png) ### Custom Learning Paths in Reading and Math Educator-designed paths in Reading and Math make learning feel like an adventure, with purposeful guidance to ensure children are always moving on to the appropriate next step. ![Image 5: All-New Worlds](https://www.abcmouse.com/assets-mkt/routes/home/prop_bot_beat_v2.png) ### All-New Worlds to Learn and Explore From Pet Town and Bot Beats to the Animal Safari and Hamster Habitat, every tap invites discovery and growth —because playing is learning. ### ABCmouse DOUBLES Early Learning Gains in Reading and Math Backed by Research. Trusted by 45M+ Families. Then just $14.99/mo. until canceled Age of Learning study; PreK kids; min. 2 day/wk & 1 hr/wk ABCmouse Premium usage. See aofl.com/research for more info. ## A Comprehensive Curriculum for Fully-Rounded Success All Subjects – All Learners – Every Skill ## Tickets and Rewards System Learning Celebrated Every Step of the Way ![Image 6: Rewards Main](https://www.abcmouse.com/assets-mkt/routes/home/rewards_v2.png) ABCmouse rewards progress with tickets that kids use to expand their experiences in Pet Town, Aquarium, and Hamster Maze — supporting creative play, responsibility, and problem-solving skills along the way. Then just $14.99/mo. until canceled ![Image 7: Premium Feature 1](https://www.abcmouse.com/assets-mkt/routes/home/library_v3.png) Unlimited access to our complete library of over 13,000 activities ![Image 8: Premium Feature 2](https://www.abcmouse.com/assets-mkt/routes/home/child_profiles_v3.png) Up to three child profiles ![Image 9: Premium Feature 3](https://www.abcmouse.com/assets-mkt/routes/home/bot_beat_music_
+
+--- semantic-assessments.json ---
+{"model": "gemini-3.5-flash-lite", "counts": {"entailed": 16, "inconclusive": 2}, "assessments": {"clm-08dd9358dc89": {"verdict": "entailed", "reason": "Утверждение напрямую следует из отрывка."}, "clm-68ea91895ce7": {"verdict": "entailed", "reason": "Отрывок подтверждает наличие разработанных преподавателями путей по чтению и математике."}, "clm-c6fa1e37ded2": {"verdict": "entailed", "reason": "Все упомянутые локации присутствуют в отрывке."}, "clm-9dd6c3d221d3": {"verdict": "entailed", "reason": "Информация полностью подтверждается текстом отрывка."}, "clm-bd05a56a1152": {"verdict": "inconclusive", "reason": "missing_numbers_in_excerpt:000,13"}, "clm-4dd76b3865e2": {"verdict": "entailed", "reason": "Количество профилей подтверждено текстом отрывка."}, "clm-25c0a207c222": {"verdict": "entailed", "reason": "Учебные предметы подтверждаются отрывком."}, "clm-366dffced6a9": {"verdict": "entailed", "reason": "Факт добавления контента следует из отрывка."}, "clm-31ed7bed7b24": {"verdict": "inconclusive", "reason": "Утверждение добавляет конкретную денежную сумму, которая отсутствует в самом отрывке (в правилах указано считать добавление суммы причиной для inconclusive)."}, "clm-12be8fcde2e1": {"verdict": "entailed", "reason": "Утверждение полностью следует из заголовка отрывка."}, "clm-c337ccca15b5": {"verdict": "entailed", "reason": "Информация подтверждается текстом заголовка и источником."}, "clm-dacda1cb45a8": {"verdict": "entailed", "reason": "Цифры и факт доверия семей присутствуют в исходном тексте."}, "clm-35ec06a54f04": {"verdict": "entailed", "reason": "Все условия и параметры исследования точно соответствуют выписке."}, "clm-cfa802137fd6": {"verdict": "entailed", "reason": "Утверждение прямо следует из призывного текста в отрывке."}, "clm-25f902d3b4bc": {"verdict": "entailed", "reason": "Утверждение полностью отражает смысл предупреждения в отрывке."}, "clm-4d0fd06af7ab": {"verdict": "entailed", "reason": "Информация о повторном отказе при смене браузера или устройства прямо следует из текста."}, "clm-e60ea70feeca": {"verdict": "entailed", "reason": "Описание характеристик цифровой обучающей среды подтверждается текстом."}, "clm-9371bd05e8b3": {"verdict": "entailed", "reason": "Все упомянутые интерактивные программы присутствуют в исходном списке."}}}
+
+--- evidence-store-bundle.json ---
+{"sources": [{"id": "src-4495df83b700", "url": "https://www.abcmouse.com/", "publisher": "www.abcmouse.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:20:02Z", "checkedAt": "2026-12-24T15:20:02Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-3550102dcd94", "url": "https://www.abcmouse.com/about", "publisher": "www.abcmouse.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:20:02Z", "checkedAt": "2026-12-24T15:20:02Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-8f6be199b2b3", "url": "https://www.ageoflearning.com/", "publisher": "www.ageoflearning.com", "type": "independent", "publishedAt": null, "fetchedAt": "2026-12-24T15:20:02Z", "checkedAt": "2026-12-24T15:20:02Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-4152a3c6e169", "url": "https://www.abcmouse.com/faq", "publisher": "www.abcmouse.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:20:02Z", "checkedAt": "2026-12-24T15:20:02Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-8f7e378d469c", "url": "https://www.abcmouse.com/getting-started", "publisher": "www.abcmouse.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:20:02Z", "checkedAt": "2026-12-24T15:20:02Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}], "evidence": [{"id": "ev-eea388985681", "sourceId": "src-4495df83b700", "excerpt": "ABCmouse: Online Learning for Ages 2-8", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:20:02Z"}, {"id": "ev-bb4791809200", "sourceId": "src-4495df83b700", "excerpt": "Custom Learning Paths in Reading and Math Educator-designed paths in Reading and Math make learning feel like an adventure, with purposeful guidance to ensure children are always moving on to the appropriate next step.", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:20:02Z"}, {"id": "ev-b2b105cfab8e", "sourceId": "src-4495df83b700", "excerpt": "From Pet Town and Bot Beats to the Animal Safari and Hamster Habitat, every tap invites discovery and growth-because playing is learning.", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:20:02Z"}, {"id": "ev-46dfe450c51b", "sourceId": "src-4495df83b700", "excerpt": "ABCmouse rewards progress with tickets that kids use to expand their experiences in Pet Town, Aquarium, and Hamster Maze-supporting creative play, responsibility, and problem-solving skills along the way.", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt"
+
+===== duolingo-abc (20261224-151805-383543) =====
+
+--- report.json ---
+{
+  "candidate_id": "8e8bbc824fadbf3ffc1d",
+  "item_id": "duolingo-abc",
+  "item_name": "Duolingo ABC",
+  "fetched_at": "2026-12-24T15:18:05Z",
+  "fetch_results": [
+    {
+      "url": "https://www.duolingo.com/abc",
+      "text_length": 3761,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about",
+      "text_length": 1922,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/about-us",
+      "status": "failed",
+      "error": "Page too short (431 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/catalog",
+      "status": "failed",
+      "error": "Page too short (430 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/collections",
+      "status": "failed",
+      "error": "Page too short (434 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/categories",
+      "status": "failed",
+      "error": "Page too short (433 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/delivery",
+      "status": "failed",
+      "error": "Page too short (431 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/payment",
+      "status": "failed",
+      "error": "Page too short (430 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/return",
+      "status": "failed",
+      "error": "Page too short (429 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/promo",
+      "status": "failed",
+      "error": "Page too short (428 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/goods",
+      "status": "failed",
+      "error": "Page too short (428 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/faq",
+      "status": "failed",
+      "error": "Page too short (426 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/pricing",
+      "status": "failed",
+      "error": "Page too short (430 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/help",
+      "text_length": 2549,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.duolingo.com/getting-started",
+      "status": "failed",
+      "error": "Page too short (438 chars)"
+    },
+    {
+      "url": "https://www.duolingo.com/parent-guide",
+      "status": "failed",
+      "error": "Page too short (435 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 3740,
+    "candidatesTokenCount": 344,
+    "totalTokenCount": 4084,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3740
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 21,
+  "claims_accepted_after_exact_quote_check": 18,
+  "claims_linked_to_evidence": 18,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 21,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 3
+  },
+  "evidence_count": 19,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/duolingo-abc/gemini-runs/20261224-151805-383543"
+}
+
+
+--- draft-report.json ---
+{
+  "slug": "duolingo-abc",
+  "itemName": "Duolingo ABC",
+  "runId": "20261224-151805-383543",
+  "evaluatedAt": "2026-12-24T15:29:54Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 17,
+  "rejectedCount": 1,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Duolingo ABC — это игровая программа для детей, которая помогает освоить чтение и письмо. Она построена на коротких уроках и забавных историях с персонажами.",
+    "pros": [
+      "Обучение фонетике и звукам букв подано в виде игры",
+      "Можно тренировать написание как строчных, так и заглавных букв",
+      "Есть раздел для изучения сложных распространенных слов"
+    ],
+    "tradeoffs": [
+      "Учебная программа опирается на рекомендации Национального читательского совета, поэтому заниматься нужно по конкретной системе",
+      "Сложные слова вроде «one» и «was» изучаются отдельно в рамках словарного запаса"
+    ],
+    "verdict": "Приложение подойдет детям четырех лет, которые уже читают и пишут, а также семилетним ребятам, испытывающим трудности с чтением. Стоит иметь в виду, что программа также включает курсы по математике, музыке, шахматам и языкам.",
+    "faq": [
+      {
+        "q": "Для какого возраста подходит это приложение?",
+        "a": "Программа помогает четырехлетним детям с чтением, письмом и распознаванием слов, а также поддерживает семилетних детей, которые испытывают трудности с учебой."
+      },
+      {
+        "q": "На чем основана учебная программа?",
+        "a": "Вся программа по обучению фонетике и чтению создана на основе рекомендаций Национального читательского совета."
+      },
+      {
+        "q": "Какие еще темы и курсы есть на платформе?",
+        "a": "В сервисе доступны отдельные курсы по математике, музыке, шахматам и языкам, а также тесты по английскому языку."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (3) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-bf4b7e9f40f2",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Согласно исследованию Education Development Center, дети, использовавшие Duolingo ABC в течение 9 недель, улучшили свои показатели грамотности на 28%.",
+      "reason": "Утверждение содержит конкретные числовые данные (9 недель, 28%), что делает его заключение необоснованным строго по правилам для чисел."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-duolingo-abc-1",
+    "itemId": "duolingo-abc",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Duolingo ABC: draft v1 (17 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-8b6cfebf1205",
+      "clm-5ac0f30e301f",
+      "clm-184d53e5fa05",
+      "clm-732c8e208425",
+      "clm-982cf2ca76d3",
+      "clm-fc59fafb1c31",
+      "clm-e247f9b3cc45",
+      "clm-9a82c2cd9870",
+      "clm-c522b44027a7",
+      "clm-e3090b46cbd7",
+      "clm-9e8f55df5a0e",
+      "clm-8c385f9a106b",
+      "clm-f4d13fc71d0e",
+      "clm-2516c0b2689f",
+      "clm-3f90eb797715",
+      "clm-2c3265dabcb8",
+      "clm-0a8ea5ef7239"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-24T15:29:54Z"
+  }
+}
+
+--- use-cases.json ---
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет помочь ребенку научиться читать и писать в игровой форме, а также улучшить словарный запас и произношение звуков.",
+      "target_user": "Родители детей дошкольного и младшего школьного возраста",
+      "workflow": [
+        "Включить ребенку обучение через игру с помощью комплексной программы по фонике (phonics), где можно учить звуки букв и декодирование в коротких уроках.",
+        "Практиковать написание прописных и заглавных букв.",
+        "Учить сложные слова (sight words) и развивать словарный запас с пониманием прочитанного.",
+        "Читать вместе с ребенком смешные истории с персонажами."
+      ],
+      "expected_output": "Ребенок учится читать и писать, улучшает показатели грамотности и с удовольствием занимается без лишнего стресса.",
+      "required_features": [
+        "Phonics",
+        "Handwriting",
+        "Sight words",
+        "Vocabulary",
+        "Stories kids love"
+      ],
+      "limitations": [
+        "На основе предоставленных страниц недоступны пошаговые технические инструкции интерфейса приложения, описываются только функциональные блоки программы."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.duolingo.com/abc",
+          "source_type": "official",
+          "exact_quote": "A comprehensive phonics curriculum that feels like a game",
+          "supports": "learning to read through play"
+        },
+        {
+          "source_url": "https://www.duolingo.com/abc",
+          "source_type": "official",
+          "exact_quote": "Learn letter sounds and decoding with bite-sized lessons",
+          "supports": "Phonics"
+        },
+        {
+          "source_url": "https://www.duolingo.com/abc",
+          "source_type": "official",
+          "exact_quote": "Practice writing lowercase and capital letters",
+          "supports": "Handwriting"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Использование других продуктов экосистемы Duolingo",
+      "note": "Если пользователю интересны другие направления, можно использовать классический курс языков, математику или музыку от Duolingo.",
+      "exact_quote": "Duolingo The world’s most popular language learning app.",
+      "source_url": "https://www.duolingo.com/about"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
+
+--- source-materials.json ---
+[{"url": "https://www.duolingo.com/abc", "content_type": "text/plain; charset=utf-8", "text": "Title: Duolingo ABC URL Source: https://www.duolingo.com/abc Final URL: https://abc.duolingo.com/ Markdown Content: ![Image 1](https://abc.duolingo.com/static/media/home-hero.fb2f74512684628557e2ae8e53a5c4a8.svg) ![Image 2](https://abc.duolingo.com/static/media/hill-top-green.5d802bea7a45e2f4208c440b326f96eb.svg) Learn More![Image 3](https://abc.duolingo.com/static/media/arrow-down.a77fdd73877392e68bca0da5a2d72520.svg) ![Image 4](https://abc.duolingo.com/static/media/hill-bottom-green.b4bcebb59cba41605feb4a6d7cd0165d.svg) ## learning to read through play A comprehensive phonics curriculum that feels like a game ![Image 5](https://abc.duolingo.com/static/media/learn-through-play.2bc578249739a52b15bf319b2f276c56.svg) ## stories kids love Funny, character-driven stories that help kids experience the joy of reading ![Image 6](https://abc.duolingo.com/static/media/stories-kids-love.ad36b417b4476bdf0697ddd455442f71.svg) ![Image 7](https://abc.duolingo.com/static/media/section-top-green.32f74542870f78c361595ca4488ec8de.svg) ## what kids will learn Our curriculum is based on recommendations by the National Reading Panel ![Image 8](https://abc.duolingo.com/static/media/icon-fish.d850234b2111c5deb732ee0309ca410e.svg) Phonics Learn letter sounds and decoding with bite-sized lessons ![Image 9](https://abc.duolingo.com/static/media/icon-pencil.569aaaa55df762f6828dfb0dd2855170.svg) Handwriting Practice writing lowercase and capital letters ![Image 10](https://abc.duolingo.com/static/media/icon-speech-bubble.96fec1606321e3b7ad4408aaf151da07.svg) Sight words Learn common tricky words like “one” and “was” ![Image 11](https://abc.duolingo.com/static/media/icon-letter-a.4c0756ede918006b1937e91e191697bd.svg) Vocabulary Build reading comprehension and word knowledge [EXPLORE HOW WE TEACH](https://abc.duolingo.com/how-we-teach) ![Image 12](https://abc.duolingo.com/static/media/section-bottom-green.f5604ec7882b908b74df598b31298de5.svg) ## effective learning Research by Education Development Center shows that kids who used Duolingo ABC for 9 weeks improved their literacy scores by 28% [READ THE FULL REPORT](https://duolingo-papers.s3.amazonaws.com/reports/edc-report-on-duolingo-abc.pdf) ![Image 13](https://abc.duolingo.com/static/media/abc-efficacy.d913c58863c758ababf4fbcf6738e973.svg) ![Image 14](https://abc.duolingo.com/static/media/fofo-peek.3165c20f1ae150158bc70c94be45e325.svg) ![Image 15](https://abc.duolingo.com/static/media/section-top-green.32f74542870f78c361595ca4488ec8de.svg) ## what parents are saying ![Image 16](https://abc.duolingo.com/static/media/icon-five-stars.db39e3300043f9eef506efec37f4a6ad.svg) ![Image 17](https://abc.duolingo.com/static/media/icon-quote.f70cf7d9b08c3b3ff2e7bd15d303c55d.svg) “I’m amazed how much this app has helped my son with writing, word recognition, spelling, and reading. I have incorporated it into his homeschool curriculum… He is only
+
+--- semantic-assessments.json ---
+{"model": "gemini-3.5-flash-lite", "counts": {"entailed": 17, "inconclusive": 1}, "assessments": {"clm-8b6cfebf1205": {"verdict": "entailed", "reason": "Утверждение полностью соответствует выдержке."}, "clm-5ac0f30e301f": {"verdict": "entailed", "reason": "Утверждение следует из текста выдержки."}, "clm-184d53e5fa05": {"verdict": "entailed", "reason": "Утверждение логически вытекает из отрывка."}, "clm-732c8e208425": {"verdict": "entailed", "reason": "Смысл полностью совпадает с выдержкой."}, "clm-982cf2ca76d3": {"verdict": "entailed", "reason": "Утверждение напрямую подтверждается текстом."}, "clm-fc59fafb1c31": {"verdict": "entailed", "reason": "Содержимое полностью опирается на выдержку."}, "clm-e247f9b3cc45": {"verdict": "entailed", "reason": "Утверждение подтверждается текстом отрывка."}, "clm-bf4b7e9f40f2": {"verdict": "inconclusive", "reason": "Утверждение содержит конкретные числовые данные (9 недель, 28%), что делает его заключение необоснованным строго по правилам для чисел."}, "clm-9a82c2cd9870": {"verdict": "entailed", "reason": "Утверждение точно отражает содержание отзыва из выдержки."}, "clm-c522b44027a7": {"verdict": "entailed", "reason": "Утверждение полностью следует из текста отзыва."}, "clm-e3090b46cbd7": {"verdict": "entailed", "reason": "Все детали из утверждения присутствуют в исходном отрывке."}, "clm-9e8f55df5a0e": {"verdict": "entailed", "reason": "Утверждение точно отражает содержание цитаты."}, "clm-8c385f9a106b": {"verdict": "entailed", "reason": "Все упомянутые детали содержатся в тексте отзыва."}, "clm-f4d13fc71d0e": {"verdict": "entailed", "reason": "Утверждение следует из текста об образовательном курсе."}, "clm-2516c0b2689f": {"verdict": "entailed", "reason": "Музыкальный курс упоминается в тексте."}, "clm-3f90eb797715": {"verdict": "entailed", "reason": "Шахматный курс упоминается в тексте."}, "clm-2c3265dabcb8": {"verdict": "entailed", "reason": "Тест по английскому языку подтвержден текстом."}, "clm-0a8ea5ef7239": {"verdict": "entailed", "reason": "Популярность языкового приложения указана в источнике."}}}
+
+--- evidence-store-bundle.json ---
+{"sources": [{"id": "src-3085b3e6104d", "url": "https://www.duolingo.com/abc", "publisher": "www.duolingo.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:18:05Z", "checkedAt": "2026-12-24T15:18:05Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-644d7f9fe156", "url": "https://www.duolingo.com/about", "publisher": "www.duolingo.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:18:05Z", "checkedAt": "2026-12-24T15:18:05Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-936fe3bffe38", "url": "https://www.duolingo.com/help", "publisher": "www.duolingo.com", "type": "docs", "publishedAt": null, "fetchedAt": "2026-12-24T15:18:05Z", "checkedAt": "2026-12-24T15:18:05Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}], "evidence": [{"id": "ev-5611ce000631", "sourceId": "src-3085b3e6104d", "excerpt": "A comprehensive phonics curriculum that feels like a game", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:18:05Z"}, {"id": "ev-898be334d011", "sourceId": "src-3085b3e6104d", "excerpt": "Funny, character-driven stories that help kids experience the joy of reading", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:18:05Z"}, {"id": "ev-a119aaea1cac", "sourceId": "src-3085b3e6104d", "excerpt": "Our curriculum is based on recommendations by the National Reading Panel", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:18:05Z"}, {"id": "ev-81be62c19eeb", "sourceId": "src-3085b3e6104d", "excerpt": "Learn letter sounds and decoding with bite-sized lessons", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:18:05Z"}, {"id": "ev-1b1168bc546e", "sourceId": "src-3085b3e6104d", "excerpt": "Practice writing lowercase and capital letters", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:18:05Z"}, {"id": "ev-330b0345d245", "sourceId": "src-3085b3e6104d", "excerpt": "Learn common tricky words like\"one\"and\"was\"", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:18:05Z"}, {"id": "ev-15b1afe16ef7", "sourceId": "src-3085b3e6104d", "excerpt": "Build reading comprehension and word knowledge", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:18:05Z"}, {"id": "ev-a23fd4a41dd1", "sourceId": "src-3085b3e6104d", "excerpt": "Research by Education Development Center shows that kids who used Duolingo ABC for 9 weeks improved their literacy scores by 28%", "locator": "Text substring from f
+
+===== little-passports (20261224-152819-828725) =====
+
+--- report.json ---
+{
+  "candidate_id": "19b4a6892415d5523909",
+  "item_id": "little-passports",
+  "item_name": "Little Passports",
+  "fetched_at": "2026-12-24T15:28:19Z",
+  "fetch_results": [
+    {
+      "url": "https://www.littlepassports.com",
+      "text_length": 18077,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/about",
+      "text_length": 10764,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/about-us",
+      "text_length": 2783,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/catalog",
+      "text_length": 18128,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/collections",
+      "status": "duplicate_text",
+      "text_length": 10824,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/categories",
+      "status": "duplicate_text",
+      "text_length": 10814,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 10794,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/payment",
+      "status": "duplicate_text",
+      "text_length": 10784,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/return",
+      "status": "duplicate_text",
+      "text_length": 10774,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/promo",
+      "status": "duplicate_text",
+      "text_length": 10764,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/goods",
+      "status": "duplicate_text",
+      "text_length": 10764,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/faq",
+      "status": "duplicate_text",
+      "text_length": 10744,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 18128,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/help",
+      "status": "duplicate_text",
+      "text_length": 10754,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 10864,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 10834,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 12,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 15217,
+    "candidatesTokenCount": 131,
+    "totalTokenCount": 15348,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15217
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 49,
+  "claims_accepted_after_exact_quote_check": 32,
+  "claims_linked_to_evidence": 32,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 42,
+  "quote_match_fuzzy": 5,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 1,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 15
+  },
+  "evidence_count": 34,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/little-passports/gemini-runs/20261224-152819-828725"
+}
+
+
+--- draft-report.json ---
+{
+  "slug": "little-passports",
+  "itemName": "Little Passports",
+  "runId": "20261224-152819-828725",
+  "evaluatedAt": "2026-12-24T15:29:54Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 20,
+  "rejectedCount": 12,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Little Passports отправляет детям по почте ежемесячные наборы с заданиями, играми и историями для знакомства с разными странами, наукой и природой. Этот сервис помогает занять ребенка полезными и увлекательными делами дома.",
+    "pros": [
+      "Свежие посылки приходят каждый месяц, открывая новые темы и страны.",
+      "Внутри всегда есть практические проекты, буклеты и наклейки.",
+      "Календарь занятий можно подобрать точно под возраст ребенка — от трех лет и старше."
+    ],
+    "tradeoffs": [
+      "Подписка World Adventures подходит детям от 6 до 10 лет, поэтому для других возрастов придется выбирать другую программу.",
+      "Каждая тема привязана к определенному возрасту, например, Early Explorers рассчитана строго на детей от 3 до 5 лет.",
+      "Ежемесячная доставка означает, что материалы поступают постепенно и весь объем занятий сразу получить не выйдет."
+    ],
+    "verdict": "Сервис подойдет родителям, которые хотят регулярно получать готовые идеи для домашних занятий и экспериментов. Если нужны сразу все материалы без ожидания ежемесячных посылок, стоит поискать другие форматы.",
+    "faq": [
+      {
+        "q": "Сколько стоит подписка?",
+        "a": "Подписка World Adventures начинается от 25 долларов в месяц."
+      },
+      {
+        "q": "С какого возраста можно начинать?",
+        "a": "Все подписки Little Passports рассчитаны на детей в возрасте от 3 лет и старше."
+      },
+      {
+        "q": "Что именно ребенок получает в посылке?",
+        "a": "В каждый ежемесячный набор входят практические проекты, буклеты с заданиями, истории, наклейки и другие материалы."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (4) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-0894da92c1c5",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Подписка Early Explorers доступна по цене от 25 долларов в месяц для детей в возрасте от 3 до 5 лет.",
+      "reason": "Возрастной диапазон (от 3 до 5 лет) отсутствует в отрывке."
+    },
+    {
+      "id": "clm-754db2bb5ead",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Подписка Science Junior предлагается по цене от 25 долларов в месяц для детей в возрасте от 5 до 8 лет и включает в себя эксперименты и комиксы.",
+      "reason": "Возрастной диапазон (от 5 до 8 лет) отсутствует в отрывке."
+    },
+    {
+      "id": "clm-fdb0742f2eaa",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Подписка Kitchen Adventures для детей от 7 лет стоит от 32 долларов в месяц и включает рецепты, мероприятия и журналы.",
+      "reason": "Возрастной диапазон (для детей от 7 лет) отсутствует в отрывке."
+    },
+    {
+      "id": "clm-29ad3506d6de",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Подписка Animals Wild для детей в возрасте от 4 до 6 лет начинается от 25 долларов в месяц и предлагает игровой процесс с наборами, играми и открытиями.",
+      "reason": "Возрастной диапазон (от 4 до 6 лет) отсутствует в отрывке."
+    },
+    {
+      "id": "clm-30dfff717a46",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Подписка
+
+--- dropped-claims.json ---
+[
+  {
+    "reason": "quote_not_in_page",
+    "category": "audience",
+    "url": "https://www.littlepassports.com",
+    "statement": "Подписка Kitchen Adventures рекомендуется для детей в возрасте 7–10 лет.",
+    "quote": "[Kitchen Adventures (Ages 7-10)] Bite into a world food adventure!"
+  }
+]
+
+
+--- use-cases.json ---
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят увлечь ребенка изучением мира, географии и культур в игровой форме.",
+      "target_user": "Родители детей в возрасте от 6 до 10 лет",
+      "workflow": [
+        "Зайти на главную страницу и выбрать подписку World Adventures для возраста 6-10 лет.",
+        "Оформить ежемесячную подписку для получения наборов, содержащих истории, проекты и игры."
+      ],
+      "expected_output": "Ребенок получает возможность исследовать новую страну каждый месяц с помощью историй, проектов и игр.",
+      "required_features": [
+        "World Adventures subscription"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.littlepassports.com/",
+          "source_type": "official",
+          "exact_quote": "World Adventures Starting at $25/mo Explore a different country every month with the best activity kits for discovering the world—one all-new story, project, and game at a time",
+          "supports": "Показывает суть подписки World Adventures для детей 6-10 лет."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родители хотят приобщить маленького ребенка к науке и экспериментам с помощью комиксов и опытов.",
+      "target_user": "Родители детей в возрасте от 5 до 8 лет",
+      "workflow": [
+        "Найти на сайте подписку Science Junior для детей 5-8 лет.",
+        "Заказать подписку, чтобы ребенок получал научные эксперименты и комиксы."
+      ],
+      "expected_output": "Ребенок становится юным ученым благодаря увлекательным экспериментам и комиксам.",
+      "required_features": [
+        "Science Junior subscription"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_1_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.littlepassports.com/",
+          "source_type": "official",
+          "exact_quote": "Science Junior Starting at $25/mo Become a junior scientist with award-winning experiments and comics that bubble up a lifetime of scientific exploration",
+          "supports": "Описывает подписку Science Junior и ее наполнение."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Begin Learning Ecosystem",
+      "note": "Платформа раннего развития Begin, в которую входит Little Passports вместе с другими обучающими продуктами вроде HOMER и codeSpark.",
+      "exact_quote": "Begin is the award-winning early learning company offering children the best start possible through digital, physical, and experiential learning programs. With play-based products including Little Passports, HOMER, KidPass and codeSpark Academy.",
+      "source_url": "https://www.littlepassports.com/about-us"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
+
+--- source-materials.json ---
+[{"url": "https://www.littlepassports.com", "content_type": "text/plain; charset=utf-8", "text": "Title: Little Passports - Monthly educational gift subscriptions for kids URL Source: https://www.littlepassports.com/ Markdown Content: [Video 3](https://www.littlepassports.com/wp-content/uploads/2024/10/LP-Quiz-Shop-1900x620_1.mp4) ## Activity Kits for Every Age This December with every kit purchased, we’ll gift a kit to a kid in need. ![Image 1: Value Prop 1](https://www.littlepassports.com/wp-content/uploads/2024/09/hp-value-prop-1_compressed.png) ### Show Them the World Celebrate the richness of global cultures and new ideas ![Image 2: Value Prop 2](https://www.littlepassports.com/wp-content/uploads/2024/09/hp-value-prop-2.png) ### Hands-On Discovery Explore new places and passions through hands-on play ![Image 3: Value Prop 4](https://www.littlepassports.com/wp-content/uploads/2024/09/hp-value-prop-4_compressed.png) ### Think Outside The Box Spark curiosity and learn to seek more everywhere ![Image 4: Value Prop 3](https://www.littlepassports.com/wp-content/uploads/2024/09/hp-value-prop-3_compressed.png) ### Share the Journey Nurture your child’s skills up close as you share a global journey ## Choose Your Subscription Inspire young minds with a Little Passports subscription. Ages 6-10 ![Image 5: 2025 WA Supercollection 1](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_1.jpg)![Image 6: 2025 WA Supercollection 2](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_2.jpg)![Image 7: 2025 WA Supercollection 3](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_3.jpg)![Image 8: 2025 WA Supercollection 4](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_4.jpg) ![Image 9: 2025 WA Supercollection 1](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_1-154x96.jpg) ![Image 10: 2025 WA Supercollection 2](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_2-154x96.jpg) ![Image 11: 2025 WA Supercollection 3](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_3-154x96.jpg) ![Image 12: 2025 WA Supercollection 4](https://www.littlepassports.com/wp-content/uploads/2025/09/Homepage_Supercollection_640x400_4-154x96.jpg) ![Image 13: World Adventures icon](https://www.littlepassports.com/wp-content/uploads/2024/10/5d67a57aea3182f27a5ab6f038fd2ed1-48x48.png) ### World Adventures Starting at $25/mo Explore a different country every month with the best activity kits for discovering the world—one all-new story, project, and game at a time [View More](https://www.littlepassports.com/subscription/world-adventures/ \"View More\") Ages 3-5 ![Image 14: Girl laying in grass with insects kit](https://www.littlepassports.com/wp-content/uploads/2024/10/EE_Lifestyle-1-640x400.jpg)![Image 15:
+
+--- semantic-assessments.json ---
+{"model": "gemini-3.5-flash-lite", "counts": {"entailed": 20, "inconclusive": 12}, "assessments": {"clm-1a4a1ef0a061": {"verdict": "entailed", "reason": "Утверждение полностью подтверждается текстом отрывка."}, "clm-0894da92c1c5": {"verdict": "inconclusive", "reason": "Возрастной диапазон (от 3 до 5 лет) отсутствует в отрывке."}, "clm-754db2bb5ead": {"verdict": "inconclusive", "reason": "Возрастной диапазон (от 5 до 8 лет) отсутствует в отрывке."}, "clm-fdb0742f2eaa": {"verdict": "inconclusive", "reason": "Возрастной диапазон (для детей от 7 лет) отсутствует в отрывке."}, "clm-29ad3506d6de": {"verdict": "inconclusive", "reason": "Возрастной диапазон (от 4 до 6 лет) отсутствует в отрывке."}, "clm-30dfff717a46": {"verdict": "inconclusive", "reason": "Возрастной диапазон (от 8 лет) отсутствует в отрывке."}, "clm-4620b38d8587": {"verdict": "entailed", "reason": "Утверждение полностью следует из отрывка."}, "clm-8e1bc377e527": {"verdict": "entailed", "reason": "Содержание полностью соответствует тексту отрывка."}, "clm-43c58b60882b": {"verdict": "inconclusive", "reason": "Некоторые элементы (например, 3D-животные и конкретные формулировки) отсутствуют в исходном тексте."}, "clm-ec6496e4afda": {"verdict": "inconclusive", "reason": "В отрывке не упоминается путешествие по земному шару, которое есть в исходном тексте."}, "clm-9e4bc1e80359": {"verdict": "entailed", "reason": "Утверждение полностью следует из отрывка."}, "clm-ed11c519bacf": {"verdict": "entailed", "reason": "Утверждение подтверждается текстом отрывка."}, "clm-e55df275a6ba": {"verdict": "entailed", "reason": "Утверждение следует из отрывка."}, "clm-0fbdf5e4032a": {"verdict": "entailed", "reason": "Утверждение полностью подтверждается текстом."}, "clm-9f5fd054f04d": {"verdict": "entailed", "reason": "Утверждение следует из отрывка."}, "clm-5fad9ad4c24e": {"verdict": "entailed", "reason": "Утверждение прямо следует из текста отрывка."}, "clm-d4a8cdf3a707": {"verdict": "entailed", "reason": "Утверждение полностью подтверждается текстом."}, "clm-8833e66f0b3d": {"verdict": "entailed", "reason": "Утверждение следует из отрывка."}, "clm-29639d9a0083": {"verdict": "entailed", "reason": "Утверждение полностью соответствует выдержке."}, "clm-d7bd8e347b8a": {"verdict": "entailed", "reason": "Утверждение следует из текста выдержки."}, "clm-6f5bdef1edfd": {"verdict": "entailed", "reason": "Информация полностью подтверждается текстом."}, "clm-5b489c15ae2f": {"verdict": "inconclusive", "reason": "Утверждение содержит возрастной диапазон 3–5 лет, отсутствующий в выдержке."}, "clm-94fa36f17ecd": {"verdict": "inconclusive", "reason": "Утверждение добавляет возрастной диапазон 5–8 лет, которого нет в тексте."}, "clm-8946a345ffa2": {"verdict": "inconclusive", "reason": "Утверждение содержит возрастное ограничение от 8 лет, отсутствующее в выдержке."}, "clm-b35642a631f6": {"verdict": "inconclusive", "reason": "Утверждение добавляет возраст детей 3–5 лет, которого нет в тексте."}, "clm-36bbf0a09a90": {"verdict":
+
+--- evidence-store-bundle.json ---
+{"sources": [{"id": "src-529600166661", "url": "https://www.littlepassports.com/", "publisher": "www.littlepassports.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:28:19Z", "checkedAt": "2026-12-24T15:28:19Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-64ed5d11c540", "url": "https://www.littlepassports.com/about", "publisher": "www.littlepassports.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:28:19Z", "checkedAt": "2026-12-24T15:28:19Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-b4228344d3c3", "url": "https://www.littlepassports.com/about-us", "publisher": "www.littlepassports.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:28:19Z", "checkedAt": "2026-12-24T15:28:19Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-1c19331276ed", "url": "https://www.littlepassports.com/catalog", "publisher": "www.littlepassports.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:28:19Z", "checkedAt": "2026-12-24T15:28:19Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}], "evidence": [{"id": "ev-f366e9bd10ff", "sourceId": "src-529600166661", "excerpt": "World Adventures Starting at $25/mo Explore a different country every month with the best activity kits for discovering the world-one all-new story, project, and game at a time", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:28:19Z"}, {"id": "ev-d8f18bd694ec", "sourceId": "src-529600166661", "excerpt": "Early Explorers Starting at $25/mo Introduce the world's wonders through hands-on discovery and launch a life of curiosity and exploration", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:28:19Z"}, {"id": "ev-19f32440158a", "sourceId": "src-529600166661", "excerpt": "Science Junior Starting at $25/mo Become a junior scientist with award-winning experiments and comics that bubble up a lifetime of scientific exploration", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:28:19Z"}, {"id": "ev-3fa10182a730", "sourceId": "src-529600166661", "excerpt": "Kitchen Adventures Starting at $32/mo Savor a world food adventure stuffed with delicious recipes, exciting activities, and fascinating journals", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:28:19Z"}, {"id": "ev-0053c24ee25c", "sourceId": "src-529600166661", "excerpt": "Animals Wild Starting at $25/mo Romp through an animal adventure of hands-on playsets, laugh-out-loud games, and unexpected discoveries", "locator": "Text substring
+
+===== minecraft (20261224-152309-658604) =====
+
+--- report.json ---
+{
+  "candidate_id": "067535c3eeb5bb85776a",
+  "item_id": "minecraft",
+  "item_name": "Minecraft",
+  "fetched_at": "2026-12-24T15:23:09Z",
+  "fetch_results": [
+    {
+      "url": "https://www.minecraft.net/en-us",
+      "text_length": 16896,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/about",
+      "text_length": 23494,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/about-us",
+      "text_length": 23500,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/en-us/marketplace",
+      "text_length": 11209,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/collections",
+      "text_length": 23506,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/categories",
+      "status": "duplicate_text",
+      "text_length": 23504,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/delivery",
+      "status": "duplicate_text",
+      "text_length": 23500,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/payment",
+      "status": "duplicate_text",
+      "text_length": 23498,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/return",
+      "status": "duplicate_text",
+      "text_length": 23496,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/promo",
+      "status": "duplicate_text",
+      "text_length": 23494,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/goods",
+      "status": "duplicate_text",
+      "text_length": 23494,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/faq",
+      "status": "duplicate_text",
+      "text_length": 23490,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/pricing",
+      "status": "duplicate_text",
+      "text_length": 23498,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.minecraft.net/help",
+      "text_length": 9135,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/getting-started",
+      "text_length": 23468,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.minecraft.net/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 23462,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 38013,
+    "candidatesTokenCount": 370,
+    "totalTokenCount": 38383,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 38013
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 20,
+  "claims_accepted_after_exact_quote_check": 15,
+  "claims_linked_to_evidence": 15,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 15,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 3,
+    "url_not_fetched": 2,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 20,
+  "missing_sections": [],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/minecraft/gemini-runs/20261224-152309-658604"
+}
+
+
+--- draft-report.json ---
+{
+  "slug": "minecraft",
+  "itemName": "Minecraft",
+  "runId": "20261224-152309-658604",
+  "evaluatedAt": "2026-12-24T15:29:54Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 7,
+  "rejectedCount": 8,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Это известная игра, где ребенок может исследовать свой собственный уникальный мир, выживать по ночам и создавать абсолютно всё, что сможет вообразить. Отличный выбор для детей и подростков, увлеченных творчеством и приключениями.",
+    "pros": [
+      "Можно исследовать свой собственный мир и строить всё, что воображение подскажет.",
+      "Получается играть вместе с друзьями на своем личном сервере благодаря Minecraft Realms.",
+      "Есть полезная версия Minecraft Education для занятий дома и в школе."
+    ],
+    "tradeoffs": [
+      "Возрастной рейтинг составляет 10 лет и старше — это значит, что игра содержит фантастическое насилие, и родителям стоит учесть это для младших детей.",
+      "В игре есть внутриигровые покупки, о чем важно помнить при ее использовании."
+    ],
+    "verdict": "Игра подойдет детям старше десяти лет, которые любят строить и фантазировать. Тем, кто пока не готов к внутриигровым покупкам или элементам фантастического насилия, стоит внимательнее присмотреться к выбору.",
+    "faq": [
+      {
+        "q": "С какого возраста лучше начинать играть?",
+        "a": "Возрастной рейтинг игры по классификации ESRB составляет 10 лет и старше, включая фантастическое насилие."
+      },
+      {
+        "q": "Нужно ли учитывать какие-то дополнительные траты?",
+        "a": "Да, в игре присутствуют внутриигровые покупки."
+      },
+      {
+        "q": "Можно ли играть вместе с друзьями?",
+        "a": "Да, для этого есть Minecraft Realms — игра на собственном персональном сервере с друзьями."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (7) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-84f1778bf6b0",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "В дополнение Minecraft Legends Deluxe Edition включено шесть дополнительных скинов.",
+      "reason": "Утверждение добавляет название издания и точное количество скинов (шесть), которых нет в отрывке."
+    },
+    {
+      "id": "clm-20753cc74875",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Пакет Deluxe Skin Pack позволяет нарядить героя и его коня в красивое убранство.",
+      "reason": "Утверждение добавляет название пакета (Deluxe Skin Pack), отсутствующее в отрывке."
+    },
+    {
+      "id": "clm-60b4a4bddad1",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Пакеты скинов (Skin Packs) дают возможность изменить внешний вид персонажа, чтобы выделяться среди толпы.",
+      "reason": "Утверждение добавляет термин (Skin Packs), отсутствующий в отрывке."
+    },
+    {
+      "id": "clm-628bb60a1b2a",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Дополнения (Add-Ons) позволяют добавлять в миры пользовательские блоки, предметы, мобов, рецепты и многое другое.",
+      "reason": "Утверждение добавляет термин (Add-Ons), отсутствующий в отрывке."
+    },
+    {
+      "id": "clm-d3aeaedb590b",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Наборы текстур (Texture Packs) трансформируют внешний вид и атмосферу мира в соответствии с вообр
+
+--- dropped-claims.json ---
+[
+  {
+    "reason": "bad_category",
+    "category": "category",
+    "url": "https://www.minecraft.net/en-us",
+    "statement": "Minecraft Education предлагает разблокировать мир обучения дома и в школе."
+  },
+  {
+    "reason": "bad_category",
+    "category": "subscription",
+    "url": "https://www.minecraft.net/en-us",
+    "statement": "Realms Pro объединяет сообщество с помощью большего количества игроков, элементов управления и инструментов."
+  },
+  {
+    "reason": "bad_category",
+    "category": "subscription",
+    "url": "https://www.minecraft.net/en-us",
+    "statement": "Marketplace Pass позволяет улучшить игровой опыт с новым контентом каждый месяц за фиксированную плату."
+  },
+  {
+    "reason": "url_not_fetched",
+    "category": "caveat",
+    "url": "https://help.minecraft.net/help",
+    "statement": "Публикация справочного центра Minecraft содержит возрастной рейтинг ESRB «Все от 10 лет и старше», указывающий на наличие фантастического насилия, внутриигровых покупок и взаимодействия пользователей."
+  },
+  {
+    "reason": "url_not_fetched",
+    "category": "caveat",
+    "url": "https://help.minecraft.net/help",
+    "statement": "Справочный центр Minecraft отмечает в рейтинге ESRB, что сетевая музыка не имеет официальной оценки данной организации."
+  }
+]
+
+
+--- use-cases.json ---
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "хочется поиграть с друзьями на собственном персональном сервере",
+      "target_user": "игрок Minecraft",
+      "workflow": [
+        "открыть информацию о сервисе личных серверов",
+        "перейти к разделу настройки или управления своим сервером"
+      ],
+      "expected_output": "возможность играть с друзьями на своем персональном сервере",
+      "required_features": [
+        "Minecraft Realms"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.minecraft.net/en-us",
+          "source_type": "official",
+          "exact_quote": "Minecraft Realms Play with your friends on your own personal server.",
+          "supports": "описание возможности игры с друзьями на персональном сервере"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Minecraft Education",
+      "note": "использование для обучения и освоения навыков дома и в школе",
+      "exact_quote": "Minecraft Education Unlock a world of learning at school and home!",
+      "source_url": "https://www.minecraft.net/en-us"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
+
+--- source-materials.json ---
+[{"url": "https://www.minecraft.net/en-us", "content_type": "text/html", "text": "Welcome to the Minecraft Official Site | Minecraft Skip to Main Content Games Back Games Minecraft Java & Bedrock Games Minecraft Java & Bedrock Minecraft Explore your own unique world, survive the night, and create anything you can imagine. Game Drops Explore the history of Minecraft updates. Minecraft Realms Play with your friends on your own personal server. Buy Minecraft New to Minecraft? Try Minecraft Free Minecraft Dungeons II Games Minecraft Dungeons II Minecraft Dungeons II Embark on an all-new dungeon crawling adventure in the sequel to Minecraft Dungeons. The Humblers Awaken Gather your allies and journey deeper into the Sift! Dungeons II Newsletter Subscribe to stay up to date on Minecraft Dungeons II. Buy Minecraft Dungeons II Minecraft Dungeons II Merch Minecraft Dungeons Games Minecraft Dungeons Minecraft Dungeons Discover an action-adventure game inspired by classic dungeon crawlers. Ultimate Edition Battle iconic mobs and collect legendary items. Ultimate DLC Bundle Pick up all six DLC's with the Ultimate DLC bundle. Buy Minecraft Dungeons Minecraft Legends Games Minecraft Legends Minecraft Legends Lead your allies to defend the Overworld in this exciting action strategy game. Minecraft Legends Deluxe Edition Raise your banner high with six additional skins! Deluxe Skin Pack Dress your hero and their steed in fine garb. Buy Minecraft Legends Minecraft Education Games Minecraft Education Minecraft Education Unlock a world of learning at school and home! Bring STEM to Life Try to survive while you explore five incredible biomes. Explore Online Safety Dive into digital citizenship skills with new worlds and learning resources. Download Demo For Parents For Educators How to Buy Download Minecraft Redeem a Gift Code Shop Back Shop Marketplace Shop Marketplace Skin Packs Change your character's appearance to stand out from the crowd! Add-Ons Add custom blocks, items, mobs, recipes, and much more to your worlds! Texture Packs Transform the look and feel of your world to fit your imagination! Visit Marketplace New to Minecraft? Minecoins Become a Partner Subscriptions Shop Subscriptions Realms Play with your friends on your own personal server. Realms Pro Bring your community together with more players, control, and tools. Marketplace Pass Upgrade your experience with new content every month for one low price. Compare Realms Plans Realms Tutorial Guides Manage your Realm Merch Shop Merch Official Minecraft Gear Shop the latest official Minecraft merchandise for adults. Minecraft Plush Shop cozy cubes and other Minecraft plush pals. The Minecraft Dungeons II Collection Gear up for a new adventure with the Minecraft Dungeons II merch collection. Best Sellers New Arrivals On Sale Downloads Shop Downloads Download the Launcher Rediscover the world of Minecraft. Download the Launcher today and pick up where you left off. Java Edition Servers Run a Minecraft Java 
+
+--- semantic-assessments.json ---
+{"model": "gemini-3.5-flash-lite", "counts": {"entailed": 7, "inconclusive": 8}, "assessments": {"clm-b327206623cf": {"verdict": "entailed", "reason": "Утверждение полностью следует из отрывка."}, "clm-6bf86464d0b9": {"verdict": "entailed", "reason": "Утверждение следует из отрывка, хотя название Minecraft Realms не упомянуто в самом тексте, но контекст совпадает (подразумевается из продукта)."}, "clm-84f1778bf6b0": {"verdict": "inconclusive", "reason": "Утверждение добавляет название издания и точное количество скинов (шесть), которых нет в отрывке."}, "clm-20753cc74875": {"verdict": "inconclusive", "reason": "Утверждение добавляет название пакета (Deluxe Skin Pack), отсутствующее в отрывке."}, "clm-60b4a4bddad1": {"verdict": "inconclusive", "reason": "Утверждение добавляет термин (Skin Packs), отсутствующий в отрывке."}, "clm-628bb60a1b2a": {"verdict": "inconclusive", "reason": "Утверждение добавляет термин (Add-Ons), отсутствующий в отрывке."}, "clm-d3aeaedb590b": {"verdict": "inconclusive", "reason": "Утверждение добавляет термин (Texture Packs), отсутствующий в отрывке."}, "clm-ac041df3a466": {"verdict": "inconclusive", "reason": "Утверждение добавляет упоминание официального сайта и слово «подписка», отсутствующие в отрывке."}, "clm-685bbb1945bd": {"verdict": "inconclusive", "reason": "Утверждение добавляет даты и процент скидки, которых нет в отрывке."}, "clm-91f2cc805dec": {"verdict": "inconclusive", "reason": "В отрывке не указано название игры Minecraft Dungeons II для плаща."}, "clm-c553c9cb6cc6": {"verdict": "entailed", "reason": "Утверждение полностью следует из отрывка."}, "clm-8f3817618f29": {"verdict": "entailed", "reason": "Утверждение полностью подтверждается текстом отрывка."}, "clm-14f69db1b8d4": {"verdict": "entailed", "reason": "Утверждение полностью следует из приведенного отрывка."}, "clm-d8ef6b3b210d": {"verdict": "entailed", "reason": "Утверждение полностью подтверждается текстом отрывка."}, "clm-dac5db0c54c2": {"verdict": "entailed", "reason": "Утверждение полностью следует из текста отрывка."}}}
+
+--- evidence-store-bundle.json ---
+{"sources": [{"id": "src-4524f32d8773", "url": "https://www.minecraft.net/en-us", "publisher": "www.minecraft.net", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:23:09Z", "checkedAt": "2026-12-24T15:23:09Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-284120915873", "url": "https://www.minecraft.net/about", "publisher": "www.minecraft.net", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:23:09Z", "checkedAt": "2026-12-24T15:23:09Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-596cc4fd5e68", "url": "https://www.minecraft.net/about-us", "publisher": "www.minecraft.net", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:23:09Z", "checkedAt": "2026-12-24T15:23:09Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-82a0dad87687", "url": "https://www.minecraft.net/en-us/marketplace", "publisher": "www.minecraft.net", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:23:09Z", "checkedAt": "2026-12-24T15:23:09Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-be3b0d4add62", "url": "https://www.minecraft.net/collections", "publisher": "www.minecraft.net", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:23:09Z", "checkedAt": "2026-12-24T15:23:09Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-2ff333ccc042", "url": "https://www.minecraft.net/help", "publisher": "www.minecraft.net", "type": "docs", "publishedAt": null, "fetchedAt": "2026-12-24T15:23:09Z", "checkedAt": "2026-12-24T15:23:09Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-f96549824596", "url": "https://www.minecraft.net/getting-started", "publisher": "www.minecraft.net", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:23:09Z", "checkedAt": "2026-12-24T15:23:09Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}], "evidence": [{"id": "ev-e250c2349b7c", "sourceId": "src-4524f32d8773", "excerpt": "Explore your own unique world, survive the night, and create anything you can imagine.", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:23:09Z"}, {"id": "ev-524184e3c7be", "sourceId": "src-4524f32d8773", "excerpt": "Play with your friends on your own personal server.", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:23:09Z"}, {"id": "ev-b136d8c37f29", "sourceId": "src-4524f32d8773", "excerpt": "Raise your banner high with six additional skins!", "locator": "Text substring from fetche
+
+===== pbs-kids-games (20261224-152145-842747) =====
+
+--- report.json ---
+{
+  "candidate_id": "6ef347b672879b7ef27d",
+  "item_id": "pbs-kids-games",
+  "item_name": "PBS KIDS Games",
+  "fetched_at": "2026-12-24T15:21:45Z",
+  "fetch_results": [
+    {
+      "url": "https://pbskids.org",
+      "text_length": 22257,
+      "status": "fetched"
+    },
+    {
+      "url": "https://pbskids.org/about",
+      "status": "failed",
+      "error": "Page too short (569 chars)"
+    },
+    {
+      "url": "https://pbskids.org/about-us",
+      "status": "failed",
+      "error": "Page too short (572 chars)"
+    },
+    {
+      "url": "https://pbskids.org/catalog",
+      "status": "failed",
+      "error": "Page too short (571 chars)"
+    },
+    {
+      "url": "https://pbskids.org/collections",
+      "status": "failed",
+      "error": "Page too short (575 chars)"
+    },
+    {
+      "url": "https://pbskids.org/categories",
+      "status": "failed",
+      "error": "Page too short (574 chars)"
+    },
+    {
+      "url": "https://pbskids.org/delivery",
+      "status": "failed",
+      "error": "Page too short (572 chars)"
+    },
+    {
+      "url": "https://pbskids.org/payment",
+      "status": "failed",
+      "error": "Page too short (571 chars)"
+    },
+    {
+      "url": "https://pbskids.org/return",
+      "status": "failed",
+      "error": "Page too short (570 chars)"
+    },
+    {
+      "url": "https://pbskids.org/promo",
+      "status": "failed",
+      "error": "Page too short (569 chars)"
+    },
+    {
+      "url": "https://pbskids.org/goods",
+      "status": "failed",
+      "error": "Page too short (569 chars)"
+    },
+    {
+      "url": "https://pbskids.org/faq",
+      "status": "failed",
+      "error": "Page too short (567 chars)"
+    },
+    {
+      "url": "https://pbskids.org/pricing",
+      "status": "failed",
+      "error": "Page too short (571 chars)"
+    },
+    {
+      "url": "https://help.pbs.org/support/solutions/12000004780",
+      "text_length": 2672,
+      "status": "fetched"
+    },
+    {
+      "url": "https://pbskids.org/getting-started",
+      "status": "failed",
+      "error": "Page too short (579 chars)"
+    },
+    {
+      "url": "https://pbskids.org/parent-guide",
+      "status": "failed",
+      "error": "Page too short (576 chars)"
+    }
+  ],
+  "duplicate_text_pages_skipped": 0,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 11264,
+    "candidatesTokenCount": 4,
+    "totalTokenCount": 11268,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 11264
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 2,
+  "claims_accepted_after_exact_quote_check": 1,
+  "claims_linked_to_evidence": 1,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 1,
+  "quote_match_fuzzy": 0,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 2,
+  "missing_sections": [
+    "capability",
+    "limit",
+    "pricing",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/pbs-kids-games/gemini-runs/20261224-152145-842747"
+}
+
+
+--- draft-report.json ---
+{
+  "slug": "pbs-kids-games",
+  "itemName": "PBS KIDS Games",
+  "runId": "20261224-152145-842747",
+  "evaluatedAt": "2026-12-24T15:29:54Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 2,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability, limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Это сборник игр для детей, где Артур в видеоролике показывает множество способов отпраздновать праздники. Приложение создано специально для того, чтобы занять ребенка интересными задачками.",
+    "pros": [
+      "Артур показывает на видео много разных способов отметить праздники."
+    ],
+    "tradeoffs": [
+      "В материалах показан только Артур со способами празднования, других тем или персонажей в описанных фактах нет."
+    ],
+    "verdict": "Подойдет тем детям, которым интересно посмотреть видео с Артуром о праздниках. Если нужны другие темы или герои, стоит поискать что-то еще.",
+    "faq": [
+      "Для кого этот видеоролик?",
+      "А что именно там происходит?"
+    ],
+    "disclosure": "Данные сверены с первоисточниками (2) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [
+    "empty_faq_q:0",
+    "empty_faq_q:1"
+  ],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-pbs-kids-games-1",
+    "itemId": "pbs-kids-games",
+    "version": 1,
+    "locale": "ru",
+    "summary": "PBS KIDS Games: draft v1 (2 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-3f950e0fbd58",
+      "clm-peer-pbs-kids-games-abcmouse"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-24T15:29:54Z"
+  }
+}
+
+--- dropped-claims.json ---
+[
+  {
+    "reason": "quote_not_in_page",
+    "category": "capability",
+    "url": "https://pbskids.org",
+    "statement": "Артур показывает детям множество способов отпраздновать праздники в видео продолжительностью 54 минуты.",
+    "quote": "Arthur shows children many ways to celebrate \"the holidays.\" 54 m minutes.Movie Arthur Arthur's Perfect Christmas"
+  }
+]
+
+
+--- use-cases.json ---
+{
+  "evidence_status": "insufficient",
+  "use_cases": [
+    {
+      "use_case_id": "uc-2",
+      "problem": "Пользователь хочет найти видео на сайте PBS KIDS",
+      "target_user": "Родитель или ребёнок",
+      "workflow": [
+        "Зайти на главную страницу PBS KIDS",
+        "Нажать на пункт меню Videos"
+      ],
+      "expected_output": "Переход к просмотру видеоконтента",
+      "required_features": [
+        "Site Menu",
+        "Videos link"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    },
+    {
+      "name": "PBS KIDS Help",
+      "note": "Если возникли технические проблемы с сайтом или приложением, можно обратиться к разделу справки и поддержки",
+      "exact_quote": "PBS Help Solution home PBS KIDS Enter your search term here... Search Back to PBS Help Home Page",
+      "source_url": "https://help.pbs.org/support/solutions/12000004780",
+      "evidence": [],
+      "use_case_id": "uc-2",
+      "evidence_status": "insufficient",
+      "missing_evidence": [
+        "missing_problem",
+        "missing_workflow",
+        "no_verified_quote"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
+
+--- source-materials.json ---
+[{"url": "https://pbskids.org", "content_type": "text/plain; charset=utf-8", "text": "Title: PBS KIDS URL Source: https://pbskids.org/ Markdown Content: ## Site Menu [](https://pbskids.org/) [![Image 1: PBS Kids Videos Icon](https://cms-assets.prod.pbskids.org/global/Homepage-Assets/game_globalNav_02.svg) Games](https://pbskids.org/games) [![Image 2](blob:http://localhost/7a468d3ef0bb6696a50cbaf747e198fa)![Image 3](blob:http://localhost/7a468d3ef0bb6696a50cbaf747e198fa)![Image 4](blob:http://localhost/7a468d3ef0bb6696a50cbaf747e198fa)![Image 5](blob:http://localhost/7a468d3ef0bb6696a50cbaf747e198fa)![Image 6](blob:http://localhost/7a468d3ef0bb6696a50cbaf747e198fa)![Image 7](blob:http://localhost/7a468d3ef0bb6696a50cbaf747e198fa)](https://pbskids.org/#) [![Image 8: PBS Kids Videos Icon](https://cms-assets.prod.pbskids.org/global/Homepage-Assets/game_globalNav_02.svg) Videos](https://pbskids.org/videos) * [![Image 9: Clifford the Big Red Dog](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FLogos%2FCBRD-Series_Logo_LowRes_RGB_v01-600px.png&w=7680&q=75)![Image 10](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FProperties%2FCBDG-character-shownav-v2.png&w=7680&q=75)](https://pbskids.org/clifford) * [![Image 11: PBS KIDS](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FLogos%2Fall-shows-icons_2025-08-25-172447_kccl.png&w=7680&q=75)![Image 12](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FProperties%2FALL-character-shownav-v1.png&w=7680&q=75)](https://pbskids.org/everything) * [![Image 13: Super Why's Comic Book Adventures](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FVideo-Assets%2FSWYC%2FLegacy_06-SWCB-Show_Logo_368x226_RGB_v01.png&w=7680&q=75)![Image 14](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FVideo-Assets%2FSWYC%2F04A-SWCB-Key_Character_Image_328x369_RGB_v01.png&w=7680&q=75)](https://pbskids.org/superwhyscomicbookadventures) * [![Image 15: Phoebe & Jay](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FLogos%2FPBAJ-logo-v1-960x480px.png&w=7680&q=75)![Image 16](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FProperties%2FPBAJ-character-shownav-v6.png&w=7680&q=75)](https://pbskids.org/phoebeandjay) * [![Image 17: Carl the Collector](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FLogos%2FCARL-logo-v2.png&w=7680&q=75)![Image 18](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FProperties%2FCARL-character-shownav-v1.png&w=7680&q=75)](https://pbskids.org/carl) * [![Image 19: Lyla in the Loop](https://pbskids.org/_next/image?url=https%3A%2F%2Fcms-assets.prod.pbskids.org%2Fglobal%2FLogos%2FLL_LOGO_Stacked_R-600px.png&w=7680&q=75)![Image 20](ht
+
+--- semantic-assessments.json ---
+{"model": "gemini-3.5-flash-lite", "counts": {"entailed": 1}, "assessments": {"clm-3f950e0fbd58": {"verdict": "entailed", "reason": "Утверждение полностью следует из отрывка, где сказано, что Артур показывает детям множество способов отпраздновать праздники."}}}
+
+--- evidence-store-bundle.json ---
+{"sources": [{"id": "src-aaed101e75a4", "url": "https://pbskids.org/", "publisher": "pbskids.org", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:21:45Z", "checkedAt": "2026-12-24T15:21:45Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-3a46d79d3f34", "url": "https://help.pbs.org/support/solutions/12000004780", "publisher": "help.pbs.org", "type": "independent", "publishedAt": null, "fetchedAt": "2026-12-24T15:21:45Z", "checkedAt": "2026-12-24T15:21:45Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}], "evidence": [{"id": "ev-1fc8c9141ff4", "sourceId": "src-aaed101e75a4", "excerpt": "Arthur shows children many ways to celebrate\"the holidays.\"", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:21:45Z"}, {"id": "ev-1a94f702e7ca", "sourceId": "src-3a46d79d3f34", "excerpt": "PBS KIDS : PBS Help PBS Help Solution home PBS KIDS Enter your search term here... Search Back to PBS Help Home Page PBS KIDS General Information What is PBS KIDS' mission? What are PBS KIDS' educational goals and how are they supported? Is there research that proves that kids learn critical skills from PBS KIDS? Where can I find PBS KIDS merchandise? Where can I find PBS KIDS apps? Contacting PBS KIDS I would like to produce a show for PBS KIDS. Where do I send my show idea? I have a question or comment about a PBS KIDS show. Who should I contact? PBS KIDS Shows & Programming Where can I watch PBS KIDS? How do I find out when a show is on? What do I do if I can't find a show anymore? Does PBS KIDS have podcasts? There's a program on another channel that I think should be on PBS. Where do I send this suggestion? Online Safety What is a Privacy Policy? What is COPPA? How does PBS KIDS comply? What is a cookie? Should I accept them? Funder Acknowledgements Why does PBS KIDS have funder acknowledgements on its apps and websites? Closed Captioning What is closed captioning? What if I have a concern with closed captioning on the online PBS KIDS video player(s) or PBS KIDS Video app? Why do some videos have closed captioning and others do not? How do I turn on closed captions in the video player? How can I format my closed captions in the video player? View all (6) PBS KIDS Website Questions I have a question or comment about the website. Who should I contact? I have a technical problem with a PBS KIDS website. Can you help me fix it? Why don't some shows have a site on pbskids.org? Why do some of the sites not have television shows? How do I bookmark pbskids.org? View all (7) Website Troubleshooting & Tips What are the system requirements for viewing content on the PBS KIDS website? Why isn't the game or video working on the website? What do the error messages on my screen mean? Things take a long time to download. Is something wrong? I don't see my local station's logo 
+
+===== qustodio (20261224-152624-644775) =====
+
+--- report.json ---
+{
+  "candidate_id": "80bc119a6a31067f3a24",
+  "item_id": "qustodio",
+  "item_name": "Qustodio",
+  "fetched_at": "2026-12-24T15:26:24Z",
+  "fetch_results": [
+    {
+      "url": "https://www.qustodio.com/en/",
+      "text_length": 9913,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.qustodio.com/about",
+      "text_length": 57811,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.qustodio.com/en/about-us/",
+      "text_length": 6164,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.qustodio.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 57815,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/collections",
+      "status": "duplicate_text",
+      "text_length": 57823,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/categories",
+      "text_length": 3857,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.qustodio.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 57817,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/payment",
+      "status": "failed",
+      "error": "Page too short (279 chars)"
+    },
+    {
+      "url": "https://www.qustodio.com/return",
+      "status": "duplicate_text",
+      "text_length": 57813,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/promo",
+      "status": "duplicate_text",
+      "text_length": 3837,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/goods",
+      "status": "duplicate_text",
+      "text_length": 57811,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/faq",
+      "status": "duplicate_text",
+      "text_length": 57807,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 57815,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/help",
+      "text_length": 2384,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.qustodio.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 57831,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 57825,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/en/about",
+      "text_length": 57768,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.qustodio.com/en/about-us/",
+      "status": "duplicate_text",
+      "text_length": 6164,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/en/catalog",
+      "status": "duplicate_text",
+      "text_length": 57770,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/en/collections",
+      "status": "duplicate_text",
+      "text_length": 57774,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/en/categories",
+      "status": "duplicate_text",
+      "text_length": 57773,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/en/delivery",
+      "text_length": 3801,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.qustodio.com/en/payment",
+      "status": "failed",
+      "error": "Page too short (320 chars)"
+    },
+    {
+      "url": "https://www.qustodio.com/en/return",
+      "status": "duplicate_text",
+      "text_length": 57769,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.qustodio.com/en/promo",
+      "status": "duplicate_text",
+      "text_length": 57768,
+      "reason": "ident
+
+--- draft-report.json ---
+{
+  "slug": "qustodio",
+  "itemName": "Qustodio",
+  "runId": "20261224-152624-644775",
+  "evaluatedAt": "2026-12-24T15:29:54Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 17,
+  "rejectedCount": 2,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Знаешь, миллионы семей по всему миру уже используют Qustodio, чтобы защитить детей в сети. Это удобный набор инструментов для родителей, помогающий снизить интернет-риски для ребенка любого возраста.",
+    "pros": [
+      "Можно блокировать небезопасные сайты и приложения, а также следить за активностью в соцсетях.",
+      "Легко устанавливать лимиты времени, планировать перерывы и устраивать периоды без экранов.",
+      "Сервис позволяет проверять геолокацию ребенка и получать предупреждения о его перемещениях."
+    ],
+    "tradeoffs": [
+      "Тревожная кнопка работает только на смартфонах с Android, на других устройствах её нет.",
+      "Чтобы отслеживать звонки и сообщения на гаджетах Apple, понадобится дополнительно компьютер с Windows или Mac."
+    ],
+    "verdict": "Qustodio отлично подойдет семьям, которым важен полный контроль за цифровой активностью ребенка на разных устройствах. Тем не менее, перед началом работы стоит учесть особенности работы некоторых функций на технике Apple и Android.",
+    "faq": [
+      {
+        "q": "В каких странах работает сервис?",
+        "a": "Платформа поддерживает семьи более чем в 180 странах мира."
+      },
+      {
+        "q": "Как настроить контроль звонков на айфоне?",
+        "a": "Для использования функции звонков и сообщений на устройствах iOS обязательно нужен компьютер на операционной системе Windows или Mac."
+      },
+      {
+        "q": "На какую аудиторию рассчитан этот родительский контроль?",
+        "a": "Инструменты подходят детям любого возраста и уже защищают 9 миллионов семей по всему миру."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (8) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-d05b3e26fa85",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Глобальная сеть Qoria обеспечивает непрерывную цифровую безопасность более чем для 26 миллионов детей в 29 000 школах по всему миру.",
+      "reason": "missing_numbers_in_excerpt:000,29"
+    },
+    {
+      "id": "clm-aaef36fadbb8",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Qustodio является глобальным лидером в области онлайн-безопасности и цифрового благополучия для семей.",
+      "reason": "В отрывке отсутствует прямое заявление о том, что Qustodio является лидером."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-qustodio-1",
+    "itemId": "qustodio",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Qustodio: draft v1 (17 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-25e4a885c281",
+      "clm-723d53dae8c2",
+      "clm-d3bc4cc8cdce",
+      "clm-31e02a7be57e",
+      "clm-cdab5dda5632",
+      "clm-3cd0751d61c2",
+      "clm-3ec2d886e478",
+      "clm-19dfa4b86a37",
+      "clm-d57bb1f4539a",
+      "clm-e23fdbda3ad6",
+      "clm-47f9970687b6",
+      "clm-5319ea17245e",
+      "clm-aa66c185d767",
+      "clm-09bd0dac9b9f",
+      "clm-0f61b568e1ec",
+      "clm-3f4aa7d048fe",
+      "clm-peer-qustodio-abcmouse"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers r
+
+--- use-cases.json ---
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет защитить ребенка от кибербуллинга и опасных переписок в играх и соцсетях",
+      "target_user": "Родитель, который переживает за безопасность ребенка в интернете",
+      "workflow": [
+        "Настроить мониторинг сообщений и социальных сетей ребенка, таких как WhatsApp, Instagram, TikTok, Snapchat, X и Line",
+        "Получать мгновенные оповещения при обнаружении потенциально опасных или тревожных сообщений",
+        "Использовать оповещения о голосовых чатах в играх для отслеживания рискованных или небезопасных разговоров"
+      ],
+      "expected_output": "Родитель вовремя узнает о кибербуллинге, грубых высказываниях или нежелательных контактах и сможет сразу заблокировать подорозрительные контакты",
+      "required_features": [
+        "Gaming voice alerts",
+        "Social monitoring",
+        "Track calls & messages"
+      ],
+      "limitations": [
+        "Panic Button доступен только для устройств на Android",
+        "Функция отслеживания звонков и сообщений для iOS требует наличия компьютера под управлением Windows или Mac"
+      ],
+      "missing_evidence": [
+        "partial_workflow_2_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Gaming voice alerts Get alerts when risky or unsafe conversations occur in your child’s in-game voice chat, helping you stay aware of bullying, explicit language, or other concerning interactions.",
+          "supports": "Оповещения о голосовых чатах в играх для отслеживания буллинга и ненормативной лексики"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Social monitoring Track your child's social messages on WhatsApp, Instagram, TikTok, Snapchat, X* and Line, and receive instant alerts for anything concerning.",
+          "supports": "Мониторинг социальных сетей и мессенджеров с мгновенными оповещениями"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Track calls & messages Monitor your child's calls and messages, receive instant alerts for any concerning messages and block specific contacts.",
+          "supports": "Отслеживание звонков и сообщений с возможностью блокировки контактов"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель хочет оградить ребенка от взрослого контента и снизить нагрузку на зрение перед сном",
+      "target_user": "Родитель, который хочет контролировать экранное время и фильтровать контент",
+      "workflow": [
+        "Настроить фильтрацию веб-сайтов и приложений для блокировки нежелательного контента",
+        "Установить лимиты времени на использование устройств и настроить расписание экранного времени",
+        "Задать периоды без экранов перед сном, чтобы избежать влияния синего света на сон ребенка"
+      ],
+      "expected_output": "Ребенок защищен от взрослого контента, а также соблюдает здоровый баланс между цифровым миром и сном",
+      "required_features": [
+        "Filter content & apps",
+        "Set time limits",
+        "Set custom routines"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Filter content & apps Block or limit inappropriate apps and websites, allowing your kids to safely explore child-friendly content.",
+          "supports": "Блокировка и ограничение неподходящих приложений и сайтов"
+        },
+        {
+          "source_url": "https://www.qustodio.com/en/",
+          "source_type": "official",
+          "exact_quote": "Set time limits Esta
+
+--- source-materials.json ---
+[{"url": "https://www.qustodio.com/en/", "content_type": "text/html", "text": "Parental control and digital wellbeing software | Qustodio Skip to content HOLIDAY SALE | Get 10% OFF off Premium protection today – BUY NOW Home Why Qustodio Features How to get started Downloads Pricing Learn Support Family Stories Log in Sign up HOLIDAY SALE | Get 10% OFF off Premium protection today – BUY NOW Product Why Qustodio Having the right tools to protect your kids’ digital lives is more important than ever. Discover more Features Balance screen time, filter content, and view activity reports in the way that suits your family. View all features Get started Begin protecting and supervising your child within minutes. Learn how Downloads Get Qustodio for every device, from smartphones and tablets to desktops, Chromebooks, and more. Go to downloads Pricing Learn Product tips The latest product updates and features plus handy how-tos to help you get the most out of Qustodio. Read product tips Parenting tips Fact-based information and research on children’s health and safety online, with expert insights. Read parenting tips Safety guides Summaries, ratings, warnings and recommendations about the apps and games parents need to know about. Read our guides and reviews Family stories “Qustodio gives me the peace of mind that I have been looking for to ensure my kids are safe” Allison, mom of two Read more family stories Support Help center Step-by-step guides and videos to help you set up, use, and troubleshoot Qustodio. Visit the help center Personalized support and guidance from dedicated experts throughout your Qustodio journey. Get it now Log in Sign up The all-in-one parental control and digital wellbeing solution Over 9 million parents trust Qustodio’s parental control tools to keep their kids’ screen time safe and balanced on every device—from one easy-to-use dashboard Get started free Get started free View premium plans Available for: QUSTODIO IN NUMBERS Family safety in expert hands 4 billion Threats averted 9 million Families protected 4.3 ★ Top-rated app QUSTODIO IN NUMBERS Family safety in expert hands 4 billion Threats averted 9 million Families protected 4.3 ★ Top-rated app FEATURED IN Parental controls made easy Keep your child safe online Create a risk-free environment for your kids online. Qustodio provides peace of mind by allowing you to easily monitor and manage your kids’ activity on all devices, wherever they go. Supervise the way you want Filter websites, receive AI-powered alerts, set time limits, block apps, view detailed reports, and much more. Tailor your child’s digital experience based on their needs and your preferences. Supervise the way you want Filter websites, receive AI-powered alerts, set time limits, block apps, view detailed reports, and much more. Tailor your child’s digital experience based on their needs and your preferences. Build positive digital habits Help your child develop a healthy relationship with technology. With Qus
+
+--- semantic-assessments.json ---
+{"model": "gemini-3.5-flash-lite", "counts": {"entailed": 16, "inconclusive": 2}, "assessments": {"clm-25e4a885c281": {"verdict": "entailed", "reason": "Утверждение полностью соответствует тексту отрывка."}, "clm-723d53dae8c2": {"verdict": "entailed", "reason": "Утверждение напрямую следует из отрывка."}, "clm-d3bc4cc8cdce": {"verdict": "entailed", "reason": "Информация из утверждения полностью подтверждается текстом."}, "clm-31e02a7be57e": {"verdict": "entailed", "reason": "Утверждение точно отражает содержание отрывка."}, "clm-cdab5dda5632": {"verdict": "entailed", "reason": "Смысл полностью совпадает с текстом отрывка."}, "clm-3cd0751d61c2": {"verdict": "entailed", "reason": "Перечисление и функция соответствуют исходному тексту."}, "clm-3ec2d886e478": {"verdict": "entailed", "reason": "Утверждение опирается на приведенный отрывок."}, "clm-19dfa4b86a37": {"verdict": "entailed", "reason": "Все тезисы утверждения подтверждаются текстом."}, "clm-d57bb1f4539a": {"verdict": "entailed", "reason": "Утверждение полностью следует из отрывка."}, "clm-e23fdbda3ad6": {"verdict": "entailed", "reason": "Утверждение полностью соответствует выписке."}, "clm-47f9970687b6": {"verdict": "entailed", "reason": "Утверждение прямо следует из текста отрывка."}, "clm-5319ea17245e": {"verdict": "entailed", "reason": "Утверждение полностью подтверждается текстом."}, "clm-aa66c185d767": {"verdict": "entailed", "reason": "Информация полностью подтверждается выпиской."}, "clm-d05b3e26fa85": {"verdict": "inconclusive", "reason": "missing_numbers_in_excerpt:000,29"}, "clm-09bd0dac9b9f": {"verdict": "entailed", "reason": "Утверждение подтверждается данными из отрывка."}, "clm-0f61b568e1ec": {"verdict": "entailed", "reason": "Утверждение логически следует из текста."}, "clm-aaef36fadbb8": {"verdict": "inconclusive", "reason": "В отрывке отсутствует прямое заявление о том, что Qustodio является лидером."}, "clm-3f4aa7d048fe": {"verdict": "entailed", "reason": "Все факты из утверждения присутствуют в тексте."}}}
+
+--- evidence-store-bundle.json ---
+{"sources": [{"id": "src-e1199db5166f", "url": "https://www.qustodio.com/en", "publisher": "www.qustodio.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-1c7298c50625", "url": "https://www.qustodio.com/about", "publisher": "www.qustodio.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-40980619907b", "url": "https://www.qustodio.com/en/about-us", "publisher": "www.qustodio.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-6e5bff9d9544", "url": "https://www.qustodio.com/categories", "publisher": "www.qustodio.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-8cad17c4195c", "url": "https://www.qustodio.com/help", "publisher": "www.qustodio.com", "type": "docs", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-9273ac0643a4", "url": "https://www.qustodio.com/en/about", "publisher": "www.qustodio.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-6b081b3a8d67", "url": "https://www.qustodio.com/en/delivery", "publisher": "www.qustodio.com", "type": "official", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}, {"id": "src-5d535be8474d", "url": "https://www.qustodio.com/en/help", "publisher": "www.qustodio.com", "type": "docs", "publishedAt": null, "fetchedAt": "2026-12-24T15:26:24Z", "checkedAt": "2026-12-24T15:26:24Z", "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."}], "evidence": [{"id": "ev-44cfb8dcf686", "sourceId": "src-e1199db5166f", "excerpt": "Gaming voice alerts Get alerts when risky or unsafe conversations occur in your child's in-game voice chat, helping you stay aware of bullying, explicit language, or other concerning interactions.", "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)", "capturedAt": "2026-12-24T15:26:24Z"}, {"id": "e
