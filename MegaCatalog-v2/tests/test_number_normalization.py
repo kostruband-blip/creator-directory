@@ -195,6 +195,24 @@ class AssessOneNumberTests(unittest.TestCase):
         self.assertEqual(out["verdict"], "inconclusive")
         self.assertIn("ambiguous_numbers", out["reason"])
 
+    def test_ambiguous_evidence_comma_not_auto_confirmed(self) -> None:
+        # Anchor "1,234" is locale-ambiguous; it cannot support claim "1234".
+        c, rec, ev_map = claim_with_excerpt("Пользователей 1234.", "Users: 1,234.")
+        out = _assess_one(c, rec, ev_map)
+        self.assertEqual(out["verdict"], "inconclusive")
+        self.assertIn("ambiguous_numbers_in_evidence", out["reason"])
+
+    def test_ambiguous_evidence_dot_not_auto_confirmed(self) -> None:
+        c, rec, ev_map = claim_with_excerpt("Цена 1234.", "Price: 1.234.")
+        out = _assess_one(c, rec, ev_map)
+        self.assertEqual(out["verdict"], "inconclusive")
+        self.assertIn("ambiguous_numbers_in_evidence", out["reason"])
+
+    def test_ambiguous_evidence_does_not_block_unrelated_number(self) -> None:
+        c, rec, ev_map = claim_with_excerpt("Цена 3.5.", "Price: 3.5; reference 1,234.")
+        out = _assess_one(c, rec, ev_map)
+        self.assertEqual(out["verdict"], "entailed")
+
     def test_non_entailed_verdict_not_upgraded(self) -> None:
         c, rec, ev_map = claim_with_excerpt("13 000 ₽ в месяц.", "13,000 RUB one-time.")
         rec = {"verdict": "inconclusive", "reason": "condition not confirmed"}
