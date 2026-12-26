@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "stage4-dossier-v1",
+  "publishable": false,
+  "item": {
+    "id": "starfall",
+    "name": "Starfall",
+    "kind": "ai_service"
+  },
+  "sources": [
+    {
+      "id": "src-ebeea0dddecb",
+      "url": "https://www.starfall.com/h",
+      "publisher": "www.starfall.com",
+      "type": "official",
+      "publishedAt": null,
+      "fetchedAt": "2026-12-26T08:38:24Z",
+      "checkedAt": "2026-12-26T08:38:24Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    }
+  ],
+  "sourceConflicts": [],
+  "conflictedSourceIds": [],
+  "evidence": [
+    {
+      "id": "ev-3b62e54c17d6",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "Starfall Education: Kids Games, Movies, Books & Music for K-5 and above",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-add6dba51878",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-85ac408f7822",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "1 ABCs Master the ABCs with interactive games, movies, and songs.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-d18ce4d95688",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "2 Learn to Read Develop phonics skills through the use of cvc words, sight words, and vowel teams.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-3d5ecce1eb64",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "3 It’s Fun to Read Cross from learning to read into reading to learn, with art, music, poetry, and more.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-5cc8d23c727a",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "4 I’m Reading Move beyond phonics to fluent reading with fiction and nonfiction books from around the world!",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-94b8bf79d149",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "Get access to all activities spanning Pre-K through 5th grade",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-df789bf1705d",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "Comprehensive Math and Extra Subjects Unlock geometry, measurement, and more tools beyond basic counting",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-9abfd75d5c6e",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "Covers all learners across computers, tablets, and mobile devices",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-a1f827cae900",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "Plus, home users save over 50% of the annual price of an app store subscription.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    },
+    {
+      "id": "ev-00035822d553",
+      "sourceId": "src-ebeea0dddecb",
+      "excerpt": "Starfall was founded by Dr. Stephen Schutz, who had difficulty learning to read as a child due to dyslexia.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T08:38:24Z"
+    }
+  ],
+  "candidateClaims": [
+    {
+      "id": "clm-f2f7b1bf7da3",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Платформа предлагает образовательный контент в виде игр, фильмов, книг и музыки для детей уровней K-5 и старше.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-3b62e54c17d6"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Starfall Education: Kids Games, Movies, Books & Music for K-5 and above",
+          "normalized_quote": "Starfall Education: Kids Games, Movies, Books & Music for K-5 and above",
+          "start_offset": 0,
+          "end_offset": 71,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-fe64d3cad05e",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Программа обучения чтению Starfall представляет собой четырехэтапный путь через фонетику, беглость речи и понимание текста.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-add6dba51878"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension.",
+          "normalized_quote": "Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension.",
+          "start_offset": 351,
+          "end_offset": 487,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-202bd8f5a529",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Первый шаг программы предлагает осваивать алфавит с помощью интерактивных игр, фильмов и песен.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-85ac408f7822"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "1 ABCs Master the ABCs with interactive games, movies, and songs.",
+          "normalized_quote": "1 ABCs Master the ABCs with interactive games, movies, and songs.",
+          "start_offset": 519,
+          "end_offset": 584,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-152ff04ddd52",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Второй шаг направлен на развитие навыков фонетики посредством использования слов с согласными-гласными-согласными, частотных слов и буквосочетаний гласных.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-d18ce4d95688"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "2 Learn to Read Develop phonics skills through the use of cvc words, sight words, and vowel teams.",
+          "normalized_quote": "2 Learn to Read Develop phonics skills through the use of cvc words, sight words, and vowel teams.",
+          "start_offset": 598,
+          "end_offset": 696,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-2e5923019ad8",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Третий шаг помогает перейти от обучения чтению к чтению ради обучения с использованием искусства, музыки, поэзии и других материалов.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-3d5ecce1eb64"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "3 It’s Fun to Read Cross from learning to read into reading to learn, with art, music, poetry, and more.",
+          "normalized_quote": "3 It’s Fun to Read Cross from learning to read into reading to learn, with art, music, poetry, and more.",
+          "start_offset": 710,
+          "end_offset": 814,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-6e6ceb221ebd",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Четвертый шаг позволяет выйти за рамки фонетики к беглому чтению с помощью художественной и документальной литературы со всего мира.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-5cc8d23c727a"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "4 I’m Reading Move beyond phonics to fluent reading with fiction and nonfiction books from around the world!",
+          "normalized_quote": "4 I’m Reading Move beyond phonics to fluent reading with fiction and nonfiction books from around the world!",
+          "start_offset": 828,
+          "end_offset": 936,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-cc99c0559e1c",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Членство предоставляет доступ ко всем активностям, охватывающим диапазон от подготовительной группы детского сада (Pre-K) до 5 класса.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-94b8bf79d149"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Get access to all activities spanning Pre-K through 5th grade",
+          "normalized_quote": "Get access to all activities spanning Pre-K through 5th grade",
+          "start_offset": 1227,
+          "end_offset": 1288,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-743bf8056644",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Платформа включает геометрию, измерения и другие инструменты, выходящие за рамки базового счета, в составе комплексного курса математики и дополнительных предметов.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-df789bf1705d"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Comprehensive Math and Extra Subjects Unlock geometry, measurement, and more tools beyond basic counting",
+          "normalized_quote": "Comprehensive Math and Extra Subjects Unlock geometry, measurement, and more tools beyond basic counting",
+          "start_offset": 1289,
+          "end_offset": 1393,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-2e598b23a360",
+      "itemId": "starfall",
+      "category": "capability",
+      "statement": "Платформа поддерживает работу на компьютерах, планшетах и мобильных устройствах.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-9abfd75d5c6e"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Covers all learners across computers, tablets, and mobile devices",
+          "normalized_quote": "Covers all learners across computers, tablets, and mobile devices",
+          "start_offset": 1434,
+          "end_offset": 1499,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-a7a940a67315",
+      "itemId": "starfall",
+      "category": "limit",
+      "statement": "Домашние пользователи при оформлении подписки экономят более 50% от годовой стоимости подписки в магазине приложений.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-a1f827cae900"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Plus, home users save over 50% of the annual price of an app store subscription.",
+          "normalized_quote": "Plus, home users save over 50% of the annual price of an app store subscription.",
+          "start_offset": 1500,
+          "end_offset": 1580,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/limit.attempt-0.txt",
+          "section": "limit"
+        }
+      ]
+    },
+    {
+      "id": "clm-0c1fd0806ac1",
+      "itemId": "starfall",
+      "category": "caveat",
+      "statement": "Основатель платформы доктор Стивен Шутц в детстве испытывал трудности с чтением из-за дислексии.",
+      "volatile": false,
+      "reviewAfter": null,
+      "status": "pending",
+      "evidenceIds": [
+        "ev-00035822d553"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Starfall was founded by Dr. Stephen Schutz, who had difficulty learning to read as a child due to dyslexia.",
+          "normalized_quote": "Starfall was founded by Dr. Stephen Schutz, who had difficulty learning to read as a child due to dyslexia.",
+          "start_offset": 1612,
+          "end_offset": 1719,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://www.starfall.com/h/",
+          "final_url": "https://www.starfall.com/h/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    }
+  ],
+  "evidenceCoverage": {
+    "evidenceCount": 11,
+    "linkedCategories": [
+      "capability",
+      "caveat",
+      "limit"
+    ],
+    "missingSections": [
+      "pricing",
+      "alternative"
+    ]
+  },
+  "claimVerification": {
+    "allPending": true,
+    "verifiedCount": 0,
+    "note": "Research Engine collects pending candidates only; Fact Checker verifies Claims."
+  },
+  "gaps": [
+    "Missing sourced coverage for section: pricing",
+    "Missing sourced coverage for section: alternative"
+  ],
+  "aiUsed": true
+}

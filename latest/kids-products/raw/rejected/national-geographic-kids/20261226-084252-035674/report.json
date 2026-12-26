@@ -1,0 +1,160 @@
+{
+  "candidate_id": "cb230d44df433a480a46",
+  "item_id": "national-geographic-kids",
+  "item_name": "National Geographic Kids",
+  "fetched_at": "2026-12-26T08:43:42Z",
+  "fetch_results": [
+    {
+      "url": "https://kids.nationalgeographic.com",
+      "text_length": 2716,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/about",
+      "text_length": 4096,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/about-us",
+      "status": "duplicate_text",
+      "text_length": 4099,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 4098,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/collections",
+      "status": "duplicate_text",
+      "text_length": 4102,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/categories",
+      "status": "duplicate_text",
+      "text_length": 4101,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/delivery",
+      "text_length": 4023,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/payment",
+      "status": "duplicate_text",
+      "text_length": 4022,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/return",
+      "status": "duplicate_text",
+      "text_length": 4097,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/promo",
+      "status": "duplicate_text",
+      "text_length": 4096,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/goods",
+      "status": "duplicate_text",
+      "text_length": 4096,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/faq",
+      "status": "duplicate_text",
+      "text_length": 4094,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 4098,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/help",
+      "status": "duplicate_text",
+      "text_length": 4095,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 4030,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 4027,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report",
+      "text_length": 3841,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/homework-help",
+      "text_length": 2321,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 13,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 4775,
+    "candidatesTokenCount": 5,
+    "totalTokenCount": 4780,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4775
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 8,
+  "claims_accepted_after_exact_quote_check": 8,
+  "claims_linked_to_evidence": 8,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 8,
+  "quote_match_fuzzy": 0,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 8,
+    "normalized_exact": 0,
+    "multi_span": 0,
+    "fuzzy": 0,
+    "not_found": 0
+  },
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "quote_fuzzy_not_evidence": 0,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 11,
+  "missing_sections": [
+    "pricing",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/national-geographic-kids/gemini-runs/20261226-084252-035674"
+}

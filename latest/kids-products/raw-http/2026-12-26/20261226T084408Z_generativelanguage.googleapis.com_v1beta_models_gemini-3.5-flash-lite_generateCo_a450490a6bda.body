@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Мой ребёнок только начинает учиться читать, и мне нужен бесплатный, понятный и проверенный инструмент для освоения алфавита и базовых звуков.\",\n      \"target_user\": \"Родитель или учитель\",\n      \"workflow\": [\n        \"Открыть главную страницу Starfall и выбрать первый этап обучения\",\n        \"Использовать интерактивные игры, фильмы и песни, чтобы освоить алфавит\"\n      ],\n      \"expected_output\": \"Ребёнок учит алфавит и развивает навыки чтения через интерактивные игры и песни\",\n      \"required_features\": [\n        \"ABCs\"\n      ],\n      \"limitations\": [\n        \"Для доступа к полному покрытию классов и расширенным предметам требуется платное членство\"\n      ],\n      \"missing_evidence\": [\n        \"Нужны дополнительные страницы с детальным описанием процесса прохождения первого шага для подтверждения дополнительных шагов workflow\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"http://www.starfall.com/h/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"1 ABCs Master the ABCs with interactive games, movies, and songs. Begin Step 1\",\n          \"supports\": \"Описывает первый шаг программы обучения для освоения ABCs\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Learn-to-Read program\",\n      \"note\": \"Четырехшаговый путь через фонетику, беглость и понимание прочитанного, который помогает детям научиться читать\",\n      \"exact_quote\": \"Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension.\",\n      \"source_url\": \"http://www.starfall.com/h/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3uASacEGQZBcnQ5Rk04yNRp4zieG9QseXI/fDRIumZ3P4YydbEkIT8lCcE1nemsdYbvJeNa18tuBvCDGZp49eR9GhfrQD6aR3RdP6zZxfcV/MnmsOu9Er9Ommr51ml9mtmnYLG/zvF4noUHu3Ak/VPHoQvJjyxmlORfi6pM836NRAK14bQCtoeqIg1MHd0PKZJpVbzEZIfNEXXn454="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1070,
+    "candidatesTokenCount": 466,
+    "totalTokenCount": 1536,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1070
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Vn4va-qlKITNvdIP8OCiuQo"
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "national-geographic-kids",
+  "itemName": "National Geographic Kids",
+  "runId": "20261226-084252-035674",
+  "evaluatedAt": "2026-12-26T08:44:50Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 6,
+  "rejectedCount": 3,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "В этом справочнике собраны познавательные материалы для детей и родителей о живой природе. Все тексты и иллюстрации защищены авторскими правами.",
+    "pros": [
+      "Подробно описано, как белухи меняют цвет по мере взросления и какого они размера.",
+      "Материалы помогают детям отличать реальные факты о животных от вымысла из кино и легенд.",
+      "Есть полезные подсказки о том, как правильно готовить школьные доклады."
+    ],
+    "tradeoffs": [
+      "Период охвата материалов Национального географического общества ограничен рамками с 1996 по 2015 год, а Национальных географических партнеров — с 2015 по 2026 год, поэтому более поздних или ранних данных здесь не найти.",
+      "Размеры белух указаны строго в пределах от 13 до 20 футов (это от 4 до 6,1 метра), других габаритов у этих животных в материалах нет.",
+      "Копировать и использовать материалы без разрешения нельзя — читателей просят относиться к авторским правам с уважением."
+    ],
+    "verdict": "Издание отлично подойдет для подготовки детских докладов и спокойного семейного чтения. Если вам нужны данные за пределами указанных годов или вы ищете развлекательный вымысел вместо строгой реальности, стоит поискать другие источники.",
+    "faq": [
+      {
+        "q": "До какого возраста белухи остаются серыми или коричневыми?",
+        "a": "Белухи рождаются серыми или коричневыми, а полностью светлеют и становятся белыми примерно к пяти годам."
+      },
+      {
+        "q": "Можно ли использовать эти тексты для школьных презентаций и докладов?",
+        "a": "Да, при подготовке докладов рекомендуется отделять факты от вымысла и сравнивать реальное поведение животных с тем, как их показывают в кино или легендах."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (5) на 2026-12-26.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-5388734f9e1a",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Платформа National Geographic Kids предлагает пользователям игры, викторины, личностные тесты, головоломки и видеоматериалы.",
+      "reason": "В отрывке перечислены элементы интерфейса/разделы, но прямо не утверждается, что платформа предлагает их именно в качестве игрового или развлекательного контента для пользователей в таком формулировании."
+    },
+    {
+      "id": "clm-2e02880b00ee",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Путешественники Винсент Коллиард и Борге Оусланд совершают 10-летнее путешествие по пересечению 20 крупнейших ледников мира.",
+      "reason": "missing_numbers_in_excerpt:20"
+    },
+    {
+      "id": "clm-8a39040edcc1",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "На сайте представлены разделы с политикой конфиденциальности для детей в интернете, включая правила для детской аудитории.",
+      "reason": "В отрывке есть только название политики, но нет подтверждения наличия разделов с правилами для детской аудитории в таком контексте."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-national-geographic-kids-1",
+    "itemId": "national-geographic-kids",
+    "version": 1,
+    "locale": "ru",
+    "summary": "National Geographic Kids: draft v1 (6 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-f0244ff773df",
+      "clm-c7f2a9f8ed6f",
+      "clm-dc8ea12e1f1d",
+      "clm-e934fe5a8d25",
+      "clm-d3fa851b02ef",
+      "clm-peer-national-geographic-kids-audible-kids"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-26T08:44:50Z"
+  }
+}

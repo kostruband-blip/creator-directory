@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родитель четырехлетнего ребенка хочет занять малыша безопасными, интересными и развивающими играми, в которых ребенок сможет самостоятельно и без лишней помощи разбираться с интерфейсом.\",\n      \"target_user\": \"Родитель дошкольника\",\n      \"workflow\": [\n        \"Родитель открывает приложение Sago Mini World, которое создано с учетом интересов и потребностей малышей.\",\n        \"Ребенок самостоятельно исследует приложение и перемещается по огромному количеству доступных игр в одном месте.\"\n      ],\n      \"expected_output\": \"Малыш увлеченно и самостоятельно играет в творческие игры, а родитель уверен в безопасности и удобстве приложения для ребенка.\",\n      \"required_features\": [\n        \"Sago Mini World\"\n      ],\n      \"limitations\": [],\n      missing_evidence: [\n        \"Не хватает подробных страниц с техническим описанием интерфейса навигации внутри приложения.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://sagomini.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Sago Mini World is a wonderfully designed app, made with a toddlers' wants and needs in mind. It allows toddlers to explore and navigate the vast number of apps themselves, all in one place .\",\n          supports: \"Подтверждает, что приложение разработано специально для малышей и позволяет им самостоятельно ориентироваться во множестве игр в одном месте.\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Родитель хочет занять ребенка не только экраном смартфона или планшета, но и предложить ему интересные бумажные игры в реальной жизни.\",\n      \"target_user\": \"Родитель дошкольника\",\n      \"workflow\": [\n        \"Родитель подписывается на получение еженедельных рассылок с бесплатными материалами на сайте.\",\n        \"Родитель получает на свою электронную почту бесплатные материалы для печати и организует для ребенка бумажные игрушки и наборы заданий.\"\n      ],\n      \"expected_output\": \"Ребенок получает офлайн-активности в виде бумажных игрушек и развивающих наборов.\",\n      \"required_features\": [\n        \"Sago Mini Printables\"\n      ],\n      \"limitations\": [],\n      missing_evidence: [\n        \"Не хватает страниц с подробной инструкцией по скачиванию и печати материалов из архива.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://sagomini.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"From paper toys to educational activity packs, our free weekly printables for preschoolers bring the magic of Sago Mini offline.\",\n          supports: \"Подтверждает наличие бесплатных еженедельных печатных материалов для детей в виде бумажных игрушек и развивающих наборов.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Sago Mini School\",\n      \"note\": \"Помогает развивать раннюю грамотность, навыки счета и другие полезные знания с помощью экспертных игровых заданий.\",\n      \"exact_quote\": \"Kickstart a lifelong love of learning. Build early literacy, numeracy and more with expert-designed, kid-tested learning activities.\",\n      \"source_url\": \"https://sagomini.com/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3u+w47ZJ+IT/83MVyWByg6o4HtMkpUIYhBX1+m6eOFid80bKKVG6VZ/AZQI2/dZWXB4C+7loR8SSH2MuyPKzAVTI++cs/T9BjbgQCY6B/X/i4paHoo31JZe7j/RZm1mi8wQB4EgBzPiLBgqI03WHo0eIwFZktFsZEmO5gvdyDWugsPNebfzvHee7ruTchuGrcHHOviIkYv8/+gk3A=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3577,
+    "candidatesTokenCount": 814,
+    "totalTokenCount": 4391,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3577
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "SH4va9jtCfCpvdIPjY6rmAo"
+}

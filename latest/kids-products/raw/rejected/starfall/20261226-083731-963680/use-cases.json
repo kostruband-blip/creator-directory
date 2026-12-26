@@ -1,0 +1,44 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Мой ребёнок только начинает учиться читать, и мне нужен бесплатный, понятный и проверенный инструмент для освоения алфавита и базовых звуков.",
+      "target_user": "Родитель или учитель",
+      "workflow": [
+        "Открыть главную страницу Starfall и выбрать первый этап обучения",
+        "Использовать интерактивные игры, фильмы и песни, чтобы освоить алфавит"
+      ],
+      "expected_output": "Ребёнок учит алфавит и развивает навыки чтения через интерактивные игры и песни",
+      "required_features": [
+        "ABCs"
+      ],
+      "limitations": [
+        "Для доступа к полному покрытию классов и расширенным предметам требуется платное членство"
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "http://www.starfall.com/h/",
+          "source_type": "official",
+          "exact_quote": "1 ABCs Master the ABCs with interactive games, movies, and songs. Begin Step 1",
+          "supports": "Описывает первый шаг программы обучения для освоения ABCs"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Learn-to-Read program",
+      "note": "Четырехшаговый путь через фонетику, беглость и понимание прочитанного, который помогает детям научиться читать",
+      "exact_quote": "Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension.",
+      "source_url": "http://www.starfall.com/h/"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

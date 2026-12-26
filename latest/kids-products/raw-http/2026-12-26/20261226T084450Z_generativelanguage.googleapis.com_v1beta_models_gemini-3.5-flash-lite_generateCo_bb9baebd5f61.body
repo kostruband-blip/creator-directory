@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Ребенку задали написать школьный доклад про животное, и он не знает, с чего начать и как правильно структурировать текст.\",\n      \"target_user\": \"Школьник\",\n      \"workflow\": [\n        \"Открыть раздел помощи с домашним заданием по написанию отчета об животном.\",\n        \"Использовать базовую структуру эссе, состоящую из вступления с главной идеей, основной части с поддерживающими пунктами и заключения.\",\n        \"Проверить работу на наличие фактов, ошибок и добавить визуальные материалы для финального оформления.\"\n      ],\n      \"expected_output\": \"Готовый, структурированный и отрефлексированный доклад про животное со списком источников.\",\n      \"required_features\": [\n        \"Homework help\",\n        \"Research Guides\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Your teacher wants a written report on the beluga whale . Not to worry. Use these organizational tools from the Nat Geo Kids Almanac so you can stay afloat while writing a report.\",\n          \"supports\": \"Описывает проблему и контекст подготовки доклада о животном.\"\n        },\n        {\n          \"source_url\": \"https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Your report will follow the format of a descriptive or expository essay and should consist of a main idea, followed by supporting details and a conclusion.\",\n          \"supports\": \"Определяет структуру и шаги написания работы.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Использование других руководств для учебы\",\n      \"note\": \"Помимо отчетов о животных, на сайте можно найти инструкции по написанию страноведческих докладов, эссе и проверке фактов.\",\n      \"exact_quote\": \"Homework Help Research Guides How to be an expert fact-checker How to write an animal report How to write a country report How to read map symbols Write a letter that gets results How to write a perfect essay\",\n      \"source_url\": \"https://kids.nationalgeographic.com/homework-help\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3sTOELGF4eAabC7DNaCcxOn1FKC6KcmBDclETlNjl7XdDy7H0xU6WFJVBhdo6/CbK2puYWnlyheiKxoGR1dYP7AvkjS7BcC4oU/oiujxr+IEte+LWJAf7gA3zrQckKDwzDlkY9ocK0JXcfJp5iOZ7rL/rPm2BJZgqMcUO92SLKOvYGz5EAv9i345YdvSwb8IqADmOz1DJ56bBwWoWQ="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 6058,
+    "candidatesTokenCount": 602,
+    "totalTokenCount": 6660,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 6058
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "gH4va_DjEvPikdUPlrCzqQY"
+}

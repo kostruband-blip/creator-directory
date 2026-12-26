@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Учитель хочет подготовить учеников к пониманию искусственного интеллекта и получить официальное подтверждение своих навыков.\",\n      \"target_user\": \"Учитель\",\n      \"workflow\": [\n        \"Complete the professional learning module to earn your Hour of AI Educator credential from CodeAI and Microsoft.\",\n        \"Get Hour of AI-ready in 30 minutes.\"\n      ],\n      \"expected_output\": \"Hour of AI Educator credential\",\n      \"required_features\": [\n        \"Professional learning module\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://code.org/en-US\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Complete the professional learning module to earn your Hour of AI Educator credential from CodeAI and Microsoft.\",\n          \"supports\": \"Получение сертификата преподавателя Hour of AI\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Подросток хочет создать интерактивный проект во время зимних каникул и побороться за призы.\",\n      \"target_user\": \"Подросток 13–18 лет\",\n      \"workflow\": [\n        \"Give your teens a winter break project worth showing off\",\n        \"Build an interactive website that explains an idea, earn free stickers and gadgets.\"\n      ],\n      \"expected_output\": \"Интерактивный веб-сайт, стикеры, гаджеты и возможность выиграть поездку на хакатон\",\n      \"required_features\": [\n        \"Explorables Challenge\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://code.org/en-US\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Explorables Challenge: Give your teens a winter break project worth showing off Build an interactive website that explains an idea, earn free stickers and gadgets.\",\n          \"supports\": \"Создание зимнего проекта и участие в челлендже\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": []\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tyceNqAlw1Clm0SNlzTqRDk01lwUURugsx2v3TLAMguQb69F4PUIQ51S79p9GrJ2ANXFi5R3CvW40KJ7ispItqdsG7T6ms5PcwTZareXMGnTojia3hfqxUXz2LzR9xdZ7+NCkMdLvRQI9uq9b7cLC/UXYutJcQJAr7BSD5JBw3u3am1lnYeh7BpkN/HFuLJYCqy2Tv1wvQSssUkCc="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 8684,
+    "candidatesTokenCount": 541,
+    "totalTokenCount": 9225,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8684
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "aX4va6KIN4G4vdIPmdLFyAY"
+}

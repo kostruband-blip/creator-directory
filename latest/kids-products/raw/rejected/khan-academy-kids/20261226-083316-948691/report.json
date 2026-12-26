@@ -1,0 +1,145 @@
+{
+  "candidate_id": "fe93b0bc678e3ef1845b",
+  "item_id": "khan-academy-kids",
+  "item_name": "Khan Academy Kids",
+  "fetched_at": "2026-12-26T08:33:53Z",
+  "fetch_results": [
+    {
+      "url": "https://www.khanacademy.org/kids",
+      "text_length": 14402,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.khanacademy.org/about",
+      "text_length": 5616,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.khanacademy.org/about-us",
+      "text_length": 7222,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.khanacademy.org/catalog",
+      "text_length": 8329,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.khanacademy.org/collections",
+      "text_length": 3525,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.khanacademy.org/categories",
+      "text_length": 7586,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.khanacademy.org/delivery",
+      "status": "duplicate_text",
+      "text_length": 8335,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/payment",
+      "status": "duplicate_text",
+      "text_length": 8329,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/return",
+      "status": "duplicate_text",
+      "text_length": 8323,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/promo",
+      "text_length": 3658,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.khanacademy.org/goods",
+      "status": "duplicate_text",
+      "text_length": 8317,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/faq",
+      "status": "duplicate_text",
+      "text_length": 8305,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/pricing",
+      "status": "duplicate_text",
+      "text_length": 8329,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/help",
+      "status": "duplicate_text",
+      "text_length": 8311,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/getting-started",
+      "status": "duplicate_text",
+      "text_length": 8377,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.khanacademy.org/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 8359,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 15797,
+    "candidatesTokenCount": 168,
+    "totalTokenCount": 15965,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15797
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 29,
+  "claims_accepted_after_exact_quote_check": 22,
+  "claims_linked_to_evidence": 22,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 27,
+  "quote_match_fuzzy": 1,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 27,
+    "normalized_exact": 0,
+    "multi_span": 1,
+    "fuzzy": 1,
+    "not_found": 0
+  },
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "quote_fuzzy_not_evidence": 1,
+    "duplicate_quote": 6
+  },
+  "evidence_count": 27,
+  "missing_sections": [
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/khan-academy-kids/gemini-runs/20261226-083316-948691"
+}

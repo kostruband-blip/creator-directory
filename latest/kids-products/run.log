@@ -1,109 +1,106 @@
 CLEAN_START_OK: {"archive_wiped": 1, "stale_queue_removed": 0}
-[20:16:03] models.list key#23ea73: selected=21
-[20:16:03] models.list key#d4230f: selected=21
-[20:16:03] models.list key#1f2837: selected=21
-[20:16:05]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.9s, step=1)
+[08:32:04] models.list key#23ea73: selected=21
+[08:32:04] models.list key#d4230f: selected=21
+[08:32:04] models.list key#1f2837: selected=21
+[08:32:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
 SKIP_URL: scratchjr https://www.scratchjr.org thin_page_874
-SKIP_URL: codecademy https://www.codecademy.com fetch_err_HTTPError
-SKIP_URL: codemonkey https://www.codemonkey.com fetch_err_HTTPError
-SKIP_URL: cognitoys https://www.cognitoys.com fetch_err_URLError
-SKIP_URL: norton-family https://family.norton.com thin_page_215
+SKIP_URL: kidzsearch https://kidzsearch.com fetch_err_HTTPError
 BATCH QUEUED: 6
-[20:16:15] FETCH start: https://www.khanacademy.org/kids
-[20:16:15] FETCH err (0.0s): https://www.khanacademy.org/kids -> HTTP Error 403: Forbidden
-[20:16:15] FALLBACK start: https://www.khanacademy.org/kids
-[20:16:31] FALLBACK ok (16.4s, 12000 chars): https://www.khanacademy.org/kids
-[20:16:31] FETCH start: https://www.khanacademy.org/about
-[20:16:32] FETCH err (0.1s): https://www.khanacademy.org/about -> HTTP Error 403: Forbidden
-[20:16:32] FALLBACK start: https://www.khanacademy.org/about
-[20:16:34] FALLBACK ok (2.3s, 5616 chars): https://www.khanacademy.org/about
-[20:16:34] FETCH start: https://www.khanacademy.org/about-us
-[20:16:34] FETCH err (0.1s): https://www.khanacademy.org/about-us -> HTTP Error 403: Forbidden
-[20:16:34] FALLBACK start: https://www.khanacademy.org/about-us
-[20:16:37] FALLBACK ok (2.8s, 7222 chars): https://www.khanacademy.org/about-us
-[20:16:37] FETCH start: https://www.khanacademy.org/catalog
-[20:16:37] FETCH err (0.0s): https://www.khanacademy.org/catalog -> HTTP Error 403: Forbidden
-[20:16:37] FALLBACK start: https://www.khanacademy.org/catalog
-[20:16:39] FALLBACK ok (2.7s, 8329 chars): https://www.khanacademy.org/catalog
-[20:16:39] FETCH start: https://www.khanacademy.org/collections
-[20:16:40] FETCH err (0.0s): https://www.khanacademy.org/collections -> HTTP Error 403: Forbidden
-[20:16:40] FALLBACK start: https://www.khanacademy.org/collections
-[20:16:42] FALLBACK ok (2.5s, 8353 chars): https://www.khanacademy.org/collections
-[20:16:42] FETCH start: https://www.khanacademy.org/categories
-[20:16:42] FETCH err (0.2s): https://www.khanacademy.org/categories -> HTTP Error 403: Forbidden
-[20:16:42] FALLBACK start: https://www.khanacademy.org/categories
-[20:16:45] FALLBACK ok (2.9s, 8347 chars): https://www.khanacademy.org/categories
-[20:16:45] FETCH start: https://www.khanacademy.org/delivery
-[20:16:45] FETCH err (0.1s): https://www.khanacademy.org/delivery -> HTTP Error 403: Forbidden
-[20:16:45] FALLBACK start: https://www.khanacademy.org/delivery
-[20:16:51] FALLBACK ok (6.4s, 8335 chars): https://www.khanacademy.org/delivery
-[20:16:51] FETCH start: https://www.khanacademy.org/payment
-[20:16:52] FETCH err (0.0s): https://www.khanacademy.org/payment -> HTTP Error 403: Forbidden
-[20:16:52] FALLBACK start: https://www.khanacademy.org/payment
-[20:16:54] FALLBACK ok (2.8s, 8329 chars): https://www.khanacademy.org/payment
-[20:16:54] FETCH start: https://www.khanacademy.org/return
-[20:16:55] FETCH err (0.2s): https://www.khanacademy.org/return -> HTTP Error 403: Forbidden
-[20:16:55] FALLBACK start: https://www.khanacademy.org/return
-[20:16:58] FALLBACK ok (3.1s, 8323 chars): https://www.khanacademy.org/return
-[20:16:58] FETCH start: https://www.khanacademy.org/promo
-[20:16:58] FETCH err (0.1s): https://www.khanacademy.org/promo -> HTTP Error 403: Forbidden
-[20:16:58] FALLBACK start: https://www.khanacademy.org/promo
-[20:17:00] FALLBACK ok (2.6s, 7607 chars): https://www.khanacademy.org/promo
-[20:17:00] FETCH start: https://www.khanacademy.org/goods
-[20:17:00] FETCH err (0.0s): https://www.khanacademy.org/goods -> HTTP Error 403: Forbidden
-[20:17:00] FALLBACK start: https://www.khanacademy.org/goods
-[20:17:03] FALLBACK ok (3.0s, 8317 chars): https://www.khanacademy.org/goods
-[20:17:03] FETCH start: https://www.khanacademy.org/faq
-[20:17:03] FETCH err (0.0s): https://www.khanacademy.org/faq -> HTTP Error 403: Forbidden
-[20:17:03] FALLBACK start: https://www.khanacademy.org/faq
-[20:17:06] FALLBACK ok (3.1s, 8305 chars): https://www.khanacademy.org/faq
-[20:17:06] FETCH start: https://www.khanacademy.org/pricing
-[20:17:06] FETCH err (0.0s): https://www.khanacademy.org/pricing -> HTTP Error 403: Forbidden
-[20:17:06] FALLBACK start: https://www.khanacademy.org/pricing
-[20:17:09] FALLBACK ok (2.8s, 8329 chars): https://www.khanacademy.org/pricing
-[20:17:09] FETCH start: https://www.khanacademy.org/help
-[20:17:09] FETCH err (0.0s): https://www.khanacademy.org/help -> HTTP Error 403: Forbidden
-[20:17:09] FALLBACK start: https://www.khanacademy.org/help
-[20:17:13] FALLBACK ok (3.3s, 8311 chars): https://www.khanacademy.org/help
-[20:17:13] FETCH start: https://www.khanacademy.org/getting-started
-[20:17:13] FETCH err (0.0s): https://www.khanacademy.org/getting-started -> HTTP Error 403: Forbidden
-[20:17:13] FALLBACK start: https://www.khanacademy.org/getting-started
-[20:17:16] FALLBACK ok (3.5s, 8377 chars): https://www.khanacademy.org/getting-started
-[20:17:16] FETCH start: https://www.khanacademy.org/parent-guide
-[20:17:16] FETCH err (0.0s): https://www.khanacademy.org/parent-guide -> HTTP Error 403: Forbidden
-[20:17:16] FALLBACK start: https://www.khanacademy.org/parent-guide
-[20:17:19] FALLBACK ok (2.9s, 8359 chars): https://www.khanacademy.org/parent-guide
+[08:32:13] FETCH start: https://www.khanacademy.org/kids
+[08:32:14] FETCH err (0.1s): https://www.khanacademy.org/kids -> HTTP Error 403: Forbidden
+[08:32:14] FALLBACK start: https://www.khanacademy.org/kids
+[08:32:14] FALLBACK ok (0.8s, 12000 chars): https://www.khanacademy.org/kids
+[08:32:14] FETCH start: https://www.khanacademy.org/about
+[08:32:14] FETCH err (0.0s): https://www.khanacademy.org/about -> HTTP Error 403: Forbidden
+[08:32:14] FALLBACK start: https://www.khanacademy.org/about
+[08:32:17] FALLBACK ok (2.5s, 5616 chars): https://www.khanacademy.org/about
+[08:32:17] FETCH start: https://www.khanacademy.org/about-us
+[08:32:17] FETCH err (0.0s): https://www.khanacademy.org/about-us -> HTTP Error 403: Forbidden
+[08:32:17] FALLBACK start: https://www.khanacademy.org/about-us
+[08:32:20] FALLBACK ok (3.1s, 7222 chars): https://www.khanacademy.org/about-us
+[08:32:20] FETCH start: https://www.khanacademy.org/catalog
+[08:32:20] FETCH err (0.0s): https://www.khanacademy.org/catalog -> HTTP Error 403: Forbidden
+[08:32:20] FALLBACK start: https://www.khanacademy.org/catalog
+[08:32:27] FALLBACK ok (6.8s, 8329 chars): https://www.khanacademy.org/catalog
+[08:32:27] FETCH start: https://www.khanacademy.org/collections
+[08:32:27] FETCH err (0.0s): https://www.khanacademy.org/collections -> HTTP Error 403: Forbidden
+[08:32:27] FALLBACK start: https://www.khanacademy.org/collections
+[08:32:31] FALLBACK ok (4.2s, 3525 chars): https://www.khanacademy.org/collections
+[08:32:31] FETCH start: https://www.khanacademy.org/categories
+[08:32:31] FETCH err (0.0s): https://www.khanacademy.org/categories -> HTTP Error 403: Forbidden
+[08:32:31] FALLBACK start: https://www.khanacademy.org/categories
+[08:32:40] FALLBACK ok (8.5s, 7586 chars): https://www.khanacademy.org/categories
+[08:32:40] FETCH start: https://www.khanacademy.org/delivery
+[08:32:40] FETCH err (0.0s): https://www.khanacademy.org/delivery -> HTTP Error 403: Forbidden
+[08:32:40] FALLBACK start: https://www.khanacademy.org/delivery
+[08:32:42] FALLBACK ok (2.6s, 8335 chars): https://www.khanacademy.org/delivery
+[08:32:42] FETCH start: https://www.khanacademy.org/payment
+[08:32:42] FETCH err (0.0s): https://www.khanacademy.org/payment -> HTTP Error 403: Forbidden
+[08:32:42] FALLBACK start: https://www.khanacademy.org/payment
+[08:32:46] FALLBACK ok (3.5s, 8329 chars): https://www.khanacademy.org/payment
+[08:32:46] FETCH start: https://www.khanacademy.org/return
+[08:32:46] FETCH err (0.0s): https://www.khanacademy.org/return -> HTTP Error 403: Forbidden
+[08:32:46] FALLBACK start: https://www.khanacademy.org/return
+[08:32:48] FALLBACK ok (2.6s, 8323 chars): https://www.khanacademy.org/return
+[08:32:48] FETCH start: https://www.khanacademy.org/promo
+[08:32:48] FETCH err (0.1s): https://www.khanacademy.org/promo -> HTTP Error 403: Forbidden
+[08:32:48] FALLBACK start: https://www.khanacademy.org/promo
+[08:32:57] FALLBACK ok (8.2s, 3658 chars): https://www.khanacademy.org/promo
+[08:32:57] FETCH start: https://www.khanacademy.org/goods
+[08:32:57] FETCH err (0.0s): https://www.khanacademy.org/goods -> HTTP Error 403: Forbidden
+[08:32:57] FALLBACK start: https://www.khanacademy.org/goods
+[08:32:59] FALLBACK ok (2.9s, 8317 chars): https://www.khanacademy.org/goods
+[08:32:59] FETCH start: https://www.khanacademy.org/faq
+[08:33:00] FETCH err (0.0s): https://www.khanacademy.org/faq -> HTTP Error 403: Forbidden
+[08:33:00] FALLBACK start: https://www.khanacademy.org/faq
+[08:33:02] FALLBACK ok (2.7s, 8305 chars): https://www.khanacademy.org/faq
+[08:33:02] FETCH start: https://www.khanacademy.org/pricing
+[08:33:02] FETCH err (0.0s): https://www.khanacademy.org/pricing -> HTTP Error 403: Forbidden
+[08:33:02] FALLBACK start: https://www.khanacademy.org/pricing
+[08:33:07] FALLBACK ok (4.4s, 8329 chars): https://www.khanacademy.org/pricing
+[08:33:07] FETCH start: https://www.khanacademy.org/help
+[08:33:07] FETCH err (0.0s): https://www.khanacademy.org/help -> HTTP Error 403: Forbidden
+[08:33:07] FALLBACK start: https://www.khanacademy.org/help
+[08:33:09] FALLBACK ok (2.5s, 8311 chars): https://www.khanacademy.org/help
+[08:33:09] FETCH start: https://www.khanacademy.org/getting-started
+[08:33:09] FETCH err (0.1s): https://www.khanacademy.org/getting-started -> HTTP Error 403: Forbidden
+[08:33:09] FALLBACK start: https://www.khanacademy.org/getting-started
+[08:33:13] FALLBACK ok (3.9s, 8377 chars): https://www.khanacademy.org/getting-started
+[08:33:13] FETCH start: https://www.khanacademy.org/parent-guide
+[08:33:13] FETCH err (0.0s): https://www.khanacademy.org/parent-guide -> HTTP Error 403: Forbidden
+[08:33:13] FALLBACK start: https://www.khanacademy.org/parent-guide
+[08:33:16] FALLBACK ok (3.3s, 8359 chars): https://www.khanacademy.org/parent-guide
 PROFILE active: kids-products
-[20:17:19] PASS start 'capability' on 5 page(s)
-[20:17:19] models.list key#23ea73: selected=21
-[20:17:19] models.list key#d4230f: selected=21
-[20:17:19] models.list key#1f2837: selected=21
-[20:17:21]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.2s, step=1)
+[08:33:16] PASS start 'capability' on 7 page(s)
+[08:33:17] models.list key#23ea73: selected=21
+[08:33:17] models.list key#d4230f: selected=21
+[08:33:17] models.list key#1f2837: selected=21
+[08:33:21]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.8s, step=1)
   PASS done 'capability': raw=10 sample_url=https://www.khanacademy.org/kids
-[20:17:21] PASS start 'pricing' on 5 page(s)
-[20:17:28]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
-  PASS done 'pricing': raw=3 sample_url=https://www.khanacademy.org/kids
-[20:17:28] PASS start 'limit' on 5 page(s)
-[20:17:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
-  PASS done 'limit': raw=4 sample_url=https://www.khanacademy.org/kids
-[20:17:35] PASS start 'audience' on 5 page(s)
-[20:17:47]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (7.0s, step=1)
-  PASS done 'audience': raw=6 sample_url=https://www.khanacademy.org/kids
-[20:17:47] PASS start 'caveat' on 5 page(s)
-[20:17:49]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
-  PASS done 'caveat': raw=4 sample_url=https://www.khanacademy.org/kids
-[20:17:49] PASS start 'alternative' on 5 page(s)
-[20:17:57]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+[08:33:21] PASS start 'pricing' on 7 page(s)
+[08:33:25]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+  PASS done 'pricing': raw=4 sample_url=https://www.khanacademy.org/kids
+[08:33:25] PASS start 'limit' on 7 page(s)
+[08:33:33]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.8s, step=1)
+  PASS done 'limit': raw=7 sample_url=https://www.khanacademy.org/kids
+[08:33:33] PASS start 'audience' on 7 page(s)
+[08:33:44]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.1s, step=1)
+  PASS done 'audience': raw=5 sample_url=https://www.khanacademy.org/kids
+[08:33:44] PASS start 'caveat' on 7 page(s)
+[08:33:46]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+  PASS done 'caveat': raw=2 sample_url=https://www.khanacademy.org/kids
+[08:33:46] PASS start 'alternative' on 7 page(s)
+[08:33:53]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
   PASS done 'alternative': raw=1 sample_url=https://www.khanacademy.org/kids
 {
   "candidate_id": "fe93b0bc678e3ef1845b",
   "item_id": "khan-academy-kids",
   "item_name": "Khan Academy Kids",
-  "fetched_at": "2026-12-25T20:17:57Z",
+  "fetched_at": "2026-12-26T08:33:53Z",
   "fetch_results": [
     {
       "url": "https://www.khanacademy.org/kids",
-      "text_length": 14356,
+      "text_length": 14402,
       "status": "fetched"
     },
     {
@@ -123,15 +120,13 @@ PROFILE active: kids-products
     },
     {
       "url": "https://www.khanacademy.org/collections",
-      "status": "duplicate_text",
-      "text_length": 8353,
-      "reason": "identical_text_as_earlier_page"
+      "text_length": 3525,
+      "status": "fetched"
     },
     {
       "url": "https://www.khanacademy.org/categories",
-      "status": "duplicate_text",
-      "text_length": 8347,
-      "reason": "identical_text_as_earlier_page"
+      "text_length": 7586,
+      "status": "fetched"
     },
     {
       "url": "https://www.khanacademy.org/delivery",
@@ -153,7 +148,7 @@ PROFILE active: kids-products
     },
     {
       "url": "https://www.khanacademy.org/promo",
-      "text_length": 7607,
+      "text_length": 3658,
       "status": "fetched"
     },
     {
@@ -193,249 +188,264 @@ PROFILE active: kids-products
       "reason": "identical_text_as_earlier_page"
     }
   ],
-  "duplicate_text_pages_skipped": 11,
+  "duplicate_text_pages_skipped": 9,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 13230,
-    "candidatesTokenCount": 85,
-    "totalTokenCount": 13315,
-    "cachedContentTokenCount": 11191,
+    "promptTokenCount": 15797,
+    "candidatesTokenCount": 168,
+    "totalTokenCount": 15965,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 13230
-      }
-    ],
-    "cacheTokensDetails": [
-      {
-        "modality": "TEXT",
-        "tokenCount": 11191
+        "tokenCount": 15797
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 28,
-  "claims_accepted_after_exact_quote_check": 21,
-  "claims_linked_to_evidence": 21,
+  "gemini_claims_returned": 29,
+  "claims_accepted_after_exact_quote_check": 22,
+  "claims_linked_to_evidence": 22,
   "claims_unlinked_from_evidence": 0,
   "quote_match_exact": 27,
-  "quote_match_fuzzy": 0,
+  "quote_match_fuzzy": 1,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 27,
+    "normalized_exact": 0,
+    "multi_span": 1,
+    "fuzzy": 1,
+    "not_found": 0
+  },
   "dropped_claims_by_reason": {
     "bad_category": 0,
     "url_not_fetched": 0,
     "missing_text_fields": 0,
     "malformed_claim": 0,
     "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 1,
+    "quote_not_in_page": 0,
+    "quote_fuzzy_not_evidence": 1,
     "duplicate_quote": 6
   },
-  "evidence_count": 24,
+  "evidence_count": 27,
   "missing_sections": [
     "alternative"
   ],
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/khan-academy-kids/gemini-runs/20261225-201757-698486"
+  "output": "/var/lib/megacatalog-kids-products/research/khan-academy-kids/gemini-runs/20261226-083316-948691"
 }
-[20:17:57] FETCH start: https://www.getepic.com
-[20:17:58] FETCH err (0.6s): https://www.getepic.com -> HTTP Error 403: Forbidden
-[20:17:58] FALLBACK start: https://www.getepic.com
-[20:18:01] FETCH start: https://www.getepic.com/about
-[20:18:02] FETCH ok (0.3s, 3539 chars): https://www.getepic.com/about
-[20:18:02] FETCH start: https://www.getepic.com/about-us
-[20:18:02] FETCH err (0.6s): https://www.getepic.com/about-us -> HTTP Error 403: Forbidden
-[20:18:02] FALLBACK start: https://www.getepic.com/about-us
-[20:18:19] FALLBACK ok (16.6s, 4236 chars): https://www.getepic.com/about-us
-[20:18:19] FETCH start: https://www.getepic.com/catalog
-[20:18:19] FETCH err (0.3s): https://www.getepic.com/catalog -> HTTP Error 403: Forbidden
-[20:18:19] FALLBACK start: https://www.getepic.com/catalog
-[20:18:37] FALLBACK ok (17.8s, 4184 chars): https://www.getepic.com/catalog
-[20:18:37] FETCH start: https://www.getepic.com/collections
-[20:18:37] FETCH err (0.5s): https://www.getepic.com/collections -> HTTP Error 403: Forbidden
-[20:18:37] FALLBACK start: https://www.getepic.com/collections
-[20:18:53] FALLBACK ok (16.2s, 4242 chars): https://www.getepic.com/collections
-[20:18:53] FETCH start: https://www.getepic.com/categories
-[20:18:54] FETCH err (0.3s): https://www.getepic.com/categories -> HTTP Error 403: Forbidden
-[20:18:54] FALLBACK start: https://www.getepic.com/categories
-[20:19:10] FALLBACK ok (16.2s, 4190 chars): https://www.getepic.com/categories
-[20:19:10] FETCH start: https://www.getepic.com/delivery
-[20:19:10] FETCH err (0.3s): https://www.getepic.com/delivery -> HTTP Error 403: Forbidden
-[20:19:10] FALLBACK start: https://www.getepic.com/delivery
-[20:19:26] FALLBACK ok (15.7s, 4186 chars): https://www.getepic.com/delivery
-[20:19:26] FETCH start: https://www.getepic.com/payment
-[20:19:26] FETCH err (0.3s): https://www.getepic.com/payment -> HTTP Error 403: Forbidden
-[20:19:26] FALLBACK start: https://www.getepic.com/payment
-[20:19:42] FALLBACK ok (15.7s, 4185 chars): https://www.getepic.com/payment
-[20:19:42] FETCH start: https://www.getepic.com/return
-[20:19:42] FETCH err (0.2s): https://www.getepic.com/return -> HTTP Error 403: Forbidden
-[20:19:42] FALLBACK start: https://www.getepic.com/return
-[20:19:58] FALLBACK ok (15.7s, 4182 chars): https://www.getepic.com/return
-[20:19:58] FETCH start: https://www.getepic.com/promo
-[20:19:58] FETCH err (0.2s): https://www.getepic.com/promo -> HTTP Error 403: Forbidden
-[20:19:58] FALLBACK start: https://www.getepic.com/promo
-[20:20:14] FALLBACK ok (15.7s, 4361 chars): https://www.getepic.com/promo
-[20:20:14] FETCH start: https://www.getepic.com/goods
-[20:20:14] FETCH err (0.3s): https://www.getepic.com/goods -> HTTP Error 403: Forbidden
-[20:20:14] FALLBACK start: https://www.getepic.com/goods
-[20:20:21] FALLBACK ok (7.4s, 4181 chars): https://www.getepic.com/goods
-[20:20:21] FETCH start: https://www.getepic.com/faq
-[20:20:22] FETCH err (0.3s): https://www.getepic.com/faq -> HTTP Error 403: Forbidden
-[20:20:22] FALLBACK start: https://www.getepic.com/faq
-[20:20:22] FETCH start: https://www.getepic.com/pricing
-[20:20:22] FETCH err (0.3s): https://www.getepic.com/pricing -> HTTP Error 403: Forbidden
-[20:20:22] FALLBACK start: https://www.getepic.com/pricing
-[20:20:38] FALLBACK ok (15.6s, 4185 chars): https://www.getepic.com/pricing
-[20:20:38] FETCH start: https://www.getepic.com/help
-[20:20:38] FETCH err (0.2s): https://www.getepic.com/help -> HTTP Error 403: Forbidden
-[20:20:38] FALLBACK start: https://www.getepic.com/help
-[20:20:41] FALLBACK ok (3.0s, 3389 chars): https://www.getepic.com/help
-[20:20:41] FETCH start: https://www.getepic.com/getting-started
-[20:20:41] FETCH err (0.3s): https://www.getepic.com/getting-started -> HTTP Error 403: Forbidden
-[20:20:41] FALLBACK start: https://www.getepic.com/getting-started
-[20:20:57] FALLBACK ok (15.6s, 4200 chars): https://www.getepic.com/getting-started
-[20:20:57] FETCH start: https://www.getepic.com/parent-guide
-[20:20:57] FETCH err (0.3s): https://www.getepic.com/parent-guide -> HTTP Error 403: Forbidden
-[20:20:57] FALLBACK start: https://www.getepic.com/parent-guide
-[20:21:13] FALLBACK ok (15.7s, 4194 chars): https://www.getepic.com/parent-guide
+[08:33:53] FETCH start: https://sagomini.com
+[08:33:53] FETCH ok (0.1s, 2536 chars): https://sagomini.com
+[08:33:53] FETCH start: https://sagomini.com/about
+[08:33:54] FETCH ok (0.9s, 4818 chars): https://sagomini.com/about
+[08:33:54] FETCH start: https://sagomini.com/about-us
+[08:33:54] FETCH err (0.5s): https://sagomini.com/about-us -> HTTP Error 403: Forbidden
+[08:33:54] FALLBACK start: https://sagomini.com/about-us
+[08:33:58] FALLBACK ok (3.4s, 1305 chars): https://sagomini.com/about-us
+[08:33:58] FETCH start: https://sagomini.com/catalog
+[08:34:02] FETCH err (4.6s): https://sagomini.com/catalog -> HTTP Error 403: Forbidden
+[08:34:02] FALLBACK start: https://sagomini.com/catalog
+[08:34:08] FALLBACK ok (5.3s, 1303 chars): https://sagomini.com/catalog
+[08:34:08] FETCH start: https://sagomini.com/collections
+[08:34:10] FETCH err (1.9s): https://sagomini.com/collections -> HTTP Error 403: Forbidden
+[08:34:10] FALLBACK start: https://sagomini.com/collections
+[08:34:13] FALLBACK ok (3.5s, 1311 chars): https://sagomini.com/collections
+[08:34:13] FETCH start: https://sagomini.com/categories
+[08:34:15] FETCH err (1.4s): https://sagomini.com/categories -> HTTP Error 403: Forbidden
+[08:34:15] FALLBACK start: https://sagomini.com/categories
+[08:34:18] FALLBACK ok (3.6s, 1309 chars): https://sagomini.com/categories
+[08:34:18] FETCH start: https://sagomini.com/delivery
+[08:34:20] FETCH err (1.5s): https://sagomini.com/delivery -> HTTP Error 403: Forbidden
+[08:34:20] FALLBACK start: https://sagomini.com/delivery
+[08:34:24] FALLBACK ok (4.3s, 1305 chars): https://sagomini.com/delivery
+[08:34:24] FETCH start: https://sagomini.com/payment
+[08:34:26] FETCH err (1.8s): https://sagomini.com/payment -> HTTP Error 403: Forbidden
+[08:34:26] FALLBACK start: https://sagomini.com/payment
+[08:34:29] FALLBACK ok (3.1s, 1349 chars): https://sagomini.com/payment
+[08:34:29] FETCH start: https://sagomini.com/return
+[08:34:30] FETCH err (1.4s): https://sagomini.com/return -> HTTP Error 403: Forbidden
+[08:34:30] FALLBACK start: https://sagomini.com/return
+[08:34:34] FALLBACK ok (3.5s, 1347 chars): https://sagomini.com/return
+[08:34:34] FETCH start: https://sagomini.com/promo
+[08:34:39] FETCH err (5.0s): https://sagomini.com/promo -> HTTP Error 403: Forbidden
+[08:34:39] FALLBACK start: https://sagomini.com/promo
+[08:34:44] FALLBACK ok (4.9s, 1299 chars): https://sagomini.com/promo
+[08:34:44] FETCH start: https://sagomini.com/goods
+[08:34:45] FETCH err (1.7s): https://sagomini.com/goods -> HTTP Error 403: Forbidden
+[08:34:45] FALLBACK start: https://sagomini.com/goods
+[08:34:48] FALLBACK ok (3.2s, 1301 chars): https://sagomini.com/goods
+[08:34:48] FETCH start: https://sagomini.com/faq
+[08:34:50] FETCH err (1.6s): https://sagomini.com/faq -> HTTP Error 403: Forbidden
+[08:34:50] FALLBACK start: https://sagomini.com/faq
+[08:34:55] FALLBACK ok (4.4s, 1295 chars): https://sagomini.com/faq
+[08:34:55] FETCH start: https://sagomini.com/pricing
+[08:34:55] FETCH err (0.5s): https://sagomini.com/pricing -> HTTP Error 403: Forbidden
+[08:34:55] FALLBACK start: https://sagomini.com/pricing
+[08:34:59] FALLBACK ok (3.8s, 1303 chars): https://sagomini.com/pricing
+[08:34:59] FETCH start: https://sagomini.com/help
+[08:35:00] FETCH err (1.7s): https://sagomini.com/help -> HTTP Error 403: Forbidden
+[08:35:00] FALLBACK start: https://sagomini.com/help
+[08:35:04] FALLBACK ok (3.1s, 1297 chars): https://sagomini.com/help
+[08:35:04] FETCH start: https://sagomini.com/getting-started
+[08:35:05] FETCH err (1.3s): https://sagomini.com/getting-started -> HTTP Error 403: Forbidden
+[08:35:05] FALLBACK start: https://sagomini.com/getting-started
+[08:35:08] FALLBACK ok (2.8s, 1365 chars): https://sagomini.com/getting-started
+[08:35:08] FETCH start: https://sagomini.com/parent-guide
+[08:35:09] FETCH err (1.4s): https://sagomini.com/parent-guide -> HTTP Error 403: Forbidden
+[08:35:09] FALLBACK start: https://sagomini.com/parent-guide
+[08:35:12] FALLBACK ok (3.1s, 1359 chars): https://sagomini.com/parent-guide
 PROFILE active: kids-products
-[20:21:13] PASS start 'capability' on 5 page(s)
-[20:21:13] models.list key#23ea73: selected=21
-[20:21:13] models.list key#d4230f: selected=21
-[20:21:13] models.list key#1f2837: selected=21
-[20:21:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.6s, step=1)
-  PASS done 'capability': raw=10 sample_url=https://www.getepic.com/about
-[20:21:16] PASS start 'pricing' on 4 page(s)
-[20:21:21]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
-  PASS done 'pricing': raw=1 sample_url=https://www.getepic.com/promo
-[20:21:21] PASS start 'limit' on 5 page(s)
-[20:21:32]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.5s, step=1)
-  PASS done 'limit': raw=5 sample_url=https://www.getepic.com/about
-[20:21:32] PASS start 'audience' on 5 page(s)
-[20:21:36]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
-  PASS done 'audience': raw=2 sample_url=https://www.getepic.com/about
-[20:21:36] PASS start 'caveat' on 5 page(s)
-[20:21:46]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.1s, step=1)
-  PASS done 'caveat': raw=3 sample_url=https://www.getepic.com/about
-[20:21:46] PASS start 'alternative' on 5 page(s)
-[20:21:50]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
-  PASS done 'alternative': raw=3 sample_url=https://www.getepic.com/about
+[08:35:12] PASS start 'capability' on 7 page(s)
+[08:35:12] models.list key#23ea73: selected=21
+[08:35:12] models.list key#d4230f: selected=21
+[08:35:12] models.list key#1f2837: selected=21
+[08:35:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.3s, step=1)
+  PASS done 'capability': raw=2 sample_url=https://sagomini.com
+[08:35:16] PASS start 'pricing' on 7 page(s)
+[08:35:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
+[08:35:27]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+  PASS done 'pricing': raw=0 sample_url=None
+[08:35:27] PASS start 'limit' on 7 page(s)
+[08:35:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+  PASS done 'limit': raw=1 sample_url=https://sagomini.com
+[08:35:35] PASS start 'audience' on 7 page(s)
+[08:35:42]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
+  PASS done 'audience': raw=3 sample_url=https://sagomini.com
+[08:35:42] PASS start 'caveat' on 7 page(s)
+[08:35:48]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
+  PASS done 'caveat': raw=1 sample_url=https://sagomini.com
+[08:35:48] PASS start 'alternative' on 7 page(s)
+[08:35:55]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+  PASS done 'alternative': raw=1 sample_url=https://sagomini.com
 {
-  "candidate_id": "a6565a4620367b9c430f",
-  "item_id": "epic",
-  "item_name": "Epic",
-  "fetched_at": "2026-12-25T20:21:50Z",
+  "candidate_id": "a080ded6e67d3c3797b2",
+  "item_id": "sago-mini-world",
+  "item_name": "Sago Mini World",
+  "fetched_at": "2026-12-26T08:35:55Z",
   "fetch_results": [
     {
-      "url": "https://www.getepic.com",
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "url": "https://www.getepic.com/about",
-      "text_length": 3539,
+      "url": "https://sagomini.com",
+      "text_length": 2536,
       "status": "fetched"
     },
     {
-      "url": "https://www.getepic.com/about-us",
-      "text_length": 4236,
+      "url": "https://sagomini.com/our-story/",
+      "text_length": 4818,
       "status": "fetched"
     },
     {
-      "url": "https://www.getepic.com/catalog",
-      "text_length": 4184,
+      "url": "https://sagomini.com/about-us",
+      "text_length": 1305,
       "status": "fetched"
     },
     {
-      "url": "https://www.getepic.com/collections",
+      "url": "https://sagomini.com/catalog",
       "status": "duplicate_text",
-      "text_length": 4242,
+      "text_length": 1303,
       "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://www.getepic.com/categories",
+      "url": "https://sagomini.com/collections",
       "status": "duplicate_text",
-      "text_length": 4190,
+      "text_length": 1311,
       "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://www.getepic.com/delivery",
+      "url": "https://sagomini.com/categories",
       "status": "duplicate_text",
-      "text_length": 4186,
+      "text_length": 1309,
       "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://www.getepic.com/payment",
+      "url": "https://sagomini.com/delivery",
       "status": "duplicate_text",
-      "text_length": 4185,
+      "text_length": 1305,
       "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://www.getepic.com/return",
-      "status": "duplicate_text",
-      "text_length": 4182,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.getepic.com/promo",
-      "text_length": 4361,
+      "url": "https://sagomini.com/payment",
+      "text_length": 1349,
       "status": "fetched"
     },
     {
-      "url": "https://www.getepic.com/goods",
-      "status": "duplicate_text",
-      "text_length": 4181,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.getepic.com/faq",
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "url": "https://www.getepic.com/pricing",
-      "status": "duplicate_text",
-      "text_length": 4185,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.getepic.com/help",
-      "text_length": 3389,
+      "url": "https://sagomini.com/return",
+      "text_length": 1347,
       "status": "fetched"
     },
     {
-      "url": "https://www.getepic.com/getting-started",
+      "url": "https://sagomini.com/promo",
       "status": "duplicate_text",
-      "text_length": 4200,
+      "text_length": 1299,
       "reason": "identical_text_as_earlier_page"
     },
     {
-      "url": "https://www.getepic.com/parent-guide",
+      "url": "https://sagomini.com/goods",
       "status": "duplicate_text",
-      "text_length": 4194,
+      "text_length": 1301,
       "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/faq",
+      "status": "duplicate_text",
+      "text_length": 1295,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 1303,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/help",
+      "status": "duplicate_text",
+      "text_length": 1297,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/getting-started",
+      "text_length": 1365,
+      "status": "fetched"
+    },
+    {
+      "url": "https://sagomini.com/parent-guide",
+      "text_length": 1359,
+      "status": "fetched"
     }
   ],
   "duplicate_text_pages_skipped": 9,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 6391,
-    "candidatesTokenCount": 345,
-    "totalTokenCount": 6736,
+    "promptTokenCount": 4035,
+    "candidatesTokenCount": 189,
+    "totalTokenCount": 4224,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 6391
+        "tokenCount": 4035
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 24,
-  "claims_accepted_after_exact_quote_check": 13,
-  "claims_linked_to_evidence": 13,
+  "gemini_claims_returned": 8,
+  "claims_accepted_after_exact_quote_check": 7,
+  "claims_linked_to_evidence": 7,
   "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 24,
+  "quote_match_exact": 8,
   "quote_match_fuzzy": 0,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 8,
+    "normalized_exact": 0,
+    "multi_span": 0,
+    "fuzzy": 0,
+    "not_found": 0
+  },
   "dropped_claims_by_reason": {
     "bad_category": 0,
     "url_not_fetched": 0,
@@ -443,435 +453,326 @@ PROFILE active: kids-products
     "malformed_claim": 0,
     "quote_or_statement_too_short": 0,
     "quote_not_in_page": 0,
-    "duplicate_quote": 11
+    "quote_fuzzy_not_evidence": 0,
+    "duplicate_quote": 1
   },
-  "evidence_count": 15,
+  "evidence_count": 13,
   "missing_sections": [
-    "alternative"
+    "pricing"
   ],
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261225-202150-198289"
+  "output": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261226-083512-653451"
 }
-[20:21:50] FETCH start: https://www.outschool.com
-[20:21:50] FETCH err (0.5s): https://www.outschool.com -> HTTP Error 403: Forbidden
-[20:21:50] FALLBACK start: https://www.outschool.com
-[20:21:57] FALLBACK ok (6.3s, 10797 chars): https://www.outschool.com
-[20:21:57] FETCH start: https://www.outschool.com/about
-[20:21:57] FETCH err (0.3s): https://www.outschool.com/about -> HTTP Error 403: Forbidden
-[20:21:57] FALLBACK start: https://www.outschool.com/about
-[20:22:08] FALLBACK ok (11.0s, 8912 chars): https://www.outschool.com/about
-[20:22:08] FETCH start: https://www.outschool.com/about-us
-[20:22:08] FETCH err (0.3s): https://www.outschool.com/about-us -> HTTP Error 403: Forbidden
-[20:22:08] FALLBACK start: https://www.outschool.com/about-us
-[20:22:13] FALLBACK ok (5.2s, 9850 chars): https://www.outschool.com/about-us
-[20:22:13] FETCH start: https://www.outschool.com/catalog
-[20:22:14] FETCH err (0.3s): https://www.outschool.com/catalog -> HTTP Error 403: Forbidden
-[20:22:14] FALLBACK start: https://www.outschool.com/catalog
-[20:22:18] FALLBACK ok (4.9s, 9844 chars): https://www.outschool.com/catalog
-[20:22:18] FETCH start: https://www.outschool.com/collections
-[20:22:19] FETCH err (0.3s): https://www.outschool.com/collections -> HTTP Error 403: Forbidden
-[20:22:19] FALLBACK start: https://www.outschool.com/collections
-[20:22:24] FALLBACK ok (5.5s, 9865 chars): https://www.outschool.com/collections
-[20:22:24] FETCH start: https://www.outschool.com/categories
-[20:22:25] FETCH err (0.3s): https://www.outschool.com/categories -> HTTP Error 403: Forbidden
-[20:22:25] FALLBACK start: https://www.outschool.com/categories
-[20:22:31] FALLBACK ok (6.2s, 12000 chars): https://www.outschool.com/categories
-[20:22:31] FETCH start: https://www.outschool.com/delivery
-[20:22:31] FETCH err (0.6s): https://www.outschool.com/delivery -> HTTP Error 403: Forbidden
-[20:22:31] FALLBACK start: https://www.outschool.com/delivery
-[20:22:48] FALLBACK ok (16.3s, 9850 chars): https://www.outschool.com/delivery
-[20:22:48] FETCH start: https://www.outschool.com/payment
-[20:22:48] FETCH err (0.3s): https://www.outschool.com/payment -> HTTP Error 403: Forbidden
-[20:22:48] FALLBACK start: https://www.outschool.com/payment
-[20:22:53] FALLBACK ok (5.2s, 9855 chars): https://www.outschool.com/payment
-[20:22:53] FETCH start: https://www.outschool.com/return
-[20:22:53] FETCH err (0.3s): https://www.outschool.com/return -> HTTP Error 403: Forbidden
-[20:22:53] FALLBACK start: https://www.outschool.com/return
-[20:22:58] FALLBACK ok (4.2s, 9839 chars): https://www.outschool.com/return
-[20:22:58] FETCH start: https://www.outschool.com/promo
-[20:22:58] FETCH err (0.3s): https://www.outschool.com/promo -> HTTP Error 403: Forbidden
-[20:22:58] FALLBACK start: https://www.outschool.com/promo
-[20:23:05] FALLBACK ok (7.0s, 9527 chars): https://www.outschool.com/promo
-[20:23:05] FETCH start: https://www.outschool.com/goods
-[20:23:05] FETCH err (0.3s): https://www.outschool.com/goods -> HTTP Error 403: Forbidden
-[20:23:05] FALLBACK start: https://www.outschool.com/goods
-[20:23:10] FALLBACK ok (4.6s, 9844 chars): https://www.outschool.com/goods
-[20:23:10] FETCH start: https://www.outschool.com/faq
-[20:23:10] FETCH err (0.3s): https://www.outschool.com/faq -> HTTP Error 403: Forbidden
-[20:23:10] FALLBACK start: https://www.outschool.com/faq
-[20:23:15] FALLBACK ok (4.8s, 9824 chars): https://www.outschool.com/faq
-[20:23:15] FETCH start: https://www.outschool.com/pricing
-[20:23:15] FETCH err (0.3s): https://www.outschool.com/pricing -> HTTP Error 403: Forbidden
-[20:23:15] FALLBACK start: https://www.outschool.com/pricing
-[20:23:19] FALLBACK ok (3.9s, 9844 chars): https://www.outschool.com/pricing
-[20:23:19] FETCH start: https://www.outschool.com/help
-[20:23:20] FETCH err (0.4s): https://www.outschool.com/help -> HTTP Error 403: Forbidden
-[20:23:20] FALLBACK start: https://www.outschool.com/help
-[20:23:24] FALLBACK ok (4.5s, 10891 chars): https://www.outschool.com/help
-[20:23:24] FETCH start: https://www.outschool.com/getting-started
-[20:23:25] FETCH err (0.6s): https://www.outschool.com/getting-started -> HTTP Error 403: Forbidden
-[20:23:25] FALLBACK start: https://www.outschool.com/getting-started
-[20:23:31] FALLBACK ok (6.7s, 9885 chars): https://www.outschool.com/getting-started
-[20:23:31] FETCH start: https://www.outschool.com/parent-guide
-[20:23:32] FETCH err (0.3s): https://www.outschool.com/parent-guide -> HTTP Error 403: Forbidden
-[20:23:32] FALLBACK start: https://www.outschool.com/parent-guide
-[20:23:38] FALLBACK ok (6.2s, 9880 chars): https://www.outschool.com/parent-guide
+[08:35:55] FETCH start: https://www.starfall.com
+[08:35:57] FETCH ok (1.2s, 3360 chars): https://www.starfall.com
+[08:35:57] FETCH start: https://www.starfall.com/about
+[08:35:57] FETCH err (0.5s): https://www.starfall.com/about -> HTTP Error 403: Forbidden
+[08:35:57] FALLBACK start: https://www.starfall.com/about
+[08:35:59] FETCH start: https://www.starfall.com/about-us
+[08:35:59] FETCH err (0.5s): https://www.starfall.com/about-us -> HTTP Error 403: Forbidden
+[08:35:59] FALLBACK start: https://www.starfall.com/about-us
+[08:36:02] FETCH start: https://www.starfall.com/catalog
+[08:36:02] FETCH err (0.5s): https://www.starfall.com/catalog -> HTTP Error 403: Forbidden
+[08:36:02] FALLBACK start: https://www.starfall.com/catalog
+[08:36:04] FETCH start: https://www.starfall.com/collections
+[08:36:04] FETCH err (0.5s): https://www.starfall.com/collections -> HTTP Error 403: Forbidden
+[08:36:04] FALLBACK start: https://www.starfall.com/collections
+[08:36:06] FETCH start: https://www.starfall.com/categories
+[08:36:06] FETCH err (0.5s): https://www.starfall.com/categories -> HTTP Error 403: Forbidden
+[08:36:06] FALLBACK start: https://www.starfall.com/categories
+[08:36:10] FETCH start: https://www.starfall.com/delivery
+[08:36:10] FETCH err (0.5s): https://www.starfall.com/delivery -> HTTP Error 403: Forbidden
+[08:36:10] FALLBACK start: https://www.starfall.com/delivery
+[08:36:12] FETCH start: https://www.starfall.com/payment
+[08:36:13] FETCH err (0.5s): https://www.starfall.com/payment -> HTTP Error 403: Forbidden
+[08:36:13] FALLBACK start: https://www.starfall.com/payment
+[08:36:14] FETCH start: https://www.starfall.com/return
+[08:36:15] FETCH err (0.5s): https://www.starfall.com/return -> HTTP Error 403: Forbidden
+[08:36:15] FALLBACK start: https://www.starfall.com/return
+[08:36:16] FETCH start: https://www.starfall.com/promo
+[08:36:17] FETCH err (0.5s): https://www.starfall.com/promo -> HTTP Error 403: Forbidden
+[08:36:17] FALLBACK start: https://www.starfall.com/promo
+[08:36:19] FETCH start: https://www.starfall.com/goods
+[08:36:20] FETCH err (0.5s): https://www.starfall.com/goods -> HTTP Error 403: Forbidden
+[08:36:20] FALLBACK start: https://www.starfall.com/goods
+[08:36:21] FETCH start: https://www.starfall.com/faq
+[08:36:22] FETCH err (0.5s): https://www.starfall.com/faq -> HTTP Error 403: Forbidden
+[08:36:22] FALLBACK start: https://www.starfall.com/faq
+[08:36:25] FETCH start: https://www.starfall.com/pricing
+[08:36:25] FETCH err (0.5s): https://www.starfall.com/pricing -> HTTP Error 403: Forbidden
+[08:36:25] FALLBACK start: https://www.starfall.com/pricing
+[08:36:28] FETCH start: https://www.starfall.com/help
+[08:36:28] FETCH err (0.7s): https://www.starfall.com/help -> HTTP Error 403: Forbidden
+[08:36:28] FALLBACK start: https://www.starfall.com/help
+[08:36:35] FETCH start: https://www.starfall.com/getting-started
+[08:36:35] FETCH err (0.4s): https://www.starfall.com/getting-started -> HTTP Error 403: Forbidden
+[08:36:35] FALLBACK start: https://www.starfall.com/getting-started
+[08:36:38] FETCH start: https://www.starfall.com/parent-guide
+[08:36:38] FETCH err (0.5s): https://www.starfall.com/parent-guide -> HTTP Error 403: Forbidden
+[08:36:38] FALLBACK start: https://www.starfall.com/parent-guide
+[08:36:40] FETCH start: https://www.starfall.com/h/about
+[08:36:41] FETCH err (0.9s): https://www.starfall.com/h/about -> HTTP Error 403: Forbidden
+[08:36:41] FALLBACK start: https://www.starfall.com/h/about
+[08:36:44] FETCH start: https://www.starfall.com/h/about-us
+[08:36:45] FETCH err (0.9s): https://www.starfall.com/h/about-us -> HTTP Error 403: Forbidden
+[08:36:45] FALLBACK start: https://www.starfall.com/h/about-us
+[08:36:47] FETCH start: https://www.starfall.com/h/catalog
+[08:36:48] FETCH err (0.9s): https://www.starfall.com/h/catalog -> HTTP Error 403: Forbidden
+[08:36:48] FALLBACK start: https://www.starfall.com/h/catalog
+[08:36:50] FETCH start: https://www.starfall.com/h/collections
+[08:36:51] FETCH err (0.9s): https://www.starfall.com/h/collections -> HTTP Error 403: Forbidden
+[08:36:51] FALLBACK start: https://www.starfall.com/h/collections
+[08:36:53] FETCH start: https://www.starfall.com/h/categories
+[08:36:54] FETCH err (0.9s): https://www.starfall.com/h/categories -> HTTP Error 403: Forbidden
+[08:36:54] FALLBACK start: https://www.starfall.com/h/categories
+[08:36:58] FETCH start: https://www.starfall.com/h/delivery
+[08:36:59] FETCH err (0.9s): https://www.starfall.com/h/delivery -> HTTP Error 403: Forbidden
+[08:36:59] FALLBACK start: https://www.starfall.com/h/delivery
+[08:37:01] FETCH start: https://www.starfall.com/h/payment
+[08:37:02] FETCH err (0.9s): https://www.starfall.com/h/payment -> HTTP Error 403: Forbidden
+[08:37:02] FALLBACK start: https://www.starfall.com/h/payment
+[08:37:04] FETCH start: https://www.starfall.com/h/return
+[08:37:05] FETCH err (0.9s): https://www.starfall.com/h/return -> HTTP Error 403: Forbidden
+[08:37:05] FALLBACK start: https://www.starfall.com/h/return
+[08:37:07] FETCH start: https://www.starfall.com/h/promo
+[08:37:08] FETCH err (0.9s): https://www.starfall.com/h/promo -> HTTP Error 403: Forbidden
+[08:37:08] FALLBACK start: https://www.starfall.com/h/promo
+[08:37:11] FETCH start: https://www.starfall.com/h/goods
+[08:37:12] FETCH err (0.9s): https://www.starfall.com/h/goods -> HTTP Error 403: Forbidden
+[08:37:12] FALLBACK start: https://www.starfall.com/h/goods
+[08:37:14] FETCH start: https://www.starfall.com/h/faq
+[08:37:15] FETCH err (0.9s): https://www.starfall.com/h/faq -> HTTP Error 403: Forbidden
+[08:37:15] FALLBACK start: https://www.starfall.com/h/faq
+[08:37:17] FETCH start: https://www.starfall.com/h/pricing
+[08:37:18] FETCH err (0.9s): https://www.starfall.com/h/pricing -> HTTP Error 403: Forbidden
+[08:37:18] FALLBACK start: https://www.starfall.com/h/pricing
+[08:37:22] FETCH start: https://www.starfall.com/h/help
+[08:37:23] FETCH err (0.9s): https://www.starfall.com/h/help -> HTTP Error 403: Forbidden
+[08:37:23] FALLBACK start: https://www.starfall.com/h/help
+[08:37:25] FETCH start: https://www.starfall.com/h/getting-started
+[08:37:26] FETCH err (0.9s): https://www.starfall.com/h/getting-started -> HTTP Error 403: Forbidden
+[08:37:26] FALLBACK start: https://www.starfall.com/h/getting-started
+[08:37:28] FETCH start: https://www.starfall.com/h/parent-guide
+[08:37:29] FETCH err (0.9s): https://www.starfall.com/h/parent-guide -> HTTP Error 403: Forbidden
+[08:37:29] FALLBACK start: https://www.starfall.com/h/parent-guide
 PROFILE active: kids-products
-[20:23:38] PASS start 'capability' on 5 page(s)
-[20:23:38] models.list key#23ea73: selected=21
-[20:23:38] models.list key#d4230f: selected=21
-[20:23:38] models.list key#1f2837: selected=21
-[20:23:42]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.1s, step=1)
-  PASS done 'capability': raw=5 sample_url=https://www.outschool.com/about
-[20:23:42] PASS start 'pricing' on 5 page(s)
-[20:23:49]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.7s, step=1)
-  PASS done 'pricing': raw=1 sample_url=https://www.outschool.com
-[20:23:49] PASS start 'limit' on 5 page(s)
-[20:23:54]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:24:03]   OK  #2 key#d4230f | gemini-3.5-flash-lite (3.6s, step=2)
-  PASS done 'limit': raw=4 sample_url=https://www.outschool.com
-[20:24:03] PASS start 'audience' on 5 page(s)
-[20:24:10]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:24:17]   ERR #2 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:24:20]   ERR #3 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=key, cd=60s)
-[20:24:54]   OK  #4 key#d4230f | gemini-3-flash-preview (26.7s, step=4)
-  PASS done 'audience': raw=3 sample_url=https://www.outschool.com
-[20:24:54] PASS start 'caveat' on 5 page(s)
-[20:25:06]   OK  #1 key#d4230f | gemini-3-flash-preview (11.8s, step=1)
-  PASS done 'caveat': raw=14 sample_url=https://www.outschool.com
-[20:25:06] PASS start 'alternative' on 5 page(s)
-[20:25:33]   OK  #1 key#d4230f | gemini-3-flash-preview (26.8s, step=1)
-  PASS done 'alternative': raw=3 sample_url=https://www.outschool.com
+[08:37:31] PASS start 'capability' on 1 page(s)
+[08:37:32] models.list key#23ea73: selected=21
+[08:37:32] models.list key#d4230f: selected=21
+[08:37:32] models.list key#1f2837: selected=21
+[08:37:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.9s, step=1)
+  PASS done 'capability': raw=9 sample_url=https://www.starfall.com/h/
+[08:37:35] PASS start 'pricing' on 1 page(s)
+[08:37:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+[08:37:46]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+  PASS done 'pricing': raw=0 sample_url=None
+[08:37:46] PASS start 'limit' on 1 page(s)
+[08:37:54]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+  PASS done 'limit': raw=2 sample_url=https://www.starfall.com/h/
+[08:37:54] PASS start 'audience' on 1 page(s)
+[08:38:01]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
+  PASS done 'audience': raw=2 sample_url=https://www.starfall.com/h/
+[08:38:01] PASS start 'caveat' on 1 page(s)
+[08:38:08]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+  PASS done 'caveat': raw=1 sample_url=https://www.starfall.com/h/
+[08:38:08] PASS start 'alternative' on 1 page(s)
+[08:38:14]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[08:38:24]   OK  #2 key#d4230f | gemini-3.5-flash-lite (2.9s, step=2)
+  PASS done 'alternative': raw=8 sample_url=https://www.starfall.com/h/
 {
-  "candidate_id": "4e325c771f34790fe473",
-  "item_id": "outschool",
-  "item_name": "Outschool",
-  "fetched_at": "2026-12-25T20:25:33Z",
+  "candidate_id": "5555cb26eaf656f6bf31",
+  "item_id": "starfall",
+  "item_name": "Starfall",
+  "fetched_at": "2026-12-26T08:38:24Z",
   "fetch_results": [
     {
-      "url": "https://www.outschool.com",
-      "text_length": 10797,
+      "url": "https://www.starfall.com/h/",
+      "text_length": 3360,
       "status": "fetched"
     },
     {
-      "url": "https://www.outschool.com/about",
-      "text_length": 8912,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.outschool.com/about-us",
-      "text_length": 9850,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.outschool.com/catalog",
-      "status": "duplicate_text",
-      "text_length": 9844,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/collections",
-      "status": "duplicate_text",
-      "text_length": 9865,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/categories",
-      "text_length": 69110,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.outschool.com/delivery",
-      "status": "duplicate_text",
-      "text_length": 9850,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/payment",
-      "status": "duplicate_text",
-      "text_length": 9855,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/return",
-      "status": "duplicate_text",
-      "text_length": 9839,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/promo",
-      "text_length": 9527,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.outschool.com/goods",
-      "status": "duplicate_text",
-      "text_length": 9844,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/faq",
-      "status": "duplicate_text",
-      "text_length": 9824,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/pricing",
-      "status": "duplicate_text",
-      "text_length": 9844,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/help",
-      "status": "duplicate_text",
-      "text_length": 10891,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/getting-started",
-      "status": "duplicate_text",
-      "text_length": 9885,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.outschool.com/parent-guide",
-      "status": "duplicate_text",
-      "text_length": 9880,
-      "reason": "identical_text_as_earlier_page"
-    }
-  ],
-  "duplicate_text_pages_skipped": 11,
-  "gemini_model": "gemini-3-flash-preview",
-  "gemini_usage": {
-    "promptTokenCount": 17357,
-    "candidatesTokenCount": 318,
-    "totalTokenCount": 25535,
-    "promptTokensDetails": [
-      {
-        "modality": "TEXT",
-        "tokenCount": 17357
-      }
-    ],
-    "thoughtsTokenCount": 7860,
-    "serviceTier": "standard"
-  },
-  "gemini_claims_returned": 30,
-  "claims_accepted_after_exact_quote_check": 19,
-  "claims_linked_to_evidence": 19,
-  "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 26,
-  "quote_match_fuzzy": 2,
-  "dropped_claims_by_reason": {
-    "bad_category": 0,
-    "url_not_fetched": 0,
-    "missing_text_fields": 0,
-    "malformed_claim": 0,
-    "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 2,
-    "duplicate_quote": 9
-  },
-  "evidence_count": 19,
-  "missing_sections": [
-    "alternative"
-  ],
-  "publishable": false,
-  "all_claims_pending": true,
-  "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/outschool/gemini-runs/20261225-202533-298899"
-}
-[20:25:33] FETCH start: https://www.thecatalyst.com
-[20:25:33] FETCH ok (0.4s, 6818 chars): https://www.thecatalyst.com
-[20:25:33] FETCH start: https://www.thecatalyst.com/about
-[20:25:34] FETCH err (0.3s): https://www.thecatalyst.com/about -> HTTP Error 403: Forbidden
-[20:25:34] FALLBACK start: https://www.thecatalyst.com/about
-[20:25:35] FETCH start: https://www.thecatalyst.com/about-us
-[20:25:35] FETCH err (0.3s): https://www.thecatalyst.com/about-us -> HTTP Error 403: Forbidden
-[20:25:35] FALLBACK start: https://www.thecatalyst.com/about-us
-[20:25:36] FETCH start: https://www.thecatalyst.com/catalog
-[20:25:37] FETCH err (0.3s): https://www.thecatalyst.com/catalog -> HTTP Error 403: Forbidden
-[20:25:37] FALLBACK start: https://www.thecatalyst.com/catalog
-[20:25:38] FETCH start: https://www.thecatalyst.com/collections
-[20:25:38] FETCH err (0.3s): https://www.thecatalyst.com/collections -> HTTP Error 403: Forbidden
-[20:25:38] FALLBACK start: https://www.thecatalyst.com/collections
-[20:25:39] FETCH start: https://www.thecatalyst.com/categories
-[20:25:40] FETCH err (0.3s): https://www.thecatalyst.com/categories -> HTTP Error 403: Forbidden
-[20:25:40] FALLBACK start: https://www.thecatalyst.com/categories
-[20:25:41] FETCH start: https://www.thecatalyst.com/delivery
-[20:25:41] FETCH err (0.3s): https://www.thecatalyst.com/delivery -> HTTP Error 403: Forbidden
-[20:25:41] FALLBACK start: https://www.thecatalyst.com/delivery
-[20:25:42] FETCH start: https://www.thecatalyst.com/payment
-[20:25:43] FETCH err (0.3s): https://www.thecatalyst.com/payment -> HTTP Error 403: Forbidden
-[20:25:43] FALLBACK start: https://www.thecatalyst.com/payment
-[20:25:44] FETCH start: https://www.thecatalyst.com/return
-[20:25:44] FETCH err (0.3s): https://www.thecatalyst.com/return -> HTTP Error 403: Forbidden
-[20:25:44] FALLBACK start: https://www.thecatalyst.com/return
-[20:25:45] FETCH start: https://www.thecatalyst.com/promo
-[20:25:46] FETCH err (0.3s): https://www.thecatalyst.com/promo -> HTTP Error 403: Forbidden
-[20:25:46] FALLBACK start: https://www.thecatalyst.com/promo
-[20:25:47] FETCH start: https://www.thecatalyst.com/goods
-[20:25:48] FETCH err (0.3s): https://www.thecatalyst.com/goods -> HTTP Error 403: Forbidden
-[20:25:48] FALLBACK start: https://www.thecatalyst.com/goods
-[20:25:50] FETCH start: https://www.thecatalyst.com/faq
-[20:25:50] FETCH err (0.3s): https://www.thecatalyst.com/faq -> HTTP Error 403: Forbidden
-[20:25:50] FALLBACK start: https://www.thecatalyst.com/faq
-[20:25:51] FETCH start: https://www.thecatalyst.com/pricing
-[20:25:51] FETCH err (0.3s): https://www.thecatalyst.com/pricing -> HTTP Error 403: Forbidden
-[20:25:51] FALLBACK start: https://www.thecatalyst.com/pricing
-[20:25:53] FETCH start: https://www.thecatalyst.com/help
-[20:25:53] FETCH err (0.3s): https://www.thecatalyst.com/help -> HTTP Error 403: Forbidden
-[20:25:53] FALLBACK start: https://www.thecatalyst.com/help
-[20:25:55] FETCH start: https://www.thecatalyst.com/getting-started
-[20:25:55] FETCH err (0.3s): https://www.thecatalyst.com/getting-started -> HTTP Error 403: Forbidden
-[20:25:55] FALLBACK start: https://www.thecatalyst.com/getting-started
-[20:25:56] FETCH start: https://www.thecatalyst.com/parent-guide
-[20:25:56] FETCH err (0.3s): https://www.thecatalyst.com/parent-guide -> HTTP Error 403: Forbidden
-[20:25:56] FALLBACK start: https://www.thecatalyst.com/parent-guide
-[20:25:57] FETCH start: http://www.thecatalyst.com/blog/is-payment-not-privacy-the-answer/
-[20:25:58] FETCH ok (0.4s, 6593 chars): http://www.thecatalyst.com/blog/is-payment-not-privacy-the-answer/
-[20:25:58] FETCH start: https://www.thecatalyst.com/faqs.htm
-[20:25:58] FETCH ok (0.4s, 11878 chars): https://www.thecatalyst.com/faqs.htm
-PROFILE active: kids-products
-[20:25:58] PASS start 'capability' on 3 page(s)
-[20:25:58] models.list key#23ea73: selected=21
-[20:25:58] models.list key#d4230f: selected=21
-[20:25:58] models.list key#1f2837: selected=21
-[20:26:01]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.8s, step=1)
-  PASS done 'capability': raw=3 sample_url=https://www.thecatalyst.com/faqs.htm
-[20:26:01] PASS start 'pricing' on 3 page(s)
-[20:26:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.0s, step=1)
-  PASS done 'pricing': raw=1 sample_url=https://www.thecatalyst.com
-[20:26:07] PASS start 'limit' on 3 page(s)
-[20:26:14]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
-  PASS done 'limit': raw=3 sample_url=https://www.thecatalyst.com
-[20:26:14] PASS start 'audience' on 3 page(s)
-[20:26:21]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
-  PASS done 'audience': raw=1 sample_url=https://www.thecatalyst.com/faqs.htm
-[20:26:21] PASS start 'caveat' on 3 page(s)
-[20:26:28]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.9s, step=1)
-  PASS done 'caveat': raw=7 sample_url=http://www.thecatalyst.com/blog/is-payment-not-privacy-the-answer/
-[20:26:28] PASS start 'alternative' on 3 page(s)
-[20:26:34]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
-[20:26:41]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
-  PASS done 'alternative': raw=0 sample_url=None
-{
-  "candidate_id": "baf1f090c41016137b62",
-  "item_id": "catalyst",
-  "item_name": "Catalyst",
-  "fetched_at": "2026-12-25T20:26:41Z",
-  "fetch_results": [
-    {
-      "url": "https://www.thecatalyst.com",
-      "text_length": 6818,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.thecatalyst.com/about",
+      "url": "https://www.starfall.com/about",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/about-us",
+      "url": "https://www.starfall.com/about-us",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/catalog",
+      "url": "https://www.starfall.com/catalog",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/collections",
+      "url": "https://www.starfall.com/collections",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/categories",
+      "url": "https://www.starfall.com/categories",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/delivery",
+      "url": "https://www.starfall.com/delivery",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/payment",
+      "url": "https://www.starfall.com/payment",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/return",
+      "url": "https://www.starfall.com/return",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/promo",
+      "url": "https://www.starfall.com/promo",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/goods",
+      "url": "https://www.starfall.com/goods",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/faq",
+      "url": "https://www.starfall.com/faq",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/pricing",
+      "url": "https://www.starfall.com/pricing",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/help",
+      "url": "https://www.starfall.com/help",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/getting-started",
+      "url": "https://www.starfall.com/getting-started",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/parent-guide",
+      "url": "https://www.starfall.com/parent-guide",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "http://www.thecatalyst.com/blog/is-payment-not-privacy-the-answer/",
-      "text_length": 6593,
-      "status": "fetched"
+      "url": "https://www.starfall.com/h/about",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.thecatalyst.com/faqs.htm",
-      "text_length": 11878,
-      "status": "fetched"
+      "url": "https://www.starfall.com/h/about-us",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/catalog",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/collections",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/categories",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/delivery",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/payment",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/return",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/promo",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/goods",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/faq",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/pricing",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/help",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/getting-started",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.starfall.com/h/parent-guide",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
     }
   ],
   "duplicate_text_pages_skipped": 0,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 5396,
-    "candidatesTokenCount": 9,
-    "totalTokenCount": 5405,
+    "promptTokenCount": 1035,
+    "candidatesTokenCount": 1334,
+    "totalTokenCount": 2369,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 5396
+        "tokenCount": 1035
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 15,
-  "claims_accepted_after_exact_quote_check": 12,
-  "claims_linked_to_evidence": 12,
+  "gemini_claims_returned": 22,
+  "claims_accepted_after_exact_quote_check": 11,
+  "claims_linked_to_evidence": 11,
   "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 15,
+  "quote_match_exact": 21,
   "quote_match_fuzzy": 0,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 21,
+    "normalized_exact": 0,
+    "multi_span": 1,
+    "fuzzy": 0,
+    "not_found": 0
+  },
   "dropped_claims_by_reason": {
     "bad_category": 0,
     "url_not_fetched": 0,
@@ -879,9 +780,10 @@ PROFILE active: kids-products
     "malformed_claim": 0,
     "quote_or_statement_too_short": 0,
     "quote_not_in_page": 0,
-    "duplicate_quote": 3
+    "quote_fuzzy_not_evidence": 0,
+    "duplicate_quote": 11
   },
-  "evidence_count": 12,
+  "evidence_count": 11,
   "missing_sections": [
     "pricing",
     "alternative"
@@ -889,574 +791,992 @@ PROFILE active: kids-products
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/catalyst/gemini-runs/20261225-202641-871562"
+  "output": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261226-083731-963680"
 }
-[20:26:41] FETCH start: https://www.kiwico.com
-[20:26:42] FETCH ok (0.8s, 1862 chars): https://www.kiwico.com
-[20:26:42] FETCH start: https://www.kiwico.com/about
-[20:26:43] FETCH err (0.9s): https://www.kiwico.com/about -> HTTP Error 403: Forbidden
-[20:26:43] FALLBACK start: https://www.kiwico.com/about
-[20:27:00] FALLBACK ok (16.5s, 7768 chars): https://www.kiwico.com/about
-[20:27:00] FETCH start: https://www.kiwico.com/about-us
-[20:27:01] FETCH ok (0.8s, 5965 chars): https://www.kiwico.com/about-us
-[20:27:01] FETCH start: https://www.kiwico.com/catalog
-[20:27:01] FETCH err (0.2s): https://www.kiwico.com/catalog -> HTTP Error 403: Forbidden
-[20:27:01] FALLBACK start: https://www.kiwico.com/catalog
-[20:27:11] FALLBACK ok (10.0s, 12000 chars): https://www.kiwico.com/catalog
-[20:27:11] FETCH start: https://www.kiwico.com/collections
-[20:27:11] FETCH err (0.2s): https://www.kiwico.com/collections -> HTTP Error 403: Forbidden
-[20:27:11] FALLBACK start: https://www.kiwico.com/collections
-[20:27:29] FALLBACK ok (17.7s, 7780 chars): https://www.kiwico.com/collections
-[20:27:29] FETCH start: https://www.kiwico.com/categories
-[20:27:30] FETCH err (0.8s): https://www.kiwico.com/categories -> HTTP Error 403: Forbidden
-[20:27:30] FALLBACK start: https://www.kiwico.com/categories
-[20:27:46] FALLBACK ok (16.0s, 7778 chars): https://www.kiwico.com/categories
-[20:27:46] FETCH start: https://www.kiwico.com/delivery
-[20:27:46] FETCH err (0.8s): https://www.kiwico.com/delivery -> HTTP Error 403: Forbidden
-[20:27:46] FALLBACK start: https://www.kiwico.com/delivery
-[20:28:03] FALLBACK ok (16.4s, 7774 chars): https://www.kiwico.com/delivery
-[20:28:03] FETCH start: https://www.kiwico.com/payment
-[20:28:04] FETCH err (0.8s): https://www.kiwico.com/payment -> HTTP Error 403: Forbidden
-[20:28:04] FALLBACK start: https://www.kiwico.com/payment
-[20:28:21] FALLBACK ok (17.5s, 7772 chars): https://www.kiwico.com/payment
-[20:28:21] FETCH start: https://www.kiwico.com/return
-[20:28:22] FETCH err (0.3s): https://www.kiwico.com/return -> HTTP Error 403: Forbidden
-[20:28:22] FALLBACK start: https://www.kiwico.com/return
-[20:28:38] FALLBACK ok (16.5s, 7770 chars): https://www.kiwico.com/return
-[20:28:38] FETCH start: https://www.kiwico.com/promo
-[20:28:39] FETCH err (0.8s): https://www.kiwico.com/promo -> HTTP Error 403: Forbidden
-[20:28:39] FALLBACK start: https://www.kiwico.com/promo
-[20:28:55] FALLBACK ok (16.1s, 7768 chars): https://www.kiwico.com/promo
-[20:28:55] FETCH start: https://www.kiwico.com/goods
-[20:28:56] FETCH err (0.9s): https://www.kiwico.com/goods -> HTTP Error 403: Forbidden
-[20:28:56] FALLBACK start: https://www.kiwico.com/goods
-[20:29:16] FETCH start: https://www.kiwico.com/faq
-[20:29:17] FETCH err (0.9s): https://www.kiwico.com/faq -> HTTP Error 403: Forbidden
-[20:29:17] FALLBACK start: https://www.kiwico.com/faq
-[20:29:33] FALLBACK ok (16.4s, 7764 chars): https://www.kiwico.com/faq
-[20:29:33] FETCH start: https://www.kiwico.com/pricing
-[20:29:34] FETCH err (0.4s): https://www.kiwico.com/pricing -> HTTP Error 403: Forbidden
-[20:29:34] FALLBACK start: https://www.kiwico.com/pricing
-[20:29:51] FALLBACK ok (17.5s, 7772 chars): https://www.kiwico.com/pricing
-[20:29:51] FETCH start: https://www.kiwico.com/help
-[20:29:52] FETCH err (0.9s): https://www.kiwico.com/help -> HTTP Error 403: Forbidden
-[20:29:52] FALLBACK start: https://www.kiwico.com/help
-[20:30:12] FETCH start: https://www.kiwico.com/getting-started
-[20:30:12] FETCH err (0.2s): https://www.kiwico.com/getting-started -> HTTP Error 403: Forbidden
-[20:30:12] FALLBACK start: https://www.kiwico.com/getting-started
-[20:30:32] FETCH start: https://www.kiwico.com/parent-guide
-[20:30:33] FETCH err (0.8s): https://www.kiwico.com/parent-guide -> HTTP Error 403: Forbidden
-[20:30:33] FALLBACK start: https://www.kiwico.com/parent-guide
-[20:30:49] FALLBACK ok (16.3s, 7782 chars): https://www.kiwico.com/parent-guide
-[20:30:49] FETCH start: https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP
-[20:30:52] FETCH err (2.4s): https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP -> HTTP Error 403: Forbidden
-[20:30:52] FALLBACK start: https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP
-[20:30:55] FALLBACK ok (3.2s, 1421 chars): https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP
+[08:38:24] FETCH start: https://pbskids.org/video
+[08:38:24] FETCH err (0.5s): https://pbskids.org/video -> HTTP Error 403: Forbidden
+[08:38:24] FALLBACK start: https://pbskids.org/video
+[08:38:28] FALLBACK ok (4.1s, 2927 chars): https://pbskids.org/video
+[08:38:28] FETCH start: https://pbskids.org/about
+[08:38:29] FETCH err (0.4s): https://pbskids.org/about -> HTTP Error 403: Forbidden
+[08:38:29] FALLBACK start: https://pbskids.org/about
+[08:38:31] FETCH start: https://pbskids.org/about-us
+[08:38:31] FETCH err (0.2s): https://pbskids.org/about-us -> HTTP Error 403: Forbidden
+[08:38:31] FALLBACK start: https://pbskids.org/about-us
+[08:38:33] FETCH start: https://pbskids.org/catalog
+[08:38:34] FETCH err (0.8s): https://pbskids.org/catalog -> HTTP Error 403: Forbidden
+[08:38:34] FALLBACK start: https://pbskids.org/catalog
+[08:38:36] FETCH start: https://pbskids.org/collections
+[08:38:36] FETCH err (0.5s): https://pbskids.org/collections -> HTTP Error 403: Forbidden
+[08:38:36] FALLBACK start: https://pbskids.org/collections
+[08:38:39] FETCH start: https://pbskids.org/categories
+[08:38:40] FETCH err (0.5s): https://pbskids.org/categories -> HTTP Error 403: Forbidden
+[08:38:40] FALLBACK start: https://pbskids.org/categories
+[08:38:41] FETCH start: https://pbskids.org/delivery
+[08:38:42] FETCH err (0.5s): https://pbskids.org/delivery -> HTTP Error 403: Forbidden
+[08:38:42] FALLBACK start: https://pbskids.org/delivery
+[08:38:44] FETCH start: https://pbskids.org/payment
+[08:38:44] FETCH err (0.4s): https://pbskids.org/payment -> HTTP Error 403: Forbidden
+[08:38:44] FALLBACK start: https://pbskids.org/payment
+[08:38:46] FETCH start: https://pbskids.org/return
+[08:38:47] FETCH err (0.4s): https://pbskids.org/return -> HTTP Error 403: Forbidden
+[08:38:47] FALLBACK start: https://pbskids.org/return
+[08:38:48] FETCH start: https://pbskids.org/promo
+[08:38:49] FETCH err (0.4s): https://pbskids.org/promo -> HTTP Error 403: Forbidden
+[08:38:49] FALLBACK start: https://pbskids.org/promo
+[08:38:51] FETCH start: https://pbskids.org/goods
+[08:38:51] FETCH err (0.4s): https://pbskids.org/goods -> HTTP Error 403: Forbidden
+[08:38:51] FALLBACK start: https://pbskids.org/goods
+[08:38:53] FETCH start: https://pbskids.org/faq
+[08:38:53] FETCH err (0.6s): https://pbskids.org/faq -> HTTP Error 403: Forbidden
+[08:38:53] FALLBACK start: https://pbskids.org/faq
+[08:38:55] FETCH start: https://pbskids.org/pricing
+[08:38:56] FETCH err (0.4s): https://pbskids.org/pricing -> HTTP Error 403: Forbidden
+[08:38:56] FALLBACK start: https://pbskids.org/pricing
+[08:38:58] FETCH start: https://pbskids.org/help
+[08:38:58] FETCH ok (0.2s, 2672 chars): https://pbskids.org/help
+[08:38:58] FETCH start: https://pbskids.org/getting-started
+[08:38:59] FETCH err (0.6s): https://pbskids.org/getting-started -> HTTP Error 403: Forbidden
+[08:38:59] FALLBACK start: https://pbskids.org/getting-started
+[08:39:01] FETCH start: https://pbskids.org/parent-guide
+[08:39:01] FETCH err (0.5s): https://pbskids.org/parent-guide -> HTTP Error 403: Forbidden
+[08:39:01] FALLBACK start: https://pbskids.org/parent-guide
 PROFILE active: kids-products
-[20:30:55] PASS start 'capability' on 5 page(s)
-[20:30:55] models.list key#23ea73: selected=21
-[20:30:55] models.list key#d4230f: selected=21
-[20:30:55] models.list key#1f2837: selected=21
-[20:30:58]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.0s, step=1)
-  PASS done 'capability': raw=8 sample_url=https://www.kiwico.com
-[20:30:58] PASS start 'pricing' on 5 page(s)
-[20:31:04]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.9s, step=1)
-  PASS done 'pricing': raw=3 sample_url=https://www.kiwico.com
-[20:31:04] PASS start 'limit' on 5 page(s)
-[20:31:11]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.8s, step=1)
-  PASS done 'limit': raw=5 sample_url=https://www.kiwico.com
-[20:31:11] PASS start 'audience' on 5 page(s)
-[20:31:22]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.9s, step=1)
-  PASS done 'audience': raw=6 sample_url=https://www.kiwico.com/about
-[20:31:22] PASS start 'caveat' on 5 page(s)
-[20:31:26]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.3s, step=1)
-  PASS done 'caveat': raw=4 sample_url=https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP
-[20:31:26] PASS start 'alternative' on 5 page(s)
-[20:31:33]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.2s, step=1)
-  PASS done 'alternative': raw=8 sample_url=https://www.kiwico.com
+[08:39:03] PASS start 'capability' on 1 page(s)
+[08:39:03] models.list key#23ea73: selected=21
+[08:39:03] models.list key#d4230f: selected=21
+[08:39:03] models.list key#1f2837: selected=21
+[08:39:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+  PASS done 'capability': raw=7 sample_url=https://pbskids.org/video
+[08:39:06] PASS start 'pricing' on 1 page(s)
+[08:39:10]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.4s, step=1)
+[08:39:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.3s, step=1)
+  PASS done 'pricing': raw=0 sample_url=None
+[08:39:17] PASS start 'limit' on 1 page(s)
+[08:39:24]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.4s, step=1)
+[08:39:31]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.4s, step=1)
+  PASS done 'limit': raw=0 sample_url=None
+[08:39:31] PASS start 'audience' on 1 page(s)
+[08:39:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.4s, step=1)
+[08:39:45]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.3s, step=1)
+  PASS done 'audience': raw=0 sample_url=None
+[08:39:45] PASS start 'caveat' on 2 page(s)
+[08:39:53]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+[08:40:00]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+  PASS done 'caveat': raw=0 sample_url=None
+[08:40:00] PASS start 'alternative' on 2 page(s)
+[08:40:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+[08:40:14]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[08:40:21]   OK  #2 key#d4230f | gemini-3.5-flash-lite (0.5s, step=2)
+  PASS done 'alternative': raw=0 sample_url=None
 {
-  "candidate_id": "27496de6dc0a20d4ac59",
-  "item_id": "kiwico",
-  "item_name": "KiwiCo",
-  "fetched_at": "2026-12-25T20:31:33Z",
+  "candidate_id": "2c960feb93109a7f2c46",
+  "item_id": "pbs-kids-video",
+  "item_name": "PBS KIDS Video",
+  "fetched_at": "2026-12-26T08:40:21Z",
   "fetch_results": [
     {
-      "url": "https://www.kiwico.com",
-      "text_length": 1862,
+      "url": "https://pbskids.org/video",
+      "text_length": 2927,
       "status": "fetched"
     },
     {
-      "url": "https://www.kiwico.com/about",
-      "text_length": 7768,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.kiwico.com/about-us",
-      "text_length": 5965,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.kiwico.com/catalog",
-      "text_length": 12348,
-      "status": "fetched"
-    },
-    {
-      "url": "https://www.kiwico.com/collections",
-      "status": "duplicate_text",
-      "text_length": 7780,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/categories",
-      "status": "duplicate_text",
-      "text_length": 7778,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/delivery",
-      "status": "duplicate_text",
-      "text_length": 7774,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/payment",
-      "status": "duplicate_text",
-      "text_length": 7772,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/return",
-      "status": "duplicate_text",
-      "text_length": 7770,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/promo",
-      "status": "duplicate_text",
-      "text_length": 7768,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/goods",
+      "url": "https://pbskids.org/about",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.kiwico.com/faq",
-      "status": "duplicate_text",
-      "text_length": 7764,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/pricing",
-      "status": "duplicate_text",
-      "text_length": 7772,
-      "reason": "identical_text_as_earlier_page"
-    },
-    {
-      "url": "https://www.kiwico.com/help",
+      "url": "https://pbskids.org/about-us",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.kiwico.com/getting-started",
+      "url": "https://pbskids.org/catalog",
       "status": "failed",
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://www.kiwico.com/parent-guide",
-      "status": "duplicate_text",
-      "text_length": 7782,
-      "reason": "identical_text_as_earlier_page"
+      "url": "https://pbskids.org/collections",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
     },
     {
-      "url": "https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP",
-      "text_length": 1421,
+      "url": "https://pbskids.org/categories",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/delivery",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/payment",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/return",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/promo",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/goods",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/faq",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/pricing",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://help.pbs.org/support/solutions/12000004780",
+      "text_length": 2672,
       "status": "fetched"
+    },
+    {
+      "url": "https://pbskids.org/getting-started",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://pbskids.org/parent-guide",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
     }
   ],
-  "duplicate_text_pages_skipped": 9,
+  "duplicate_text_pages_skipped": 0,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_usage": {
-    "promptTokenCount": 9718,
-    "candidatesTokenCount": 911,
-    "totalTokenCount": 10629,
+    "promptTokenCount": 2098,
+    "candidatesTokenCount": 1,
+    "totalTokenCount": 2099,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 9718
+        "tokenCount": 2098
       }
     ],
     "serviceTier": "standard"
   },
-  "gemini_claims_returned": 34,
+  "gemini_claims_returned": 7,
   "claims_accepted_after_exact_quote_check": 7,
   "claims_linked_to_evidence": 7,
   "claims_unlinked_from_evidence": 0,
-  "quote_match_exact": 6,
-  "quote_match_fuzzy": 3,
+  "quote_match_exact": 7,
+  "quote_match_fuzzy": 0,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 7,
+    "normalized_exact": 0,
+    "multi_span": 0,
+    "fuzzy": 0,
+    "not_found": 0
+  },
   "dropped_claims_by_reason": {
     "bad_category": 0,
-    "url_not_fetched": 1,
+    "url_not_fetched": 0,
     "missing_text_fields": 0,
     "malformed_claim": 0,
     "quote_or_statement_too_short": 0,
-    "quote_not_in_page": 24,
-    "duplicate_quote": 2
+    "quote_not_in_page": 0,
+    "quote_fuzzy_not_evidence": 0,
+    "duplicate_quote": 0
   },
   "evidence_count": 8,
   "missing_sections": [
-    "capability"
+    "limit",
+    "pricing",
+    "alternative"
   ],
   "publishable": false,
   "all_claims_pending": true,
   "verification": "pending_only",
-  "output": "/var/lib/megacatalog-kids-products/research/kiwico/gemini-runs/20261225-203133-205456"
+  "output": "/var/lib/megacatalog-kids-products/research/pbs-kids-video/gemini-runs/20261226-083903-313038"
 }
-[20:31:33] FETCH start: https://bedrocklearning.org
-[20:31:33] FETCH ok (0.1s, 5517 chars): https://bedrocklearning.org
-[20:31:33] FETCH start: https://bedrocklearning.org/about
-[20:31:33] FETCH ok (0.4s, 3634 chars): https://bedrocklearning.org/about
-[20:31:33] FETCH start: https://bedrocklearning.org/about-us
-[20:31:34] FETCH err (0.7s): https://bedrocklearning.org/about-us -> HTTP Error 403: Forbidden
-[20:31:34] FALLBACK start: https://bedrocklearning.org/about-us
-[20:31:38] FALLBACK ok (3.9s, 5959 chars): https://bedrocklearning.org/about-us
-[20:31:38] FETCH start: https://bedrocklearning.org/catalog
-[20:31:38] FETCH err (0.5s): https://bedrocklearning.org/catalog -> HTTP Error 403: Forbidden
-[20:31:38] FALLBACK start: https://bedrocklearning.org/catalog
-[20:31:42] FALLBACK ok (4.1s, 5958 chars): https://bedrocklearning.org/catalog
-[20:31:42] FETCH start: https://bedrocklearning.org/collections
-[20:31:46] FETCH err (3.9s): https://bedrocklearning.org/collections -> HTTP Error 403: Forbidden
-[20:31:46] FALLBACK start: https://bedrocklearning.org/collections
-[20:31:50] FALLBACK ok (3.8s, 5962 chars): https://bedrocklearning.org/collections
-[20:31:50] FETCH start: https://bedrocklearning.org/categories
-[20:31:51] FETCH err (0.6s): https://bedrocklearning.org/categories -> HTTP Error 403: Forbidden
-[20:31:51] FALLBACK start: https://bedrocklearning.org/categories
-[20:31:54] FALLBACK ok (3.4s, 5961 chars): https://bedrocklearning.org/categories
-[20:31:54] FETCH start: https://bedrocklearning.org/delivery
-[20:31:55] FETCH err (0.4s): https://bedrocklearning.org/delivery -> HTTP Error 403: Forbidden
-[20:31:55] FALLBACK start: https://bedrocklearning.org/delivery
-[20:31:59] FALLBACK ok (4.2s, 5959 chars): https://bedrocklearning.org/delivery
-[20:31:59] FETCH start: https://bedrocklearning.org/payment
-[20:31:59] FETCH err (0.7s): https://bedrocklearning.org/payment -> HTTP Error 403: Forbidden
-[20:31:59] FALLBACK start: https://bedrocklearning.org/payment
-[20:32:02] FALLBACK ok (2.7s, 5958 chars): https://bedrocklearning.org/payment
-[20:32:02] FETCH start: https://bedrocklearning.org/return
-[20:32:03] FETCH err (0.6s): https://bedrocklearning.org/return -> HTTP Error 403: Forbidden
-[20:32:03] FALLBACK start: https://bedrocklearning.org/return
-[20:32:07] FALLBACK ok (4.1s, 5957 chars): https://bedrocklearning.org/return
-[20:32:07] FETCH start: https://bedrocklearning.org/promo
-[20:32:07] FETCH err (0.5s): https://bedrocklearning.org/promo -> HTTP Error 403: Forbidden
-[20:32:07] FALLBACK start: https://bedrocklearning.org/promo
-[20:32:11] FALLBACK ok (3.6s, 5956 chars): https://bedrocklearning.org/promo
-[20:32:11] FETCH start: https://bedrocklearning.org/goods
-[20:32:12] FETCH err (0.7s): https://bedrocklearning.org/goods -> HTTP Error 403: Forbidden
-[20:32:12] FALLBACK start: https://bedrocklearning.org/goods
-[20:32:15] FALLBACK ok (3.5s, 5956 chars): https://bedrocklearning.org/goods
-[20:32:15] FETCH start: https://bedrocklearning.org/faq
-[20:32:16] FETCH err (0.5s): https://bedrocklearning.org/faq -> HTTP Error 403: Forbidden
-[20:32:16] FALLBACK start: https://bedrocklearning.org/faq
-[20:32:19] FALLBACK ok (3.8s, 5954 chars): https://bedrocklearning.org/faq
-[20:32:19] FETCH start: https://bedrocklearning.org/pricing
-[20:32:20] FETCH err (0.5s): https://bedrocklearning.org/pricing -> HTTP Error 403: Forbidden
-[20:32:20] FALLBACK start: https://bedrocklearning.org/pricing
-[20:32:28] FALLBACK ok (7.9s, 5958 chars): https://bedrocklearning.org/pricing
-[20:32:28] FETCH start: https://bedrocklearning.org/help
-[20:32:28] FETCH err (0.8s): https://bedrocklearning.org/help -> HTTP Error 403: Forbidden
-[20:32:28] FALLBACK start: https://bedrocklearning.org/help
-[20:32:32] FALLBACK ok (3.5s, 5955 chars): https://bedrocklearning.org/help
-[20:32:32] FETCH start: https://bedrocklearning.org/getting-started
-[20:32:32] FETCH err (0.5s): https://bedrocklearning.org/getting-started -> HTTP Error 403: Forbidden
-[20:32:32] FALLBACK start: https://bedrocklearning.org/getting-started
-[20:32:39] FALLBACK ok (7.1s, 5966 chars): https://bedrocklearning.org/getting-started
-[20:32:39] FETCH start: https://bedrocklearning.org/parent-guide
-[20:32:40] FETCH err (0.7s): https://bedrocklearning.org/parent-guide -> HTTP Error 403: Forbidden
-[20:32:40] FALLBACK start: https://bedrocklearning.org/parent-guide
-[20:32:47] FALLBACK ok (6.7s, 5963 chars): https://bedrocklearning.org/parent-guide
+[08:40:21] FETCH start: https://code.org
+[08:40:21] FETCH ok (0.1s, 9480 chars): https://code.org
+[08:40:21] FETCH start: https://code.org/about
+[08:40:21] FETCH ok (0.3s, 9609 chars): https://code.org/about
+[08:40:21] FETCH start: https://code.org/about-us
+[08:40:22] FETCH err (0.4s): https://code.org/about-us -> HTTP Error 403: Forbidden
+[08:40:22] FALLBACK start: https://code.org/about-us
+[08:40:24] FALLBACK ok (2.2s, 3215 chars): https://code.org/about-us
+[08:40:24] FETCH start: https://code.org/catalog
+[08:40:24] FETCH err (0.3s): https://code.org/catalog -> HTTP Error 403: Forbidden
+[08:40:24] FALLBACK start: https://code.org/catalog
+[08:40:28] FALLBACK ok (3.8s, 3213 chars): https://code.org/catalog
+[08:40:28] FETCH start: https://code.org/collections
+[08:40:28] FETCH err (0.4s): https://code.org/collections -> HTTP Error 403: Forbidden
+[08:40:28] FALLBACK start: https://code.org/collections
+[08:40:31] FALLBACK ok (2.4s, 3221 chars): https://code.org/collections
+[08:40:31] FETCH start: https://code.org/categories
+[08:40:31] FETCH err (0.4s): https://code.org/categories -> HTTP Error 403: Forbidden
+[08:40:31] FALLBACK start: https://code.org/categories
+[08:40:35] FALLBACK ok (3.4s, 3219 chars): https://code.org/categories
+[08:40:35] FETCH start: https://code.org/delivery
+[08:40:35] FETCH err (0.4s): https://code.org/delivery -> HTTP Error 403: Forbidden
+[08:40:35] FALLBACK start: https://code.org/delivery
+[08:40:37] FALLBACK ok (2.2s, 3215 chars): https://code.org/delivery
+[08:40:37] FETCH start: https://code.org/payment
+[08:40:38] FETCH err (0.4s): https://code.org/payment -> HTTP Error 403: Forbidden
+[08:40:38] FALLBACK start: https://code.org/payment
+[08:40:41] FALLBACK ok (3.3s, 3213 chars): https://code.org/payment
+[08:40:41] FETCH start: https://code.org/return
+[08:40:41] FETCH err (0.4s): https://code.org/return -> HTTP Error 403: Forbidden
+[08:40:41] FALLBACK start: https://code.org/return
+[08:40:44] FALLBACK ok (2.3s, 3211 chars): https://code.org/return
+[08:40:44] FETCH start: https://code.org/promo
+[08:40:44] FETCH err (0.4s): https://code.org/promo -> HTTP Error 403: Forbidden
+[08:40:44] FALLBACK start: https://code.org/promo
+[08:40:49] FALLBACK ok (5.4s, 3209 chars): https://code.org/promo
+[08:40:49] FETCH start: https://code.org/goods
+[08:40:50] FETCH err (0.5s): https://code.org/goods -> HTTP Error 403: Forbidden
+[08:40:50] FALLBACK start: https://code.org/goods
+[08:40:53] FALLBACK ok (3.1s, 3209 chars): https://code.org/goods
+[08:40:53] FETCH start: https://code.org/faq
+[08:40:54] FETCH err (0.6s): https://code.org/faq -> HTTP Error 403: Forbidden
+[08:40:54] FALLBACK start: https://code.org/faq
+[08:40:59] FALLBACK ok (5.4s, 2331 chars): https://code.org/faq
+[08:40:59] FETCH start: https://code.org/pricing
+[08:40:59] FETCH err (0.3s): https://code.org/pricing -> HTTP Error 403: Forbidden
+[08:40:59] FALLBACK start: https://code.org/pricing
+[08:41:02] FALLBACK ok (2.3s, 3213 chars): https://code.org/pricing
+[08:41:02] FETCH start: https://code.org/help
+[08:41:02] FETCH ok (0.4s, 11325 chars): https://code.org/help
+[08:41:02] FETCH start: https://code.org/getting-started
+[08:41:03] FETCH err (0.6s): https://code.org/getting-started -> HTTP Error 403: Forbidden
+[08:41:03] FALLBACK start: https://code.org/getting-started
+[08:41:07] FALLBACK ok (3.8s, 3229 chars): https://code.org/getting-started
+[08:41:07] FETCH start: https://code.org/parent-guide
+[08:41:07] FETCH err (0.4s): https://code.org/parent-guide -> HTTP Error 403: Forbidden
+[08:41:07] FALLBACK start: https://code.org/parent-guide
+[08:41:10] FALLBACK ok (2.6s, 3223 chars): https://code.org/parent-guide
+[08:41:10] FETCH start: https://code.org/about/supporters
+[08:41:10] FETCH ok (0.3s, 11702 chars): https://code.org/about/supporters
 PROFILE active: kids-products
-[20:32:47] PASS start 'capability' on 3 page(s)
-[20:32:47] models.list key#23ea73: selected=21
-[20:32:47] models.list key#d4230f: selected=21
-[20:32:47] models.list key#1f2837: selected=21
-[20:32:51]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:32:59]   OK  #2 key#d4230f | gemini-3.5-flash-lite (4.7s, step=2)
-  PASS done 'capability': raw=3 sample_url=https://bedrocklearning.org
-[20:32:59] PASS start 'pricing' on 3 page(s)
-[20:33:02]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.6s, step=1)
-[20:33:09]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.5s, step=1)
+[08:41:10] PASS start 'capability' on 6 page(s)
+[08:41:10] models.list key#23ea73: selected=21
+[08:41:10] models.list key#d4230f: selected=21
+[08:41:10] models.list key#1f2837: selected=21
+[08:41:13]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.7s, step=1)
+  PASS done 'capability': raw=7 sample_url=https://code.org/en-US
+[08:41:13] PASS start 'pricing' on 6 page(s)
+[08:41:18]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
+  PASS done 'pricing': raw=1 sample_url=https://code.org/en-US
+[08:41:18] PASS start 'limit' on 6 page(s)
+[08:41:26]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+  PASS done 'limit': raw=3 sample_url=https://code.org/en-US
+[08:41:26] PASS start 'audience' on 6 page(s)
+[08:41:34]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.1s, step=1)
+  PASS done 'audience': raw=7 sample_url=https://code.org/en-US
+[08:41:34] PASS start 'caveat' on 6 page(s)
+[08:41:41]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.5s, step=1)
+  PASS done 'caveat': raw=5 sample_url=https://code.org/en-US
+[08:41:41] PASS start 'alternative' on 6 page(s)
+[08:41:46]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
+  PASS done 'alternative': raw=1 sample_url=https://code.org/en-US
+{
+  "candidate_id": "f3b58caae8395dd5fba6",
+  "item_id": "code-org",
+  "item_name": "Code.org",
+  "fetched_at": "2026-12-26T08:41:47Z",
+  "fetch_results": [
+    {
+      "url": "https://code.org/en-US",
+      "text_length": 9480,
+      "status": "fetched"
+    },
+    {
+      "url": "https://code.org/en-US/about",
+      "text_length": 9609,
+      "status": "fetched"
+    },
+    {
+      "url": "https://code.org/about-us",
+      "text_length": 3215,
+      "status": "fetched"
+    },
+    {
+      "url": "https://code.org/catalog",
+      "status": "duplicate_text",
+      "text_length": 3213,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/collections",
+      "status": "duplicate_text",
+      "text_length": 3221,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/categories",
+      "status": "duplicate_text",
+      "text_length": 3219,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/delivery",
+      "status": "duplicate_text",
+      "text_length": 3215,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/payment",
+      "status": "duplicate_text",
+      "text_length": 3213,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/return",
+      "status": "duplicate_text",
+      "text_length": 3211,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/promo",
+      "status": "duplicate_text",
+      "text_length": 3209,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/goods",
+      "status": "duplicate_text",
+      "text_length": 3209,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/faq",
+      "text_length": 2331,
+      "status": "fetched"
+    },
+    {
+      "url": "https://code.org/pricing",
+      "status": "duplicate_text",
+      "text_length": 3213,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/en-US/donate",
+      "text_length": 11325,
+      "status": "fetched"
+    },
+    {
+      "url": "https://code.org/getting-started",
+      "status": "duplicate_text",
+      "text_length": 3229,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 3223,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://code.org/en-US/about/supporters",
+      "text_length": 11702,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 11,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 10846,
+    "candidatesTokenCount": 195,
+    "totalTokenCount": 11041,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 10846
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 24,
+  "claims_accepted_after_exact_quote_check": 16,
+  "claims_linked_to_evidence": 16,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 22,
+  "quote_match_fuzzy": 1,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 22,
+    "normalized_exact": 0,
+    "multi_span": 0,
+    "fuzzy": 1,
+    "not_found": 0
+  },
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "quote_fuzzy_not_evidence": 1,
+    "duplicate_quote": 6
+  },
+  "evidence_count": 20,
+  "missing_sections": [
+    "limit",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/code-org/gemini-runs/20261226-084110-292500"
+}
+[08:41:47] FETCH start: https://kids.nationalgeographic.com
+[08:41:47] FETCH ok (0.5s, 2716 chars): https://kids.nationalgeographic.com
+[08:41:47] FETCH start: https://kids.nationalgeographic.com/about
+[08:41:48] FETCH err (0.7s): https://kids.nationalgeographic.com/about -> HTTP Error 403: Forbidden
+[08:41:48] FALLBACK start: https://kids.nationalgeographic.com/about
+[08:41:51] FALLBACK ok (2.7s, 4096 chars): https://kids.nationalgeographic.com/about
+[08:41:51] FETCH start: https://kids.nationalgeographic.com/about-us
+[08:41:51] FETCH err (0.3s): https://kids.nationalgeographic.com/about-us -> HTTP Error 403: Forbidden
+[08:41:51] FALLBACK start: https://kids.nationalgeographic.com/about-us
+[08:41:54] FALLBACK ok (3.3s, 4099 chars): https://kids.nationalgeographic.com/about-us
+[08:41:54] FETCH start: https://kids.nationalgeographic.com/catalog
+[08:41:55] FETCH err (0.5s): https://kids.nationalgeographic.com/catalog -> HTTP Error 403: Forbidden
+[08:41:55] FALLBACK start: https://kids.nationalgeographic.com/catalog
+[08:41:58] FALLBACK ok (3.2s, 4098 chars): https://kids.nationalgeographic.com/catalog
+[08:41:58] FETCH start: https://kids.nationalgeographic.com/collections
+[08:41:59] FETCH err (0.6s): https://kids.nationalgeographic.com/collections -> HTTP Error 403: Forbidden
+[08:41:59] FALLBACK start: https://kids.nationalgeographic.com/collections
+[08:42:02] FALLBACK ok (2.9s, 4102 chars): https://kids.nationalgeographic.com/collections
+[08:42:02] FETCH start: https://kids.nationalgeographic.com/categories
+[08:42:03] FETCH err (1.2s): https://kids.nationalgeographic.com/categories -> HTTP Error 403: Forbidden
+[08:42:03] FALLBACK start: https://kids.nationalgeographic.com/categories
+[08:42:06] FALLBACK ok (2.6s, 4101 chars): https://kids.nationalgeographic.com/categories
+[08:42:06] FETCH start: https://kids.nationalgeographic.com/delivery
+[08:42:06] FETCH err (0.5s): https://kids.nationalgeographic.com/delivery -> HTTP Error 403: Forbidden
+[08:42:06] FALLBACK start: https://kids.nationalgeographic.com/delivery
+[08:42:13] FALLBACK ok (7.3s, 4023 chars): https://kids.nationalgeographic.com/delivery
+[08:42:13] FETCH start: https://kids.nationalgeographic.com/payment
+[08:42:14] FETCH err (0.7s): https://kids.nationalgeographic.com/payment -> HTTP Error 403: Forbidden
+[08:42:14] FALLBACK start: https://kids.nationalgeographic.com/payment
+[08:42:18] FALLBACK ok (3.5s, 4022 chars): https://kids.nationalgeographic.com/payment
+[08:42:18] FETCH start: https://kids.nationalgeographic.com/return
+[08:42:18] FETCH err (0.4s): https://kids.nationalgeographic.com/return -> HTTP Error 403: Forbidden
+[08:42:18] FALLBACK start: https://kids.nationalgeographic.com/return
+[08:42:21] FALLBACK ok (2.8s, 4097 chars): https://kids.nationalgeographic.com/return
+[08:42:21] FETCH start: https://kids.nationalgeographic.com/promo
+[08:42:21] FETCH err (0.4s): https://kids.nationalgeographic.com/promo -> HTTP Error 403: Forbidden
+[08:42:21] FALLBACK start: https://kids.nationalgeographic.com/promo
+[08:42:26] FALLBACK ok (5.1s, 4096 chars): https://kids.nationalgeographic.com/promo
+[08:42:26] FETCH start: https://kids.nationalgeographic.com/goods
+[08:42:27] FETCH err (0.7s): https://kids.nationalgeographic.com/goods -> HTTP Error 403: Forbidden
+[08:42:27] FALLBACK start: https://kids.nationalgeographic.com/goods
+[08:42:32] FALLBACK ok (5.0s, 4096 chars): https://kids.nationalgeographic.com/goods
+[08:42:32] FETCH start: https://kids.nationalgeographic.com/faq
+[08:42:32] FETCH err (0.5s): https://kids.nationalgeographic.com/faq -> HTTP Error 403: Forbidden
+[08:42:32] FALLBACK start: https://kids.nationalgeographic.com/faq
+[08:42:36] FALLBACK ok (3.8s, 4094 chars): https://kids.nationalgeographic.com/faq
+[08:42:36] FETCH start: https://kids.nationalgeographic.com/pricing
+[08:42:37] FETCH err (0.3s): https://kids.nationalgeographic.com/pricing -> HTTP Error 403: Forbidden
+[08:42:37] FALLBACK start: https://kids.nationalgeographic.com/pricing
+[08:42:40] FALLBACK ok (3.3s, 4098 chars): https://kids.nationalgeographic.com/pricing
+[08:42:40] FETCH start: https://kids.nationalgeographic.com/help
+[08:42:41] FETCH err (0.7s): https://kids.nationalgeographic.com/help -> HTTP Error 403: Forbidden
+[08:42:41] FALLBACK start: https://kids.nationalgeographic.com/help
+[08:42:43] FALLBACK ok (2.4s, 4095 chars): https://kids.nationalgeographic.com/help
+[08:42:43] FETCH start: https://kids.nationalgeographic.com/getting-started
+[08:42:44] FETCH err (0.5s): https://kids.nationalgeographic.com/getting-started -> HTTP Error 403: Forbidden
+[08:42:44] FALLBACK start: https://kids.nationalgeographic.com/getting-started
+[08:42:46] FALLBACK ok (2.9s, 4030 chars): https://kids.nationalgeographic.com/getting-started
+[08:42:46] FETCH start: https://kids.nationalgeographic.com/parent-guide
+[08:42:47] FETCH err (0.7s): https://kids.nationalgeographic.com/parent-guide -> HTTP Error 403: Forbidden
+[08:42:47] FALLBACK start: https://kids.nationalgeographic.com/parent-guide
+[08:42:50] FALLBACK ok (2.9s, 4027 chars): https://kids.nationalgeographic.com/parent-guide
+[08:42:50] FETCH start: https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report
+[08:42:51] FETCH ok (0.5s, 3841 chars): https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report
+[08:42:51] FETCH start: https://kids.nationalgeographic.com/homework-help
+[08:42:52] FETCH ok (1.0s, 2321 chars): https://kids.nationalgeographic.com/homework-help
+PROFILE active: kids-products
+[08:42:52] PASS start 'capability' on 5 page(s)
+[08:42:52] models.list key#23ea73: selected=21
+[08:42:52] models.list key#d4230f: selected=21
+[08:42:52] models.list key#1f2837: selected=21
+[08:42:53]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
+  PASS done 'capability': raw=1 sample_url=https://kids.nationalgeographic.com
+[08:42:53] PASS start 'pricing' on 5 page(s)
+[08:42:59]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
+[08:43:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
   PASS done 'pricing': raw=0 sample_url=None
-[20:33:09] PASS start 'limit' on 3 page(s)
-[20:33:16]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.1s, step=1)
-  PASS done 'limit': raw=1 sample_url=https://bedrocklearning.org
-[20:33:16] PASS start 'audience' on 3 page(s)
-[20:33:27]   OK  #1 key#d4230f | gemini-3.5-flash-lite (4.5s, step=1)
-PROCESSING_FAILED: JSONDecodeError('Invalid \\uXXXX escape: line 1 column 248 (char 247)')
-[20:33:27] FETCH start: https://www.khanacademy.org/kids
-[20:33:27] FETCH err (0.1s): https://www.khanacademy.org/kids -> HTTP Error 403: Forbidden
-[20:33:27] FALLBACK start: https://www.khanacademy.org/kids
-[20:33:28] FALLBACK ok (0.7s, 12000 chars): https://www.khanacademy.org/kids
-[20:33:28] FETCH start: https://www.khanacademy.org/about
-[20:33:28] FETCH err (0.1s): https://www.khanacademy.org/about -> HTTP Error 403: Forbidden
-[20:33:28] FALLBACK start: https://www.khanacademy.org/about
-[20:33:28] FALLBACK ok (0.4s, 5662 chars): https://www.khanacademy.org/about
-[20:33:28] FETCH start: https://www.khanacademy.org/about-us
-[20:33:28] FETCH err (0.0s): https://www.khanacademy.org/about-us -> HTTP Error 403: Forbidden
-[20:33:28] FALLBACK start: https://www.khanacademy.org/about-us
-[20:33:28] FALLBACK ok (0.4s, 7268 chars): https://www.khanacademy.org/about-us
-[20:33:28] FETCH start: https://www.khanacademy.org/catalog
-[20:33:29] FETCH err (0.2s): https://www.khanacademy.org/catalog -> HTTP Error 403: Forbidden
-[20:33:29] FALLBACK start: https://www.khanacademy.org/catalog
-[20:33:29] FALLBACK ok (0.4s, 8375 chars): https://www.khanacademy.org/catalog
-[20:33:29] FETCH start: https://www.khanacademy.org/promo
-[20:33:29] FETCH err (0.1s): https://www.khanacademy.org/promo -> HTTP Error 403: Forbidden
-[20:33:29] FALLBACK start: https://www.khanacademy.org/promo
-[20:33:30] FALLBACK ok (0.5s, 8363 chars): https://www.khanacademy.org/promo
-[20:33:30] FETCH start: https://www.khanacademy.org/tutorials
-[20:33:30] FETCH err (0.0s): https://www.khanacademy.org/tutorials -> HTTP Error 403: Forbidden
-[20:33:30] FALLBACK start: https://www.khanacademy.org/tutorials
-[20:33:35] FALLBACK ok (5.4s, 8341 chars): https://www.khanacademy.org/tutorials
-[20:33:35] models.list key#23ea73: selected=21
-[20:33:35] models.list key#d4230f: selected=21
-[20:33:35] models.list key#1f2837: selected=21
-[20:33:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.4s, step=1)
-USE_CASES_OK khan-academy-kids: status=partial supported=0 partial=2 alts=1
-[20:33:39] FETCH start: https://www.getepic.com/about
-[20:33:39] FETCH ok (0.5s, 3539 chars): https://www.getepic.com/about
-[20:33:39] FETCH start: https://www.getepic.com/about-us
-[20:33:40] FETCH err (0.6s): https://www.getepic.com/about-us -> HTTP Error 403: Forbidden
-[20:33:40] FALLBACK start: https://www.getepic.com/about-us
-[20:33:40] FALLBACK ok (0.4s, 4236 chars): https://www.getepic.com/about-us
-[20:33:40] FETCH start: https://www.getepic.com/catalog
-[20:33:40] FETCH err (0.2s): https://www.getepic.com/catalog -> HTTP Error 403: Forbidden
-[20:33:40] FALLBACK start: https://www.getepic.com/catalog
-[20:33:41] FALLBACK ok (0.3s, 4184 chars): https://www.getepic.com/catalog
-[20:33:41] FETCH start: https://www.getepic.com/promo
-[20:33:41] FETCH err (0.3s): https://www.getepic.com/promo -> HTTP Error 403: Forbidden
-[20:33:41] FALLBACK start: https://www.getepic.com/promo
-[20:33:41] FALLBACK ok (0.3s, 4361 chars): https://www.getepic.com/promo
-[20:33:41] FETCH start: https://www.getepic.com/help
-[20:33:41] FETCH err (0.2s): https://www.getepic.com/help -> HTTP Error 403: Forbidden
-[20:33:41] FALLBACK start: https://www.getepic.com/help
-[20:33:42] FALLBACK ok (0.4s, 4177 chars): https://www.getepic.com/help
-[20:33:42] FETCH start: https://www.getepic.com/tutorials
-[20:33:42] FETCH err (0.3s): https://www.getepic.com/tutorials -> HTTP Error 403: Forbidden
-[20:33:42] FALLBACK start: https://www.getepic.com/tutorials
-[20:34:00] FALLBACK ok (17.5s, 4188 chars): https://www.getepic.com/tutorials
-[20:34:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.3s, step=1)
-USE_CASES_OK epic: status=insufficient supported=0 partial=0 alts=0
-[20:34:06] FETCH start: https://www.outschool.com/
-[20:34:06] FETCH err (0.4s): https://www.outschool.com/ -> HTTP Error 403: Forbidden
-[20:34:06] FALLBACK start: https://www.outschool.com/
-[20:34:07] FALLBACK ok (0.4s, 10797 chars): https://www.outschool.com/
-[20:34:07] FETCH start: https://www.outschool.com/about
-[20:34:07] FETCH err (0.3s): https://www.outschool.com/about -> HTTP Error 403: Forbidden
-[20:34:07] FALLBACK start: https://www.outschool.com/about
-[20:34:07] FALLBACK ok (0.3s, 8912 chars): https://www.outschool.com/about
-[20:34:07] FETCH start: https://www.outschool.com/about-us
-[20:34:08] FETCH err (0.3s): https://www.outschool.com/about-us -> HTTP Error 403: Forbidden
-[20:34:08] FALLBACK start: https://www.outschool.com/about-us
-[20:34:08] FALLBACK ok (0.4s, 9850 chars): https://www.outschool.com/about-us
-[20:34:08] FETCH start: https://www.outschool.com/categories
-[20:34:08] FETCH err (0.3s): https://www.outschool.com/categories -> HTTP Error 403: Forbidden
-[20:34:08] FALLBACK start: https://www.outschool.com/categories
-[20:34:09] FALLBACK ok (0.4s, 12000 chars): https://www.outschool.com/categories
-[20:34:09] FETCH start: https://www.outschool.com/promo
-[20:34:09] FETCH err (0.3s): https://www.outschool.com/promo -> HTTP Error 403: Forbidden
-[20:34:09] FALLBACK start: https://www.outschool.com/promo
-[20:34:09] FALLBACK ok (0.3s, 9835 chars): https://www.outschool.com/promo
-[20:34:09] FETCH start: https://www.outschool.com/tutorials
-[20:34:10] FETCH err (0.3s): https://www.outschool.com/tutorials -> HTTP Error 403: Forbidden
-[20:34:10] FALLBACK start: https://www.outschool.com/tutorials
-[20:34:14] FALLBACK ok (4.3s, 9854 chars): https://www.outschool.com/tutorials
-[20:34:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.5s, step=1)
-USE_CASES_OK outschool: status=partial supported=0 partial=2 alts=1
-[20:34:20] FETCH start: https://www.thecatalyst.com/
-[20:34:20] FETCH ok (0.4s, 6818 chars): https://www.thecatalyst.com/
-[20:34:20] FETCH start: http://www.thecatalyst.com/blog/is-payment-not-privacy-the-answer
-[20:34:20] FETCH ok (0.6s, 6593 chars): http://www.thecatalyst.com/blog/is-payment-not-privacy-the-answer
-[20:34:20] FETCH start: https://www.thecatalyst.com/faqs.htm
-[20:34:21] FETCH ok (0.4s, 11878 chars): https://www.thecatalyst.com/faqs.htm
-[20:34:21] FETCH start: https://www.thecatalyst.com/tutorials
-[20:34:21] FETCH err (0.3s): https://www.thecatalyst.com/tutorials -> HTTP Error 403: Forbidden
-[20:34:21] FALLBACK start: https://www.thecatalyst.com/tutorials
-[20:34:22] FETCH start: https://www.thecatalyst.com/guides
-[20:34:23] FETCH err (0.3s): https://www.thecatalyst.com/guides -> HTTP Error 403: Forbidden
-[20:34:23] FALLBACK start: https://www.thecatalyst.com/guides
-[20:34:25] FETCH start: https://www.thecatalyst.com/use-cases
-[20:34:25] FETCH err (0.3s): https://www.thecatalyst.com/use-cases -> HTTP Error 403: Forbidden
-[20:34:25] FALLBACK start: https://www.thecatalyst.com/use-cases
-[20:34:31]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.0s, step=1)
-USE_CASES_OK catalyst: status=partial supported=0 partial=1 alts=1
-[20:34:31] FETCH start: https://www.kiwico.com/
-[20:34:32] FETCH ok (0.8s, 1862 chars): https://www.kiwico.com/
-[20:34:32] FETCH start: https://www.kiwico.com/about
-[20:34:33] FETCH err (0.9s): https://www.kiwico.com/about -> HTTP Error 403: Forbidden
-[20:34:33] FALLBACK start: https://www.kiwico.com/about
-[20:34:49] FALLBACK ok (16.1s, 7768 chars): https://www.kiwico.com/about
-[20:34:49] FETCH start: https://www.kiwico.com/about-us
-[20:34:50] FETCH ok (0.8s, 5965 chars): https://www.kiwico.com/about-us
-[20:34:50] FETCH start: https://www.kiwico.com/catalog
-[20:34:50] FETCH err (0.8s): https://www.kiwico.com/catalog -> HTTP Error 403: Forbidden
-[20:34:50] FALLBACK start: https://www.kiwico.com/catalog
-[20:34:51] FALLBACK ok (0.5s, 12000 chars): https://www.kiwico.com/catalog
-[20:34:51] FETCH start: https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP
-[20:34:53] FETCH err (2.1s): https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP -> HTTP Error 403: Forbidden
-[20:34:53] FALLBACK start: https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP
-[20:34:53] FALLBACK ok (0.4s, 1421 chars): https://support.kiwico.com/en_us/what-is-your-return-policy-By3k3vxfP
-[20:34:53] FETCH start: https://www.kiwico.com/tutorials
-[20:34:54] FETCH err (0.2s): https://www.kiwico.com/tutorials -> HTTP Error 403: Forbidden
-[20:34:54] FALLBACK start: https://www.kiwico.com/tutorials
-[20:35:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.5s, step=1)
-USE_CASES_OK kiwico: status=partial supported=0 partial=2 alts=0
-(node:538582) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+[08:43:06] PASS start 'limit' on 5 page(s)
+[08:43:15]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.4s, step=1)
+  PASS done 'limit': raw=4 sample_url=https://kids.nationalgeographic.com
+[08:43:15] PASS start 'audience' on 5 page(s)
+[08:43:21]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.9s, step=1)
+  PASS done 'audience': raw=1 sample_url=https://kids.nationalgeographic.com
+[08:43:21] PASS start 'caveat' on 5 page(s)
+[08:43:28]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+  PASS done 'caveat': raw=2 sample_url=https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report
+[08:43:28] PASS start 'alternative' on 5 page(s)
+[08:43:34]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.6s, step=1)
+[08:43:41]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.5s, step=1)
+  PASS done 'alternative': raw=0 sample_url=None
+{
+  "candidate_id": "cb230d44df433a480a46",
+  "item_id": "national-geographic-kids",
+  "item_name": "National Geographic Kids",
+  "fetched_at": "2026-12-26T08:43:42Z",
+  "fetch_results": [
+    {
+      "url": "https://kids.nationalgeographic.com",
+      "text_length": 2716,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/about",
+      "text_length": 4096,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/about-us",
+      "status": "duplicate_text",
+      "text_length": 4099,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 4098,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/collections",
+      "status": "duplicate_text",
+      "text_length": 4102,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/categories",
+      "status": "duplicate_text",
+      "text_length": 4101,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/delivery",
+      "text_length": 4023,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/payment",
+      "status": "duplicate_text",
+      "text_length": 4022,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/return",
+      "status": "duplicate_text",
+      "text_length": 4097,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/promo",
+      "status": "duplicate_text",
+      "text_length": 4096,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/goods",
+      "status": "duplicate_text",
+      "text_length": 4096,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/faq",
+      "status": "duplicate_text",
+      "text_length": 4094,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 4098,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/help",
+      "status": "duplicate_text",
+      "text_length": 4095,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 4030,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 4027,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report",
+      "text_length": 3841,
+      "status": "fetched"
+    },
+    {
+      "url": "https://kids.nationalgeographic.com/homework-help",
+      "text_length": 2321,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 13,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 4775,
+    "candidatesTokenCount": 5,
+    "totalTokenCount": 4780,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4775
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 8,
+  "claims_accepted_after_exact_quote_check": 8,
+  "claims_linked_to_evidence": 8,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 8,
+  "quote_match_fuzzy": 0,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 8,
+    "normalized_exact": 0,
+    "multi_span": 0,
+    "fuzzy": 0,
+    "not_found": 0
+  },
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "quote_fuzzy_not_evidence": 0,
+    "duplicate_quote": 0
+  },
+  "evidence_count": 11,
+  "missing_sections": [
+    "pricing",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/national-geographic-kids/gemini-runs/20261226-084252-035674"
+}
+[08:43:42] FETCH start: https://www.khanacademy.org/kids
+[08:43:42] FETCH err (0.1s): https://www.khanacademy.org/kids -> HTTP Error 403: Forbidden
+[08:43:42] FALLBACK start: https://www.khanacademy.org/kids
+[08:43:42] FALLBACK ok (0.4s, 12000 chars): https://www.khanacademy.org/kids
+[08:43:42] FETCH start: https://www.khanacademy.org/about
+[08:43:42] FETCH err (0.0s): https://www.khanacademy.org/about -> HTTP Error 403: Forbidden
+[08:43:42] FALLBACK start: https://www.khanacademy.org/about
+[08:43:43] FALLBACK ok (0.4s, 5662 chars): https://www.khanacademy.org/about
+[08:43:43] FETCH start: https://www.khanacademy.org/about-us
+[08:43:43] FETCH err (0.0s): https://www.khanacademy.org/about-us -> HTTP Error 403: Forbidden
+[08:43:43] FALLBACK start: https://www.khanacademy.org/about-us
+[08:43:43] FALLBACK ok (0.4s, 7268 chars): https://www.khanacademy.org/about-us
+[08:43:43] FETCH start: https://www.khanacademy.org/catalog
+[08:43:43] FETCH err (0.0s): https://www.khanacademy.org/catalog -> HTTP Error 403: Forbidden
+[08:43:43] FALLBACK start: https://www.khanacademy.org/catalog
+[08:43:43] FALLBACK ok (0.4s, 8375 chars): https://www.khanacademy.org/catalog
+[08:43:43] FETCH start: https://www.khanacademy.org/collections
+[08:43:43] FETCH err (0.0s): https://www.khanacademy.org/collections -> HTTP Error 403: Forbidden
+[08:43:43] FALLBACK start: https://www.khanacademy.org/collections
+[08:43:44] FALLBACK ok (0.4s, 8399 chars): https://www.khanacademy.org/collections
+[08:43:44] FETCH start: https://www.khanacademy.org/categories
+[08:43:44] FETCH err (0.0s): https://www.khanacademy.org/categories -> HTTP Error 403: Forbidden
+[08:43:44] FALLBACK start: https://www.khanacademy.org/categories
+[08:43:44] FALLBACK ok (0.4s, 8393 chars): https://www.khanacademy.org/categories
+[08:43:44] models.list key#23ea73: selected=21
+[08:43:44] models.list key#d4230f: selected=21
+[08:43:44] models.list key#1f2837: selected=21
+[08:43:47]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
+USE_CASES_OK khan-academy-kids: status=partial supported=0 partial=1 alts=1
+[08:43:47] FETCH start: https://sagomini.com/
+[08:43:47] FETCH ok (0.1s, 2536 chars): https://sagomini.com/
+[08:43:47] FETCH start: https://sagomini.com/our-story
+[08:43:47] FETCH ok (0.4s, 4818 chars): https://sagomini.com/our-story
+[08:43:47] FETCH start: https://sagomini.com/about-us
+[08:43:47] FETCH err (0.4s): https://sagomini.com/about-us -> HTTP Error 403: Forbidden
+[08:43:47] FALLBACK start: https://sagomini.com/about-us
+[08:43:48] FALLBACK ok (0.4s, 1351 chars): https://sagomini.com/about-us
+[08:43:48] FETCH start: https://sagomini.com/payment
+[08:43:48] FETCH err (0.4s): https://sagomini.com/payment -> HTTP Error 403: Forbidden
+[08:43:48] FALLBACK start: https://sagomini.com/payment
+[08:43:49] FALLBACK ok (0.4s, 1349 chars): https://sagomini.com/payment
+[08:43:49] FETCH start: https://sagomini.com/return
+[08:43:49] FETCH err (0.2s): https://sagomini.com/return -> HTTP Error 403: Forbidden
+[08:43:49] FALLBACK start: https://sagomini.com/return
+[08:43:49] FALLBACK ok (0.4s, 1347 chars): https://sagomini.com/return
+[08:43:49] FETCH start: https://sagomini.com/getting-started
+[08:43:50] FETCH err (0.4s): https://sagomini.com/getting-started -> HTTP Error 403: Forbidden
+[08:43:50] FALLBACK start: https://sagomini.com/getting-started
+[08:43:50] FALLBACK ok (0.3s, 1365 chars): https://sagomini.com/getting-started
+[08:43:54]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.4s, step=1)
+USE_CASES_OK sago-mini-world: status=insufficient supported=0 partial=0 alts=0
+[08:43:54] FETCH start: https://www.starfall.com/h
+[08:43:55] FETCH ok (1.2s, 3360 chars): https://www.starfall.com/h
+[08:43:55] FETCH start: https://www.starfall.com/tutorials
+[08:43:55] FETCH err (0.5s): https://www.starfall.com/tutorials -> HTTP Error 403: Forbidden
+[08:43:55] FALLBACK start: https://www.starfall.com/tutorials
+[08:43:57] FETCH start: https://www.starfall.com/guides
+[08:43:58] FETCH err (0.5s): https://www.starfall.com/guides -> HTTP Error 403: Forbidden
+[08:43:58] FALLBACK start: https://www.starfall.com/guides
+[08:44:00] FETCH start: https://www.starfall.com/use-cases
+[08:44:00] FETCH err (0.5s): https://www.starfall.com/use-cases -> HTTP Error 403: Forbidden
+[08:44:00] FALLBACK start: https://www.starfall.com/use-cases
+[08:44:02] FETCH start: https://www.starfall.com/examples
+[08:44:02] FETCH err (0.5s): https://www.starfall.com/examples -> HTTP Error 403: Forbidden
+[08:44:02] FALLBACK start: https://www.starfall.com/examples
+[08:44:04] FETCH start: https://www.starfall.com/docs
+[08:44:04] FETCH err (0.5s): https://www.starfall.com/docs -> HTTP Error 403: Forbidden
+[08:44:04] FALLBACK start: https://www.starfall.com/docs
+[08:44:08]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+USE_CASES_OK starfall: status=partial supported=0 partial=1 alts=1
+[08:44:08] FETCH start: https://pbskids.org/video
+[08:44:08] FETCH err (0.1s): https://pbskids.org/video -> HTTP Error 403: Forbidden
+[08:44:08] FALLBACK start: https://pbskids.org/video
+[08:44:09] FALLBACK ok (1.0s, 12000 chars): https://pbskids.org/video
+[08:44:09] FETCH start: https://help.pbs.org/support/solutions/12000004780
+[08:44:09] FETCH ok (0.3s, 2672 chars): https://help.pbs.org/support/solutions/12000004780
+[08:44:09] FETCH start: https://pbskids.org/tutorials
+[08:44:09] FETCH err (0.4s): https://pbskids.org/tutorials -> HTTP Error 403: Forbidden
+[08:44:09] FALLBACK start: https://pbskids.org/tutorials
+[08:44:11] FETCH start: https://pbskids.org/guides
+[08:44:12] FETCH err (0.4s): https://pbskids.org/guides -> HTTP Error 403: Forbidden
+[08:44:12] FALLBACK start: https://pbskids.org/guides
+[08:44:14] FETCH start: https://pbskids.org/use-cases
+[08:44:14] FETCH err (0.4s): https://pbskids.org/use-cases -> HTTP Error 403: Forbidden
+[08:44:14] FALLBACK start: https://pbskids.org/use-cases
+[08:44:16] FETCH start: https://pbskids.org/examples
+[08:44:16] FETCH err (0.5s): https://pbskids.org/examples -> HTTP Error 403: Forbidden
+[08:44:16] FALLBACK start: https://pbskids.org/examples
+[08:44:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.7s, step=1)
+USE_CASES_OK pbs-kids-video: status=partial supported=0 partial=1 alts=0
+[08:44:20] FETCH start: https://code.org/en-US
+[08:44:20] FETCH ok (0.1s, 9480 chars): https://code.org/en-US
+[08:44:20] FETCH start: https://code.org/en-US/about
+[08:44:20] FETCH ok (0.0s, 9609 chars): https://code.org/en-US/about
+[08:44:20] FETCH start: https://code.org/about-us
+[08:44:20] FETCH err (0.0s): https://code.org/about-us -> HTTP Error 403: Forbidden
+[08:44:20] FALLBACK start: https://code.org/about-us
+[08:44:20] FALLBACK ok (0.3s, 3215 chars): https://code.org/about-us
+[08:44:20] FETCH start: https://code.org/faq
+[08:44:21] FETCH err (0.5s): https://code.org/faq -> HTTP Error 403: Forbidden
+[08:44:21] FALLBACK start: https://code.org/faq
+[08:44:21] FALLBACK ok (0.3s, 2331 chars): https://code.org/faq
+[08:44:21] FETCH start: https://code.org/en-US/donate
+[08:44:21] FETCH ok (0.0s, 11325 chars): https://code.org/en-US/donate
+[08:44:21] FETCH start: https://code.org/en-US/about/supporters
+[08:44:21] FETCH ok (0.0s, 11702 chars): https://code.org/en-US/about/supporters
+[08:44:27]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+USE_CASES_OK code-org: status=supported supported=1 partial=1 alts=0
+[08:44:27] FETCH start: https://kids.nationalgeographic.com/
+[08:44:27] FETCH ok (0.1s, 2716 chars): https://kids.nationalgeographic.com/
+[08:44:27] FETCH start: https://kids.nationalgeographic.com/about
+[08:44:27] FETCH err (0.3s): https://kids.nationalgeographic.com/about -> HTTP Error 403: Forbidden
+[08:44:27] FALLBACK start: https://kids.nationalgeographic.com/about
+[08:44:31] FALLBACK ok (4.1s, 4020 chars): https://kids.nationalgeographic.com/about
+[08:44:31] FETCH start: https://kids.nationalgeographic.com/delivery
+[08:44:32] FETCH err (0.5s): https://kids.nationalgeographic.com/delivery -> HTTP Error 403: Forbidden
+[08:44:32] FALLBACK start: https://kids.nationalgeographic.com/delivery
+[08:44:35] FALLBACK ok (3.5s, 4099 chars): https://kids.nationalgeographic.com/delivery
+[08:44:35] FETCH start: https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report
+[08:44:35] FETCH ok (0.0s, 3841 chars): https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report
+[08:44:35] FETCH start: https://kids.nationalgeographic.com/homework-help
+[08:44:35] FETCH ok (0.0s, 2321 chars): https://kids.nationalgeographic.com/homework-help
+[08:44:35] FETCH start: https://kids.nationalgeographic.com/tutorials
+[08:44:36] FETCH err (0.6s): https://kids.nationalgeographic.com/tutorials -> HTTP Error 403: Forbidden
+[08:44:36] FALLBACK start: https://kids.nationalgeographic.com/tutorials
+[08:44:48] FALLBACK ok (11.8s, 4100 chars): https://kids.nationalgeographic.com/tutorials
+[08:44:50]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.0s, step=1)
+USE_CASES_OK national-geographic-kids: status=partial supported=0 partial=1 alts=0
+(node:565703) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-[20:35:21] models.list key#23ea73: selected=21
-[20:35:21] models.list key#d4230f: selected=21
-[20:35:21] models.list key#1f2837: selected=21
-[20:35:29]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (8.5s, step=1)
-catalyst (20261225-202641-871562): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[20:35:34]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (4.4s, step=1)
-catalyst (20261225-202641-871562): chunk 2 (3 claims, 3 assessed) -> semantic-assessments.json
-catalyst (20261225-202641-871562): model=gemini-3.5-flash-lite counts={'entailed': 11, 'inconclusive': 1} assessed=12 -> semantic-assessments.json
-[20:35:34] models.list key#23ea73: selected=21
-[20:35:34] models.list key#d4230f: selected=21
-[20:35:34] models.list key#1f2837: selected=21
-[20:35:36]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.8s, step=1)
-epic (20261225-202150-198289): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[20:35:42]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
-epic (20261225-202150-198289): chunk 2 (4 claims, 4 assessed) -> semantic-assessments.json
-epic (20261225-202150-198289): model=gemini-3.5-flash-lite counts={'entailed': 13} assessed=13 -> semantic-assessments.json
-[20:35:42] models.list key#23ea73: selected=21
-[20:35:42] models.list key#d4230f: selected=21
-[20:35:42] models.list key#1f2837: selected=21
-[20:35:48]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.9s, step=1)
-khan-academy-kids (20261225-201757-698486): chunk 1 (9 claims, 0 assessed) -> semantic-assessments.json
-[20:35:51]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
-khan-academy-kids (20261225-201757-698486): chunk 2 (9 claims, 0 assessed) -> semantic-assessments.json
-[20:35:59]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.9s, step=1)
-khan-academy-kids (20261225-201757-698486): chunk 3 (3 claims, 3 assessed) -> semantic-assessments.json
-khan-academy-kids (20261225-201757-698486): model=gemini-3.5-flash-lite counts={'entailed': 1, 'inconclusive': 2} assessed=3 -> semantic-assessments.json
-[20:35:59] models.list key#23ea73: selected=21
-[20:35:59] models.list key#d4230f: selected=21
-[20:35:59] models.list key#1f2837: selected=21
-[20:36:06]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.8s, step=1)
-kiwico (20261225-203133-205456): chunk 1 (7 claims, 0 assessed) -> semantic-assessments.json
-kiwico (20261225-203133-205456): model=gemini-3.5-flash-lite counts={} assessed=0 -> semantic-assessments.json
-SEMANTIC_RETRY: kiwico attempt=1/3
-[20:36:09] models.list key#23ea73: selected=21
-[20:36:09] models.list key#d4230f: selected=21
-[20:36:09] models.list key#1f2837: selected=21
-[20:36:16]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (6.5s, step=1)
-kiwico (20261225-203133-205456): chunk 1 (7 claims, 7 assessed) -> semantic-assessments.json
-kiwico (20261225-203133-205456): model=gemini-3.5-flash-lite counts={'entailed': 6, 'inconclusive': 1} assessed=7 -> semantic-assessments.json
-[20:36:16] models.list key#23ea73: selected=21
-[20:36:16] models.list key#d4230f: selected=21
-[20:36:16] models.list key#1f2837: selected=21
-[20:36:20]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.6s, step=1)
-outschool (20261225-202533-298899): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
-[20:36:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (11.4s, step=1)
-outschool (20261225-202533-298899): chunk 2 (9 claims, 0 assessed) -> semantic-assessments.json
-[20:36:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.7s, step=1)
-outschool (20261225-202533-298899): chunk 3 (1 claims, 1 assessed) -> semantic-assessments.json
-outschool (20261225-202533-298899): model=gemini-3.5-flash-lite counts={'entailed': 10} assessed=10 -> semantic-assessments.json
+[08:44:50] models.list key#23ea73: selected=21
+[08:44:50] models.list key#d4230f: selected=21
+[08:44:50] models.list key#1f2837: selected=21
+[08:44:52]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
+code-org (20261226-084110-292500): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[08:44:58]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
+code-org (20261226-084110-292500): chunk 2 (7 claims, 7 assessed) -> semantic-assessments.json
+code-org (20261226-084110-292500): model=gemini-3.5-flash-lite counts={'entailed': 15, 'inconclusive': 1} assessed=16 diagnostics={} -> semantic-assessments.json
+[08:44:58] models.list key#23ea73: selected=21
+[08:44:58] models.list key#d4230f: selected=21
+[08:44:59] models.list key#1f2837: selected=21
+[08:45:00]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.3s, step=1)
+khan-academy-kids (20261226-083316-948691): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[08:45:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.4s, step=1)
+khan-academy-kids (20261226-083316-948691): chunk 2 (9 claims, 9 assessed) -> semantic-assessments.json
+[08:45:13]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.8s, step=1)
+khan-academy-kids (20261226-083316-948691): chunk 3 (4 claims, 4 assessed) -> semantic-assessments.json
+khan-academy-kids (20261226-083316-948691): model=gemini-3.5-flash-lite counts={'entailed': 22} assessed=22 diagnostics={} -> semantic-assessments.json
+[08:45:14] models.list key#23ea73: selected=21
+[08:45:14] models.list key#d4230f: selected=21
+[08:45:14] models.list key#1f2837: selected=21
+[08:45:15]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.7s, step=1)
+national-geographic-kids (20261226-084252-035674): chunk 1 (8 claims, 8 assessed) -> semantic-assessments.json
+national-geographic-kids (20261226-084252-035674): model=gemini-3.5-flash-lite counts={'inconclusive': 3, 'entailed': 5} assessed=8 diagnostics={} -> semantic-assessments.json
+[08:45:16] models.list key#23ea73: selected=21
+[08:45:16] models.list key#d4230f: selected=21
+[08:45:16] models.list key#1f2837: selected=21
+[08:45:17]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.2s, step=1)
+pbs-kids-video (20261226-083903-313038): chunk 1 (7 claims, 7 assessed) -> semantic-assessments.json
+pbs-kids-video (20261226-083903-313038): model=gemini-3.5-flash-lite counts={'entailed': 7} assessed=7 diagnostics={} -> semantic-assessments.json
+[08:45:17] models.list key#23ea73: selected=21
+[08:45:17] models.list key#d4230f: selected=21
+[08:45:17] models.list key#1f2837: selected=21
+[08:45:19]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.0s, step=1)
+sago-mini-world (20261226-083512-653451): chunk 1 (7 claims, 7 assessed) -> semantic-assessments.json
+sago-mini-world (20261226-083512-653451): model=gemini-3.5-flash-lite counts={'entailed': 6, 'inconclusive': 1} assessed=7 diagnostics={} -> semantic-assessments.json
+[08:45:19] models.list key#23ea73: selected=21
+[08:45:19] models.list key#d4230f: selected=21
+[08:45:19] models.list key#1f2837: selected=21
+[08:45:21]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+starfall (20261226-083731-963680): chunk 1 (9 claims, 9 assessed) -> semantic-assessments.json
+[08:45:27]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (0.7s, step=1)
+starfall (20261226-083731-963680): chunk 2 (2 claims, 2 assessed) -> semantic-assessments.json
+starfall (20261226-083731-963680): model=gemini-3.5-flash-lite counts={'entailed': 11} assessed=11 diagnostics={} -> semantic-assessments.json
 AUTO_APPROVED | Audible Kids | supported=14 rejected=1 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Bark       | supported=33 rejected=0 | seo=APPROVE qg=APPROVE index=true
-[20:36:36] models.list key#23ea73: selected=21
-[20:36:36] models.list key#d4230f: selected=21
-[20:36:36] models.list key#1f2837: selected=21
-[20:36:39]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:36:47]   OK  #2 key#d4230f | gemini-3.5-flash-lite (4.7s, step=2)
-EDITORIAL_OK Catalyst: model=gemini-3.5-flash-lite -> editorial.json
-QUARANTINED   | Catalyst   | supported=12 rejected=1 | seo=REVISE qg=REVISE index=true
-   reasons: [
-  'Required sections lacking supported Claim coverage: pricing',
-  'Required section lacks current supported coverage: pricing',
-  'Latest seo_review decision is REVISE'
-]
+[08:45:27] models.list key#23ea73: selected=21
+[08:45:27] models.list key#d4230f: selected=21
+[08:45:27] models.list key#1f2837: selected=21
+[08:45:30]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.1s, step=1)
+EDITORIAL_OK Code.org: model=gemini-3.5-flash-lite -> editorial.json
+AUTO_APPROVED | Code.org   | supported=16 rejected=1 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Detmir     | supported=19 rejected=11 | seo=APPROVE qg=APPROVE index=true
-[20:36:48] models.list key#23ea73: selected=21
-[20:36:48] models.list key#d4230f: selected=21
-[20:36:48] models.list key#1f2837: selected=21
-[20:36:48]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:36:57]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.9s, step=2)
-EDITORIAL_OK Epic: model=gemini-3.5-flash-lite -> editorial.json
 AUTO_APPROVED | Epic       | supported=14 rejected=0 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Google Family Link | supported=25 rejected=0 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Green Kid Crafts | supported=29 rejected=3 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | HOMER      | supported=25 rejected=11 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Hooked on Phonics | supported=20 rejected=0 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Kahoot!    | supported=30 rejected=31 | seo=APPROVE qg=APPROVE index=true
-[20:36:57] models.list key#23ea73: selected=21
-[20:36:57] models.list key#d4230f: selected=21
-[20:36:57] models.list key#1f2837: selected=21
-[20:36:58]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+[08:45:30] models.list key#23ea73: selected=21
+[08:45:30] models.list key#d4230f: selected=21
+[08:45:30] models.list key#1f2837: selected=21
+[08:45:32]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.7s, step=1)
 EDITORIAL_OK Khan Academy Kids: model=gemini-3.5-flash-lite -> editorial.json
-QUARANTINED   | Khan Academy Kids | supported=2 rejected=20 | seo=REVISE qg=REVISE index=true
+   editorial_faq_sanitized: removed=6 0:not_object, 1:not_object, 2:not_object, 3:not_object, 4:not_object, 5:not_object
+QUARANTINED   | Khan Academy Kids | supported=23 rejected=0 | seo=APPROVE qg=APPROVE index=false
+   editorial_warnings: template_phrase:предназначен
    reasons: [
-  'Required sections lacking supported Claim coverage: capability, limit, pricing',
+  'SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)',
+  'Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)',
+  'insufficient_faq_for_indexability'
+]
+AUTO_APPROVED | Lingokids  | supported=14 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Mobicip    | supported=24 rejected=5 | seo=APPROVE qg=APPROVE index=true
+[08:45:32] models.list key#23ea73: selected=21
+[08:45:32] models.list key#d4230f: selected=21
+[08:45:32] models.list key#1f2837: selected=21
+[08:45:33]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.7s, step=1)
+EDITORIAL_OK National Geographic Kids: model=gemini-3.5-flash-lite -> editorial.json
+QUARANTINED   | National Geographic Kids | supported=6 rejected=3 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: capability, pricing',
   'Required section lacks current supported coverage: capability',
+  'Required section lacks current supported coverage: pricing',
+  'Latest seo_review decision is REVISE'
+]
+AUTO_APPROVED | Outschool  | supported=11 rejected=9 | seo=APPROVE qg=APPROVE index=true
+[08:45:34] models.list key#23ea73: selected=21
+[08:45:34] models.list key#d4230f: selected=21
+[08:45:34] models.list key#1f2837: selected=21
+[08:45:35]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.5s, step=1)
+EDITORIAL_OK PBS KIDS Video: model=gemini-3.5-flash-lite -> editorial.json
+QUARANTINED   | PBS KIDS Video | supported=8 rejected=0 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: limit, pricing',
   'Required section lacks current supported coverage: limit',
   'Required section lacks current supported coverage: pricing',
   'Latest seo_review decision is REVISE'
 ]
-[20:36:58] models.list key#23ea73: selected=21
-[20:36:58] models.list key#d4230f: selected=21
-[20:36:58] models.list key#1f2837: selected=21
-[20:37:03]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (5.1s, step=1)
-EDITORIAL_OK KiwiCo: model=gemini-3.5-flash-lite -> editorial.json
-QUARANTINED   | KiwiCo     | supported=7 rejected=1 | seo=REVISE qg=REVISE index=true
-   reasons: [
-  'Required sections lacking supported Claim coverage: capability',
-  'Required section lacks current supported coverage: capability',
-  'Latest seo_review decision is REVISE'
-]
-AUTO_APPROVED | Lingokids  | supported=14 rejected=0 | seo=APPROVE qg=APPROVE index=true
-AUTO_APPROVED | Mobicip    | supported=24 rejected=5 | seo=APPROVE qg=APPROVE index=true
-[20:37:04] models.list key#23ea73: selected=21
-[20:37:04] models.list key#d4230f: selected=21
-[20:37:04] models.list key#1f2837: selected=21
-[20:37:07]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.2s, step=1)
-EDITORIAL_OK Outschool: model=gemini-3.5-flash-lite -> editorial.json
-AUTO_APPROVED | Outschool  | supported=11 rejected=9 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Prodigy Math | supported=18 rejected=4 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Raddish Kids | supported=40 rejected=2 | seo=APPROVE qg=APPROVE index=true
+[08:45:35] models.list key#23ea73: selected=21
+[08:45:35] models.list key#d4230f: selected=21
+[08:45:36] models.list key#1f2837: selected=21
+[08:45:37]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.1s, step=1)
+EDITORIAL_OK Sago Mini World: model=gemini-3.5-flash-lite -> editorial.json
+QUARANTINED   | Sago Mini World | supported=6 rejected=1 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: pricing',
+  'Required section lacks current supported coverage: pricing',
+  'Latest seo_review decision is REVISE'
+]
+[08:45:37] models.list key#23ea73: selected=21
+[08:45:37] models.list key#d4230f: selected=21
+[08:45:37] models.list key#1f2837: selected=21
+[08:45:39]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+[08:45:44]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[08:45:53]   OK  #2 key#d4230f | gemini-3.5-flash-lite (1.8s, step=2)
+EDITORIAL_OK Starfall: model=gemini-3.5-flash-lite -> editorial.json
+QUARANTINED   | Starfall   | supported=12 rejected=0 | seo=REVISE qg=REVISE index=true
+   reasons: [
+  'Required sections lacking supported Claim coverage: pricing',
+  'Required section lacks current supported coverage: pricing',
+  'Latest seo_review decision is REVISE'
+]
 AUTO_APPROVED | Toca Boca  | supported=22 rejected=9 | seo=APPROVE qg=APPROVE index=true
 AUTO_APPROVED | Vozrast    | supported=10 rejected=4 | seo=APPROVE qg=APPROVE index=true
-EXPORT_NEW: epic (runId=20261225-202150-198289, facts=0)
-EXPORT_NEW: outschool (runId=20261225-202533-298899, facts=0)
-EXPORT_CACHE: cached=14 new_or_updated=2
-EXPORT_OK: approved=16 quarantined=3 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
-TAB_SUGGEST_IDLE: new=7 < 8
-BUILT FULL CARDS: 16 ['audible-kids', 'bark', 'detmir', 'epic', 'google-family-link', 'green-kid-crafts', 'homer', 'hooked-on-phonics', 'kahoot', 'lingokids', 'mobicip', 'outschool', 'prodigy-math', 'raddish-kids', 'toca-boca', 'vozrast']
-SEO_OK: linked=16 sitemap_urls=17 origin=https://megacatalog-kids-products.vercel.app
-[20:37:07] models.list key#23ea73: selected=21
-[20:37:07] models.list key#d4230f: selected=21
-[20:37:07] models.list key#1f2837: selected=21
-[20:37:09]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (2.0s, step=1)
-[20:37:18]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.5s, step=1)
-[20:37:25]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (3.3s, step=1)
-[20:37:29]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
-[20:37:36]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:37:46]   OK  #2 key#d4230f | gemini-3.5-flash-lite (3.1s, step=2)
-[20:37:51]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.2s, step=1)
-[20:37:58]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.9s, step=1)
-[20:38:04]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.5s, step=1)
-[20:38:12]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.4s, step=1)
-[20:38:19]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.3s, step=1)
-[20:38:26]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.3s, step=1)
-[20:38:34]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.2s, step=1)
-[20:38:42]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.0s, step=1)
-[20:38:46]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.6s, step=1)
-[20:38:56]   OK  #1 key#d4230f | gemini-3.5-flash-lite (3.3s, step=1)
-[20:39:02]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.0s, step=1)
-[20:39:10]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.8s, step=1)
-[20:39:14]   ERR #1 key#d4230f | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:39:23]   OK  #2 key#1f2837 | gemini-3.5-flash-lite (2.0s, step=2)
-[20:39:28]   OK  #1 key#1f2837 | gemini-3.5-flash-lite (0.7s, step=1)
-[20:39:35]   ERR #1 key#1f2837 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
-[20:39:42]   ERR #2 key#23ea73 | gemini-3-flash-preview -> HTTP 429 (scope=key, cd=60s)
-[20:39:56]   OK  #3 key#d4230f | gemini-3-flash-preview (7.2s, step=3)
+EXPORT_NEW: code-org (runId=20261226-084110-292500, facts=0)
+EXPORT_CACHE: cached=16 new_or_updated=1
+EXPORT_OK: approved=17 quarantined=5 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
+[08:45:53] models.list key#23ea73: selected=21
+[08:45:53] models.list key#d4230f: selected=21
+[08:45:53] models.list key#1f2837: selected=21
+[08:45:54]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.0s, step=1)
+TAB_SUGGEST_OK: new=8 tabs=4 -> /var/lib/megacatalog-kids-products/tab-suggestions/tab-suggestions.json
+BUILT FULL CARDS: 17 ['audible-kids', 'bark', 'code-org', 'detmir', 'epic', 'google-family-link', 'green-kid-crafts', 'homer', 'hooked-on-phonics', 'kahoot', 'lingokids', 'mobicip', 'outschool', 'prodigy-math', 'raddish-kids', 'toca-boca', 'vozrast']
+SEO_OK: linked=17 sitemap_urls=18 origin=https://megacatalog-kids-products.vercel.app
+[08:45:54] models.list key#23ea73: selected=21
+[08:45:54] models.list key#d4230f: selected=21
+[08:45:54] models.list key#1f2837: selected=21
+[08:45:54]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 429 (scope=key, cd=60s)
+[08:46:02]   OK  #2 key#d4230f | gemini-3.5-flash-lite (0.5s, step=2)
+[08:46:09]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.8s, step=1)
+[08:46:16]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.5s, step=1)
+[08:46:23]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.4s, step=1)
+[08:46:31]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.6s, step=1)
+[08:46:39]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.2s, step=1)
+[08:46:45]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.9s, step=1)
+[08:46:53]   OK  #1 key#d4230f | gemini-3.5-flash-lite (2.1s, step=1)
+[08:46:59]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.2s, step=1)
+[08:47:06]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.6s, step=1)
+[08:47:13]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.8s, step=1)
+[08:47:19]   OK  #1 key#d4230f | gemini-3.5-flash-lite (0.7s, step=1)
+[08:47:28]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.9s, step=1)
 I18N_ROOT_INDEX: copied ru/index.html -> site-live/index.html
-I18N_OK: langs=ru,uk,en pages_per_lang=17 sitemap_urls=51
-ARCHIVE_OK: {"approved": 16, "archived": ["bedrock-learning", "catalyst", "khan-academy-kids", "kiwico"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261225-203956Z", "queue_kept": 22}
+I18N_OK: langs=ru,uk,en pages_per_lang=18 sitemap_urls=54
+ARCHIVE_OK: {"approved": 17, "archived": ["khan-academy-kids", "national-geographic-kids", "pbs-kids-video", "sago-mini-world", "starfall"], "archive_dir": "/var/lib/megacatalog-kids-products/rejected-runs/20261226-084728Z", "queue_kept": 23}
 DEPLOY_OK: https://megacatalog-kids-products.vercel.app verified

@@ -1,0 +1,53 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители иучителя ищут полностью бесплатное, безопасное и не раздражающее приложение для развития базовых навыков у маленьких детей без скрытых подписок и рекламы",
+      "target_user": "Родители детей от 2 до 8 лет иучителя начальной школы",
+      "workflow": [
+        "Установите приложение Khan Academy Kids на мобильное устройство или планшет",
+        "Позвольте ребенку изучать сотни книг, видео и развивающих игр в своем темпе или по персональной траектории",
+        "Используйте классные инструменты для учителей, чтобы назначать уроки и отслеживать прогресс учеников"
+      ],
+      "expected_output": "Ребенок развивает базовые навыки чтения, математики и эмоционально-социальной сферы с помощью безопасного и бесплатного образовательного приложения",
+      "required_features": [
+        "learning games",
+        "story-based lessons",
+        "teacher tools"
+      ],
+      "limitations": [
+        "Описаны только общие шаги по установке и использованию без детального пошагового интерфейса каждого экрана настройки аккаунта."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.khanacademy.org/kids",
+          "source_type": "official",
+          "exact_quote": "100% free - forever No ads, no subscriptions - just high-quality learning for every child, at home or in the classroom.",
+          "supports": "Подтверждает отсутствие платных подписок и рекламы для использования дома или в классе"
+        },
+        {
+          "source_url": "https://www.khanacademy.org/kids",
+          "source_type": "official",
+          "exact_quote": "Assign lessons, track student progress, and teach with confidence with actionable insights.",
+          "supports": "Подтверждает наличие инструментов для назначения уроков и отслеживания прогресса"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Classroom-ready features and teacher tools",
+      "note": "Учителя могут применять инструменты для настройки учебного процесса прямо в классе",
+      "exact_quote": "Classroom-ready features Assign lessons, track student progress, and teach with confidence with actionable insights.",
+      "source_url": "https://www.khanacademy.org/kids"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

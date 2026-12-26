@@ -1,0 +1,145 @@
+{
+  "candidate_id": "a080ded6e67d3c3797b2",
+  "item_id": "sago-mini-world",
+  "item_name": "Sago Mini World",
+  "fetched_at": "2026-12-26T08:35:55Z",
+  "fetch_results": [
+    {
+      "url": "https://sagomini.com",
+      "text_length": 2536,
+      "status": "fetched"
+    },
+    {
+      "url": "https://sagomini.com/our-story/",
+      "text_length": 4818,
+      "status": "fetched"
+    },
+    {
+      "url": "https://sagomini.com/about-us",
+      "text_length": 1305,
+      "status": "fetched"
+    },
+    {
+      "url": "https://sagomini.com/catalog",
+      "status": "duplicate_text",
+      "text_length": 1303,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/collections",
+      "status": "duplicate_text",
+      "text_length": 1311,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/categories",
+      "status": "duplicate_text",
+      "text_length": 1309,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 1305,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/payment",
+      "text_length": 1349,
+      "status": "fetched"
+    },
+    {
+      "url": "https://sagomini.com/return",
+      "text_length": 1347,
+      "status": "fetched"
+    },
+    {
+      "url": "https://sagomini.com/promo",
+      "status": "duplicate_text",
+      "text_length": 1299,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/goods",
+      "status": "duplicate_text",
+      "text_length": 1301,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/faq",
+      "status": "duplicate_text",
+      "text_length": 1295,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 1303,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/help",
+      "status": "duplicate_text",
+      "text_length": 1297,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://sagomini.com/getting-started",
+      "text_length": 1365,
+      "status": "fetched"
+    },
+    {
+      "url": "https://sagomini.com/parent-guide",
+      "text_length": 1359,
+      "status": "fetched"
+    }
+  ],
+  "duplicate_text_pages_skipped": 9,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 4035,
+    "candidatesTokenCount": 189,
+    "totalTokenCount": 4224,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4035
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 8,
+  "claims_accepted_after_exact_quote_check": 7,
+  "claims_linked_to_evidence": 7,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 8,
+  "quote_match_fuzzy": 0,
+  "sections_failed": {},
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 8,
+    "normalized_exact": 0,
+    "multi_span": 0,
+    "fuzzy": 0,
+    "not_found": 0
+  },
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "quote_fuzzy_not_evidence": 0,
+    "duplicate_quote": 1
+  },
+  "evidence_count": 13,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261226-083512-653451"
+}

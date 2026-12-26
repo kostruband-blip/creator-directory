@@ -1,12 +1,38 @@
 [
   {
-    "slug": "bedrock-learning",
-    "stage": "collect",
-    "error": "Invalid \\uXXXX escape: line 1 column 248 (char 247)",
-    "reasons": []
+    "slug": "khan-academy-kids",
+    "stage": "quality_gate",
+    "error": null,
+    "reasons": [
+      "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
+      "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
+      "insufficient_faq_for_indexability"
+    ]
   },
   {
-    "slug": "catalyst",
+    "slug": "national-geographic-kids",
+    "stage": "quality_gate",
+    "error": null,
+    "reasons": [
+      "Required sections lacking supported Claim coverage: capability, pricing",
+      "Required section lacks current supported coverage: capability",
+      "Required section lacks current supported coverage: pricing",
+      "Latest seo_review decision is REVISE"
+    ]
+  },
+  {
+    "slug": "pbs-kids-video",
+    "stage": "quality_gate",
+    "error": null,
+    "reasons": [
+      "Required sections lacking supported Claim coverage: limit, pricing",
+      "Required section lacks current supported coverage: limit",
+      "Required section lacks current supported coverage: pricing",
+      "Latest seo_review decision is REVISE"
+    ]
+  },
+  {
+    "slug": "sago-mini-world",
     "stage": "quality_gate",
     "error": null,
     "reasons": [
@@ -16,24 +42,12 @@
     ]
   },
   {
-    "slug": "khan-academy-kids",
+    "slug": "starfall",
     "stage": "quality_gate",
     "error": null,
     "reasons": [
-      "Required sections lacking supported Claim coverage: capability, limit, pricing",
-      "Required section lacks current supported coverage: capability",
-      "Required section lacks current supported coverage: limit",
+      "Required sections lacking supported Claim coverage: pricing",
       "Required section lacks current supported coverage: pricing",
-      "Latest seo_review decision is REVISE"
-    ]
-  },
-  {
-    "slug": "kiwico",
-    "stage": "quality_gate",
-    "error": null,
-    "reasons": [
-      "Required sections lacking supported Claim coverage: capability",
-      "Required section lacks current supported coverage: capability",
       "Latest seo_review decision is REVISE"
     ]
   }

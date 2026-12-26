@@ -1,0 +1,33 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет занять ребенка просмотром развивающих детских передач или праздничного контента на платформе.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Открыть страницу видео на сайте PBS KIDS",
+        "Выбрать интересующий детский сериал или фильм из списка доступных шоу (например, Arthur's Perfect Christmas или Daniel Tiger's Neighborhood)"
+      ],
+      "expected_output": "Ребенок может смотреть выбранное видео или мультфильм.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://pbskids.org/video",
+          "source_type": "official",
+          "exact_quote": "Arthur Arthur's Perfect Christmas",
+          "supports": "Показывает наличие праздничного контента в каталоге видео."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

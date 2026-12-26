@@ -1,0 +1,57 @@
+{
+  "evidence_status": "supported",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учитель хочет подготовить учеников к пониманию искусственного интеллекта и получить официальное подтверждение своих навыков.",
+      "target_user": "Учитель",
+      "workflow": [
+        "Complete the professional learning module to earn your Hour of AI Educator credential from CodeAI and Microsoft.",
+        "Get Hour of AI-ready in 30 minutes."
+      ],
+      "expected_output": "Hour of AI Educator credential",
+      "required_features": [
+        "Professional learning module"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_1_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://code.org/en-US",
+          "source_type": "official",
+          "exact_quote": "Complete the professional learning module to earn your Hour of AI Educator credential from CodeAI and Microsoft.",
+          "supports": "Получение сертификата преподавателя Hour of AI"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Подросток хочет создать интерактивный проект во время зимних каникул и побороться за призы.",
+      "target_user": "Подросток 13–18 лет",
+      "workflow": [
+        "Give your teens a winter break project worth showing off",
+        "Build an interactive website that explains an idea, earn free stickers and gadgets."
+      ],
+      "expected_output": "Интерактивный веб-сайт, стикеры, гаджеты и возможность выиграть поездку на хакатон",
+      "required_features": [
+        "Explorables Challenge"
+      ],
+      "limitations": [],
+      "missing_evidence": [],
+      "evidence": [
+        {
+          "source_url": "https://code.org/en-US",
+          "source_type": "official",
+          "exact_quote": "Explorables Challenge: Give your teens a winter break project worth showing off Build an interactive website that explains an idea, earn free stickers and gadgets.",
+          "supports": "Создание зимнего проекта и участие в челлендже"
+        }
+      ],
+      "evidence_status": "supported"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": []
+}

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родитель хочет занять ребенка просмотром развивающих детских передач или праздничного контента на платформе.\",\n      \"target_user\": \"Родитель\",\n      \"workflow\": [\n        \"Открыть страницу видео на сайте PBS KIDS\",\n        \"Выбрать интересующий детский сериал или фильм из списка доступных шоу (например, Arthur's Perfect Christmas или Daniel Tiger's Neighborhood)\"\n      ],\n      \"expected_output\": \"Ребенок может смотреть выбранное видео или мультфильм.\",\n      \"required_features\": [],\n      \"limitations\": [],\n      \"missing_evidence\": [\n        \"Отсутствует описание детальных шагов воспроизведения видеоплеера в предоставленном тексте.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://pbskids.org/video\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Arthur Arthur's Perfect Christmas\",\n          \"supports\": \"Показывает наличие праздничного контента в каталоге видео.\"\n        },\n        {\n          \"source_url\": \"https://pbskids.org/video\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Daniel Tiger's Neighborhood\",\n          \"supports\": \"Показывает доступность конкретного шоу в списке видео.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Игры PBS KIDS\",\n      \"note\": \"Если ребенок не хочет смотреть видео, можно перейти к разделу с играми на том же сайте.\",\n      \"exact_quote\": \"Games\",\n      \"source_url\": \"https://pbskids.org/video\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vdq37RDzqeO5h7rv1yAPYtPP4HNco0njodECBIKwgi6zb7J9uUeuW1yU8MiPO6TC9dKtik4zsT0vd2k3rqKYS9hKzwyopLs+NnLGzdAVI/oBTqyGJeDtnFTjTlOO4+tzjZsn+jgFpTHj2qll/3mZKlososPOnyqVI7RpIKqDdsN8fMYAwgI6ZCM1dGjKRiJzZ24VVMvzvYbxSlfAE="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 4661,
+    "candidatesTokenCount": 423,
+    "totalTokenCount": 5084,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4661
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Yn4va6T-NoHPvdIPqsiuEA"
+}

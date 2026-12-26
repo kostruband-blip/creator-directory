@@ -1,0 +1,43 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенку задали написать школьный доклад про животное, и он не знает, с чего начать и как правильно структурировать текст.",
+      "target_user": "Школьник",
+      "workflow": [
+        "Открыть раздел помощи с домашним заданием по написанию отчета об животном.",
+        "Использовать базовую структуру эссе, состоящую из вступления с главной идеей, основной части с поддерживающими пунктами и заключения.",
+        "Проверить работу на наличие фактов, ошибок и добавить визуальные материалы для финального оформления."
+      ],
+      "expected_output": "Готовый, структурированный и отрефлексированный доклад про животное со списком источников.",
+      "required_features": [
+        "Homework help",
+        "Research Guides"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report",
+          "source_type": "official",
+          "exact_quote": "Your teacher wants a written report on the beluga whale . Not to worry. Use these organizational tools from the Nat Geo Kids Almanac so you can stay afloat while writing a report.",
+          "supports": "Описывает проблему и контекст подготовки доклада о животном."
+        },
+        {
+          "source_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-an-animal-report",
+          "source_type": "official",
+          "exact_quote": "Your report will follow the format of a descriptive or expository essay and should consist of a main idea, followed by supporting details and a conclusion.",
+          "supports": "Определяет структуру и шаги написания работы."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

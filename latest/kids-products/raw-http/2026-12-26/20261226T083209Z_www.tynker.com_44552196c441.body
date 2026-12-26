@@ -1,0 +1,1845 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html class="sticky-footer" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="language" content="en" />
+    <meta name="description" content="Tynker makes coding for kids fun and easy, with 5,000+ award-winning lessons that take kids from block coding to Python and JavaScript. Start coding free today.">
+    <link rel="canonical" href="https://www.tynker.com">
+    
+    
+    
+    <meta name="robots" content="index, follow">
+
+    <meta name="apple-itunes-app" content="app-id=805869467">
+
+    <link rel="icon" type="image/png" href="/logos/favicons/48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logos/favicons/96x96.png" sizes="96x96" />
+    <link rel="apple-touch-icon-precomposed" href="/logos/icons/appicon-180.png" sizes="180x180" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#c6eef9">
+
+    
+    <meta property="og:site_name" content="Tynker.com" />
+    <meta property="og:type" content="website" />
+    <title>Coding For Kids, Kids Online Coding Classes &amp; Games | Tynker</title>
+
+    
+    
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "Organization",
+        "url": "https://www.tynker.com/",
+        "name": "Tynker - Coding for Kids",
+        "description": "The #1 coding platform for kids. Tynker fuels learning across 150,000 schools and powers the imagination of 100 million kids worldwide. With Tynker, kids learn to code the fun and easy way with revolutionary visual code blocks that represent real programming concepts.",
+        "sameAs": [
+            "https://wikipedia.org/wiki/Tynker",
+            "https://www.wikidata.org/wiki/Q22909519",
+            "https://www.youtube.com/channel/UC2MAKe5X7pohhiMZ4nzdInA",
+            "https://twitter.com/gotynker",
+            "https://www.facebook.com/Gotynker/",
+            "https://www.instagram.com/tynkercoding/",
+            "https://www.pinterest.com/gotynker/",
+            "https://www.linkedin.com/company/tynker"
+        ],
+        "logo": {
+            "@type": "ImageObject",
+            "@id": "https://www.tynker.com/#logo",
+            "inLanguage": "en-US",
+            "url": "https://www.tynker.com/logos/icons/appicon-120.png",
+            "width": 120,
+            "height": 120,
+            "caption": "Tynker"
+        },
+        "address": {
+            "streetAddress": "747 N La Salle Dr, Suite 500",
+            "addressLocality": "Chicago, IL",
+            "addressRegion": "Chicago, IL",
+            "postalCode": "60654",
+            "addressCountry": "IL"
+        },
+        "contactPoint": [
+            {"@type": "ContactPoint", "contactType": "Support", "email": "support@tynker.com"},
+            {"@type": "ContactPoint", "contactType": "Press", "email": "press@tynker.com", "telephone": "+16503088386"}
+        ],
+        "image": "/image/og/tynker-1200x630.jpg",
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.7, "reviewCount": 5023},
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://www.tynker.com/dashboard/student/#/community?q={search_term}",
+            "query-input": "required name=search_term"
+        }
+    }
+    </script>
+
+
+    
+    <link rel="preload" type="font/woff" href="/global/fonts/open-sans/opensans-bold.woff" as="font" crossorigin>
+    <link rel="preload" type="font/ttf" href="/global/fonts/montserrat/montserrat-bold.ttf" as="font" crossorigin>
+    <link rel="preload" type="font/ttf" href="/global/fonts/montserrat/montserrat-regular.ttf" as="font" crossorigin>
+    <link rel="preload" type="font/woff" href="/global/fonts/open-sans/opensans-regular.woff" as="font" crossorigin>
+    <link rel="preload" type="font/woff" href="/global/fonts/open-sans/opensans-semibold.woff" as="font" crossorigin>
+    <link rel="preload" type="font/woff" href="/global/fonts/icomoon/icomoon.woff" as="font" crossorigin>
+
+    
+    <link rel="stylesheet" type="text/css" href="/js/dist/site_webpack_modern.css">
+    <script type="text/javascript" src="/js/lib/jquery/jquery-3.6.0.min.js"></script>
+
+    
+    
+    <link rel="stylesheet" href="/static/css/base-reset.eb70518ba947.css">
+    
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@gotynker" />
+<meta name="twitter:title" content="Coding For Kids, Kids Online Coding Classes & Games | Tynker" />
+<meta name="twitter:description" content="Tynker makes coding for kids fun and easy, with 5,000+ award-winning lessons that take kids from block coding to Python and JavaScript. Start coding free today." />
+<meta name="twitter:image" content="https://www.tynker.com/image/homepage/share-thumbnail-homepage.png" />
+<meta name="twitter:image:src" content="https://www.tynker.com/image/homepage/share-thumbnail-homepage.png">
+    <meta property="twitter:image:width" content="600" />
+    <meta property="twitter:image:height" content="315" />
+<meta name="twitter:url" content="https://www.tynker.com" />
+<meta name="twitter:creator" content="@gotynker">
+    <meta property="fb:app_id" content="189623408308473"/>
+<meta property="og:title" content="Coding For Kids, Kids Online Coding Classes & Games | Tynker" />
+    <meta property="og:image" content="https://www.tynker.com/image/homepage/share-thumbnail-homepage.png" />
+<meta property="og:image:width" content="600" />
+<meta property="og:image:height" content="315" />
+<meta property="og:url" content="https://www.tynker.com" />
+<meta property="og:description" content="Tynker makes coding for kids fun and easy, with 5,000+ award-winning lessons that take kids from block coding to Python and JavaScript. Start coding free today." />
+    <meta property="article:tag" content="Tynker" />
+    <meta property="article:tag" content="STEM" />
+    <meta property="article:tag" content="Learn to code" />
+    <meta property="article:tag" content="Hour of Code" />
+    <meta property="article:tag" content="Coding for Kids" />
+    <meta property="article:tag" content="Minecraft" />
+    <meta property="article:tag" content="Minecraft Modding" />
+    <meta property="article:tag" content="Minecraft Courses" />
+
+
+
+    
+    
+    
+    <style>
+      .skip-link {
+        position: absolute;
+        left: 0.75rem;
+        top: -4rem;
+        z-index: 10000;
+        padding: 0.6rem 1rem;
+        background: #6c4aee;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 0 0 8px 8px;
+        text-decoration: none;
+        transition: top 0.15s ease-out;
+      }
+      .skip-link:focus { top: 0; color: #fff; }
+      :focus-visible { outline: 3px solid #6c4aee; outline-offset: 2px; }
+      /* Foundation Reveal focuses the dialog box itself on open; live shows no ring there. */
+      .reveal:focus-visible { outline: none; }
+    </style>
+
+    
+    
+
+<script>
+    dataLayer = [{'rdp': false}];
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W9NV3RLJ');</script>
+<!-- End Google Tag Manager -->
+<script>
+    // Define dataLayer and the gtag function.
+    function gtag(){dataLayer.push(arguments);}
+    // Initialize consent defaults (advertising + analytics storage granted).
+    gtag('consent', 'default', {
+        'analytics_storage': 'granted',
+        'ad_storage': 'granted'
+    });
+</script>
+
+
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QVVTMM0HP"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9QVVTMM0HP');
+</script>
+
+
+
+
+
+<script id="posthog-init" type="application/json">{"assets_url": "https://us-assets.i.posthog.com/static/array.js", "token": "phc_ufsMVnMmN6PEDwcSNZQKaQTnGX63tUtV4LxsAomqV4G8", "api_host": "https://us.i.posthog.com", "distinct_id": null, "person": null, "mask_terms": []}</script>
+<script>
+(function () {
+  var init = JSON.parse(document.getElementById("posthog-init").textContent);
+  var anonymous = !init.distinct_id;
+  // Cookie-banner choice (templates/_cookie_consent.html): a recorded choice
+  // without "p" means the visitor switched Performance cookies off.
+  var consent = document.cookie.match(/(?:^|; )ty_cookie_consent=([^;]*)/);
+  if (anonymous && consent && decodeURIComponent(consent[1]).indexOf("p") === -1) {
+    window.posthog = null;
+    return;
+  }
+  var USERNAME_PATHS = /^(\/community\/user\/|\/authenticate\/username\/)[^\/?#]+/;
+  function scrubUrl(value) {
+    if (typeof value !== "string") return value;
+    var base = value.split(/[?#]/)[0];
+    try {
+      var url = new URL(base);
+      url.pathname = url.pathname.replace(USERNAME_PATHS, "$1:username");
+      return url.toString();
+    } catch (e) {
+      return base.replace(USERNAME_PATHS, "$1:username");
+    }
+  }
+  var MASK_SELECTOR = ".ph-mask, .ph-no-capture, textarea, " +
+    "[contenteditable]:not([contenteditable='false']), " +
+    ".CodeMirror, .cm-editor, .ace_editor, .monaco-editor, " +
+    // Block IDE: the project name, its author, and project-browser titles.
+    ".toolbar-project-name, .toolbar-save__project-author__name, .project__details__name";
+  var FULL_MASK_PATHS = /^\/(community|play|share)(\/|$)|^\/code\/(project|view)\/|^\/nb\/project\//;
+  var EMAIL = /[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[a-z]{2,}/gi;
+  var TERMS = (init.mask_terms || []).length ? new RegExp(
+    "(^|[^\\p{L}\\p{N}_])(" + init.mask_terms.map(function (t) {
+      return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("|") + ")(?=$|[^\\p{L}\\p{N}_])", "giu") : null;
+  // Attributes that shape the page and never hold user text; every other
+  // attribute (alt, title, aria-*, data-*, value, ...) goes through maskText.
+  var STRUCTURAL_ATTRS = /^(class|id|style|src|srcset|sizes|type|rel|for|name|role|tabindex|width|height|media|charset|lang|dir|viewbox|d|fill|stroke|points|transform|x|y|cx|cy|r|xmlns.*)$/;
+  function stars(text) { return text.replace(/\S/g, "*"); }
+  // rrweb hands every text node to this (maskTextSelector "*"), with its parent.
+  function maskText(text, element) {
+    if (!text) return text;
+    if (FULL_MASK_PATHS.test(location.pathname)) return stars(text);
+    if (element && (element.tagName === "TITLE" ||
+        (element.closest && element.closest(MASK_SELECTOR)))) return stars(text);
+    text = text.replace(EMAIL, stars);
+    return TERMS ? text.replace(TERMS, function (m, before, term) {
+      return before + stars(term);
+    }) : text;
+  }
+  function maskAttribute(name, value, element) {
+    if (!value) return value;
+    name = name.toLowerCase();
+    if (name === "action" || (name === "href" && element && element.tagName === "A")) {
+      return scrubUrl(value);
+    }
+    // Inline handlers never run in a replay and can embed names.
+    if (name.indexOf("on") === 0) return "";
+    if (/^data-.*(name|title|user|email|author)/.test(name)) return stars(value);
+    if (STRUCTURAL_ATTRS.test(name)) return value;
+    return maskText(value, element);
+  }
+  function scrub(props) {
+    if (!props) return;
+    Object.keys(props).forEach(function (key) {
+      if (/url|referrer|pathname/i.test(key)) props[key] = scrubUrl(props[key]);
+    });
+    delete props.title;
+    delete props.$title;
+  }
+  window.posthog = [];
+  window.posthog._i = [[init.token, {
+    api_host: init.api_host,
+    person_profiles: anonymous ? "never" : "identified_only",
+    persistence: anonymous ? "sessionStorage" : "localStorage+cookie",
+    mask_all_text: true,
+    mask_all_element_attributes: true,
+    disable_surveys: true,
+    enable_recording_console_log: false,
+    session_recording: {
+      maskAllInputs: true,
+      maskTextSelector: "*",
+      maskTextFn: maskText,
+      maskAttributeFn: maskAttribute,
+      // Never recorded: video and audio (the IDE stage's webcam layer), iframes,
+      // images (avatars, uploaded photos, costumes), and every canvas except the
+      // block IDE's script area. That leaves the kid's code (rendered blocks and
+      // palette block images, which only draw block-definition icons) and
+      // keeps the stage, paint tool, and object recognition (all camera-capable)
+      // out of replays. Do not loosen this for the stage or any camera surface.
+      blockSelector: "video, audio, iframe, picture, svg image, " +
+        "img:not(block img), canvas:not(.block-editor-wrapper canvas)",
+      captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: "0.4" }
+    },
+    before_send: function (event) {
+      if (!event) return event;
+      scrub(event.properties);
+      scrub(event.$set);
+      scrub(event.$set_once);
+      if (event.properties) event.properties.$geoip_disable = true;
+      return event;
+    },
+    loaded: function (posthog) {
+      if (anonymous) return;
+      if (posthog.get_distinct_id() !== init.distinct_id) {
+        posthog.reset();
+      }
+      posthog.identify(init.distinct_id, init.person);
+    }
+  }]];
+  var loader = document.createElement("script");
+  loader.async = true;
+  loader.crossOrigin = "anonymous";
+  loader.src = init.assets_url;
+  document.head.appendChild(loader);
+})();
+</script>
+</head>
+<body class="site site-app bg-default">
+    <a class="skip-link" href="#content">Skip to main content</a>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/static/js/back-link.024c9584ef50.js" defer></script>
+
+
+    
+    
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-W9NV3RLJ"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+
+<!-- Taboola Pixel Code -->
+<script type='text/javascript'>
+  window._tfa = window._tfa || [];
+  window._tfa.push({notify: 'event', name: 'page_view', id: 1437432});
+  !function (t, f, a, x) {
+         if (!document.getElementById(x)) {
+            t.async = 1;t.src = a;t.id=x;f.parentNode.insertBefore(t, f);
+         }
+  }(document.createElement('script'),
+  document.getElementsByTagName('script')[0],
+  '//cdn.taboola.com/libtrc/unip/1437432/tfa.js',
+  'tb_tfa_script');
+</script>
+<!-- End of Taboola Pixel Code -->
+
+
+<!-- TikTok Pixel -->
+<script>
+!function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++
+)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+    ttq.load('C8ABCPVDANOF66J3GRK0');
+    ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- End TikTok Pixel -->
+
+
+
+    
+    
+
+    <div class=" ">
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <div class="sticky-container hero-offset" data-sticky-container>
+        <header id="header" class="header-new-app-sticky-nav hero-offset sticky" data-sticky data-sticky-on="small" data-options="marginTop:0;" data-top-anchor="60">
+            <nav class="zf-row " aria-label="Main">
+                <div class="zf-column small-2 hide-for-small-when-stuck hide-for-large off-canvas-toggle">
+                    <a data-toggle="off-canvas" href="javascript:void(0)" role="button">
+                        <img src="/image/ui/icn-hamburger-white.png" style="width: 23px; height: 17px;" alt="Open menu">
+                    </a>
+                </div>
+                <div class="zf-column small-8 large-2 small-4-when-stuck logo text-center large-text-left">
+                    <div class="hide-when-stuck">
+                        <a href="/?t=reset">
+    <img src="/images/tynker-logos/tynker-registered-white.png" alt="Tynker" class="logo-img hide-for-medium" width="367" height="50">
+    <img src="/images/tynker-logos/tynker-registered-white.png" alt="Tynker" class="logo-img show-for-medium" width="367" height="50">
+</a>
+                    </div>
+                    <div class="show-when-stuck">
+                        <a href="/?t=reset">
+                            <img src="/images/tynker-logos/tynker-registered.png" alt="Tynker" class="logo-img hide-for-medium" width="367" height="50">
+                            <img src="/images/tynker-logos/tynker-registered.png" alt="Tynker" class="logo-img show-for-medium" width="367" height="50">
+                        </a>
+                    </div>
+                </div>
+                <div class=" zf-column large-7 small-8-when-stuck show-for-large large-padding-left-0 large-padding-right-0 text-center show-for-small-when-stuck">
+                    <ul class="site-nav">
+                        <li class="nav-item-free-play nav__item__link--highlighted highlighted has-nav-menu hide-when-stuck">
+                            <a class="--novisit" href="/play/">
+                                <span class="icon-gamepad"></span>Play                        </a>
+                            <ul class="nav-menu">
+                                <li class=" ">
+                                    <a class="" href="/play/">Coding Games</a>
+                                </li>
+                                <li class=" has-nav-menu">
+                                    <a class="has-right-icon" href="/minecraft/">Minecraft</a>
+                                    <div class="sub-nav-menu-wrapper hide-when-stuck">
+                                        <ul class="sub-nav-menu">
+                                            <li class=" "><a href="/minecraft/skins/">Minecraft Skins</a></li>
+                                            <li class=" "><a href="/minecraft/mods/">Minecraft Mods</a></li>
+                                            <li class=" "><a href="/minecraft/mobs/">Minecraft Mobs</a></li>
+                                            <li class=" "><a href="/minecraft/items/">Minecraft Items</a></li>
+                                            <li class=" "><a href="/minecraft/addons/">Minecraft Addons</a></li>
+                                            <li class=" "><a href="/minecraft/blocks/">Minecraft Blocks</a></li>
+                                            <li class=" "><a href="/minecraft/courses/">Minecraft Courses</a></li>
+                                            <li class=" "><a href="/parents/curriculum/minecraft/">For Parents</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class=" "><a class="" href="/hour-of-code/">Hour of Code</a></li>
+                                <li class=" "><a class="" href="/community/galleries/">Community</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item-parents  has-nav-menu hide-when-stuck">
+                            <a class="--novisit" href="/parents/">Parents</a>
+                            <ul class="nav-menu">
+                                <li class="default "><a class="" href="/parents/">Overview</a></li>
+                                <li class=" "><a class="" href="/parents/curriculum/">Curriculum</a></li>
+                                <li class=" "><a class="" href="/parents/curriculum/minecraft/">Minecraft Coding</a></li>
+                                <li class=" "><a class="" href="/parents/pricing/">Plans &amp; Pricing</a></li>
+                                <li class=" "><a class="" href="/parents/gift">Gift</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item-educators  has-nav-menu hide-when-stuck">
+                            <a class="--novisit" href="/school/">Educators</a>
+                            <ul class="nav-menu">
+                                <li class="default "><a class="" href="/school/">Overview</a></li>
+                                <li class=" "><a class="" href="/school/coding-curriculum/">School Curriculum</a></li>
+                                <li class=" "><a class="" href="/school/standards/">Standards Alignment</a></li>
+                                <li class=" "><a class="" href="/school/coding-curriculum/request">Request a Quote</a></li>
+                                <li class=" "><a class="" href="/school/training/">Training &amp; PD</a></li>
+                                <li class=" "><a class="" href="/hour-of-code/teacher">Hour of Code</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item-why_code  has-nav-menu hide-when-stuck">
+                            <a class="--novisit" href="/coding-for-kids/what-is-coding-for-kids">Resources</a>
+                            <ul class="nav-menu">
+                                <li class="default "><a class="" href="/coding-for-kids/what-is-coding-for-kids/">What is Coding?</a></li>
+                                <li class=" "><a class="" href="/coding-for-kids/why-coding-matters/">Why Coding Matters</a></li>
+                                <li class=" "><a class="" href="/mobile/">Mobile Apps</a></li>
+                                <li class=" "><a class="" href="/blog/">Blog</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item-support  has-nav-menu hide-when-stuck">
+                            <a class="--novisit" href="/support">Support</a>
+                            <ul class="nav-menu">
+                                <li class="default "><a class="" href="/contact">Contact Support</a></li>
+                                <li class=" "><a class="" href="//tynkerschools.frontkb.com/en" target="_blank">Schools Help Center</a></li>
+                                <li class=" "><a class="" href="//tynkerhome.frontkb.com/" target="_blank">Home Help Center</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-flash">
+                            <span class="hide-for-small-only"></span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="zf-column large-3 show-for-large padding-left-0 text-right">
+                    <ul>
+                        <li class="has-button hide-when-stuck ">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <a class="ty-button --light --hollow" rel="nofollow" href="/auth/get-started/">Join for Free</a>
+                        </li>
+                        
+                        <li class="has-button hide-when-stuck xlarge-padding-left-xs xlarge-padding-right-xs">
+                            <a class="ty-button --light --clear" href="/auth/login/">Log in</a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        </div>
+        
+    </div>
+
+    <main id="content" class="content content--footer-colorful " tabindex="-1">
+        <div class="off-canvas-wrapper ">
+            <div class="off-canvas off-canvas-absolute position-left dashboard-sidebar" id="off-canvas" data-off-canvas>
+                <ul class="vertical menu dashboard-sidebar-nav dashboard-sidebar-nav-parent accordion-menu" data-accordion-menu>
+                    
+                    
+                    <li class=" "><a href="/auth/get-started/"><span class="title">Start for Free</span></a></li>
+                    <li class=" "><a href="/auth/login/"><span class="title">Log in</span></a></li>
+                    
+                    <li class=" "><a href="/play/"><span class="title">Play</span></a></li>
+                    <li class=" is-accordion-submenu-parent has-pom">
+                        <a href="/parents/"><span class="title">Parents</span></a>
+                        <ul class="site-submenu">
+                            <li class="default"><a href="/parents/">Overview</a></li>
+                            <li class=""><a href="/parents/curriculum/">Curriculum</a></li>
+                            <li class=""><a href="/parents/curriculum/minecraft/">Minecraft Coding</a></li>
+                            <li class=""><a href="/parents/pricing/">Plans &amp; Pricing</a></li>
+                            <li class=""><a href="/coding-for-kids/what-is-coding-for-kids">Why Code?</a></li>
+                        </ul>
+                    </li>
+                    <li class=" is-accordion-submenu-parent has-pom">
+                        <a href="/school/"><span class="title">Educators</span></a>
+                        <ul class="site-submenu">
+                            <li class="default"><a href="/school/">Overview</a></li>
+                            <li class=""><a href="/school/coding-curriculum/">School Curriculum</a></li>
+                            <li class=""><a href="/school/standards/">Standards Alignment</a></li>
+                            <li class=""><a href="/school/coding-curriculum/request">Request a Quote</a></li>
+                            <li class=""><a href="/school/training/">Training &amp; PD</a></li>
+                            <li class=""><a href="/hour-of-code/teacher">Hour of Code</a></li>
+                        </ul>
+                    </li>
+                    <li class=" is-accordion-submenu-parent has-pom">
+                        <a href="/coding-for-kids/what-is-coding-for-kids"><span class="title">Resources</span></a>
+                        <ul class="site-submenu">
+                            <li class="default"><a href="/coding-for-kids/what-is-coding-for-kids/">What is Coding?</a></li>
+                            <li class=""><a href="/coding-for-kids/why-coding-matters/">Why Coding Matters</a></li>
+                            <li class=""><a href="/mobile/">Mobile Apps</a></li>
+                            <li class=""><a href="/blog/">Blog</a></li>
+                        </ul>
+                    </li>
+                    <li class=" is-accordion-submenu-parent has-pom">
+                        <a href="/support"><span class="title">Support</span></a>
+                        <ul class="site-submenu">
+                            <li class="default"><a href="/contact">Contact Support</a></li>
+                            <li class=""><a href="https://tynkerschools.frontkb.com/en" target="_blank">Schools Help Center</a></li>
+                            <li class=""><a href="https://tynkerhome.frontkb.com/" target="_blank">Home Help Center</a></li>
+                        </ul>
+                    </li>
+                    <li class=" "><a href="/mobile/"><span class="title">Tynker Apps</span></a></li>
+                </ul>
+            </div>
+            <div class="off-canvas-content" data-off-canvas-content>
+                
+                
+                
+                
+                
+                
+ <section class="page-hero --homepage">
+  <figure class="page-hero__video">
+   <video aria-hidden="true" autoplay="" loop="" muted="" playsinline="">
+    <source src="/image/homepage/spring-2023/hero-reel-480.webm" type="video/webm">
+    </source>
+   </video>
+  </figure>
+  <div class="pos-relative">
+   <!-- Old Sales Banner -->
+   <div class="page-hero__content">
+    <div class="zf-row">
+     <div class="zf-column small-10 small-offset-1 large-6 large-centered gift-coding-link-container">
+      <h1 class="page-hero__title">
+       Coding For Kids and Teens Made Easy
+      </h1>
+      <p class="page-hero__description">
+       Tynker is the fun way to learn programming and develop problem-solving &amp; critical thinking skills.
+       <span class="show-for-medium">
+        Our new bundles include up to 3 kids and all 3 Tynker Apps!
+       </span>
+      </p>
+      <div>
+       <a class="ty-button --hero margin-bottom-sm" href="/auth/signup/parent/">
+        Get Started for Free
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="pos-relative padding-top-xl large-padding-block-xl">
+  <div class="hp-control-sm-badge">
+   <img alt="Winner of the Academics' Choice Smart Media Award" data-position="top" data-tooltip="" data-v-offset="0" height="90" loading="lazy" src="/image/homepage/2018/award-smart-media.png" title="Winner of the Academics' Choice Smart Media Award" width="90"/>
+  </div>
+  <div class="zf-row">
+   <div class="zf-column large-10 large-offset-1">
+    <header class="margin-bottom-sm text-center">
+     <h2>
+      Over 5,000 Award-Winning Lessons
+     </h2>
+     <p>
+      Tynker empowers
+      <b>
+       millions of students
+      </b>
+      and serves
+      <b>
+       thousands of schools
+      </b>
+      worldwide.
+     </p>
+    </header>
+    <div class="zf-row small-up-2 medium-up-3 flex-row flex-align-stretch margin-block-md">
+     <div class="zf-column">
+      <div class="course-card course-card-vertical hp-control-course-card">
+       <div class="zf-row zf-column">
+        <img alt="" class="course-image" height="168" loading="lazy" src="/image/course-card/vertical/minecraft-starter.png" width="300"/>
+       </div>
+       <div class="zf-row zf-column">
+        <div class="course-information padding-inline-xs xlarge-padding-inline-sm">
+         <a class="course-name" href="/parents/curriculum/">
+          Mod Minecraft
+         </a>
+         <p class="course-description">
+          Make your own skins and experience basic Minecraft modding with Tynker.
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="zf-column show-for-medium">
+      <div class="course-card course-card-vertical hp-control-course-card">
+       <div class="zf-row zf-column">
+        <img alt="" class="course-image" height="168" loading="lazy" src="/image/course-card/vertical/python-1-jungle-run-adventure.png" width="300"/>
+       </div>
+       <div class="zf-row zf-column">
+        <div class="course-information padding-inline-xs xlarge-padding-inline-sm">
+         <a class="course-name" href="/parents/curriculum/">
+          Learn Python
+         </a>
+         <p class="course-description">
+          Learn to code browser-based games using Python, pen drawing and Turtle graphics.
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="zf-column">
+      <div class="course-card course-card-vertical hp-control-course-card">
+       <div class="zf-row zf-column">
+        <img alt="" class="course-image" height="168" loading="lazy" src="/image/course-card/vertical/artificial-intelligence-javascript.png" width="300"/>
+       </div>
+       <div class="zf-row zf-column">
+        <div class="course-information padding-inline-xs xlarge-padding-inline-sm">
+         <a class="course-name" href="/parents/curriculum/">
+          Explore AI
+         </a>
+         <p class="course-description">
+          In this exciting elective course, you’ll explore artificial intelligence and machine learning — with JavaScript.
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="text-center">
+     <a class="button primary" href="/parents/curriculum">
+      Explore all courses
+     </a>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="hp-control-video-container large-padding-block-xl text-center">
+  <div class="zf-row">
+   <div class="zf-column large-10 large-offset-1">
+    <h2 class="margin-bottom-lg">
+     Empower the Next Generation with Tynker —
+     <br class="show-for-large"/>
+     Unleash Creativity and Innovation in Kids Everywhere
+    </h2>
+    <iframe allowfullscreen="" class="hp-control-embedded-video" frameborder="0" height="440" src="//player.vimeo.com/video/765693609" title="Coding For Kids: How to Start learning With Tynker" width="780">
+    </iframe>
+   </div>
+  </div>
+ </section>
+ <section class="padding-block-xl">
+  <div class="zf-row zf-column">
+   <header class="margin-bottom-md text-center">
+    <h2>
+     Approved by Educators.
+     <br class="hide-for-medium"/>
+     Loved by Kids
+    </h2>
+   </header>
+  </div>
+  <div class="zf-row medium-flex-row padding-bottom-sm medium-padding-block-sm">
+   <div class="zf-column small-10 small-offset-1 medium-5 medium-offset-0 large-6 text-center">
+    <a aria-label="Parents Curriculum" href="/parents/curriculum/">
+     <picture>
+      <source srcset="/image/homepage/spring-2024/progression-stack.webp, /image/homepage/spring-2024/progression-stack@2x.webp 2x" type="image/webp">
+       <source srcset="/image/homepage/spring-2024/progression-stack.png, /image/homepage/spring-2024/progression-stack@2x.png 2x" type="image/png">
+        <img alt="pyramid of books labeled with coding concepts" height="420" loading="lazy" src="/image/homepage/spring-2024/progression-stack.png" srcset="/image/homepage/spring-2024/progression-stack.png, /image/homepage/spring-2024/progression-stack@2x.png 2x" width="530"/>
+       </source>
+      </source>
+     </picture>
+    </a>
+   </div>
+   <div class="zf-column medium-7 large-6">
+    <h3 class="h6">
+     Story Based Lessons
+    </h3>
+    <p>
+     Kids learn with block-based coding
+                before transitioning to
+     <a href="/languages/">
+      text-based languages
+     </a>
+     like JavaScript and Python.
+    </p>
+    <h3 class="h6">
+     Built-in Tutorials
+    </h3>
+    <p>
+     Tynker’s interactive lessons break down coding fundamentals as they solve fun puzzles.
+    </p>
+    <h3 class="h6">
+     Interactive Assessments
+    </h3>
+    <p>
+     Quick practice quizzes and assessment tests evaluate’s a child’s comprehension of subjects taught.
+    </p>
+    <a class="button primary" href="/parents/curriculum/" onclick="ga('send', 'event', 'Home Page', 'Button Click', 'Explore Curriculum')">
+     Explore Curriculum
+    </a>
+   </div>
+  </div>
+  <div class="hp-control-quote-container" role="region" tabindex="0" aria-label="Parent and teacher testimonials">
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Great for All KIDS!
+    </header>
+    <p>
+     “I’m really grateful to Tynker for making a form that such small kids can understand.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Anila, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --teacher">
+    <header class="hp-control-quote__header">
+     Celebrating Success
+    </header>
+    <p>
+     “I had a student who was amazing at Tynker. He got an A+. He came to me, smiling from ear to ear – He was so proud of his accomplishments.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Kyleigh, Teacher | Philadelphia, PA
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Builds Problem-Solving Skills
+    </header>
+    <p>
+     “Tynker helps in abstract thought having to look at something and break it down into its parts and elements.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Samantha, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Builds Confidence
+    </header>
+    <p>
+     “Code Jam has given him the confidence to know that he can be successful when he puts his mind to it and has allowed him to be an independent learner.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Mary, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --teacher">
+    <header class="hp-control-quote__header">
+     Anyone can teach
+    </header>
+    <p>
+     “Don't be afraid to teach it just because you don't have a background in computer science – anyone can learn with a visual programming language like Tynker.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Laura, Teacher | Cordova, TN
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Great Investment
+    </header>
+    <p>
+     “My husband and I really think Tynker was such a great investment for our kids.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Jolene, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Amazing Creativity
+    </header>
+    <p>
+     “Gabrielle is very creative and Tynker gave her a creative outlet.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Meredith, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Best Program
+    </header>
+    <p>
+     “I started doing research about a good platform. And then I found Tynker and I said, ‘That's the one’.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Emilia, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --teacher">
+    <header class="hp-control-quote__header">
+     Love love love!
+    </header>
+    <p>
+     “Thank you for all the time and hard work to let us experience code!“
+    </p>
+    <div class="hp-control-quote__footer">
+     - Rebecca, Teacher
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Passion for Coding
+    </header>
+    <p>
+     “I think Tynker has helped him develop a passion for coding.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Mary, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Major Leg Up
+    </header>
+    <p>
+     “I’m really excited for him when he gets to the high school coding because he will have a major leg up.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Nathan, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Build Independence
+    </header>
+    <p>
+     “When she codes she does it independently. She doesn’t ask for help and she’s going to be independent in the future.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Miriam, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Highly Effective
+    </header>
+    <p>
+     “They’ve learned so much just by the Tynker programs, they understand all the concepts to coding already.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Della, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Future Success
+    </header>
+    <p>
+     “In the future, I think coding, no matter will be as important as knowing how to type or use a computer.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Daniel, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Prepared for Future
+    </header>
+    <p>
+     “Gabby is definitely better prepared for the future now. The coding knowledge, patience, and analytical skills she learned will be very helpful.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Gracel, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Improves Math Skills
+    </header>
+    <p>
+     “She sees the relevance in her other subjects, whether math or art or something else.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Samantha, Parent
+    </div>
+   </blockquote>
+   <blockquote class="hp-control-quote --parent">
+    <header class="hp-control-quote__header">
+     Safe for Kids
+    </header>
+    <p>
+     "I know that if he’s working with Tynker, it’s a good place, he’s not going to run into any dangers online.”
+    </p>
+    <div class="hp-control-quote__footer">
+     - Robert, Parent
+    </div>
+   </blockquote>
+  </div>
+ </section>
+ <div class="hp-control-resources large-padding-block-md">
+  <section class="hp-control padding-bottom-sm">
+   <div class="zf-row margin-bottom-2 large-margin-bottom-4">
+    <div class="zf-column large-8 large-offset-2 text-justify">
+     <h2 class="text-center margin-bottom-2">
+      Why Should Kids
+      <br class="hide-for-medium"/>
+      Learn to Code with Tynker?
+     </h2>
+     <p>
+      Because
+      <b>
+       technology is so integrated
+      </b>
+      into virtually every aspect of our lives, learning about it is
+      <b>
+       more important than ever
+      </b>
+      .
+                    Our coding platform makes it convenient and fun for kids and teens to gain knowledge that will serve them well throughout their lives.
+                    You can count on our
+      <b>
+       trusted methods
+      </b>
+      to help them develop and grow their capabilities with computers.
+     </p>
+     <p>
+      Tynker isn’t just for schools and coding camps, though.
+                    Parents who value
+      <b>
+       STEM education
+      </b>
+      and want their children to know how to code should know that our kids programming platform can be used at home, too. Tynker offers a range of coding for kids solutions with
+      <a href="/courses/ocean-odyssey">
+       icon-coding for pre-readers
+      </a>
+      , block-based coding, and
+      <a href="/parents/curriculum/advanced-python-concepts/">
+       advanced courses in Python
+      </a>
+      , JavaScript,
+      <a href="/parents/curriculum/data-science-1/">
+       data science
+      </a>
+      , art, and image processing.
+                    There are quarterly, yearly and lifetime plans which include access for up to 3 children, and our online classes for all ages are an excellent way for them to gain the supplemental STEM skills needed for their future.
+     </p>
+    </div>
+   </div>
+   <div class="zf-row small-up-2 large-up-4 margin-bottom-1">
+    <div class="zf-column">
+     <div class="card-resource">
+      <h3 class="card-resource__title">
+       Coding Benefits
+      </h3>
+      <ul class="card-resource__link-list">
+       <li>
+        <a class="ty-link --secondary" href="/blog/articles/ideas-and-tips/10-reasons-kids-should-learn-to-code/" target="_blank">
+         Top 10 Reasons to Code
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/blog/articles/ideas-and-tips/kids-coding-basics-why-teaching-your-kid-to-code-has-a-lifelong-impact/" target="_blank">
+         Kids Coding Basics
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/content/how-coding-develops-21st-century-skills" target="_blank">
+         Develop 21st Century Skills
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="zf-column">
+     <div class="card-resource">
+      <h3 class="card-resource__title">
+       Coding Guides
+      </h3>
+      <ul class="card-resource__link-list">
+       <li>
+        <a class="ty-link --secondary" href="/coding-for-kids/what-is-coding-for-kids/" target="_blank">
+         What is Coding for Kids
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/content/minecraft-modding-with-code" target="_blank">
+         Coding with Minecraft
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/content/coding-with-electronic-kits" target="_blank">
+         Coding with Electronic Kits
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/content/coding-with-connected-toys" target="_blank">
+         Coding with Connected Toys
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/blog/?portfolio=resources-for-learning-to-code" target="_blank">
+         More Coding Resources
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="zf-column">
+     <div class="card-resource">
+      <h3 class="card-resource__title">
+       Tynker Highlights
+      </h3>
+      <ul class="card-resource__link-list">
+       <li>
+        <a class="ty-link --secondary" href="/blog/?portfolio=tynker-platform-features" target="_blank">
+         What’s New in Tynker?
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/content/Tynker-Coronavirus-Impact-Report.pdf" target="_blank">
+         COVID-19 Impact report
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/blog/?portfolio=tynker-featured-makers" target="_blank">
+         Meet our Featured Makers
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/blog/?portfolio=seasonal-coding-projects" target="_blank">
+         Seasonal Coding Projects
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/blog/?portfolio=women-in-stem" target="_blank">
+         Celebrating Women in STEM
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="zf-column">
+     <div class="card-resource">
+      <h3 class="card-resource__title">
+       Coding in Schools
+      </h3>
+      <ul class="card-resource__link-list">
+       <li>
+        <a class="ty-link --secondary" href="/school/coding-curriculum/" target="_blank">
+         K-12 School Plans
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/apcs-school/coding-curriculum/apcs-principles" target="_blank">
+         AP Computer Science Principles
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/apcs-school/coding-curriculum/apcs-a" target="_blank">
+         AP Computer Science A
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/school/covid-19-educator-resources" target="_blank">
+         Remote Learning
+        </a>
+       </li>
+       <li>
+        <a class="ty-link --secondary" href="/blog/?portfolio=k-12-success-stories" target="_blank">
+         K-12 Success Stories
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section>
+ </div>
+ <section class="hp-control large-padding-top-xl">
+  <div class="zf-row">
+   <div class="zf-column large-8 large-offset-2 text-center margin-bottom-1">
+    <h2>
+     Trusted by Leading Brands
+    </h2>
+    <p>
+     Our methods for learning to code all are provided within a safe, moderated community that is built around encouraging students to gain confidence in their abilities and do so without fear of failure.
+    </p>
+   </div>
+  </div>
+  <div class="zf-row hp-control-brands">
+   <div class="zf-column small-11 small-centered">
+    <div class="zf-row flex-row small-up-3 medium-up-4 large-up-6">
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Apple" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Apple Logo')" src="/image/parents/logo-apple.png" title="Apple selects Tynker for their Everyone Can Code program and uses Tynker to teach coding at Apple Store." width="250"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Google for Education" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Google Edu Logo')" src="/image/parents/logo-googleedu.png" title="Tynker is a Premium Partner with Google Education providing CS curriculum to schools and districts worldwide." width="250"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Microsoft" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Microsoft Logo')" src="/image/parents/logo-microsoft.png" title="Microsoft selects Tynker as coding solution for Minecraft: Education Edition." width="250"/>
+     </div>
+     <div class="zf-column padding-inline-sm medium-padding-left-lg medium-padding-right-md">
+      <img role="button" tabindex="0" alt="NASA" data-position="bottom" data-tooltip="" data-v-offset="-20" height="100" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'NASA Logo')" src="/image/parents/logo-nasa.png" title="NASA &amp; Tynker signed a Space Act Agreement to develop space-themed coding projects." width="120"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="PBS" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'PBS Logo')" src="/image/parents/logo-pbs.png" title="WGBH Boston and Tynker partner to provide coding lessons with PEEP and the Big Wide World." width="250"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="BBC Education Learning" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'BBC Education Learning')" src="/image/parents/logo-bbc-learning.png" title="BBC Learning partners with Tynker to transform education and learning outcomes in students." width="250"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Scripps National Spelling Bee" data-position="bottom" data-tooltip="" data-v-offset="-20" height="112" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Spelling Bee Logo')" src="/image/parents/logo-spelling-bee.png" title="Tynker is the official coding partner for the 2024 Scripps National Spelling Bee." width="230"/>
+      <!-- <img src="/image/parents/logo-smart-dark.png" alt="SMART"
+             width="250" height="200"
+             data-tooltip data-position="bottom" data-v-offset="-20"
+             title="SMART features Tynker on its SMART Board Interactive Displays globally."
+             onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Facebook Logo')"
+             loading="lazy" /> -->
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Minecraft Bedrock" data-position="bottom" data-tooltip="" data-v-offset="0" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'MC:EE Logo')" src="/image/parents/logo-mc.png" title="Tynker supports modding for Minecraft Bedrock." width="250"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Mattel" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Mattel Logo')" src="/image/parents/logo-mattel.png" title="Mattel and Tynker partner and commit to introduce 10 million kids to coding with Tynker and Mattel brands." width="250"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Hot Wheels" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Hot Wheels Logo')" src="/image/parents/logo-hotwheels.png" title="Mattel and Tynker combine iconic brands with CS curriculum to launch coding lessons for young learners." width="250"/>
+     </div>
+     <div class="zf-column">
+      <img role="button" tabindex="0" alt="Barbie" data-position="bottom" data-tooltip="" data-v-offset="-20" height="200" loading="lazy" onclick="ga('send', 'event', 'UI Element', 'Clicked', 'Barbie Logo')" src="/image/parents/logo-barbie.png" title="Mattel and Tynker launch Barbie coding lessons to inspire girls to explore STEM and learn coding skills." width="250"/>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="hp-control">
+  <div class="zf-row zf-column text-center margin-bottom-2">
+   <h2>
+    From Our Blog
+   </h2>
+  </div>
+  <div class="zf-row">
+   <div class="zf-column large-10 large-offset-1">
+    <div class="zf-row small-up-2">
+     <div class="zf-column margin-bottom-sm medium-margin-bottom-0">
+      <div class="hp-control-blog-card --school">
+       <div class="hp-control-blog-card__icon">
+       </div>
+       <div class="flex-grow">
+        <h3 class="hp-control-blog-card__title">
+         Back-to-School Prep Guide: Set Your Family Up for Success
+        </h3>
+        <a class="hp-control-blog-card__action" href="/blog/back-to-school-prep/">
+         View Article
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="zf-column">
+      <div class="hp-control-blog-card --tynker">
+       <div class="hp-control-blog-card__icon">
+       </div>
+       <div class="flex-grow">
+        <h3 class="hp-control-blog-card__title">
+         Coding for Kids: A Guide to Fun and Learning
+        </h3>
+        <a class="hp-control-blog-card__action" href="/blog/coding-for-kids/">
+         View Article
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="zf-column margin-bottom-sm medium-margin-bottom-md">
+      <div class="hp-control-blog-card --home">
+       <div class="hp-control-blog-card__icon">
+       </div>
+       <div class="flex-grow">
+        <h3 class="hp-control-blog-card__title">
+         From Coding to Curiosity: Rethinking Higher Education’s...
+        </h3>
+        <a class="hp-control-blog-card__action" href="/blog/from-coding-to-curiosity-rethinking-higher-educations-skills-for-future-career-opportunities/">
+         View Article
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="zf-column margin-bottom-sm medium-margin-bottom-md">
+      <div class="hp-control-blog-card --school">
+       <div class="hp-control-blog-card__icon">
+       </div>
+       <div class="flex-grow">
+        <h3 class="hp-control-blog-card__title">
+         Innovative Coding Frontiers with Tynker School in 2024
+        </h3>
+        <a class="hp-control-blog-card__action" href="/blog/innovative-coding-frontiers-with-tynker-school-in-2024/">
+         View Article
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ 
+
+
+
+<link rel="stylesheet" href="/static/css/faq.7d07305fd9d8.css">
+<section class="ty-faq" id="faq" aria-labelledby="faq-heading">
+    <div class="ty-faq__inner">
+        <h2 class="ty-faq__heading" id="faq-heading">Frequently asked questions</h2>
+        <div class="ty-faq__list">
+            
+            <details class="ty-faq__item" open>
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">Is coding good for kids?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">We're living during a high-tech revolution, witnessing life-changing advancements in medicine, environmental conservation, and much more. At the core of all these amazing projects and discoveries is CODE. Code can be the thing that differentiates your child from peers and allows them to stand out as an asset for companies when they are looking for employment. The children who learn to code today will become the creators of the technology tomorrow. Learning how to code can help children make a major contribution to the world that they live in and make a lasting impact.<br><br>As kids and teens <a href="/">learn to code</a>, they also build essential skills like <a href="/parents/curriculum/creating-with-code/skills">critical thinking</a>, logic, and problem-solving. They learn to logically sequence events, create playable games, tell good stories, and model real situations. They also learn computational thinking by developing algorithmic and design thinking abilities. Coding for kids has become an essential element of a child's education and an excellent way to express their creativity and imagination.</div>
+            </details>
+            
+            <details class="ty-faq__item">
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">How do I start my child coding?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">Coding, otherwise known as programming, is a creative activity for all children. Your child might not care about writing data processing algorithms, but they might enjoy creating games, <a href="/parents/curriculum/creative-coding/">programming music</a>, designing websites, or just playing with code. Learning to code is for everyone; you don't have to be good at math or a "techie" to learn how to code. Kids as young as five can learn to code and pick it up faster than most adults.<br><br>When your kids are starting, pick a program like MIT's Scratch or Tynker Junior app. The visual style of these programs makes it easy for young children to learn to code. Scratch and Tynker have a graphical interface that works. Drag-and-drop code blocks snap together. Pieces of code that don\'t make computational sense won't fit together, making syntax errors impossible.<br><br>Older children can learn to code with Python by building games, art, music, and more. Some programs like Tynker offer a placement test to set your child on the right track for their age and experience level.</div>
+            </details>
+            
+            <details class="ty-faq__item">
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">What age is best to introduce coding to kids?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">Every child learns at their own pace. They can learn different subjects at varying rates and ways. Experts believe that children should learn coding at an early age. According to MIT, the best age for kids to start learning coding languages such as Scratch Jr or Tynker Jr is from 5 to 7. Many programs allow your children to progress at their own pace or hire an instructor to help them move along.<br><br>With Tynker, a placement test will place your child on the correct path based on age and skill level, and Tynker supports children up to age 18 with real-world text languages like Python and JavaScript. Children progress to more difficult coding courses with the support of interactive tutorials and video instructions at their own pace.</div>
+            </details>
+            
+            <details class="ty-faq__item">
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">Which is the best coding for kids program?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">With so many great services available, learning to code has never been easier! For example, Scratch and Tynker provide innovative visual coding languages that make coding fun. Coding is a great way to broaden your child's worldview and develop their creativity, critical thinking, and problem-solving skills. Here are a few coding for kids options to review:<br><br><strong>Game-based learning</strong> —Game-based platforms such as Tynker and the challenges on CodeHS motivate kids to use code to complete game levels.<br><br><strong>Online courses</strong> —Enroll in a <a href="/parents/curriculum/python-fundamentals/">Python</a> or <a href="/parents/curriculum/web-dev/courses/">JavaScript course</a> on CodeHS or Tynker. Tynker offers advanced courses like <a href="/courses/intro-cs-art">Processing 1, using p5.js</a> to introduce the foundational concepts of art and computer science.<br><br><strong>Use a book</strong> —Learn by following along with books like <em>Mission Python, Super Scratch Programming Adventure, or Coding with Minecraft</em>.<br><br></div>
+            </details>
+            
+            <details class="ty-faq__item">
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">Why is coding needed?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">Coding is the method of giving a computer instructions to perform a specific task. You may also hear coding referred to as software programming or computer programming. These instructions are communicated using a language that computers can understand, like visual blocks, JavaScript and Python.<br><br>Coding for kids lays the groundwork for our world's technology, from microprocessors in everyday items like refrigerators and water heaters to sophisticated programs that run our cars and buildings. Learning to code is a great opportunity for children of all ages to develop their problem-solving and critical thinking skills, while building the necessary focus and organization to see projects through to completion.<br><br>Coding usually begins with drag-and-drop visual programming in which children connect blocks together to make programs. Visual programming teaches the fundamental concepts without typing or syntax by placing the focus on the logic behind the code. Once they've learned the basics, children can transition to <a href="/parents/curriculum/real-world-python/">real-world programming languages like Python</a>, JavaScript, and C.<br><br>From online coding courses and games to offline learning, from in-person coding instruction to live online tutoring, there are endless coding resources available. The best coding platforms and programs like Scratch, CodeHS, and Tynker give children of all ages and experience levels the ability to code while making the process fun and engaging.</div>
+            </details>
+            
+            <details class="ty-faq__item">
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">Why should we use Tynker coding for kids?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">Tynker is the world’s number one coding platform for children ages 5 to 18 for a reason—it works! Tynker powers the creativity of over 100 million students and serves thousands of schools and educators worldwide.<br><br>Tynker’s award-winning, gamified courses and coding for kids activities encourage kids to complete projects as they have fun, allowing them to progress from novices to experts using languages like Python. Tynker’s interactive lessons have built-in tutorials for all ages and skill levels. Our highly-rated mobile app (4.7 stars) lets students take Tynker on the go. Learning how to code with Tynker unlocks and empowers children’s creativity, teaching them life-long skills they can use today and into the future.</div>
+            </details>
+            
+            <details class="ty-faq__item">
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">How do I teach my 7 year old code?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">Learning to code is for everyone; you don't have to be good at math or a "techie" to learn how to code. Kids as young as five can learn to code and pick it up faster than most adults. Tynker Junior is a fun, interactive way to spark your kid's interest in coding. Kids (ages 5-7) learn coding basics by connecting picture blocks to move their characters. Tynker's immersive game-like coding courses and interactive lessons with built-in tutorials are perfect for beginners 5+ through experts 18+.</div>
+            </details>
+            
+            <details class="ty-faq__item">
+                <summary class="ty-faq__summary">
+                    <h3 class="ty-faq__question">What options are there for coding for teens?</h3>
+                    <svg class="ui-icon ty-faq__icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M0 256h1024l-512 512z"/></svg>
+                </summary>
+                <div class="ty-faq__answer">CodeHS has a curriculum for high school students. View <a href="https://codehs.com/curriculum/">CodeHS</a> for more information.<br><br>Tynker has coding for kids courses that align with Common Core (CCSS-ELA and CCSS-Math), NGSS and the UK National Curriculum.</div>
+            </details>
+            
+        </div>
+    </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is coding good for kids?", "acceptedAnswer": {"@type": "Answer", "text": "We're living during a high-tech revolution, witnessing life-changing advancements in medicine, environmental conservation, and much more. At the core of all these amazing projects and discoveries is CODE. Code can be the thing that differentiates your child from peers and allows them to stand out as an asset for companies when they are looking for employment. The children who learn to code today will become the creators of the technology tomorrow. Learning how to code can help children make a major contribution to the world that they live in and make a lasting impact.\u003Cbr\u003E\u003Cbr\u003EAs kids and teens \u003Ca href=\"/\"\u003Elearn to code\u003C/a\u003E, they also build essential skills like \u003Ca href=\"/parents/curriculum/creating-with-code/skills\"\u003Ecritical thinking\u003C/a\u003E, logic, and problem-solving. They learn to logically sequence events, create playable games, tell good stories, and model real situations. They also learn computational thinking by developing algorithmic and design thinking abilities. Coding for kids has become an essential element of a child's education and an excellent way to express their creativity and imagination."}}, {"@type": "Question", "name": "How do I start my child coding?", "acceptedAnswer": {"@type": "Answer", "text": "Coding, otherwise known as programming, is a creative activity for all children. Your child might not care about writing data processing algorithms, but they might enjoy creating games, \u003Ca href=\"/parents/curriculum/creative-coding/\"\u003Eprogramming music\u003C/a\u003E, designing websites, or just playing with code. Learning to code is for everyone; you don't have to be good at math or a \"techie\" to learn how to code. Kids as young as five can learn to code and pick it up faster than most adults.\u003Cbr\u003E\u003Cbr\u003EWhen your kids are starting, pick a program like MIT's Scratch or Tynker Junior app. The visual style of these programs makes it easy for young children to learn to code. Scratch and Tynker have a graphical interface that works. Drag-and-drop code blocks snap together. Pieces of code that don\\'t make computational sense won't fit together, making syntax errors impossible.\u003Cbr\u003E\u003Cbr\u003EOlder children can learn to code with Python by building games, art, music, and more. Some programs like Tynker offer a placement test to set your child on the right track for their age and experience level."}}, {"@type": "Question", "name": "What age is best to introduce coding to kids?", "acceptedAnswer": {"@type": "Answer", "text": "Every child learns at their own pace. They can learn different subjects at varying rates and ways. Experts believe that children should learn coding at an early age. According to MIT, the best age for kids to start learning coding languages such as Scratch Jr or Tynker Jr is from 5 to 7. Many programs allow your children to progress at their own pace or hire an instructor to help them move along.\u003Cbr\u003E\u003Cbr\u003EWith Tynker, a placement test will place your child on the correct path based on age and skill level, and Tynker supports children up to age 18 with real-world text languages like Python and JavaScript. Children progress to more difficult coding courses with the support of interactive tutorials and video instructions at their own pace."}}, {"@type": "Question", "name": "Which is the best coding for kids program?", "acceptedAnswer": {"@type": "Answer", "text": "With so many great services available, learning to code has never been easier! For example, Scratch and Tynker provide innovative visual coding languages that make coding fun. Coding is a great way to broaden your child's worldview and develop their creativity, critical thinking, and problem-solving skills. Here are a few coding for kids options to review:\u003Cbr\u003E\u003Cbr\u003E\u003Cstrong\u003EGame-based learning\u003C/strong\u003E —Game-based platforms such as Tynker and the challenges on CodeHS motivate kids to use code to complete game levels.\u003Cbr\u003E\u003Cbr\u003E\u003Cstrong\u003EOnline courses\u003C/strong\u003E —Enroll in a \u003Ca href=\"/parents/curriculum/python-fundamentals/\"\u003EPython\u003C/a\u003E or \u003Ca href=\"/parents/curriculum/web-dev/courses/\"\u003EJavaScript course\u003C/a\u003E on CodeHS or Tynker. Tynker offers advanced courses like \u003Ca href=\"/courses/intro-cs-art\"\u003EProcessing 1, using p5.js\u003C/a\u003E to introduce the foundational concepts of art and computer science.\u003Cbr\u003E\u003Cbr\u003E\u003Cstrong\u003EUse a book\u003C/strong\u003E —Learn by following along with books like \u003Cem\u003EMission Python, Super Scratch Programming Adventure, or Coding with Minecraft\u003C/em\u003E.\u003Cbr\u003E\u003Cbr\u003E"}}, {"@type": "Question", "name": "Why is coding needed?", "acceptedAnswer": {"@type": "Answer", "text": "Coding is the method of giving a computer instructions to perform a specific task. You may also hear coding referred to as software programming or computer programming. These instructions are communicated using a language that computers can understand, like visual blocks, JavaScript and Python.\u003Cbr\u003E\u003Cbr\u003ECoding for kids lays the groundwork for our world's technology, from microprocessors in everyday items like refrigerators and water heaters to sophisticated programs that run our cars and buildings. Learning to code is a great opportunity for children of all ages to develop their problem-solving and critical thinking skills, while building the necessary focus and organization to see projects through to completion.\u003Cbr\u003E\u003Cbr\u003ECoding usually begins with drag-and-drop visual programming in which children connect blocks together to make programs. Visual programming teaches the fundamental concepts without typing or syntax by placing the focus on the logic behind the code. Once they've learned the basics, children can transition to \u003Ca href=\"/parents/curriculum/real-world-python/\"\u003Ereal-world programming languages like Python\u003C/a\u003E, JavaScript, and C.\u003Cbr\u003E\u003Cbr\u003EFrom online coding courses and games to offline learning, from in-person coding instruction to live online tutoring, there are endless coding resources available. The best coding platforms and programs like Scratch, CodeHS, and Tynker give children of all ages and experience levels the ability to code while making the process fun and engaging."}}, {"@type": "Question", "name": "Why should we use Tynker coding for kids?", "acceptedAnswer": {"@type": "Answer", "text": "Tynker is the world’s number one coding platform for children ages 5 to 18 for a reason—it works! Tynker powers the creativity of over 100 million students and serves thousands of schools and educators worldwide.\u003Cbr\u003E\u003Cbr\u003ETynker’s award-winning, gamified courses and coding for kids activities encourage kids to complete projects as they have fun, allowing them to progress from novices to experts using languages like Python. Tynker’s interactive lessons have built-in tutorials for all ages and skill levels. Our highly-rated mobile app (4.7 stars) lets students take Tynker on the go. Learning how to code with Tynker unlocks and empowers children’s creativity, teaching them life-long skills they can use today and into the future."}}, {"@type": "Question", "name": "How do I teach my 7 year old code?", "acceptedAnswer": {"@type": "Answer", "text": "Learning to code is for everyone; you don't have to be good at math or a \"techie\" to learn how to code. Kids as young as five can learn to code and pick it up faster than most adults. Tynker Junior is a fun, interactive way to spark your kid's interest in coding. Kids (ages 5-7) learn coding basics by connecting picture blocks to move their characters. Tynker's immersive game-like coding courses and interactive lessons with built-in tutorials are perfect for beginners 5+ through experts 18+."}}, {"@type": "Question", "name": "What options are there for coding for teens?", "acceptedAnswer": {"@type": "Answer", "text": "CodeHS has a curriculum for high school students. View \u003Ca href=\"https://codehs.com/curriculum/\"\u003ECodeHS\u003C/a\u003E for more information.\u003Cbr\u003E\u003Cbr\u003ETynker has coding for kids courses that align with Common Core (CCSS-ELA and CCSS-Math), NGSS and the UK National Curriculum."}}]}</script>
+
+ <div>
+  <div id="join-view" ui-view="">
+  </div>
+ </div>
+
+            </div>
+        </div>
+        <div class="content__right"></div>
+    </main>
+    
+    
+    
+    
+
+    
+    
+    
+    <footer class=" ">
+        <div class="footer-top zf-row">
+            <div class="footer-about zf-column small-12 medium-4 large-4 xlarge-4">
+                <h2>About</h2>
+                <p>Tynker is the world’s leading K-12 creative coding platform, enabling students of all ages to learn to code at home, school, and on the go. Tynker’s highly successful coding curriculum has been used by one in three U.S. K-8 schools, 150,000 schools globally, and over 100 million kids across 150 countries.</p>
+            </div>
+            <div class="footer-links zf-column small-12 medium-8 large-8 xlarge-8">
+                <div class="zf-row footer-links-mweb">
+                    <div class="zf-column small-3">
+                        <h2>Resources</h2>
+                        <ul>
+                            <li><a class="ty-link --secondary --light --novisit" href="/blog/" rel="noreferrer">Blog</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/about/">About Us</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/support/">Support</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/about/press/">Press</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="//ats.rippling.com/codehs/jobs" rel="noreferrer">Jobs</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/mobile/">Mobile Apps</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/sitemap/">Sitemap</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="//shop.tynker.com" target="_blank" rel="noreferrer">Store</a></li>
+                        </ul>
+                    </div>
+                    <div class="zf-column small-3">
+                        <h2>Parents</h2>
+                        <ul>
+                            <li><a class="ty-link --secondary --light --novisit" href="/parents/">Overview</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/parents/curriculum/">Curriculum</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/parents/curriculum/minecraft/">Minecraft Coding</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/parents/gift">Give a Gift</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/redeem/">Redeem</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/coding-for-kids/what-is-coding-for-kids">Why Coding</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/blog/category/success-stories/featured-makers/">Featured Makers</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/parents/pricing/">Plans &amp; Pricing</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/summer/">Summer</a></li>
+                        </ul>
+                    </div>
+                    <div class="zf-column small-3">
+                        <h2>Play</h2>
+                        <ul>
+                            <li><a class="ty-link --secondary --light --novisit" href="/play/">Coding Games</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/">Minecraft</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/skins/">Minecraft Skins</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/skins/skin-editor/">Minecraft Skin Editor</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/mobs/">Minecraft Mobs</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/blocks/">Minecraft Blocks</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/addons/">Minecraft Add-ons</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/items/">Minecraft Items</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/mods/">Minecraft Mods</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/minecraft/courses/">Minecraft Courses</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/play/code-jam/">Code Jam</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/hour-of-code/">Hour of Code</a></li>
+                        </ul>
+                    </div>
+                    <div class="zf-column small-3">
+                        <h2>Educators</h2>
+                        <ul>
+                            <li><a class="ty-link --secondary --light --novisit" href="/school/">Overview</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/school/coding-curriculum/">School Curriculum</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/free-classroom-school/coding-curriculum">Free Classroom</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/elementary-school/coding-curriculum">Elementary</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/middle-school/coding-curriculum">Middle School</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/high-school/coding-curriculum">High School</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/apcs-school/coding-curriculum/apcs-principles">AP CS Courses</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/k2-school/coding-curriculum">K-2 School</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/k8-school/coding-curriculum">K-8 School</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/school/standards/">Standards Alignment</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/school/training/">PD</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/hour-of-code/teacher">Hour of Code</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/school/stem?t=physical+science">STEM Projects</a></li>
+                            <li><a class="ty-link --secondary --light --novisit" href="/school/coding-curriculum/request">Request a Quote</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="zf-row zf-column">
+                &copy; 2026 CodeHS        <a class="ty-link --secondary --light --novisit" href="/terms/" target="_blank">Terms &amp; Conditions</a>
+                <a class="ty-link --light  --novisit text-uppercase" href="/privacy/student" target="_blank">Privacy Policy</a>
+                <a class="ty-link --secondary --light --novisit" href="/kids-online-safety" target="_blank">Kids &amp; Online Safety</a>
+                <a class="ty-link --secondary --light --novisit" href="/about/">About Us</a>
+                <a class="ty-link --secondary --light --novisit info" href="/about/contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    
+
+    
+    
+    
+    <script src="/static/js/a11y-keys.36e6d402a1a0.js" defer></script>
+    <script src="/static/js/no-double-submit.14513b1db1d5.js" defer></script>
+    <script type="text/javascript" src="/js/lib/foundation/foundation.min.js"></script>
+    <script type="text/javascript" src="/js/lib/jquery.cookie.js"></script>
+    <script type="text/javascript" src="/js/lib/jquery-modal/jquery.modal.min.js"></script>
+    <script type="text/javascript" src="/js/lib/jquery-ddslick/jquery.ddslick.custom.min.js"></script>
+    <script type="text/javascript" src="/js/lib/jquery-slick/slick.min.js"></script>
+    
+    
+    
+    
+    
+    <script type="text/javascript" src="/js/jquery-plugins/jquery.avatar.js"></script>
+    <script type="text/javascript" src="/global/js/header.js"></script>
+    <script type="text/javascript" src="/ext/spine.js"></script>
+    <script type="text/javascript" src="/js/chooseavatar.js"></script>
+
+    <script id="site-state" type="application/json">
+    
+    
+    {"csrf_key":"csrf_token_site","isUserLoggedIn":false,"enableJoinForFree":true}</script>
+
+    <script>
+        // Initialize Foundation (off-canvas, accordion menu, equalizer) and the
+        // shared lazy-image loader — the two behaviors the marketing markup needs
+        // beyond header.js. Mirrors the live page's document-ready bootstrap.
+        $(document).ready(function () {
+            $(document).foundation();
+            var imageObserver = new IntersectionObserver(function (entries, observer) {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        var image = entry.target;
+                        image.src = image.dataset.src;
+                        image.classList.remove('lazy-img');
+                        imageObserver.unobserve(image);
+                    }
+                }
+            });
+            document.querySelectorAll('.lazy-img').forEach(function (el) {
+                imageObserver.observe(el);
+            });
+            
+            // #1196: port of live's `landingModal` directive (site_webpack
+            // bundle) for logged-out visitors. A [landing-modal] Reveal opens
+            // after its `timeout` ms, or at once without one; the 40%-off
+            // #anon-promo-modal opens once per browser session, keyed by the
+            // same sessionStorage flag live (and the /parents/ page) uses.
+            $('[landing-modal]').each(function () {
+                var $modal = $(this);
+                var once = this.id === 'anon-promo-modal';
+                function open() {
+                    if (once) {
+                        if (JSON.parse(sessionStorage.getItem('anon-promo-modal'))) return;
+                        sessionStorage.setItem('anon-promo-modal', true);
+                    }
+                    $modal.foundation('open');
+                }
+                var timeout = parseInt($modal.attr('timeout'), 10);
+                if (timeout) setTimeout(open, timeout); else open();
+            });
+            
+        });
+    </script>
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+<script>
+(function () {
+    var routes = [
+        [/^#\/login\/smartpass\/?/i, "/auth/login/smartpass/"],
+        [/^#\/(login|sign-?in)\/?/i, "/auth/login/"],
+        [/^#\/join\/teacher/i, "/auth/signup/teacher/"],
+        [/^#\/join\/parent/i, "/auth/signup/parent/"],
+        [/^#\/join\/student/i, "/auth/signup/student/class/"],
+        [/^#\/(join|signup)\b/i, "/auth/get-started/"]
+    ];
+
+    function redirect() {
+        var h = window.location.hash || "";
+        for (var i = 0; i < routes.length; i++) {
+            if (routes[i][0].test(h)) {
+                // Carry any query tail on the hash route (campaign params like
+                // #/join/teacher/?ebook=... or #/join/?cdp=1) onto the target
+                // page so downstream tracking still sees them.
+                var q = "";
+                var qi = h.indexOf("?");
+                if (qi !== -1) q = h.slice(qi);
+                window.location.replace(routes[i][1] + q);
+                return;
+            }
+        }
+    }
+
+    window.addEventListener("hashchange", redirect);
+    redirect();  // honor a deep link to #/join* or #/login* on initial load
+})();
+</script>
+
+    
+
+
+
+
+
+
+
+
+
+
+<div class="cookie-settings --basic hide" id="ty-cookie-settings" role="dialog"
+     aria-label="Cookie settings" aria-live="polite">
+  <div class="cookie-settings__basic">
+    <p>
+      We use cookies to enhance your experience and ensure the proper use of our
+      website.
+    </p>
+    <div class="cookie-settings__actions">
+      <div>
+        <a href="javascript:void(0)" role="button" data-cookie-manage><b>Manage cookies</b></a>
+      </div>
+      <div>
+        <a class="button small secondary" href="javascript:void(0)" role="button" data-cookie-accept-all>Accept all</a>
+      </div>
+    </div>
+  </div>
+  <form class="cookie-settings__advanced" data-cookie-save>
+    <p class="heading">Manage Cookie Preferences</p>
+    <p>You can view and change Tynker's website cookie preference.</p>
+    <ul class="cookie-settings__options">
+      <li>
+        <span class="option-label">Essential</span>
+        <span class="switch-label --disabled"
+              title="Essential Cookies are required for providing you with features or services that you have requested. For example, certain Cookies enable you to log into secure areas of our Services.">Always on <span class="switch-label-icon">?</span></span>
+      </li>
+      <li>
+        <span class="option-label">Functional</span>
+        <label class="ty-switch"><input type="checkbox" name="f" aria-label="Functional cookies"><span class="ty-switch__track"></span></label>
+      </li>
+      <li>
+        <span class="option-label">Performance</span>
+        <label class="ty-switch"><input type="checkbox" name="p" aria-label="Performance cookies"><span class="ty-switch__track"></span></label>
+      </li>
+      <li>
+        <span class="option-label">Advertising</span>
+        <label class="ty-switch"><input type="checkbox" name="a" aria-label="Advertising cookies"><span class="ty-switch__track"></span></label>
+      </li>
+    </ul>
+    <div class="cookie-settings__actions">
+      <div>
+        <a href="/privacy/non-student"><b>Learn more</b></a>
+      </div>
+      <div>
+        <input class="button small secondary" type="submit" value="Save">
+      </div>
+    </div>
+  </form>
+  <a class="cookie-settings__close" href="javascript:void(0)" role="button" aria-label="Close" data-cookie-close><svg class="ui-icon" width="1em" height="1em" style="vertical-align:-0.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+</div>
+
+<style>
+/* Ported from cookie-settings.directive.scss (bottom-left flyout). */
+.cookie-settings {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  width: 295px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 2px 1px 17px #0000005e;
+  overflow-y: hidden;
+  z-index: 2147483646;
+  padding: 1rem;
+  transition: max-height 1s ease-in;
+  font-family: "Open Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #25293a;
+  box-sizing: border-box;
+}
+.cookie-settings.hide { display: none; }
+.cookie-settings.--basic { max-height: 180px; }
+.cookie-settings.--advanced { max-height: 365px; }
+.cookie-settings.--basic .cookie-settings__advanced,
+.cookie-settings.--advanced .cookie-settings__basic { display: none; }
+.cookie-settings a,
+.cookie-settings p { font-size: 14px; }
+.cookie-settings p { margin: 0 0 8px; line-height: 1.4; }
+.cookie-settings p.heading { font-weight: bold; margin-bottom: 2px; }
+.cookie-settings a { color: #0058d7; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cookie-settings a:hover { text-decoration: underline; }
+}
+.cookie-settings__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* "Accept all" / "Save" — blue pill (live shows a blue ACCEPT ALL button). */
+.cookie-settings .button.secondary {
+  display: inline-block;
+  margin-bottom: 0;
+  background: #0058d7;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cookie-settings .button.secondary:hover { background: #0046ac; text-decoration: none; }
+}
+.cookie-settings__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 4px 8px;
+  color: #a8a8a8;
+  font-size: 22px;
+  line-height: 1;
+}
+.cookie-settings__options { list-style: none; margin: 0 0 8px; padding: 0; font-size: 12px; }
+.cookie-settings__options li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 0;
+}
+.cookie-settings__options .option-label { display: block; font-weight: bold; }
+.cookie-settings__options .switch-label.--disabled { color: #b5b5b5; }
+.cookie-settings__options .switch-label-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  padding-left: 5px;
+  border-radius: 15px;
+  background-color: #b5b5b5;
+  color: #555;
+  font-size: 11px;
+  font-weight: bold;
+}
+/* Simple toggle switch for the Functional/Performance/Advertising options. */
+.ty-switch { position: relative; display: inline-block; width: 34px; height: 18px; }
+.ty-switch input { opacity: 0; width: 0; height: 0; }
+.ty-switch__track {
+  position: absolute;
+  inset: 0;
+  background: #cdcdcd;
+  border-radius: 18px;
+  transition: background 0.15s;
+}
+.ty-switch__track::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+.ty-switch input:checked + .ty-switch__track { background: #0058d7; }
+.ty-switch input:checked + .ty-switch__track::before { transform: translateX(16px); }
+@media print { .cookie-settings { display: none !important; } }
+</style>
+
+<script>
+(function () {
+  var COOKIE = "ty_cookie_consent";
+  function hasConsent() {
+    return document.cookie.split("; ").some(function (c) {
+      return c.indexOf(COOKIE + "=") === 0;
+    });
+  }
+  function recordConsent(list) {
+    // Persist the recorded-consent decision (list of granted categories) for a
+    // year, mirroring legacy's server-side consent timestamp gate.
+    var val = encodeURIComponent(list.join(""));
+    document.cookie = COOKIE + "=" + val + ";path=/;max-age=" + (60 * 60 * 24 * 365) + ";samesite=lax";
+  }
+  var el = document.getElementById("ty-cookie-settings");
+  if (!el) return;
+  // Only open the flyout when we have no recorded consent yet (legacy: open()
+  // iff !consentTimestamp).
+  if (!hasConsent()) { el.classList.remove("hide"); }
+
+  function close() { el.classList.add("hide"); }
+
+  el.querySelector("[data-cookie-manage]").addEventListener("click", function () {
+    el.classList.remove("--basic");
+    el.classList.add("--advanced");
+  });
+  el.querySelector("[data-cookie-accept-all]").addEventListener("click", function () {
+    recordConsent(["e", "f", "p", "a"]);
+    close();
+  });
+  el.querySelector("[data-cookie-close]").addEventListener("click", function () {
+    // Closing without a choice still records the essential-only baseline so the
+    // flyout stays dismissed (legacy hides on close).
+    if (!hasConsent()) { recordConsent(["e"]); }
+    close();
+  });
+  el.querySelector("[data-cookie-save]").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var list = ["e"];
+    ["f", "p", "a"].forEach(function (k) {
+      var box = el.querySelector('input[name="' + k + '"]');
+      if (box && box.checked) list.push(k);
+    });
+    recordConsent(list);
+    close();
+  });
+
+  // Legacy footers wire "Do Not Sell My Personal Information" anchors to
+  // cookieSettings.openClicked — reopen the flyout on the Manage-preferences
+  // view. Delegated so it works for any page that includes this template
+  // alongside the (href-less) anchor.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("a.do-not-sell-my-personal-information");
+    if (!link) { return; }
+    e.preventDefault();
+    el.classList.remove("hide", "--basic");
+    el.classList.add("--advanced");
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "slug": "pbs-kids-video",
+  "itemName": "PBS KIDS Video",
+  "runId": "20261226-083903-313038",
+  "evaluatedAt": "2026-12-26T08:44:50Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 8,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Это удобный видеосервис для семей с детьми, где собраны тематические мультфильмы и праздничные выпуски любимых шоу. Здесь можно посмотреть такие истории, как 54-минутный фильм «Arthur Arthur's Perfect Christmas» или новые эпизоды «Weather Hunters».",
+    "pros": [
+      "Большой выбор видео, включая получасовые праздничные серии шоу вроде «Rosie's Rules» и «Lyla in the Loop».",
+      "Тематические картины разной длительности, такие как 47-минутный выпуск «Let's Go Luna!».",
+      "Доступ к полным эпизодам и специальным шоу, включая «Carnival of the Animals» и «Weather Hunters Christmas in Africa»."
+    ],
+    "tradeoffs": [
+      "Контент представлен конкретным набором праздничных фильмов и эпизодов, поэтому выбор ограничен только доступными в текущей подборке видео."
+    ],
+    "verdict": "Сервис отлично подойдёт родителям, которые ищут добрые детские мультфильмы и тематические праздничные спецвыпуски для совместного просмотра. Если вам нужен постоянный доступ к бесконечным сериалам вне этой подборки, стоит учесть ограниченный список доступных историй.",
+    "faq": [
+      {
+        "q": "Сколько длятся новогодние истории на сайте?",
+        "a": "Продолжительность разная: например, выпуск «Rosie's Rules» идет 25 минут, а фильм «Arthur Arthur's Perfect Christmas» — 54 минуты."
+      },
+      {
+        "q": "Какие новые серии можно посмотреть с ребенком?",
+        "a": "На платформе доступны свежие эпизоды шоу «Weather Hunters», включая специальный выпуск «Christmas in Africa» на 23 минуты."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (2) на 2026-12-26.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-pbs-kids-video-1",
+    "itemId": "pbs-kids-video",
+    "version": 1,
+    "locale": "ru",
+    "summary": "PBS KIDS Video: draft v1 (8 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-4f357fe11ed0",
+      "clm-aa2a8469699d",
+      "clm-f0f07d152ecf",
+      "clm-73ef0fe34036",
+      "clm-90bff449933e",
+      "clm-c52b063cc260",
+      "clm-40d427da76b2",
+      "clm-peer-pbs-kids-video-audible-kids"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-26T08:44:50Z"
+  }
+}

@@ -1,0 +1,2535 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <title>Starfall Education: Kids Games, Movies, Books & Music for K-5 and above</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+  <meta name="description"
+        content="At Starfall, children have fun while they learn - specializing in reading, phonics & math - educational games, movies, books, songs, and more for children K-5 and above."/>
+  <link rel="canonical" href="https://www.starfall.com/">
+  <link rel="stylesheet" href="/gi/_font/liberationsans/stylesheet.css">
+  <link rel="stylesheet" href="/gi/_font/liberationsansbold/stylesheet.css">
+  <link rel="stylesheet" href="/gi/_font/StarfallvBP/StarfallvBP.css">
+  <link rel="stylesheet" href="/gi/_font/Lexend/Lexend.css">
+  <script src="/h/_js/starfall/global/Cookies.js?ds=20211123"></script>
+  <script src="/h/_js/jquery/jquery-4.0.0.min.js?ds=20260901"></script>  
+  <script src="/h/_js/starfall/utils/indices.js?ds=20250630"></script>
+    <link rel="stylesheet" href="/h/_css/indices.css?ds=20260611">
+    <link rel="stylesheet" href="/h/_css/indices-topnav.css?ds=20260219">  <style>
+
+      /* ------------------------------------------------------------------- */
+      /*  02. Layout Components
+      ---------------------------------------------------------------------- */
+
+      /* Common Styles */
+      * {
+          padding: 0;
+          box-sizing: border-box;
+          list-style: none;
+          text-decoration: none;
+          border: 0;
+          outline: 0;
+          /*font: inherit;*/
+          vertical-align: baseline;
+          margin: 0;
+      }
+
+      html {
+          -webkit-text-size-adjust: 100%; /* Prevent font scaling in landscape while allowing user zoom */
+          -moz-text-size-adjust: 100%;
+          -ms-text-size-adjust: 100%;
+          text-size-adjust: 100%;
+          overflow-x: hidden;
+          scroll-behavior: smooth;
+          scroll-padding-top: 80px;
+          font-size: 16px;
+      }
+
+      body {
+          padding-bottom: 0px !important;
+          background-color: #5fe8ff;
+          font-family: "Helvetica Neue", Arial, "sans-serif";
+          background: linear-gradient(to bottom, #00ccff, #dcfbff);
+          overflow-x: hidden;
+      }
+
+      .kindergarten-grades-section {
+          max-width: 95%;
+          margin: auto;
+          position: relative;
+          z-index: 10;
+      }
+
+      .kindergarten-grades-section a {
+          display: block;
+          transition: transform 0.3s;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+          .kindergarten-grades-section a:hover {
+              transform: scale(1.1);
+          }
+      }
+
+
+      .kindergarten-grades-section a:focus-visible {
+          border-radius: 6px;
+          outline: 2px solid #000;
+          box-shadow: inset 0px 0px 0px 2px #fff;
+          display: block;
+      }
+
+
+      /* ---------------------------------- */
+      /* Homepage
+      ------------------------------------- */
+      header {
+
+      }
+
+      .logo img {
+          display: block;
+      }
+
+      .logo {
+          width: 26%;
+      }
+
+      .menu-bar {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          -webkit-align-items: center;
+          justify-content: flex-end;
+          -webkit-justify-content: flex-end;
+      }
+
+      .d-flex {
+          display: flex;
+          flex-wrap: wrap;
+      }
+
+      .align-items-center {
+          align-items: center;
+          -webkit-align-items: center;
+      }
+
+      .justify-content-center {
+          justify-content: center;
+          -webkit-justify-content: center;
+      }
+
+      .menu-bar li a {
+          font-family: 'VAGzStarBold';
+          color: #fdfefd;
+          font-size: 22px;
+          padding: 16px 15px 12px;
+          margin-left: 5px;
+          margin-right: 5px;
+          transition: 0.3s;
+          letter-spacing: 0.5px;
+          display: inline-block;
+      }
+
+      .menu-bar li {
+          position: relative;
+      }
+
+      .menu-bar li::before {
+          position: absolute;
+          content: "";
+          background: #98ca83;
+          width: 3.5px;
+          height: 100%;
+          left: 0;
+          border-radius: 5px;
+      }
+
+      li.mobile-icon::before {
+          position: absolute;
+          content: "";
+          background: none;
+          width: 0;
+          height: 100%;
+          left: 0;
+          border-radius: 0;
+      }
+
+      li.mobile-icon a {
+          padding: 0px;
+          display: flex;
+          align-items: center;
+      }
+
+      li.mobile-icon img {
+          height: 54px;
+      }
+
+      .menu-bar li:last-child:after {
+          position: absolute;
+          content: "";
+          background: #98ca83;
+          width: 3.5px;
+          height: 100%;
+          right: 0;
+          border-radius: 5px;
+      }
+
+      .menu-bar li a:hover {
+          color: #fdfe7e;
+      }
+
+      .hamburger-element {
+          background-color: transparent;
+          margin: 0 0 0 50px;
+          cursor: pointer;
+          font-size: 2.4em;
+          color: #fff;
+          margin-left: 15px !important;
+          font-family: VAGzStarThin;
+      }
+
+      .hamburger-element:hover {
+          color: #fdfe7e;
+      }
+
+      nav a:focus-visible,
+      .hamburger-element:focus-visible {
+          border-radius: 6px;
+          box-shadow: inset 0 0 0 2px #fff;
+          display: block;
+          color: #fdfe7e;
+      }
+
+      .mobile-menu-block-container a:focus-visible {
+          border-radius: 6px;
+          box-shadow: inset 0 0 0 2px #000;
+      }
+
+      .banner-section {
+          border-bottom: 0;
+          position: relative;
+          float: left;
+          width: 100%;
+          /*height: calc(800px - 65px);*/
+          max-height: 735px;
+          height: calc(100vh - 65px);          
+          min-height: 728px;
+      }
+
+      section {
+          position: relative;
+          float: left;
+          width: 100%;
+      }
+
+      .kindergarten-grades-section img {
+          max-width: 380px;
+          padding: 4px;
+          display: block;
+          width: 100%;
+      }
+
+      .kindergarten-grades-section {
+          display: flex;
+          justify-content: center;
+          padding: 35px 0 0 0;
+      }
+
+      .kindergarten-grades-section > div {
+          margin: 0 35px;
+      }
+
+      .banner-links-block li a {
+          font-weight: bold;
+          color: #000690;
+          padding: 0 15px;
+          font-size: 18px;
+          transition: 0.3s;
+          position: relative;
+      }
+
+      .banner-links-block li a:hover {
+          color: #000000;
+      }
+
+      .banner-links-block li a::after {
+          background: #000690;
+          width: 8px;
+          height: 8px;
+          position: absolute;
+          right: -4px;
+          top: 50%;
+          transform: translateY(-50%);
+          border-radius: 50px;
+          content: '';
+      }
+
+      .banner-links-block li:last-child a::after {
+          display: none;
+      }
+
+      .banner-links-block {
+          width: 100%;
+          max-width: 1080px;
+          margin: auto;
+      }
+
+      section.home-accessibility-section {
+          font-weight: bold;
+          background-color: #47e500;
+          padding: 0px 0 15px;
+          color: #003300;
+      }
+
+      .home-accessibility-section {
+
+      }
+
+      h2 {
+          text-align: center;
+          margin: 15px auto;
+          font-size: 1.2rem;
+      }
+
+      .home-accessibility-block h2 {
+          text-align: center;
+      }
+
+      .home-accessibility-block h2 a {
+          color: #0000e4;
+          font-size: 1.2em;
+          text-decoration: underline;
+      }
+
+      .home-accessibility-block h2 a:focus {
+          outline: 2px solid #fff;
+      }
+
+      .home-accessibility-block h1 {
+          font-size: 1.2rem;
+          text-align: center;
+          margin: 30px 0px 30px 0px;
+          padding: 0px;
+      }
+
+      .home-accessibility-block a,
+      .home-accessibility-block button {
+          text-decoration: underline;
+          cursor: pointer;
+      }
+
+      .home-accessibility-block a:hover,
+      .home-accessibility-block a:active,
+      .home-accessibility-block button:hover,
+      .home-accessibility-block button:active {
+          color: #000;
+      }
+
+      .home-accessibility-block p {
+          font-size: 15px;
+          padding: 0 0 12px 0;
+          line-height: 20px;
+      }
+
+      .mobile-menu-block {
+          position: absolute;
+          right: -100%;
+          background: #fff;
+          height: 100vh;
+          z-index: 99;
+          top: 0;
+          width: 500px;
+          opacity: 0;
+          transition: 0.3s all ease-in-out;
+          box-shadow: 0 0 49px rgba(0, 0, 0, 0.15);
+      }
+
+      .mobile-menu-block.is-open {
+          opacity: 1;
+          right: 0;
+          transition: 0.3s all ease-in-out;
+      }
+
+      img.closeNav {
+          width: 32px;
+          position: absolute;
+          right: 25px;
+          top: 25px;
+          cursor: pointer;
+      }
+
+      .mobile-menu-block li a {
+          color: #333333;
+          font-weight: bold;
+          padding: 11px 5px 11px 5px;
+          transition: 0.3s;
+      }
+
+      .mobile-menu-block li a:hover {
+          color: #333333;
+          opacity: 0.8;
+      }
+
+      .mobile-menu-block li::before {
+          display: none !important;
+      }
+
+      .mobile-menu-block li:last-child:after {
+          display: none !important;
+      }
+
+      .mobile-menu-block ul {
+          padding: 48px 0 0 48px;
+      }
+
+      .mobile-menu-block-overlay {
+          position: absolute;
+          right: 0;
+          top: 0;
+          width: 100%;
+          height: 100vh;
+          background: rgba(0, 0, 0, 0.1);
+          z-index: -99;
+          opacity: 0;
+          transition: 0.4s all ease-in-out;
+      }
+
+      .mobile-menu-block-overlay.is-active {
+          opacity: 1;
+          z-index: 9;
+      }
+
+      .home-accessibility-section .home-accessibility-block {
+          /*margin-top: -47px;*/
+      }
+
+      .home-accessibility-section .home-accessibility-block.privacy-showing {
+          /*margin-top:0px;*/
+      }
+
+      .home-accessibility-section {
+
+      }
+
+
+      /*.banner-links-block li a:focus span,*/
+      /*.home-accessibility-block a:focus,*/
+      /*.home-accessibility-block a:focus-visible {*/
+      /*    box-shadow: 0px 0px 0px 2px #000000;*/
+      /*}*/
+
+      #policyForm {
+          all: unset; /* Remove all default styles from the form */
+          display: inline;
+      }
+
+      .cookiePolicy-block p button.privacyPolicy-ok {
+          background: #0000e4;
+          color: #fff;
+          text-decoration: none;
+          padding: 3px 8px 1px 8px;
+          border-radius: 3px;
+          margin: 0px 0 0 12px;
+      }
+
+      a.read-more:link,
+      a.read-more:visited {
+          color: #0331ba;
+          text-decoration: underline;
+      }
+
+      a.read-more:hover,
+      a.read-more:active {
+          color: #000;
+      }
+      
+      .see-mobile-apps {
+          font-weight: bold;
+          text-decoration: underline;
+      }
+
+      .home-accessibility-section button {
+          background: none;
+      }
+
+      .hamburgerForm button {
+          background: none;
+      }
+
+      .grades-block.grades-block45 a {
+          position: relative;
+          display: block;
+      }
+
+      /* ---------------------------------- */
+      /* Footer
+      ------------------------------------- */
+      .footer-bg {
+          background-image: url("/h/_images/index/li_footer_art02.png?ds=20260901");
+          background-repeat: repeat-x;
+          background-size: auto 100%;
+          background-position: bottom;
+          height: 336px;
+          clear: both;
+      }
+
+      ul.footer-links li a {
+          padding: 0 12px;
+          font-size: 18px;
+          text-decoration: underline;
+          color: #000690;
+          position: relative;
+      }
+
+      ul.footer-links li:first-child a {
+          border-right: 2px solid #003300;
+      }
+
+      p.footer-copyright-text {
+          margin: 0 auto;
+          max-width: 850px;
+          text-align: center;
+          font-size: 13px;
+          line-height: 18px;
+          padding: 0 0 15px 0;
+      }
+
+      .cookiePolicy-block p {
+          font-size: 15px;
+          line-height: 19px;
+      }
+
+      .cookiePolicy-block {
+          background: #fff;
+          text-align: center;
+          padding: 10px 20px;
+          position: fixed;
+          bottom: 0px;
+          width: 90%;
+          left: 5%;
+          z-index: 10;
+      }
+
+      .cookiePolicy-block p a {
+          color: #0000e4;
+          text-decoration: underline;
+          font-size: 15px;
+          display: inline-block;
+      }
+
+      .cookiePolicy-block p a:hover,
+      .cookiePolicy-block p a:focus,
+      .cookiePolicy-block p a:focus-visible,
+      .privacyPolicy-ok:hover,
+      .privacyPolicy-ok:focus,
+      .privacyPolicy-ok:focus-visible {
+          outline: 2px solid #000000;
+      }
+
+      .privacyPolicy-ok {
+          cursor: pointer;
+          margin: 0 0 0 12px;
+      }
+
+      .cookiePolicy-block.hide-it {
+          display: none;
+      }
+
+      .scroll-down {
+          position: absolute;
+          bottom: 0px;
+          margin: auto;
+          display: flex;
+          justify-content: center;
+          width: 100%;
+          height: 80px;
+          z-index: 2;
+          overflow: hidden;
+      }
+
+      .scroll-down span {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+      }
+
+      .half-circle {
+          width: 100px;
+          height: 100px; /* as the half of the width */
+          background-color: #fff;
+          border-top-left-radius: 110px; /* 100px of height + 10px of border */
+          border-top-right-radius: 110px; /* 100px of height + 10px of border */
+          border-bottom: 0;
+      }
+
+      .accessible-link {
+          position: absolute;
+          right: 10px;
+          bottom: 44px;
+          width: 88px;
+          z-index: 10;
+      }
+
+      .accessible-link img {
+          width: 100%;
+      }
+
+      .offset-right {
+          position: absolute;
+          right: 0px;
+          top: 0px;
+          transform: translate(-60%, -20%);
+      }
+
+      .featured-star,
+      .featured-heart {
+          height: 30%;
+          max-height: 102px;
+          z-index: 10;
+      }
+
+      .floating-container p {
+          max-width: 650px;
+          margin: auto;
+          font-size: 1.15rem;
+      }
+
+      .activity-container {
+          background-color: #fff;
+          border-radius: 10px;
+          padding: 10px;
+          width: calc(25% - 12px);
+          display: flex;
+          flex-direction: column;
+          position: relative;
+          justify-content: space-between;
+      }
+
+      .activity-step {
+          position: absolute;
+          left: 0px;
+          top: 0px;
+          transform: translate(-33%, -43%);
+          background-color: #3B64F7;
+          color: #fff;
+          border: 2px solid #fff;
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+      }
+
+      .activity-container img {
+          width: 100%;
+      }
+
+     
+      .d-sm-block {
+          display: none;
+      }
+
+      .w-100 {
+          width: 100%;
+      }
+
+      .w-50 {
+          width: 50%;
+      }
+
+      .w-25 {
+          width: 25%;
+      }
+
+      .header-large {
+          font-size: 2.35rem;
+          margin-top: 0px;
+          margin-bottom: 0px;
+          font-family: "lexend", Arial, "sans-serif";
+      }
+
+      .header-small {
+          font-size: 20px;
+          font-family: "lexend", Arial, "sans-serif";
+          font-weight: lighter;
+          width: 75%;
+          margin: 15px auto !important;
+      }
+
+      .about-star {
+          position: absolute;
+          z-index: 2;
+      }
+
+      .large-star {
+          height: 100px;
+      }
+
+      
+      
+      
+
+      .members-more-list {
+          display: block;
+      }
+
+      .activity-step-content p {
+          color: #000;
+      }
+      
+      .members-get-more {
+          display: block;
+      }
+
+      .support-our-work-subtitle {
+          font-size: 19px;
+          width: 100%;
+          display: block;
+          color: #005389;
+          font-weight: bold;
+      }
+
+      .support-our-work-subtitle.members-more-toggle {
+          display: none;
+          background-color: transparent;
+          padding: 0;
+          text-align: left;
+      }
+      
+      .members-more-list-item-extra {
+          display: block;
+      }
+      
+      .members-more-list-item {
+          font-weight: bold;
+      }
+
+      .members-more-list-item:focus-visible {
+          outline: 2px solid #000;
+      }
+
+      .plane-banner-large {
+          width: 82%;
+          margin: auto;
+          display: block;
+          max-width: 950px;
+          transform: translateX(6.5%);
+      }
+
+      .plane-banner-small {
+          width: 75%;
+          margin: auto;
+          display: none;
+          transform: translateX(16%);
+      }
+
+      .tagline-img {
+
+          max-width: 500px;
+          width: 90%;
+      }
+
+      .tagline-containter {
+          width: 100%;
+          text-align: center;
+          margin: -19px auto;
+      }
+
+      .tagline-text {
+          position: absolute;
+          width: 100%;
+          display: flex;
+          align-content: center;
+          flex-wrap: wrap;
+          justify-content: center;
+          height: 100%;
+      }
+
+      .tagline-text span {
+          border: 2px solid #fff;
+          box-shadow: 0 5px 0 #00d8fb;
+          color: #09588e;
+          font-style: italic;
+          padding: 6px 20px;
+          border-radius: 11px;
+          font-size: 1.2rem;
+          background-color: rgba(153, 255, 255, .4);
+      }
+
+      .mission-banner {
+          padding: 10px 52px;
+          background: #ffff00;
+          color: #34679a;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.2rem;
+          font-weight: bold;
+          border: 2px solid #fff;
+          clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%, 8% 50%);
+          
+      }
+
+      .mission-shadow {
+          max-width: 80%;
+          filter: drop-shadow(0 0 0 2px #222);
+          filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.35));
+          margin: 0 auto 10px auto;
+      }
+
+      .testimonials-wrapper {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          gap: 15px;
+      }
+
+      .testimonials-container {
+          width: 100%;
+          overflow: hidden;
+      }
+
+      .testimonial-track {
+          display: flex;
+          transition: transform 0.4s ease;
+      }
+
+      .testimonial-item {
+          flex: 0 0 50%;
+          box-sizing: border-box;
+          padding: 0 10px;
+          display: flex;
+          flex-direction: column;
+      }
+
+      .testimonial-box {
+          flex: 1;
+      }
+
+      .testimonial-arrow {
+          flex: 0 0 auto;
+          border: 0;
+          background: none;
+          font-size: 30px;
+          cursor: pointer;
+          transition: opacity 0.2s ease;
+      }
+
+      .testimonial-arrow:focus-visible {
+          outline: 2px solid #000;
+          border-radius: 6px;
+      }
+
+      .testimonial-arrow.disabled {
+          opacity: 0;
+          pointer-events: none;
+      }
+
+      /* ---------------------------------- */
+      /* 03. Media Queries
+      ------------------------------------- */
+      /*----- Breakpoint min-width 1680px -----*/
+      @media only screen and (min-width: 1680px) {
+          .banner-section {
+              background-position: center 100%;
+          }
+
+          body.starfall-homepage div#wrapper {
+              min-height: 100vh;
+              background-color: #78e22a;
+          }
+      }
+
+      /*----- Breakpoint min-width 1880px -----*/
+      @media only screen and (min-width: 1880px) {
+          section.home-accessibility-section {
+              padding: 16px 0 15px;
+          }
+      }
+
+      /*----- Breakpoint min-width 2400px -----*/
+      @media only screen and (min-width: 2400px) {
+
+
+          section.home-accessibility-section {
+              padding: 0 0 15px;
+              float: left;
+              width: 100%;
+          }
+
+          .home-accessibility-section .home-accessibility-block {
+              margin-top: -112px;
+              float: left;
+          }
+
+          .home-accessibility-block h1 {
+              padding: 0 0 15px;
+          }
+
+          .home-accessibility-section .home-accessibility-block {
+              margin-top: -130px;
+          }
+
+      }
+
+      /*----- Breakpoint max-width 1366px -----*/
+      @media only screen and (max-width: 1366px) {
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div {
+              margin: 0 30px;
+          }
+      }
+
+
+      /*----- Breakpoint max-width 1200px -----*/
+      @media only screen and (max-width: 1200px) {
+          .home-accessibility-section .home-accessibility-block {
+              /*margin-top: -59px;*/
+          }
+
+          body.starfall-homepage div#wrapper {
+              min-height: 100vh;
+              background-color: #78e22a;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div {
+              margin: 0;
+              width: 31%;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn {
+              /*justify-content: space-between;*/
+              /*-webkit-justify-content: space-between;*/
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div img {
+              width: 100%;
+          }
+
+          .grades-block.grades-block45 a::after {
+              width: 180px;
+              height: 19.51px;
+          }
+
+          .banner-section.banner-section-threeColumn .banner-links-block {
+
+          }
+
+          .banner-section-threeColumn {
+
+          }
+      }
+
+      /*----- Breakpoint max-width 1100px -----*/
+      @media only screen and (max-width: 1100px) {
+          .mobile-icon {
+              display: none;
+          }
+
+          .menu-bar li::before {
+              display: none;
+          }
+
+          .hamburger-element {
+              width: 38px;
+              margin: 0 0 0 27px;
+          }
+
+          .menu-bar li a {
+              font-size: 15px;
+              padding: 13px 10px 8px;
+          }
+
+          .menu-bar li:last-child::after {
+              display: none;
+          }
+
+          .logo img {
+              max-width: 167px;
+          }
+
+          .mobile-menu-block li a {
+              padding: 0 0 20px 0;
+          }
+
+          .mobile-menu-block ul {
+              padding: 30px 0 0 30px;
+          }
+
+          img.closeNav {
+              width: 22px;
+              right: 20px;
+              top: 20px;
+          }
+
+          .mobile-menu-block {
+              width: 376px;
+          }
+
+          .cookiePolicy-block p {
+              font-size: 13px;
+              line-height: 18px;
+          }
+
+          .cookiePolicy-block {
+              padding: 10px;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div {
+              margin: 0 10px;
+              width: auto;
+          }
+
+          .banner-section-threeColumn .banner-links-block {
+              margin: 27px auto 0;
+          }
+          
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn {
+              justify-content: center;
+              -webkit-justify-content: center;
+          }
+
+          .grades-block.grades-block45 a::after {
+              width: 160px;
+              height: 17.34px;
+              bottom: -18px;
+          }
+
+      }
+
+
+      /*----- Breakpoint max-width 930px -----*/
+      @media only screen and (max-width: 930px) {
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div {
+              margin: 0 -27px;
+              width: 33%;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn {
+              justify-content: space-between;
+              -webkit-justify-content: space-between;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div img {
+              width: 100%;
+          }
+
+          .banner-section-threeColumn {
+
+          }
+
+          .banner-section.banner-section-threeColumn .banner-links-block {
+
+          }
+
+          .grades-block.grades-block45 a::after {
+              width: 145px;
+              height: 15.71px;
+              bottom: -16px;
+          }
+
+          .banner-section {
+              min-height: 650px;
+          }
+      }
+      
+      .bpb-testimonials {
+          position: absolute;
+          top: -46px;
+          left: -19px;
+          z-index: 2;
+          width: 212px;
+      }
+
+      @media (max-width: 903px) {
+          .bpb-testimonials {
+              position: absolute;
+              top: -12px;
+              left: -15px;
+              z-index: 2;
+              width: 150px;
+          }
+      }
+
+
+      @media screen and (max-width: 1366px) and (max-height: 768px) {
+          .kindergarten-grades-section img {
+              max-width: 270px;
+              margin-left: auto;
+              margin-right: auto;
+          }
+
+      }
+
+      @media screen and (max-width: 851px) and (max-height: 393px) {
+          .kindergarten-grades-section img {
+              max-width: 183px;
+              margin-left: auto;
+              margin-right: auto;
+          }
+      }
+
+      .d-md-block {
+          display: none;
+      }
+      
+      @media (max-width: 799px) {
+          .support-our-work .w-50 {
+              width: 100%;
+          }
+
+          .support-our-work .floating-container-content {
+              display: block;
+          }
+          
+          .d-md-none {
+              display: none;
+          }
+
+          .d-md-block {
+              display: block;
+          }
+      }
+
+
+      @media screen and (max-width: 667px) and (max-height: 375px) {
+          .home-accessibility-section .home-accessibility-block.privacy-showing {
+              margin-top: 15px;
+          }
+      }
+
+      @media screen and (max-width: 812px) and (max-height: 375px) {
+          .banner-section {
+              padding-bottom: 80px;
+          }
+      }
+
+      /*----- Breakpoint max-width 767px -----*/
+      @media only screen and (max-width: 767px) {
+          .accessible-link {
+              bottom: -21px;
+          }
+
+          .testimonial-item {
+              flex: 0 0 100%;
+          }
+
+          .banner-section.privacy-showing {
+              padding-bottom: 0px;
+              margin-bottom: 0px;
+          }
+
+          .hide-on-mob {
+              display: none;
+          }
+
+          .menu-bar li a {
+              font-size: 14px;
+              padding: 10px 7px 7px;
+          }
+
+          .logo img {
+              max-width: 123px;
+          }
+
+          .hamburger-element span {
+              height: 3px;
+              margin: 0 0 7px;
+          }
+
+          .hamburger-element {
+              width: 30px;
+              margin: 0 0 0 9px;
+          }
+
+          .banner-links-block li a::after {
+              width: 4px;
+              height: 4px;
+              right: -3px;
+          }
+
+          .banner-links-block li a {
+              padding: 0 11px;
+          }
+
+          p.footer-copyright-text {
+              font-size: 12px;
+          }
+
+          .mobile-menu-block {
+              width: 242px;
+          }
+
+          .mobile-menu-block li a {
+              padding: 0 0 20px 0;
+          }
+
+          .kindergarten-grades-section > div {
+              margin: 0 16px;
+          }
+
+          .kindergarten-grades-section img {
+              max-width: 220px;
+              margin: 0 auto;
+          }
+
+          .kindergarten-grades-section {
+              padding: 30px 0 0 0;
+          }
+
+         
+
+          .cookiePolicy-block p {
+              font-size: 12px;
+              line-height: 17px;
+          }
+
+          .cookiePolicy-block p a {
+              font-size: 13px;
+          }
+
+          .home-accessibility-section .home-accessibility-block {
+              margin-top: 0;
+          }
+
+          .cookiePolicy-block {
+              padding: 2px 5px;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div img {
+              max-width: 100%;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div {
+              margin: 0 -10px;
+              width: 31%;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn {
+              max-width: 620px;
+              margin: 0 auto;
+              padding: 20px 0 20px 0;
+          }
+
+          .banner-section.banner-section-threeColumn .banner-links-block {
+
+          }
+
+          .home-accessibilitySection-threeColumn .home-accessibility-block {
+              margin-top: 0;
+          }
+
+          .banner-links-block ul {
+              background: #78e22a;
+              margin: 0 -15px;
+              padding: 15px 0 0 0;
+              max-width: calc(100% + 30px);
+              display: flex;
+              flex-wrap: wrap;
+          }
+
+          .banner-section-threeColumn .cookiePolicy-block {
+              padding: 2px 5px;
+          }
+
+          .grades-block.grades-block45 a::after {
+              width: 115px;
+              height: 12.46px;
+              bottom: -14px;
+          }
+
+          footer {
+              clear: both;
+              padding-bottom: 15px;
+          }
+
+          .home-accessibility-section {
+              padding: 0 0 15px !important;
+          }
+
+          .cookiePolicy-block p br {
+              display: none;
+          }
+
+          .cookiePolicy-block p .privacyPolicy-ok {
+              padding: 2px 8px;
+              margin: 0 0 0 5px;
+          }
+
+          .scroll-down {
+              display: none;
+          }
+
+          .banner-section {
+              height: unset;
+              min-height: unset;
+              margin-bottom: 20px;
+              padding-bottom: 0;
+          }
+
+          .offset-right {
+              transform: translate(0, -26%);
+          }
+          
+
+      }
+
+      @media (max-width: 790px) {
+          .w-50 {
+              width: 100% !important;
+          }
+
+          .w-25 {
+              width: 50%;
+          }
+
+          .activity-container {
+              width: calc(50% - 12px);
+          }
+
+          .floating-container-content {
+              flex-direction: column;
+          }
+
+          .header-small {
+              width: 90%;
+          }
+
+          .header-large {
+              text-align: center;
+          }
+
+          .bpb-testimonials {
+              display: none;
+          }
+      }
+
+      /*----- Breakpoint max-width 663px -----*/
+      @media only screen and (max-width: 663px) {
+          .home-accessibility-section {
+              padding: 0 0 15px;
+          }
+      }
+
+      /*----- Breakpoint max-width 575px -----*/
+      @media only screen and (max-width: 575px) {
+          .cookiePolicy-block {
+              padding: 2px 5px;
+          }
+
+          .banner-section {
+              /*min-height: calc(100vh - 65px);*/
+          }
+
+          .kindergarten-grades-section {
+              flex-direction: column;
+              padding: 0;
+          }
+
+          .kindergarten-grades-section > div {
+              margin: 10px 0 0 0;
+          }
+
+          .kindergarten-grades-section img {
+              max-width: 165px;
+          }
+
+          .banner-links-block ul li {
+
+          }
+
+          .banner-links-block li a {
+              padding: 0 5px;
+              font-size: .8em;
+          }
+
+          .banner-links-block ul li.Accessibility-link {
+              display: block !important;
+          }
+
+          .banner-links-block ul li.Accessibility-link a {
+              border-bottom: 2px solid #0331ba;
+              padding: 0;
+              display: inline-block !important;
+          }
+
+          .banner-links-block ul li.Accessibility-link a:hover {
+              border-bottom: 2px solid #000000;
+          }
+
+          .banner-links-block li a::after {
+              display: none;
+          }
+
+          .banner-links-block ul {
+              background: #78e22a;
+              margin: 0 -15px;
+              padding: 15px 0 0 0;
+          }
+
+          .home-accessibility-section {
+              padding: 0 0 15px;
+          }
+
+          section.home-accessibility-section {
+              padding: 0 0 10px;
+          }
+
+          .home-accessibility-section .home-accessibility-block {
+              margin-top: -20px;
+          }
+
+          .home-accessibility-block h1 {
+              font-size: 15px;
+              padding: 0 0 10px;
+          }
+
+          .home-accessibility-block p {
+              font-size: 13px;
+              line-height: 18px;
+          }
+
+          .logo img {
+              max-width: 100px;
+          }
+
+          .menu-bar li a {
+              padding: 5px 7px 4px;
+          }
+
+          .cookiePolicy-block p {
+              line-height: 16px;
+          }
+
+          .cookiePolicy-block p br {
+              display: none;
+          }
+
+          .cookiePolicy-block p .privacyPolicy-ok {
+              padding: 2px 8px;
+              margin: 0 0 0 5px;
+          }
+
+          .cookiePolicy-block p a {
+              margin: 0 0 0 5px;
+          }
+
+          p.footer-copyright-text {
+              font-size: 8px;
+              line-height: 11px;
+          }
+
+          .banner-section-threeColumn .cookiePolicy-block {
+              padding: 5px;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn {
+              max-width: 360px;
+              padding: 10px 0 0 0;
+              flex-direction: row;
+              flex-wrap: wrap;
+              justify-content: center;
+              -webkit-justify-content: center;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div {
+              margin: 0 auto 12px;
+              width: auto;
+          }
+
+          .home-accessibility-section.home-accessibilitySection-threeColumn {
+              padding: 0 0 15px;
+          }
+
+          .kindergarten-grades-section.kindergarten-gradesSection-threeColumn > div img {
+              max-width: none;
+              width: 165px;
+          }
+
+          .banner-section.banner-section-threeColumn .banner-links-block {
+              margin: 15px auto 0;
+          }
+
+          .grades-block.grades-block45 a::after {
+              width: 100px;
+              height: 10.84px;
+              bottom: -11px;
+          }
+
+          .featured-heart {
+              max-height: 77px;
+          }
+
+          .offset-right {
+              transform: translate(32%, -26%);
+          }
+          
+          .header-large {
+              font-size: 1.85rem;
+          }
+
+          .activity-container {
+              width: 100%;
+              margin-bottom: 4px;
+          }
+          
+          .activity-step-content .activity-title {
+              width: 100%;
+          }
+
+          .activity-step-content img,
+          .activity-step-content p {
+              width: 50%;
+              padding: 0;
+              display: block;
+              box-sizing: border-box;
+              margin: unset;
+              float: left;
+          }
+          
+          .d-sm-block {
+              display: block;
+          }
+          
+          .d-sm-none {
+              display: none;
+          }
+          
+          .support-our-work .floating-container-content {
+              display: block;
+          }
+          
+          .w-50 {
+              width: 100% !important;
+          }
+
+          .large-star,
+          .small-star {
+              display: none;
+          }
+
+          .accessible-link {
+              bottom: 0;
+              width: 70px;
+          }
+
+          .members-more-list-item {
+              display: block;
+              cursor: pointer;
+              position: relative;
+              padding-right: 24px;
+              font-weight: bold;
+          }
+
+          .members-more-list-item::after {
+              content: ">";
+              display: inline-flex;
+              width: 20px;
+              height: 20px;
+              margin-left: 8px;
+              font-weight: bold;
+              text-align: center;
+              line-height: 20px;
+              transform: rotate(90deg) scaleY(1.8);
+              transition: transform 0.25s ease;
+              transform-origin: 25% 55%;
+              position: absolute;
+              right: -2px;
+              top: 1px;
+          }
+
+          .members-more-list-item.is-open::after {
+              transform-origin: 16% 59%;
+              transform: rotate(-90deg) scaleY(1.8);
+          }
+          
+          .members-more-list-item-extra {
+              max-height: 0;
+              overflow: hidden;
+              transition: max-height 0.35s ease, margin-top 0.35s ease;
+          }
+
+          .members-more-list-item-extra.is-open {
+              max-height: 60px;
+              overflow: hidden;
+              transition: max-height 0.65s ease, margin-top 0.35s ease;
+          }
+
+          .plane-banner-small {
+              display: block;
+          }
+
+          .plane-banner-large {
+              display: none;
+          }
+
+          .tagline-text span {
+              font-size: 1rem;
+          }
+          
+          .testimonial-item {
+              flex: 0 0 100%;
+          }
+          
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+          .kindergarten-grades-section a:hover {
+              transform: unset;
+          }
+      }
+
+      .floating-section {
+          z-index: 1;
+          position: relative;
+          overflow: visible;
+          width: 90%;
+          max-width: 950px;
+          margin: auto;
+          margin-bottom: 80px;
+      }
+
+      .floating-container {
+          width: 100%;
+          border-radius: 50pt;
+          overflow: hidden;
+          margin-left: auto;
+          margin-right: auto;
+          font-family: "Helvetica Neue", Arial, "sans-serif";
+          border: 5pt solid #fff;
+          z-index: 1;
+          position: relative;
+      }
+
+      
+
+      .floating-container-header {
+          font-family: "lexend", Arial, "sans-serif";
+          font-weight: bold;
+          padding: 10px;
+          position: relative;
+      }
+
+
+
+      .floating-container-content {
+          padding: 30px;
+          gap: 30px;
+          display: flex;
+          flex-direction: row;
+      }
+
+      .text-center {
+          text-align: center;
+      }
+
+      .bg-light-blue {
+          background-color: #D0FCFF;
+          color: #1646b6;
+      }
+
+      .bg-light-blue .floating-container-header {
+          background-color: #ecfdff;
+          color: #1646b6;
+          text-align: center;
+      }
+
+      .bg-light-green {
+          background-color: #ccffcc;
+      }
+
+      .bg-light-green .floating-container-header {
+          background-color: #ebffeb;
+          color: #005990;
+      }
+
+      .bg-light-purple {
+          background-color: #D2D2FF;
+      }
+
+      .bg-light-purple .floating-container-header {
+          background-color: #E8E8FF;
+          color: #000;
+      }
+
+      .bg-pink {
+          background-color: #ffc3ca;
+      }
+
+      .bg-pink .floating-container-header {
+          background-color: #FFEAED;
+          color: #5b3336;
+      }
+
+      .bg-salmon {
+          background-color: #ffe3c4;
+      }
+
+      .bg-salmon .floating-container-header {
+          background-color: #fff4e8;
+          color: #023e6a;
+      }
+
+      .bg-white {
+          background-color: #fff;
+      }
+
+      .testimonial-box {
+          background-color: #fff3f5;
+          color: #000000;
+          padding: 15px;
+          border-top: 2px solid #F4B7B9;
+          border-left: 2px solid #F4B7B9;
+          border-right: 2px solid #F4B7B9;
+          border-top-left-radius: 20px;
+          border-top-right-radius: 20px;
+          font-family: "Lexend", Arial, "sans-serif"
+      }
+      
+      .testimonial-box span {
+          display: inline-block;
+          transform: scale(2) translateY(1px);
+          margin-right: 3px;
+          font-family: "Lexend", Arial, "sans-serif"
+      }
+
+      .testimonial-attribute {
+          background-color: #fff;
+          width: 100%;
+          text-align: center;
+          padding: 15px;
+          border-bottom: 2px solid #F4B7B9;
+          border-left: 2px solid #F4B7B9;
+          border-right: 2px solid #F4B7B9;
+          border-bottom-left-radius: 20px;
+          border-bottom-right-radius: 20px;
+      }
+
+      .rounder-corner {
+          border-radius: 10px;
+      }
+
+      .characters-balloon {
+          position: absolute;
+          width: 170px;
+          top: -59px;
+          z-index: 0;
+          max-width: 31%;
+          min-width: 131px;
+      }
+
+     
+
+      footer {
+          background-color: #01c937;
+          clear: both;
+      }
+
+      .footer-img {
+          width: 100%;
+      }
+
+      .g-3 {
+          gap: 15px;
+      }
+
+      .mobile-icons {
+          display: flex;
+          margin: auto;
+          flex-direction: row;
+          justify-content: center;
+      }
+
+
+      .store-icon {
+          max-width: 170px;
+          width: 100%;
+      }
+
+      .take-starfall {
+          display: flex;
+          flex-direction: column;
+          overflow: visible;
+          position: relative;
+
+      }
+
+      .take-starfall-icon {
+          width: 60px;
+          margin: 75px auto 10px auto;
+      }
+
+      .take-starfall h2 {
+          font-family: VAGzStarBold, Arial, "sans-serif";
+          font-size: 2.2rem;
+          color: #306f9f;
+      }
+
+      .take-starfall p {
+          margin: 12px auto;
+      }
+
+      .take-starfall a:link,
+      .take-starfall a:visited {
+          color: #1330b3;
+          font-size: 24px;
+          display: block;
+      }
+
+      .take-starfall a:hover,
+      .take-starfall a:active {
+          color: #000;
+      }
+
+      .membership-info {
+          background-color: #fff3e9;
+          border-radius: 20px;
+          padding: 30px;
+      }
+
+      .membership {
+          color: #023e6a;
+      }
+
+      .membership-info span {
+
+      }
+
+      .membership-info ul {
+          margin: 10px 0px 10px 0px;
+      }
+
+      .membership-info ul li {
+          margin-bottom: 10px;
+          padding: 0;
+          display: flex;
+      }
+
+      .membership-info li:before {
+          content: '\2714\FE0E';
+          color: #009917;
+          margin-right: 7px;
+          font-size: 21px;
+          margin-top: -5px;
+      }
+
+      .become-a-member {
+          background-color: #3B64F7;
+          border: 2px solid #fff;
+          color: #fff;
+          margin: auto;
+          border-radius: 8px;
+          padding: 12px 20px;
+          display: inline-block;
+          font-size: 20px;
+          position: relative;
+          box-shadow: 2px 2px 2px #000;
+      }
+
+      .become-a-member:hover,
+      .become-a-member:active {
+          background-color: #0c4485;
+      }
+
+      a:focus-within {
+          border-radius: 6px;
+          outline: 2px solid #000;
+          box-shadow: inset 0px 0px 0px 2px #fff;
+      }
+
+      .activity-container .activity-title {
+          display: block;
+          font-size: 1.25rem;
+          text-align: center;
+          color: #395ce1;
+          padding: 5px;
+          font-family: "lexend", Arial, "sans-serif";
+          font-weight: bold;
+      }
+
+      .activity-container .activity-title span {
+          background-color: #fdf78f;
+          padding: 5px;
+          border-radius: 6px;
+          margin-right: 4px;
+      }
+
+      .activities {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+      }
+
+      .begin-link,
+      a.begin-link:link,
+      a.begin-link:visited {
+          text-align: center;
+          background-color: #3B64F7;
+          color: #fff;
+          display: block;
+          /*padding: 4px;*/
+          box-sizing: border-box;
+          width: 100%;
+          margin: 10px 0 0;
+          /*border: 2px solid #fff;*/
+          border-radius: 8px;
+          padding: 12px 20px;
+          box-shadow: 2px 2px 2px #000;
+          font-size: 1.15rem;
+          font-family: "lexend", Arial, "sans-serif";
+          font-weight: bold;
+      }
+
+      a.activity-container:hover .begin-link,
+      a.activity-container:active .begin-link,
+      a.activity-container:focus .begin-link,
+      a.activity-container:focus-within .begin-link {
+          background-color: #0c4485;
+      }
+
+      .support-work-copy {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+      }
+
+      @media (max-width: 900px) {
+          .w-50-small {
+              width: 50%;
+          }
+      }
+
+      
+
+      @media (max-width: 560px) {
+          body {
+              overflow-y: unset;
+          }
+
+          
+
+          .accessible-link {
+              bottom: 0;
+              width: 70px;
+          }
+          
+          .footer-bg {
+              background-image: url("/h/_images/index/li_footer_art00.png?ds=20260901");
+              background-repeat: repeat-x;
+              background-size: auto 100%;
+              background-position: bottom;
+              max-height: 95px;
+              clear: both;
+          }
+      }
+
+      
+      
+      .text-color-blue {
+          color: #1375b2;
+      }
+
+      .cloud-bg {
+          position: absolute;
+          z-index: 0;
+          pointer-events: none;
+      }
+
+      .cloud-bg.x {
+          transform: scaleX(-1);
+      }
+
+      .cloud-bg.y {
+          transform: scaleY(-1);
+      }
+
+      .d-flex {
+          display: flex;
+          flex-wrap: wrap;
+      }
+
+      
+
+      
+      .attr-parent {
+          background-color: #CCFFFF;
+      }
+
+      .attr-student {
+          background-color: #99FF99;
+      }
+
+      .attr-admin {
+          background-color: #D7B3FF;
+      }
+
+      .attr-teacher {
+          background-color: #FFFF99;
+      }
+
+  </style>
+
+</head>
+
+<body class="starfall-homepage">
+<noscript style="">
+  <style>
+      .no-js-message {
+          width: 100%;
+          background-color: #fff;
+          color: #000;
+          text-align: center;
+          font-size: 1.2em;
+          padding: 10px;
+      }
+  </style>
+  <div class="no-js-message">Starfall requires JavaScript for educational activities.</div>
+
+          <img src="/h/_images/index/scriptt-disabled-main-demo.gif" alt="" aria-hidden="true" style="display:none;"/>
+    </noscript>
+<header>
+        <a href="#main" class="button button-skip-to-main-link">Skip to content</a>
+        <nav><div class="topnav"><div class="topnav-content-container"><div class="topnav-left-container"><div class="back-btn" style="visibility:hidden;"><a href="/h/index.php">
+                <img alt="Back" src="https://www.starfall.com/h/_images/green-back-circle.png" />
+            </a>
+        </div><div class="logo"><img alt="Starfall" src="https://www.starfall.com/h/_images/starfall-logo-main-index.png" /></div></div><div class="links"><a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php" class="hide-zoomed-md-d-none">Apps</a>
+                 <span class="spacer hide-zoomed-md-d-none"></span>
+                 <a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store" class="link-store hide-zoomed-md-d-none">Store</a>
+                 <span class="spacer hide-zoomed-md-d-none"></span>
+                 <a href="https://teach.starfall.com" class="link-teach hide-zoomed-md-d-none">Parents & Teachers</a><span class="spacer hide-zoomed-md-d-none"></span>
+                 <a href="https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1">How to Join</a>
+                 <span class="spacer"></span>
+                 <a href="https://secure.starfall.com/memb/login1.php?signin=1">Sign In</a>
+                 <span class="spacer"></span><button aria-label="Open menu" aria-haspopup="dialog" class="sf-hamburger">
+                <span aria-hidden="true">&#8801;</span>
+            </button>
+            </div>
+        </div>
+    </div><div class="sidebar" aria-label="Secondary menu" role="dialog" aria-modal="true">
+               <div class="sidebar-content" onclick="event.stopPropagation();">
+                 <button tabindex="-1" type="button" class="sf-close-sidebar" aria-label="Close menu"><span aria-hidden="true">&#x2715;</span>
+                 </button>
+                 <a href="https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2" tabindex="-1" onclick="event.stopPropagation();">How to Join</a><a href="https://secure.starfall.com/memb/login1.php?signin=1" tabindex="-1" onclick="event.stopPropagation();">Sign In</a><a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings" tabindex="-1" onclick="event.stopPropagation();">Settings</a><a href="https://starfall.com/h/accessibility.php" tabindex="-1" onclick="event.stopPropagation();">Accessibility</a><a href="https://teach.starfall.com/about" tabindex="-1" onclick="event.stopPropagation();">About</a><a href="https://teach.starfall.com/privacy" tabindex="-1" onclick="event.stopPropagation();">Privacy</a><a href="http://help.starfall.com" tabindex="-1" onclick="event.stopPropagation();">Help</a><a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact" tabindex="-1" onclick="event.stopPropagation();">Contact</a><a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php" tabindex="-1" onclick="event.stopPropagation();">Apps</a><a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store" tabindex="-1" onclick="event.stopPropagation();">Store</a><a href="https://teach.starfall.com" tabindex="-1" onclick="event.stopPropagation();">Parents & Teachers</a>
+              </div>
+            </div></nav>
+    </header>
+<!-- Wrapper -->
+<main id="main">
+  <h1 class="sr-only" style="left:-9999px; position:fixed;">Starfall Grades</h1>
+
+  <!-- Banner Section -->
+  <div
+    class="banner-section banner-section-threeColumn ">
+<div style="height: 100%;
+    display: grid;
+    flex-direction: column;
+    align-items: start;
+    align-content: stretch;
+    padding-bottom: 60px;">
+  <div>
+    <div class="kindergarten-grades-section kindergarten-gradesSection-threeColumn">
+      <div class="kindergarten-block">
+        <a href="https://www.starfall.com/h/index-kindergarten.php"><img
+            src="_images/index-css/kindergarten.png" alt="kindergarten and Pre-K"></a>
+      </div>
+      <div class="grades-block">
+        <a href="https://www.starfall.com/h/index-grades123.php"><img
+            src="_images/index-css/grades123.png" alt="Grades 1 2 3"></a>
+      </div>
+        <div class="grades-block grades-block45">
+          <a href="https://www.starfall.com/h/index-grades45.php"><img src="_images/index-css/grades45.png" alt="Grades 4 5"></a>
+        </div>    </div>
+    <div class="tagline-containter" style="z-index:1;position: relative;">
+      <div class="tagline-text"><span>Where Children Have Fun Learning</span></div>
+      <img class="tagline-img" src="/h/_images/index/li_tagline.png?ds=20260901" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <div>
+    <img alt="700+ activities, games and books. 100% ad free & child safe. Nonprofit, member supported." class="plane-banner-large" style="z-index:10;position: relative;"
+         src="/h/_images/index/li_pegplane_banner.png">
+    <img alt="700+ activities, games and books. 100% ad free & child safe. Nonprofit, member supported." class="plane-banner-small" style="z-index:10;position: relative;"
+         src="/h/_images/index/li_pegplane_banner_short.png">
+  </div>
+</div>
+    <a href="/h/accessibility.php" class="accessible-link"><img alt="Accessibility" src="/h/_images/ac-icons/accessible-logo-stars.png"></a>
+    <div class="scroll-down">
+      <div class="half-circle"><a href="#mission" style="width: 100%;
+    display: block;
+    text-align: center;
+    /* margin-top: 20px; */
+    padding: 20px;"><img src="/h/_images/index/greenarrow.png" alt="View More"></a></div>
+    </div>
+    <img
+      alt=""
+      aria-hidden="true"
+      src="/h/_images/index/li_cloud.png"
+      class="cloud-bg"
+      style="position: absolute; left: 0; top: 17%; width: 20%; height: auto;
+    ">
+
+    <img
+      alt=""
+      aria-hidden="true"
+      src="/h/_images/index/li_cloud.png"
+      class="cloud-bg x"
+      style="left: 70%; top: 42%; width: 20%; height: auto;
+    ">
+  </div>
+  <section class="">
+    <div class="floating-section">
+      <div class="floating-container bg-light-purple" id="mission">
+        <div class="floating-container-header text-center">
+          <div class="mission-shadow">
+            <div class="mission-banner">OUR NONPROFIT MISSION</div>
+          </div>
+          <h2 class="header-large">
+            Help every child <span class="text-color-blue">learn to read</span> — free
+          </h2>
+          <p class="header-small">
+            Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension. Free for every child, forever.
+          </p>
+        </div>
+        <div class="floating-container-content">
+          <div class="activities g-3">            
+              <a class="activity-container" href="https://www.starfall.com/h/abcs/">
+                <span class="activity-step">1</span>
+                <span class="activity-step-content">
+                  <span class="activity-title text-center">ABCs</span>
+  
+                  <img alt="" src="/h/_images/index/li_step1.png?ds=20260901">
+                  <p>
+                    Master the ABCs with
+                    interactive games, movies,
+                    and songs.
+                  </p>
+                </span>
+                <span class="begin-link">Begin Step 1</span>
+              </a>
+            <a href="https://www.starfall.com/h/learn-to-read/" class="activity-container">
+              <span class="activity-step">2</span>
+              <span class="activity-step-content">
+                <span class="activity-title text-center">Learn to Read</span>
+
+                <img alt="" src="/h/_images/index/li_step2.png?ds=20260901">
+                <p>
+                  Develop phonics skills
+                  through the use of cvc
+                  words, sight words, and
+                  vowel teams.
+                </p>
+              </span>
+              <span class="begin-link">Begin Step 2</span>
+            </a>
+            <a href="https://www.starfall.com/h/fun-to-read/" class="activity-container">
+              <span class="activity-step">3</span>
+              <span class="activity-step-content">
+                <span class="activity-title text-center">It’s Fun to Read</span>
+
+                <img alt="" src="/h/_images/index/li_step3.png?ds=20260901">
+                <p>
+                  Cross from learning to
+                  read into reading to learn,
+                  with art, music, poetry,
+                  and more.
+                </p>
+              </span>
+              <span class="begin-link">Begin Step 3</span>
+            </a>
+            <a href="https://www.starfall.com/h/im-reading/" class="activity-container">
+              <span class="activity-step">4</span>
+              <span class="activity-step-content">
+                <span class="activity-title text-center">I’m Reading</span>
+
+                <img alt="" src="/h/_images/index/li_step4.png?ds=20260901">
+                <p>
+                  Move beyond phonics to fluent reading with fiction and nonfiction books from around the world!
+                </p>
+              </span>
+              <span class="begin-link">Begin Step 4</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <img alt="" class="cloud-bg x" aria-hidden="true" src="/h/_images/index/li_cloud.png"
+           style="width: 40%; right: 10%; top: 0%; transform: translateY(-30%);">
+      <img alt="" class="cloud-bg x y" aria-hidden="true" src="/h/_images/index/li_cloud.png"
+           style="width: 45%; right: 30%; top: 0%; transform: translateY(-30%);">
+      <img alt="" class="cloud-bg" aria-hidden="true" src="/h/_images/index/li_cloud.png"
+           style="width: 45%; left: -15%; top: 50%;">
+
+    </div>
+              <div class="floating-section">
+          <img alt="" aria-hidden="true" src="/h/_images/index/li_heart.png" class="offset-right featured-heart">
+          <div class="floating-container bg-salmon support-our-work" id="support">
+            <div class="floating-container-header text-center">
+              <h2 class="header-large">Support Our Work</h2>
+            </div>
+            <div class="floating-container-content">
+              <div class="w-50 support-work-copy">
+                <div class="header-large membership">Your membership keeps reading free for every&nbsp;child.</div>
+                <p
+                  style="margin: 20px 0;">Starfall is a 501(c)(3) nonprofit organization. Members fund our free Learn-to-Read program, and support the development of new educational content.</p>
+                <div class="text-center d-md-none">
+                  <a href="https://secure.starfall.com/lv/ways-to-join?ref=mp2026" class="become-a-member">Become a Member</a>
+                </div>
+              </div>
+              <div class="w-50">
+                <div class="membership-info">
+                  <span class="support-our-work-subtitle members-get-more" style="text-transform: uppercase;">Members Get More</span>
+                  
+                  <ul id="membership-list" class="members-more-list">
+                    <li>
+                      <span>
+                        <span class="members-more-list-item" aria-controls="full-grade-level-coverage-content"><span>Full Grade-Level Coverage</span></span>
+                        <span class="members-more-list-item-extra" id="full-grade-level-coverage-content">Get access to all activities spanning Pre-K through 5th grade</span>
+                      </span>
+                    </li>
+                    <li>
+                      <span>
+                        <span class="members-more-list-item" aria-controls="comprehensive-content"><span>Comprehensive Math and Extra Subjects</span>&nbsp;</span>
+                        <span class="members-more-list-item-extra" id="comprehensive-content">Unlock geometry, measurement, and more tools beyond basic counting</span>
+                      </span>
+                    </li>
+                    <li>
+                      <span>
+                        <span class="members-more-list-item" aria-controls="multi-device-content"><span>Multi-Device and Cross-Platform Freedom</span></span>
+                        <span class="members-more-list-item-extra" id="multi-device-content">Covers all learners across computers, tablets, and mobile devices</span>
+                      </span>
+                    </li>
+                  </ul>
+                  <span
+                    class="support-our-work-subtitle">Plus, home users save over 50% of the annual price of an app store subscription.</span>
+                </div>
+              </div>
+              <div class="text-center d-md-block" style="margin-top: 15px;">
+                <a href="https://secure.starfall.com/lv/ways-to-join?ref=mp2026" class="become-a-member">Become a Member</a>
+              </div>
+            </div>
+
+          </div>
+          <img alt="" class="cloud-bg x" aria-hidden="true" src="/h/_images/index/li_cloud.png"
+               style="width: 40%; right: 10%; top: 0%; transform: translateY(-30%);">
+          <img alt="" class="cloud-bg x y" aria-hidden="true" src="/h/_images/index/li_cloud.png"
+               style="width: 45%; right: 30%; top: 0%; transform: translateY(-30%);">
+          <img alt="" class="cloud-bg y" aria-hidden="true" src="/h/_images/index/li_cloud.png"
+               style="width: 45%; left: 20%; bottom: -10%;">
+        </div>
+      
+
+    <div class="floating-section">
+      <img aria-hidden="true" alt=""
+           style="right: 0px;
+            top: 0px;
+            transform: translateY(-25%);"
+           src="/h/_images/index/li_star.png" class="about-star large-star"
+      >
+      <img aria-hidden="true" alt=""
+           style="left: 0px;
+            top: 0px;
+            transform: translate(20%, -35%) rotate(-10deg);
+            height: 50px;"
+           src="/h/_images/index/li_star.png" class="about-star medium-star"
+      >
+
+      <img aria-hidden="true" alt=""
+           style="left: 60px;
+            top: 20px;
+            height: 30px;
+            transform: rotate(15deg);"
+           src="/h/_images/index/li_star.png" class="about-star small-star"
+      >
+      <div class="floating-container bg-light-blue" id="about">
+        <div class="floating-container-header text-center">
+          <h2 class="header-large">About Starfall</h2>
+        </div>
+        <div class="floating-container-content" style="display: block;">
+          <p>Starfall was founded by Dr. Stephen Schutz, who had difficulty learning to read as a child due to dyslexia. He was motivated to create a learning platform with untimed, multisensory interactive games that allow children to see, hear, and touch as they learn.</p>
+          <p class="text-center" style="margin-top:15px;"><a class="read-more"
+                                                             href="https://teach.starfall.com/about">Read the full story →</a></p>
+        </div>
+      </div>
+    </div>
+
+          <div class="floating-section">
+      <img src="/h/_images/index/li_review_bpb.png" alt="" class="bpb-testimonials" aria-hidden="true">
+      <div class="floating-container bg-pink testimonials" id="testimonials">
+        <div class="floating-container-header text-center">
+          <h2 class="header-large">What People Are Saying</h2>
+        </div>
+        <div class="floating-container-content">
+          <div class="testimonials-wrapper">
+
+            <button style="order: 1;" type="button" class="testimonial-arrow testimonial-arrow-left" aria-controls="testimonial-items" aria-label="Previous testimonials">
+              &#10094;
+            </button>
+            
+            <div class="testimonials-container" style="order: 2;">
+              <div class="testimonial-track" id="testimonial-items" aria-live="polite" aria-label="Testimonials" role="region" aria-roledescription="carousel">
+                <div class="testimonial-item" role="group" aria-roledescription="slide" aria-label="Testimonial 1 of 3">
+                  <div class="testimonial-box">
+                    <span aria-hidden="true">"</span>I love Starfall from the bottom of my heart. All 3 of my kids are the tops of their classes and I attribute that to our reading and your phonics. My eldest daughter is now in college, graduating early and in honors and I know Starfall contributed to that.&nbsp;<span aria-hidden="true">"</span>
+                  </div>
+                  <div class="testimonial-attribute attr-parent">
+                    Michelle - Parent
+                  </div>
+                </div>
+                <div class="testimonial-item" role="group" aria-roledescription="slide" aria-label="Testimonial 2 of 3">
+                  <div class="testimonial-box">
+                    <span aria-hidden="true">"</span>My students love it, they're special needs individuals mostly in the ASD spectrum. They come weekly and enjoy the various challenges. One person is doing his best reading through the aids on this game. Great work from the creators and designers of this&nbsp;platform!&nbsp;<span aria-hidden="true">"</span>
+                  </div>
+                  <div class="testimonial-attribute attr-teacher">
+                    Silvia - Teacher
+                  </div>
+                </div>
+                <div class="testimonial-item" role="group" aria-roledescription="slide" aria-label="Testimonial 3 of 3">
+                  <div class="testimonial-box">
+                    <span aria-hidden="true">"</span>Love the Starfall Learn to Read program and all of your excellent resources! I’ve been using Starfall with my Kindergarten homeschooling class and the kids are doing so well!&nbsp;<span aria-hidden="true">"</span>
+                  </div>
+                  <div class="testimonial-attribute attr-teacher">
+                    Danette - Teacher
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button style="order: 3;" type="button" class="testimonial-arrow testimonial-arrow-right" aria-controls="testimonial-items" aria-label="Next testimonials">
+              &#10095;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="floating-section" style="z-index: 0;">
+      <div class="floating-container take-starfall" style="border: none;" id="mobile">
+        <img alt="" src="/h/_images/index/appicon_starfall.png" class="take-starfall-icon">
+        <h2>Take Starfall Anywhere</h2>
+        
+        <p><a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php" class="see-mobile-apps">See mobile apps</a></p>
+      </div>
+      <img alt="" aria-hidden="true" class="characters-balloon" draggable="false" src="/h/_images/index/li_balloon.png?ds=20260901">
+      <img alt="" aria-hidden="true" class="cloud-bg" src="/h/_images/index/li_cloud.png"
+           style="position: absolute; width: 50%; left: 50%; top: 0; transform: translateY(-70%);">
+      <img alt="" aria-hidden="true" class="cloud-bg x y" src="/h/_images/index/li_cloud.png"
+           style="position: absolute; width: 121px; left: -86px; top: 15px; z-index: -1;">
+      <img alt="" aria-hidden="true" class="cloud-bg y" src="/h/_images/index/li_cloud.png"
+           style="position: absolute; width: 90px; right: -10%; top: 245px;">
+    </div>
+  </section>
+</main>
+<!-- Wrapper / End -->
+
+<!-- Footer -->
+
+<div aria-hidden="true" class="footer-bg"></div>
+<footer>
+  <div class="">
+    <ul class="d-flex justify-content-center banner-links-block" style="margin-bottom:20px;">
+      <li><a href="https://starfall.com/h/accessibility.php"><span>Accessibility</span></a></li>
+      <li><a href="https://teach.starfall.com/about"><span>About</span></a></li>
+      <li><a href="http://help.starfall.com"><span>Help</span></a></li>
+      <li><a href="https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact"><span>Contact</span></a></li>
+      <li><a href="https://teach.starfall.com/terms"><span>Terms</span></a></li>
+      <li><a href="https://teach.starfall.com/privacy"><span>Privacy</span></a></li>
+    </ul>
+
+    <p
+      class="footer-copyright-text">The Starfall Website is a program service of Starfall Education Foundation, a publicly supported nonprofit organization, 501(c)(3). Brought to you by Zac the Rat.™ Starfall® and Starfall.com® are registered trademarks in the U.S., the European Union, and various other countries. Copyright © 2002–2026 by Starfall Education. All rights reserved.</p>
+  </div>
+</footer>
+<!-- Footer / End -->
+<div class="cookiePolicy-block" role="region" aria-label="Cookie Policy">
+<form id="policyForm" action="" method="post">
+        <p>Starfall has no advertising, does not collect personal information from children, does not sell any information, and uses cookies only for internal website management.
+          By using this site, you agree to our use of cookies and updated<br> <a href="https://teach.starfall.com/privacy">Privacy Policy</a> <input type="hidden" name="privacy" value="1" /><button class="privacyPolicy-ok">OK</button></p></form>
+      </div>  <img src="/h/_images/index/scriptt-all-main-demo.gif" alt="script all main demo" aria-hidden="true"
+       style="display:none;"/>
+
+<script>
+    // <!-- Disable Cookies Block -->
+    $(document).ready(function () {
+        $('#policyForm').on('submit', function (e) {
+            e.preventDefault();
+            $.ajax({
+                type: "POST",
+                url: "/h/setprivacycookie.php",
+                contentType: "application/json",
+                data: JSON.stringify({privacy: 1}),
+                success: function () {
+                    modifyFooter();
+                    //setCookie("privacy","ok");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    // Handle error
+                    console.error("Error: ", textStatus, errorThrown);
+                }
+            });
+        });        
+    });
+    
+    function modifyFooter() {
+        $('.privacy-showing').removeClass('privacy-showing');
+        $(".cookiePolicy-block").remove();
+    }
+    
+    function setCookie(name, val) {
+        Cookies.setLocalCookie(name, val, true);
+    }
+    
+    function ReadCookie(name) {
+        var cookiesLocal = Cookies.getLocalCookies();
+        return cookiesLocal[name] || null;
+    }
+    
+    const container = document.querySelector('.floating-container-content');
+    const track = document.querySelector('.testimonial-track');
+    const items = document.querySelectorAll('.testimonial-item');
+    
+    const previousButton = document.querySelector('.testimonial-arrow-left');
+    const nextButton = document.querySelector('.testimonial-arrow-right');
+    
+    let currentIndex = 0;
+    
+    function updateTestimonials() {
+        const containerWidth = container.offsetWidth;
+        
+        const itemSpacing = items[1]
+            ? items[1].offsetLeft - items[0].offsetLeft
+            : items[0].offsetWidth;
+        
+        const maxScroll = track.scrollWidth - containerWidth;
+        const maxIndex = Math.ceil(maxScroll / itemSpacing);
+        
+        currentIndex = Math.min(currentIndex, maxIndex);
+        
+        track.style.transform = `translateX(-${currentIndex * itemSpacing}px)`;
+        
+        const start = currentIndex;
+        const itemsVisible = Math.floor(containerWidth / itemSpacing);
+        const end = start + itemsVisible - 1;
+        
+        
+        items.forEach((item, index) => {
+            const wasHidden = item.getAttribute('aria-hidden') === 'true';
+            const isHidden = index < start || index > end;
+            
+            item.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
+            
+        });
+        
+        
+        previousButton.setAttribute(
+            'aria-hidden',
+            currentIndex === 0 ? 'true' : 'false'
+        );
+        
+        nextButton.setAttribute(
+            'aria-hidden',
+            currentIndex >= maxIndex ? 'true' : 'false'
+        );
+        
+        setTimeout(() => {
+            nextButton.disabled = currentIndex >= maxIndex;
+            previousButton.disabled = currentIndex === 0;
+        }, 100);
+        
+    }
+    
+    if (nextButton !== null && previousButton !== null) {
+        nextButton.addEventListener('click', () => {
+            const itemSpacing = items[1]
+                ? items[1].offsetLeft - items[0].offsetLeft
+                : items[0].offsetWidth;
+            
+            const maxScroll = track.scrollWidth - container.offsetWidth;
+            const maxIndex = Math.ceil(maxScroll / itemSpacing);
+            
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+                updateTestimonials();
+            }
+        });
+        
+        previousButton.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateTestimonials();
+            }
+        });
+        
+        const resizeObserver = new ResizeObserver(updateTestimonials);
+        resizeObserver.observe(container);
+        
+        updateTestimonials();
+    }    
+    
+    document.querySelectorAll('.members-more-list-item').forEach(membersMoreToggle => {
+        const membersMoreExtra = membersMoreToggle
+            .closest('li')
+            .querySelector('.members-more-list-item-extra');
+        
+        updateMembersGetMore(membersMoreToggle, membersMoreExtra);
+        
+        membersMoreToggle.addEventListener('click', () => {
+            membersMoreToggle.classList.toggle('is-open');
+            membersMoreExtra.classList.toggle('is-open');
+        });
+        
+        membersMoreToggle.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                membersMoreToggle.classList.toggle('is-open');
+                membersMoreExtra.classList.toggle('is-open');
+            }
+        });
+        
+        const resizeObserverMembersGetMore = new ResizeObserver(() => {
+            updateMembersGetMore(membersMoreToggle, membersMoreExtra);
+        });
+        resizeObserverMembersGetMore.observe(membersMoreExtra);
+    });
+    
+    function updateMembersGetMore(membersMoreToggle, membersMoreExtra) {
+        const isHidden = getComputedStyle(membersMoreExtra).maxHeight === '0px';
+        const w = window.innerWidth;
+        
+        if (w > 575) {
+            membersMoreToggle.removeAttribute('aria-expanded');
+            membersMoreToggle.removeAttribute('aria-controls');
+            membersMoreToggle.removeAttribute('role');
+            membersMoreToggle.removeAttribute('tabindex');            
+            return;
+        } else {
+            membersMoreToggle.setAttribute('aria-expanded', 'false');
+            membersMoreToggle.setAttribute('aria-controls', membersMoreExtra.id);
+            membersMoreToggle.setAttribute('role', 'button');
+            membersMoreToggle.setAttribute('tabindex', '0');
+        }
+        
+        if (isHidden) {
+            membersMoreToggle.setAttribute('aria-expanded', 'false');
+        } else {
+            membersMoreToggle.setAttribute('aria-expanded', 'true');
+        }
+    }    
+    
+    document.querySelectorAll('p, span, strong, li, h2').forEach(el => {
+        if (el.children.length > 0) return;
+        
+        const html = el.innerHTML;
+        const match = html.match(/(\S+)\s+(\S+)\s*$/);
+        
+        if (match) {
+            el.innerHTML = html.slice(0, match.index) +
+                match[1] + '&nbsp;' + match[2];
+        }
+    });
+
+</script>
+</body>
+</html>

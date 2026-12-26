@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родители иучителя ищут полностью бесплатное, безопасное и не раздражающее приложение для развития базовых навыков у маленьких детей без скрытых подписок и рекламы\",\n      \"target_user\": \"Родители детей от 2 до 8 лет иучителя начальной школы\",\n      \"workflow\": [\n        \"Установите приложение Khan Academy Kids на мобильное устройство или планшет\",\n        \"Позвольте ребенку изучать сотни книг, видео и развивающих игр в своем темпе или по персональной траектории\",\n        \"Используйте классные инструменты для учителей, чтобы назначать уроки и отслеживать прогресс учеников\"\n      ],\n      \"expected_output\": \"Ребенок развивает базовые навыки чтения, математики и эмоционально-социальной сферы с помощью безопасного и бесплатного образовательного приложения\",\n      \"required_features\": [\n        \"learning games\",\n        \"story-based lessons\",\n        \"teacher tools\"\n      ],\n      \"limitations\": [\n        \"Описаны только общие шаги по установке и использованию без детального пошагового интерфейса каждого экрана настройки аккаунта.\"\n      ],\n      \"missing_evidence\": [\n        \"Детальная пошаговая инструкция регистрации учетной записи учителя или родителя внутри приложения\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.khanacademy.org/kids\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"100% free - forever No ads, no subscriptions - just high-quality learning for every child, at home or in the classroom.\",\n          \"supports\": \"Подтверждает отсутствие платных подписок и рекламы для использования дома или в классе\"\n        },\n        {\n          \"source_url\": \"https://www.khanacademy.org/kids\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Assign lessons, track student progress, and teach with confidence with actionable insights.\",\n          \"supports\": \"Подтверждает наличие инструментов для назначения уроков и отслеживания прогресса\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Classroom-ready features and teacher tools\",\n      \"note\": \"Учителя могут применять инструменты для настройки учебного процесса прямо в классе\",\n      \"exact_quote\": \"Classroom-ready features Assign lessons, track student progress, and teach with confidence with actionable insights.\",\n      \"source_url\": \"https://www.khanacademy.org/kids\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3ti8otg/CBMSJn+c/PQDnDZ/gG3HGold1vNToCgrbf+a0kGryURGHzfuxE7ZE8mgTaPmnczi8kmCYFlBB6p6XAEFUSqXEg5zueioFXMIfKKEiobnzT7o21eaxFasv62TQxOdIFuoFQtTrd2aaso6u4VU8uqhGJpScFWYrdewSgKCMIb7QAOjmlo528YN+JaKr6oHKiEiPiABN0iDA=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 14914,
+    "candidatesTokenCount": 626,
+    "totalTokenCount": 15540,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14914
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "QX4va_eoCfrjkdUPrPPIgA4"
+}

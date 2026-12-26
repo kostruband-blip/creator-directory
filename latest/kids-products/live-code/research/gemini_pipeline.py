@@ -94,27 +94,196 @@ def _fold_text(s: str) -> str:
     return s.strip()
 
 
-def _quote_match(quote: str, page_text: str):
-    """Возвращает (mode, matched_text) или (None, None).
+def _normalize_ws(s: str) -> str:
+    """FIX-EVIDENCE-01 (Блок B): нормализация только переводов строк,
+    повторяющихся пробелов и NBSP. Не трогает кавычки, тире, цифры,
+    валюты, даты, названия и отрицания — используется только для
+    технического сравнения цитат."""
+    s = s.replace("\xa0", " ")
+    s = re.sub(r"\s+", " ", s)
+    return s.strip()
 
-    mode: "exact" — цитата точно подстрока в нормализованном пространстве;
-    "fuzzy" — окно страницы вокруг самого длинного общего блока с char-level
-    ratio >= 0.85 (пунктуация/пробелы/одна-две замены слов при «копировании»
-    modelom). matched_text — подстрока страницы (verbatim, в нормализованном
-    пространстве), которая хранится как цитата evidence, чтобы excerpt
-    оставался фрагментом страницы.
+
+def _ws_norm_with_map(s: str) -> tuple[str, list[int]]:
+    """FIX-EVIDENCE-01 (BLOCKER-03): _normalize_ws с отображением
+    norm[i] -> индекс в исходном тексте.
+
+    Возвращает (нормализованный текст, pos_map), где pos_map[i] — позиция
+    в исходном тексте, из которой взят символ norm[i]. Позволяет
+    переводить offsets из нормализованного пространства обратно в
+    координаты исходной страницы.
     """
+    pairs = [((" " if c == "\xa0" else c), i) for i, c in enumerate(s)]
+    out: list[tuple[str, int]] = []
+    for c, i in pairs:
+        if c.isspace():
+            if out and out[-1][0] == " ":
+                continue  # схлопываем непрерывный пробел в один
+            out.append((" ", i))
+        else:
+            out.append((c, i))
+    while out and out[0][0] == " ":
+        out.pop(0)
+    while out and out[-1][0] == " ":
+        out.pop()
+    return "".join(c for c, _ in out), [i for _, i in out]
+
+
+def _fold_with_map(s: str) -> tuple[str, list[int]]:
+    """FIX-EVIDENCE-01 (BLOCKER-03): _fold_text с отображением
+    norm[i] -> индекс в исходном тексте.
+
+    Повторяет _fold_text пошагово: сворачивание умной пунктуации (1:1),
+    схлопывание пробелов, удаление пробелов вокруг - ' " и strip.
+    """
+    pairs = [(c, i) for i, c in enumerate(s)]
+    for src, dst in _SMART_PUNCT_FOLD.items():
+        pairs = [(dst if c == src else c, i) for c, i in pairs]
+    out: list[tuple[str, int]] = []
+    for c, i in pairs:
+        if c.isspace():
+            if out and out[-1][0] == " ":
+                continue
+            out.append((" ", i))
+        else:
+            out.append((c, i))
+    # \s*([-'"])\s* -> \1
+    out2: list[tuple[str, int]] = []
+    k = 0
+    while k < len(out):
+        c, i = out[k]
+        if c in "-'\"":
+            if out2 and out2[-1][0] == " ":
+                out2.pop()
+            out2.append((c, i))
+            k += 1
+            while k < len(out) and out[k][0] == " ":
+                k += 1
+        else:
+            out2.append((c, i))
+            k += 1
+    while out2 and out2[0][0] == " ":
+        out2.pop(0)
+    while out2 and out2[-1][0] == " ":
+        out2.pop()
+    return "".join(c for c, _ in out2), [i for _, i in out2]
+
+
+def _map_span_offsets(pos_map: list[int], idx: int, length: int,
+                      limit: int) -> tuple[int, int]:
+    """FIX-EVIDENCE-01 (BLOCKER-03): [idx, idx+length) в нормализованном
+    пространстве -> координаты исходного текста (limit — его длина)."""
+    if not pos_map:
+        return 0, 0
+    s = pos_map[idx] if 0 <= idx < len(pos_map) else 0
+    if length > 0:
+        e = pos_map[min(idx + length, len(pos_map)) - 1] + 1
+    else:
+        e = s
+    return s, min(max(e, s), limit)
+
+
+def _nearest_heading(text: str, offset: int, max_lines: int = 60) -> str | None:
+    """FIX-EVIDENCE-01 (Блок B): ближайший заголовок перед фрагментом.
+
+    Сканирует строки назад от offset и возвращает первую строку-заголовок:
+    строку, начинающуюся с '#', или короткую строку (<= 100 символов, без
+    завершающей пунктуации), немедленно следующую за пустой строкой.
+    Диагностическое поле — не доказательство.
+    """
+    if not text or offset <= 0:
+        return None
+    head = text[:offset]
+    lines = head.splitlines()
+    # Если offset падает внутри строки, последняя строка head — частичная
+    # (начинается фрагмент) — заголовком не считается.
+    last = len(lines) - 1
+    if not head.endswith("\n") and last >= 0:
+        last -= 1
+    for i in range(last, max(-1, last - max_lines), -1):
+        s = lines[i].strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            return s
+        prev = lines[i - 1].strip() if i > 0 else ""
+        if prev:
+            continue
+        # Не-'#' кандидат: должна быть孤立ной строкой (после пустой строки
+        # и до пустой строки), без завершающей пунктуации.
+        nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+        if nxt:
+            continue
+        if len(s) <= 100 and s[-1] not in ".,;:!?":
+            return s
+    return None
+
+
+def _match_span(quote: str, page_text: str):
+    """FIX-EVIDENCE-01 (Блок B): сопоставление одного фрагмента цитаты.
+
+    Возвращает dict с mode/matched/start_offset/end_offset или None.
+    mode: "exact" — точная подстрока страницы (raw) или подстрока после
+          нормализации пунктуации (fold, дрейф smart-punct);
+          "normalized_exact" — подстрока после нормализации только пробелов
+          (NBSP, переносы строк, повторяющиеся пробелы) без изменения
+          кавычек, тире, цифр, валют, дат, названий и отрицаний;
+          "fuzzy" — SequenceMatcher >= 0.85 (только диагностический сигнал);
+          "not_found" — не сопоставлено.
+
+    Offsets (BLOCKER-03): для normalized_exact/fold/fuzzy позиции в
+    нормализованном пространстве отображаются обратно в координаты
+    ИСХОДНОЙ страницы через _ws_norm_with_map / _fold_with_map — в
+    span_records никогда не попадают координаты преобразованного текста
+    под выдачу за позиции страницы. Не склеивает разрозненные куски —
+    один фрагмент, одна позиция.
+    """
+    if not quote or not page_text:
+        return None
+    # 1) exact — точная подстрока страницы (raw).
+    idx = page_text.find(quote)
+    if idx >= 0:
+        return {
+            "mode": "exact",
+            "matched": quote,
+            "start_offset": idx,
+            "end_offset": idx + len(quote),
+            "heading": _nearest_heading(page_text, idx),
+        }
+    # 2) normalized_exact — нормализация только пробелов.
+    nq = _normalize_ws(quote)
+    nt, nt_map = _ws_norm_with_map(page_text)
+    if nq and nt:
+        idx = nt.find(nq)
+        if idx >= 0:
+            s, e = _map_span_offsets(nt_map, idx, len(nq), len(page_text))
+            return {
+                "mode": "normalized_exact",
+                "matched": nt[idx: idx + len(nq)],
+                "start_offset": s,
+                "end_offset": e,
+                "heading": _nearest_heading(page_text, s),
+            }
+    # 3) exact (fold) — дрейф пунктуации при «вербатальной копии» модели.
     fq = _fold_text(quote)
-    ft = _fold_text(page_text)
+    ft, ft_map = _fold_with_map(page_text)
     if not fq or not ft:
-        return None, None
+        return None
     idx = ft.find(fq)
     if idx >= 0:
-        return "exact", ft[idx: idx + len(fq)]
+        s, e = _map_span_offsets(ft_map, idx, len(fq), len(page_text))
+        return {
+            "mode": "exact",
+            "matched": ft[idx: idx + len(fq)],
+            "start_offset": s,
+            "end_offset": e,
+            "heading": _nearest_heading(page_text, s),
+        }
+    # 4) fuzzy — окно страницы вокруг самого длинного общего блока.
     sm = difflib.SequenceMatcher(None, fq, ft, autojunk=False)
     m = sm.find_longest_match(0, len(fq), 0, len(ft))
     if m.size < 40:
-        return None, None
+        return None
     # Окно выравнивается по блоку: позиция m.a в цитате -> позиция 0 в окне.
     start = max(0, m.b - m.a)
     end = min(len(ft), start + len(fq))
@@ -124,8 +293,152 @@ def _quote_match(quote: str, page_text: str):
     window = ft[start:end]
     ratio = difflib.SequenceMatcher(None, fq, window, autojunk=False).ratio()
     if ratio >= 0.85:
-        return "fuzzy", window
-    return None, None
+        s, e = _map_span_offsets(ft_map, start, end - start, len(page_text))
+        return {
+            "mode": "fuzzy",
+            "matched": window,
+            "start_offset": s,
+            "end_offset": e,
+            "heading": _nearest_heading(page_text, s),
+        }
+    return None
+
+
+def _resolve_page(pages_by_url: dict, url: str):
+    """ISSUE-07: разрешить URL страницы в pages_by_url.
+
+    Возвращает (ключ, page-dict) или None, если страница не найдена.
+    Прямой набор ключей, затем канонический поиск (trailing slash и т.п.).
+    """
+    if not url:
+        # Обратная совместимость: единичная страница (str) — её ключ.
+        if "__single__" in pages_by_url:
+            return "__single__", pages_by_url["__single__"]
+        return None
+    if url in pages_by_url:
+        return url, pages_by_url[url]
+    try:
+        canon = canonicalize_url(url)
+    except Exception:
+        return None
+    for key, page in pages_by_url.items():
+        try:
+            if canonicalize_url(key) == canon:
+                return key, page
+        except Exception:
+            continue
+    return None
+
+
+def _is_evidence_match(claim_match_type: str) -> bool:
+    """BLOCKER-01: даёт ли тип совпадения доказательность.
+
+    Только exact / normalized_exact / multi_span допускаются как evidence.
+    fuzzy — только диагностический сигнал: не принимается в evidence и
+    не используется для публикации Claim. not_found — не сопоставлено.
+    """
+    return claim_match_type in ("exact", "normalized_exact", "multi_span")
+
+
+def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
+                       final_url: str = "", raw_response_id: str = "",
+                       section: str = ""):
+    """FIX-EVIDENCE-01 (Блок B): сопоставление всех фрагментов claim.
+
+    Возвращает (claim_match_type, span_records) или None, если хотя бы один
+    фрагмент не сопоставлен. Каждый фрагмент сопоставляется независимо —
+    разрозненные куски НЕ склеиваются в одну непрерывную цитату.
+
+    `pages` (ISSUE-07 — multi-source provenance): либо строка текста
+    страницы (обратная совместимость), либо dict {url: page-dict с
+    ключом "text"}. Если фрагмент несёт собственный source_url, он
+    сопоставляется со своей страницей — поддерживается проверка нескольких
+    независимых источников в одном Claim (multi-source), а не только
+    несколько фрагментов одной страницы.
+
+    span_records: span_id / source_url / final_url / raw_response_id /
+    original_quote (без изменений) / normalized_quote / start_offset /
+    end_offset / heading / section / match_type.
+    """
+    quote = claim.get("quote")
+    evidence_spans = claim.get("evidence_spans")
+    if isinstance(evidence_spans, list) and evidence_spans:
+        span_texts = []
+        span_urls = []
+        for _sp in evidence_spans:
+            if isinstance(_sp, dict):
+                _st = _sp.get("quote") or _sp.get("text")
+                _su = _sp.get("source_url") or ""
+            else:
+                _st = _sp
+                _su = ""
+            span_texts.append(_st if isinstance(_st, str) else None)
+            span_urls.append(_su)
+    else:
+        span_texts = [quote]
+        span_urls = [""]
+    if not all(isinstance(t, str) and t for t in span_texts):
+        return None
+    if isinstance(pages, dict):
+        pages_by_url = pages
+    else:
+        pages_by_url = {source_url or "__single__": {
+            "text": pages, "url": final_url or source_url}}
+    span_records = []
+    for _txt, _su in zip(span_texts, span_urls):
+        _resolved = _resolve_page(pages_by_url, _su or source_url)
+        if _resolved is None:
+            return None
+        _key, _pg = _resolved
+        _m = _match_span(_txt, _pg["text"])
+        if _m is None:
+            return None
+        span_records.append({
+            "original_quote": _txt,
+            "normalized_quote": _m["matched"],
+            "start_offset": _m["start_offset"],
+            "end_offset": _m["end_offset"],
+            "match_type": _m["mode"],
+            "heading": _m.get("heading"),
+            # ISSUE-07: provenance разрешаемой страницы фрагмента.
+            "source_url": _key,
+            "final_url": _pg.get("url") or _key,
+        })
+    for _i, _r in enumerate(span_records):
+        _r.setdefault("span_id", f"span-{_i}")
+        _r.setdefault("raw_response_id", raw_response_id)
+        _r.setdefault("section", section)
+    modes = [r["match_type"] for r in span_records]
+    if len(span_records) == 1:
+        # Один фрагмент — тип совпадения берётся от фрагмента.
+        claim_match_type = modes[0]
+    elif all(m in ("exact", "normalized_exact") for m in modes):
+        claim_match_type = "multi_span"
+    elif "fuzzy" in modes:
+        # fuzzy — только диагностический сигнал, не подтверждение.
+        claim_match_type = "fuzzy"
+    else:
+        claim_match_type = "not_found"
+    return claim_match_type, span_records
+
+
+def _quote_match(quote: str, page_text: str):
+    """Возвращает (mode, matched_text) или (None, None).
+
+    mode: "exact" — цитата точно подстрока в нормализованном пространстве;
+    "fuzzy" — окно страницы вокруг самого длинного общего блока с char-level
+    ratio >= 0.85 (пунктуация/пробелы/одна-две замены слов при «копировании»
+    modelom). matched_text — подстрока страницы (verbatim, в нормализованном
+    пространстве), которая хранится как цитата evidence, чтобы excerpt
+    оставался фрагментом страницы.
+
+    FIX-EVIDENCE-01 (Блок B): делегирует _match_span, сохраняя стабильный
+    контракт (mode, matched_text) для обратной совместимости.
+    """
+    res = _match_span(quote, page_text)
+    if res is None:
+        return None, None
+    return res["mode"], res["matched"]
 
 
 def _classify_source_type(source_url: str, candidate_url: str) -> str:
@@ -290,6 +603,12 @@ def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> li
 
 _STAGE1_RAW_LOG: list[dict] = []
 _STAGE1_DROPPED: list[dict] = []
+# FIX-EVIDENCE-01 (Блок A): диагностика JSON-декодирования и обработки секций.
+_STAGE1_JSON_DIAG: list[dict] = []
+_STAGE1_SECTION_FAILURES: dict[str, str] = {}
+# FIX-EVIDENCE-01 (Блок B): типы совпадений цитат (только результат
+# сопоставления, ни один сам по себе не переводит Claim в supported).
+_MATCH_TYPES = ("exact", "normalized_exact", "multi_span", "fuzzy", "not_found")
 
 import html as _mc_html
 from datetime import datetime as _mc_dt, timezone as _mc_tz
@@ -360,40 +679,192 @@ def _mc_resolve_date(raw_html, quote):
 
 from scripts.pipeline_guards import parse_json_resilient as _mc_parse_json
 
-def _ask_pass(mat: list[dict], cat: str, foc: str, name: str):
-    import time as _t
-    print(f"[{_t.strftime('%H:%M:%S')}] PASS start '{cat}' on {len(mat)} page(s)", flush=True)
-    pr = (
+# FIX-EVIDENCE-01 (Блок A): максимальное число повторных попыток при ошибке
+# JSON-декодирования ответа модели. Используется существующая бесплатная
+# карусель gemini_dispatcher.py — без платного резервного API.
+MAX_JSON_RETRIES = 2
+
+
+def _save_raw_response(raw_text: str, item_id: str, section: str, attempt: int,
+                       raw_dir: Path) -> dict:
+    """FIX-EVIDENCE-01 (Блок A): сохранить полный сырой ответ модели ДО
+    JSON-декодирования, без обрезки, без секретов/API-ключей.
+
+    Запись привязывается к карточке (item_id), секции (section) и попытке
+    (attempt). Диагностическая функция: не меняет содержимое ответа.
+    """
+    try:
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        sec = safe_filename(str(section or "section")) or "section"
+        path = raw_dir / f"{sec}.attempt-{attempt}.txt"
+        path.write_text(raw_text or "", encoding="utf-8")
+        digest = hashlib.sha256((raw_text or "").encode("utf-8")).hexdigest()
+        return {
+            "item_id": item_id,
+            "section": section,
+            "attempt": attempt,
+            "raw_response_file": str(path),
+            "response_hash": digest,
+            "received_at": utc_now(),
+            "bytes": len(raw_text or ""),
+        }
+    except OSError:
+        return {
+            "item_id": item_id,
+            "section": section,
+            "attempt": attempt,
+            "raw_response_file": None,
+            "response_hash": hashlib.sha256(
+                (raw_text or "").encode("utf-8")
+            ).hexdigest(),
+            "received_at": utc_now(),
+            "bytes": len(raw_text or ""),
+            "save_error": "filesystem_error",
+        }
+
+
+def _parse_json_diagnosed_local(raw_text: str) -> dict:
+    """FIX-EVIDENCE-01 (Блок A): строгий разбор JSON-ответа с диагностикой.
+
+    Сначала сохраняется сырой ответ, затем json.loads в строгом режиме:
+    без извлечения обрывков через raw_decode и без опасного repair. Если
+    разбор не удался — data=None, ошибка сохраняется.
+    """
+    from scripts.pipeline_guards import parse_json_diagnosed
+    return parse_json_diagnosed(raw_text)
+
+
+def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
+    """BLOCKER-02/ISSUE-07: промпт запроса — evidence_spans[].
+
+    Модель должна сформировать evidence_spans[] с независимыми фрагментами
+    (1-4), каждый — дословные предложения со своим source_url (фрагменты
+    могут принадлежать разным источникам). Запрос и пример JSON согласованы
+    с обработкой результата (claim-loop читает evidence_spans[]).
+    """
+    return (
         f"Maximize factual recall for category='{cat}' ({foc}) about {name}: "
         "extract every distinct fact separately (aim for 8-15 items if present). "
         "Write statement in Russian (1-2 calm sentences stating ONLY what is directly supported by quote, "
         "keeping all numbers, conditions, and examples; no marketing hype or first-person testing). "
         "Extract EVERY distinct verifiable fact with NO upper limit (one atomic fact per item). Take quote as 1-3 exact continuous sentences copied verbatim from a single paragraph. "
-        'JSON only: {"claims":[{"category":"' + cat + '","statement":"...","source_url":"url","quote":"...","volatile":true}]}\n'
+        "If a fact needs several non-contiguous fragments, split them into independent evidence_spans "
+        "(1-4 fragments, each 1-3 exact sentences copied verbatim). Each fragment carries its own "
+        "source_url — fragments may come from DIFFERENT sources when the fact is confirmed by several "
+        "of them; never invent or rephrase fragments. Keep quote as the first (or only) fragment, with "
+        "the claim's primary source_url. "
+        'JSON only: {"claims":[{"category":"' + cat + '","statement":"...",'
+        '"source_url":"url","quote":"...","evidence_spans":[{"quote":"...","source_url":"url"},'
+        '{"quote":"...","source_url":"url2"}],"volatile":true}]}\n'
         + json.dumps(mat, ensure_ascii=False)
     )
-    res = generate_content(pr, temperature=0.1, max_output_tokens=8192, system_instruction="Return valid JSON only.")
-    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", res.get("text", "").strip())
-    parsed = _mc_parse_json(raw) if raw else {}
-    cl = _mc_flatten_claims(parsed)
-    out = {"claims": cl}
-    _STAGE1_RAW_LOG.append({"pass": cat, "model": res.get("model"), "raw_text": res.get("text", ""), "parsed_claims": cl})
-    if not cl:
-        res2 = generate_content(pr + "\nDo not return empty claims if any relevant sentence exists.", temperature=0.2, max_output_tokens=8192, system_instruction="Return valid JSON only.")
-        raw2 = re.sub(r"^```(?:json)?\s*|\s*```$", "", res2.get("text", "").strip())
-        p2 = _mc_parse_json(raw2) if raw2 else {}
-        cl2 = _mc_flatten_claims(p2)
-        if cl2:
-            out = {"claims": cl2}
-            out, res = p2, res2
-            cl = out.get("claims") or []
-    sample_u = cl[0].get("source_url") if cl else None
-    print(f"  PASS done '{cat}': raw={len(cl)} sample_url={sample_u}", flush=True)
-    return out, res
 
 
-def ask_gemini(material):
-    prompt = """
+def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = "",
+              raw_dir: Path | None = None):
+    import time as _t
+    print(f"[{_t.strftime('%H:%M:%S')}] PASS start '{cat}' on {len(mat)} page(s)", flush=True)
+    pr = _ask_pass_prompt(cat, foc, name, mat)
+
+    last_error = None
+    for attempt in range(MAX_JSON_RETRIES + 1):
+        note = ""
+        if attempt > 0 and last_error is not None:
+            note = (
+                "\n\nYour previous response could not be parsed as valid JSON "
+                f"({last_error}). Return strictly valid JSON only."
+            )
+        res = generate_content(pr + note, temperature=0.1, max_output_tokens=8192, system_instruction="Return valid JSON only.")
+        raw_text = res.get("text", "") or ""
+
+        # FIX-EVIDENCE-01 (Блок A): сохраняем сырой ответ ДО JSON-декодирования,
+        # привязывая к карточке, секции и попытке.
+        diag = _save_raw_response(raw_text, item_id or cat, cat, attempt, raw_dir) if raw_dir is not None else {
+            "item_id": item_id or cat,
+            "section": cat,
+            "attempt": attempt,
+            "raw_response_file": None,
+            "response_hash": hashlib.sha256((raw_text or "").encode("utf-8")).hexdigest(),
+            "received_at": utc_now(),
+            "bytes": len(raw_text or ""),
+        }
+        # ISSUE-06: диагностический парсер получает raw_text (без предварительного
+        # strip fences) — fence_stripped/mutations отражают реально применённые
+        # преобразования, а не всегда пустую диагностику.
+        parsed_diag = _parse_json_diagnosed_local(raw_text)
+        if parsed_diag["error"] is None:
+            parsed = parsed_diag["data"]
+            cl = _mc_flatten_claims(parsed)
+            out = {"claims": cl}
+            _STAGE1_RAW_LOG.append({"pass": cat, "model": res.get("model"), "raw_text": raw_text, "parsed_claims": cl, "attempt": attempt})
+            _STAGE1_JSON_DIAG.append({**diag, "parse_status": "ok", "parse_error": None,
+                                      "recovered": parsed_diag["recovered"],
+                                      "fence_stripped": parsed_diag["fence_stripped"],
+                                      "mutations": parsed_diag["mutations"]})
+            if not cl:
+                # Существующее поведение: пустой claims — одна попытка с
+                # явной заметкой. Не фабрикует данные.
+                res2 = generate_content(pr + "\nDo not return empty claims if any relevant sentence exists.", temperature=0.2, max_output_tokens=8192, system_instruction="Return valid JSON only.")
+                # ISSUE-05: второй ответ сохраняется под СВОЁМ номером попытки
+                # (attempt+1) — не перезаписывает первый raw response.
+                diag2 = _save_raw_response(res2.get("text", ""), item_id or cat, cat, attempt + 1, raw_dir) if raw_dir is not None else {
+                    "item_id": item_id or cat, "section": cat, "attempt": attempt + 1,
+                    "raw_response_file": None,
+                    "response_hash": hashlib.sha256((res2.get("text", "") or "").encode("utf-8")).hexdigest(),
+                    "received_at": utc_now(),
+                    "bytes": len(res2.get("text", "") or ""),
+                }
+                parsed2_diag = _parse_json_diagnosed_local(res2.get("text", "") or "")
+                if parsed2_diag["error"] is None:
+                    p2 = parsed2_diag["data"]
+                    cl2 = _mc_flatten_claims(p2)
+                    # Финальная доработка: валидный ответ с пустым claims
+                    # тоже фиксируется — отдельная запись со статусом ok,
+                    # fence_stripped/mutations, номером попытки и признаком
+                    # пустого результата (diagnostics попыток достоверна).
+                    _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "ok", "parse_error": None,
+                                              "recovered": parsed2_diag["recovered"],
+                                              "fence_stripped": parsed2_diag["fence_stripped"],
+                                              "mutations": parsed2_diag["mutations"],
+                                              "empty_claims": not cl2})
+                    if cl2:
+                        out = {"claims": cl2}
+                        out, res = p2, res2
+                        cl = out.get("claims") or []
+                else:
+                    # ISSUE-05: ошибка второй попытки тоже фиксируется —
+                    # диагностика попыток достоверна.
+                    _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "failed",
+                                              "parse_error": parsed2_diag["error"],
+                                              "recovered": parsed2_diag["recovered"],
+                                              "fence_stripped": parsed2_diag["fence_stripped"],
+                                              "mutations": parsed2_diag["mutations"]})
+            sample_u = cl[0].get("source_url") if cl else None
+            print(f"  PASS done '{cat}': raw={len(cl)} sample_url={sample_u}", flush=True)
+            return out, res
+        last_error = parsed_diag["error"]
+        _STAGE1_JSON_DIAG.append({**diag, "parse_status": "failed", "parse_error": last_error,
+                                  "recovered": parsed_diag["recovered"],
+                                  "fence_stripped": parsed_diag["fence_stripped"],
+                                  "mutations": parsed_diag["mutations"]})
+        print(f"  PASS json parse failed (attempt {attempt}) '{cat}': {last_error}", flush=True)
+
+    # Все попытки истощились: изоляция сбоя только этой секции — результаты
+    # уже обработанных секций не теряются (обрабатывается вызывателем).
+    _STAGE1_SECTION_FAILURES[cat] = f"json_parse_failure: {last_error}"
+    raise RuntimeError(
+        f"JSON parse failed for section '{cat}' after {MAX_JSON_RETRIES} retries: {last_error}"
+    )
+
+
+def _ask_gemini_prompt(material) -> str:
+    """BLOCKER-02/ISSUE-07: промпт ask_gemini — evidence_spans[].
+
+    Запрос и пример JSON согласованы с обработкой результата: claim-loop
+    читает evidence_spans[] (независимые фрагменты, каждый со своим
+    source_url — multi-span одного источника и multi-source).
+    """
+    return """
 Ты — исследователь MegaCatalog.
 Используй исключительно переданные материалы.
 Извлекай только атомарные утверждения, прямо подтверждаемые текстом.
@@ -405,10 +876,18 @@ def ask_gemini(material):
   "statement":"Точное краткое утверждение на русском",
   "source_url":"полный URL источника",
   "quote":"Дословная непрерывная цитата из источника",
+  "evidence_spans":[
+    {"quote":"Дословная непрерывная цитата из источника","source_url":"полный URL источника"}
+  ],
   "volatile":true}
 ]}
 
-Каждое утверждение должно иметь один source_url и одну дословную цитату.
+Каждое утверждение имеет один или несколько source_url: quote — главный
+фрагмент с основным source_url. Если утверждение подтверждается
+несколькими непрерывными фрагментами (из одного или разных источников),
+перечисли их независимо в evidence_spans (1-4 фрагмента, каждый —
+дословная непрерывная цитата со своим source_url). Не выдумывай
+фрагменты и не перефразируем.
 Не создавай утверждения без прямой цитаты.
 Не выдавай рекламные обещания за независимую проверку эффективности.
 Не заполняй пробелы предположениями.
@@ -417,6 +896,10 @@ def ask_gemini(material):
 
 МАТЕРИАЛЫ:
 """ + json.dumps(material, ensure_ascii=False)
+
+
+def ask_gemini(material):
+    prompt = _ask_gemini_prompt(material)
 
     result = generate_content(
         prompt,
@@ -437,6 +920,28 @@ def ask_gemini(material):
         raise ValueError("Gemini response must contain a claims list")
 
     return parsed, result
+
+
+def _enrich_bundle_provenance(bundle: dict, accepted: list) -> dict:
+    """ISSUE-08: структурированная provenance во bundle-claims.
+
+    build_dossier сохраняет в claim только category/statement/evidenceIds.
+    Verifier получает полную структуру: evidence_spans[] с source_url,
+    final_url, raw_response_id, offsets, heading, match_type — не только
+    тексты excerpt из evidence-store.
+    """
+    by_key = {
+        (c.get("category"), str(c.get("statement") or "").strip().lower()): c
+        for c in accepted if isinstance(c, dict)
+    }
+    for bc in bundle.get("claims") or []:
+        if not isinstance(bc, dict):
+            continue
+        ac = by_key.get((bc.get("category"),
+                         str(bc.get("statement") or "").strip().lower()))
+        if ac and isinstance(ac.get("evidence_spans"), list) and ac["evidence_spans"]:
+            bc["evidence_spans"] = ac["evidence_spans"]
+    return bundle
 
 
 def _snippet_context(folded_text: str, quote: str, margin: int = 140) -> str:
@@ -621,16 +1126,48 @@ def process_one():
         if prof.get("passes"):
             pass_specs = [(row[0], set(row[1]), row[2]) for row in prof["passes"]]
         print(f"PROFILE active: {prof.get('profile_id', 'saas')}", flush=True)
+
+        # FIX-EVIDENCE-01 (Блок A): run dir создаётся до секций, чтобы сырые
+        # ответы модели сохранялись ДО JSON-декодирования и были привязаны
+        # к карточке, секции и попытке.
+        root = (
+            app_data_root()
+            / safe_filename(item_id)
+            / "gemini-runs"
+            / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        )
+        root.mkdir(parents=True, exist_ok=False)
+
         for p_cat, p_types, p_foc in pass_specs:
             p_mat = [m for m in material if m["source_type"] in p_types]
             if not p_mat:
                 continue
-            part, gemini_result = _ask_pass(p_mat, p_cat, p_foc, str(item.get("name") or item.get("id") or ""))
-            combined_claims.extend(part.get("claims") or [])
+            # FIX-EVIDENCE-01 (Блок A): изоляция сбоя секции. Если одна секция
+            # (например, audience) не разобралась после всех попыток, её
+            # отмечаем failed и продолжаем остальные секции — уже собранные
+            # capability/pricing/limit не теряются.
+            try:
+                part, gemini_result = _ask_pass(
+                    p_mat, p_cat, p_foc,
+                    str(item.get("name") or item.get("id") or ""),
+                    item_id=item_id,
+                    raw_dir=root,
+                )
+                combined_claims.extend(part.get("claims") or [])
+            except RuntimeError as exc:
+                _STAGE1_SECTION_FAILURES[p_cat] = str(exc)
+                print(
+                    f"SECTION_FAILED '{p_cat}': {exc} — продолжение остальных секций",
+                    flush=True,
+                )
+                continue
         ai_result = {"claims": combined_claims}
 
         pages_by_url = {page["url"]: page for page in pages}
         folded_pages = {u: _fold_text(p["text"]) for u, p in pages_by_url.items()}
+        # FIX-EVIDENCE-01 (Блок B): ws-нормированные страницы — для
+        # normalized_exact-фрагментов (контекст и сравнение по пробелам).
+        norm_pages = {u: _normalize_ws(p["text"]) for u, p in pages_by_url.items()}
         snippets_by_url = {page["url"]: [] for page in pages}
         # Fix #2: контекст каждой цитаты по сторонам (для семантической проверки,
         # не для доказательности — доказательная часть — цитата-anchor).
@@ -638,10 +1175,13 @@ def process_one():
         accepted = []
         quote_match_exact = 0
         quote_match_fuzzy = 0
+        # FIX-EVIDENCE-01 (Блок B/E): счётчики по типам совпадений цитат.
+        quote_match_types = {k: 0 for k in _MATCH_TYPES}
         dropped_reasons = {
             "bad_category": 0, "url_not_fetched": 0, "missing_text_fields": 0,
             "malformed_claim": 0,
             "quote_or_statement_too_short": 0, "quote_not_in_page": 0,
+            "quote_fuzzy_not_evidence": 0,
             "duplicate_quote": 0,
         }
 
@@ -664,50 +1204,115 @@ def process_one():
                 dropped_reasons["url_not_fetched"] += 1
                 _STAGE1_DROPPED.append({"reason": "url_not_fetched", "category": category, "url": url, "statement": claim.get("statement")})
                 continue
-            if not isinstance(quote, str) or not isinstance(statement, str):
+
+            # FIX-EVIDENCE-01 (Блок B): несколько самостоятельных фрагментов
+            # evidence_spans[]. Разрозненные куски НЕ склеиваются в одну
+            # непрерывную цитату — каждый фрагмент сопоставляется отдельно.
+            evidence_spans = claim.get("evidence_spans")
+            if isinstance(evidence_spans, list) and evidence_spans:
+                span_texts = []
+                for _sp in evidence_spans:
+                    if isinstance(_sp, dict):
+                        _st = _sp.get("quote") or _sp.get("text")
+                    else:
+                        _st = _sp
+                    span_texts.append(_st if isinstance(_st, str) else None)
+            else:
+                span_texts = [quote]
+
+            if not isinstance(statement, str):
+                dropped_reasons["missing_text_fields"] += 1
+                continue
+            if any(t is None for t in span_texts):
                 dropped_reasons["missing_text_fields"] += 1
                 continue
 
-            quote = re.sub(r"\s+", " ", quote).strip()
             statement = statement.strip()
+            span_texts = [re.sub(r"\s+", " ", t).strip() for t in span_texts]
 
-            if len(quote) < 10 or len(statement) < 5:
+            if len(statement) < 5 or any(len(t) < 10 for t in span_texts):
                 dropped_reasons["quote_or_statement_too_short"] += 1
                 continue
 
-            match_mode, matched_quote = _quote_match(quote, folded_pages[url])
-            if match_mode is None:
+            # FIX-EVIDENCE-01 (Блок B): сопоставление каждого фрагмента
+            # независимо — original_quote сохраняется без изменений.
+            # К нормализированному представлению сравниваем с исходным
+            # текстом страницы: normalized_exact (пробелы/NBSP/переносы)
+            # должен быть достижим независимо от fold.
+            _pg_final_url = str(pages_by_url[url].get("url") or url)
+            _raw_resp_id = next(
+                (
+                    d.get("raw_response_file") or d.get("response_hash")
+                    for d in reversed(_STAGE1_JSON_DIAG)
+                    if d.get("section") == category and (
+                        d.get("raw_response_file") or d.get("response_hash")
+                    )
+                ),
+                None,
+            )
+            matched = _match_claim_spans(
+                claim, pages_by_url,
+                source_url=url, final_url=_pg_final_url,
+                raw_response_id=_raw_resp_id or "", section=category,
+            )
+            if matched is None:
+                _not_found = next(
+                    (t for t in span_texts if _match_span(t, folded_pages[url]) is None),
+                    None,
+                )
                 dropped_reasons["quote_not_in_page"] += 1
                 _STAGE1_DROPPED.append({
                     "reason": "quote_not_in_page", "category": category,
-                    "url": url, "statement": statement, "quote": quote,
+                    "url": url, "statement": statement, "quote": _not_found,
                 })
                 continue
-            if match_mode == "exact":
-                quote_match_exact += 1
-            else:
+            claim_match_type, span_records = matched
+            quote_match_types[claim_match_type] += 1
+            if not _is_evidence_match(claim_match_type):
+                # BLOCKER-01: fuzzy — только диагностический сигнал, не
+                # доказательство. Не принимается в accepted, не попадает в
+                # snippets/evidence/dossier, Claim не публикуется по ним.
                 quote_match_fuzzy += 1
-            # Храним verbatim-подстроку страницы, чтобы excerpt evidence
-            # оставался точным фрагментом страницы (не с искажённой пунктуацией).
-            quote = matched_quote
-
-            folded_quote = _fold_text(quote)
-            if any(
-                a["source_url"] == url and _fold_text(a["quote"]) == folded_quote
-                for a in accepted
-            ):
+                dropped_reasons["quote_fuzzy_not_evidence"] += 1
+                _STAGE1_DROPPED.append({
+                    "reason": "quote_fuzzy_not_evidence", "category": category,
+                    "url": url, "statement": statement,
+                    "match_type": claim_match_type,
+                })
+                continue
+            if claim_match_type == "exact":
+                quote_match_exact += 1
+            # primary quote — verbatim-подстрока страницы (anchor evidence).
+            primary_matched = span_records[0]["normalized_quote"]
+            folded_quotes = [_fold_text(r["normalized_quote"]) for r in span_records]
+            existing_folded = {
+                _fold_text(a["quote"]) for a in accepted
+                if a["source_url"] == url
+            } | {_fold_text(s) for s in snippets_by_url[url]}
+            if set(folded_quotes) <= existing_folded:
                 dropped_reasons["duplicate_quote"] += 1
                 continue
-            if folded_quote not in [_fold_text(s) for s in snippets_by_url[url]]:
-                snippets_by_url[url].append(quote)
-                snippet_contexts.setdefault(url, {})[quote] = _snippet_context(
-                    folded_pages[url], quote
-                )
+            for _r in span_records:
+                _su = _r.get("source_url") or url
+                if _fold_text(_r["normalized_quote"]) not in [
+                    _fold_text(s) for s in snippets_by_url[_su]
+                ]:
+                    snippets_by_url[_su].append(_r["normalized_quote"])
+                    # Контекст берётся из представления страницы, в котором
+                    # фрагмент найден: raw для exact, ws-нормированное для
+                    # normalized_exact, folded для остальных.
+                    _ctx_page = {
+                        "exact": pages_by_url[_su]["text"],
+                        "normalized_exact": norm_pages[_su],
+                    }.get(_r["match_type"], folded_pages[_su])
+                    snippet_contexts.setdefault(_su, {})[_r["normalized_quote"]] = _snippet_context(
+                        _ctx_page, _r["normalized_quote"]
+                    )
 
             _pg_obj = pages_by_url[url]
             _sd, _sd_orig = _mc_resolve_date(
                 _pg_obj.get("html") or _pg_obj.get("raw_html") or _pg_obj.get("raw_text") or _pg_obj["text"],
-                quote,
+                primary_matched,
             )
             accepted.append({
                 "category": category,
@@ -717,7 +1322,12 @@ def process_one():
                 "fetched_at": _pg_obj.get("fetched_at") or _mc_dt.now(_mc_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "source_date": _sd,
                 "source_date_origin": _sd_orig,
-                "quote": quote,
+                # FIX-EVIDENCE-01 (Блок B): original_quote без изменений
+                # отдельно от нормализованного представления.
+                "quote": quote if isinstance(quote, str) else span_records[0]["original_quote"],
+                "matched_quote": primary_matched,
+                "match_type": claim_match_type,
+                "evidence_spans": span_records,
                 "volatile": bool(
                     claim.get("volatile", category in {"pricing", "limit"})
                 )
@@ -762,14 +1372,33 @@ def process_one():
             except Exception:
                 lookup_url = claim["source_url"]
             source_id = source_by_url.get(lookup_url)
-            evidence_id = evidence_by_pair.get(
-                (source_id, claim["quote"])
-            )
-            if evidence_id:
+            # FIX-EVIDENCE-01 (Блок B): multi-span — evidence ids собираются
+            # по всем найденным фрагментам; claim.evidenceIds — список (несколько
+            # evidence-записей на claim допустимо по контракту).
+            evidence_ids = []
+            for span in claim.get("evidence_spans") or [
+                {"normalized_quote": claim.get("matched_quote") or claim.get("quote")}
+            ]:
+                _q = span.get("normalized_quote") or span.get("quote")
+                # ISSUE-07: multi-source — evidence-id собирается по URL
+                # конкретного фрагмента, а не только по claim-URL.
+                _su = span.get("source_url") or claim.get("source_url")
+                if _su:
+                    try:
+                        _sid = source_by_url.get(canonicalize_url(_su))
+                    except Exception:
+                        _sid = source_by_url.get(_su)
+                else:
+                    _sid = source_id
+                evidence_id = evidence_by_pair.get((_sid, _q))
+                if evidence_id:
+                    evidence_ids.append(evidence_id)
+            evidence_ids = list(dict.fromkeys(evidence_ids))
+            if evidence_ids:
                 candidate_claims.append({
                     "category": claim["category"],
                     "statement": claim["statement"],
-                    "evidenceIds": [evidence_id],
+                    "evidenceIds": evidence_ids,
                     "volatile": claim["volatile"],
                     "evidenceClass": _evidence_class_for(claim["category"]),
                 })
@@ -789,15 +1418,13 @@ def process_one():
         dossier["aiUsed"] = True
 
         bundle = export_store_bundle(dossier)
+        # ISSUE-08: структурированная provenance (URL, offsets, heading,
+        # raw_response_id) добавляется к claim-ам bundle — semantic verifier
+        # получает полную структуру, а не только тексты excerpt.
+        _enrich_bundle_provenance(bundle, accepted)
 
-        root = (
-            app_data_root()
-            / safe_filename(item_id)
-            / "gemini-runs"
-            / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        )
-        root.mkdir(parents=True, exist_ok=False)
-
+        # FIX-EVIDENCE-01 (Блок A): root создан до секций выше — сырые ответы
+        # уже записаны в него. Ниже только dossier-artifacts.
         write_dossier(root / "stage4-dossier.json", dossier)
 
         (root / "evidence-store-bundle.json").write_text(
@@ -827,6 +1454,14 @@ def process_one():
             "claims_unlinked_from_evidence": claims_unlinked,
             "quote_match_exact": quote_match_exact,
             "quote_match_fuzzy": quote_match_fuzzy,
+            # FIX-EVIDENCE-01 (Блок A): статусы обработки секций.
+            "sections_failed": dict(_STAGE1_SECTION_FAILURES),
+            "json_parse_failures": sum(
+                1 for d in _STAGE1_JSON_DIAG if d.get("parse_status") == "failed"
+            ),
+            "processing_failures": len(_STAGE1_SECTION_FAILURES),
+            # FIX-EVIDENCE-01 (Блок B): счётчики совпадений по типам.
+            "quote_match_types": quote_match_types,
             "dropped_claims_by_reason": dropped_reasons,
             "evidence_count": len(dossier["evidence"]),
             "missing_sections": dossier["evidenceCoverage"]["missingSections"],
@@ -847,6 +1482,17 @@ def process_one():
             (root / "dropped-claims.json").write_text(
                 json.dumps(_STAGE1_DROPPED, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8"
+            )
+
+        # FIX-EVIDENCE-01 (Блок A/E): диагностика JSON-декодирования и
+        # обработки секций в отдельный файл run-пакета.
+        if _STAGE1_JSON_DIAG:
+            (root / "json-diagnostics.json").write_text(
+                json.dumps({
+                    "json_parse_diagnostics": _STAGE1_JSON_DIAG,
+                    "sections_failed": dict(_STAGE1_SECTION_FAILURES),
+                }, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
             )
 
         queue.set_status(cid, "needs_review", error=None)

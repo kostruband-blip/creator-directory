@@ -6,6 +6,38 @@ from datetime import datetime, timezone
 _RECORD_KEYS = ("quote", "statement", "slug", "lead", "use_case_id", "problem", "id", "name")
 
 
+def _strip_fences(text: str) -> str:
+    """Допустимое удаление внешней Markdown-обёртки (```json ... ```).
+
+    Это единственная допустимая внешняя трансформация: она не меняет
+    содержимое JSON. Внутренние преобразования ведутся отдельной функцией.
+    """
+    return re.sub(r"^```(?:json)?\s*|\s*```$", "", (text or "").strip())
+
+
+def _apply_content_mutations(text: str) -> tuple[str, list[str]]:
+    """Преобразования содержимого JSON (каждое фиксируется в списке).
+
+    - заменяет raw управляющие символы (U+0000-U+001F) на пробелы: в JSON
+      строковые значения не могут содержать неэкранированные переносы строк
+      и другие управляющие символы — это частая причина ошибок вида
+      "Expecting ',' delimiter";
+    - удаляет висячие запятые перед } / ].
+
+    Каждое применённое преобразование записывается в `mutations`, чтобы
+    строгий режим и диагностика были согласованы (ISSUE-06).
+    """
+    mutations: list[str] = []
+    out = text
+    out2 = re.sub(r"[\x00-\x1f]", " ", out)
+    if out2 != out:
+        mutations.append("control_chars_replaced")
+    out3 = re.sub(r",\s*([}\]])", r"\1", out2)
+    if out3 != out2:
+        mutations.append("trailing_commas_removed")
+    return out3, mutations
+
+
 def _clean_json_text(text: str) -> str:
     """Нормализация сырого Gemini-ответа перед парсингом.
 
@@ -15,25 +47,33 @@ def _clean_json_text(text: str) -> str:
       и другие управляющие символы — это частая причина ошибок вида
       "Expecting ',' delimiter";
     - удаляет висячие запятые перед } / ].
+
+    Обратная совместимость для parse_json_resilient.
     """
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", (text or "").strip())
-    # Управляющие символы невалидны в JSON вне escape — заменяем пробелом,
-    # чтобы не сливать токены и исправить raw-переносы строк внутри строк.
-    text = re.sub(r"[\x00-\x1f]", " ", text)
-    # Висячие запятые перед закрывающими скобками.
-    text = re.sub(r",\s*([}\]])", r"\1", text)
-    return text
+    cleaned, _ = _apply_content_mutations(_strip_fences(text))
+    return cleaned
 
 
 def _is_record(obj):
     return isinstance(obj, dict) and any(obj.get(k) for k in _RECORD_KEYS)
 
 
-def parse_json_resilient(raw_text: str):
+def parse_json_resilient(raw_text: str, *, allow_partial_recovery: bool = True):
+    """Разбор JSON с отказом от опасного repair.
+
+    Параметр `allow_partial_recovery=True` (обратная совместимость для
+    существующих вызовов) позволяет частичному восстановлению через
+    raw_decode-скан «понятных» записей. Строгий режим
+    `allow_partial_recovery=False` используется при разборе ответов модели:
+    при ошибке декодирования разбор прерывается без извлечения обрывков,
+    и ошибка пробрасывается — данные не превращаются в неподтверждённые.
+    """
     cleaned = _clean_json_text(raw_text)
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
+        if not allow_partial_recovery:
+            raise
         dec = json.JSONDecoder()
         items = []
         idx, n = 0, len(cleaned)
@@ -67,6 +107,46 @@ def parse_json_resilient(raw_text: str):
         if items:
             return items
         raise
+
+
+def parse_json_diagnosed(raw_text: str) -> dict:
+    """FIX-EVIDENCE-01 (Блок A): диагностический разбор JSON-ответа модели.
+
+    Возвращает dict с полями: raw_text (точное содержимое ответа), cleaned
+    (очищенное представление), data (разобранные данные или None), error
+    (описание ошибки декодирования или None), recovered (True, если JSON
+    разобрался только после внутреннего преобразования содержимого),
+    fence_stripped (был ли удалён внешний Markdown-fence), mutations
+    (список применённых преобразований содержимого).
+
+    Разделение допустимого и внутреннего (ISSUE-06): внешняя Markdown-
+    обёртка удаляется без всякого изменения содержимого; внутренние
+    преобразования (управляющие символы, висячие запятые) применяются
+    только если строгий разбор без них не удался, и каждый факт
+    преобразования фиксируется в `mutations`. Если разбор не удался,
+    data=None, ошибка сохраняется, а не «ремонтируется» в неподтверждённые
+    данные.
+    """
+    raw = raw_text or ""
+    fence_stripped = bool(re.match(r"^```", raw.strip()) or re.search(r"```$", raw.strip()))
+    stripped = _strip_fences(raw)
+    # Строгий разбор: только удаление внешней обёртки, без мутации содержимого.
+    try:
+        data = json.loads(stripped)
+        return {"raw_text": raw, "cleaned": stripped, "data": data, "error": None,
+                "recovered": False, "fence_stripped": fence_stripped, "mutations": []}
+    except json.JSONDecodeError:
+        pass
+    cleaned, mutations = _apply_content_mutations(stripped)
+    try:
+        data = json.loads(cleaned)
+        return {"raw_text": raw, "cleaned": cleaned, "data": data, "error": None,
+                "recovered": bool(mutations), "fence_stripped": fence_stripped,
+                "mutations": mutations}
+    except json.JSONDecodeError as exc:
+        return {"raw_text": raw, "cleaned": cleaned, "data": None, "error": str(exc),
+                "recovered": bool(mutations), "fence_stripped": fence_stripped,
+                "mutations": mutations}
 
 def probe_candidate_url(url: str, min_chars: int = 1200, timeout: int = 12) -> tuple[bool, str]:
     if not re.match(r"^https?://", (url or "").strip(), re.I):
