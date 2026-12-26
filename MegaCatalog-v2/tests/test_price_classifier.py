@@ -92,29 +92,31 @@ class ConfirmedClassificationTests(unittest.TestCase):
         self.assertEqual(classify_price(facts), "freemium")
 
     def test_mixed_free_and_paid_freemium(self):
+        # Бесплатный тариф + платные тарифы (paid_plans) → freemium.
         facts = [
             claim("f1", "The basic plan is free."),
-            claim("f2", "The product is a paid service."),
+            claim("f2", "Paid plans are available."),
         ]
         self.assertEqual(classify_price(facts), "freemium")
 
 
 class ConflictingClaimsTests(unittest.TestCase):
-    """Противоречивые claims → альтернатива freemium, а не предупреждение."""
+    """Противоречивые claims (free + mandatory) → unknown, не freemium/paid."""
 
-    def test_conflicting_claims_freemium(self):
+    def test_conflicting_claims_unknown(self):
+        # Бесплатный продукт + обязательная оплата — противоречие → unknown.
         facts = [
             claim("f1", "The whole product is free."),
             claim("f2", "The product requires payment."),
         ]
-        self.assertEqual(classify_price(facts), "freemium")
+        self.assertEqual(classify_price(facts), "unknown")
 
     def test_conflicting_claims_not_paid_default(self):
         facts = [
             claim("f1", "Бесплатный доступ к продукту."),
             claim("f2", "Платный доступ к продукту."),
         ]
-        self.assertEqual(classify_price(facts), "freemium")
+        self.assertEqual(classify_price(facts), "unknown")
 
 
 class UnconfirmedClaimsTests(unittest.TestCase):
@@ -160,12 +162,13 @@ class ScopedFreeTests(unittest.TestCase):
     """Scope-учёт: бесплатная часть ≠ бесплатный весь продукт."""
 
     def test_free_course_of_paid_product_not_free(self):
+        # free-courses (scoped) + обязательная оплата → paid (mandatory
+        # доминирует; scoped-free не делает продукт бесплатным).
         facts = [
             claim("f1", "The courses are free."),
             claim("f2", "The product requires a paid subscription."),
         ]
-        # free-courses (scoped) + paid → freemium, не free.
-        self.assertEqual(classify_price(facts), "freemium")
+        self.assertEqual(classify_price(facts), "paid")
 
     def test_free_feature_only_unknown(self):
         facts = [claim("f1", "The free feature is available.")]
@@ -173,23 +176,34 @@ class ScopedFreeTests(unittest.TestCase):
         # бесплатность всего продукта → unknown.
         self.assertEqual(classify_price(facts), "unknown")
 
-    def test_free_feature_with_paid_product_freemium(self):
+    def test_free_feature_with_paid_product_paid(self):
+        # Бесплатная функция (scoped) + обязательная оплата → paid.
         facts = [
             claim("f1", "The free feature is available."),
-            claim("f2", "The product is a paid service."),
+            claim("f2", "The product requires a paid subscription."),
         ]
-        self.assertEqual(classify_price(facts), "freemium")
+        self.assertEqual(classify_price(facts), "paid")
 
     def test_scoped_free_without_paid_unknown(self):
         facts = [claim("f1", "The free courses are available.")]
         self.assertEqual(classify_price(facts), "unknown")
 
+    def test_scoped_free_with_paid_plans_unknown(self):
+        # Бесплатные курсы (scoped) + платные тарифы — не freemium
+        # (бесплатность не подтверждена для всего продукта).
+        facts = [
+            claim("f1", "The free courses are available."),
+            claim("f2", "Paid plans are available."),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
     def test_free_functionality_of_paid_product(self):
+        # Бесплатный функционал (scoped) + обязательная оплата → paid.
         facts = [
             claim("f1", "Бесплатный функционал доступен."),
-            claim("f2", "Платная подписка на продукт."),
+            claim("f2", "Для использования нужна оплата."),
         ]
-        self.assertEqual(classify_price(facts), "freemium")
+        self.assertEqual(classify_price(facts), "paid")
 
 
 class TrialAndSubscriptionTests(unittest.TestCase):
@@ -200,14 +214,15 @@ class TrialAndSubscriptionTests(unittest.TestCase):
         self.assertEqual(classify_price(facts), "unknown")
 
     def test_free_trial_with_paid_subscription_paid(self):
-        # Пробный период + платная подписка — продукт платный (trial не free).
-        facts = [claim("f1", "A free trial is available, then paid subscription.")]
+        # Пробный период + платная подписка обязательна — продукт платный.
+        facts = [claim("f1", "A free trial is available, then a paid subscription is required.")]
         self.assertEqual(classify_price(facts), "paid")
 
-    def test_free_subscription_plan_with_paid_product_freemium(self):
+    def test_free_subscription_plan_with_paid_plans_freemium(self):
+        # Бесплатный тариф + платные тарифы → freemium.
         facts = [
             claim("f1", "A free subscription plan exists."),
-            claim("f2", "The product is a paid service."),
+            claim("f2", "Paid plans are available."),
         ]
         self.assertEqual(classify_price(facts), "freemium")
 
@@ -232,9 +247,10 @@ class OpenSourceTests(unittest.TestCase):
         self.assertEqual(classify_price(facts), "paid")
 
     def test_open_source_cloud_free_tier_is_freemium(self):
+        # Бесплатный тариф + платные тарифы → freemium.
         facts = [
             claim("f1", "The open-source cloud service has a free tier."),
-            claim("f2", "The product is a paid service."),
+            claim("f2", "Paid plans are available."),
         ]
         self.assertEqual(classify_price(facts), "freemium")
 
@@ -286,9 +302,17 @@ class PinnedRegistryTests(unittest.TestCase):
 
     def test_pinned_slug_without_corroboration_not_free(self):
         # Pinned slug без подтверждённого free-claim — не free.
+        # Обязательная оплата → paid (не free по pinned-slug).
         raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
-        facts = [claim("f1", "The product offers a paid subscription.")]
+        facts = [claim("f1", "The product requires a paid subscription.")]
         self.assertEqual(detect_price(raw, facts), "paid")
+
+    def test_pinned_slug_with_paid_plans_only_unknown(self):
+        # Pinned slug + только платные тарифы (paid_plans) — не free,
+        # не paid (paid_plans не доказывает mandatory_payment).
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [claim("f1", "Paid plans are available.")]
+        self.assertEqual(detect_price(raw, facts), "unknown")
 
     def test_pinned_slug_with_unconfirmed_free_not_free(self):
         raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
@@ -439,6 +463,84 @@ class SemanticVerifierTests(unittest.TestCase):
                   excerpt="The product requires a paid subscription."),
         ]
         self.assertEqual(classify_price(facts), "unknown")
+
+
+class PaidPlansClassificationTests(unittest.TestCase):
+    """Регрессионные тесты: платные тарифы ≠ обязательная оплата.
+
+    Наличие платных тарифов (paid_plans) не доказывает, что продукт
+    исключительно платный. Только обязательная оплата → paid.
+    """
+
+    def test_paid_plans_available_unknown(self):
+        # Только наличие платных тарифов — unknown (не paid).
+        facts = [claim("f1", "Paid plans are available.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_paid_plans_not_entail_mandatory_payment(self):
+        # «Paid plans available» не подтверждает «продукт полностью платный».
+        status = semantic_verifier(
+            "Продукт полностью платный.",
+            "Paid plans available.")
+        self.assertEqual(status, "insufficient")
+        facts = [claim("f1", "Продукт полностью платный.",
+                       excerpt="Paid plans available.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_subscription_required_paid(self):
+        facts = [claim("f1", "Subscription required.")]
+        self.assertEqual(classify_price(facts), "paid")
+
+    def test_payment_required_to_use_paid(self):
+        facts = [claim("f1", "Payment required to use the product.")]
+        self.assertEqual(classify_price(facts), "paid")
+
+    def test_free_plan_available_free(self):
+        facts = [claim("f1", "Free plan available.")]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_free_plan_and_paid_plans_freemium(self):
+        facts = [
+            claim("f1", "Free plan available."),
+            claim("f2", "Paid plans are available."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_no_free_plan_does_not_give_free(self):
+        # «No free plan available» не даёт ошибочный free.
+        facts = [claim("f1", "No free plan available.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_price_mention_without_obligation_unknown(self):
+        # Упоминание цены без обязательности оплаты → unknown.
+        facts = [claim("f1", "The price is $10 per month.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_paid_feature_without_free_product_unknown(self):
+        # Платная дополнительная функция без доказанного бесплатного
+        # основного продукта → unknown.
+        facts = [claim("f1", "Paid features are available.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_contradictory_claims_not_paid_or_free(self):
+        # Противоречивые claims не приводят к необоснованному paid/free.
+        facts = [
+            claim("f1", "The product is completely free.",
+                  excerpt="The product requires payment."),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_paid_plans_verifier_entailed_for_plans_statement(self):
+        # semantic_verifier: «Paid plans available» подтверждает только
+        # утверждение о наличии платных тарифов (entailed), но не
+        # обязательную оплату.
+        plans_status = semantic_verifier(
+            "Есть платные тарифы.", "Paid plans available.")
+        self.assertEqual(plans_status, "entailed")
+        mandatory_status = semantic_verifier(
+            "Для использования нужна оплата.",
+            "Paid plans available.")
+        self.assertEqual(mandatory_status, "insufficient")
 
 
 class CodeOrgRegressionTests(unittest.TestCase):

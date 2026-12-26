@@ -16,6 +16,14 @@
 semanticStatus == "entailed". Без семантического подтверждения claim
 не допускается (unknown, не paid и не free по умолчанию).
 
+Три независимых платных признака (не смешиваются):
+- mandatory_payment — оплата обязательна для использования продукта
+  (→ paid).
+- paid_plans — существуют платные тарифы/планы (НЕ доказывает
+  mandatory_payment; сам по себе → unknown).
+- paid_features — существуют платные дополнительные функции
+  (сочетание с бесплатным доступом → freemium).
+
 Доверенное происхождение price_tier:
 - Явное поле price_tier доверяется ТОЛЬКО на pricing-fact с
   evidenceClass == "fact" (подтверждённая доказательная цепочка).
@@ -25,15 +33,16 @@ semanticStatus == "entailed". Без семантического подтвер
 Scope (область действия):
 - Бесплатность отдельного курса, функции, тарифа или зоны НЕ
   автоматически распространяется на весь продукт. Claim с free-сигналом
-  и scope-объектом (курс/функция/тариф/...) без whole-product-объекта
-  (продукт/сервис/платформа/доступ) классифицируется как scoped-free и
-  не даёт free для всей карточки.
+  и scope-объектом (курс/функция/...) без whole-product-объекта
+  (продукт/сервис/платформа/доступ/план/тариф) классифицируется как
+  scoped-free и не даёт free для всей карточки.
+- Отсутствие упоминания бесплатного тарифа НЕ доказывает его отсутствие.
 
 Правила:
 - free      — подтверждена бесплатность ВЕСЬМУ продукту/доступу
               (не пробный период, не scoped-free).
 - freemium  — подтверждено сочетание бесплатного доступа и платных
-              функций/тарифов/ограничений.
+              функций/тарифов.
 - paid      — подтверждена обязательная оплата за продукт или доступ.
 - unknown   — доказательств недостаточно для классификации.
 """
@@ -59,7 +68,6 @@ PRICE_TIER_VALUES = frozenset(PRICE_CLASSES)
 # каталога. Механизм актуализации: corroboration-проверка — slug из
 # registry классифицируется как free ТОЛЬКО при наличии подтверждённого
 # unscoped free-claim (evidenceClass "fact"). Без corroboration → unknown.
-# Это устраняет бездоказательное присвоение free по slug.
 PINNED_FREE_SLUGS = frozenset({
     "thumbnail-title-lab",
     "nicheradar-ai",
@@ -86,7 +94,8 @@ _TRIAL_PATTERNS = (
 )
 
 # Whole-product-объекты: упоминание таких объектов с free-сигналом
-# подтверждает бесплатность ВЕСЬМУ продукту/доступу.
+# подтверждает бесплатность ВЕСЬМУ продукту/доступу (включая тариф/план —
+# «бесплатный тариф/план» — это бесплатный доступ к продукту).
 _WHOLE_PRODUCT_PATTERNS = (
     re.compile(r"\bproduct\b", re.I),
     re.compile(r"\bservice\b", re.I),
@@ -95,13 +104,20 @@ _WHOLE_PRODUCT_PATTERNS = (
     re.compile(r"\bapp\b", re.I),
     re.compile(r"\bapplication\b", re.I),
     re.compile(r"\bsoftware\b", re.I),
-    re.compile(r"продукт", re.I),
-    re.compile(r"продукция", re.I),
-    re.compile(r"сервис", re.I),
-    re.compile(r"платформа", re.I),
-    re.compile(r"доступ", re.I),
-    re.compile(r"приложение", re.I),
-    re.compile(r"программа", re.I),
+    re.compile(r"\bplan\b", re.I),
+    re.compile(r"\btier\b", re.I),
+    re.compile(r"\btariff\b", re.I),
+    re.compile(r"\bsubscription\b", re.I),
+    re.compile(r"\bпродукт\b", re.I),
+    re.compile(r"\bпродукция\b", re.I),
+    re.compile(r"\bсервис\b", re.I),
+    re.compile(r"\bплатформа\b", re.I),
+    re.compile(r"\bдоступ\b", re.I),
+    re.compile(r"\bприложение\b", re.I),
+    re.compile(r"\bпрограмма\b", re.I),
+    re.compile(r"\bплан\b", re.I),
+    re.compile(r"\bтариф\b", re.I),
+    re.compile(r"\bподписка\b", re.I),
 )
 
 # Scope-объекты: упоминание таких объектов с free-сигналом — это
@@ -111,8 +127,6 @@ _SCOPE_PATTERNS = (
     re.compile(r"\bcourse\b", re.I),
     re.compile(r"\bfeatures?\b", re.I),
     re.compile(r"\bfeature\b", re.I),
-    re.compile(r"\bplan\b", re.I),
-    re.compile(r"\btier\b", re.I),
     re.compile(r"\btools?\b", re.I),
     re.compile(r"\btool\b", re.I),
     re.compile(r"\bactivities?\b", re.I),
@@ -122,8 +136,6 @@ _SCOPE_PATTERNS = (
     re.compile(r"курс", re.I),
     re.compile(r"функци", re.I),
     re.compile(r"функционал", re.I),
-    re.compile(r"план", re.I),
-    re.compile(r"тариф", re.I),
     re.compile(r"инструмент", re.I),
     re.compile(r"раздел", re.I),
     re.compile(r"модуль", re.I),
@@ -131,21 +143,67 @@ _SCOPE_PATTERNS = (
     re.compile(r"деятельность", re.I),
 )
 
-# Сильные сигналы платности: явная оплата/платный доступ.
-# (?<!бес) — «платн» внутри «бесплатно/бесплатный» не считается сигналом
-# платности. «subscription» без явной оплаты — weak (подписка не обязательно
-# платная). «membership» — weak.
-_PAID_STRONG_PATTERNS = (
-    re.compile(r"\bpaid\b", re.I),
-    re.compile(r"\bpayment\b", re.I),
-    re.compile(r"\bpay\b", re.I),
-    re.compile(r"\bpaying\b", re.I),
-    re.compile(r"\bbilling\b", re.I),
-    re.compile(r"(?<!бес)платн", re.I),
-    re.compile(r"оплат", re.I),
-    re.compile(r"платеж", re.I),
-    re.compile(r"\bsubscription\s+(?:is\s+)?paid\b", re.I),
-    re.compile(r"подписка\s+платн", re.I),
+# Обязательная оплата (mandatory_payment): оплата REQUIRED для использования
+# продукта. Это доказывает платность продукта. Не смешивается с
+# paid_plans (доступны платные тарифы — это не обязательность оплаты).
+_MANDATORY_PAYMENT_PATTERNS = (
+    re.compile(r"\brequires?\s+(?:a\s+)?paid\b", re.I),
+    re.compile(r"\brequires?\s+payment\b", re.I),
+    re.compile(r"\bpayment\s+required\b", re.I),
+    re.compile(r"\b(?:paid\s+)?subscription\s+(?:is\s+)?required\b", re.I),
+    re.compile(r"\bmust\s+pay\b", re.I),
+    re.compile(r"\bpay\s+to\s+use\b", re.I),
+    re.compile(r"\bto\s+use\s+.*\b(?:paid|payment|fee|subscription)\b", re.I),
+    re.compile(r"\brequires?\s+(?:a\s+)?(?:paid\s+)?subscription\b", re.I),
+    re.compile(r"\bpaid\s+(?:service|product|access)\b", re.I),
+    re.compile(r"\b(?:product|service)\s+(?:is\s+)?(?:a\s+)?paid\b", re.I),
+    re.compile(r"\bneed(?:s|ed)?\s+to\s+pay\b", re.I),
+    re.compile(r"обязательн.*оплат", re.I),
+    re.compile(r"оплат.*обязательн", re.I),
+    re.compile(r"требует\s+оплат", re.I),
+    re.compile(r"нужн(?:а|о)\s+оплат", re.I),
+    re.compile(r"нельзя\s+без\s+оплат", re.I),
+    re.compile(r"(?<!бес)платн(?:ый|ая|ое)\s+доступ", re.I),
+    re.compile(r"доступ\s+(?<!бес)платен", re.I),
+    re.compile(r"продукт\s+(?:полностью\s+)?(?<!бес)платн", re.I),
+    re.compile(r"сервис\s+(?:полностью\s+)?(?<!бес)платн", re.I),
+    re.compile(r"(?<!бес)платная\s+подписка\s+требуется", re.I),
+    re.compile(r"требуется\s+(?<!бес)платн", re.I),
+)
+
+# Наличие платных тарифов/планов (paid_plans): платные тарифы существуют.
+# Это НЕ доказывает mandatory_payment — у продукта может быть бесплатный
+# тариф, а платные тарифы — дополнительные возможности.
+_PAID_PLANS_PATTERNS = (
+    re.compile(r"\bpaid\s+plans?\b", re.I),
+    re.compile(r"\bpaid\s+tiers?\b", re.I),
+    re.compile(r"\bpaid\s+options?\b", re.I),
+    re.compile(r"\bpaid\s+subscription\s+(?:plans?|tiers?|options?)?\b", re.I),
+    re.compile(r"\bpaid\s+plans?\s+(?:are\s+)?(?:available|offered|exist)\b", re.I),
+    re.compile(r"\bpaid\s+programs?\b", re.I),
+    re.compile(r"\boffer(?:s|ing)?\s+paid\b", re.I),
+    re.compile(r"\bavailable\s+paid\b", re.I),
+    re.compile(r"(?<!бес)платные\s+тарифы", re.I),
+    re.compile(r"(?<!бес)платные\s+планы", re.I),
+    re.compile(r"(?<!бес)платные\s+опции", re.I),
+    re.compile(r"(?<!бес)платные\s+программы", re.I),
+    re.compile(r"доступны\s+(?<!бес)платные", re.I),
+    re.compile(r"есть\s+(?<!бес)платные", re.I),
+    re.compile(r"предлагает\s+(?<!бес)платные", re.I),
+    re.compile(r"продукт\s+предлагает\s+(?<!бес)платн", re.I),
+)
+
+# Платные дополнительные функции (paid_features): платные функции
+# существуют — сигнал для freemium (в сочетании с бесплатным доступом).
+_PAID_FEATURES_PATTERNS = (
+    re.compile(r"\bpaid\s+features?\b", re.I),
+    re.compile(r"\bpaid\s+functional(?:ity)?\b", re.I),
+    re.compile(r"\bpaid\s+add-?ons?\b", re.I),
+    re.compile(r"\bpaid\s+tools?\b", re.I),
+    re.compile(r"(?<!бес)платные\s+функции", re.I),
+    re.compile(r"(?<!бес)платный\s+функционал", re.I),
+    re.compile(r"(?<!бес)платные\s+инструменты", re.I),
+    re.compile(r"(?<!бес)платные\s+доп(?:олнительные)?\s+функции", re.I),
 )
 
 # Слабые сигналы платности: упоминание тарифа/цены/подписки без явного
@@ -186,14 +244,14 @@ _NEGATED_FREE_PATTERNS = (
 #   детерминированным, консервативным semantic_verifier (без платных API,
 #   без самоотчёта Gemini). exact-совпадение цитаты само по себе НЕ
 #   доказывает семантическую истинность утверждения.
+# Примечание: в repo существует research/semantic_verifier.py (Gemini-
+# оценка entailed/inconclusive/contradicted), но он НЕ подключён к
+# process_one() — его вердикт не попадает в evidence-store-bundle. Поэтому
+# классификатор цены использует этот детерминированный консервативный
+# верификатор, а не pipeline-вердикт.
 SEMANTIC_ENTAILED = "entailed"
 SEMANTIC_CONTRADICTED = "contradicted"
 SEMANTIC_INSUFFICIENT = "insufficient"
-
-
-def _signals_of(text: str) -> dict:
-    """Сигналы цены из произвольного текста (цитата или утверждение)."""
-    return _classify_claim({"statement": text})
 
 
 def _has_any(patterns, text: str) -> bool:
@@ -209,24 +267,32 @@ def _claim_text(fact: dict) -> str:
     return " ".join(p for p in parts if p).strip()
 
 
+def _signals_of(text: str) -> dict:
+    """Сигналы цены из произвольного текста (цитата или утверждение)."""
+    return _classify_claim({"statement": text})
+
+
 def semantic_verifier(statement: str, quote: str) -> str:
     """Проверка смысловой связи утверждения с цитатой.
 
     Детерминированный, консервативный верификатор (без платных API,
-    без самоотчёта Gemini). Точноe совпадение цитаты с текстом страницы
+    без самоотчёта Gemini). Точное совпадение цитаты с текстом страницы
     само по себе НЕ доказывает семантическую истинность утверждения —
     это разные проверки. верификатор определяет, следует ли смысл
     утверждения из цитаты.
+
+    Важно: наличие платных тарифов (paid_plans) НЕ доказывает
+    обязательность оплаты (mandatory_payment). Верификатор не
+    расширяет цитату за пределы её содержания: неоднозначные
+    формулировки — insufficient.
 
     Возвращает:
     - entailed     — утверждение следует из цитаты (соответствие и
       согласованность scope);
     - contradicted — цитата противоречит утверждению;
-    - insufficient — цитата не позволяет сделать вывод (нет ценовой
-      информации, размытие, высказывание выходит за рамки цитаты).
+    - insufficient — цитата не позволяет сделать вывод.
 
-    Консервативный принцип: когда есть сомнение — insufficient, не
-    entailed. Никогда не возвращает paid/free по умолчанию.
+    Консервативный принцип: когда есть сомнение — insufficient.
     """
     statement_norm = re.sub(r"\s+", " ", (statement or "")).strip()
     quote_norm = re.sub(r"\s+", " ", (quote or "")).strip()
@@ -239,11 +305,14 @@ def semantic_verifier(statement: str, quote: str) -> str:
     negated_free = _has_any(_NEGATED_FREE_PATTERNS, quote_norm)
     q_free = q["free"]
     q_free_scoped = q["free_scoped"]
-    q_paid_strong = q["paid_strong"]
+    q_mandatory = q["mandatory_payment"]
+    q_paid_plans = q["paid_plans"]
+    q_paid_features = q["paid_features"]
     q_paid_weak = q["paid_weak"]
     q_trial = q["trial"]
     q_has_info = bool(
-        q_free or q_free_scoped or q_paid_strong or q_paid_weak or q_trial
+        q_free or q_free_scoped or q_mandatory or q_paid_plans
+        or q_paid_features or q_paid_weak or q_trial
     )
     if not q_has_info:
         # Цитата без ценовой информации — не доказательство.
@@ -251,44 +320,67 @@ def semantic_verifier(statement: str, quote: str) -> str:
 
     s_free = s["free"]
     s_free_scoped = s["free_scoped"]
-    s_paid = s["paid_strong"]
+    s_mandatory = s["mandatory_payment"]
+    s_paid_plans = s["paid_plans"]
+    s_paid_features = s["paid_features"]
     s_asserts_free = s_free or s_free_scoped
 
     # Негация бесплатности в цитате.
     if negated_free:
         if s_asserts_free:
             return SEMANTIC_CONTRADICTED
-        if s_paid and q_paid_strong:
+        if s_mandatory and q_mandatory:
             return SEMANTIC_ENTAILED
         return SEMANTIC_INSUFFICIENT
 
-    # Противоречие: утверждение free, цитата платна (strong).
-    if s_asserts_free and q_paid_strong:
+    # Противоречия.
+    if s_asserts_free and q_mandatory:
         return SEMANTIC_CONTRADICTED
-    # Утверждение paid, цитата free-unscoped → противоречие.
-    if s_paid and q_free:
+    if s_mandatory and q_free:
         return SEMANTIC_CONTRADICTED
 
-    # Высказывание выходит за рамки цитаты.
-    # Утверждение free-unscoped, цитата только trial → не следует.
-    if s_free and q_trial and not q_free and not q_free_scoped:
-        return SEMANTIC_INSUFFICIENT
-    # Overgeneralization: утверждение free-unscoped, цитата free-scoped.
-    if s_free and q_free_scoped and not q_free:
-        return SEMANTIC_INSUFFICIENT
-    # Утверждение paid, цитата только weak-сигнал → недостаточно.
-    if s_paid and q_paid_weak and not q_paid_strong:
+    # Утверждение mandatory_payment.
+    if s_mandatory:
+        # Оплата обязательна следует только из обязательной оплаты.
+        if q_mandatory:
+            return SEMANTIC_ENTAILED
+        # Наличие платных тарифов НЕ доказывает обязательность оплаты.
         return SEMANTIC_INSUFFICIENT
 
-    # Прямое подтверждение с согласованным scope.
-    if s_free and q_free:
-        return SEMANTIC_ENTAILED
-    if s_free_scoped and q_free_scoped:
-        return SEMANTIC_ENTAILED
-    if s_free_scoped and q_free:
-        return SEMANTIC_ENTAILED
-    if s_paid and q_paid_strong:
-        return SEMANTIC_ENTAILED
+    # Утверждение free (весь продукт).
+    if s_free:
+        if q_free:
+            return SEMANTIC_ENTAILED
+        # Scope mismatch / overgeneralization.
+        if q_free_scoped or q_trial:
+            return SEMANTIC_INSUFFICIENT
+        # Цитата платных тарифов/функций не подтверждает бесплатный продукт.
+        if q_paid_plans or q_paid_features:
+            return SEMANTIC_INSUFFICIENT
+        return SEMANTIC_INSUFFICIENT
+
+    # Утверждение free_scoped (часть продукта).
+    if s_free_scoped:
+        if q_free_scoped:
+            return SEMANTIC_ENTAILED
+        if q_free:
+            return SEMANTIC_ENTAILED
+        return SEMANTIC_INSUFFICIENT
+
+    # Утверждение paid_plans (есть платные тарифы).
+    if s_paid_plans:
+        if q_paid_plans:
+            return SEMANTIC_ENTAILED
+        # Обязательная оплата влечёт существование платного тарифа.
+        if q_mandatory:
+            return SEMANTIC_ENTAILED
+        return SEMANTIC_INSUFFICIENT
+
+    # Утверждение paid_features (есть платные функции).
+    if s_paid_features:
+        if q_paid_features:
+            return SEMANTIC_ENTAILED
+        return SEMANTIC_INSUFFICIENT
 
     # Консервативный дефолт.
     return SEMANTIC_INSUFFICIENT
@@ -337,19 +429,24 @@ def _classify_claim(fact: dict) -> dict:
     """Классифицирует один pricing-claim.
 
     Возвращает словарь сигналов:
-    {"free": bool, "free_scoped": bool, "trial": bool,
-     "paid_strong": bool, "paid_weak": bool}.
+    {"free", "free_scoped", "trial", "mandatory_payment",
+     "paid_plans", "paid_features", "paid_weak"}.
 
     free=True только при подтверждённой бесплатности ВСЕГО продукта/доступа
     (whole-product-объект или общий free без scope-объекта). free_scoped=True
     при бесплатности части продукта (scope-объект без whole-product-объекта).
+
+    Платные сигналы по приоритету (первый совпавший):
+    mandatory_payment > paid_plans > paid_features > paid_weak.
     """
     text = _claim_text(fact).lower()
     signals = {
         "free": False,
         "free_scoped": False,
         "trial": False,
-        "paid_strong": False,
+        "mandatory_payment": False,
+        "paid_plans": False,
+        "paid_features": False,
         "paid_weak": False,
     }
 
@@ -359,33 +456,34 @@ def _classify_claim(fact: dict) -> dict:
     free_hit = _has_any(_FREE_PATTERNS, text)
     if free_hit:
         # «free trial» / «пробный период» — не бесплатность продукта.
-        # Удаляем ВСЕ вхождения пробных фраз, затем смотрим, осталось ли
-        # упоминание бесплатности вне пробного контекста.
         rest = re.sub(
             r"\bfree\s+trial\b|пробн\w*\s+период|пробный\s+период",
             " ",
             text,
         )
         if _has_any(_FREE_PATTERNS, rest):
-            has_whole = _has_any(_WHOLE_PRODUCT_PATTERNS, rest)
-            has_scope = _has_any(_SCOPE_PATTERNS, rest)
+            # Объект, на который направлен free-сигнал, проверяется по
+            # всему тексту claim: whole-продукт берёт приоритет над
+            # scoped (часть продукта).
+            has_whole = _has_any(_WHOLE_PRODUCT_PATTERNS, text)
+            has_scope = _has_any(_SCOPE_PATTERNS, text)
             if has_whole:
-                # Бесплатность всего продукта/доступа.
                 signals["free"] = True
             elif has_scope:
-                # Бесплатность части продукта — не весь продукт.
                 signals["free_scoped"] = True
             else:
-                # free без явного объекта — общая免费ность.
                 signals["free"] = True
 
-    # open-source — НЕ автоматическое доказательство бесплатности всего
-    # продукта (облачный сервис на open-source может быть платным).
-    # Открытый исходный код сам по себе не добавляет free-сигнал.
+    # open-source — НЕ автоматическое доказательство бесплатности.
 
-    if _has_any(_PAID_STRONG_PATTERNS, text):
-        signals["paid_strong"] = True
-    if _has_any(_PAID_WEAK_PATTERNS, text):
+    # Платные сигналы по приоритету.
+    if _has_any(_MANDATORY_PAYMENT_PATTERNS, text):
+        signals["mandatory_payment"] = True
+    elif _has_any(_PAID_PLANS_PATTERNS, text):
+        signals["paid_plans"] = True
+    elif _has_any(_PAID_FEATURES_PATTERNS, text):
+        signals["paid_features"] = True
+    elif _has_any(_PAID_WEAK_PATTERNS, text):
         signals["paid_weak"] = True
 
     return signals
@@ -425,6 +523,16 @@ def classify_price(facts: list) -> str:
     ({id, category, statement, evidenceClass, excerpt, url}).
     Учитываются только подтверждённые pricing-claims
     (evidenceClass "fact"). Запрещён дефолт paid.
+
+    Итоговые правила (разделение mandatory_payment и paid_plans):
+    - free      — подтверждён бесплатный продукт/доступ, без доказанной
+      обязательной оплаты.
+    - freemium  — подтверждён бесплатный доступ + платные функции/тарифы.
+    - paid      — подтверждана обязательная оплата за использование.
+    - unknown   — только наличие платных тарифов, только scoped-free,
+      противоречивые или недостаточные доказательства.
+
+    Отсутствие упоминания бесплатного тарифа НЕ доказывает его отсутствие.
     """
     # 1. Доверенное явное price_tier (на подтверждённом pricing-fact).
     explicit = _trusted_price_tier(facts)
@@ -443,31 +551,41 @@ def classify_price(facts: list) -> str:
 
     free_any = False
     free_scoped_any = False
-    paid_strong_any = False
-    paid_weak_any = False
+    mandatory_any = False
+    paid_plans_any = False
+    paid_features_any = False
     for fact in pricing:
         s = _classify_claim(fact)
         free_any = free_any or s["free"]
         free_scoped_any = free_scoped_any or s["free_scoped"]
-        paid_strong_any = paid_strong_any or s["paid_strong"]
-        paid_weak_any = paid_weak_any or s["paid_weak"]
+        mandatory_any = mandatory_any or s["mandatory_payment"]
+        paid_plans_any = paid_plans_any or s["paid_plans"]
+        paid_features_any = paid_features_any or s["paid_features"]
 
-    if free_any and paid_strong_any:
-        # Бесплатный доступ + платные функции/тарифы → freemium.
-        return "freemium"
-    if free_any:
-        return "free"
-    if free_scoped_any and paid_strong_any:
-        # Бесплатная часть + платность продукта → freemium.
-        return "freemium"
-    if free_scoped_any:
-        # Бесплатность части продукта — не бесплатный весь продукт.
+    # Противоречие: подтверждённый бесплатный продукт + обязательная оплата.
+    if free_any and mandatory_any:
         return "unknown"
-    if paid_strong_any:
+
+    # Обязательная оплата за использование — платный продукт.
+    if mandatory_any:
         return "paid"
-    if paid_weak_any:
-        # Упоминание тарифа/цены/подписки без явной оплаты — недостаточно.
+
+    # Бесплатный продукт/доступ.
+    if free_any:
+        if paid_plans_any or paid_features_any:
+            # Бесплатный доступ + платные функции/тарифы → freemium.
+            return "freemium"
+        return "free"
+
+    # Бесплатность только части продукта — не бесплатный продукт.
+    if free_scoped_any:
         return "unknown"
+
+    # Только наличие платных тарифов/функций — не платный продукт.
+    # Наличие платных тарифов НЕ доказывает обязательную оплату.
+    if paid_plans_any or paid_features_any:
+        return "unknown"
+
     return "unknown"
 
 
