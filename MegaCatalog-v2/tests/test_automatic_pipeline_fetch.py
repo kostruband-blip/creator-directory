@@ -320,6 +320,9 @@ class ProcessOnePageUsabilityTests(unittest.TestCase):
     def test_e_fallback_200_with_target_404_status_preserved(self):
         # Тест E: fallback вернул 200, цель — 404. Статусы сохраняются
         # раздельно; решение о пригодности — по classify_page().
+        # Блок A: явный target-404 НЕ оправдывает содержательный текст
+        # fallback-прокси — страница непригодна (http_error), но статусы
+        # целевого URL не заменены на 200 прокси.
         page = _fallback_page(LONG_TEXT, url="https://e.example/")
         page["target_http_status"] = 404
         report, sources = self._run_process_one(
@@ -328,10 +331,8 @@ class ProcessOnePageUsabilityTests(unittest.TestCase):
         self.assertEqual(fr["http_status"], 200)
         self.assertEqual(fr["target_http_status"], 404)
         self.assertEqual(fr["proxy_http_status"], 200)
-        # Содержательный текст fallback-прокси → пригоден, но статусы
-        # целевого URL не заменены на 200 прокси.
-        self.assertTrue(fr["excerpt_captured"])
-        self.assertEqual(len(sources), 1)
+        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(sources, [])
 
     def test_f_target_error_without_substantive_text_excluded(self):
         # Тест E (дополнение): цель 404, fallback-текст не содержательный
@@ -406,6 +407,8 @@ class ProcessOneFallbackTests(unittest.TestCase):
 
     def test_process_one_fallback_with_target_error(self):
         # Fallback-результат с ошибкой целевого сайта (404).
+        # Блок A: target-404 фиксируется, статусы разграничены, но
+        # страница непригодна — diagnosis без KeyError.
         page = _fallback_page(LONG_TEXT)
         page["target_http_status"] = 404
         report = self._run_process_one(page)
@@ -413,6 +416,7 @@ class ProcessOneFallbackTests(unittest.TestCase):
         self.assertEqual(fr["http_status"], 200)
         self.assertEqual(fr["target_http_status"], 404)
         self.assertEqual(fr["proxy_http_status"], 200)
+        self.assertEqual(fr["content_status"], "http_error")
 
     def test_process_one_direct_no_keyerror(self):
         # Direct-результат тоже проходит process_one без KeyError.

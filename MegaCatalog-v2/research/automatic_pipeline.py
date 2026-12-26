@@ -227,6 +227,8 @@ def process_one():
                         "final_url": page.get("url") or url,
                         "content_status": validation["content_status"],
                         "status": validation["content_status"],
+                        "via": page.get("via", "direct"),
+                        "http_status": page.get("http_status"),
                         "target_http_status": validation["target_http_status"],
                         "proxy_http_status": validation["proxy_http_status"],
                         "text_length": page.get("text_length", 0),

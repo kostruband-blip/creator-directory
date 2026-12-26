@@ -3,7 +3,7 @@ import json, os, pathlib, re, sys
 from urllib.parse import urljoin, urlparse
 from research.gemini_dispatcher import generate_content
 from research.gemini_pipeline import _classify_source_type, _fetch_with_fallback
-from scripts.pipeline_guards import parse_json_resilient
+from scripts.pipeline_guards import parse_json_resilient, is_separate_product as _is_separate_product
 
 _WS = lambda s: re.sub(r"\s+", " ", str(s or "")).strip()
 _SUBPATHS = ("/tutorials", "/guides", "/use-cases", "/examples", "/docs", "/blog")
@@ -159,6 +159,7 @@ def run_for_slug(slug: str) -> dict:
         a for a in raw_alts
         if isinstance(a, dict)
         and _WS(a.get("name"))
+        and _is_separate_product(_WS(a.get("name")), item_name)
         and len(_WS(a.get("exact_quote"))) >= 10
         and any(_WS(a.get("exact_quote")).lower() in pt for pt in page_texts)
     ]

@@ -625,7 +625,15 @@ def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> li
                     rating, cnt = (g[2], g[3]) if re.match(r"^\d\.\d$", g[2]) else (g[3], g[2])
                     quote = match.group(0).strip()
                     key = name.lower()
-                    if key in seen or key == item_name.lower() or quote not in text:
+                    # Блок B: альтернатива — только отдельный продукт.
+                    # Если name совпадает с самим продуктом или является его
+                    # функцией/разделом (например «Roblox Studio» для «Roblox»),
+                    # это не отдельная альтернатива.
+                    if (
+                        key in seen
+                        or not _is_separate_product(name, item_name)
+                        or quote not in text
+                    ):
                         continue
                     seen.add(key)
                     found.append({
@@ -767,6 +775,7 @@ def _mc_resolve_date(raw_html, quote):
     return (None, "none")
 
 from scripts.pipeline_guards import parse_json_resilient as _mc_parse_json
+from scripts.pipeline_guards import is_separate_product as _is_separate_product
 
 # FIX-EVIDENCE-01 (Блок A): максимальное число повторных попыток при ошибке
 # JSON-декодирования ответа модели. Используется существующая бесплатная

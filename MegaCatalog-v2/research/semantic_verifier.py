@@ -160,7 +160,7 @@ def _read_existing(run_dir: Path) -> dict:
     }
 
 
-def _save(out_path: Path, model, counts, assessments, diagnostics=None):
+def _save(out_path: Path, model, counts, assessments, diagnostics=None, coverage=None):
     out_path.write_text(
         json.dumps(
             {
@@ -170,6 +170,8 @@ def _save(out_path: Path, model, counts, assessments, diagnostics=None):
                 # FIX-EVIDENCE-01 (Блок C): диагностические статусы и их
                 # счётчики — отдельно от контракта ClaimStatus.
                 "diagnostics": diagnostics or {},
+                # Блок D: диагностика покрытия (ТЗ §6.3).
+                "coverage": coverage or {},
             },
             ensure_ascii=False,
             indent=2,
@@ -197,6 +199,101 @@ def build_verify_prompt(rows: list) -> str:
         'Return JSON only: {"results":[{"id":"...","verdict":"entailed|inconclusive|contradicted","reason":"short Russian note"}]}\n'
         + json.dumps(rows, ensure_ascii=False)
     )
+
+
+def _coverage_diagnostics(bundle: dict, assessments: dict, diagnostics: dict) -> dict:
+    """Блок D: диагностика покрытия (ТЗ §6.3, §6.2).
+
+    Фиксирует по каждой секции: количество claims, прошедших exact quote
+    (есть evidence_spans/evidence), семантическую верификацию, insufficient
+    и причины недостаточности. Разделяет состояния §6.2: нет источников /
+    источники недоступны / мало информации / не подтверждают секцию /
+    противоречия / частичное подтверждение.
+    """
+    claims = bundle.get("claims") or []
+    sources = bundle.get("sources") or []
+    requested_urls = {s.get("url") for s in sources if s.get("url")}
+    usable_urls = set()
+    for c in claims:
+        for u in (c.get("sourceUrls") or []):
+            if u:
+                usable_urls.add(u)
+
+    sections: dict[str, dict] = {}
+    for c in claims:
+        cat = c.get("category") or "unknown"
+        sec = sections.setdefault(cat, {
+            "claims": 0, "exact_quote_passed": 0,
+            "semantic_verified": 0, "semantic_insufficient": 0,
+            "contradicted": 0, "reasons": [],
+        })
+        sec["claims"] += 1
+        has_quote = bool(c.get("evidence_spans")) or bool(c.get("evidenceIds"))
+        if has_quote:
+            sec["exact_quote_passed"] += 1
+        rec = assessments.get(c.get("id"))
+        if rec:
+            verdict = rec.get("verdict")
+            if verdict == "entailed":
+                sec["semantic_verified"] += 1
+            elif verdict == "contradicted":
+                sec["contradicted"] += 1
+                sec["semantic_insufficient"] += 1
+            else:
+                sec["semantic_insufficient"] += 1
+        diag = diagnostics.get(c.get("id"))
+        if diag and diag.get("status") in ("not_assessed", "assessment_failed"):
+            sec["semantic_insufficient"] += 1
+            reason = diag.get("reason", diag.get("status"))
+            if reason not in sec["reasons"]:
+                sec["reasons"].append(f"{diag.get('status')}:{reason}")
+        elif rec and rec.get("reason") and len(rec.get("reason", "")) > 0:
+            if rec.get("reason") not in sec["reasons"]:
+                sec["reasons"].append(str(rec["reason"])[:120])
+        if not has_quote and sec["claims"] > sec["exact_quote_passed"]:
+            sec["reasons"].append("no_exact_quote_evidence")
+
+    insufficient_sections = []
+    for cat in sorted(sections):
+        sec = sections[cat]
+        if sec["claims"] == 0:
+            insufficient_sections.append({
+                "section": cat,
+                "status": "insufficient_evidence",
+                "reason": f"No confirmed claims for section '{cat}'",
+            })
+        elif sec["semantic_verified"] == 0:
+            insufficient_sections.append({
+                "section": cat,
+                "status": "insufficient_evidence",
+                "reason": f"Claims exist for '{cat}' but none passed semantic verification",
+            })
+
+    # Состояние §6.2: разделение причин недостаточности.
+    conflict_claims = sum(1 for c in claims if c.get("conflictingClaimIds"))
+    if not requested_urls:
+        overall_state = "sources_not_found"
+    elif not usable_urls:
+        overall_state = "sources_unavailable"
+    elif len(usable_urls) <= 1:
+        overall_state = "sources_fetched_low_info"
+    elif conflict_claims > 0:
+        overall_state = "sources_conflicting"
+    elif insufficient_sections:
+        overall_state = "sources_partially_confirm"
+    else:
+        overall_state = "sources_confirm"
+
+    return {
+        "state": overall_state,
+        "requested_urls": len(requested_urls),
+        "usable_unique_urls": len(usable_urls),
+        "sections": sections,
+        "insufficient_sections": insufficient_sections,
+        "conflicting_claims": conflict_claims,
+        "note": "Не используйте общее количество URL как показатель качества. "
+                "Учитываются уникальные пригодные источники.",
+    }
 
 
 def _finalize_diagnostics(pending: list, assessments: dict, diagnostics: dict) -> tuple[dict, dict]:
@@ -236,9 +333,12 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     model_used = state["model"]
 
     if not pending:
+        # Блок D: даже при полной оценке покрываем диагностику покрытия.
+        coverage = _coverage_diagnostics(bundle, assessments, diagnostics)
+        _save(out_path, model_used, counts, assessments, diagnostics, coverage)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): all claims already assessed "
-            f"({len(assessments)}) -> {out_path.name}",
+            f"({len(assessments)}) coverage_state={coverage['state']} -> {out_path.name}",
             flush=True,
         )
         return out_path
@@ -305,11 +405,13 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # FIX-EVIDENCE-01 (Блок C): claim, которые не дошли до оценки в этом
     # прогоне, получают диагностический статус not_assessed.
     diagnostics, diag_counts = _finalize_diagnostics(pending, assessments, diagnostics)
-    _save(out_path, model_used, counts, assessments, diagnostics)
+    # Блок D: диагностика покрытия (ТЗ §6.3) по секциям.
+    coverage = _coverage_diagnostics(bundle, assessments, diagnostics)
+    _save(out_path, model_used, counts, assessments, diagnostics, coverage)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
         f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "
-        f"-> {out_path.name}",
+        f"coverage_state={coverage['state']} -> {out_path.name}",
         flush=True,
     )
     return out_path

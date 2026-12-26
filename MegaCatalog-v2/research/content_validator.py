@@ -69,6 +69,20 @@ _SOFT_404_BODY_PATTERNS = (
     re.compile(r"\b404\s*—\s*not found\b", re.I),
 )
 
+# Блок A: однозначные сообщения об ошибке ЦЕЛЁВОГО URL в тексте
+# (fallback-прокси, r.jina.ai и подобные). Если в тексте есть явное
+# сообщение о том, что целевой URL вернул ошибку (404/403/...), страница
+# НЕ становится evidence source — прокси-200 не оправдывает ошибку
+# целевого адреса. Проверка применяется независимо от длины body.
+_TARGET_ERROR_TEXT_PATTERNS = (
+    re.compile(r"Target URL returned error\s+\d{3}", re.I),
+    re.compile(r"Target URL returned an?\s+error", re.I),
+    re.compile(r"Error\s+4\d{2}\s*[—–-]\s*Not Found", re.I),
+    re.compile(r"\b404\s*[—–-]\s*not found\b", re.I),
+    re.compile(r"Title:\s*4\d{2}\b", re.I),
+    re.compile(r"Target URL returned error 404", re.I),
+)
+
 # Признаки generic shell: текст состоит из навигации/cookie/footer.
 _SHELL_PATTERNS = (
     re.compile(r"\bcookie\b", re.I),
@@ -144,11 +158,30 @@ def _looks_like_soft_404(text: str, title: str = "") -> bool:
     return False
 
 
+def _has_target_error_message(text: str) -> bool:
+    """Блок A: явное сообщение об ошибке целевого URL в тексте.
+
+    Fallback-прокси может вернуть HTTP 200, но в тексте содержаться
+    прямое сообщение, что целевой URL вернул ошибку (например,
+    «Target URL returned error 404: Not Found» или «Error 404—Not Found»).
+    В таком случае страница НЕ является доказательным источником —
+    прокси-200 не оправдывает ошибку целевого адреса.
+    """
+    if not text:
+        return False
+    for pat in _TARGET_ERROR_TEXT_PATTERNS:
+        if pat.search(text):
+            return True
+    return False
+
+
 def _is_substantive(text: str, html: str = "") -> bool:
     """Проверка, является ли содержимое страницы содержательным."""
     if not text:
         return False
     if len(text) < MIN_USABLE_TEXT:
+        return False
+    if _has_target_error_message(text):
         return False
     if _looks_like_soft_404(text, extract_title(html or "")):
         return False
@@ -205,6 +238,33 @@ def classify_page(page: dict) -> dict:
     target_error = isinstance(target_status, int) and (target_status >= 400 or target_status == 0)
     proxy_ok = isinstance(proxy_status, int) and proxy_status < 400
     substantive = _is_substantive(text, str(page.get("html") or ""))
+    # Блок A: явное сообщение об ошибке целевого URL в тексте
+    # (fallback-прокси вернул 200, но текст сообщает об ошибке целевого
+    # URL). Такая страница не может быть evidence source — диагностика
+    # должна явно указывать причину.
+    if _has_target_error_message(text):
+        return {
+            "content_status": HTTP_ERROR,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": "target_error_message_in_fallback_text",
+        }
+    # Блок A: явный 404 целевого URL НЕ оправдывает содержательный текст
+    # fallback-прокси. Такой URL не может быть evidence source — даже если
+    # прокси вернул 200 и длинный текст (прокси-200 не является доказательством
+    # успешной загрузки целевой страницы). 403 обрабатывается отдельно:
+    # запрет прямого доступа ≠ отсутствие страницы — если прокси вернул
+    # действительно содержательное содержимое целевой страницы, оно
+    # используется после проверки содержимого.
+    if isinstance(target_status, int) and target_status == 404:
+        return {
+            "content_status": HTTP_ERROR,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": "target_http_404_explicit",
+        }
     if target_error and not (proxy_ok and substantive):
         return {
             "content_status": HTTP_ERROR,

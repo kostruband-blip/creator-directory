@@ -109,6 +109,34 @@ def parse_json_resilient(raw_text: str, *, allow_partial_recovery: bool = True):
         raise
 
 
+def normalize_product_name(x: str) -> str:
+    """Нормализация названия продукта: нижний регистр, без разделителей."""
+    return re.sub(r"[^a-z0-9а-яё]+", "", str(x or "").lower())
+
+
+def is_separate_product(name: str, item_name: str) -> bool:
+    """Блок B: name должен быть ОТДЕЛЬНЫМ продуктом (не функцией самого продукта).
+
+    - Если name совпадает с item_name (нормализованно) — не альтернатива.
+    - Если name содержит название продукта как подстроку — не альтернатива
+      (это функция/раздел самого продукта, например «Roblox Studio»
+      для продукта «Roblox»).
+
+    Недостаток данных (без явного указания product-name) не допускает
+    искусственных альтернатив — в этом случае проверка возвращает False,
+    и claim/alternative отклоняется (лучше впустую, чем ложная альтернатива).
+    """
+    n = normalize_product_name(name)
+    p = normalize_product_name(item_name)
+    if not n or not p:
+        return False
+    if n == p:
+        return False
+    if p in n:
+        return False
+    return True
+
+
 def parse_json_diagnosed(raw_text: str) -> dict:
     """FIX-EVIDENCE-01 (Блок A): диагностический разбор JSON-ответа модели.
 

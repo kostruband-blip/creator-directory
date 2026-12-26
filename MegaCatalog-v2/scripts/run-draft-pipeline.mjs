@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
+import { SLOP_WORDS, checkEditorialLimits } from "./editorial-lint.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -81,8 +82,6 @@ for (const slug of slugs) {
   entries.push({ slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason });
 }
 
-const SLOP_WORDS = ["инновационн", "революционн", "лучший на рынке", "идеальное решение", "уникальная платформа"];
-
 function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
   const byCat = (cat) => supportedClaims.filter((c) => c.category === cat).map((c) => c.statement);
   const caps = byCat("capability");
@@ -125,6 +124,8 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
   if (hitSlop.length > 0) issues.push(`marketing_slop:${hitSlop.join(",")}`);
   if (extraNums.length > 0) issues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
   if (faq.length < 2) issues.push("insufficient_faq_for_indexability");
+  // Блок D (ТЗ §6.6): ограничения editorial.
+  issues.push(...checkEditorialLimits(combinedText, supportedClaims));
 
   return {
     editorial: {
@@ -240,6 +241,8 @@ for (const entry of entries) {
     if (hitSlop.length > 0) edIssues.push(`marketing_slop:${hitSlop.join(",")}`);
     if (extraNums.length > 0) edIssues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
     if ((ed.faq || []).length < 2) edIssues.push("insufficient_faq_for_indexability");
+    // Блок D (ТЗ §6.6): ограничения editorial.
+    edIssues.push(...checkEditorialLimits(edText, supportedClaims));
     polish = { editorial: ed, indexabilityPassed: edIssues.length === 0, indexabilityIssues: edIssues };
   }
   // Мягкий lint: стилистическая шероховатость — как предупреждения в

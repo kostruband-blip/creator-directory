@@ -133,6 +133,126 @@ def canonicalize_url(raw_url: Any) -> str:
 def _stable_id(prefix: str, seed: str) -> str:
     return f"{prefix}-{hashlib.sha256(seed.encode('utf-8')).hexdigest()[:12]}"
 
+# Блок C: модель конфликтов между источниками (ТЗ §5).
+_CURRENCY_PAT = re.compile(r"(\$|€|£|¥|\bUSD\b|\bEUR\b|\bGBP\b|\bJPY\b|\bCNY\b|руб(?:лей)?)\b", re.I)
+_PERIOD_PAT = re.compile(
+    r"\b(month|monthly|per month|mes(?:яц|яца|ев)?|year|yearly|per year|год(?:а|ы|а)?|"
+    r"day|daily|день|неделя(?:и|й)?|week|one-time|одноразово|в момент)\b", re.I,
+)
+_AGE_RANGE_PAT = re.compile(r"(\d{1,2})\s*[–—-]\s*(\d{1,2})\+?\s*(?:лет|года|год|years|year)?\b", re.I)
+_AVAILABILITY_PAT = re.compile(
+    r"subscription currently unavailable|not (?:currently )?available|недоступен(?:а|о)?|"
+    r"suspended|paused|временно недоступно", re.I,
+)
+
+def _claim_price_triples(statement: str) -> list[tuple[str, str, str]]:
+    """Извлечь (валюта, период, значение) из claim о ценах."""
+    out: list[tuple[str, str, str]] = []
+    for m in re.finditer(r"\d+(?:[.,]\d+)?", statement):
+        val = m.group(0)
+        window = statement[max(0, m.start() - 40): min(len(statement), m.end() + 40)]
+        currency = ""
+        for cm in _CURRENCY_PAT.finditer(window):
+            currency = cm.group(1).lower()
+            break
+        period = ""
+        for pm in _PERIOD_PAT.finditer(window):
+            period = pm.group(1).lower()
+            break
+        if currency or period:
+            out.append((currency, period, val))
+    return out
+
+def _claim_age_ranges(statement: str) -> list[tuple[int, int]]:
+    """Извлечь возрастные диапазоны (min, max) из claim об аудитории."""
+    out: list[tuple[int, int]] = []
+    for m in _AGE_RANGE_PAT.finditer(statement):
+        try:
+            out.append((int(m.group(1)), int(m.group(2))))
+        except ValueError:
+            continue
+    return out
+
+def _claim_is_availability(statement: str) -> bool:
+    return bool(_AVAILABILITY_PAT.search(statement or ""))
+
+def _detect_claim_conflicts(
+    claims: list[dict], item_name: str
+) -> tuple[list[dict], dict[str, list[str]]]:
+    """Блок C: обнаружение противоречий между claims.
+
+    Возвращает (конфликты, аннотация claims: claim_id -> conflicting claim ids).
+    Конфликты формируются по модели ТЗ §5.4 (conflict_id, category, subject,
+    claim_a, claim_b, source_a, source_b, conflict_type, severity, status,
+    explanation, resolution).
+    """
+    conflicts: list[dict] = []
+    marked: dict[str, list[str]] = {}
+
+    def _add(c1: dict, c2: dict, conflict_type: str, severity: str, explanation: str):
+        cf_id = _stable_id("cf", f"{c1['id']}|{c2['id']}")
+        conflicts.append({
+            "conflict_id": cf_id,
+            "category": c1["category"],
+            "subject": item_name,
+            "claim_a": c1["id"], "claim_b": c2["id"],
+            "source_a": c1.get("sourceUrls") or [], "source_b": c2.get("sourceUrls") or [],
+            "conflict_type": conflict_type,
+            "severity": severity,
+            "status": "detected",
+            "explanation": explanation,
+            "resolution": "unresolved",
+        })
+        marked.setdefault(c1["id"], []).append(c2["id"])
+        marked.setdefault(c2["id"], []).append(c1["id"])
+
+    def _different_sources(c1: dict, c2: dict) -> bool:
+        s1, s2 = set(c1.get("sourceUrls") or []), set(c2.get("sourceUrls") or [])
+        return bool(s1) and bool(s2) and s1 != s2
+
+    pricing = [c for c in claims if c["category"] == "pricing"]
+    audience = [c for c in claims if c["category"] == "audience"]
+
+    # Цены: разные значения при одном (валюта, период).
+    for i in range(len(pricing)):
+        for j in range(i + 1, len(pricing)):
+            c1, c2 = pricing[i], pricing[j]
+            if not _different_sources(c1, c2):
+                continue
+            for (cur1, per1, v1) in _claim_price_triples(c1["statement"]):
+                for (cur2, per2, v2) in _claim_price_triples(c2["statement"]):
+                    # одинаковая валюта и период → противоречие по значению
+                    if cur1 == cur2 and per1 == per2 and v1 != v2:
+                        _add(
+                            c1, c2, "pricing_value_mismatch", "high",
+                            f"Разные цены для одного тарифа/периода: {v1} vs {v2} "
+                            f"(валюта: {cur1 or '—'}, период: {per1 or '—'}).",
+                        )
+    # Возраст: разные диапазоны одной аудитории.
+    for i in range(len(audience)):
+        for j in range(i + 1, len(audience)):
+            c1, c2 = audience[i], audience[j]
+            if not _different_sources(c1, c2):
+                continue
+            for (a1, b1) in _claim_age_ranges(c1["statement"]):
+                for (a2, b2) in _claim_age_ranges(c2["statement"]):
+                    if (a1, b1) != (a2, b2):
+                        _add(
+                            c1, c2, "audience_range_mismatch", "medium",
+                            f"Разные возрастные диапазоны: {a1}–{b1} vs {a2}–{b2}.",
+                        )
+    # Доступность подписки: цена есть, но оформление временно недоступно.
+    availability = [c for c in claims if _claim_is_availability(c["statement"])]
+    for avail in availability:
+        for price in pricing:
+            if not _different_sources(avail, price):
+                continue
+            _add(
+                price, avail, "availability_vs_pricing", "high",
+                "Присутствует цена подписки, но оформление временно недоступно.",
+            )
+    return conflicts, marked
+
 def build_dossier(
     *,
     item_id: Any,
@@ -201,6 +321,9 @@ def build_dossier(
                     "sourceId": existing["id"], "url": canon_url,
                     "fields": diff_fields, "variants": [existing, candidate_src],
                     "resolution": "unresolved",
+                    # Блок C: модель конфликтов с явным status и severity.
+                    "status": "open", "severity": "high",
+                    "type": "source_metadata_mismatch",
                 })
         source_id = sources_by_url[canon_url]["id"]
         for s_idx, snippet in enumerate(snippets):
@@ -253,6 +376,11 @@ def build_dossier(
             "statement": statement, "volatile": volatile_val,
             "reviewAfter": review_after if volatile_val else None,
             "status": "pending", "evidenceIds": ev_ids, "contradictingEvidenceIds": [],
+            "sourceUrls": sorted({
+                sources_by_url[evidence_by_key[eid]["sourceId"]]["url"]
+                for eid in ev_ids
+                if evidence_by_key.get(eid, {}).get("sourceId") in sources_by_url
+            }),
         }
         if evidence_class is not None:
             claim["evidenceClass"] = evidence_class
@@ -264,6 +392,11 @@ def build_dossier(
     for section in REQUIRED_SECTIONS:
         if section not in linked_categories:
             gaps.append(f"Missing sourced coverage for section: {section}")
+    # Блок C: обнаружение противоречий между claims (цена/возраст/доступность).
+    claim_conflicts, conflicting_marks = _detect_claim_conflicts(claims, cname)
+    for claim in claims:
+        claim["conflictingClaimIds"] = conflicting_marks.get(claim["id"], [])
+    source_conflicts.extend(claim_conflicts)
     return {
         "schemaVersion": "stage4-dossier-v1", "publishable": False,
         "item": {"id": cid, "name": cname, "kind": ckind},
@@ -297,7 +430,15 @@ def export_store_bundle(dossier: Any) -> dict[str, list[dict[str, Any]]]:
     conflicts = dossier["sourceConflicts"]
     if not isinstance(conflicts, list):
         raise ValueError("Dossier sourceConflicts must be a list")
-    if len(conflicts) > 0:
+    # Блок C: metadata-конфликты (высокая степень) блокируют экспорт;
+    # claim-конфликты (price/age/availability) остаются редакторской
+    # диагностикой и не блокируют экспорт напрямую.
+    blocking = [
+        c for c in conflicts
+        if isinstance(c, dict)
+        and (c.get("type") == "source_metadata_mismatch" or c.get("severity") == "high" and c.get("type") is None)
+    ]
+    if blocking:
         raise ValueError("Cannot export dossier with unresolved source metadata conflicts")
     sources = dossier["sources"]
     evidence = dossier["evidence"]
