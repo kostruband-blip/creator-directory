@@ -237,11 +237,15 @@ _NEGATION_PAT = re.compile(
 
 
 def _claim_context(c: dict, source_meta: dict) -> dict:
-    """Контекст утверждения: объект и условия (ТЗ доработки PR #162).
+    """Контекст утверждения: объект и условия (ТЗ доработки PR #162, B).
 
     Значения извлекаются из утверждения и метаданных источника.
-    Если контекст неизвестен — остаётся пустым; его нельзя
-    автоматически считать одинаковым.
+    ВАЖНО (B.3/B.4): дата публикации (publishedAt) и дата загрузки
+    (fetchedAt) — отдельные поля, НЕ merged в valid_from: дата загрузки
+    страницы не доказывает, что цена действовала именно в этот день.
+    valid_from/valid_until — только из утверждения (прямое доказательство
+    в тексте: «as of», «valid until»). Неизвестный контекст остаётся
+    пустым и НЕ считается совпадающим (B.1).
     """
     st = c.get("statement") or ""
     ctx = {
@@ -249,16 +253,20 @@ def _claim_context(c: dict, source_meta: dict) -> dict:
         "plan": sorted(_claim_plan_names(st)),
         "platform": sorted(_claim_platforms(st)),
         "valid_from": sorted(_claim_dates(st)),
-        "valid_until": [],
+        "valid_until": sorted(_claim_valid_untils(st)),
         "audience": [],
+        # Отдельные даты источника (не доказательство действия цены).
+        "published_at": [],
+        "fetched_at": [],
     }
-    # даты из метаданных источника
     for u in c.get("sourceUrls") or []:
         meta = source_meta.get(u) or {}
-        for key in ("publishedAt", "fetchedAt"):
-            d = meta.get(key)
-            if d:
-                ctx["valid_from"] = sorted(set(ctx["valid_from"]) | {str(d)})
+        pa = meta.get("publishedAt")
+        if pa:
+            ctx["published_at"] = sorted(set(ctx["published_at"]) | {str(pa)})
+        fa = meta.get("fetchedAt")
+        if fa:
+            ctx["fetched_at"] = sorted(set(ctx["fetched_at"]) | {str(fa)})
     # возрастной контекст аудитории
     if c.get("category") == "audience":
         ctx["audience"] = sorted(
@@ -267,26 +275,57 @@ def _claim_context(c: dict, source_meta: dict) -> dict:
     return ctx
 
 
-def _contexts_comparable(ctx1: dict, ctx2: dict) -> bool:
-    """Два утверждения относятся к одним условиям, если по каждому
-    измерению контекста значения одинаковы или оба неизвестны.
+def _claim_valid_untils(statement: str) -> set[str]:
+    """Даты конца действия из утверждения («valid until», «through»)."""
+    out: set[str] = set()
+    inner = _DATE_PAT.pattern[2:]  # без ведущего \b( и закрывающей )
+    for m in re.finditer(r"(?:valid until|valid through|through|до\s+)\s*(" + inner + r")", statement or "", re.I):
+        d = m.group(1)
+        if d:
+            out.add(d)
+    return out
 
-    Если контекст неизвестен в одном из утверждений — его нельзя
-    автоматически считать одинаковым → не сравнимо.
-    Даты (valid_from) НЕ входят в блокировку сравнимости: разные даты
-    с разными значениями — это conflict_type date_validity_mismatch,
-    а не различие условий.
+
+# Состояния сравнения контекстов (B.5):
+#   "compatible"   — все известные значения совпадают (нет противоречий);
+#   "incompatible" — известные значения различаются (несовместимый контекст,
+#                    не конфликт — разные условия);
+#   "unknown"      — нет известных значений ни по одному измерению
+#                    (недостаток информации: неизвестное НЕ считается
+#                    совпадающим, но и не блокирует сравнение значений —
+#                    конфликт по значениям остаётся, но с пометкой
+#                    недостатка информации о контексте).
+_CONTEXT_COMPATIBLE = "compatible"
+_CONTEXT_INCOMPATIBLE = "incompatible"
+_CONTEXT_UNKNOWN = "unknown"
+
+
+def _contexts_comparable(ctx1: dict, ctx2: dict) -> str:
+    """Сравнение контекстов двух утверждений (B.1/B.5).
+
+    Возвращает состояние: compatible / incompatible / unknown.
+
+    Неизвестные значения НЕ считаются совпадающими:
+    - известно в одном, неизвестно в другом → incompatible;
+    - разные известные значения → incompatible;
+    - оба неизвестны по всем измерениям → unknown (недостаток информации,
+      а не автоматическое совпадение).
+    Даты (valid_from/valid_until) НЕ входят в блокировку сравнимости:
+    разные даты с разными значениями — это conflict_type
+    date_validity_mismatch, а не различие условий (B.3).
     """
+    has_known = False
     for key in ("region", "plan", "platform"):
         v1, v2 = ctx1.get(key), ctx2.get(key)
         if v1 and v2:
+            has_known = True
             if set(v1) != set(v2):
-                return False
+                return _CONTEXT_INCOMPATIBLE
         elif v1 or v2:
             # известно в одном, неизвестно в другом — не факт, что
             # одни и те же условия
-            return False
-    return True
+            return _CONTEXT_INCOMPATIBLE
+    return _CONTEXT_COMPATIBLE if has_known else _CONTEXT_UNKNOWN
 
 
 def _detect_claim_conflicts(
@@ -308,7 +347,7 @@ def _detect_claim_conflicts(
     marked: dict[str, list[str]] = {}
 
     def _add(c1: dict, c2: dict, conflict_type: str, severity: str,
-             subject: str, explanation: str):
+             subject: str, explanation: str, context_status: str = _CONTEXT_COMPATIBLE):
         assert conflict_type in CONFLICT_TYPES, conflict_type
         cf_id = _stable_id("cf", f"{c1['id']}|{c2['id']}")
         conflicts.append({
@@ -320,6 +359,7 @@ def _detect_claim_conflicts(
             "conflict_type": conflict_type,
             "severity": severity,
             "status": "detected",
+            "context_status": context_status,
             "explanation": explanation,
             "resolution": None,
         })
@@ -341,8 +381,14 @@ def _detect_claim_conflicts(
 
     ctxs = {c["id"]: _claim_context(c, source_meta) for c in claims}
 
-    def _comparable(c1: dict, c2: dict) -> bool:
+    def _context_state(c1: dict, c2: dict) -> str:
         return _contexts_comparable(ctxs[c1["id"]], ctxs[c2["id"]])
+
+    def _comparable(c1: dict, c2: dict) -> bool:
+        # Несовместимый контекст — не конфликт (разные условия). Неизвестный
+        # контекст — недостаток информации: сравнение значений продолжается,
+        # но конфликт помечается полем context_status (B.5).
+        return _context_state(c1, c2) != _CONTEXT_INCOMPATIBLE
 
     pricing = [c for c in claims if c["category"] == "pricing"]
     limit = [c for c in claims if c["category"] == "limit"]
@@ -365,21 +411,25 @@ def _detect_claim_conflicts(
                 for (cur2, per2, v2) in t2:
                     if cur1 == cur2 and per1 == per2 and v1 != v2:
                         # разные значения при одинаковой валюте+периоде
+                        cstate = _context_state(c1, c2)
                         if ctxs[c1["id"]]["valid_from"] and ctxs[c2["id"]]["valid_from"]:
                             _add(c1, c2, "date_validity_mismatch", "medium",
                                  "monthly_price",
                                  f"Разные цены для одинаковых условий с разными "
-                                 f"датами: {v1} vs {v2}. {note}")
+                                 f"датами: {v1} vs {v2}. {note}",
+                                 context_status=cstate)
                         else:
                             _add(c1, c2, "pricing_value_mismatch", "high",
                                  "monthly_price",
                                  f"Разные цены для одинаковых условий: {v1} vs {v2} "
-                                 f"(валюта: {cur1 or '—'}, период: {per1 or '—'}). {note}")
+                                 f"(валюта: {cur1 or '—'}, период: {per1 or '—'}). {note}",
+                                 context_status=cstate)
                     elif cur1 != cur2 and per1 == per2:
                         # одинаковые условия, разные валюты
                         _add(c1, c2, "pricing_currency_mismatch", "medium",
                              "monthly_price_currency",
-                             f"Разные валюты для одинаковых условий: {cur1} vs {cur2}. {note}")
+                             f"Разные валюты для одинаковых условий: {cur1} vs {cur2}. {note}",
+                             context_status=_context_state(c1, c2))
     # --- Ограничения: разные значения при одних условиях ---
     for i in range(len(limit)):
         for j in range(i + 1, len(limit)):
@@ -396,7 +446,8 @@ def _detect_claim_conflicts(
             ):
                 _add(c1, c2, "limit_value_mismatch", "medium", "limit_value",
                      f"Разные значения ограничений при одных условиях: "
-                     f"{sorted(nums1)} vs {sorted(nums2)}.")
+                     f"{sorted(nums1)} vs {sorted(nums2)}.",
+                     context_status=_context_state(c1, c2))
     # --- Возраст: разные диапазоны одной аудитории ---
     for i in range(len(audience)):
         for j in range(i + 1, len(audience)):
@@ -408,7 +459,8 @@ def _detect_claim_conflicts(
                     if (a1, b1) != (a2, b2):
                         _add(c1, c2, "audience_range_mismatch", "medium",
                              "audience_range",
-                             f"Разные возрастные диапазоны: {a1}–{b1} vs {a2}–{b2}.")
+                             f"Разные возрастные диапазоны: {a1}–{b1} vs {a2}–{b2}.",
+                             context_status=_context_state(c1, c2))
     # --- Доступность подписки: цена есть, оформление временно недоступно ---
     availability = [c for c in claims if _claim_is_availability(c["statement"])]
     for avail in availability:
@@ -417,7 +469,8 @@ def _detect_claim_conflicts(
                 continue
             _add(price, avail, "availability_vs_pricing", "high",
                  "subscription_availability",
-                 "Присутствует цена подписки, но оформление временно недоступно.")
+                 "Присутствует цена подписки, но оформление временно недоступно.",
+                 context_status=_context_state(price, avail))
     # --- Возможности: функция есть vs функции нет (при одних условиях) ---
     for i in range(len(capability)):
         for j in range(i + 1, len(capability)):
@@ -435,7 +488,8 @@ def _detect_claim_conflicts(
                 _add(c1, c2, "feature_availability_mismatch", "high",
                      "feature_availability",
                      f"Один источник подтверждает наличие функции, другой — "
-                     f"отрицает (общие токены: {sorted(shared)}).")
+                     f"отрицает (общие токены: {sorted(shared)}).",
+                     context_status=_context_state(c1, c2))
     return conflicts, marked
 
 def build_dossier(

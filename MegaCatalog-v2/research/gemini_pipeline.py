@@ -606,7 +606,140 @@ def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = 
             break
     return out
 
+def _mc_extract_quote_around(text: str, needle: str, min_len: int = 10) -> str:
+    """Выделить цитату из текста вокруг упоминания needle (предложение/фрагмент)."""
+    low = str(text or "").lower()
+    idx = low.find(str(needle).lower())
+    if idx < 0:
+        return ""
+    # граница предложения
+    start = max(low.rfind(".", 0, idx), low.rfind("!", 0, idx), low.rfind("?", 0, idx))
+    start = start + 1 if start >= 0 else 0
+    end = low.find(".", idx)
+    if end < 0:
+        end = low.find("\n", idx)
+    if end < 0:
+        end = len(low)
+    quote = str(text or "")[start:end].strip()
+    return quote if len(quote) >= min_len else ""
+
+
+# Кандидаты альтернатив, для которых нет подтверждающего источника —
+# недостаточно доказательств самостоятельности (не автоматическое принятие).
+_MC_TRUSTPILOT_INSUFFICIENT: list[dict] = []
+
+
+def _mc_infer_product_type(text: str, name: str) -> str:
+    """Инференцировать product_type кандидата из текста источника.
+
+    Только из доказательств: если источник описывает кандидата как
+    план/тариф/раздел/функцию основного продукта — тип non-standalone
+    (validate отклонит); если как отдельный продукт (app/game/platform/
+    service/tool) — standalone_product; иначе — пустое (unknown,
+    validate вернёт insufficient, не придумывать).
+    """
+    t = str(text or "")
+    low = t.lower()
+    idx = low.find(str(name).lower())
+    if idx < 0:
+        return ""
+    window = low[max(0, idx - 120): min(len(low), idx + 160)]
+    for kw in ("plan", "tier", "course", "library", "section", "feature", "version"):
+        if re.search(r"\b" + kw + r"\b", window):
+            return kw
+    if re.search(r"\b(app|game|platform|service|tool|website|product|company)\b", window):
+        return "standalone_product"
+    return ""
+
+
+def _mc_infer_user_task(quote: str) -> str:
+    """Назначение кандидата из цитаты (только из доказательств)."""
+    q = str(quote or "")
+    m = re.search(
+        r"\b(?:for|for the|designed for|intended for|aimed at)\s+([a-z0-9а-яё][a-z0-9а-яё ]{2,30})\b",
+        q, re.I,
+    )
+    if m:
+        return m.group(1).strip()
+    m = re.search(r"\b(learning|teaching|education|gaming|creativity|reading|writing|math)\b", q, re.I)
+    if m:
+        return m.group(1).lower()
+    return ""
+
+
+def _mc_confirm_candidate(material: list[dict], name: str, dom: str,
+                          item_name: str, item_url: str) -> dict | None:
+    """Подтвердить кандидата по источникам кандидата.
+
+    Trustpilot используется только для обнаружения кандидата (название +
+    домен). Проверка самостоятельности выполняется по другим источникам
+    материала, которые упоминают кандидата: доказательство существования
+    отдельного продукта (цитата), его назначения (user_task) и источника
+    (relationship). При отсутствии подтверждающего источника — None
+    (insufficient), кандидат не включается в подтверждённые альтернативы.
+    """
+    from scripts.pipeline_guards import domain_of as _dom, is_independent_source as _ind
+    product_host = _dom(item_url)
+    for m in material:
+        murl = str(m.get("url") or "")
+        mtext = str(m.get("text") or "")
+        if not murl or not mtext:
+            continue
+        # Источник-кандидат: не Trustpilot, упоминает название или домен.
+        if "trustpilot" in murl.lower():
+            continue
+        low = mtext.lower()
+        if str(name).lower() not in low and dom.lower() not in low:
+            continue
+        quote = _mc_extract_quote_around(mtext, name, min_len=10) or _mc_extract_quote_around(mtext, dom, min_len=10)
+        if not quote:
+            continue
+        product_type = _mc_infer_product_type(mtext, name)
+        if not product_type:
+            # тип не извлечен из доказательств — недостаточно информации
+            return None
+        if product_type != "standalone_product":
+            # функция/тариф/раздел основного продукта — rejected
+            return {"status": "rejected", "reason": f"non_standalone_type:{product_type}"}
+        user_task = _mc_infer_user_task(quote)
+        if not user_task:
+            # доказательство назначения/соответствия задаче отсутствует —
+            # недостаточно информации, не придумывать
+            return None
+        cand_host = _dom(murl)
+        if product_host and cand_host == product_host:
+            relationship = "same_vendor_independent"
+        elif _ind(murl, item_url):
+            relationship = "independent"
+        else:
+            relationship = ""
+        identity = _mc_build_alt(
+            name=name,
+            vendor="",
+            canonical_url=dom,
+            product_type=product_type,
+            user_task=user_task,
+            evidence_source_url=murl,
+            evidence_quote=quote,
+            relationship=relationship,
+        )
+        status, reason = _mc_validate_alt(identity, item_name, product_url=item_url)
+        return {"status": status, "reason": reason, "identity": identity}
+    return None
+
+
 def _extract_trustpilot_alternatives(material: list[dict], item_name: str, item_url: str = "") -> list[dict]:
+    """Блок B: альтернативы из раздела Trustpilot «Suggested companies».
+
+    Trustpilot используется только для обнаружения кандидата (название +
+    домен + рейтинг). Подтверждение самостоятельности выполняется по
+    источникам кандидата (_mc_confirm_candidate): доказательство
+    существования отдельного продукта, его назначения и соответствия
+    пользовательской задаче. При отсутствии достаточных доказательств
+    (insufficient) или rejection кандидат не включается в подтверждённые
+    альтернативы — без автоматического присвоения standalone_product /
+    independent.
+    """
     found: list[dict] = []
     seen: set[str] = set()
     for m in material:
@@ -623,32 +756,32 @@ def _extract_trustpilot_alternatives(material: list[dict], item_name: str, item_
                     g = [x.strip() for x in match.groups()]
                     name, dom = g[0], g[1]
                     rating, cnt = (g[2], g[3]) if re.match(r"^\d\.\d$", g[2]) else (g[3], g[2])
-                    quote = match.group(0).strip()
                     key = name.lower()
-                    # Блок B: структурированная идентичность альтернативы.
-                    # Источник — раздел «Suggested companies» независимого
-                    # ресурса (trustpilot), что служит доказательством
-                    # самостоятельности продукта (company); разработчик
-                    # неизвестен — не придумывать.
-                    identity = _mc_build_alt(
-                        name=name,
-                        vendor="",
-                        canonical_url=dom,
-                        product_type="standalone_product",
-                        user_task="",
-                        evidence_source_url=url,
-                        evidence_quote=quote,
-                        relationship="independent",
-                    )
-                    status, _reason = _mc_validate_alt(identity, item_name, product_url=item_url)
-                    if key in seen or status != "accepted" or quote not in text:
+                    if key in seen:
+                        continue
+                    # Trustpilot — только обнаружение кандидата.
+                    confirm = _mc_confirm_candidate(material, name, dom, item_name, item_url)
+                    if confirm is None:
+                        _MC_TRUSTPILOT_INSUFFICIENT.append({
+                            "name": name, "domain": dom, "status": "insufficient",
+                            "reason": "no_confirming_source",
+                        })
+                        continue
+                    if confirm["status"] != "accepted":
+                        _MC_TRUSTPILOT_INSUFFICIENT.append({
+                            "name": name, "domain": dom, "status": confirm["status"],
+                            "reason": confirm["reason"],
+                        })
                         continue
                     seen.add(key)
                     found.append({
                         "category": "alternative",
-                        "statement": f" ???????? ???????????? {item_name} ?? Trustpilot ?????? ?????? {name} ({dom}) ? ????????? {rating} ({cnt}).",
-                        "source_url": url,
-                        "quote": quote,
+                        "statement": f"Для задачи «{item_name}» подходит альтернатива {name} ({dom}) — отдельный продукт, подтверждённый источником {confirm['identity']['evidence']['source_url']}.",
+                        "source_url": confirm["identity"]["evidence"]["source_url"],
+                        "quote": confirm["identity"]["evidence"]["quote"],
+                        "product_type": confirm["identity"]["product_type"],
+                        "user_task": confirm["identity"]["user_task"],
+                        "relationship": confirm["identity"]["relationship"],
                         "volatile": True,
                     })
     return found

@@ -51,15 +51,38 @@ export function splitAssertions(text) {
   return parts.map((s, i) => ({ assertion_id: `editorial_${i + 1}`, text: s }));
 }
 
-/** Связать утверждение с claims по токенному покрытию. */
+/**
+ * Связать утверждение с claims по токенному покрытию.
+ * Возвращает только те links, у которых есть конкретный claim.id —
+ * без идентификатора связь с claim невозможна (ТЗ D: связь по ID).
+ */
 export function linkClaims(assertionText, claims) {
   const linked = [];
   for (const c of claims || []) {
-    if (!c || !c.statement) continue;
+    if (!c || !c.id || !c.statement) continue;
     const cov = tokenCoverage(c.statement, assertionText);
     if (cov >= 0.3) linked.push({ claim: c, coverage: cov });
   }
   return linked;
+}
+
+/**
+ * Статус claim приемлем для использования как подтверждение published
+ * assertion: прошедшие проверки, без конфликтов и без признаков недостатка.
+ * pending / contradicted / insufficient / stale запрещены (ТЗ D).
+ */
+export function claimStatusUsable(claim) {
+  if (!claim || !claim.id) return false;
+  const status = (claim.status || "").toLowerCase();
+  if (status === "pending" || status === "contradicted" || status === "insufficient" || status === "stale") {
+    return false;
+  }
+  const quote = claim.quote_validation || {};
+  if (quote.status && String(quote.status).toLowerCase() !== "passed") return false;
+  const sem = claim.semantic_verification || {};
+  if (sem.status && String(sem.status).toLowerCase() !== "passed") return false;
+  if ((claim.conflictingClaimIds || []).length > 0) return false;
+  return true;
 }
 
 /** Проверка усиления факта: узкое подтверждённое утверждение не должно
@@ -103,15 +126,36 @@ export function checkEditorialLimits(text, allClaims = [], supportedClaims = [])
 
   for (const a of assertions) {
     const linked = linkClaims(a.text, allClaims);
-    // 1. связь с claims и проверка их статуса
+    // 1. связь с claims и проверка их статуса/проверок/конфликтов
+    const badClaimIds = [];
     for (const l of linked) {
-      if ((l.claim.conflictingClaimIds || []).length > 0) {
-        issues.push(`conflict_claim_in_editorial:${l.claim.id}`);
+      const c = l.claim;
+      if ((c.conflictingClaimIds || []).length > 0) {
+        issues.push(`conflict_claim_in_editorial:${c.id}`);
+      }
+      const status = (c.status || "").toLowerCase();
+      if (status === "pending" || status === "contradicted" || status === "insufficient" || status === "stale") {
+        issues.push(`insufficient_claim_in_editorial:${c.id}:${status}`);
+        badClaimIds.push(c.id);
+      }
+      const quote = c.quote_validation || {};
+      if (quote.status && String(quote.status).toLowerCase() !== "passed") {
+        issues.push(`quote_validation_failed_claim:${c.id}`);
+        badClaimIds.push(c.id);
+      }
+      const sem = c.semantic_verification || {};
+      if (sem.status && String(sem.status).toLowerCase() !== "passed") {
+        issues.push(`semantic_verification_failed_claim:${c.id}`);
+        badClaimIds.push(c.id);
       }
     }
-    // 2. фактическое утверждение без подключенного claim — необоснованное
+    // 2. фактическое утверждение без подключенного claim — необоснованное.
+    //    Если link есть, но ни один claim не прошёл проверки — утверждение
+    //    недостаточно обосновано (insufficient, не пропуск).
     if (FACTUAL_PAT.test(a.text) && linked.length === 0) {
       issues.push(`ungrounded_assertion:${a.assertion_id}`);
+    } else if (FACTUAL_PAT.test(a.text) && linked.length > 0 && badClaimIds.length === linked.length) {
+      issues.push(`unsupported_assertion:${a.assertion_id}`);
     }
     // 3. усиление факта
     issues.push(...checkStrengthening(a.text, linked));
@@ -119,9 +163,12 @@ export function checkEditorialLimits(text, allClaims = [], supportedClaims = [])
 
   // 4. бесплатность: editorial не должен заявлять продукт как free, если
   //    подтверждён только бесплатный пробный период. Упоминание trial в
-  //    тексте не разрешает утверждение о бесплатности всего продукта.
+  //    другом месте текста editorial не разрешает утверждение о бесплатности
+  //    всего продукта (ТЗ D): проверка корректности делается только по
+  //    подтверждённым claims, не по слову «trial» в тексте.
   const corroboratedFree = (supportedClaims || []).some(
     (c) => c.category === "pricing"
+      && claimStatusUsable(c)
       && FREE_ASSERTION_PAT.test(c.statement || "")
       && !TRIAL_PAT.test(c.statement || "")
   );

@@ -202,6 +202,47 @@ def test_feature_availability_mismatch():
     assert conflicts[0]["conflict_type"] == "feature_availability_mismatch"
 
 
+def test_conflict_has_context_status_field():
+    # ТЗ B.5: каждый конфликт носит контекстное состояние
+    c1 = _claim("c1", "pricing", "$7.99 per month subscription plan", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month subscription plan", "https://b.example/review")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert conflicts, "конфликт цен должен быть обнаружен"
+    c = conflicts[0]
+    assert "context_status" in c, "поле context_status обязательно"
+    assert c["context_status"] in ("compatible", "incompatible", "unknown")
+    # Если контекстный признак неизвестен в обоих — недостаток информации
+    assert c["context_status"] in ("compatible", "unknown")
+
+
+def test_incompatible_context_blocks_conflict():
+    # ТЗ B.3/B.5: разные условия (несовместимый контекст) — не конфликт.
+    # Даты valid_from НЕ входят в блокировку сравнимости (B.3): только
+    # region/plan/platform.
+    from research.research_engine import _claim_context, _contexts_comparable
+    c1 = _claim("c1", "pricing", "$7.99 per month Basic plan", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month Pro plan", "https://b.example/pricing")
+    c1["valid_from"] = "2026-01-01"
+    c2["valid_from"] = "2026-06-01"
+    assert _contexts_comparable(_claim_context(c1, {}), _claim_context(c2, {})) == "incompatible"
+    # и соответствующая пара не формирует конфликт по цене
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert conflicts == [], "разные планы — не конфликт"
+
+
+def test_unknown_context_continues_with_status_marker():
+    # ТЗ B.5: неизвестный контекст — недостаток информации, но сравнение
+    # значений продолжается и конфликт помечается полем context_status
+    from research.research_engine import _claim_context, _contexts_comparable
+    c1 = _claim("c1", "pricing", "$7.99 per month", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month", "https://b.example/pricing")
+    c1["plan_name"] = "Plan X"
+    assert _contexts_comparable(_claim_context(c1, {}), _claim_context(c2, {})) == "unknown"
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    if conflicts:
+        assert conflicts[0]["context_status"] == "unknown"
+
+
 def test_conflict_types_registry():
     from research.research_engine import CONFLICT_TYPES
     for t in ("pricing_value_mismatch", "pricing_currency_mismatch",
@@ -231,6 +272,9 @@ if __name__ == "__main__":
         test_conflicting_claims_are_preserved,
         test_conflict_explanation_includes_source_notes,
         test_context_helpers,
+        test_conflict_has_context_status_field,
+        test_incompatible_context_blocks_conflict,
+        test_unknown_context_continues_with_status_marker,
         test_limit_value_mismatch,
         test_date_validity_mismatch,
         test_feature_availability_mismatch,

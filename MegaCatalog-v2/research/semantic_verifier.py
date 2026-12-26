@@ -275,28 +275,49 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
     Для каждого claim/evidence-span сохраняется: claim_id, source_id,
     quote, quote_validation (passed/failed/not_checked),
     semantic_verification (entailed/contradicted/insufficient/not_checked),
-    content_hash (SHA-256 нормализованного содержимого),
+    content_hash (SHA-256 нормализованного полного доступного текста
+    ИСТОЧНИКА — дедупликация по содержимому, а не по цитатам),
+    quote_hash (SHA-256 нормализованной цитаты, для отслеживания
+    совпадений цитат в разных источниках),
+    source_urls (все исходные URL с таким содержимым),
     source_independence (unique/duplicate_content/unknown),
     rejection_reason.
+
+    Дедупликация: (1) по URL — разные страницы одного домена с разным
+    содержимым не объединяются, все URL сохраняются (история); (2) по
+    содержимому — одинаковое содержимое с разных URL не считается
+    независимым доказательством (duplicate_content).
     """
     import hashlib
     claims = bundle.get("claims") or []
     evidence = bundle.get("evidence") or []
     sources = bundle.get("sources") or []
-    # text источника по sourceId (excerpts evidence)
+    # Полный доступный текст источника: все excerpt evidence по sourceId.
     text_by_source: dict[str, str] = {}
     for ev in evidence:
         sid = ev.get("sourceId")
         if sid:
-            text_by_source[sid] = (text_by_source.get(sid) or "") + " " + str(ev.get("excerpt") or "")
+            text_by_source[sid] = (text_by_source.get(sid, "") + " " + str(ev.get("excerpt") or "")).strip()
     # sourceId по URL
     src_id_by_url = {s.get("url"): s.get("id") for s in sources}
-    # все хеши содержимого для dedup
-    all_hashes: dict[str, int] = {}
-    for ev in evidence:
-        h = _content_fingerprint(ev.get("excerpt") or "")
+    url_of_source = {s.get("id"): s.get("url") for s in sources if s.get("id")}
+
+    # --- Дедупликация по содержимому на уровне source record ---
+    # content_hash: SHA-256 от нормализованного полного доступного текста
+    # источника. Content count > 1 → duplicate_content: одинаковое
+    # содержимое с разных URL не независимое доказательство.
+    source_content: dict[str, str] = {}
+    for sid, text in text_by_source.items():
+        source_content[sid] = _content_fingerprint(text) or hashlib.sha256(_norm_text(text).encode("utf-8")).hexdigest()
+    content_counts: dict[str, int] = {}
+    for h in source_content.values():
         if h:
-            all_hashes[h] = all_hashes.get(h, 0) + 1
+            content_counts[h] = content_counts.get(h, 0) + 1
+    # URL по content_hash (история источников сохраняется полностью)
+    urls_by_content: dict[str, list[str]] = {}
+    for sid, h in source_content.items():
+        if h:
+            urls_by_content.setdefault(h, []).append(url_of_source.get(sid) or sid)
 
     records: list[dict] = []
     for c in claims:
@@ -321,11 +342,14 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
                 source_url = ""
             if not quote:
                 continue
-            content_hash = hashlib.sha256(_normalize_quote_text(quote).encode("utf-8")).hexdigest()
+            quote_hash = hashlib.sha256(_normalize_quote_text(quote).encode("utf-8")).hexdigest()
             src_id = src_id_by_url.get(source_url) or ""
             source_text = text_by_source.get(src_id, "")
             quote_validation = _validate_quote(quote, source_text)
-            if content_hash in all_hashes and all_hashes[content_hash] > 1:
+            # content_hash — хеш содержимого ИСТОЧНИКА (полный доступный
+            # текст), а не цитаты: дедупликация по источникам, не по цитатам.
+            content_hash = source_content.get(src_id) or ""
+            if content_hash and content_counts.get(content_hash, 0) > 1:
                 independence = "duplicate_content"
             elif source_text:
                 independence = "unique"
@@ -345,6 +369,8 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
                 "quote_validation": quote_validation,
                 "semantic_verification": sem_status,
                 "content_hash": content_hash,
+                "quote_hash": quote_hash,
+                "source_urls": sorted(set(urls_by_content.get(content_hash, [])) - {""}) or ([source_url] if source_url else []),
                 "source_independence": independence,
                 "rejection_reason": rejection_reason,
             })
