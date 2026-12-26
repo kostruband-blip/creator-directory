@@ -181,6 +181,172 @@ class FetchPageContractTests(unittest.TestCase):
         self.assertEqual(pg["proxy_http_status"], 200)
 
 
+class ProcessOnePageUsabilityTests(unittest.TestCase):
+    """Блокер №1: отсев soft-404 / generic shell до raw_sources.
+
+    process_one() должен пропускать классify_page() перед добавлением
+    страницы в raw_sources/snippets. Непригодные страницы не становятся
+    источниками evidence. Решение о пригодности принимается по
+    результату classify_page(), а не только по HTTP-статусу прокси.
+    """
+
+    def _run_process_one(self, pages_by_url):
+        """Запуск process_one с замоканной очередью и fetch_page.
+
+        pages_by_url: {url: page}. Возвращает (report, captured_sources).
+        """
+        ap._STAGE1_DROPPED.clear() if hasattr(ap, "_STAGE1_DROPPED") else None
+
+        urls = list(pages_by_url.keys())
+
+        class FakeQueue:
+            def claim_next(self):
+                return {
+                    "candidate_id": "cand-ap-us",
+                    "name": "Test Product",
+                    "url": urls[0],
+                    "discovered_data": {"source_record": {
+                        "id": "test-product-us",
+                        "item_kind": "ai_service",
+                        "tg": urls[1] if len(urls) > 1 else None,
+                    }},
+                }
+
+            def set_status(self, cid, status, error=None):
+                self.status = status
+
+        fake_dossier = {
+            "candidateClaims": [],
+            "evidence": [],
+            "evidenceCoverage": {"missingSections": []},
+            "publishable": False,
+        }
+        captured = {}
+
+        def capture_dossier(*a, **k):
+            captured["raw_sources"] = k.get("raw_sources", [])
+            return fake_dossier
+
+        with tempfile.TemporaryDirectory() as td:
+            with mock.patch.object(ap, "CandidateQueue", lambda: FakeQueue()), \
+                    mock.patch.object(ap, "fetch_page",
+                                      side_effect=lambda u, *a, **k: pages_by_url[u]), \
+                    mock.patch.object(ap, "build_dossier",
+                                      side_effect=capture_dossier), \
+                    mock.patch.object(ap, "export_store_bundle",
+                                      return_value={}), \
+                    mock.patch.object(ap, "write_dossier", lambda *a, **k: None), \
+                    mock.patch.object(ap, "app_data_root", lambda: Path(td)):
+                ap.process_one()
+            report = json.loads(
+                (Path(td) / "test-product-us" / "collection-report.json")
+                .read_text(encoding="utf-8"))
+        return report, captured.get("raw_sources", [])
+
+    def _soft_404_page(self, url="https://soft404.example"):
+        return {
+            "url": url,
+            "final_url": url,
+            "content_type": "text/html",
+            "http_status": 200,
+            "text": "Page not found",
+            "text_length": 15,
+            "html": "<html><head><title>404 Not Found</title></head>"
+                    "<body>Page not found</body></html>",
+        }
+
+    def _shell_page(self, url="https://shell.example"):
+        # Текст состоит из навигационных элементов → generic_shell.
+        text = " ".join(
+            "home menu footer login register cookie privacy terms".split()
+            * 10)
+        return {
+            "url": url,
+            "final_url": url,
+            "content_type": "text/html",
+            "http_status": 200,
+            "text": text,
+            "text_length": len(text),
+            "html": "<html><body>home menu footer</body></html>",
+        }
+
+    def test_a_soft_404_excluded(self):
+        # Тест A: soft-404 → страница не попадает в raw_sources/snippets.
+        page = self._soft_404_page()
+        report, sources = self._run_process_one(
+            {"https://soft404.example/": page})
+        fr = report["fetch_results"][0]
+        self.assertEqual(fr["content_status"], "soft_404")
+        self.assertNotIn("excerpt_captured", fr)
+        self.assertEqual(sources, [])
+
+    def test_b_generic_shell_excluded(self):
+        # Тест B: generic shell → страница не попадает в raw_sources.
+        page = self._shell_page()
+        report, sources = self._run_process_one(
+            {"https://shell.example/": page})
+        fr = report["fetch_results"][0]
+        self.assertEqual(fr["content_status"], "generic_shell")
+        self.assertEqual(sources, [])
+
+    def test_c_usable_page_processed(self):
+        # Тест C: usable=True → страница обрабатывается как раньше.
+        page = _fallback_page(LONG_TEXT, url="https://ok.example/")
+        report, sources = self._run_process_one(
+            {"https://ok.example/": page})
+        fr = report["fetch_results"][0]
+        self.assertEqual(fr["via"], "fallback")
+        self.assertTrue(fr["excerpt_captured"])
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["url"], "https://ok.example/")
+
+    def test_d_unusable_and_usable_in_one_run(self):
+        # Тест D: непригодная и пригодная страницы в одном запуске —
+        # первая исключается, вторая продолжает обрабатываться.
+        pages = {
+            "https://bad.example/": self._soft_404_page(
+                url="https://bad.example/"),
+            "https://good.example/": _fallback_page(
+                LONG_TEXT, url="https://good.example/"),
+        }
+        report, sources = self._run_process_one(pages)
+        by_url = {fr["requested_url"]: fr for fr in report["fetch_results"]}
+        self.assertEqual(by_url["https://bad.example/"]["content_status"],
+                         "soft_404")
+        self.assertTrue(by_url["https://good.example/"]["excerpt_captured"])
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["url"], "https://good.example/")
+
+    def test_e_fallback_200_with_target_404_status_preserved(self):
+        # Тест E: fallback вернул 200, цель — 404. Статусы сохраняются
+        # раздельно; решение о пригодности — по classify_page().
+        page = _fallback_page(LONG_TEXT, url="https://e.example/")
+        page["target_http_status"] = 404
+        report, sources = self._run_process_one(
+            {"https://e.example/": page})
+        fr = report["fetch_results"][0]
+        self.assertEqual(fr["http_status"], 200)
+        self.assertEqual(fr["target_http_status"], 404)
+        self.assertEqual(fr["proxy_http_status"], 200)
+        # Содержательный текст fallback-прокси → пригоден, но статусы
+        # целевого URL не заменены на 200 прокси.
+        self.assertTrue(fr["excerpt_captured"])
+        self.assertEqual(len(sources), 1)
+
+    def test_f_target_error_without_substantive_text_excluded(self):
+        # Тест E (дополнение): цель 404, fallback-текст не содержательный
+        # → не пригоден даже при proxy_http_status=200.
+        page = _fallback_page(SHORT_TEXT, url="https://e2.example/")
+        page["target_http_status"] = 404
+        report, sources = self._run_process_one(
+            {"https://e2.example/": page})
+        fr = report["fetch_results"][0]
+        self.assertEqual(fr["target_http_status"], 404)
+        self.assertEqual(fr["proxy_http_status"], 200)
+        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(sources, [])
+
+
 class ProcessOneFallbackTests(unittest.TestCase):
     """process_one(): использование fallback-результата без KeyError."""
 

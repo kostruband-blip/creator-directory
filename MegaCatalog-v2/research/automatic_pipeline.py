@@ -208,6 +208,31 @@ def process_one():
                 continue
             try:
                 page = fetch_page(url)
+                # Блок B: валидация содержимого страницы перед формированием
+                # источников. soft-404 и generic shell НЕ добавляются в
+                # raw_sources и snippets — цитаты из них не могут быть
+                # доказательствами. Решение о пригодности принимается по
+                # результату classify_page(), а не только по HTTP-статусу:
+                # proxy_http_status=200 (fallback) не доказывает, что
+                # исходная страница существует и пригодна. Статусы цели и
+                # прокси сохраняются раздельно.
+                from research.content_validator import classify_page
+                validation = classify_page(page)
+                if not validation["usable"]:
+                    # Непригодная страница отбрасывается ДО формирования
+                    # raw_sources и snippets. Диагностика сохраняется,
+                    # обработка остальных источников продолжается.
+                    fetch_results.append({
+                        "requested_url": url,
+                        "final_url": page.get("url") or url,
+                        "content_status": validation["content_status"],
+                        "status": validation["content_status"],
+                        "target_http_status": validation["target_http_status"],
+                        "proxy_http_status": validation["proxy_http_status"],
+                        "text_length": page.get("text_length", 0),
+                        "reason": validation["reason"],
+                    })
+                    continue
                 excerpt = page["text"][:1200].strip()
                 snippets = []
                 if len(excerpt) >= 10:

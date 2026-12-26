@@ -1,4 +1,4 @@
-﻿export const STYLE = `
+export const STYLE = `
 *{box-sizing:border-box}
 body{margin:0;padding:24px 16px 48px;font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.5}
 nav{max-width:1060px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px}
@@ -40,13 +40,23 @@ export const CATS = {
 
 export const PRICES = { free: "Бесплатно", freemium: "Freemium", paid: "Платный", unknown: "Неизвестно" };
 
+// Фильтр цены: точное сравнение категории. price_tier-категории
+// (free/freemium/paid/unknown) сравниваются напрямую с data-price —
+// без бинарной ветки free/paid, которая ошибочно включала unknown
+// в категорию paid. Eдиный источник логики: функция используется и
+// в браузере (через внешнюю вставку), и в тестах.
+export function priceFilter(card, pr) {
+  return pr === "all" || card.dataset.price === pr;
+}
+
 export const SCRIPT = `
 (function(){
   var q=document.getElementById('q'),cs=[].slice.call(document.querySelectorAll('.card')),cat='all',pr='all',cnt=document.getElementById('cnt');
+  var priceFilter=${priceFilter.toString()};
   function go(){
     var s=(q&&q.value||'').toLowerCase().trim(),n=0;
     cs.forEach(function(c){
-      var ok=(cat==='all'||c.dataset.cat===cat)&&(pr==='all'||(pr==='free'?c.dataset.price!=='paid':c.dataset.price==='paid'))&&(!s||c.textContent.toLowerCase().indexOf(s)!==-1);
+      var ok=(cat==='all'||c.dataset.cat===cat)&&priceFilter(c,pr)&&(!s||c.textContent.toLowerCase().indexOf(s)!==-1);
       c.style.display=ok?'flex':'none';if(ok)n++;
     });
     if(cnt)cnt.textContent='Показано: '+n+' из '+cs.length;
