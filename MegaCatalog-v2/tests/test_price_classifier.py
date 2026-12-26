@@ -337,6 +337,37 @@ class PinnedRegistryTests(unittest.TestCase):
         raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
         self.assertEqual(detect_price(raw, facts), "free")
 
+    def test_pinned_slug_free_with_mandatory_payment_unknown(self):
+        # Pinned slug НЕ обходит проверку противоречий: подтверждённая
+        # бесплатность + подтверждённая обязательная оплата → unknown,
+        # независимо от slug.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [
+            claim("f1", "The product is free."),
+            claim("f2", "The product requires payment."),
+        ]
+        self.assertEqual(detect_price(raw, facts), "unknown")
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_pinned_slug_free_with_paid_plans_freemium(self):
+        # Pinned slug + подтверждённый free claim + paid plans → freemium.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [
+            claim("f1", "The product is free."),
+            claim("f2", "Paid plans are available."),
+        ]
+        self.assertEqual(detect_price(raw, facts), "freemium")
+
+    def test_pinned_slug_unconfirmed_free_with_mandatory_not_free(self):
+        # Неподтверждённый free claim не влияет на результат: обязательная
+        # оплата → paid, pinned не перекрывает.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [
+            claim("f1", "The product is free.", evidence_class="experience"),
+            claim("f2", "The product requires payment."),
+        ]
+        self.assertEqual(detect_price(raw, facts), "paid")
+
     def test_pinned_slug_without_corroboration_not_free(self):
         # Pinned slug без подтверждённого free-claim — не free.
         # Обязательная оплата → paid (не free по pinned-slug).

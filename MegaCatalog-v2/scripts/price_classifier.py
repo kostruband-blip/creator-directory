@@ -551,6 +551,21 @@ def _pinned_slug(raw) -> str | None:
     return slug if slug in PINNED_FREE_SLUGS else None
 
 
+def _admissible_pricing_claims(facts: list) -> list:
+    """Подтверждённые pricing-claims с доказательной цепочкой.
+
+    Единый источник допустимых claims для classify_price/detect_price:
+    category "pricing" + _claim_is_admissible (fact + цитата +
+    semantic_verifier == entailed).
+    """
+    return [
+        f for f in (facts or [])
+        if isinstance(f, dict)
+        and str(f.get("category") or "") == "pricing"
+        and _claim_is_admissible(f)
+    ]
+
+
 def classify_price(facts: list) -> str:
     """Строгий классификатор цены по структурированным pricing-claims.
 
@@ -577,12 +592,7 @@ def classify_price(facts: list) -> str:
         return explicit
 
     # 2. Подтверждённые pricing-claims с доказательной цепочкой.
-    pricing = [
-        f for f in (facts or [])
-        if isinstance(f, dict)
-        and str(f.get("category") or "") == "pricing"
-        and _claim_is_admissible(f)
-    ]
+    pricing = _admissible_pricing_claims(facts)
     if not pricing:
         return "unknown"
 
@@ -634,34 +644,46 @@ def detect_price(raw, facts):
        (evidenceClass "fact") — только при согласовании с семантически
        подтверждённым содержанием claim, иначе unknown. price_tier из
        raw НЕ доверяется.
-    2. Закреплённый реестр (PINNED_FREE_SLUGS) — только при corroboration:
-       наличие подтверждённого unscoped free-claim → free. Без corroboration
-       — классификация по claims (не принудительно free).
-    3. Строгая классификация по подтверждённым pricing-claims
+    2. Противоречие по всем допустимым pricing-claims: подтверждённая
+       бесплатность всего продукта + подтверждённая обязательная оплата
+       → unknown — независимо от slug.
+    3. Закреплённый реестр (PINNED_FREE_SLUGS) — только при corroboration:
+       наличие подтверждённого unscoped free-claim и отсутствие
+       противоречий. Без corroboration — классификация по claims
+       (не принудительно free).
+    4. Строгая классификация по подтверждённым pricing-claims
        (classify_price).
 
     Запрещён дефолт paid.
     """
-    # 1. Доверенное price_tier (только на подтверждённом fact).
+    # 1. Согласованное price_tier (только на подтверждённом fact).
     explicit = _trusted_price_tier(facts)
     if explicit is not None:
         return explicit
 
-    # 2. Закреплённый реестр с corroboration-проверкой.
+    # Допустимые pricing-claims (общая агрегация для всех этапов).
+    pricing = _admissible_pricing_claims(facts)
+
+    # 2. Противоречие: подтверждённая бесплатность всего продукта +
+    #    подтверждённая обязательная оплата → unknown, независимо от
+    #    slug. Закреплённый реестр не обходит эту проверку.
+    free_any = any(_classify_claim(f)["free"] for f in pricing)
+    mandatory_any = any(
+        _classify_claim(f)["mandatory_payment"] for f in pricing)
+    if free_any and mandatory_any:
+        return "unknown"
+
+    # 3. Закреплённый реестр с corroboration-проверкой.
     pinned = _pinned_slug(raw)
     if pinned is not None:
         # Corroboration: должен быть подтверждённый unscoped free-claim.
-        pricing = [
-            f for f in (facts or [])
-            if isinstance(f, dict)
-            and str(f.get("category") or "") == "pricing"
-            and _claim_is_admissible(f)
-        ]
-        for fact in pricing:
-            s = _classify_claim(fact)
-            if s["free"]:
-                return "free"
+        # При наличии corroboration и отсутствии противоречий итог
+        # определяется полной классификацией по claims (free/freemium).
+        has_unscoped_free = any(
+            _classify_claim(f)["free"] for f in pricing)
+        if has_unscoped_free:
+            return classify_price(facts)
         # Pinned без corroboration — не принудительно free.
 
-    # 3. Строгая классификация по claims.
+    # 4. Строгая классификация по claims.
     return classify_price(facts)
