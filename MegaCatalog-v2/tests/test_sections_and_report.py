@@ -51,7 +51,8 @@ def _run(response, pages, extra_urls=None):
     with tempfile.TemporaryDirectory() as td:
         def _fetch(url):
             return pages.get(url, {"url": url, "text": PAGE,
-                                   "text_length": len(PAGE)})
+                                   "text_length": len(PAGE)} | {
+                "target_http_status": 200, "proxy_http_status": None})
         def _gen(*a, **k):
             return response
         with patch.object(gp, "CandidateQueue", lambda: FakeQueue()), \
@@ -202,10 +203,91 @@ class Soft404ShellTests(unittest.TestCase):
         self.assertEqual(res["proxy_http_status"], 200)
 
     def test_duplicate_not_independent_source(self):
-        """Блок B: дубль по тексту — не независимый источник."""
-        # В pipeline duplicate_text отслеживается через seen_text_hashes —
-        # проверяем, что fetch_summary учитывает duplicate_text.
-        pass
+        """Блок B: дубль по тексту — не независимый источник.
+
+        Два разных URL с одинаковым (нормализованным) содержимым: второй
+        страница отсеивается как duplicate_content, не строит claim и
+        учитывается в fetch_summary.duplicate_text.
+        """
+        response = {"text": json.dumps({"claims": [{
+            "category": "pricing", "statement": "Цена 39.95",
+            "source_url": "https://kiwico.example/",
+            "quote": "The price is $39.95 per month"}]}),
+            "model": "test-model"}
+        out = _run(response, {
+            "https://kiwico.example/": {
+                "url": "https://kiwico.example/", "text": PAGE,
+                "text_length": len(PAGE), "target_http_status": 200,
+                "proxy_http_status": None},
+            "https://kiwico.example/copy": {
+                "url": "https://kiwico.example/copy", "text": PAGE,
+                "text_length": len(PAGE), "target_http_status": 200,
+                "proxy_http_status": None},
+        }, extra_urls=["https://kiwico.example/copy"])
+        rep = out["report.json"]
+        fs = rep["fetch_summary"]
+        # Вторая страница — дубль по тексту.
+        self.assertEqual(fs["duplicate_text"], 1)
+        dup = [r for r in rep["fetch_results"]
+               if r["content_status"] == "duplicate_content"]
+        self.assertEqual(len(dup), 1)
+        self.assertEqual(dup[0]["status"], "duplicate_text")
+        self.assertEqual(dup[0]["url"], "https://kiwico.example/copy")
+        # fetched — только первая страница.
+        self.assertEqual(fs["fetched"], 1)
+
+    def test_duplicate_url_not_independent_source(self):
+        """Блок B: дубль URL (одна каноническая URL) — не независимый источник.
+
+        Два URL с одинаковой канонической URL (разный case host), но
+        разным содержимым — dedup по URL (не по тексту). Вторая страница
+        отсеивается как duplicate_url, не создаёт независимое evidence.
+        """
+        response = {"text": json.dumps({"claims": []}),
+                    "model": "test-model"}
+        other_text = PAGE + " Дополнительный контекст для второй страницы."
+        out = _run(response, {
+            "https://kiwico.example/": {
+                "url": "https://kiwico.example/", "text": PAGE,
+                "text_length": len(PAGE), "target_http_status": 200,
+                "proxy_http_status": None},
+            "https://KIWICO.example/": {
+                "url": "https://KIWICO.example/", "text": other_text,
+                "text_length": len(other_text), "target_http_status": 200,
+                "proxy_http_status": None},
+        }, extra_urls=["https://KIWICO.example/"])
+        rep = out["report.json"]
+        fs = rep["fetch_summary"]
+        self.assertEqual(fs["duplicate_url"], 1)
+        dup = [r for r in rep["fetch_results"]
+               if r["content_status"] == "duplicate_content"]
+        self.assertEqual(len(dup), 1)
+        self.assertEqual(dup[0]["status"], "duplicate_url")
+        # Не создаётся независимое evidence из дубля.
+        self.assertEqual(fs["fetched"], 1)
+
+    def test_duplicate_does_not_produce_claim(self):
+        """Дубль по тексту не даёт independent evidence в bundle."""
+        response = {"text": json.dumps({"claims": [{
+            "category": "pricing", "statement": "Цена 39.95",
+            "source_url": "https://kiwico.example/",
+            "quote": "The price is $39.95 per month"}]}),
+            "model": "test-model"}
+        out = _run(response, {
+            "https://kiwico.example/": {
+                "url": "https://kiwico.example/", "text": PAGE,
+                "text_length": len(PAGE), "target_http_status": 200,
+                "proxy_http_status": None},
+            "https://kiwico.example/copy": {
+                "url": "https://kiwico.example/copy", "text": PAGE,
+                "text_length": len(PAGE), "target_http_status": 200,
+                "proxy_http_status": None},
+        }, extra_urls=["https://kiwico.example/copy"])
+        bundle = out["evidence-store-bundle.json"]
+        # Все claim привязаны к первой (не дублю) странице.
+        for claim in bundle.get("claims", []):
+            for span in claim.get("evidence_spans", []):
+                self.assertEqual(span["source_url"], "https://kiwico.example/")
 
 
 if __name__ == "__main__":

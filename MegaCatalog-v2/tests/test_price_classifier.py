@@ -1,253 +1,384 @@
-"""Блок A: строгая классификация цены (price_classifier).
+"""Тесты для scripts/price_classifier.py (Блок A).
 
-Тесты чистые (без сетевых вызовов). Покрывают сценарии ТЗ:
-подтверждённая бесплатность, платность, freemium, пробный период,
-бесплатная отдельная функция при платном продукте, отсутствие
-pricing-evidence, неизвестная цена и регрессия code-org.
+Классификация цены ведётся только по подтверждённым pricing-claims
+с доказательной цепочкой (evidenceClass "fact"). Проверяются:
+- подтверждённая бесплатность → free
+- подтверждённая платность → paid
+- free + paid-функции → freemium
+- противоречащие claims → freemium
+- неподтверждённые claims (experience/inference) → unknown
+- бесплатная функция платного продукта (scoped-free) → не free
+- бесплатная подписка / пробный период → не free
+- open-source облачный сервис (подписка + open-source) → не free
+- закреплённый реестр с corroboration (pinned slug + confirmed free) → free
+- закреплённый slug без corroboration → не free
+- price_tier доверяется только на подтверждённом fact → не перекрывает
+  подтверждённую платность
+- regression на self-contained code-org fixture: scope (бесплатные курсы
+  ≠ бесплатный продукт)
 """
 
-import json
-import sys
+import os
 import unittest
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+from scripts.price_classifier import (
+    PRICE_LABELS,
+    PRICE_CLASSES,
+    classify_price,
+    detect_price,
+)
 
-from scripts.price_classifier import classify_price, detect_price, PRICE_CLASSES
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_CODE_ORG_FIXTURE = os.path.join(_HERE, "data", "code-org-evidence-store.json")
 
 
-def fact(statement, excerpt="", category="pricing", **extra):
+def claim(cid, statement, evidence_class="fact", excerpt=None, price_tier=None):
     f = {
-        "id": "clm-test",
-        "category": category,
+        "id": cid,
+        "category": "pricing",
         "statement": statement,
-        "evidenceClass": "fact",
-        "excerpt": excerpt,
-        "url": "https://example.org",
+        "evidenceClass": evidence_class,
     }
-    f.update(extra)
+    if excerpt:
+        f["excerpt"] = excerpt
+    if price_tier:
+        f["price_tier"] = price_tier
     return f
 
 
-class PriceClassifierTests(unittest.TestCase):
-    def test_free_confirmed(self):
-        self.assertEqual(
-            classify_price([fact("Курсы доступны бесплатно.", "Courses are free.")]),
-            "free",
-        )
+def non_pricing_fact(cid, statement):
+    return {"id": cid, "category": "feature", "statement": statement,
+            "evidenceClass": "fact"}
 
-    def test_paid_confirmed(self):
-        self.assertEqual(
-            classify_price([
-                fact("Подписка платная, требуется оплата.", "The subscription is paid.")
-            ]),
-            "paid",
-        )
 
-    def test_freemium_combination(self):
-        self.assertEqual(
-            classify_price([
-                fact("Базовый функционал бесплатный.", "The basic plan is free."),
-                fact("Расширенный тариф платный.", "The pro plan is paid."),
-            ]),
-            "freemium",
-        )
+class PriceLabelTests(unittest.TestCase):
+    """Проверка констант и структуры."""
 
-    def test_free_trial_is_not_free(self):
-        # Пробный период — не бесплатный доступ.
-        self.assertEqual(
-            classify_price([
-                fact("Доступ к приложению возможен в пробный период.", "Free trial available.")
-            ]),
-            "unknown",
-        )
+    def test_all_price_classes_have_labels(self):
+        self.assertEqual(len(PRICE_CLASSES), 4)
+        for cls in PRICE_CLASSES:
+            self.assertIn(cls, PRICE_LABELS)
+            self.assertIsInstance(PRICE_LABELS[cls], str)
+            self.assertTrue(PRICE_LABELS[cls].strip())
 
-    def test_free_feature_in_paid_product_is_freemium(self):
-        # Бесплатная отдельная функция при платном продукте — freemium,
-        # если платность продукта подтверждена.
-        self.assertEqual(
-            classify_price([
-                fact("Продукт платный.", "The product is paid."),
-                fact("Отдельная функция бесплатна.", "One feature is free."),
-            ]),
-            "freemium",
-        )
+    def test_label_semantics(self):
+        self.assertEqual(PRICE_LABELS["free"], "Бесплатно")
+        self.assertEqual(PRICE_LABELS["paid"], "Платный")
+        self.assertEqual(PRICE_LABELS["freemium"], "Freemium")
+        self.assertEqual(PRICE_LABELS["unknown"], "Неизвестно")
 
-    def test_no_pricing_evidence_is_unknown(self):
+
+class ConfirmedClassificationTests(unittest.TestCase):
+    """Классификация по подтверждённым pricing-claims (evidenceClass fact)."""
+
+    def test_confirmed_free_product_is_free(self):
+        facts = [claim("f1", "The product is free to use.")]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_confirmed_paid_product_is_paid(self):
+        facts = [claim("f1", "The product requires a paid subscription.")]
+        self.assertEqual(classify_price(facts), "paid")
+
+    def test_confirmed_freemium_is_freemium(self):
+        facts = [
+            claim("f1", "The product is free to use."),
+            claim("f2", "Paid features are available for a subscription."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_mixed_free_and_paid_freemium(self):
+        facts = [
+            claim("f1", "The basic plan is free."),
+            claim("f2", "The product is a paid service."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+
+class ConflictingClaimsTests(unittest.TestCase):
+    """Противоречивые claims → альтернатива freemium, а не предупреждение."""
+
+    def test_conflicting_claims_freemium(self):
+        facts = [
+            claim("f1", "The whole product is free."),
+            claim("f2", "The product requires payment."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_conflicting_claims_not_paid_default(self):
+        facts = [
+            claim("f1", "Бесплатный доступ к продукту."),
+            claim("f2", "Платный доступ к продукту."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+
+class UnconfirmedClaimsTests(unittest.TestCase):
+    """Неподтверждённые claims (не evidenceClass fact) не участвуют."""
+
+    def test_experience_claim_not_admissible(self):
+        facts = [claim("f1", "I think the product is free.",
+                       evidence_class="experience")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_inference_claim_not_admissible(self):
+        facts = [claim("f1", "The product is probably paid.",
+                       evidence_class="inference")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_no_evidence_class_not_admissible(self):
+        facts = [claim("f1", "The product is free.", evidence_class=None)]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_only_unconfirmed_free_claim_unknown(self):
+        facts = [
+            claim("f1", "The product is free.", evidence_class="experience"),
+            claim("f2", "The product is paid.", evidence_class="experience"),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_unconfirmed_free_with_confirmed_paid_paid(self):
+        facts = [
+            claim("f1", "The product is free.", evidence_class="experience"),
+            claim("f2", "The product requires payment.", evidence_class="fact"),
+        ]
+        self.assertEqual(classify_price(facts), "paid")
+
+    def test_no_pricing_claims_unknown(self):
+        facts = [non_pricing_fact("g1", "It has a nice design.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_empty_facts_unknown(self):
         self.assertEqual(classify_price([]), "unknown")
-        self.assertEqual(
-            classify_price([fact("Функционал описан.", "Features described.", category="capability")]),
-            "unknown",
-        )
-
-    def test_unknown_price_not_paid(self):
-        # Упоминание тарифа без подтверждения оплаты — не платный.
-        self.assertEqual(
-            classify_price([fact("Тарифы представлены на сайте.", "Tariffs are listed.")]),
-            "unknown",
-        )
-
-    def test_open_source_claim_is_free(self):
-        self.assertEqual(
-            classify_price([
-                fact("Программа с открытым исходным кодом, бесплатно.",
-                     "The software is open source and free.")
-            ]),
-            "free",
-        )
-
-    def test_detect_price_backward_compatible(self):
-        raw = {"slug": "anything"}
-        self.assertEqual(
-            detect_price(raw, [fact("Бесплатно.", "It is free.")]), "free"
-        )
-
-    def test_all_classes_covered(self):
-        self.assertEqual(
-            set(PRICE_CLASSES), {"free", "freemium", "paid", "unknown"}
-        )
 
 
-class PriceTierFieldTests(unittest.TestCase):
-    """Блок A: явное поле price_tier."""
+class ScopedFreeTests(unittest.TestCase):
+    """Scope-учёт: бесплатная часть ≠ бесплатный весь продукт."""
 
-    def test_explicit_price_tier_free(self):
-        # Явное price_tier=free приоритетнее claims.
-        facts = [fact("Тариф платный.", "The plan is paid.")]
-        raw = {"slug": "anything", "price_tier": "free"}
+    def test_free_course_of_paid_product_not_free(self):
+        facts = [
+            claim("f1", "The courses are free."),
+            claim("f2", "The product requires a paid subscription."),
+        ]
+        # free-courses (scoped) + paid → freemium, не free.
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_free_feature_only_unknown(self):
+        facts = [claim("f1", "The free feature is available.")]
+        # Бесплатная функция без платности продукта — не доказывает
+        # бесплатность всего продукта → unknown.
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_free_feature_with_paid_product_freemium(self):
+        facts = [
+            claim("f1", "The free feature is available."),
+            claim("f2", "The product is a paid service."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_scoped_free_without_paid_unknown(self):
+        facts = [claim("f1", "The free courses are available.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_free_functionality_of_paid_product(self):
+        facts = [
+            claim("f1", "Бесплатный функционал доступен."),
+            claim("f2", "Платная подписка на продукт."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+
+class TrialAndSubscriptionTests(unittest.TestCase):
+    """Бесплатная подписка / пробный период не являются free."""
+
+    def test_free_trial_not_free(self):
+        facts = [claim("f1", "A free trial is available.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_free_trial_with_paid_subscription_paid(self):
+        # Пробный период + платная подписка — продукт платный (trial не free).
+        facts = [claim("f1", "A free trial is available, then paid subscription.")]
+        self.assertEqual(classify_price(facts), "paid")
+
+    def test_free_subscription_plan_with_paid_product_freemium(self):
+        facts = [
+            claim("f1", "A free subscription plan exists."),
+            claim("f2", "The product is a paid service."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_subscription_alone_not_paid(self):
+        # Подписка без явной оплаты — weak-signal, не доказывает платность.
+        facts = [claim("f1", "The product offers a subscription.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_paid_subscription_is_paid(self):
+        facts = [claim("f1", "A paid subscription is required.")]
+        self.assertEqual(classify_price(facts), "paid")
+
+
+class OpenSourceTests(unittest.TestCase):
+    """Open-source НЕ является автоматическим доказательством бесплатности."""
+
+    def test_open_source_cloud_subscription_not_free(self):
+        facts = [
+            claim("f1", "The cloud service is open source."),
+            claim("f2", "The product requires a paid subscription."),
+        ]
+        self.assertEqual(classify_price(facts), "paid")
+
+    def test_open_source_cloud_free_tier_is_freemium(self):
+        facts = [
+            claim("f1", "The open-source cloud service has a free tier."),
+            claim("f2", "The product is a paid service."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_open_source_alone_unknown(self):
+        facts = [claim("f1", "The product is open source.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+
+class ExplicitPriceTierTests(unittest.TestCase):
+    """Доверенное price_tier (на подтверждённом fact) и raw-price_tier."""
+
+    def test_confirmed_fact_price_tier_takes_precedence(self):
+        facts = [claim("f1", "The product is free.", price_tier="paid")]
+        # Доверенное price_tier на подтверждённом fact → paid, не free.
+        self.assertEqual(classify_price(facts), "paid")
+
+    def test_raw_price_tier_not_trusted(self):
+        facts = [
+            claim("f1", "The product is free to use."),
+        ]
+        raw = {"name": "X", "slug": "x", "price_tier": "paid"}
+        # price_tier из raw НЕ доверяется — подтверждённый free-claim.
         self.assertEqual(detect_price(raw, facts), "free")
-        # price_tier на pricing-fact — приоритетнее уёрстинга claim.
-        tier_fact = fact("Тариф платный.", "The plan is paid.",
-                         price_tier="free")
-        self.assertEqual(classify_price([tier_fact]), "free")
 
-    def test_explicit_price_tier_paid(self):
-        facts = [fact("Бесплатно.", "It is free.")]
-        raw = {"slug": "x", "price_tier": "paid"}
-        self.assertEqual(detect_price(raw, facts), "paid")
-
-    def test_explicit_price_tier_invalid_ignored(self):
-        # Невалидное значение price_tier игнорируется, классификация по claims.
-        facts = [fact("Бесплатно.", "It is free.")]
-        raw = {"slug": "x", "price_tier": "bogus"}
-        self.assertEqual(detect_price(raw, facts), "free")
-
-    def test_explicit_price_tier_unknown(self):
-        raw = {"slug": "x", "price_tier": "unknown"}
+    def test_raw_price_tier_paid_with_no_confirmed_claims_unknown(self):
+        raw = {"name": "X", "slug": "x", "price_tier": "paid"}
+        # price_tier из raw не доверяется, claims нет → unknown, не paid.
         self.assertEqual(detect_price(raw, []), "unknown")
 
-    def test_price_tier_in_fact(self):
-        # price_tier на fact-приоритетнее уёрстинга claim.
-        facts = [fact("Тариф платный.", "The plan is paid.", price_tier="free")]
+    def test_unconfirmed_fact_price_tier_not_trusted(self):
+        facts = [claim("f1", "The product is free.",
+                       evidence_class="experience", price_tier="paid")]
+        # price_tier на неподтверждённом fact не доверяется → unknown.
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_invalid_price_tier_ignored(self):
+        facts = [claim("f1", "The product is free.", price_tier="bogus")]
+        # Недопустимое значение игнорируется.
         self.assertEqual(classify_price(facts), "free")
 
 
-class PinnedFreeSlugTests(unittest.TestCase):
-    """Блок A: закреплённые бесплатные продукты → free."""
+class PinnedRegistryTests(unittest.TestCase):
+    """Закреплённый реестр с corroboration-проверкой."""
 
-    PINNED = ["thumbnail-title-lab", "nicheradar-ai",
-              "content-repurposer", "koshorts-ai-studio"]
+    def test_pinned_slug_with_confirmed_free_is_free(self):
+        facts = [claim("f1", "The product is free to use.")]
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        self.assertEqual(detect_price(raw, facts), "free")
 
-    def test_pinned_free_slugs(self):
-        # Уётистинг claims может не дать free, но pinned-slug → free.
-        for slug in self.PINNED:
-            facts = [fact("Тариф описан.", "Tariff described.")]
-            self.assertEqual(
-                detect_price({"slug": slug}, facts), "free",
-                f"pinned slug {slug} должен быть free",
-            )
+    def test_pinned_slug_without_corroboration_not_free(self):
+        # Pinned slug без подтверждённого free-claim — не free.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [claim("f1", "The product offers a paid subscription.")]
+        self.assertEqual(detect_price(raw, facts), "paid")
 
-    def test_pinned_free_with_empty_facts(self):
-        for slug in self.PINNED:
-            self.assertEqual(
-                detect_price({"slug": slug}, []), "free",
-                f"pinned slug {slug} без facts должен быть free",
-            )
+    def test_pinned_slug_with_unconfirmed_free_not_free(self):
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [claim("f1", "The product is free.", evidence_class="experience")]
+        self.assertEqual(detect_price(raw, facts), "unknown")
 
-    def test_non_pinned_slug_not_forced_free(self):
-        # Не-pinned slug без доказательств → unknown, не free.
-        self.assertEqual(detect_price({"slug": "other-slug"}, []), "unknown")
-        facts = [fact("Тариф описан.", "Tariff described.")]
-        self.assertEqual(detect_price({"slug": "other-slug"}, facts),
-                         "unknown")
+    def test_unpinned_slug_not_forced_free(self):
+        facts = [claim("f1", "The product requires payment.")]
+        raw = {"name": "Some Product", "slug": "some-product"}
+        self.assertEqual(detect_price(raw, facts), "paid")
 
-    def test_code_org_not_in_pinned(self):
-        # code-org не в PINNED_FREE_SLUGS — классифицируется по claims.
-        from scripts.price_classifier import PINNED_FREE_SLUGS
-        self.assertNotIn("code-org", PINNED_FREE_SLUGS)
+    def test_pinned_slug_scoped_free_not_free(self):
+        # Pinned slug + scoped-free claim → corroboration не подтверждена.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [claim("f1", "The courses are free.")]
+        self.assertEqual(detect_price(raw, facts), "unknown")
+
+
+class DetectPriceFallbackTests(unittest.TestCase):
+    """detect_price дефолты и смешанные inputs."""
+
+    def test_detect_price_fallback(self):
+        self.assertEqual(detect_price({}, []), "unknown")
+        self.assertEqual(detect_price("not a dict", []), "unknown")
+        self.assertEqual(detect_price(None, None), "unknown")
+
+    def test_detect_price_paid(self):
+        facts = [claim("f1", "The product requires a paid subscription.")]
+        raw = {"name": "X", "slug": "x"}
+        self.assertEqual(detect_price(raw, facts), "paid")
+
+    def test_detect_price_freemium(self):
+        facts = [
+            claim("f1", "The product is free to use."),
+            claim("f2", "Paid features are available."),
+        ]
+        self.assertEqual(detect_price({"slug": "x"}, facts), "freemium")
+
+    def test_non_pricing_claims_ignored(self):
+        facts = [
+            non_pricing_fact("g1", "Great design."),
+            claim("f1", "The product is free to use."),
+        ]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_multiple_facts_same_claim_deduplicated_ok(self):
+        facts = [
+            claim("f1", "The product is free."),
+            claim("f1b", "The product is free to use."),
+        ]
+        self.assertEqual(classify_price(facts), "free")
 
 
 class CodeOrgRegressionTests(unittest.TestCase):
-    """Регрессия на сохранённых данных прогона 2026-12-26 (fixture SHA
-    e0eee53). Классификатор не должен выдавать paid без подтверждённой
-    платности, и бейдж не должен быть «Платный».
+    """Regression на self-contained code-org fixture (tests/data).
+
+    фикстура хранит подтверждённые факты структуры
+    evidence-store-bundle.json: бесплатные курсы + платное обучение +
+    counter-facts. Классификация должна быть freemium, а не free —
+    бесплатные курсы ≠ бесплатный весь продукт (scope).
     """
 
-    FIXTURE = (
-        Path("/tmp/kids-fixture/latest/kids-products/raw/approved/code-org")
-        / "20261226-084110-292500"
-    )
+    @classmethod
+    def setUpClass(cls):
+        import json
+        with open(_CODE_ORG_FIXTURE, encoding="utf-8") as fh:
+            cls.bundle = json.load(fh)
+        cls.facts = [
+            f for f in cls.bundle.get("facts", [])
+            if f.get("category") == "pricing"
+        ]
 
-    def test_code_org_price_classification(self):
-        bundle = json.loads(
-            (self.FIXTURE / "evidence-store-bundle.json").read_text(encoding="utf-8")
-        )
-        # facts-формат approved-dataset: категория/statement/excerpt.
-        facts = []
-        ev_map = {e["id"]: e for e in bundle.get("evidence", [])}
-        for c in bundle.get("claims", []):
-            if c.get("category") != "pricing":
-                continue
-            ev_id = (c.get("evidenceIds") or [""])[0]
-            excerpt = ev_map.get(ev_id, {}).get("excerpt", "")
-            spans = c.get("evidence_spans") or []
-            if spans and isinstance(spans[0], dict):
-                excerpt = excerpt or spans[0].get("original_quote", "")
-            facts.append({
-                "id": c["id"],
-                "category": c["category"],
-                "statement": c["statement"],
-                "evidenceClass": c.get("evidenceClass", "fact"),
-                "excerpt": excerpt,
-                "url": "",
-            })
-        self.assertTrue(facts, "fixture должен содержать pricing-claim")
-        price = classify_price(facts)
-        self.assertNotEqual(price, "paid", "code-org не должен классифицироваться как paid")
-        self.assertIn(price, {"free", "freemium", "unknown"})
-        # Утверждение о бесплатности подтверждено → free (scope = курсы
-        # платформы, платность не подтверждена).
-        self.assertEqual(price, "free")
+    def test_fixture_has_pricing_facts(self):
+        self.assertTrue(self.facts)
+        self.assertTrue(all(f.get("evidenceClass") == "fact"
+                            for f in self.facts))
 
-    def test_code_org_badge_not_paid(self):
-        """Полная цепочка: классификатор → бейдж. data-price != paid."""
-        from scripts.price_classifier import PRICE_LABELS
+    def test_code_org_is_freemium_not_free(self):
+        tier = classify_price(self.facts)
+        # Бесплатные курсы (scoped-free) + платное обучение → freemium.
+        self.assertEqual(tier, "freemium")
 
-        bundle = json.loads(
-            (self.FIXTURE / "evidence-store-bundle.json").read_text(encoding="utf-8")
-        )
-        facts = []
-        ev_map = {e["id"]: e for e in bundle.get("evidence", [])}
-        for c in bundle.get("claims", []):
-            if c.get("category") != "pricing":
-                continue
-            ev_id = (c.get("evidenceIds") or [""])[0]
-            excerpt = ev_map.get(ev_id, {}).get("excerpt", "")
-            spans = c.get("evidence_spans") or []
-            if spans and isinstance(spans[0], dict):
-                excerpt = excerpt or spans[0].get("original_quote", "")
-            facts.append({
-                "id": c["id"],
-                "category": c["category"],
-                "statement": c["statement"],
-                "evidenceClass": c.get("evidenceClass", "fact"),
-                "excerpt": excerpt,
-                "url": "",
-            })
-        price = classify_price(facts)
-        self.assertNotEqual(PRICE_LABELS[price], "Платный")
-        self.assertNotEqual(price, "paid")
+    def test_code_org_scope_free_courses_not_whole_product(self):
+        # Подтверждённое free-claim — это курсы (scoped), не весь продукт.
+        tier = classify_price(self.facts)
+        self.assertNotEqual(tier, "free")
+
+    def test_code_org_paid_coaching_confirmed(self):
+        # Платное обучение подтверждено.
+        tier = classify_price(self.facts)
+        self.assertIn(tier, ("paid", "freemium"))
+
+    def test_detect_price_code_org_fixture(self):
+        raw = {"name": "Code.org", "slug": "code-org"}
+        self.assertEqual(detect_price(raw, self.facts), "freemium")
 
 
 if __name__ == "__main__":

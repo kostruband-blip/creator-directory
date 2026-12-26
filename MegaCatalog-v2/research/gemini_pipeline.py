@@ -456,31 +456,63 @@ def _classify_source_type(source_url: str, candidate_url: str) -> str:
     return "official"
 
 def _fetch_with_fallback(url: str) -> dict:
+    """Получение страницы с fallback и разграничением HTTP-статусов.
+
+    Блок B (audit): fallback выполняется для ЛЮБОЙ ошибки HTTP-целевого URL
+    (403/404/429/500/...), а не только для 403. HTTP-статус целевого URL
+    (target_http_status) сохраняется из исходной ошибки независимо от
+    того, удачен ли fallback. Прокси-статус (proxy_http_status) разграничен
+    (200 от r.jina.ai при успешном fallback). При полном сбое (fallback
+    тоже упал) поднимается исключение с сохранённым target_http_status,
+    чтобы classify_fetch_failure не терял HTTP-код.
+    """
+    from research.content_validator import extract_http_status
     import time as _t
     t0 = _t.monotonic()
     print(f"[{_t.strftime('%H:%M:%S')}] FETCH start: {url}", flush=True)
+    target_status = None
+    first_err = None
     try:
         pg = fetch_page(url)
         print(f"[{_t.strftime('%H:%M:%S')}] FETCH ok ({round(_t.monotonic() - t0, 1)}s, {len(pg.get('text', ''))} chars): {url}", flush=True)
-        if len(str(pg.get("text", "")).strip()) < 1200:
-            raise ValueError(f"Page too short ({len(str(pg.get('text', '')).strip())} chars)")
-        return pg
-    except Exception as first_err:
-        print(f"[{_t.strftime('%H:%M:%S')}] FETCH err ({round(_t.monotonic() - t0, 1)}s): {url} -> {first_err}", flush=True)
-        if "403" not in str(first_err):
-            raise
-        t1 = _t.monotonic()
-        reader = "https://" + ".".join(("r", "jina", "ai")) + "/" + url
-        print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK start: {url}", flush=True)
+        text_len = len(str(pg.get("text", "")).strip())
+        if text_len >= 1200:
+            return pg
+        # Короткий прямой ответ — цель, возможно, вернула error-страницу.
+        # Сохраняем target-статус из уже полученного результата.
+        target_status = pg.get("target_http_status")
+        if isinstance(target_status, int):
+            first_err = ValueError(f"Page too short ({text_len} chars)")
+            first_err.code = target_status
+        else:
+            first_err = ValueError(f"Page too short ({text_len} chars)")
+    except Exception as first_err_orig:
+        first_err = first_err_orig
+        target_status = extract_http_status(first_err)
+        print(f"[{_t.strftime('%H:%M:%S')}] FETCH err ({round(_t.monotonic() - t0, 1)}s): {url} -> {first_err} (target_http={target_status})", flush=True)
+
+    # Fallback для любой ошибки (HTTP-ошибка целевого URL или короткий
+    # прямой ответ). Прокси — r.jina.ai.
+    t1 = _t.monotonic()
+    reader = "https://" + ".".join(("r", "jina", "ai")) + "/" + url
+    print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK start: {url}", flush=True)
+    try:
         rpg = dict(fetch_page(reader))
-        rpg["url"] = url
-        # Блок B: статус целевого URL (из исходной ошибки) и прокси
-        # (200 от r.jina.ai) разграничиваются.
-        _code = getattr(first_err, "code", None)
-        rpg["target_http_status"] = _code if isinstance(_code, int) else None
-        rpg["proxy_http_status"] = 200
-        print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK ok ({round(_t.monotonic() - t1, 1)}s, {len(rpg.get('text', ''))} chars): {url}", flush=True)
-        return rpg
+    except Exception as fallback_err:
+        # Полный сбой: поднимаем исключение с сохранённым HTTP-статусом
+        # целевого URL, чтобы код не терялся в classify_fetch_failure.
+        msg = f"{first_err}; fallback failed: {fallback_err}"
+        err = RuntimeError(msg)
+        err.code = target_status
+        err.target_http_status = target_status
+        raise err from fallback_err
+    rpg["url"] = url
+    # Блок B: статус целевого URL (из исходной ошибки/прямого ответа) и
+    # прокси (200 от r.jina.ai) разграничиваются.
+    rpg["target_http_status"] = target_status
+    rpg["proxy_http_status"] = 200
+    print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK ok ({round(_t.monotonic() - t1, 1)}s, {len(rpg.get('text', ''))} chars): {url}", flush=True)
+    return rpg
 
 def _active_profile() -> dict:
     prof_id = os.environ.get("MC_PROFILE", "saas").strip() or "saas"
@@ -1201,7 +1233,9 @@ def process_one():
                 })
             except Exception as exc:
                 from research.content_validator import classify_fetch_failure
-                _fail_info = classify_fetch_failure(str(exc))
+                # Передаём объект исключения, чтобы сохранить HTTP-код
+                # целевого URL (classify_fetch_failure извлекает .code).
+                _fail_info = classify_fetch_failure(exc)
                 fetch_results.append({
                     "url": url,
                     "requested_url": url,

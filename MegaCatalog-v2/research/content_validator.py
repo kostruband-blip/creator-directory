@@ -10,14 +10,16 @@
 целевого URL. Статусы:
 - valid_content   — страница с содержательным текстом;
 - soft_404        — формально HTTP 200, но содержимое — страница ошибки
-                    (заголовок 404, «page not found», редирект на 404);
+                    (заголовок 404/«page not found», короткий body,
+                     доминирующий error-шаблон);
 - generic_shell   — общая оболочка (навигация, cookie-banner, footer,
-                    SPA-заглушка) без содержательного текста;
+                    SPA-заглушшка) без содержательного текста;
 - http_error      — HTTP-ошибка целевого URL (4xx/5xx);
 - empty_content   — пустая страница;
 - duplicate_content — дубликат по тексту (отдельный результат,
                     не независимый источник);
-- fetch_failed    — сбой получения (исключение, timeout).
+- fetch_failed    — сбой получения (исключение, timeout), с сохранением
+                    HTTP-кода целевого URL, если он определён.
 """
 
 import re
@@ -36,15 +38,35 @@ FETCH_FAILED = "fetch_failed"
 # защита от пустых/коротких страниц и shell'ов.
 MIN_USABLE_TEXT = 100
 
-# Признаки soft-404 в тексте.
-_SOFT_404_PATTERNS = (
+# Максимальная длина body для признания soft-404 по содержимому.
+# Более длинный текст не испанивается как soft-404 по упоминанию
+# «404»/«not found» — содержательная документация может упоминать
+# HTTP 404 в контексте (инструкции, справка).
+SOFT_404_BODY_MAX_LEN = 800
+
+# Признаки soft-404 в ЗАГОЛОВКЕ (заголовок страницы ошибки).
+_SOFT_404_TITLE_PATTERNS = (
     re.compile(r"\b404\b", re.I),
     re.compile(r"\bpage not found\b", re.I),
     re.compile(r"страница не найдена", re.I),
     re.compile(r"не удалось найти страницу", re.I),
-    re.compile(r"ошибка 404", re.I),
-    re.compile(r"not found", re.I),
+    re.compile(r"ошибка\s+404", re.I),
+    re.compile(r"\bnot found\b", re.I),
     re.compile(r"\b404 error\b", re.I),
+    re.compile(r"\b404\s*—\s*not found\b", re.I),
+)
+
+# Признаки soft-404 в ТЕЛЕ. Применяются ТОЛЬКО на коротких страницах
+# (< SOFT_404_BODY_MAX_LEN) и только если error-шаблоны доминируют.
+_SOFT_404_BODY_PATTERNS = (
+    re.compile(r"\b404\b", re.I),
+    re.compile(r"\bpage not found\b", re.I),
+    re.compile(r"страница не найдена", re.I),
+    re.compile(r"не удалось найти страницу", re.I),
+    re.compile(r"ошибка\s+404", re.I),
+    re.compile(r"\bnot found\b", re.I),
+    re.compile(r"\b404 error\b", re.I),
+    re.compile(r"\b404\s*—\s*not found\b", re.I),
 )
 
 # Признаки generic shell: текст состоит из навигации/cookie/footer.
@@ -90,6 +112,38 @@ def _looks_like_shell(text: str) -> bool:
     return nav_hits / len(words) > 0.6
 
 
+def _looks_like_soft_404(text: str, title: str = "") -> bool:
+    """Проверка soft-404: заголовок или доминирующий error-шаблон.
+
+    Контекстуальная проверка:
+    - Заголовок-ошибка (404, «page not found») → soft-404 независимо
+      от длины body.
+    - Весь body содержит error-шаблон → soft-404, если тело КОРОТКО
+      (< SOFT_404_BODY_MAX_LEN) и error-совпадения доминируют (>=2 или
+      единственное совпадение на очень короткой странице).
+    - Содержательный текст (>= SOFT_404_BODY_MAX_LEN), упоминающий
+      «404»/«not found» в контексте (инструкции, справка), НЕ является
+      soft-404.
+    """
+    title_norm = _norm_text(title)
+    if title_norm:
+        if any(p.search(title_norm) for p in _SOFT_404_TITLE_PATTERNS):
+            return True
+    body_norm = _norm_text(text)
+    if not body_norm:
+        return False
+    if len(body_norm) >= SOFT_404_BODY_MAX_LEN:
+        # Содержательная страница — упоминание 404 в контексте не soft-404.
+        return False
+    words = body_norm.split()
+    matches = sum(len(p.findall(body_norm)) for p in _SOFT_404_BODY_PATTERNS)
+    if matches >= 2:
+        return True
+    if matches >= 1 and len(words) <= 40:
+        return True
+    return False
+
+
 def _is_substantive(text: str, html: str = "") -> bool:
     """Проверка, является ли содержимое страницы содержательным."""
     if not text:
@@ -103,19 +157,6 @@ def _is_substantive(text: str, html: str = "") -> bool:
     return True
 
 
-def _looks_like_soft_404(text: str, title: str = "") -> bool:
-    """Проверка soft-404: текст или заголовок содержат признаки ошибки."""
-    combined = f"{title} {text}"
-    if not _norm_text(combined):
-        return False
-    # «not found» как часть длинного содержательного текста не считаем —
-    # проверяем наличие явных шаблонов ошибки.
-    for pat in _SOFT_404_PATTERNS:
-        if pat.search(combined):
-            return True
-    return False
-
-
 def extract_title(html: str) -> str:
     """Извлечение <title> из HTML (если есть)."""
     if not html:
@@ -124,6 +165,20 @@ def extract_title(html: str) -> str:
     if m:
         return re.sub(r"\s+", " ", m.group(1)).strip()
     return ""
+
+
+def extract_http_status(error) -> int | None:
+    """Извлечение HTTP-кода из исключения/строки, если он определён."""
+    code = getattr(error, "code", None)
+    if isinstance(code, int):
+        return code
+    code = getattr(error, "target_http_status", None)
+    if isinstance(code, int):
+        return code
+    m = re.search(r"\b(4\d{2}|5\d{2})\b", str(error or ""))
+    if m:
+        return int(m.group(1))
+    return None
 
 
 def classify_page(page: dict) -> dict:
@@ -169,7 +224,7 @@ def classify_page(page: dict) -> dict:
             "reason": "empty_page_text",
         }
 
-    # 3. Soft-404: заголовок/текст содержат признаки ошибки.
+    # 3. Soft-404: заголовок/доминирующий error-шаблон (контекстный).
     html = page.get("html") or ""
     title = extract_title(html)
     if _looks_like_soft_404(text, title):
@@ -212,11 +267,18 @@ def classify_page(page: dict) -> dict:
     }
 
 
-def classify_fetch_failure(error: str) -> dict:
-    """Классификация сбоя получения страницы."""
+def classify_fetch_failure(error) -> dict:
+    """Классификация сбоя получения страницы с сохранением HTTP-кода.
+
+    Принимает исключение или строку. Извлекает HTTP-статус целевого URL
+    из .code / .target_http_status / сообщения (regex). target_http_status
+    и proxy_http_status остаются разграниченными (proxy — None, если
+    прокси не отвечал). Исходная ошибка сохраняется в reason.
+    """
+    target_status = extract_http_status(error)
     return {
         "content_status": FETCH_FAILED,
-        "target_http_status": None,
+        "target_http_status": target_status,
         "proxy_http_status": None,
         "usable": False,
         "reason": str(error)[:500],
