@@ -150,7 +150,15 @@ def fetch_page(url: str, *args, **kwargs):
     return {
         "url": url,
         "final_url": url,
+        # Контракт результата fetch_page (Block B): direct и fallback
+        # возвращают одинаковую структуру. http_status — HTTP-статус
+        # соединения, через которое получен контент (fallback — 200 от
+        # прокси). target_http_status — HTTP-статус исходного сайта,
+        # proxy_http_status — HTTP-статус fallback-сервиса. Статусы
+        # разграничены: успешный ответ прокси не маскирует ошибку
+        # целевого URL.
         "status": 200,
+        "http_status": 200,
         "content_type": "text/plain; charset=utf-8",
         "text": text,
         "raw_text": raw_text,
@@ -219,7 +227,14 @@ def process_one():
                 fetch_results.append({
                     "requested_url": url,
                     "final_url": page["url"],
-                    "http_status": page["http_status"],
+                    # Контракт результата fetch_page: единая структура для
+                    # direct/fallback. http_status — статус соединения,
+                    # через которое получен контент; target/proxy — статусы
+                    # исходного сайта и fallback-сервиса (разграничены).
+                    "via": page.get("via", "direct"),
+                    "http_status": page.get("http_status"),
+                    "target_http_status": page.get("target_http_status"),
+                    "proxy_http_status": page.get("proxy_http_status"),
                     "content_type": page["content_type"],
                     "text_length": page["text_length"],
                     "excerpt_captured": bool(snippets),

@@ -26,6 +26,7 @@ from scripts.price_classifier import (
     PRICE_CLASSES,
     classify_price,
     detect_price,
+    semantic_verifier,
 )
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +40,10 @@ def claim(cid, statement, evidence_class="fact", excerpt=None, price_tier=None):
         "statement": statement,
         "evidenceClass": evidence_class,
     }
+    # Цитата по умолчанию mirrors утверждение: semantic_verifier
+    # подтверждает смысл (entailed) — claim допустим.
+    if excerpt is None:
+        excerpt = statement
     if excerpt:
         f["excerpt"] = excerpt
     if price_tier:
@@ -335,6 +340,105 @@ class DetectPriceFallbackTests(unittest.TestCase):
             claim("f1b", "The product is free to use."),
         ]
         self.assertEqual(classify_price(facts), "free")
+
+
+class SemanticVerifierTests(unittest.TestCase):
+    """Проверка смысловой связи утверждения с цитатой.
+
+    Точное совпадение цитаты подтверждает наличие цитаты, но НЕ
+    семантическую истинность утверждения. semantic_verifier
+    разделяет: entailed / contradicted / insufficient.
+    """
+
+    def test_trial_quote_does_not_entail_full_free(self):
+        # Цитата «7-day free trial» — утверждение «полностью бесплатный»
+        # не следует (trial ≠ free product).
+        status = semantic_verifier(
+            "Сервис полностью бесплатный.",
+            "Free trial available for 7 days.")
+        self.assertEqual(status, "insufficient")
+
+    def test_scoped_quote_does_not_entail_whole_product_free(self):
+        # Цитата «free courses» — утверждение «весь сервис бесплатный»
+        # не следует (scope mismatch / overgeneralization).
+        status = semantic_verifier(
+            "Весь сервис бесплатный.",
+            "Free courses are available.")
+        self.assertEqual(status, "insufficient")
+
+    def test_free_plan_quote_entails_free_plan_statement(self):
+        status = semantic_verifier(
+            "Есть бесплатный тариф.",
+            "Free plan available.")
+        self.assertEqual(status, "entailed")
+
+    def test_paid_plans_quote_entails_paid_plans_statement(self):
+        status = semantic_verifier(
+            "Есть платные тарифы.",
+            "Paid plans available.")
+        self.assertEqual(status, "entailed")
+
+    def test_no_free_plan_contradicts_free_statement(self):
+        # Цитата «No free plan» — утверждение «есть бесплатный тариф»
+        # противоречит.
+        status = semantic_verifier(
+            "Есть бесплатный тариф.",
+            "No free plan available.")
+        self.assertEqual(status, "contradicted")
+
+    def test_quote_without_price_info_insufficient(self):
+        status = semantic_verifier(
+            "Сервис бесплатный.",
+            "The company was founded in 2020.")
+        self.assertEqual(status, "insufficient")
+
+    def test_empty_quote_insufficient(self):
+        self.assertEqual(
+            semantic_verifier("Сервис бесплатный.", ""), "insufficient")
+
+    def test_paid_statement_contradicts_free_quote(self):
+        status = semantic_verifier(
+            "Сервис платный.",
+            "The product is free to use.")
+        self.assertEqual(status, "contradicted")
+
+    def test_admissible_requires_quote_and_entailed(self):
+        # evidenceClass=fact, но цитата отсутствует → не допускается.
+        facts = [{"id": "f1", "category": "pricing",
+                  "statement": "The product is free.",
+                  "evidenceClass": "fact"}]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_admissible_requires_entailed_semantics(self):
+        # evidenceClass=fact, цитата есть, но смысл не подтверждён
+        # (trial-цитата, утверждение full-free) → не допускается.
+        facts = [{"id": "f1", "category": "pricing",
+                  "statement": "The product is completely free.",
+                  "excerpt": "A free trial is available for 7 days.",
+                  "evidenceClass": "fact"}]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_fact_without_semantic_status_not_auto_accepted(self):
+        # Claim с evidenceClass=fact, но без семантического подтверждения
+        # (цитата не соответствует утверждению) — не auto-accept.
+        facts = [{"id": "f1", "category": "pricing",
+                  "statement": "The whole product is free.",
+                  "excerpt": "Paid plans start at $10.",
+                  "evidenceClass": "fact"}]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_entailed_free_claim_classified_free(self):
+        facts = [claim("f1", "The product is free to use.")]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_contradicted_claim_not_used(self):
+        # Противоречивая цитата (paid) при утверждении free — claim
+        # не допускается, не влияет на классификацию.
+        facts = [
+            claim("f1", "The product is completely free.",
+                  excerpt="The product requires a paid subscription."),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
 
 
 class CodeOrgRegressionTests(unittest.TestCase):

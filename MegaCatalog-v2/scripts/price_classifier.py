@@ -1,9 +1,20 @@
 """Блок A: строгая классификация цены из подтверждённых pricing-claims.
 
 Классификация ведётся только по признакам подтверждённых pricing-claims
-с валидной доказательной цепочкой (evidenceClass == "fact", статус
-supported). Запрещён дефолт paid: отсутствие доказательства платности
-не является доказательством платности.
+с валидной доказательной цепочкой. Запрещён дефолт paid: отсутствие
+доказательства платности не является доказательством платности.
+
+Разделены два независимых признака доказательства (контракт ценового
+утверждения):
+- quoteVerified — цитата присутствует в источнике (проверяется pipeline:
+  gate сопоставления цитаты exact/normalized_exact/multi_span).
+- semanticStatus — смысл утверждения следует из цитаты (проверяется
+  детерминированным консервативным semantic_verifier). Точное совпадение
+  цитаты само по себе НЕ доказывает семантическую истинность утверждения.
+
+Классификация цены требует: evidenceClass == "fact" + quoteVerified +
+semanticStatus == "entailed". Без семантического подтверждения claim
+не допускается (unknown, не paid и не free по умолчанию).
 
 Доверенное происхождение price_tier:
 - Явное поле price_tier доверяется ТОЛЬКО на pricing-fact с
@@ -153,6 +164,37 @@ _PAID_WEAK_PATTERNS = (
     re.compile(r"\bруб", re.I),
 )
 
+# Негация бесплатности в цитате («No free plan», «not free», «нет
+# бесплатного»). Наличие free-сигнала в такой цитате не означает
+# бесплатность — это отрицание, которое может противоречить утверждению.
+_NEGATED_FREE_PATTERNS = (
+    re.compile(r"\bno\s+longer\s+free\b", re.I),
+    re.compile(r"\bno\s+free\b", re.I),
+    re.compile(r"\bnot\s+free\b", re.I),
+    re.compile(r"\bwithout\s+(?:any\s+)?free", re.I),
+    re.compile(r"нет\s+бесплатн", re.I),
+    re.compile(r"без\s+бесплатн", re.I),
+    re.compile(r"не\s+бесплатн", re.I),
+)
+
+
+# --- Семантик-верификатор (доказательство смысла, не только цитаты) ---
+# Разделены два независимых признака:
+# - quoteVerified: цитата присутствует в источнике (проверяется pipeline —
+#   gate сопоставления цитаты: exact/normalized_exact/multi_span).
+# - semanticStatus: смысл утверждения следует из цитаты — проверяется
+#   детерминированным, консервативным semantic_verifier (без платных API,
+#   без самоотчёта Gemini). exact-совпадение цитаты само по себе НЕ
+#   доказывает семантическую истинность утверждения.
+SEMANTIC_ENTAILED = "entailed"
+SEMANTIC_CONTRADICTED = "contradicted"
+SEMANTIC_INSUFFICIENT = "insufficient"
+
+
+def _signals_of(text: str) -> dict:
+    """Сигналы цены из произвольного текста (цитата или утверждение)."""
+    return _classify_claim({"statement": text})
+
 
 def _has_any(patterns, text: str) -> bool:
     return any(p.search(text) for p in patterns)
@@ -167,24 +209,128 @@ def _claim_text(fact: dict) -> str:
     return " ".join(p for p in parts if p).strip()
 
 
+def semantic_verifier(statement: str, quote: str) -> str:
+    """Проверка смысловой связи утверждения с цитатой.
+
+    Детерминированный, консервативный верификатор (без платных API,
+    без самоотчёта Gemini). Точноe совпадение цитаты с текстом страницы
+    само по себе НЕ доказывает семантическую истинность утверждения —
+    это разные проверки. верификатор определяет, следует ли смысл
+    утверждения из цитаты.
+
+    Возвращает:
+    - entailed     — утверждение следует из цитаты (соответствие и
+      согласованность scope);
+    - contradicted — цитата противоречит утверждению;
+    - insufficient — цитата не позволяет сделать вывод (нет ценовой
+      информации, размытие, высказывание выходит за рамки цитаты).
+
+    Консервативный принцип: когда есть сомнение — insufficient, не
+    entailed. Никогда не возвращает paid/free по умолчанию.
+    """
+    statement_norm = re.sub(r"\s+", " ", (statement or "")).strip()
+    quote_norm = re.sub(r"\s+", " ", (quote or "")).strip()
+    if not quote_norm:
+        return SEMANTIC_INSUFFICIENT
+
+    q = _signals_of(quote_norm)
+    s = _signals_of(statement_norm)
+
+    negated_free = _has_any(_NEGATED_FREE_PATTERNS, quote_norm)
+    q_free = q["free"]
+    q_free_scoped = q["free_scoped"]
+    q_paid_strong = q["paid_strong"]
+    q_paid_weak = q["paid_weak"]
+    q_trial = q["trial"]
+    q_has_info = bool(
+        q_free or q_free_scoped or q_paid_strong or q_paid_weak or q_trial
+    )
+    if not q_has_info:
+        # Цитата без ценовой информации — не доказательство.
+        return SEMANTIC_INSUFFICIENT
+
+    s_free = s["free"]
+    s_free_scoped = s["free_scoped"]
+    s_paid = s["paid_strong"]
+    s_asserts_free = s_free or s_free_scoped
+
+    # Негация бесплатности в цитате.
+    if negated_free:
+        if s_asserts_free:
+            return SEMANTIC_CONTRADICTED
+        if s_paid and q_paid_strong:
+            return SEMANTIC_ENTAILED
+        return SEMANTIC_INSUFFICIENT
+
+    # Противоречие: утверждение free, цитата платна (strong).
+    if s_asserts_free and q_paid_strong:
+        return SEMANTIC_CONTRADICTED
+    # Утверждение paid, цитата free-unscoped → противоречие.
+    if s_paid and q_free:
+        return SEMANTIC_CONTRADICTED
+
+    # Высказывание выходит за рамки цитаты.
+    # Утверждение free-unscoped, цитата только trial → не следует.
+    if s_free and q_trial and not q_free and not q_free_scoped:
+        return SEMANTIC_INSUFFICIENT
+    # Overgeneralization: утверждение free-unscoped, цитата free-scoped.
+    if s_free and q_free_scoped and not q_free:
+        return SEMANTIC_INSUFFICIENT
+    # Утверждение paid, цитата только weak-сигнал → недостаточно.
+    if s_paid and q_paid_weak and not q_paid_strong:
+        return SEMANTIC_INSUFFICIENT
+
+    # Прямое подтверждение с согласованным scope.
+    if s_free and q_free:
+        return SEMANTIC_ENTAILED
+    if s_free_scoped and q_free_scoped:
+        return SEMANTIC_ENTAILED
+    if s_free_scoped and q_free:
+        return SEMANTIC_ENTAILED
+    if s_paid and q_paid_strong:
+        return SEMANTIC_ENTAILED
+
+    # Консервативный дефолт.
+    return SEMANTIC_INSUFFICIENT
+
+
+def _claim_quote_text(fact: dict) -> str:
+    """Текст цитаты claim (excerpt или quote)."""
+    for key in ("excerpt", "quote"):
+        val = str(fact.get(key) or "").strip()
+        if val:
+            return val
+    return ""
+
+
 def _claim_is_admissible(fact: dict) -> bool:
     """Пригодность claim для классификации: доказательная цепочка.
 
-    Требуется evidenceClass == "fact" (подтверждённый факт). Claim с
-    evidenceClass "experience"/"inference" или без evidenceClass — не
-    доказательство, не участвует в классификации цены.
+    Требуется все три условия (контракт ценового утверждения):
+    1. evidenceClass == "fact" — claim прошёл gate проверки цитаты
+       (exact/normalized_exact/multi_span; fuzzy не принимается).
+    2. quoteVerified — цитата присутствует (непусто).
+    3. semanticStatus == "entailed" — смысл утверждения следует из
+       цитаты, по проверке semantic_verifier().
 
-    Контракт evidenceClass == "fact" (из gemini_pipeline._evidence_class_for):
-    - "fact" присваивается claims всех категорий, кроме caveat
-      (caveat → "experience", субъективный, не доказательство).
-    - "fact"-claim попадает в evidence-store ТОЛЬКО после прохождения
-      gate проверки цитаты (exact / normalized_exact / multi_span);
-      fuzzy-only отклоняется (BLOCKER-01: fuzzy != evidence).
-    Следовательно, "fact" гарантирует, что цитата присутствует в
-    странице (entailed) и claim прошёл проверку — это достаточное
-    условие для классификации цены по доказательствам.
+    Точное совпадение цитаты (exact/normalized_exact/multi_span)
+    подтверждает только наличие цитаты на странице, НЕ семантическую
+    истинность утверждения. Поэтому evidenceClass == "fact" сам по себе
+    недостаточен: без семантического подтверждения claim не участвует
+    в классификации цены (не допускается). Claims с
+    evidenceClass "experience"/"inference" или без evidenceClass — не
+    доказательство.
     """
-    return str(fact.get("evidenceClass") or "").strip() == _EVIDENCE_FACT
+    if str(fact.get("evidenceClass") or "").strip() != _EVIDENCE_FACT:
+        return False
+    quote = _claim_quote_text(fact)
+    if not quote:
+        # quoteVerified = False — цитата отсутствует.
+        return False
+    semantic_status = semantic_verifier(
+        str(fact.get("statement") or ""), quote
+    )
+    return semantic_status == SEMANTIC_ENTAILED
 
 
 def _classify_claim(fact: dict) -> dict:
