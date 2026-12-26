@@ -25,10 +25,12 @@ semanticStatus == "entailed". Без семантического подтвер
   (сочетание с бесплатным доступом → freemium).
 
 Доверенное происхождение price_tier:
-- Явное поле price_tier доверяется ТОЛЬКО на pricing-fact с
-  evidenceClass == "fact" (подтверждённая доказательная цепочка).
-  price_tier из raw (непроверенный ввод) НЕ доверяется — он может
-  перекрыть подтверждённую платность.
+- Явное поле price_tier НЕ является самостоятельным доказательством.
+  Оно доверяется ТОЛЬКО на pricing-fact с доказательной цепочкой
+  (evidenceClass == "fact" + quoteVerified + semanticStatus == "entailed")
+  И при согласовании с семантически подтверждённым содержанием claim.
+  При противоречии price_tier vs доказательства — unknown.
+  price_tier из raw (непроверенный ввод) НЕ доверяется.
 
 Scope (область действия):
 - Бесплатность отдельного курса, функции, тарифа или зоны НЕ
@@ -490,11 +492,17 @@ def _classify_claim(fact: dict) -> dict:
 
 
 def _trusted_price_tier(facts: list) -> str | None:
-    """Доверенное явное price_tier из pricing-fact с evidenceClass "fact".
+    """Согласованное явное price_tier из подтверждённого pricing-fact.
 
-    price_tier доверяется ТОЛЬКО на подтверждённом pricing-fact
-    (доказательная цепочка). price_tier из raw НЕ доверяется.
+    price_tier НЕ является самостоятельным доказательством. Он принимается
+    ТОЛЬКО тогда, когда согласуется с семантически подтверждённым
+    содержанием claim (доказательная цепочка: evidenceClass "fact" +
+    непустая цитата + semantic_verifier == entailed). При любом
+    противоречии price_tier vs доказательства — возвращается unknown,
+    спорное значение не выдаётся. Multiple противоречащих подтверждённых
+    tier → unknown. price_tier из raw НЕ доверяется.
     """
+    trusted = []
     for f in (facts or []):
         if not isinstance(f, dict):
             continue
@@ -503,9 +511,36 @@ def _trusted_price_tier(facts: list) -> str | None:
         if not _claim_is_admissible(f):
             continue
         tier = f.get("price_tier")
-        if isinstance(tier, str) and tier in PRICE_TIER_VALUES:
-            return tier
-    return None
+        if not isinstance(tier, str) or tier not in PRICE_TIER_VALUES:
+            continue
+
+        # Фактическая категория по семантическим сигналам claim.
+        s = _classify_claim(f)
+        if s["free"] and s["mandatory_payment"]:
+            # Противоречие внутри claim: бесплатный продукт + обязательная
+            # оплата — спорное значение не может быть принято.
+            return "unknown"
+        if s["mandatory_payment"]:
+            evidence_tier = "paid"
+        elif s["free"] and (s["paid_plans"] or s["paid_features"]):
+            evidence_tier = "freemium"
+        elif s["free"]:
+            evidence_tier = "free"
+        else:
+            # Только платные тарифы/функции, scoped-free или
+            # недостаточные сведения — недостаточно для price_tier.
+            evidence_tier = "unknown"
+
+        if tier != evidence_tier:
+            # Несогласованность price_tier и доказательств.
+            return "unknown"
+        trusted.append(tier)
+
+    # Несколько подтверждённых, но противоречащих price_tier.
+    if len(set(trusted)) > 1:
+        return "unknown"
+
+    return trusted[0] if trusted else None
 
 
 def _pinned_slug(raw) -> str | None:
@@ -522,7 +557,9 @@ def classify_price(facts: list) -> str:
     facts: список фактов из approved-dataset
     ({id, category, statement, evidenceClass, excerpt, url}).
     Учитываются только подтверждённые pricing-claims
-    (evidenceClass "fact"). Запрещён дефолт paid.
+    (evidenceClass "fact"). price_tier не является самостоятельным
+    доказательством — принимается только при согласовании с
+    семантически подтверждённым содержанием claim. Запрещён дефолт paid.
 
     Итоговые правила (разделение mandatory_payment и paid_plans):
     - free      — подтверждён бесплатный продукт/доступ, без доказанной
@@ -593,8 +630,10 @@ def detect_price(raw, facts):
     """Классификация цены для build-full-cards.py.
 
     Приоритет:
-    1. Доверенное price_tier на подтверждённом pricing-fact (evidenceClass
-       "fact"). price_tier из raw НЕ доверяется.
+    1. Согласованное price_tier на подтверждённом pricing-fact
+       (evidenceClass "fact") — только при согласовании с семантически
+       подтверждённым содержанием claim, иначе unknown. price_tier из
+       raw НЕ доверяется.
     2. Закреплённый реестр (PINNED_FREE_SLUGS) — только при corroboration:
        наличие подтверждённого unscoped free-claim → free. Без corroboration
        — классификация по claims (не принудительно free).

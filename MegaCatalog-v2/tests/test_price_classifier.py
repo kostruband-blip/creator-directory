@@ -260,12 +260,49 @@ class OpenSourceTests(unittest.TestCase):
 
 
 class ExplicitPriceTierTests(unittest.TestCase):
-    """Доверенное price_tier (на подтверждённом fact) и raw-price_tier."""
+    """price_tier: не самостоятельное доказательство, согласование с
+    семантически подтверждённым содержанием claim."""
 
-    def test_confirmed_fact_price_tier_takes_precedence(self):
+    def test_free_claim_with_paid_tier_unknown(self):
+        # Противоречие: цитата подтверждает бесплатность, price_tier=paid.
         facts = [claim("f1", "The product is free.", price_tier="paid")]
-        # Доверенное price_tier на подтверждённом fact → paid, не free.
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_paid_claim_with_free_tier_unknown(self):
+        # Противоречие: цитата подтверждает обязательную оплату,
+        # price_tier=free.
+        facts = [claim("f1", "The product requires payment.",
+                       price_tier="free")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_paid_plans_with_paid_tier_unknown(self):
+        # Наличие платных тарифов НЕ доказывает обязательную оплату:
+        # price_tier=paid не может превратить paid_plans в paid.
+        facts = [claim("f1", "Paid plans are available.",
+                       price_tier="paid")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_consistent_free_tier_free(self):
+        facts = [claim("f1", "The product is free.", price_tier="free")]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_consistent_paid_tier_paid(self):
+        facts = [claim("f1", "The product requires payment.",
+                       price_tier="paid")]
         self.assertEqual(classify_price(facts), "paid")
+
+    def test_consistent_freemium_tier_freemium(self):
+        facts = [
+            claim("f1", "The basic plan is free; paid plans are available.",
+                  price_tier="freemium"),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_paid_tier_with_insufficient_evidence_unknown(self):
+        # Недостаточно подтверждённых сведений, price_tier=paid → unknown.
+        facts = [claim("f1", "The product offers a subscription.",
+                       price_tier="paid")]
+        self.assertEqual(classify_price(facts), "unknown")
 
     def test_raw_price_tier_not_trusted(self):
         facts = [
@@ -541,6 +578,101 @@ class PaidPlansClassificationTests(unittest.TestCase):
             "Для использования нужна оплата.",
             "Paid plans available.")
         self.assertEqual(mandatory_status, "insufficient")
+
+
+class PriceTierInteractionTests(unittest.TestCase):
+    """Взаимодействие нескольких claims и цепочка классификации.
+
+    Цепочка: pricing claim → quote validation → semantic_verifier →
+    _claim_is_admissible → _trusted_price_tier → classify_price →
+    detect_price. price_tier нигде не обходит доказательную логику.
+    """
+
+    def test_single_consistent_claim(self):
+        facts = [claim("f1", "The product is free.", price_tier="free")]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_multiple_consistent_claims(self):
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "The product is free to use.", price_tier="free"),
+        ]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_two_conflicting_price_tiers_unknown(self):
+        # Два подтверждённых claim с противоречащими price_tier.
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "The product is free.", price_tier="paid"),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_free_claim_and_mandatory_payment_claim_unknown(self):
+        # Подтверждённый free claim + подтверждённый mandatory-payment
+        # claim — противоречие → unknown.
+        facts = [
+            claim("f1", "The product is free."),
+            claim("f2", "The product requires payment."),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_paid_plans_without_mandatory_payment_unknown(self):
+        # Paid plans без mandatory-payment — не доказательство платности.
+        facts = [
+            claim("f1", "Paid plans are available."),
+            claim("f2", "Paid tiers are offered."),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_scoped_free_without_whole_product_free_unknown(self):
+        # Scoped-free без доказательства бесплатности всего продукта.
+        facts = [claim("f1", "A free course is available.")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_inference_evidence_tier_not_trusted(self):
+        # Недопустимый claim с evidenceClass="inference".
+        facts = [claim("f1", "The product is free.",
+                       evidence_class="inference", price_tier="free")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_missing_quote_tier_not_trusted(self):
+        # Claim с отсутствующей цитатой — недопустим, tier не доверяется.
+        facts = [{
+            "id": "f1", "category": "pricing",
+            "statement": "The product is free.",
+            "evidenceClass": "fact", "price_tier": "free",
+        }]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_insufficient_semantic_status_tier_not_trusted(self):
+        # Claim с семантическим статусом insufficient — недопустим.
+        facts = [claim(
+            "f1", "The product is completely free.",
+            excerpt="A free trial is available for 7 days.",
+            price_tier="free")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_raw_price_tier_no_priority_over_claims(self):
+        # raw.price_tier не получает приоритет — подтверждённый claim.
+        facts = [claim("f1", "The product is free.")]
+        raw = {"name": "X", "slug": "x", "price_tier": "paid"}
+        self.assertEqual(detect_price(raw, facts), "free")
+
+    def test_freemium_not_upgraded_to_paid(self):
+        # Freemium не превращается в paid.
+        facts = [
+            claim("f1", "Free plan available."),
+            claim("f2", "Paid plans are available."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_mandatory_payment_not_lost(self):
+        # Обязательная оплата не теряется при наличии бесплатных mentions.
+        facts = [
+            claim("f1", "A free trial is available."),
+            claim("f2", "A paid subscription is required."),
+        ]
+        self.assertEqual(classify_price(facts), "paid")
 
 
 class CodeOrgRegressionTests(unittest.TestCase):
