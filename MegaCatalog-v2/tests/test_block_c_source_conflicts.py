@@ -508,6 +508,68 @@ def test_limit_same_unit_period_different_values_conflict():
     assert conflicts[0]["conflict_type"] == "limit_value_mismatch"
 
 
+def test_limit_russian_exports_per_week_extracted():
+    # ТЗ H.3 B: 100 экспортов в неделю — реальная русская фраза
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("Безплатный тариф включает 100 экспортов в неделю")
+    assert v == "100", f"value={v}"
+    assert u == "export", f"unit={u}"
+    assert p == "week", f"period={p}"
+
+
+def test_limit_russian_generations_per_month_extracted():
+    # ТЗ H.3 B: 100 генераций в месяц
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("Безплатный тариф включает 100 генераций в месяц")
+    assert v == "100", f"value={v}"
+    assert u == "generation", f"unit={u}"
+    assert p == "month", f"period={p}"
+
+
+def test_limit_russian_requests_per_day_extracted():
+    # ТЗ H.3 B: 100 запросов в сутки
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("Безплатный тариф включает 100 запросов в сутки")
+    assert v == "100", f"value={v}"
+    assert u == "request", f"unit={u}"
+    assert p == "day", f"period={p}"
+
+
+def test_limit_russian_minutes_per_year_extracted():
+    # ТЗ H.3 B: 100 минут в год
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("Безплатный тариф включает 100 минут в год")
+    assert v == "100", f"value={v}"
+    assert u == "minute", f"unit={u}"
+    assert p == "year", f"period={p}"
+
+
+def test_limit_russian_case_forms_same_unit():
+    # ТЗ H.3 B: русские падежные формы одной единицы — одна единица
+    from research.research_engine import _claim_limit_parts
+    u1 = _claim_limit_parts("Включает 100 экспорт в месяц")[1]
+    u2 = _claim_limit_parts("Включает 100 экспортов в месяц")[1]
+    u3 = _claim_limit_parts("Включает 100 экспорта в месяц")[1]
+    assert u1 == u2 == u3 == "export", f"u1={u1}, u2={u2}, u3={u3}"
+
+
+def test_limit_russian_day_vs_week_not_conflict():
+    # ТЗ H.3 B: русские периоды day vs week — разные условия, не конфликт
+    c1 = _claim("c1", "limit", "Безплатный тариф включает 100 генераций в день", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "Безплатный тариф включает 200 генераций в неделю", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "разные русские периоды — не конфликт"
+
+
+def test_limit_russian_same_unit_period_conflict():
+    # ТЗ H.3 B: одинаковые русские единица+период, разные значения — конфликт
+    c1 = _claim("c1", "limit", "Безплатный тариф включает 100 генераций в неделю", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "Безплатный тариф включает 200 генераций в неделю", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) >= 1
+    assert conflicts[0]["conflict_type"] == "limit_value_mismatch"
+
+
 def test_audience_context_without_platform_unknown_not_supported():
     # ТЗ H: unknown не превращается в supported — контекст без platform
     from research.research_engine import _claim_context, compare_context_value
@@ -567,6 +629,13 @@ if __name__ == "__main__":
     test_limit_minute_vs_generation_different_units,
     test_limit_day_vs_week_different_periods,
     test_limit_same_unit_period_different_values_conflict,
+    test_limit_russian_exports_per_week_extracted,
+    test_limit_russian_generations_per_month_extracted,
+    test_limit_russian_requests_per_day_extracted,
+    test_limit_russian_minutes_per_year_extracted,
+    test_limit_russian_case_forms_same_unit,
+    test_limit_russian_day_vs_week_not_conflict,
+    test_limit_russian_same_unit_period_conflict,
     test_audience_context_without_platform_unknown_not_supported,
     ]:
         fn()

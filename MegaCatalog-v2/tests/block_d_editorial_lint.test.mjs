@@ -490,6 +490,94 @@ function assert(cond, msg) {
     "matching normalized limit periods supported");
 }
 
+// 47. ТЗ H.3 D: русские периоды распознаются (кириллица)
+{
+  // "в месяц" vs "per month" — нормализованное совпадение
+  const claim = passedClaim({
+    id: "c40", category: "pricing",
+    statement: "The price is $7.99 в месяц" });
+  const issues = checkEditorialLimits(
+    "The price is $7.99 per month.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link:c40:")),
+    "русский период в месяц совпадает с per month");
+}
+
+// 48. ТЗ H.3 D: русский период в неделю vs per month — mismatch
+{
+  const claim = passedClaim({
+    id: "c41", category: "pricing",
+    statement: "The price is $7.99 в неделю" });
+  const issues = checkEditorialLimits(
+    "The price is $7.99 per month.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_price_period_mismatch")),
+    "русский период в неделю vs per month flagged");
+}
+
+// 49. ТЗ H.3 D: русские периоды лимита распознаются
+{
+  const claim = passedClaim({
+    id: "c42", category: "limit",
+    statement: "Free tier includes 100 генераций в неделю" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 generations per week.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link:c42:")),
+    "русский период лимита в неделю совпадает с per week");
+}
+
+// 50. ТЗ H.3 D: неизвестный период лимита — insufficient
+//     Claim: 100 generations; Editorial: 100 generations per day
+{
+  const claim = passedClaim({
+    id: "c43", category: "limit",
+    statement: "Free tier includes 100 generations" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 generations per day.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_limit_period_not_in_claim")),
+    "limit with unknown period in claim flagged");
+  assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c43:")),
+    "limit with unknown period not supported");
+}
+
+// 51. ТЗ H.3 D: единицы лимита нормализуются (generation/generations)
+{
+  const claim = passedClaim({
+    id: "c44", category: "limit",
+    statement: "Free tier includes 100 generation per month" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 generations per month.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.includes("assertion_limit_unit_not_in_claim")),
+    "generation vs generations normalized same unit");
+}
+
+// 52. ТЗ H.3 D: русские падежные формы единицы
+{
+  const claim = passedClaim({
+    id: "c45", category: "limit",
+    statement: "Free tier includes 100 экспортов в месяц" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 exports per month.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.includes("assertion_limit_unit_not_in_claim")),
+    "экспортов vs exports normalized same unit");
+}
+
+// 53. ТЗ H.3 D: разные русские единицы — mismatch
+{
+  const claim = passedClaim({
+    id: "c46", category: "limit",
+    statement: "Free tier includes 100 запросов в месяц" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 exports per month.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_limit_unit_not_in_claim")),
+    "запросов vs exports different units flagged");
+}
+
 // 46. ТЗ H.2 D: день vs сутки — нормализованное совпадение
 {
   const claim = passedClaim({

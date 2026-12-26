@@ -134,18 +134,29 @@ const _CURRENCY_PAT = /\$|€|₽|£|¥|(?:\b| )(usd|eur|rub|gbp|cny|руб|до
 const _PERIOD_PAT = /(per\s+(?:day|week|month|year)|daily|weekly|monthly|yearly|annually|in\s+a\s+(?:day|week|month|year)|every\s+(?:day|week|month|year)|one-time|одноразово|в\s+день|в\s+неделю|в\s+месяц|в\s+год|каждый\s+день|каждый\s+неделю|каждый\s+месяц|каждый\s+год|день|неделя|неделю|месяц|год|сутки)/gi;
 // Признак лимита: число + единица измерения (generations/minutes/actions).
 const _LIMIT_PAT = /(limit|ограничен|максимум|maximum|до\s+\d|до\s+скольких|free\s+tier\s+includes)/i;
-// Единицы измерения лимита.
-const _LIMIT_UNIT_PAT = /(generations?|генерации|генераций|actions?|действия|действий|minutes?|минут|результатов|выводов)/gi;
-// Период действия лимита (нормализуется к day/week/month/year).
-const _LIMIT_PERIOD_PAT = /(per\s+(?:day|week|month|year)|daily|weekly|monthly|yearly|в\s+день|в\s+неделю|в\s+месяц|в\s+год|каждый\s+день|каждый\s+неделю|каждый\s+месяц|каждый\s+год|сутки)/gi;
+// Единицы измерения лимита с нормализации синонимов (единый словарь
+// с Python research_engine.py): generation/generations — одна единица,
+// русские падежные формы (экспорты/экспортов и т.д.) — единые единицы.
+const _LIMIT_UNIT_SYNONYMS = [
+  ["generation", /(?<![\p{L}])(?:generations?|generation|генерация|генераций|генерации)(?![\p{L}])/iu],
+  ["export", /(?<![\p{L}])(?:exports?|export|экспорт|экспорты|экспортов|экспорта|выводы?|вывода|выводов|выводе|вывод)(?![\p{L}])/iu],
+  ["action", /(?<![\p{L}])(?:actions?|action|действие|действий|действия|действию)(?![\p{L}])/iu],
+  ["minute", /(?<![\p{L}])(?:minutes?|minute|минута|минут|минуте|минутам|минутах)(?![\p{L}])/iu],
+  ["request", /(?<![\p{L}])(?:requests?|request|запрос|запроса|запросов|запросам|запросах)(?![\p{L}])/iu],
+  ["result", /(?<![\p{L}])(?:results?|result|результат|результата|результатов|результатом|результатах)(?![\p{L}])/iu],
+  ["image", /(?<![\p{L}])(?:images?|image|изображение|изображения|изображений|изображению|картинка|картинки|картинок)(?![\p{L}])/iu],
+  ["video", /(?<![\p{L}])(?:videos?|video|видео)(?![\p{L}])/iu],
+];
 
 // Нормализация периодов к единым ключам: day/week/month/year/one-time.
+// Границы по Unicode: \b ориентирован на ASCII \w и не работает перед
+// кириллицей, поэтому используются (?<![\p{L}]) и (?![\p{L}]).
 const _PERIOD_SYNONYMS = [
-  ["day", /\b(?:per\s+day|daily|every\s+day|in\s+a\s+day|день|сутки|в\s+день|каждый\s+день)/i],
-  ["week", /\b(?:per\s+week|weekly|every\s+week|in\s+a\s+week|неделя|неделю|в\s+неделю|каждый\s+неделю)/i],
-  ["month", /\b(?:per\s+month|monthly|every\s+month|in\s+a\s+month|месяц|месяца|в\s+месяц|каждый\s+месяц)/i],
-  ["year", /\b(?:per\s+year|yearly|annually|every\s+year|in\s+a\s+year|год|года|в\s+год|каждый\s+год)/i],
-  ["one-time", /\b(?:one-time|одноразово|единоразово)/i],
+  ["day", /(?<![\p{L}])(?:per\s+day|daily|every\s+day|in\s+a\s+day|день|сутки|в\s+день|каждый\s+день)(?![\p{L}])/iu],
+  ["week", /(?<![\p{L}])(?:per\s+week|weekly|every\s+week|in\s+a\s+week|неделя|неделю|в\s+неделю|каждый\s+неделю)(?![\p{L}])/iu],
+  ["month", /(?<![\p{L}])(?:per\s+month|monthly|every\s+month|in\s+a\s+month|месяц|месяца|в\s+месяц|каждый\s+месяц)(?![\p{L}])/iu],
+  ["year", /(?<![\p{L}])(?:per\s+year|yearly|annually|every\s+year|in\s+a\s+year|год|года|в\s+год|каждый\s+год)(?![\p{L}])/iu],
+  ["one-time", /(?<![\p{L}])(?:one-time|одноразово|единоразово)(?![\p{L}])/iu],
 ];
 
 // Единая функция сравнения нормализованных множеств периодов.
@@ -174,14 +185,20 @@ function _periods(text) {
   return out;
 }
 function _limitUnits(text) {
-  return new Set((String(text || "").match(_LIMIT_UNIT_PAT) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ").trim()));
+  const out = new Set();
+  for (const [key, pat] of _LIMIT_UNIT_SYNONYMS) {
+    if (pat.test(String(text || ""))) out.add(key);
+  }
+  return out;
 }
 // Синонимы периодов лимита к единым ключам.
+// Unicode-aware границы (кириллица): \b не работает перед кириллицей.
 const _LIMIT_PERIOD_SYNONYMS = [
-  ["day", /\b(?:per\s+day|daily|every\s+day|в\s+день|каждый\s+день|сутки)/i],
-  ["week", /\b(?:per\s+week|weekly|every\s+week|в\s+неделю|каждый\s+неделю)/i],
-  ["month", /\b(?:per\s+month|monthly|every\s+month|в\s+месяц|каждый\s+месяц)/i],
-  ["year", /\b(?:per\s+year|yearly|every\s+year|в\s+год|каждый\s+год)/i],
+  ["day", /(?<![\p{L}])(?:per\s+day|daily|every\s+day|в\s+день|каждый\s+день|сутки|в\s+сутки|каждые\s+сутки)(?![\p{L}])/iu],
+  ["week", /(?<![\p{L}])(?:per\s+week|weekly|every\s+week|в\s+неделю|каждый\s+неделю|в\s+неделе|каждые\s+недели)(?![\p{L}])/iu],
+  ["month", /(?<![\p{L}])(?:per\s+month|monthly|every\s+month|в\s+месяц|каждый\s+месяц|в\s+месяце|каждые\s+месяцы)(?![\p{L}])/iu],
+  ["year", /(?<![\p{L}])(?:per\s+year|yearly|every\s+year|в\s+год|каждый\s+год|в\s+году|каждый\s+год)(?![\p{L}])/iu],
+  ["subscription", /(?<![\p{L}])(?:per\s+subscription|for\s+the\s+subscription|за\s+весь\s+срок\s+подписки|на\s+весь\s+срок|subscription\s+(?:term|period)|на\s+срок\s+подписки)(?![\p{L}])/iu],
 ];
 
 function _limitPeriods(text) {
@@ -279,11 +296,15 @@ export function validateAssertionClaimLink(assertionText, claim) {
       }
     }
     // 4f. период лимита в утверждении должен быть в claim (правило 6):
-    //    единое сравнение нормализованных множеств периодов.
+    //    единое сравнение нормализованных множеств периодов. Если
+    //    период указан в утверждении, но отсутствует в claim —
+    //    insufficient, не supported.
     const aLPer = _limitPeriods(aText);
     if (aLPer.size > 0) {
       const cLPer = _limitPeriods(cText);
-      if (_comparePeriodSets(aLPer, cLPer) === "mismatch") {
+      if (cLPer.size === 0) {
+        reasons.push("assertion_limit_period_not_in_claim");
+      } else if (_comparePeriodSets(aLPer, cLPer) === "mismatch") {
         reasons.push("assertion_limit_period_mismatch:" + [...aLPer].join(","));
       }
     }
