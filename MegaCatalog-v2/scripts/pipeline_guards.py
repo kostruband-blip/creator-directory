@@ -114,17 +114,55 @@ def normalize_product_name(x: str) -> str:
     return re.sub(r"[^a-z0-9а-яё]+", "", str(x or "").lower())
 
 
-def is_separate_product(name: str, item_name: str) -> bool:
-    """Блок B: name должен быть ОТДЕЛЬНЫМ продуктом (не функцией самого продукта).
+def domain_of(url: str) -> str:
+    """Домен URL (lowercase, без www). Пустой для некорректных URL."""
+    from urllib.parse import urlsplit
+    try:
+        netloc = urlsplit(str(url or "")).netloc.lower()
+    except ValueError:
+        return ""
+    if "@" in netloc:
+        netloc = netloc.split("@", 1)[1]
+    host = netloc.split(":", 1)[0]
+    if host.startswith("www."):
+        host = host[4:]
+    return host
 
-    - Если name совпадает с item_name (нормализованно) — не альтернатива.
-    - Если name содержит название продукта как подстроку — не альтернатива
-      (это функция/раздел самого продукта, например «Roblox Studio»
-      для продукта «Roblox»).
 
-    Недостаток данных (без явного указания product-name) не допускает
-    искусственных альтернатив — в этом случае проверка возвращает False,
-    и claim/alternative отклоняется (лучше впустую, чем ложная альтернатива).
+def is_independent_source(cand_url: str, product_url: str) -> bool:
+    """Блок B: источник альтернативы не должен быть официальным источником
+    самого продукта (иначе кандидат — функция/раздел продукта, не
+    отдельный продукт).
+
+    Неопределённость (нет URL) → False — недостаток данных не даёт
+    права автоматически принимать альтернативу.
+    """
+    cand_dom = domain_of(cand_url)
+    prod_dom = domain_of(product_url)
+    if not cand_dom or not prod_dom:
+        return False
+    return cand_dom != prod_dom
+
+
+def is_separate_product(
+    name: str,
+    item_name: str,
+    cand_url: str = "",
+    product_url: str = "",
+) -> bool:
+    """Блок B: name должен быть ОТДЕЛЬНЫМ продуктом.
+
+    Проверка самостоятельности опирается на:
+    1. идентичность названия — name не совпадает с item_name и не
+       содержит его как подстроку (отсечка функций/разделов самого
+       продукта, напр. «Roblox Studio» для «Roblox»);
+    2. идентичность разработчика/источника — источник кандидата должен
+       быть независимым от официального источника продукта
+       (cand_url ≠ product_url по домену).
+
+    При неопределённости (нет источника кандидата) — False
+    (insufficient), а не автоматическое принятие: строковое совпадение
+    недостаточно для подтверждения самостоятельности продукта.
     """
     n = normalize_product_name(name)
     p = normalize_product_name(item_name)
@@ -134,7 +172,139 @@ def is_separate_product(name: str, item_name: str) -> bool:
         return False
     if p in n:
         return False
+    # Необходима идентичность источника: без URL кандидата и продукта
+    # самостоятельность не доказана — insufficient, не автоматическое
+    # принятие.
+    if not cand_url or not product_url:
+        return False
+    if not is_independent_source(cand_url, product_url):
+        return False
     return True
+
+
+# Блок B: структурированная идентичность альтернативы.
+# Поля заполняются только на основании источников; неизвестные значения
+# нельзя придумывать.
+_PRODUCT_TYPE_STANDALONE = "standalone_product"
+# Типы, которые НЕ являются отдельным продуктом.
+_NON_STANDALONE_TYPES = {
+    "plan", "version", "tier", "subscription",
+    "course", "library", "section", "feature", "tool_module",
+}
+# Значения relationship, допускающие принятие (при доказательствах).
+_ACCEPTED_RELATIONSHIPS = {"independent", "same_vendor_independent"}
+
+
+def validate_alternative_identity(
+    alt: dict,
+    item_name: str,
+    product_vendor: str = "",
+    product_url: str = "",
+) -> tuple[str, str]:
+    """Блок B: проверка идентичности альтернативы.
+
+    Вход — структурированная альтернатива:
+    {name, vendor, canonical_url, product_type, user_task,
+     evidence: {source_url, quote}, relationship}.
+
+    Возвращает (status, reason):
+    - "accepted" — самостоятельный продукт с доказательствами;
+    - "rejected" — функция/тариф/раздел основного продукта;
+    - "insufficient" — недостаток данных (неизвестно, самостоятельный
+      продукт или нет; название есть, доказательств нет).
+
+    Правила (ТЗ доработки PR #162):
+    - самостоятельный продукт другого разработчика — допустить при
+      наличии доказательств;
+    - самостоятельный продукт того же разработчика — допустить
+      (один разработчик ≠ один продукт);
+    - функция/тариф/версия/курс/библиотека/раздел сайта — отклонить;
+    - неизвестно — insufficient; название без доказательств — insufficient.
+    """
+    if not isinstance(alt, dict):
+        return "insufficient", "invalid_object"
+
+    name = str(alt.get("name") or "").strip()
+    if not name:
+        return "insufficient", "missing_name"
+
+    # 1. идентичность названия: точное совпадение — тот же продукт
+    n = normalize_product_name(name)
+    p = normalize_product_name(item_name)
+    if p and n == p:
+        return "rejected", "name_matches_product"
+
+    # 2. тип: план/тариф/раздел — не отдельный продукт
+    product_type = str(alt.get("product_type") or "").strip().lower()
+    if product_type in _NON_STANDALONE_TYPES:
+        return "rejected", f"non_standalone_type:{product_type}"
+
+    # 3. неизвестный тип — недостаток данных, не автоматическое принятие
+    if product_type != _PRODUCT_TYPE_STANDALONE:
+        return "insufficient", f"product_type_unknown:{product_type or 'missing'}"
+
+    # 3b. подстрока названия продукта: при явном standalone_product это
+    #     допустимо (линия продуктов того же разработчика, напр.
+    #     «Duolingo ABC» для «Duolingo») — самостоятельность подтверждается
+    #     типом и доказательствами, а не только названием.
+
+    # 4. доказательства: цитата из источника обязательна
+    evidence = alt.get("evidence") or {}
+    if not isinstance(evidence, dict):
+        return "insufficient", "invalid_evidence"
+    quote = str(evidence.get("quote") or "").strip()
+    source_url = str(evidence.get("source_url") or "").strip()
+    if not quote or len(quote) < 10:
+        return "insufficient", "missing_evidence_quote"
+    if not source_url:
+        return "insufficient", "missing_evidence_source"
+
+    # 5. источник должен подтверждать, что это отдельный продукт:
+    #    если источник — официальный сайт основного продукта, а тип
+    #    не явно standalone — недостаток доказательств.
+    if product_url and is_independent_source(source_url, product_url) is False:
+        # официальный источник продукта: допустимо только для явно
+        # отдельного продукта того же разработчика с явным evidence
+        relationship = str(alt.get("relationship") or "").strip().lower()
+        if relationship and relationship not in _ACCEPTED_RELATIONSHIPS:
+            return "insufficient", "official_source_no_independent_relationship"
+
+    # 6. relationship: unknown — insufficient (не придумывать)
+    relationship = str(alt.get("relationship") or "").strip().lower()
+    if not relationship:
+        return "insufficient", "relationship_unknown"
+
+    return "accepted", "standalone_product_with_evidence"
+
+
+def build_alternative_identity(
+    *,
+    name: str,
+    vendor: str = "",
+    canonical_url: str = "",
+    product_type: str = "",
+    user_task: str = "",
+    evidence_source_url: str = "",
+    evidence_quote: str = "",
+    relationship: str = "",
+) -> dict:
+    """Собрать структурированную идентичность альтернативы.
+
+    Значения берутся только из источников; пустые значения остаются
+    пустыми — не придумывать.
+    """
+    return {
+        "name": str(name or "").strip(),
+        "vendor": str(vendor or "").strip(),
+        "canonical_url": str(canonical_url or "").strip(),
+        "product_type": str(product_type or "").strip(),
+        "user_task": str(user_task or "").strip(),
+        "evidence": {
+            "source_url": str(evidence_source_url or "").strip(),
+            "quote": str(evidence_quote or "").strip(),
+        },
+        "relationship": str(relationship or "").strip(),
+    }
 
 
 def parse_json_diagnosed(raw_text: str) -> dict:

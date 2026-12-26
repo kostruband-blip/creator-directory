@@ -3,7 +3,12 @@ import json, os, pathlib, re, sys
 from urllib.parse import urljoin, urlparse
 from research.gemini_dispatcher import generate_content
 from research.gemini_pipeline import _classify_source_type, _fetch_with_fallback
-from scripts.pipeline_guards import parse_json_resilient, is_separate_product as _is_separate_product
+from scripts.pipeline_guards import (
+    parse_json_resilient,
+    is_separate_product as _is_separate_product,
+    validate_alternative_identity as _validate_alt,
+    build_alternative_identity as _build_alt,
+)
 
 _WS = lambda s: re.sub(r"\s+", " ", str(s or "")).strip()
 _SUBPATHS = ("/tutorials", "/guides", "/use-cases", "/examples", "/docs", "/blog")
@@ -133,7 +138,10 @@ def run_for_slug(slug: str) -> dict:
         '"expected_output":"что получает пользователь","required_features":[],'
         '"limitations":[],"missing_evidence":["что не хватает для подтверждения"],'
         '"evidence":[{"source_url":"","source_type":"","exact_quote":"","supports":""}]}],'
-        '"alternatives":[{"name":"","note":"на естественном русском","exact_quote":"","source_url":""}]}\n'
+        '"alternatives":[{"name":"","vendor":"разработчик из источника или пустое",'
+        '"canonical_url":"","product_type":"standalone_product|plan|version|course|section|feature|unknown",'
+        '"user_task":"какую задачу решает из источника или пустое","note":"на естественном русском",'
+        '"exact_quote":"","source_url":"","relationship":"independent|same_vendor_independent|unknown"}]}\n'
         "SOURCES:\n" + json.dumps(pages, ensure_ascii=False)
     )
     res = generate_content(
@@ -155,14 +163,37 @@ def run_for_slug(slug: str) -> dict:
         uc["missing_evidence"] = miss
         checked_ucs.append(uc)
 
-    checked_alts = [
-        a for a in raw_alts
-        if isinstance(a, dict)
-        and _WS(a.get("name"))
-        and _is_separate_product(_WS(a.get("name")), item_name)
-        and len(_WS(a.get("exact_quote"))) >= 10
-        and any(_WS(a.get("exact_quote")).lower() in pt for pt in page_texts)
-    ]
+    # Блок B: структурированная идентичность альтернативы.
+    # Самостоятельность проверяется по идентичности продукта (тип, разработчик,
+    # назначение) и доказательствам (цитата в источнике). Неизвестное —
+    # insufficient, не автоматическое принятие.
+    checked_alts = []
+    alt_insufficient = []
+    for a in raw_alts:
+        if not isinstance(a, dict) or not _WS(a.get("name")):
+            continue
+        identity = _build_alt(
+            name=_WS(a.get("name")),
+            vendor=_WS(a.get("vendor")),
+            canonical_url=_WS(a.get("canonical_url")) or _WS(a.get("source_url")),
+            product_type=_WS(a.get("product_type")),
+            user_task=_WS(a.get("user_task")),
+            evidence_source_url=_WS(a.get("source_url")),
+            evidence_quote=_WS(a.get("exact_quote")),
+            relationship=_WS(a.get("relationship")),
+        )
+        status, reason = _validate_alt(identity, item_name, product_url=base_url)
+        quote_ok = (
+            len(identity["evidence"]["quote"]) >= 10
+            and any(identity["evidence"]["quote"].lower() in pt for pt in page_texts)
+        )
+        if status == "accepted" and quote_ok:
+            checked_alts.append(identity)
+        else:
+            alt_insufficient.append(
+                {"name": identity["name"], "status": status, "reason": reason}
+            )
+    alt_notes = [f"{x['name']}: {x['status']} ({x['reason']})" for x in alt_insufficient]
     sup_n = sum(1 for u in checked_ucs if u["evidence_status"] == "supported")
     par_n = sum(1 for u in checked_ucs if u["evidence_status"] == "partial")
     overall = "supported" if sup_n else ("partial" if par_n else "insufficient")
@@ -170,11 +201,20 @@ def run_for_slug(slug: str) -> dict:
         "evidence_status": overall,
         "use_cases": checked_ucs,
         "alternatives": checked_alts,
-        "missing_evidence": [] if sup_n else ["No fully step-verified workflow found"],
+        "alternative_insufficient": alt_insufficient,
+        "missing_evidence": ([] if sup_n else ["No fully step-verified workflow found"])
+        + [f"alternative_not_confirmed: {n}" for n in alt_notes],
     }
     (run_dir / "use-cases.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"USE_CASES_OK {slug}: status={overall} supported={sup_n} partial={par_n} alts={len(checked_alts)}", flush=True)
-    return {"slug": slug, "supported": sup_n, "partial": par_n, "alts": len(checked_alts)}
+    print(
+        f"USE_CASES_OK {slug}: status={overall} supported={sup_n} partial={par_n} "
+        f"alts={len(checked_alts)} alts_insufficient={len(alt_insufficient)}",
+        flush=True,
+    )
+    return {
+        "slug": slug, "supported": sup_n, "partial": par_n,
+        "alts": len(checked_alts), "alts_insufficient": len(alt_insufficient),
+    }
 
 if __name__ == "__main__":
     targets = sys.argv[1:]

@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
 import { SLOP_WORDS, checkEditorialLimits } from "./editorial-lint.mjs";
+import { splitSupportedClaims } from "./claim-gate.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -124,8 +125,10 @@ function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
   if (hitSlop.length > 0) issues.push(`marketing_slop:${hitSlop.join(",")}`);
   if (extraNums.length > 0) issues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
   if (faq.length < 2) issues.push("insufficient_faq_for_indexability");
-  // Блок D (ТЗ §6.6): ограничения editorial.
-  issues.push(...checkEditorialLimits(combinedText, supportedClaims));
+  // Блок D (ТЗ §6.6 + доработка PR #162): ограничения editorial.
+  // Проверка на уровне утверждений: конфликты по всем claims,
+  // corroboration — по подтверждённым.
+  issues.push(...checkEditorialLimits(combinedText, bundle.claims, supportedClaims));
 
   return {
     editorial: {
@@ -155,16 +158,12 @@ for (const entry of entries) {
   const checked = bundle.claims.map((c) =>
     fc.verifyClaim(c, evidence, sources, today, sem.assessments?.[c.id]?.verdict ?? "not_provided")
   );
-  const supportedClaims = checked.filter((r) => r.claim.status === "supported").map((r) => r.claim);
-  const rejectedClaims = checked
-    .filter((r) => r.claim.status !== "supported")
-    .map((r) => ({
-      id: r.claim.id,
-      category: r.claim.category,
-      status: r.claim.status,
-      statement: r.claim.statement,
-      reason: sem.assessments?.[r.claim.id]?.reason || r.reasons.join("; "),
-    }));
+  // Блок C: неразрешённый конфликт блокирует только соответствующее
+  // утверждение — conflicted claims не переходят в supported.
+  const { supported: supportedClaims, rejected: rejectedClaims } = splitSupportedClaims(
+    checked,
+    sem.assessments || {}
+  );
 
   // Блок E: первопричина убрана — peer-инжекция искусственного
   // alternative-claim удалена. Alternative-claim строится только из
@@ -241,8 +240,8 @@ for (const entry of entries) {
     if (hitSlop.length > 0) edIssues.push(`marketing_slop:${hitSlop.join(",")}`);
     if (extraNums.length > 0) edIssues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
     if ((ed.faq || []).length < 2) edIssues.push("insufficient_faq_for_indexability");
-    // Блок D (ТЗ §6.6): ограничения editorial.
-    edIssues.push(...checkEditorialLimits(edText, supportedClaims));
+    // Блок D (ТЗ §6.6 + доработка PR #162): ограничения editorial.
+    edIssues.push(...checkEditorialLimits(edText, bundle.claims, supportedClaims));
     polish = { editorial: ed, indexabilityPassed: edIssues.length === 0, indexabilityIssues: edIssues };
   }
   // Мягкий lint: стилистическая шероховатость — как предупреждения в

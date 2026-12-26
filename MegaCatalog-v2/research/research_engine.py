@@ -144,6 +144,22 @@ _AVAILABILITY_PAT = re.compile(
     r"subscription currently unavailable|not (?:currently )?available|недоступен(?:а|о)?|"
     r"suspended|paused|временно недоступно", re.I,
 )
+# Блок C: контекст различий — не считать конфликтом различия тарифов,
+# регионов, платформ и продуктов (ТЗ §5.5).
+_PLAN_NAME_PAT = re.compile(
+    r"\b(basic|pro|premium|standard|free|team|business|enterprise|"
+    r"детск|школьн|учебн|файл|скачива|веб|mobile|ios|android)\b", re.I,
+)
+_REGION_PAT = re.compile(
+    r"\b(US|USA|EU|Europe|European|Russia|RU|UK|Canada|CA|Америк|США|Европ|Росс|Россия)\b", re.I,
+)
+_PLATFORM_PAT = re.compile(
+    r"\b(iOS|Android|Web|Windows|macOS|Mac|Linux|iPad|iPhone)\b", re.I,
+)
+_DATE_PAT = re.compile(
+    r"\b(20\d{2}[-/.]\d{1,2}(?:[-/.]\d{1,2})?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+20\d{2}|"
+    r"\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+20\d{2})\b", re.I,
+)
 
 def _claim_price_triples(statement: str) -> list[tuple[str, str, str]]:
     """Извлечь (валюта, период, значение) из claim о ценах."""
@@ -176,32 +192,136 @@ def _claim_age_ranges(statement: str) -> list[tuple[int, int]]:
 def _claim_is_availability(statement: str) -> bool:
     return bool(_AVAILABILITY_PAT.search(statement or ""))
 
-def _detect_claim_conflicts(
-    claims: list[dict], item_name: str
-) -> tuple[list[dict], dict[str, list[str]]]:
-    """Блок C: обнаружение противоречий между claims.
+def _claim_plan_names(statement: str) -> set[str]:
+    """Название тарифа/плана в claim (для различия тарифов §5.5)."""
+    return {m.group(1).lower() for m in _PLAN_NAME_PAT.finditer(statement or "") if m.group(1).lower() not in ("ios", "android")}
 
-    Возвращает (конфликты, аннотация claims: claim_id -> conflicting claim ids).
-    Конфликты формируются по модели ТЗ §5.4 (conflict_id, category, subject,
-    claim_a, claim_b, source_a, source_b, conflict_type, severity, status,
-    explanation, resolution).
+
+def _normalize_numbers(text: str) -> set[str]:
+    """Набор числовых токены текста (для сравнения значений)."""
+    return {m.group(0) for m in re.finditer(r"\d+(?:[.,]\d+)?", text or "")}
+
+
+def _claim_regions(statement: str) -> set[str]:
+    return {m.group(1).lower() for m in _REGION_PAT.finditer(statement or "")}
+
+
+def _claim_platforms(statement: str) -> set[str]:
+    return {m.group(1).lower() for m in _PLATFORM_PAT.finditer(statement or "")}
+
+
+def _claim_dates(statement: str) -> set[str]:
+    return {m.group(1) for m in _DATE_PAT.finditer(statement or "")}
+
+
+# Блок C: расширяемый классификатор типов конфликтов (ТЗ доработки PR #162).
+# Перечень категорий для классификатора — не утверждение, что каждый
+# случай автоматически является настоящим конфликтом.
+CONFLICT_TYPES = {
+    "pricing_value_mismatch",
+    "pricing_currency_mismatch",
+    "pricing_plan_mismatch",
+    "availability_vs_pricing",
+    "limit_value_mismatch",
+    "audience_range_mismatch",
+    "platform_availability_mismatch",
+    "feature_availability_mismatch",
+    "date_validity_mismatch",
+    "product_identity_mismatch",
+}
+
+_NEGATION_PAT = re.compile(
+    r"\b(not available|unavailable|does not support|doesn't support|"
+    r"lacks|without|no longer|not supported|isn't|is not)\b", re.I,
+)
+
+
+def _claim_context(c: dict, source_meta: dict) -> dict:
+    """Контекст утверждения: объект и условия (ТЗ доработки PR #162).
+
+    Значения извлекаются из утверждения и метаданных источника.
+    Если контекст неизвестен — остаётся пустым; его нельзя
+    автоматически считать одинаковым.
     """
+    st = c.get("statement") or ""
+    ctx = {
+        "region": sorted(_claim_regions(st)),
+        "plan": sorted(_claim_plan_names(st)),
+        "platform": sorted(_claim_platforms(st)),
+        "valid_from": sorted(_claim_dates(st)),
+        "valid_until": [],
+        "audience": [],
+    }
+    # даты из метаданных источника
+    for u in c.get("sourceUrls") or []:
+        meta = source_meta.get(u) or {}
+        for key in ("publishedAt", "fetchedAt"):
+            d = meta.get(key)
+            if d:
+                ctx["valid_from"] = sorted(set(ctx["valid_from"]) | {str(d)})
+    # возрастной контекст аудитории
+    if c.get("category") == "audience":
+        ctx["audience"] = sorted(
+            {f"{a}-{b}" for a, b in _claim_age_ranges(st)}
+        )
+    return ctx
+
+
+def _contexts_comparable(ctx1: dict, ctx2: dict) -> bool:
+    """Два утверждения относятся к одним условиям, если по каждому
+    измерению контекста значения одинаковы или оба неизвестны.
+
+    Если контекст неизвестен в одном из утверждений — его нельзя
+    автоматически считать одинаковым → не сравнимо.
+    Даты (valid_from) НЕ входят в блокировку сравнимости: разные даты
+    с разными значениями — это conflict_type date_validity_mismatch,
+    а не различие условий.
+    """
+    for key in ("region", "plan", "platform"):
+        v1, v2 = ctx1.get(key), ctx2.get(key)
+        if v1 and v2:
+            if set(v1) != set(v2):
+                return False
+        elif v1 or v2:
+            # известно в одном, неизвестно в другом — не факт, что
+            # одни и те же условия
+            return False
+    return True
+
+
+def _detect_claim_conflicts(
+    claims: list[dict], item_name: str, source_meta: dict | None = None
+) -> tuple[list[dict], dict[str, list[str]]]:
+    """Блок C: обнаружение противоречий между claims (два этапа).
+
+    1. Определение, относятся ли два утверждения к одному объекту и
+       одинаковым условиям (контекст: region/plan/platform/dates).
+    2. Определение, противоречат ли утверждения друг другу.
+
+    Возвращает (конфликты, аннотация claims: claim_id -> conflicting ids).
+    Конфликты формируются по модели ТЗ §5.4. Конфликтные claims
+    сохраняются; блокировка применяется только к соответствующему
+    утверждению (claim-gate на этапе publication).
+    """
+    source_meta = source_meta or {}
     conflicts: list[dict] = []
     marked: dict[str, list[str]] = {}
 
-    def _add(c1: dict, c2: dict, conflict_type: str, severity: str, explanation: str):
+    def _add(c1: dict, c2: dict, conflict_type: str, severity: str,
+             subject: str, explanation: str):
+        assert conflict_type in CONFLICT_TYPES, conflict_type
         cf_id = _stable_id("cf", f"{c1['id']}|{c2['id']}")
         conflicts.append({
             "conflict_id": cf_id,
             "category": c1["category"],
-            "subject": item_name,
+            "subject": subject,
             "claim_a": c1["id"], "claim_b": c2["id"],
             "source_a": c1.get("sourceUrls") or [], "source_b": c2.get("sourceUrls") or [],
             "conflict_type": conflict_type,
             "severity": severity,
             "status": "detected",
             "explanation": explanation,
-            "resolution": "unresolved",
+            "resolution": None,
         })
         marked.setdefault(c1["id"], []).append(c2["id"])
         marked.setdefault(c2["id"], []).append(c1["id"])
@@ -210,47 +330,112 @@ def _detect_claim_conflicts(
         s1, s2 = set(c1.get("sourceUrls") or []), set(c2.get("sourceUrls") or [])
         return bool(s1) and bool(s2) and s1 != s2
 
-    pricing = [c for c in claims if c["category"] == "pricing"]
-    audience = [c for c in claims if c["category"] == "audience"]
+    def _source_note(urls: list[str]) -> str:
+        notes = []
+        for u in urls:
+            meta = source_meta.get(u) or {}
+            stype = meta.get("type") or "?"
+            date = meta.get("publishedAt") or meta.get("fetchedAt") or ""
+            notes.append(f"{u} ({stype}, {date})" if date else f"{u} ({stype})")
+        return "; ".join(notes)
 
-    # Цены: разные значения при одном (валюта, период).
+    ctxs = {c["id"]: _claim_context(c, source_meta) for c in claims}
+
+    def _comparable(c1: dict, c2: dict) -> bool:
+        return _contexts_comparable(ctxs[c1["id"]], ctxs[c2["id"]])
+
+    pricing = [c for c in claims if c["category"] == "pricing"]
+    limit = [c for c in claims if c["category"] == "limit"]
+    audience = [c for c in claims if c["category"] == "audience"]
+    capability = [c for c in claims if c["category"] == "capability"]
+
+    # --- Цены: значение, валюта, даты ---
     for i in range(len(pricing)):
         for j in range(i + 1, len(pricing)):
             c1, c2 = pricing[i], pricing[j]
-            if not _different_sources(c1, c2):
+            if not _different_sources(c1, c2) or not _comparable(c1, c2):
                 continue
-            for (cur1, per1, v1) in _claim_price_triples(c1["statement"]):
-                for (cur2, per2, v2) in _claim_price_triples(c2["statement"]):
-                    # одинаковая валюта и период → противоречие по значению
+            t1 = _claim_price_triples(c1["statement"])
+            t2 = _claim_price_triples(c2["statement"])
+            note = (
+                f"Источники: {_source_note(c1.get('sourceUrls') or [])} "
+                f"vs {_source_note(c2.get('sourceUrls') or [])}"
+            )
+            for (cur1, per1, v1) in t1:
+                for (cur2, per2, v2) in t2:
                     if cur1 == cur2 and per1 == per2 and v1 != v2:
-                        _add(
-                            c1, c2, "pricing_value_mismatch", "high",
-                            f"Разные цены для одного тарифа/периода: {v1} vs {v2} "
-                            f"(валюта: {cur1 or '—'}, период: {per1 or '—'}).",
-                        )
-    # Возраст: разные диапазоны одной аудитории.
+                        # разные значения при одинаковой валюте+периоде
+                        if ctxs[c1["id"]]["valid_from"] and ctxs[c2["id"]]["valid_from"]:
+                            _add(c1, c2, "date_validity_mismatch", "medium",
+                                 "monthly_price",
+                                 f"Разные цены для одинаковых условий с разными "
+                                 f"датами: {v1} vs {v2}. {note}")
+                        else:
+                            _add(c1, c2, "pricing_value_mismatch", "high",
+                                 "monthly_price",
+                                 f"Разные цены для одинаковых условий: {v1} vs {v2} "
+                                 f"(валюта: {cur1 or '—'}, период: {per1 or '—'}). {note}")
+                    elif cur1 != cur2 and per1 == per2:
+                        # одинаковые условия, разные валюты
+                        _add(c1, c2, "pricing_currency_mismatch", "medium",
+                             "monthly_price_currency",
+                             f"Разные валюты для одинаковых условий: {cur1} vs {cur2}. {note}")
+    # --- Ограничения: разные значения при одних условиях ---
+    for i in range(len(limit)):
+        for j in range(i + 1, len(limit)):
+            c1, c2 = limit[i], limit[j]
+            if not _different_sources(c1, c2) or not _comparable(c1, c2):
+                continue
+            nums1 = _normalize_numbers(c1["statement"])
+            nums2 = _normalize_numbers(c2["statement"])
+            toks1 = {t for t in re.findall(r"[a-z0-9а-яё]{4,}", c1["statement"].lower())}
+            toks2 = {t for t in re.findall(r"[a-z0-9а-яё]{4,}", c2["statement"].lower())}
+            if (
+                nums1 and nums2 and nums1 != nums2
+                and len(toks1 & toks2) >= 2
+            ):
+                _add(c1, c2, "limit_value_mismatch", "medium", "limit_value",
+                     f"Разные значения ограничений при одных условиях: "
+                     f"{sorted(nums1)} vs {sorted(nums2)}.")
+    # --- Возраст: разные диапазоны одной аудитории ---
     for i in range(len(audience)):
         for j in range(i + 1, len(audience)):
             c1, c2 = audience[i], audience[j]
-            if not _different_sources(c1, c2):
+            if not _different_sources(c1, c2) or not _comparable(c1, c2):
                 continue
             for (a1, b1) in _claim_age_ranges(c1["statement"]):
                 for (a2, b2) in _claim_age_ranges(c2["statement"]):
                     if (a1, b1) != (a2, b2):
-                        _add(
-                            c1, c2, "audience_range_mismatch", "medium",
-                            f"Разные возрастные диапазоны: {a1}–{b1} vs {a2}–{b2}.",
-                        )
-    # Доступность подписки: цена есть, но оформление временно недоступно.
+                        _add(c1, c2, "audience_range_mismatch", "medium",
+                             "audience_range",
+                             f"Разные возрастные диапазоны: {a1}–{b1} vs {a2}–{b2}.")
+    # --- Доступность подписки: цена есть, оформление временно недоступно ---
     availability = [c for c in claims if _claim_is_availability(c["statement"])]
     for avail in availability:
         for price in pricing:
-            if not _different_sources(avail, price):
+            if not _different_sources(avail, price) or not _comparable(avail, price):
                 continue
-            _add(
-                price, avail, "availability_vs_pricing", "high",
-                "Присутствует цена подписки, но оформление временно недоступно.",
-            )
+            _add(price, avail, "availability_vs_pricing", "high",
+                 "subscription_availability",
+                 "Присутствует цена подписки, но оформление временно недоступно.")
+    # --- Возможности: функция есть vs функции нет (при одних условиях) ---
+    for i in range(len(capability)):
+        for j in range(i + 1, len(capability)):
+            c1, c2 = capability[i], capability[j]
+            if not _different_sources(c1, c2) or not _comparable(c1, c2):
+                continue
+            s1, s2 = c1["statement"] or "", c2["statement"] or ""
+            neg1, neg2 = bool(_NEGATION_PAT.search(s1)), bool(_NEGATION_PAT.search(s2))
+            if neg1 == neg2:
+                continue  # оба подтверждают или оба отрицают — не конфликт
+            toks1 = {t for t in re.findall(r"[a-z0-9а-яё]{4,}", s1.lower())}
+            toks2 = {t for t in re.findall(r"[a-z0-9а-яё]{4,}", s2.lower())}
+            shared = toks1 & toks2
+            if len(shared) >= 2:
+                _add(c1, c2, "feature_availability_mismatch", "high",
+                     "feature_availability",
+                     f"Один источник подтверждает наличие функции, другой — "
+                     f"отрицает (общие токены: {sorted(shared)}).")
     return conflicts, marked
 
 def build_dossier(
@@ -338,6 +523,9 @@ def build_dossier(
                     "excerpt": excerpt, "locator": locator, "capturedAt": fetched_at,
                 }
     valid_ev_ids = {ev["id"] for ev in evidence_by_key.values()}
+    # Блок C: связи для контекста claims.
+    source_id_to_url = {s["id"]: s["url"] for s in sources_by_url.values()}
+    ev_id_to_source = {ev["id"]: ev["sourceId"] for ev in evidence_by_key.values()}
     claims: list[dict[str, Any]] = []
     seen_claim_keys: set[str] = set()
     linked_categories: set[str] = set()
@@ -377,10 +565,9 @@ def build_dossier(
             "reviewAfter": review_after if volatile_val else None,
             "status": "pending", "evidenceIds": ev_ids, "contradictingEvidenceIds": [],
             "sourceUrls": sorted({
-                sources_by_url[evidence_by_key[eid]["sourceId"]]["url"]
+                source_id_to_url.get(ev_id_to_source.get(eid, ""), "")
                 for eid in ev_ids
-                if evidence_by_key.get(eid, {}).get("sourceId") in sources_by_url
-            }),
+            } - {""}),
         }
         if evidence_class is not None:
             claim["evidenceClass"] = evidence_class
@@ -393,7 +580,8 @@ def build_dossier(
         if section not in linked_categories:
             gaps.append(f"Missing sourced coverage for section: {section}")
     # Блок C: обнаружение противоречий между claims (цена/возраст/доступность).
-    claim_conflicts, conflicting_marks = _detect_claim_conflicts(claims, cname)
+    source_meta = {u: s for u, s in sources_by_url.items()}
+    claim_conflicts, conflicting_marks = _detect_claim_conflicts(claims, cname, source_meta)
     for claim in claims:
         claim["conflictingClaimIds"] = conflicting_marks.get(claim["id"], [])
     source_conflicts.extend(claim_conflicts)
@@ -430,13 +618,21 @@ def export_store_bundle(dossier: Any) -> dict[str, list[dict[str, Any]]]:
     conflicts = dossier["sourceConflicts"]
     if not isinstance(conflicts, list):
         raise ValueError("Dossier sourceConflicts must be a list")
-    # Блок C: metadata-конфликты (высокая степень) блокируют экспорт;
-    # claim-конфликты (price/age/availability) остаются редакторской
-    # диагностикой и не блокируют экспорт напрямую.
+    # Блок C: metadata-конфликты (тип source_metadata_mismatch) блокируют
+    # экспорт; claim-конфликты (price/age/availability) — редакторская
+    # диагностика и не блокируют экспорт напрямую (блокировка применяется
+    # к соответствующему утверждению на этапе publication).
     blocking = [
         c for c in conflicts
         if isinstance(c, dict)
-        and (c.get("type") == "source_metadata_mismatch" or c.get("severity") == "high" and c.get("type") is None)
+        and (
+            c.get("type") == "source_metadata_mismatch"
+            or (
+                c.get("type") is None
+                and c.get("conflict_type") is None
+                and c.get("severity") == "high"
+            )
+        )
     ]
     if blocking:
         raise ValueError("Cannot export dossier with unresolved source metadata conflicts")

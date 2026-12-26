@@ -606,7 +606,7 @@ def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = 
             break
     return out
 
-def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> list[dict]:
+def _extract_trustpilot_alternatives(material: list[dict], item_name: str, item_url: str = "") -> list[dict]:
     found: list[dict] = []
     seen: set[str] = set()
     for m in material:
@@ -625,15 +625,23 @@ def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> li
                     rating, cnt = (g[2], g[3]) if re.match(r"^\d\.\d$", g[2]) else (g[3], g[2])
                     quote = match.group(0).strip()
                     key = name.lower()
-                    # Блок B: альтернатива — только отдельный продукт.
-                    # Если name совпадает с самим продуктом или является его
-                    # функцией/разделом (например «Roblox Studio» для «Roblox»),
-                    # это не отдельная альтернатива.
-                    if (
-                        key in seen
-                        or not _is_separate_product(name, item_name)
-                        or quote not in text
-                    ):
+                    # Блок B: структурированная идентичность альтернативы.
+                    # Источник — раздел «Suggested companies» независимого
+                    # ресурса (trustpilot), что служит доказательством
+                    # самостоятельности продукта (company); разработчик
+                    # неизвестен — не придумывать.
+                    identity = _mc_build_alt(
+                        name=name,
+                        vendor="",
+                        canonical_url=dom,
+                        product_type="standalone_product",
+                        user_task="",
+                        evidence_source_url=url,
+                        evidence_quote=quote,
+                        relationship="independent",
+                    )
+                    status, _reason = _mc_validate_alt(identity, item_name, product_url=item_url)
+                    if key in seen or status != "accepted" or quote not in text:
                         continue
                     seen.add(key)
                     found.append({
@@ -776,6 +784,10 @@ def _mc_resolve_date(raw_html, quote):
 
 from scripts.pipeline_guards import parse_json_resilient as _mc_parse_json
 from scripts.pipeline_guards import is_separate_product as _is_separate_product
+from scripts.pipeline_guards import (
+    validate_alternative_identity as _mc_validate_alt,
+    build_alternative_identity as _mc_build_alt,
+)
 
 # FIX-EVIDENCE-01 (Блок A): максимальное число повторных попыток при ошибке
 # JSON-декодирования ответа модели. Используется существующая бесплатная

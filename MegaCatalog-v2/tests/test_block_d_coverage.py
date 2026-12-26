@@ -8,18 +8,24 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from research.semantic_verifier import _coverage_diagnostics
+from research.semantic_verifier import (
+    _coverage_diagnostics,
+    _claim_exact_quote_verified,
+    _content_fingerprint,
+    _validate_quote,
+    _verify_evidence_records,
+)
 
 
-def _bundle(claims, sources=None):
-    return {"sources": sources or [], "claims": claims, "evidence": []}
+def _bundle(claims, sources=None, evidence=None):
+    return {"sources": sources or [], "claims": claims, "evidence": evidence or []}
 
 
-def _claim(cid, cat, statement, urls, entailed=None):
+def _claim(cid, cat, statement, urls, entailed=None, match_type="exact"):
     return {
         "id": cid, "category": cat, "statement": statement,
         "sourceUrls": urls, "evidenceIds": [f"ev-{cid}"],
-        "evidence_spans": [{"quote": "some quote"}],
+        "evidence_spans": [{"quote": "some quote", "match_type": match_type}],
         "conflictingClaimIds": [],
     }
 
@@ -51,14 +57,69 @@ def test_low_coverage_single_usable_source():
     assert cov["state"] == "sources_fetched_low_info"
 
 
-def test_duplicate_pages_count_unique():
-    # 10 одинаковых страниц → 1 уникальный источник
+def test_duplicate_pages_same_content_one_unique():
+    # 10 разных URL с одинаковым содержимым → 1 уникальный хеш содержимого
     claims = [_claim("c1", "capability", "Some feature works", ["https://a.example/1"])]
+    evidence = [
+        {"id": "ev-1", "sourceId": "src-1", "excerpt": "Same page content about the product"},
+    ]
+    sources = [{"url": f"https://a.example/{i}", "id": f"src-{i}"} for i in range(10)]
     cov = _coverage_diagnostics(
-        _bundle(claims, [{"url": "https://a.example/1"} for _ in range(10)]),
+        _bundle(claims, sources, evidence), {}, {}
+    )
+    # URL уникальны по адресу, но содержимое одинаковое
+    assert cov["usable_unique_urls"] == 1
+    assert cov["usable_unique_content_hashes"] == 1
+
+
+def test_different_content_multiple_hashes():
+    claims = [
+        _claim("c1", "capability", "Feature A works", ["https://a.example/1"]),
+        _claim("c2", "capability", "Feature B works", ["https://b.example/2"]),
+    ]
+    evidence = [
+        {"id": "ev-1", "sourceId": "src-1", "excerpt": "Content about feature A"},
+        {"id": "ev-2", "sourceId": "src-2", "excerpt": "Content about feature B"},
+    ]
+    sources = [{"url": "https://a.example/1", "id": "src-1"},
+               {"url": "https://b.example/2", "id": "src-2"}]
+    cov = _coverage_diagnostics(_bundle(claims, sources, evidence), {}, {})
+    assert cov["usable_unique_content_hashes"] == 2
+
+
+def test_exact_quote_requires_match_type():
+    # Наличие evidence_spans без match_type НЕ доказывает exact quote
+    c_no_match = {
+        "id": "c1", "category": "capability", "statement": "x",
+        "sourceUrls": ["https://a.example/1"], "evidenceIds": ["ev-1"],
+        "evidence_spans": [{"quote": "q"}],
+    }
+    assert _claim_exact_quote_verified(c_no_match) is False
+    # match_type exact/normalized_exact — проверка пройдена
+    assert _claim_exact_quote_verified(
+        {"evidence_spans": [{"quote": "q", "match_type": "exact"}]}
+    ) is True
+    assert _claim_exact_quote_verified(
+        {"evidence_spans": [{"quote": "q", "match_type": "normalized_exact"}]}
+    ) is True
+    # fuzzy / not_found — не exact quote
+    assert _claim_exact_quote_verified(
+        {"evidence_spans": [{"quote": "q", "match_type": "fuzzy"}]}
+    ) is False
+
+
+def test_section_counts_strict_exact_quote():
+    c1 = _claim("c1", "pricing", "Free plan", ["https://a.example/1"])  # exact
+    c2 = _claim("c2", "pricing", "Free plan", ["https://b.example/2"], match_type="fuzzy")
+    cov = _coverage_diagnostics(
+        _bundle([c1, c2], [{"url": "https://a.example/1"}, {"url": "https://b.example/2"}]),
         {}, {}
     )
-    assert cov["usable_unique_urls"] == 1
+    sec = cov["sections"]["pricing"]
+    assert sec["claims"] == 2
+    assert sec["evidence_present"] == 2
+    assert sec["exact_quote_passed"] == 1
+    assert "exact_quote_not_verified" in sec["reasons"]
 
 
 def test_section_insufficient_no_evidence():
@@ -110,16 +171,144 @@ def test_partial_confirm_state():
     assert cov["sections"]["pricing"]["semantic_verified"] == 0
 
 
+def test_content_fingerprint_normalization():
+    assert _content_fingerprint("Same   Content") == _content_fingerprint("same content")
+    assert _content_fingerprint("Different content") != _content_fingerprint("Same content")
+
+
+def test_validate_quote_technical_normalization():
+    assert _validate_quote("Hello   world", "Hello world") == "passed"
+    assert _validate_quote("Hello world", "Hello world!") == "passed"
+    assert _validate_quote("a&amp;b", "a & b") == "passed"
+    assert _validate_quote("not present", "other text") == "failed"
+    assert _validate_quote("", "text") == "not_checked"
+    assert _validate_quote("quote", "") == "not_checked"
+
+
+def test_evidence_verification_records():
+    bundle = {
+        "sources": [
+            {"id": "src-1", "url": "https://a.example/1"},
+            {"id": "src-2", "url": "https://b.example/2"},
+        ],
+        "evidence": [
+            {"id": "ev-1", "sourceId": "src-1", "excerpt": "The product supports captions export"},
+            {"id": "ev-2", "sourceId": "src-2", "excerpt": "The product does not support captions"},
+        ],
+        "claims": [
+            {
+                "id": "c1", "category": "capability",
+                "statement": "Captions export supported",
+                "evidenceIds": ["ev-1"],
+                "evidence_spans": [{"quote": "supports captions export", "match_type": "exact",
+                                    "source_url": "https://a.example/1"}],
+            },
+            {
+                "id": "c2", "category": "capability",
+                "statement": "Captions not supported",
+                "evidenceIds": ["ev-2"],
+                "evidence_spans": [{"quote": "does not support captions", "match_type": "exact",
+                                    "source_url": "https://b.example/2"}],
+            },
+        ],
+    }
+    records = _verify_evidence_records(bundle, {})
+    assert len(records) == 2
+    r1 = records[0]
+    assert r1["claim_id"] == "c1"
+    assert r1["quote_validation"] == "passed"
+    assert r1["semantic_verification"] == "not_checked"
+    assert r1["source_independence"] in ("unique", "duplicate_content")
+    assert r1["rejection_reason"] is None
+    r2 = records[1]
+    assert r2["quote_validation"] == "passed"
+    # разное содержимое → уникальные хеши
+    assert r1["content_hash"] != r2["content_hash"]
+
+
+def test_evidence_verification_duplicate_content():
+    bundle = {
+        "sources": [
+            {"id": "src-1", "url": "https://a.example/1"},
+            {"id": "src-2", "url": "https://b.example/2"},
+        ],
+        "evidence": [
+            {"id": "ev-1", "sourceId": "src-1", "excerpt": "Same page content"},
+            {"id": "ev-2", "sourceId": "src-2", "excerpt": "Same page content"},
+        ],
+        "claims": [
+            {"id": "c1", "category": "capability", "statement": "x",
+             "evidenceIds": ["ev-1"],
+             "evidence_spans": [{"quote": "Same page content", "match_type": "exact",
+                                 "source_url": "https://a.example/1"}]},
+            {"id": "c2", "category": "capability", "statement": "y",
+             "evidenceIds": ["ev-2"],
+             "evidence_spans": [{"quote": "Same page content", "match_type": "exact",
+                                 "source_url": "https://b.example/2"}]},
+        ],
+    }
+    records = _verify_evidence_records(bundle, {})
+    assert all(r["source_independence"] == "duplicate_content" for r in records)
+
+
+def test_section_diagnostics_structure():
+    claims = [
+        _claim("c1", "pricing", "$7.99 per month", ["https://a.example/1"]),
+        _claim("c2", "capability", "Feature works", ["https://b.example/2"]),
+    ]
+    bundle = _bundle(claims, [{"url": "https://a.example/1", "id": "src-1"},
+                              {"url": "https://b.example/2", "id": "src-2"}],
+                     [{"id": "ev-1", "sourceId": "src-1", "excerpt": "text one"},
+                      {"id": "ev-2", "sourceId": "src-2", "excerpt": "text two"}])
+    bundle["fetchResults"] = [
+        {"content_status": "valid_content"},
+        {"content_status": "valid_content"},
+        {"content_status": "http_error"},
+    ]
+    cov = _coverage_diagnostics(bundle, {}, {})
+    sec = cov["section_diagnostics"]["pricing"]
+    for field in ("section", "requested_pages", "successful_pages", "unique_usable_pages",
+                  "rejected_pages", "extracted_claims", "quote_passed", "semantic_entailed",
+                  "semantic_contradicted", "insufficient_claims", "insufficient_reasons", "status"):
+        assert field in sec, f"missing field: {field}"
+    assert sec["requested_pages"] == 3
+    assert sec["rejected_pages"] == 1
+
+
+def test_insufficient_reasons_categories():
+    # все источники недоступны → source_unavailable
+    claims = [_claim("c1", "capability", "x", [])]
+    cov = _coverage_diagnostics(
+        _bundle(claims, [{"url": "https://a.example/1"}]), {}, {}
+    )
+    assert "source_unavailable" in cov["insufficient_reasons"]
+    # мало источников → sparse_sources
+    claims = [_claim("c1", "capability", "x", ["https://a.example/1"])]
+    cov = _coverage_diagnostics(
+        _bundle(claims, [{"url": "https://a.example/1"}]), {}, {}
+    )
+    assert "sparse_sources" in cov["insufficient_reasons"]
+
+
 if __name__ == "__main__":
     for fn in [
         test_no_sources_state,
         test_all_sources_unavailable,
         test_low_coverage_single_usable_source,
-        test_duplicate_pages_count_unique,
+        test_duplicate_pages_same_content_one_unique,
+        test_different_content_multiple_hashes,
+        test_exact_quote_requires_match_type,
+        test_section_counts_strict_exact_quote,
         test_section_insufficient_no_evidence,
         test_section_insufficient_with_assessment,
         test_conflicting_claims_state,
         test_partial_confirm_state,
+        test_content_fingerprint_normalization,
+        test_validate_quote_technical_normalization,
+        test_evidence_verification_records,
+        test_evidence_verification_duplicate_content,
+        test_section_diagnostics_structure,
+        test_insufficient_reasons_categories,
     ]:
         fn()
         print("PASS", fn.__name__)

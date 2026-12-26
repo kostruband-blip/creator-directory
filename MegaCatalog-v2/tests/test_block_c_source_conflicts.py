@@ -35,7 +35,8 @@ def test_same_plan_two_prices_detected():
     assert conflicts[0]["conflict_type"] == "pricing_value_mismatch"
     assert conflicts[0]["severity"] == "high"
     assert conflicts[0]["status"] == "detected"
-    assert conflicts[0]["resolution"] == "unresolved"
+    assert conflicts[0]["resolution"] is None
+    assert conflicts[0]["subject"] == "monthly_price"
     assert conflicts[0]["claim_a"] == "c1" and conflicts[0]["claim_b"] == "c2"
     assert marked["c1"] == ["c2"]
 
@@ -47,11 +48,29 @@ def test_monthly_and_yearly_not_conflict():
     assert conflicts == [], "месячная и годовая цена не должны быть конфликтом"
 
 
-def test_different_currencies_not_conflict():
-    c1 = _claim("c1", "pricing", "$7.99 per month", "https://a.example/pricing")
-    c2 = _claim("c2", "pricing", "€8.50 per month", "https://b.example/pricing")
+def test_different_currencies_different_regions_not_conflict():
+    # Разные валюты из разных регионов — не противоречие (§5.6.3)
+    c1 = _claim("c1", "pricing", "$7.99 per month in the US", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "€8.50 per month in Europe", "https://b.example/pricing")
     conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
-    assert conflicts == [], "разные валюты не должны быть конфликтом"
+    assert conflicts == [], "разные валюты из разных регионов не конфликт"
+
+
+def test_same_conditions_different_currency_conflict():
+    # Одинаковые условия, разные валюты — конфликт типа currency
+    c1 = _claim("c1", "pricing", "$7.99 per month", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "€9.99 per month", "https://b.example/pricing")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) >= 1
+    assert conflicts[0]["conflict_type"] == "pricing_currency_mismatch"
+
+
+def test_context_unknown_not_assumed_same():
+    # Контекст известен в одном, unknown в другом — не сравнимо
+    c1 = _claim("c1", "pricing", "$7.99 per month in the US", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month", "https://b.example/pricing")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert conflicts == [], "неизвестный контекст не считается одинаковым"
 
 
 def test_age_ranges_mismatch_detected():
@@ -104,17 +123,118 @@ def test_helpers():
     assert _claim_is_availability("$7.99 per month plan") is False
 
 
+def test_different_plans_not_conflict():
+    # Разные тарифы одного продукта — не противоречие (§5.5)
+    c1 = _claim("c1", "pricing", "Basic plan is $7.99 per month", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "Pro plan is $19.99 per month", "https://b.example/pricing")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert conflicts == [], "разные тарифы не должны быть конфликтом"
+
+
+def test_different_regions_not_conflict():
+    # Разные регионы — не противоречие
+    c1 = _claim("c1", "pricing", "$7.99 per month in the US", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month in Europe", "https://b.example/pricing")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert conflicts == [], "разные регионы не должны быть конфликтом"
+
+
+def test_different_platforms_not_conflict():
+    # Разные платформы — не противоречие
+    c1 = _claim("c1", "pricing", "$7.99 per month on iOS", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month on Android", "https://b.example/pricing")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert conflicts == [], "разные платформы не должны быть конфликтом"
+
+
+def test_conflicting_claims_are_preserved():
+    # Конфликтные claims сохраняются в результате — не удаляются
+    c1 = _claim("c1", "pricing", "$7.99 per month", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month", "https://b.example/pricing")
+    conflicts, marked = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 1
+    # оба claim остаются в списке (не удаляются), оба помечены
+    assert marked["c1"] == ["c2"] and marked["c2"] == ["c1"]
+
+
+def test_conflict_explanation_includes_source_notes():
+    c1 = _claim("c1", "pricing", "$7.99 per month", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month", "https://b.example/pricing")
+    source_meta = {
+        "https://a.example/pricing": {"type": "official", "publishedAt": "2026-11-01"},
+        "https://b.example/pricing": {"type": "review", "publishedAt": "2026-12-01"},
+    }
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World", source_meta)
+    assert len(conflicts) == 1
+    expl = conflicts[0]["explanation"]
+    assert "official" in expl and "review" in expl
+    assert "2026-11-01" in expl or "2026-12-01" in expl
+
+
+def test_context_helpers():
+    from research.research_engine import _claim_plan_names, _claim_regions, _claim_platforms
+    assert "basic" in _claim_plan_names("Basic plan $7.99 per month")
+    assert "us" in _claim_regions("$7.99 per month in the US")
+    assert "ios" in _claim_platforms("$7.99 per month on iOS")
+
+
+def test_limit_value_mismatch():
+    c1 = _claim("c1", "limit", "Free plan allows 30 export minutes", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "Free plan allows 10 export minutes", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) >= 1
+    assert conflicts[0]["conflict_type"] == "limit_value_mismatch"
+
+
+def test_date_validity_mismatch():
+    c1 = _claim("c1", "pricing", "$7.99 per month as of 2026-01-01", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month as of 2026-11-01", "https://b.example/pricing")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) >= 1
+    assert conflicts[0]["conflict_type"] == "date_validity_mismatch"
+
+
+def test_feature_availability_mismatch():
+    c1 = _claim("c1", "capability", "The product supports video captions export", "https://a.example/features")
+    c2 = _claim("c2", "capability", "The product does not support video captions export", "https://b.example/reviews")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) >= 1
+    assert conflicts[0]["conflict_type"] == "feature_availability_mismatch"
+
+
+def test_conflict_types_registry():
+    from research.research_engine import CONFLICT_TYPES
+    for t in ("pricing_value_mismatch", "pricing_currency_mismatch",
+              "pricing_plan_mismatch", "availability_vs_pricing",
+              "limit_value_mismatch", "audience_range_mismatch",
+              "platform_availability_mismatch", "feature_availability_mismatch",
+              "date_validity_mismatch", "product_identity_mismatch"):
+        assert t in CONFLICT_TYPES
+
+
 if __name__ == "__main__":
     for fn in [
         test_same_plan_two_prices_detected,
         test_monthly_and_yearly_not_conflict,
-        test_different_currencies_not_conflict,
+        test_different_currencies_different_regions_not_conflict,
+        test_same_conditions_different_currency_conflict,
+        test_context_unknown_not_assumed_same,
         test_age_ranges_mismatch_detected,
         test_same_age_range_not_conflict,
         test_different_products_not_conflict,
         test_availability_vs_pricing_detected,
         test_conflict_model_fields,
         test_helpers,
+        test_different_plans_not_conflict,
+        test_different_regions_not_conflict,
+        test_different_platforms_not_conflict,
+        test_conflicting_claims_are_preserved,
+        test_conflict_explanation_includes_source_notes,
+        test_context_helpers,
+        test_limit_value_mismatch,
+        test_date_validity_mismatch,
+        test_feature_availability_mismatch,
+        test_conflict_types_registry,
     ]:
         fn()
         print("PASS", fn.__name__)

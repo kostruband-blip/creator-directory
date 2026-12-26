@@ -160,7 +160,7 @@ def _read_existing(run_dir: Path) -> dict:
     }
 
 
-def _save(out_path: Path, model, counts, assessments, diagnostics=None, coverage=None):
+def _save(out_path: Path, model, counts, assessments, diagnostics=None, coverage=None, evidence_records=None):
     out_path.write_text(
         json.dumps(
             {
@@ -172,6 +172,8 @@ def _save(out_path: Path, model, counts, assessments, diagnostics=None, coverage
                 "diagnostics": diagnostics or {},
                 # Блок D: диагностика покрытия (ТЗ §6.3).
                 "coverage": coverage or {},
+                # Блок D: независимая проверка каждого доказательства.
+                "evidence_verification": evidence_records or [],
             },
             ensure_ascii=False,
             indent=2,
@@ -201,17 +203,170 @@ def build_verify_prompt(rows: list) -> str:
     )
 
 
-def _coverage_diagnostics(bundle: dict, assessments: dict, diagnostics: dict) -> dict:
-    """Блок D: диагностика покрытия (ТЗ §6.3, §6.2).
+# Блок D: строгий подсчёт exact quote — присутствие полей evidence_spans
+# само по себе НЕ доказывает прохождение точной проверки цитаты.
+# Реальный результат проверки — match_type в evidence_spans:
+# exact / normalized_exact = цитата прошла точную проверку.
+_EXACT_MATCH_TYPES = ("exact", "normalized_exact")
 
-    Фиксирует по каждой секции: количество claims, прошедших exact quote
-    (есть evidence_spans/evidence), семантическую верификацию, insufficient
-    и причины недостаточности. Разделяет состояния §6.2: нет источников /
-    источники недоступны / мало информации / не подтверждают секцию /
-    противоречия / частичное подтверждение.
+
+def _norm_text(x: str) -> str:
+    return re.sub(r"\s+", " ", str(x or "")).strip().lower()
+
+
+def _content_fingerprint(text: str) -> str:
+    """Хеш нормализованного содержимого — для dedup по содержимому,
+    а не только по URL (§6.3: 10 одинаковых страниц ≠ 10 источников)."""
+    import hashlib
+    return hashlib.sha256(_norm_text(text).encode("utf-8")).hexdigest()
+
+
+def _normalize_quote_text(x: str) -> str:
+    """Техническая нормализация для проверки цитаты: пробелы, переносы
+    строк, HTML-сущности, несущественные различия форматирования.
+    Значение смысла не меняется, слова не дописываются."""
+    import html as _html
+    x = _html.unescape(str(x or ""))
+    x = re.sub(r"\s+", " ", x)
+    return x.strip().lower()
+
+
+def _validate_quote(quote: str, source_text: str) -> str:
+    """Проверка точности цитаты: цитата должна присутствовать в тексте
+    источника после технической нормализации.
+
+    Возвращает: passed / failed / not_checked (нет текста источника).
+    Нормализация применяется к обеим сторонам: HTML-сущности, пробелы,
+    переносы строк. Сравнение идёт и со сжатыми пробелами, и без
+    пробелов (технические различия форматирования не считаются
+    различием смысла).
+    """
+    if not quote:
+        return "not_checked"
+    if not source_text:
+        return "not_checked"
+    q_norm = _normalize_quote_text(quote)
+    s_norm = _normalize_quote_text(source_text)
+    if q_norm and q_norm in s_norm:
+        return "passed"
+    # технические различия форматирования (пробелы вокруг знаков)
+    q_nospace = re.sub(r"\s+", "", q_norm)
+    s_nospace = re.sub(r"\s+", "", s_norm)
+    if q_nospace and q_nospace in s_nospace:
+        return "passed"
+    return "failed"
+
+
+def _claim_exact_quote_verified(c: dict) -> bool:
+    """Результат фактической проверки цитаты (match_type), не наличие поля."""
+    for sp in c.get("evidence_spans") or []:
+        if isinstance(sp, dict):
+            if sp.get("match_type") in _EXACT_MATCH_TYPES:
+                return True
+        elif isinstance(sp, str) and sp:
+            # старый контракт без match_type — строгая проверка невозможна
+            continue
+    return False
+
+
+def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
+    """Блок D: независимая проверка каждого доказательства.
+
+    Для каждого claim/evidence-span сохраняется: claim_id, source_id,
+    quote, quote_validation (passed/failed/not_checked),
+    semantic_verification (entailed/contradicted/insufficient/not_checked),
+    content_hash (SHA-256 нормализованного содержимого),
+    source_independence (unique/duplicate_content/unknown),
+    rejection_reason.
+    """
+    import hashlib
+    claims = bundle.get("claims") or []
+    evidence = bundle.get("evidence") or []
+    sources = bundle.get("sources") or []
+    # text источника по sourceId (excerpts evidence)
+    text_by_source: dict[str, str] = {}
+    for ev in evidence:
+        sid = ev.get("sourceId")
+        if sid:
+            text_by_source[sid] = (text_by_source.get(sid) or "") + " " + str(ev.get("excerpt") or "")
+    # sourceId по URL
+    src_id_by_url = {s.get("url"): s.get("id") for s in sources}
+    # все хеши содержимого для dedup
+    all_hashes: dict[str, int] = {}
+    for ev in evidence:
+        h = _content_fingerprint(ev.get("excerpt") or "")
+        if h:
+            all_hashes[h] = all_hashes.get(h, 0) + 1
+
+    records: list[dict] = []
+    for c in claims:
+        cid = c.get("id")
+        sem = assessments.get(cid) or {}
+        verdict = sem.get("verdict")
+        if verdict in ("entailed", "contradicted"):
+            sem_status = verdict
+        elif verdict == "inconclusive":
+            sem_status = "insufficient"
+        else:
+            sem_status = "not_checked"
+        spans = c.get("evidence_spans") or []
+        if not spans and c.get("evidenceIds"):
+            spans = [{"quote": evidence_id} for evidence_id in c["evidenceIds"]]
+        for sp in spans:
+            if isinstance(sp, dict):
+                quote = sp.get("quote") or sp.get("normalized_quote") or sp.get("original_quote") or ""
+                source_url = sp.get("source_url") or ""
+            else:
+                quote = str(sp or "")
+                source_url = ""
+            if not quote:
+                continue
+            content_hash = hashlib.sha256(_normalize_quote_text(quote).encode("utf-8")).hexdigest()
+            src_id = src_id_by_url.get(source_url) or ""
+            source_text = text_by_source.get(src_id, "")
+            quote_validation = _validate_quote(quote, source_text)
+            if content_hash in all_hashes and all_hashes[content_hash] > 1:
+                independence = "duplicate_content"
+            elif source_text:
+                independence = "unique"
+            else:
+                independence = "unknown"
+            rejection_reason = None
+            if quote_validation == "failed":
+                rejection_reason = "quote_not_found_in_source"
+            elif quote_validation == "not_checked":
+                rejection_reason = "source_text_unavailable"
+            elif sem_status in ("contradicted", "insufficient"):
+                rejection_reason = f"semantic_{sem_status}"
+            records.append({
+                "claim_id": cid,
+                "source_id": src_id or source_url,
+                "quote": quote,
+                "quote_validation": quote_validation,
+                "semantic_verification": sem_status,
+                "content_hash": content_hash,
+                "source_independence": independence,
+                "rejection_reason": rejection_reason,
+            })
+    return records
+
+
+def _coverage_diagnostics(bundle: dict, assessments: dict, diagnostics: dict) -> dict:
+    """Блок D: диагностика покрытия (ТЗ §6.3, §6.2, доработка PR #162).
+
+    Фиксирует по каждой секции: requested_pages, successful_pages,
+    unique_usable_pages, rejected_pages, extracted_claims, quote_passed,
+    semantic_entailed, semantic_contradicted, insufficient_claims,
+    insufficient_reasons, status. Разделяет состояния §6.2 и категории
+    причин недостаточности: source_unavailable, sparse_sources,
+    section_unsupported, conflicting_sources, partially_supported.
+    Дedup по уникальным пригодным источникам и по уникальному
+    содержимому (хеш), а не только по URL.
     """
     claims = bundle.get("claims") or []
     sources = bundle.get("sources") or []
+    evidence = bundle.get("evidence") or []
+    fetch_results = bundle.get("fetchResults") or bundle.get("fetch_results") or []
     requested_urls = {s.get("url") for s in sources if s.get("url")}
     usable_urls = set()
     for c in claims:
@@ -219,17 +374,45 @@ def _coverage_diagnostics(bundle: dict, assessments: dict, diagnostics: dict) ->
             if u:
                 usable_urls.add(u)
 
+    # Счётчики страниц: от запрошенных к пригодным.
+    if fetch_results:
+        requested_pages = len(fetch_results)
+        rejected_pages = sum(
+            1 for fr in fetch_results
+            if isinstance(fr, dict) and fr.get("content_status") not in (None, "valid_content")
+        )
+        successful_pages = len(usable_urls)
+    else:
+        requested_pages = len(requested_urls)
+        rejected_pages = 0
+        successful_pages = len(usable_urls)
+
+    # Уникальное содержимое: хеш evidence-excerptов по URL.
+    content_by_url: dict[str, list[str]] = {}
+    for ev in evidence:
+        u = ev.get("sourceId")
+        content_by_url.setdefault(u, []).append(_norm_text(ev.get("excerpt") or ""))
+    content_hashes = {
+        _content_fingerprint(" ".join(parts))
+        for parts in content_by_url.values()
+        if any(parts)
+    }
+
     sections: dict[str, dict] = {}
     for c in claims:
         cat = c.get("category") or "unknown"
         sec = sections.setdefault(cat, {
             "claims": 0, "exact_quote_passed": 0,
+            "evidence_present": 0,
             "semantic_verified": 0, "semantic_insufficient": 0,
             "contradicted": 0, "reasons": [],
         })
         sec["claims"] += 1
-        has_quote = bool(c.get("evidence_spans")) or bool(c.get("evidenceIds"))
-        if has_quote:
+        has_evidence = bool(c.get("evidence_spans")) or bool(c.get("evidenceIds"))
+        if has_evidence:
+            sec["evidence_present"] += 1
+        exact_ok = _claim_exact_quote_verified(c)
+        if exact_ok:
             sec["exact_quote_passed"] += 1
         rec = assessments.get(c.get("id"))
         if rec:
@@ -250,8 +433,44 @@ def _coverage_diagnostics(bundle: dict, assessments: dict, diagnostics: dict) ->
         elif rec and rec.get("reason") and len(rec.get("reason", "")) > 0:
             if rec.get("reason") not in sec["reasons"]:
                 sec["reasons"].append(str(rec["reason"])[:120])
-        if not has_quote and sec["claims"] > sec["exact_quote_passed"]:
-            sec["reasons"].append("no_exact_quote_evidence")
+        if not exact_ok:
+            if not has_evidence:
+                if "no_exact_quote_evidence" not in sec["reasons"]:
+                    sec["reasons"].append("no_exact_quote_evidence")
+            elif "exact_quote_not_verified" not in sec["reasons"]:
+                sec["reasons"].append("exact_quote_not_verified")
+
+    # section_diagnostics с категориями причин недостаточности.
+    section_diagnostics: dict[str, dict] = {}
+    for cat in sorted(sections):
+        sec = sections[cat]
+        if sec["claims"] == 0:
+            status = "unsupported"
+        elif sec["semantic_verified"] == 0:
+            status = "unsupported"
+        elif sec["semantic_insufficient"] > 0:
+            status = "partially_supported"
+        else:
+            status = "supported"
+        reasons = list(sec["reasons"])
+        if status == "unsupported" and sec["claims"] == 0:
+            reasons.append("section_unsupported")
+        elif status == "partially_supported":
+            reasons.append("partially_supported")
+        section_diagnostics[cat] = {
+            "section": cat,
+            "requested_pages": requested_pages,
+            "successful_pages": successful_pages,
+            "unique_usable_pages": len(usable_urls),
+            "rejected_pages": rejected_pages,
+            "extracted_claims": sec["claims"],
+            "quote_passed": sec["exact_quote_passed"],
+            "semantic_entailed": sec["semantic_verified"],
+            "semantic_contradicted": sec["contradicted"],
+            "insufficient_claims": sec["semantic_insufficient"],
+            "insufficient_reasons": reasons,
+            "status": status,
+        }
 
     insufficient_sections = []
     for cat in sorted(sections):
@@ -284,15 +503,32 @@ def _coverage_diagnostics(bundle: dict, assessments: dict, diagnostics: dict) ->
     else:
         overall_state = "sources_confirm"
 
+    # Категории причин недостаточности (§6.2, доработка PR #162).
+    insufficient_reasons: list[str] = []
+    if overall_state in ("sources_not_found", "sources_unavailable"):
+        insufficient_reasons.append("source_unavailable")
+    if overall_state == "sources_fetched_low_info":
+        insufficient_reasons.append("sparse_sources")
+    if overall_state == "sources_conflicting":
+        insufficient_reasons.append("conflicting_sources")
+    if overall_state == "sources_partially_confirm":
+        insufficient_reasons.append("partially_supported")
+    if insufficient_sections:
+        insufficient_reasons.append("section_unsupported")
+
     return {
         "state": overall_state,
         "requested_urls": len(requested_urls),
         "usable_unique_urls": len(usable_urls),
+        "usable_unique_content_hashes": len(content_hashes),
         "sections": sections,
+        "section_diagnostics": section_diagnostics,
         "insufficient_sections": insufficient_sections,
+        "insufficient_reasons": insufficient_reasons,
         "conflicting_claims": conflict_claims,
         "note": "Не используйте общее количество URL как показатель качества. "
-                "Учитываются уникальные пригодные источники.",
+                "Учитываются уникальные пригодные источники и уникальное "
+                "содержимое (хеш).",
     }
 
 
@@ -333,9 +569,11 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     model_used = state["model"]
 
     if not pending:
-        # Блок D: даже при полной оценке покрываем диагностику покрытия.
+        # Блок D: даже при полной оценке покрываем диагностику покрытия
+        # и проверку доказательств.
         coverage = _coverage_diagnostics(bundle, assessments, diagnostics)
-        _save(out_path, model_used, counts, assessments, diagnostics, coverage)
+        evidence_records = _verify_evidence_records(bundle, assessments)
+        _save(out_path, model_used, counts, assessments, diagnostics, coverage, evidence_records)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): all claims already assessed "
             f"({len(assessments)}) coverage_state={coverage['state']} -> {out_path.name}",
@@ -405,9 +643,10 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # FIX-EVIDENCE-01 (Блок C): claim, которые не дошли до оценки в этом
     # прогоне, получают диагностический статус not_assessed.
     diagnostics, diag_counts = _finalize_diagnostics(pending, assessments, diagnostics)
-    # Блок D: диагностика покрытия (ТЗ §6.3) по секциям.
+    # Блок D: диагностика покрытия (ТЗ §6.3) и проверка доказательств.
     coverage = _coverage_diagnostics(bundle, assessments, diagnostics)
-    _save(out_path, model_used, counts, assessments, diagnostics, coverage)
+    evidence_records = _verify_evidence_records(bundle, assessments)
+    _save(out_path, model_used, counts, assessments, diagnostics, coverage, evidence_records)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
         f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "
