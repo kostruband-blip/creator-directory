@@ -10,9 +10,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research"))
 from research_engine import build_dossier, canonicalize_url, export_store_bundle, write_dossier
 
-def stable_ev_id(canon_url: str, locator: str, excerpt: str) -> str:
+def stable_ev_id(canon_url: str, locator: str, excerpt: str,
+                  full_text: str = "") -> str:
     src_id = "src-" + hashlib.sha256(canon_url.encode("utf-8")).hexdigest()[:12]
-    return "ev-" + hashlib.sha256(f"{src_id}|{locator}|{excerpt}".encode("utf-8")).hexdigest()[:12]
+    # source_version_id: при наличии полного текста — версия по hash
+    if full_text:
+        h = hashlib.sha256(full_text.encode("utf-8")).hexdigest()[:12]
+        svid = f"{src_id}-v{h}"
+    else:
+        svid = ""
+    return "ev-" + hashlib.sha256(
+        f"{src_id}|{svid}|{locator}|{excerpt}".encode("utf-8")).hexdigest()[:12]
 
 class ResearchEngineReworkTests(unittest.TestCase):
     def test_url_canonicalization_rules(self) -> None:

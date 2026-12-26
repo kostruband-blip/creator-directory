@@ -271,8 +271,12 @@ def test_aggregation_order_independent():
     assert compare_context_value(["us"], ["eu"]) == "incompatible"
     assert compare_context_value([], []) == "unknown"
     # required_context_fields по категории
-    assert required_context_fields("pricing") == ("region", "plan", "platform")
-    assert required_context_fields("limit") == ("plan",)
+    # ТЗ H: для pricing требуются валюта и период оплаты
+    assert set(required_context_fields("pricing")) == {
+        "region", "plan", "platform", "currency", "billing_period"}
+    # ТЗ H: для limit требуются период действия и единица измерения
+    assert set(required_context_fields("limit")) == {
+        "plan", "platform", "billing_period", "unit"}
     assert required_context_fields("unknown-cat") == ("region", "plan", "platform")
 
 
@@ -327,6 +331,64 @@ def test_conflict_types_registry():
         assert t in CONFLICT_TYPES
 
 
+def test_pricing_context_extracts_currency_and_period():
+    # ТЗ H: валюта и период цены — самостоятельные измерения контекста
+    from research.research_engine import _claim_context
+    ctx = _claim_context(
+        {"id": "c1", "category": "pricing", "statement": "$7.99 per month"}, {})
+    assert set(ctx.get("currency", [])) == {"$"}
+    assert set(ctx.get("billing_period", [])) == {"month"}
+
+
+def test_limit_context_extracts_unit():
+    # ТЗ H: единица измерения лимита — измерение контекста
+    from research.research_engine import _claim_context
+    ctx = _claim_context(
+        {"id": "c1", "category": "limit", "statement": "max 100 generations per day"}, {})
+    assert set(ctx.get("unit", [])) == {"day"}
+
+
+def test_pricing_currency_difference_incompatible():
+    # ТЗ H: разные валюты в контекстном измерении — incompatible
+    from research.research_engine import (
+        _contexts_comparable, _claim_context)
+    ctx1 = _claim_context(
+        {"id": "c1", "category": "pricing", "statement": "$7.99 per month"}, {})
+    ctx2 = _claim_context(
+        {"id": "c2", "category": "pricing", "statement": "€7.99 per month"}, {})
+    assert _contexts_comparable(ctx1, ctx2) == "incompatible"
+
+
+def test_pricing_period_difference_incompatible():
+    # ТЗ H: month vs year в контекстном измерении — incompatible
+    from research.research_engine import (
+        _contexts_comparable, _claim_context)
+    ctx1 = _claim_context(
+        {"id": "c1", "category": "pricing", "statement": "$7.99 per month"}, {})
+    ctx2 = _claim_context(
+        {"id": "c2", "category": "pricing", "statement": "$79.99 per year"}, {})
+    assert _contexts_comparable(ctx1, ctx2) == "incompatible"
+
+
+def test_limit_unit_difference_incompatible():
+    # ТЗ H: day vs month в контекстном измерении — incompatible
+    from research.research_engine import (
+        _contexts_comparable, _claim_context)
+    ctx1 = _claim_context(
+        {"id": "c1", "category": "limit", "statement": "max 100 per day"}, {})
+    ctx2 = _claim_context(
+        {"id": "c2", "category": "limit", "statement": "max 100 per month"}, {})
+    assert _contexts_comparable(ctx1, ctx2) == "incompatible"
+
+
+def test_audience_context_without_platform_unknown_not_supported():
+    # ТЗ H: unknown не превращается в supported — контекст без platform
+    from research.research_engine import _claim_context, compare_context_value
+    ctx = _claim_context(
+        {"id": "c1", "category": "audience", "statement": "for ages 3-8"}, {})
+    assert compare_context_value(ctx.get("platform"), []) == "unknown"
+
+
 if __name__ == "__main__":
     for fn in [
         test_same_plan_two_prices_detected,
@@ -358,6 +420,12 @@ if __name__ == "__main__":
         test_date_validity_mismatch,
         test_feature_availability_mismatch,
         test_conflict_types_registry,
+    test_pricing_context_extracts_currency_and_period,
+    test_limit_context_extracts_unit,
+    test_pricing_currency_difference_incompatible,
+    test_pricing_period_difference_incompatible,
+    test_limit_unit_difference_incompatible,
+    test_audience_context_without_platform_unknown_not_supported,
     ]:
         fn()
         print("PASS", fn.__name__)

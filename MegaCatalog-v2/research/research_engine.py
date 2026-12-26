@@ -154,12 +154,21 @@ def build_source_record(url: str, full_text) -> dict:
             "content_hash": None,
             "content_hash_status": "unknown",
             "content_hash_version": _CONTENT_HASH_VERSION,
+            "source_version_id": None,
         }
     return {
         "content_hash": _content_sha256(str(full_text)),
         "content_hash_status": "verified",
         "content_hash_version": _CONTENT_HASH_VERSION,
+        "source_version_id": _source_version_id(url, str(full_text)),
     }
+
+
+def _source_version_id(url: str, full_text: str) -> str:
+    """Номер версии содержимого источника: один URL + один hash — одна
+    версия; при смене hash — новая версия (Блок C, ТЗ H)."""
+    h = _content_sha256(str(full_text)).split(":")[-1][:12]
+    return f"{_stable_id('src', str(url))}-v{h}"
 
 
 def _normalize_text(text: str) -> str:
@@ -251,6 +260,47 @@ def _claim_dates(statement: str) -> set[str]:
     return {m.group(1) for m in _DATE_PAT.finditer(statement or "")}
 
 
+def _claim_currencies(statement: str) -> set[str]:
+    """Валюта из утверждения: символ ($, €, ₽, £, ¥) или код."""
+    st = str(statement or "")
+    out: set[str] = set()
+    for m in re.finditer(r"\$|€|₽|£|¥", st):
+        out.add(m.group(0))
+    for m in re.finditer(r"\b(usd|eur|rub|gbp|cny|руб|доллар|евро)\b", st, re.I):
+        out.add(m.group(1).lower())
+    return out
+
+
+def _claim_billing_periods(statement: str) -> set[str]:
+    """Период оплаты/действия цены: month / year / неделя и т.п."""
+    st = str(statement or "")
+    out: set[str] = set()
+    pats = {
+        "month": r"\b(?:per\s+month|monthly|each\s+month|в\s+месяц|месяц(?:ный)?)\b",
+        "year": r"\b(?:per\s+year|yearly|annually|each\s+year|в\s+год|год(?:овой)?)\b",
+    }
+    for key, pat in pats.items():
+        if re.search(pat, st, re.I):
+            out.add(key)
+    return out
+
+
+def _claim_units(statement: str) -> set[str]:
+    """Единица измерения лимита: день / месяц / действия / минуты и т.п."""
+    st = str(statement or "")
+    out: set[str] = set()
+    pats = {
+        "day": r"\b(?:per\s+day|daily|в\s+день|день)\b",
+        "month": r"\b(?:per\s+month|monthly|в\s+месяц|месяц)\b",
+        "minutes": r"\bminutes\b|минут",
+        "actions": r"\bactions\b|действий|генериру|выводов",
+    }
+    for key, pat in pats.items():
+        if re.search(pat, st, re.I):
+            out.add(key)
+    return out
+
+
 def _claim_valid_froms(statement: str) -> set[str]:
     """Даты начала действия из утверждения — только при явном указании.
 
@@ -311,6 +361,11 @@ def _claim_context(c: dict, source_meta: dict) -> dict:
         "region": sorted(_claim_regions(st)),
         "plan": sorted(_claim_plan_names(st)),
         "platform": sorted(_claim_platforms(st)),
+        # Валюта, период оплаты и единица измерения — самостоятельные
+        # измерения контекста (не совпадение по числу alone).
+        "currency": sorted(_claim_currencies(st)),
+        "billing_period": sorted(_claim_billing_periods(st)),
+        "unit": sorted(_claim_units(st)),
         "valid_from": sorted(_claim_valid_froms(st)),
         "valid_until": sorted(_claim_valid_untils(st)),
         "audience": [],
@@ -391,19 +446,32 @@ def aggregate_context_status(statuses) -> str:
 # Цена: тариф, регион, валюта, период. Возраст: возраст, тип ограничения.
 # Доступность функции: платформа, тариф, регион (если применим).
 # Лимит: тариф, период действия, единица измерения.
-_CONTEXT_REQUIRED_BY_CATEGORY = {
+# Измерения, которые БЛОКИРУЮТ сравнение значений: разные условия
+# (region/plan/platform — разные тарифы/регионы/платформы — не конфликт,
+# а разные условия).
+_CONTEXT_BLOCKING_BY_CATEGORY = {
     "pricing": ("region", "plan", "platform"),
-    # Для audience возрастной диапазон — это сравниваемое значение
-    # (конфликт audience_range_mismatch), а не измерение контекста.
     "audience": ("region", "platform"),
     "capability": ("region", "plan", "platform"),
-    "limit": ("plan",),
+    "limit": ("plan", "platform"),
+}
+
+# Измерения, которые УЧАСТВУЮТ в метке контекста конфликта, но НЕ
+# блокируют сравнение значений: валюта/период/единица именно проверяются
+# на уровне значений (currency/period conflict types). Неизвестные
+# значения остаются unknown в контекстной пометке.
+_CONTEXT_INFORMATIVE_BY_CATEGORY = {
+    "pricing": ("currency", "billing_period"),
+    "limit": ("billing_period", "unit"),
 }
 
 
 def required_context_fields(category: str) -> tuple:
     """Измерения контекста, необходимые для сравнения claims категории."""
-    return _CONTEXT_REQUIRED_BY_CATEGORY.get(category, ("region", "plan", "platform"))
+    blocking = _CONTEXT_BLOCKING_BY_CATEGORY.get(
+        category, ("region", "plan", "platform"))
+    informing = _CONTEXT_INFORMATIVE_BY_CATEGORY.get(category, ())
+    return blocking + informing
 
 
 def _contexts_comparable(ctx1: dict, ctx2: dict) -> str:
@@ -422,10 +490,21 @@ def _contexts_comparable(ctx1: dict, ctx2: dict) -> str:
     разные даты с разными значениями — это conflict_type
     date_validity_mismatch, а не различие условий (B.3).
     """
+    cat = ctx1.get("category") or ctx2.get("category") or ""
+    blocking = _CONTEXT_BLOCKING_BY_CATEGORY.get(
+        cat, ("region", "plan", "platform"))
+    informing = _CONTEXT_INFORMATIVE_BY_CATEGORY.get(cat, ())
     statuses = [
         compare_context_value(ctx1.get(key), ctx2.get(key))
-        for key in required_context_fields(ctx1.get("category") or ctx2.get("category"))
+        for key in blocking
     ]
+    # Информационные измерения (валюта/период/единица): участвуют в
+    # метке контекста только если у сторон есть значения. Отсутствие в
+    # обоих — не недостаток информации (не unknown).
+    for key in informing:
+        v1, v2 = ctx1.get(key), ctx2.get(key)
+        if v1 or v2:
+            statuses.append(compare_context_value(v1, v2))
     return aggregate_context_status(statuses)
 
 
@@ -485,11 +564,28 @@ def _detect_claim_conflicts(
     def _context_state(c1: dict, c2: dict) -> str:
         return _contexts_comparable(ctxs[c1["id"]], ctxs[c2["id"]])
 
+    def _blocking_state(c1: dict, c2: dict) -> str:
+        """Состояние по блокирующим измерениям (region/plan/platform).
+
+        Валюта/период/единица не блокируют сравнение значений — они
+        проверяются на уровне значений (currency/period conflict types).
+        """
+        cat = (ctxs[c1["id"]].get("category")
+               or ctxs[c2["id"]].get("category") or "")
+        fields = _CONTEXT_BLOCKING_BY_CATEGORY.get(
+            cat, ("region", "plan", "platform"))
+        statuses = [
+            compare_context_value(ctxs[c1["id"]].get(key),
+                                  ctxs[c2["id"]].get(key))
+            for key in fields
+        ]
+        return aggregate_context_status(statuses)
+
     def _comparable(c1: dict, c2: dict) -> bool:
         # Несовместимый контекст — не конфликт (разные условия). Неизвестный
         # контекст — недостаток информации: сравнение значений продолжается,
         # но конфликт помечается полем context_status (B.5).
-        return _context_state(c1, c2) != _CONTEXT_INCOMPATIBLE
+        return _blocking_state(c1, c2) != _CONTEXT_INCOMPATIBLE
 
     pricing = [c for c in claims if c["category"] == "pricing"]
     limit = [c for c in claims if c["category"] == "limit"]
@@ -659,9 +755,31 @@ def build_dossier(
         if entry.get("full_text"):
             candidate_src["full_text"] = str(entry.get("full_text"))
         if canon_url not in sources_by_url:
+            candidate_src["versions"] = [{
+                "source_version_id": candidate_src.get("source_version_id"),
+                "content_hash": candidate_src.get("content_hash"),
+                "content_hash_status": candidate_src.get("content_hash_status"),
+                "content_hash_version": candidate_src.get("content_hash_version"),
+                "fetched_at": fetched_at,
+            }]
             sources_by_url[canon_url] = candidate_src
         else:
             existing = sources_by_url[canon_url]
+            # Блок C (ТЗ H): повторный URL с изменённым full_text —
+            # новая версия содержимого. Старая версия не перезаписывается.
+            _existing_hashes = {
+                v.get("content_hash") for v in existing.get("versions", [])
+                if v.get("content_hash")
+            }
+            new_hash = candidate_src.get("content_hash")
+            if new_hash and new_hash not in _existing_hashes:
+                existing.setdefault("versions", []).append({
+                    "source_version_id": candidate_src.get("source_version_id"),
+                    "content_hash": candidate_src.get("content_hash"),
+                    "content_hash_status": candidate_src.get("content_hash_status"),
+                    "content_hash_version": candidate_src.get("content_hash_version"),
+                    "fetched_at": fetched_at,
+                })
             diff_fields = [f for f in ("publisher", "type", "publishedAt", "context") if existing[f] != candidate_src[f]]
             if diff_fields:
                 conflicted_source_ids.add(existing["id"])
@@ -679,10 +797,19 @@ def build_dossier(
                 raise ValueError(f"raw_sources[{idx}].snippets[{s_idx}] must be a dict")
             excerpt = _require_str(snippet.get("excerpt"), f"snippets[{s_idx}].excerpt", 10)
             locator = _require_str(snippet.get("locator"), f"snippets[{s_idx}].locator", 1)
-            ev_key = f"{source_id}|{locator}|{excerpt}"
+            # Цитата привязана к конкретной версии содержимого источника
+            # (Блок C, ТЗ H): source_version_id — версия, в которой
+            # contained этот snippet.
+            src_version_id = (
+                candidate_src.get("source_version_id")
+                or sources_by_url[canon_url].get("source_version_id")
+                or ""
+            )
+            ev_key = f"{source_id}|{src_version_id}|{locator}|{excerpt}"
             if ev_key not in evidence_by_key:
                 evidence_by_key[ev_key] = {
                     "id": _stable_id("ev", ev_key), "sourceId": source_id,
+                    "sourceVersionId": src_version_id,
                     "excerpt": excerpt, "locator": locator, "capturedAt": fetched_at,
                 }
     valid_ev_ids = {ev["id"] for ev in evidence_by_key.values()}

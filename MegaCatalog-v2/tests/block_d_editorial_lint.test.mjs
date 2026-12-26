@@ -218,7 +218,7 @@ function assert(cond, msg) {
   const issues = checkEditorialLimits(
     "The pricing plan is 7.99 dollars per month.", [claim], [claim]
   );
-  assert(issues.includes("unsupported_assertion:editorial_1"), "unsupported assertion flagged");
+  assert(issues.some((i) => i.startsWith("unsupported_assertion:editorial_1:")), "unsupported assertion flagged");
 }
 
 // 22. Утверждение о бесплатности не снимается из-за слова trial в другом месте текста (ТЗ D)
@@ -263,7 +263,7 @@ function assert(cond, msg) {
   );
   assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c9:")),
     "all-plans generalization from Basic-plan claim flagged");
-  assert(issues.includes("unsupported_assertion:editorial_1"),
+  assert(issues.some((i) => i.startsWith("unsupported_assertion:editorial_1:")),
     "assertion without supported link flagged");
 }
 
@@ -285,6 +285,58 @@ function assert(cond, msg) {
     "Product is free, works on iOS and Android, supports kids ages 3-8."
   );
   assert(atoms.length >= 3, "composite assertion split into atomic facts");
+}
+
+// 29. Возраст: claim «рекомендовано 3–8» не подтверждает «строго 3–12»
+{
+  const claim = passedClaim({
+    id: "c11", category: "audience",
+    statement: "Recommended for ages 3-8 years" });
+  const issues = checkEditorialLimits(
+    "Strictly available for children aged 3-12 years.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c11:")),
+    "age range mismatch flagged");
+  assert(issues.some((i) => i.startsWith("unsupported_assertion:")),
+    "age-hardened assertion not supported");
+}
+
+// 30. Возраст: одинаковые диапазоны — supported
+{
+  const claim = passedClaim({
+    id: "c12", category: "audience",
+    statement: "Strictly available for children aged 3-8 years" });
+  const issues = checkEditorialLimits(
+    "Strictly available for children aged 3-8 years.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link")),
+    "matching age ranges supported");
+}
+
+// 31. Валюта и период: claim в USD за месяц не подтверждает EUR за год
+{
+  const claim = passedClaim({
+    id: "c13", category: "pricing",
+    statement: "The basic plan costs $7.99 per month" });
+  const issues = checkEditorialLimits(
+    "The basic plan costs €7.99 per year.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_currency_not_in_claim")),
+    "currency mismatch flagged");
+  assert(issues.some((i) => i.includes("assertion_period_mismatch")),
+    "period mismatch flagged");
+}
+
+// 32. Атомарное разбиение в основном процессе: «бесплатный и работает на
+//     Android» — два факта, поддержка одного не подтверждает другой
+{
+  const freeClaim = passedClaim({
+    id: "c14", category: "pricing", statement: "The product is free" });
+  const issues = checkEditorialLimits(
+    "The product is free and works on Android.", [freeClaim], [freeClaim]
+  );
+  assert(issues.some((i) => i.startsWith("ungrounded_assertion:editorial_1:atomic_2")),
+    "atomic platform fact without support flagged");
 }
 
 if (failed > 0) {

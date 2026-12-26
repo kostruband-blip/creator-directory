@@ -740,6 +740,19 @@ def _mc_infer_item_task(material: list[dict], item_name: str) -> str:
     return ", ".join(parts)
 
 
+# Синоним-группы аудитории: kids/children/toddlers/preschoolers — одна
+# аудитория (малые дети), students/schoolchildren/teenagers — другая.
+# Разные группы (детский vs взрослый) — противоречие; синонимы — нет.
+_MC_AUDIENCE_GROUPS = {
+    "kids": "young", "children": "young", "toddlers": "young",
+    "preschoolers": "young",
+    "students": "students", "schoolchildren": "students",
+    "teenagers": "teens",
+    "adults": "adults",
+    "families": "families",
+}
+
+
 def _mc_compare_tasks(original_task: dict, candidate_task: dict) -> str:
     """Сравнение структурированных задач: equivalent/related/different/insufficient.
 
@@ -750,20 +763,49 @@ def _mc_compare_tasks(original_task: dict, candidate_task: dict) -> str:
     o, c = original_task, candidate_task
     if not o.get("quote") or not c.get("quote"):
         return "insufficient"
-    o_action, o_object = o.get("action"), o.get("object")
-    c_action, c_object = c.get("action"), c.get("object")
+    o_action = set(o.get("action") or set())
+    o_object = set(o.get("object") or set())
+    c_action = set(c.get("action") or set())
+    c_object = set(c.get("object") or set())
+    o_outcome = set(o.get("outcome") or set())
+    c_outcome = set(c.get("outcome") or set())
+    o_aud = set(o.get("audience") or set())
+    c_aud = set(c.get("audience") or set())
     if not o_action and not o_object:
         return "insufficient"
     if not c_action and not c_object:
         return "insufficient"
+
+    def _contradicts(a: set, b: set) -> bool:
+        # противоречие: известны у обеих сторон, но не пересекаются
+        return bool(a) and bool(b) and not (a & b)
+
+    # outcome: если известен у обеих — должен быть совместим
+    if _contradicts(o_outcome, c_outcome):
+        return "different"
+    # audience: если известен у обеих — не должен противоречить.
+    # Синонимы одной группы (kids vs children) — не противоречие;
+    # разные группы (детский vs взрослый) — противоречие.
+    o_groups = {_MC_AUDIENCE_GROUPS.get(a, a) for a in o_aud}
+    c_groups = {_MC_AUDIENCE_GROUPS.get(a, a) for a in c_aud}
+    if o_groups and c_groups and not (o_groups & c_groups):
+        return "different"
+
     action_match = bool(o_action & c_action)
     object_match = bool(o_object & c_object)
+    # ТЗ H: action и object — обязательные компоненты задачи. Совпадение
+    # по ключевым словам без полного совпадения объекта не равно
+    # эквивалентности (create games vs create musical games — related).
     if action_match and object_match:
-        # противоречие по назначению: разные объекты задачи при совпадающем
-        # действии — не equivalent
-        if o_object and c_object and not (o_object & c_object):
-            return "different"
-        return "equivalent"
+        # полное совпадение объекта: все объекты одной задачи должны
+        # присутствовать в другой
+        obj_equal = not (o_object - c_object) and not (c_object - o_object)
+        act_equal = not (o_action - c_action) and not (c_action - o_action)
+        if act_equal and obj_equal:
+            return "equivalent"
+        # одинаковое действие, частично разные объекты — related,
+        # не equivalent
+        return "related"
     if action_match or object_match:
         return "related"
     return "different"

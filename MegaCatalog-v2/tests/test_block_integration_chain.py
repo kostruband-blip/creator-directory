@@ -150,14 +150,15 @@ def test_full_chain_claim_evidence_verification():
     assert raw_sources[0]["full_text"], "raw_sources хранит полный текст"
 
     # Reальный claim, привязанный к snippet: evidence_id вычисляется
-    # как в build_dossier (stable id: src_id|locator|excerpt).
-    from research.research_engine import _stable_id, canonicalize_url
+    # как в build_dossier (stable id: src_id|src_version_id|locator|excerpt).
+    from research.research_engine import _stable_id, canonicalize_url, _content_sha256
     canon = canonicalize_url(page["url"])
     src_id = _stable_id("src", canon)
+    src_version_id = f"{src_id}-v{_content_sha256(page['text']).split(':')[-1][:12]}"
     # locator, который _build_raw_sources кладёт в snippet
     locator = ("Text substring from fetched webpage "
                "(whitespace/punctuation-normalized)")
-    ev_id = _stable_id("ev", f"{src_id}|{locator}|{excerpt}")
+    ev_id = _stable_id("ev", f"{src_id}|{src_version_id}|{locator}|{excerpt}")
     claim = {
         "id": "c1", "category": "capability",
         "statement": "Sago Mini World is a creative sandbox game for children",

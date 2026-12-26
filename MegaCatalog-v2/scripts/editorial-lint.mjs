@@ -13,7 +13,7 @@ const FREE_ASSERTION_PAT = /(^|[^a-z])free(?!\s*(?:trial|пробн|test))(?:\s*
 const TRIAL_PAT = /trial|пробный|пробный период|test/i;
 
 // Признаки фактического утверждения (требует подключенного claim).
-const FACTUAL_PAT = /(free|бесплатн|цена|price|pricing|tariff|тариф|подписк|возраст|age|\d+\s*(?:лет|years)|функци|feature|поддержк|ограничен|limit)/i;
+const FACTUAL_PAT = /(free|бесплатн|цена|price|pricing|tariff|тариф|подписк|возраст|age|\d+\s*(?:лет|years)|функци|feature|поддержк|ограничен|limit|ios|android|windows|macos|linux|платформ)/i;
 
 // Преувеличения (запрещённые обобщения).
 const ALL_PLANS_PAT = /все\s+(?:\w+\s+)*(?:тарифы|планы)|каждый\s+(?:\w+\s+)*тариф|all\s+(?:\w+\s+)*plans|every\s+(?:\w+\s+)*plan|all\s+(?:\w+\s+)*tiers/i;
@@ -56,18 +56,53 @@ export function splitAssertions(text) {
  * возраст / доступность и т.п. Подтверждение одного факта не может
  * автоматически подтверждать остальные (ТЗ D: атомарные утверждения).
  */
+// Категории фактов в тексте: цена, платформа, возраст, доступность, лимит.
+const _FACT_CATEGORY_PATS = [
+  ["pricing", /(free|бесплатн|цена|price|pricing|tariff|тариф|подписк|cost)/i],
+  ["platform", /(ios|android|web|windows|macos|linux|платформ)/i],
+  ["audience", /(возраст|age|лет|years|детей|kids|children|дошкольн)/i],
+  ["limit", /(ограничен|limit|в\s+день|per\s+day|в\s+месяц|per\s+month)/i],
+];
+
+function _factCategories(text) {
+  const cats = new Set();
+  for (const [cat, pat] of _FACT_CATEGORY_PATS) {
+    if (pat.test(String(text || ""))) cats.add(cat);
+  }
+  return cats;
+}
+
+/**
+ * Разбить составное утверждение на атомарные факты. Разделитель —
+ * союзы «и»/«and»/«;» между **разными** категориями фактов:
+ * «бесплатный и работает на Android» — два факта. Факт одной категории
+ * («поддерживает Android и iOS») остаётся одним атомом: платформы
+ * проверяются отдельно внутри validateAssertionClaimLink.
+ */
 export function splitAtomicAssertions(assertionText) {
   const text = String(assertionText || "").trim();
   if (!text) return [];
-  // Разделитель по союзам: «и», «а также», «кроме того», «, and», «, и»
   const parts = text.split(/(?:,|;|\band\b|\ba\s+also\b|\balso\b|,\s*и\s+|\s+и\s+)/i)
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
-  // Если разбивка не дала больше одного факта — оставляем как есть
-  return parts.map((s, i) => ({
-    assertion_id: `atomic_${i + 1}`,
-    text: s,
-  }));
+  // Объединяем части одной категории фактов обратно в один атом
+  const atoms = [];
+  let current = parts[0];
+  let currentCats = _factCategories(current);
+  for (let i = 1; i < parts.length; i++) {
+    const nextCats = _factCategories(parts[i]);
+    const overlap = [...currentCats].some((c) => nextCats.has(c));
+    if (!overlap) {
+      atoms.push({ assertion_id: `atomic_${atoms.length + 1}`, text: current });
+      current = parts[i];
+      currentCats = nextCats;
+    } else {
+      current = `${current}, ${parts[i]}`;
+      currentCats = new Set([...currentCats, ...nextCats]);
+    }
+  }
+  atoms.push({ assertion_id: `atomic_${atoms.length + 1}`, text: current });
+  return atoms;
 }
 
 /**
@@ -95,6 +130,25 @@ export function linkClaims(assertionText, claims) {
  * Возвращает { status: "supported" | "insufficient" | "contradicted",
  * reasons: [] }.
  */
+const _CURRENCY_PAT = /\$|€|₽|£|¥|(?:\b| )(usd|eur|rub|gbp|cny|руб|доллар|евро)(?:\b| )/gi;
+const _PERIOD_PAT = /(per\s+(?:month|year)|monthly|yearly|annually|in\s+a\s+month|every\s+month|every\s+year|в\s+месяц|в\s+год|месяц(?:ный)?|год(?:овой)?)/gi;
+
+function _currencies(text) {
+  return new Set((String(text || "").match(_CURRENCY_PAT) || []).map((x) => x.toLowerCase()));
+}
+function _periods(text) {
+  return new Set((String(text || "").match(_PERIOD_PAT) || []).map((x) => x.toLowerCase()));
+}
+function _ageRanges(text) {
+  const out = [];
+  const re = /(?:ages?\s*|от\s*)?(\d+)\s*(?:[-–]|to|—)\s*(\d+)\s*(?:лет|years)?/gi;
+  let m;
+  while ((m = re.exec(String(text || ""))) !== null) {
+    out.push({ lo: parseInt(m[1], 10), hi: parseInt(m[2], 10) });
+  }
+  return out;
+}
+
 export function validateAssertionClaimLink(assertionText, claim) {
   const reasons = [];
   const aText = String(assertionText || "").toLowerCase();
@@ -111,7 +165,18 @@ export function validateAssertionClaimLink(assertionText, claim) {
   if (AGE_HARD_PAT.test(aText) && !AGE_HARD_PAT.test(cText)) {
     reasons.push("assertion_hardens_age_recommendation");
   }
-  // 3. Ценовые значения: каждое число в утверждении должно присутствовать
+  // 3. Предмет утверждения: значимые токены утверждения должны
+  //    присутствовать в claim (частичное совпадение не значит поддержку)
+  const aToks = significantTokens(aText);
+  const cToks = significantTokens(cText);
+  if (aToks.size > 0) {
+    let present = 0;
+    for (const t of aToks) if (cToks.has(t)) present += 1;
+    if (present / aToks.size < 0.5) {
+      reasons.push("assertion_subject_not_in_claim");
+    }
+  }
+  // 4. Ценовые значения: каждое число в утверждении должно присутствовать
   //    в claim, и наоборот для ценовых утверждений
   const aNums = new Set((aText.match(/\d+(?:[.,]\d+)?/g) || []));
   const cNums = new Set((cText.match(/\d+(?:[.,]\d+)?/g) || []));
@@ -120,6 +185,28 @@ export function validateAssertionClaimLink(assertionText, claim) {
     const missing = [...aNums].filter((n) => !cNums.has(n));
     if (missing.length > 0) {
       reasons.push("assertion_value_not_in_claim:" + missing.join(","));
+    }
+  }
+  // 5. Валюта: явная валюта в утверждении должна быть в claim
+  const aCur = _currencies(aText);
+  const cCur = _currencies(cText);
+  if (aCur.size > 0) {
+    for (const cur of aCur) {
+      if (!cCur.has(cur)) {
+        reasons.push("assertion_currency_not_in_claim:" + cur);
+      }
+    }
+  }
+  // 6. Период оплаты: month ≠ year
+  const aPer = _periods(aText);
+  const cPer = _periods(cText);
+  if (aPer.size > 0 && cPer.size > 0) {
+    const aMonthly = [...aPer].some((p) => /month|месяц/i.test(p));
+    const cMonthly = [...cPer].some((p) => /month|месяц/i.test(p));
+    const aYearly = [...aPer].some((p) => /year|год/i.test(p));
+    const cYearly = [...cPer].some((p) => /year|год/i.test(p));
+    if ((aMonthly && cYearly && !cMonthly) || (aYearly && cMonthly && !cYearly)) {
+      reasons.push("assertion_period_mismatch");
     }
   }
   // 4. Платформы: утверждение не должно распространять claim на другие
@@ -135,13 +222,17 @@ export function validateAssertionClaimLink(assertionText, claim) {
       if (!cPlats.has(p)) reasons.push("assertion_platform_not_in_claim:" + p);
     }
   }
-  // 5. Возрастные диапазоны: утверждение не должен распространять claim
-  const aAges = aText.match(/(?:от|ages?\s*)\s*(\d+(?:\s*[-–]\s*\d+)?)\s*(?:лет|years)?/gi) || [];
-  const cAges = cText.match(/(?:от|ages?\s*)\s*(\d+(?:\s*[-–]\s*\d+)?)\s*(?:лет|years)?/gi) || [];
-  if (aAges.length > 0 && cAges.length === 0) {
-    reasons.push("assertion_age_not_in_claim");
+  // 6. Возраст: диапазон в утверждении должен совпадать с диапазоном в
+  //    claim (поддержка «от 3 до 8» не подтверждает «от 3 до 12»)
+  const aAges = _ageRanges(aText);
+  const cAges = _ageRanges(cText);
+  if (aAges.length > 0) {
+    const ok = aAges.every((ar) => cAges.some((cr) => cr.lo === ar.lo && cr.hi === ar.hi));
+    if (!ok) {
+      reasons.push("assertion_age_range_not_in_claim");
+    }
   }
-  // 6. Бесплатность: утверждение free требует free в claim (не trial)
+  // 8. Бесплатность: утверждение free требует free в claim (не trial)
   if (FREE_ASSERTION_PAT.test(aText) && !FREE_ASSERTION_PAT.test(cText)) {
     reasons.push("assertion_free_not_in_claim");
   }
@@ -149,6 +240,60 @@ export function validateAssertionClaimLink(assertionText, claim) {
     return { status: "insufficient", reasons };
   }
   return { status: "supported", reasons: [] };
+}
+
+/**
+ * Проверка одного атомарного утверждения: связь с claims, статусы,
+ * смысловое соответствие. Фактуальный атом без supported link —
+ * неsupported (insufficient, не пропуск).
+ */
+function _checkAtomicAssertion(atom, sentence, allClaims, issues) {
+  const linked = linkClaims(atom.text, allClaims);
+  // 1. связь с claims и проверка их статуса/проверок/конфликтов
+  const badClaimIds = [];
+  for (const l of linked) {
+    const c = l.claim;
+    if ((c.conflictingClaimIds || []).length > 0) {
+      issues.push(`conflict_claim_in_editorial:${c.id}`);
+    }
+    if (!claimStatusUsable(c)) {
+      // Недостаток доказательств: неизвестный/отсутствующий статус или
+      // непройденная проверка — claim нельзя использовать как подтверждение
+      issues.push(`insufficient_claim_in_editorial:${c.id}`);
+      badClaimIds.push(c.id);
+    }
+  }
+  // 2. Проверка, что связанные claims действительно подтверждают
+  //    утверждение: token-link — предварительный поиск, смысловое
+  //    соответствие проверяется отдельно (validateAssertionClaimLink).
+  const supportedLinks = [];
+  for (const l of linked) {
+    // Подтверждение требует и статус claim (allowlist) и смысловое
+    // соответствие: без одного из двух — недостаток доказательств.
+    if (!claimStatusUsable(l.claim)) {
+      continue;
+    }
+    const v = validateAssertionClaimLink(atom.text, l.claim);
+    if (v.status === "supported") {
+      supportedLinks.push(l);
+    } else if (v.status === "contradicted") {
+      issues.push(`contradicted_claim_in_editorial:${l.claim.id}`);
+    } else {
+      issues.push(`unsupported_assertion_link:${l.claim.id}:${v.reasons.join("|")}`);
+    }
+  }
+  // 3. Фактуальный атом: если нет ни одного supported link —
+  //    недостаточно обосновано (insufficient, не пропуск).
+  const factual = FACTUAL_PAT.test(atom.text);
+  if (factual && linked.length === 0) {
+    issues.push(`ungrounded_assertion:${sentence.assertion_id}:${atom.assertion_id}`);
+  } else if (factual && supportedLinks.length === 0) {
+    issues.push(`unsupported_assertion:${sentence.assertion_id}:${atom.assertion_id}`);
+  }
+  // 4. усиление факта (проверка по всем связанным claims: claim
+  //    рассматривается как предмет обобщения, независимо от
+  //    поддерживающей силы link)
+  issues.push(...checkStrengthening(atom.text, linked));
 }
 
 /**
@@ -234,54 +379,13 @@ export function checkEditorialLimits(text, allClaims = [], supportedClaims = [])
   const assertions = splitAssertions(text);
 
   for (const a of assertions) {
-    const linked = linkClaims(a.text, allClaims);
-    // 1. связь с claims и проверка их статуса/проверок/конфликтов
-    const badClaimIds = [];
-    for (const l of linked) {
-      const c = l.claim;
-      if ((c.conflictingClaimIds || []).length > 0) {
-        issues.push(`conflict_claim_in_editorial:${c.id}`);
-      }
-      if (!claimStatusUsable(c)) {
-        // Недостаток доказательств: неизвестный/отсутствующий статус или
-        // непройденная проверка — claim нельзя использовать как подтверждение
-        issues.push(`insufficient_claim_in_editorial:${c.id}`);
-        badClaimIds.push(c.id);
-      }
+    // Атомарные утверждения: составное утверждение разбивается на
+    // проверяемые факты (цена / платформа / возраст / ...). Подтверждение
+    // одного факта не подтверждает другие.
+    const atoms = splitAtomicAssertions(a.text);
+    for (const atom of atoms) {
+      _checkAtomicAssertion(atom, a, allClaims, issues);
     }
-    // 2. Проверка, что связанные claims действительно подтверждают
-    //    утверждение: token-link — предварительный поиск, смысловое
-    //    соответствие проверяется отдельно (validateAssertionClaimLink).
-    //    Атомарные утверждения: подтверждение одного факта не
-    //    автоматически подтверждает другие.
-    const supportedLinks = [];
-    for (const l of linked) {
-      // Подтверждение requires и статус claim (allowlist) и смысловое
-      // соответствие: без одного из двух — недостаток доказательств.
-      if (!claimStatusUsable(l.claim)) {
-        continue;
-      }
-      const v = validateAssertionClaimLink(a.text, l.claim);
-      if (v.status === "supported") {
-        supportedLinks.push(l);
-      } else if (v.status === "contradicted") {
-        issues.push(`contradicted_claim_in_editorial:${l.claim.id}`);
-      } else {
-        issues.push(`unsupported_assertion_link:${l.claim.id}:${v.reasons.join("|")}`);
-      }
-    }
-    // 3. Фактуальное утверждение: если нет ни одного supported link —
-    //    недостаточно обосновано (insufficient, не пропуск).
-    const factual = FACTUAL_PAT.test(a.text);
-    if (factual && linked.length === 0) {
-      issues.push(`ungrounded_assertion:${a.assertion_id}`);
-    } else if (factual && supportedLinks.length === 0) {
-      issues.push(`unsupported_assertion:${a.assertion_id}`);
-    }
-    // 4. усиление факта (проверка по всем связанным claims: claim
-    //    рассматривается как предмет обобщения, независимо от
-    //    поддерживающей силы link)
-    issues.push(...checkStrengthening(a.text, linked));
   }
 
   // 4. бесплатность: editorial не должен заявлять продукт как free, если
