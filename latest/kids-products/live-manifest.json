@@ -432,7 +432,7 @@
   {
     "path": "deploy/batch-request.json",
     "size": 196,
-    "sha256": "1614083d42369887"
+    "sha256": "707a33458f849730"
   },
   {
     "path": "deploy/pull_mega.sh",
@@ -510,6 +510,11 @@
     "sha256": "cd72512c7ea5825e"
   },
   {
+    "path": "docs/РЕЗУЛЬТАТЫ-УТИЛИЗАЦИИ-ДЕФЕКТОВ-2026-12-26.md",
+    "size": 10637,
+    "sha256": "15687a4d4dec5083"
+  },
+  {
     "path": "docs/РУКОВОДСТВО-ПО-МЕГАКАТАЛОГУ.md",
     "size": 27346,
     "sha256": "6ac04543bb69ea3b"
@@ -561,8 +566,13 @@
   },
   {
     "path": "research/automatic_pipeline.py",
-    "size": 9614,
-    "sha256": "48e6bc475ec646db"
+    "size": 15186,
+    "sha256": "239fdc984eabd759"
+  },
+  {
+    "path": "research/content_validator.py",
+    "size": 12800,
+    "sha256": "64426facc0bea591"
   },
   {
     "path": "research/editorial_writer.py",
@@ -586,8 +596,8 @@
   },
   {
     "path": "research/gemini_pipeline.py",
-    "size": 78067,
-    "sha256": "6e45978e17b9a1bf"
+    "size": 87724,
+    "sha256": "d04bb60eab3e4468"
   },
   {
     "path": "research/gemini_state.py",
@@ -626,8 +636,8 @@
   },
   {
     "path": "scripts/build-full-cards.py",
-    "size": 59927,
-    "sha256": "5538b89b2883a5b5"
+    "size": 59553,
+    "sha256": "d74dcb6901e13920"
   },
   {
     "path": "scripts/build-static-site.mjs",
@@ -700,6 +710,11 @@
     "sha256": "52188604013fa95e"
   },
   {
+    "path": "scripts/price_classifier.py",
+    "size": 38503,
+    "sha256": "10861e8f3d6ab85d"
+  },
+  {
     "path": "scripts/publish-pipeline.mjs",
     "size": 4131,
     "sha256": "8637a1a98bd41657"
@@ -721,8 +736,8 @@
   },
   {
     "path": "scripts/run-draft-pipeline.mjs",
-    "size": 15519,
-    "sha256": "1344b281cd0d87ab"
+    "size": 15052,
+    "sha256": "d1ab8ff4c661561d"
   },
   {
     "path": "scripts/run-requested-batch.sh",
@@ -746,8 +761,8 @@
   },
   {
     "path": "scripts/ui-template.mjs",
-    "size": 3885,
-    "sha256": "fd1516a12cb2c247"
+    "size": 4549,
+    "sha256": "8940dfe2632268e5"
   },
   {
     "path": "scripts/verify-posix-adapter.sh",
@@ -1055,6 +1070,11 @@
     "sha256": "e89cde6f48075937"
   },
   {
+    "path": "tests/test_automatic_pipeline_fetch.py",
+    "size": 21351,
+    "sha256": "212e3e07b0184c8f"
+  },
+  {
     "path": "tests/test_category_synonyms.py",
     "size": 4482,
     "sha256": "eb6424b47590ac29"
@@ -1066,8 +1086,8 @@
   },
   {
     "path": "tests/test_fix_evidence_01.py",
-    "size": 45385,
-    "sha256": "dd920cd74a6d0a33"
+    "size": 56396,
+    "sha256": "90d2e88c0e21aedf"
   },
   {
     "path": "tests/test_fix_site_origin_deploy.py",
@@ -1080,14 +1100,34 @@
     "sha256": "3bae617d98b5efb4"
   },
   {
+    "path": "tests/test_price_classifier.py",
+    "size": 39343,
+    "sha256": "7373596287f3f1ad"
+  },
+  {
     "path": "tests/test_research_engine.py",
     "size": 21983,
     "sha256": "3b52f94de4386075"
   },
   {
+    "path": "tests/test_sections_and_report.py",
+    "size": 13855,
+    "sha256": "83416f97dc187991"
+  },
+  {
+    "path": "tests/test_source_validation.py",
+    "size": 17552,
+    "sha256": "a922bb2275a0f5b5"
+  },
+  {
     "path": "tests/test_verify_prompt.py",
     "size": 3026,
     "sha256": "697cf907f7504709"
+  },
+  {
+    "path": "tests/ui-price-filter.test.mjs",
+    "size": 4223,
+    "sha256": "3f0d8c5033516f74"
   },
   {
     "path": "tsconfig.json",

@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"use_cases\":[{\"use_case_id\":\"uc-1\",\"problem\":\"родитель хочет занять ребенка безопасным образовательным контентом и отслеживать его успехи\",\"target_user\":\"родитель ребенка в возрасте от 2 до 7 лет\",\"workflow\":[\"открыть родительскую панель (parents dashboard) в меню для взрослых (grownups menu)\",\"посмотреть сводку активности ребенка, предпочтений и изучаемых областей\"],\"expected_output\":\"получить представление о том, что ребенок исследует и какие навыки развивает\",\"required_features\":[\"parents dashboard\"],\"limitations\":[],\"missing_evidence\":[],\"evidence\":[{\"source_url\":\"https://www.curiousworld.com/about\",\"source_type\":\"official\",\"exact_quote\":\"Via the parent’s dashboard you have comprehensive guidance & insight into what they’re learning. It provides a summary of your child’s activities, preferences, and the learning areas they’re gaining the most exposure to within Curious World.\",\"supports\":\"родительская панель предоставляет сводку активностей и предпочтений ребенка\"}]},{\"use_case_id\":\"uc-2\",\"problem\":\"родитель хочет настроить приложение под нескольких детей разного возраста\",\"target_user\":\"родитель нескольких детей\",\"workflow\":[\"перейти в меню для взрослых (grownups menu)\",\"добавить профили для детей (до 4 детей) с учетом их возраста\"],\"expected_output\":\"персонализированный опыт для каждого ребенка\",\"required_features\":[\"child profiles personalization\"],\"limitations\":[],\"missing_evidence\":[],\"evidence\":[{\"source_url\":\"https://www.curiousworld.com/faq\",\"source_type\":\"official\",\"exact_quote\":\"You can create profiles for up to 4 children in the Grownups Menu. Not only that, but the entire experience will be customized according to each child’s age.\",\"supports\":\"можно создавать профили для четырех детей с настройкой под их возраст через меню для взрослых\"}]}],\"alternatives\":[{\"name\":\"веб-приложение и iOS приложение\",\"note\":\"сервис доступен на устройствах iOS и через веб-приложение, а также на Apple TV\",\"exact_quote\":\"Curious World is available on the Apple App Store and as a Web App\",\"source_url\":\"https://www.curiousworld.com/\"}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tJtgMOXCW+bpeEYyoby5PAHK3Hc291KHne+6MCJ+x+8N0chWcK1v+FA07LgHKT9OEoCs2YLddDvutmsxWPnTfuyvApKiraNdrHQUhgN8BHR7ns8MZa/dnwV/I2tz4+VVSPZ8Pczr1mPq3aWpnWdSu3WxG1dl2YTXpp1vRcCkR0bR/ORH/qowjfKkOIE57w9pg3o13dBLtnUkIRIK8="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0,
+      "citationMetadata": {
+        "citationSources": [
+          {
+            "startIndex": 652,
+            "endIndex": 871,
+            "uri": "https://www.curiousworld.com/about",
+            "license": ""
+          }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3392,
+    "candidatesTokenCount": 482,
+    "totalTokenCount": 3874,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3392
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "cvcva-zQJoCjvdIPs5m28AI"
+}

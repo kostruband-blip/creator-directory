@@ -1,0 +1,47 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"use_cases\":[{\"use_case_id\":\"uc-1\",\"problem\":\"Ребенок избегает письменных заданий, не знает, с чего начать, и чувствует себя неуверенно перед чистым листом бумаги\",\"target_user\":\"Родители детей от 6 до 12 лет, которые не любят писать или испытывают трудности с идеями\",\"workflow\":[\"Ребенок заходит в программу и создает своего уникального животного персонажа с помощью инструментов рисования или стикеров\",\"Ребенок использует подсказки в заданиях и творческих упражнениях, чтобы пошагово составить короткий отчет или историю о своем персонаже\",\"Готовая работа отправляется на проверку квалифицированным тьюторам, которые дают поддерживающую и конструктивную обратную связь\"],\"expected_output\":\"Ребенок преодолевает страх чистого листа, развивает воображение и получает персональную обратную связь, которая укрепляет его уверенность в письме\",\"required_features\":[\"Creating An Animal\",\"Writing Prompts\",\"Personalized tutor feedback\"],\"limitations\":[],\"missing_evidence\":[],\"evidence\":[{\"source_url\":\"https://www.nightzookeeper.com/help/who-is-night-zookeeper-for\",\"source_type\":\"docs\",\"exact_quote\":\"Night Zookeeper is a great fit for children who: Avoid writing tasks at home or school Say they “don’t know what to write” Feel overwhelmed by blank pages Need encouragement to build writing confidence The program breaks writing into smaller, manageable activities, helping children get started without feeling pressured to produce long pieces straight away.\",\"supports\":\"Описывает проблему и подход к детям, избегающим письма\"},{\"source_url\":\"https://www.nightzookeeper.com/support/user-guide\",\"source_type\":\"docs\",\"exact_quote\":\"For ages 7+, children will be asked to write a short report to describe their animal, and be offered helpful prompts to do this. All animal reports that your child completes will be sent to our team of tutors for feedback, helping your child improve their writing skills.\",\"supports\":\"Описывает шаг создания отчета об животном и отправку тьюторам\"}]},{\"use_case_id\":\"uc-2\",\"problem\":\"Родитель хочет превратить экранное время ребенка в полезное и увлекательное занятие для изучения языка\",\"target_user\":\"Родители, ищущие образовательные онлайн-инструменты для занятий дома или в рамках домашнего обучения (homeschool)\",\"workflow\":[\"Родитель входит в родительскую панель управления (parent dashboard), чтобы настроить профиль и уровень сложности под возраст и навыки ребенка\",\"Ребенок проходит интерактивные уроки, учебные испытания (challenges) и развивающие игры, которые прокачивают правописание и словарный запас\",\"Родитель отслеживает прогресс ребенка в режиме реального времени через встроенные отчеты в панели управления\"],\"expected_output\":\"Экранное время ребенка используется с пользой для освоения программы языковых искусств (Language Arts), а родитель может контролировать успехи через отчеты\",\"required_features\":[\"Dashboard\",\"Curriculum Challenges\",\"Skill Games\"],\"limitations\":[],\"missing_evidence\":[],\"evidence\":[{\"source_url\":\"https://www.nightzookeeper.com/support\",\"source_type\":\"docs\",\"exact_quote\":\"If you want to turn screen time into learning time, Night Zookeeper is an ideal choice. It transforms digital play into reading, writing, and creativity practice, so every minute online helps your child build valuable skills.\",\"supports\":\"Описывает превращение экранного времени в обучение\"},{\"source_url\":\"https://www.nightzookeeper.com/support/user-guide\",\"source_type\":\"docs\",\"exact_quote\":\"The parent dashboard is where you can manage your account and your child’s account... In your dashboard you turn certain features on or off, adjust difficulty levels, send assignments, and track your child’s progress through the program.\",\"supports\":\"Описывает функционал родительской панели управления\"}]}],\"alternatives\":[{\"name\":\"Night Zookeeper Book Series\",\"note\":\"Печатные книги и наборы активности для продолжения приключений и развития навыков чтения вне экрана\",\"exact_quote\":\"Continue your child's Night Zoo adventure offline with the Night Zookeeper book series!\",\"source_url\":\"https://www.nightzookeeper.com/\"}]}",
+            "thoughtSignature": "EqMBCqABAVjVB3tjTSJvQg4Ie9mS5yFq/EyV3iN63kqdxo3qcD22XU5cXhIeE3WIVIaOVOuRYPxDaorgdLMHPl7S1AMCi6s9X74FLOm6dIQfrXdNGlLixKwWuxYC3I088BHnshiHEZOsYiEqdHF8CrTfwR3LcjD0JCtXRtwWD2qXuzDSpYT6wBu6XO9kZgWArneV/k1RHGQReVLbfN/3V9QV2cwO3A=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0,
+      "citationMetadata": {
+        "citationSources": [
+          {
+            "startIndex": 1100,
+            "endIndex": 1456,
+            "uri": "https://www.nightzookeeper.com/help/who-is-night-zookeeper-for",
+            "license": ""
+          },
+          {
+            "startIndex": 1631,
+            "endIndex": 1900,
+            "uri": "https://www.nightzookeeper.com/support/user-guide",
+            "license": ""
+          }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 6914,
+    "candidatesTokenCount": 919,
+    "totalTokenCount": 7833,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 6914
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "aPcva4iTB8uJxs0PrKGH0Ao"
+}

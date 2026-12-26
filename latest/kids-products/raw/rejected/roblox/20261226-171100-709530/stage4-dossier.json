@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "stage4-dossier-v1",
+  "publishable": false,
+  "item": {
+    "id": "roblox",
+    "name": "Roblox",
+    "kind": "ai_service"
+  },
+  "sources": [
+    {
+      "id": "src-00520c31d0c7",
+      "url": "https://about.roblox.com/",
+      "publisher": "about.roblox.com",
+      "type": "official",
+      "publishedAt": null,
+      "fetchedAt": "2026-12-26T17:11:51Z",
+      "checkedAt": "2026-12-26T17:11:51Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    }
+  ],
+  "sourceConflicts": [],
+  "conflictedSourceIds": [],
+  "evidence": [
+    {
+      "id": "ev-8a035dd816d2",
+      "sourceId": "src-00520c31d0c7",
+      "excerpt": "Explore our vast library of games and discover new adventures all the time.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T17:11:51Z"
+    },
+    {
+      "id": "ev-941621fed6ed",
+      "sourceId": "src-00520c31d0c7",
+      "excerpt": "Roblox is built to grow with you, helping our youngest users gradually develop digital independence as they mature, and aligning access to games and features with users' ages.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T17:11:51Z"
+    },
+    {
+      "id": "ev-5ecdbf4450cb",
+      "sourceId": "src-00520c31d0c7",
+      "excerpt": "Explore the cutting-edge generative AI tools that help creators build faster, and bring their wildest ideas to life with intelligent assistance.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T17:11:51Z"
+    },
+    {
+      "id": "ev-28bad5bb9697",
+      "sourceId": "src-00520c31d0c7",
+      "excerpt": "See how we architect systems to seamlessly support millions of concurrent experiences around the world.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T17:11:51Z"
+    },
+    {
+      "id": "ev-f7ada475ce76",
+      "sourceId": "src-00520c31d0c7",
+      "excerpt": "We know that no system is perfect, so work to strengthen our safety protections every day.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T17:11:51Z"
+    },
+    {
+      "id": "ev-85304e741d59",
+      "sourceId": "src-00520c31d0c7",
+      "excerpt": "Roblox is a one-of-a-kind destination for gamers and developers. Discover viral experiences or create the next mega hit.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-26T17:11:51Z"
+    }
+  ],
+  "candidateClaims": [
+    {
+      "id": "clm-be3152bd1362",
+      "itemId": "roblox",
+      "category": "capability",
+      "statement": "Платформа Roblox предлагает библиотеку игр для поиска новых приключений.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-8a035dd816d2"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Explore our vast library of games and discover new adventures all the time.",
+          "normalized_quote": "Explore our vast library of games and discover new adventures all the time.",
+          "start_offset": 726,
+          "end_offset": 801,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://about.roblox.com/",
+          "final_url": "https://about.roblox.com/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261226-171100-709530/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-693f3edf73e9",
+      "itemId": "roblox",
+      "category": "capability",
+      "statement": "Платформа Roblox создана для пользователей любого возраста и помогает развивать цифровую независимость по мере взросления.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-941621fed6ed"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Roblox is built to grow with you, helping our youngest users gradually develop digital independence as they mature, and aligning access to games and features with users' ages.",
+          "normalized_quote": "Roblox is built to grow with you, helping our youngest users gradually develop digital independence as they mature, and aligning access to games and features with users' ages.",
+          "start_offset": 1019,
+          "end_offset": 1194,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://about.roblox.com/",
+          "final_url": "https://about.roblox.com/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261226-171100-709530/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-d48dc0e68837",
+      "itemId": "roblox",
+      "category": "capability",
+      "statement": "Roblox предоставляет инструменты генеративного искусственного интеллекта для помощи создателям в быстрой разработке.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-5ecdbf4450cb"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Explore the cutting-edge generative AI tools that help creators build faster, and bring their wildest ideas to life with intelligent assistance.",
+          "normalized_quote": "Explore the cutting-edge generative AI tools that help creators build faster, and bring their wildest ideas to life with intelligent assistance.",
+          "start_offset": 1477,
+          "end_offset": 1621,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://about.roblox.com/",
+          "final_url": "https://about.roblox.com/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261226-171100-709530/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-2ed4cdca8946",
+      "itemId": "roblox",
+      "category": "capability",
+      "statement": "Платформа Roblox поддерживает миллионы одновременных игровых сессий по всему миру благодаря своей инфраструктуре.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-28bad5bb9697"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "See how we architect systems to seamlessly support millions of concurrent experiences around the world.",
+          "normalized_quote": "See how we architect systems to seamlessly support millions of concurrent experiences around the world.",
+          "start_offset": 1365,
+          "end_offset": 1468,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://about.roblox.com/",
+          "final_url": "https://about.roblox.com/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261226-171100-709530/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-5ba4640d2b7f",
+      "itemId": "roblox",
+      "category": "caveat",
+      "statement": "Платформа Roblox признает, что ни одна система безопасности не является идеальной, и ежедневно работает над укреплением своих средств защиты.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-f7ada475ce76"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "We know that no system is perfect, so work to strengthen our safety protections every day.",
+          "normalized_quote": "We know that no system is perfect, so work to strengthen our safety protections every day.",
+          "start_offset": 1787,
+          "end_offset": 1877,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://about.roblox.com/",
+          "final_url": "https://about.roblox.com/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261226-171100-709530/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-768e485602ad",
+      "itemId": "roblox",
+      "category": "alternative",
+      "statement": "Платформа Roblox представляет собой уникальное направление для геймеров и разработчиков, где можно находить вирусные впечатления или создавать новые хиты.",
+      "volatile": true,
+      "reviewAfter": "2027-01-25",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-85304e741d59"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Roblox is a one-of-a-kind destination for gamers and developers. Discover viral experiences or create the next mega hit.",
+          "normalized_quote": "Roblox is a one-of-a-kind destination for gamers and developers. Discover viral experiences or create the next mega hit.",
+          "start_offset": 590,
+          "end_offset": 710,
+          "match_type": "exact",
+          "heading": null,
+          "source_url": "https://about.roblox.com/",
+          "final_url": "https://about.roblox.com/",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261226-171100-709530/alternative.attempt-0.txt",
+          "section": "alternative"
+        }
+      ]
+    }
+  ],
+  "evidenceCoverage": {
+    "evidenceCount": 6,
+    "linkedCategories": [
+      "alternative",
+      "capability",
+      "caveat"
+    ],
+    "missingSections": [
+      "limit",
+      "pricing"
+    ]
+  },
+  "claimVerification": {
+    "allPending": true,
+    "verifiedCount": 0,
+    "note": "Research Engine collects pending candidates only; Fact Checker verifies Claims."
+  },
+  "gaps": [
+    "Missing sourced coverage for section: limit",
+    "Missing sourced coverage for section: pricing"
+  ],
+  "aiUsed": true
+}

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Пользователь хочет учить иностранный язык, математику, шахматы или музыку с помощью веселых и коротких уроков.\",\n      \"target_user\": \"Человек, желающий бесплатно и в игровой форме освоить новые навыки или язык.\",\n      \"workflow\": [\n        \"Человек заходит на сайт и нажимает кнопку начала работы, чтобы зарегистрироваться или войти в существующий аккаунт.\",\n        \"Выбирает подходящий курс из доступных направлений, таких как изучение языков, шахматы или математику.\",\n        \"Проходит короткие уроки формата 'bite-sized', зарабатывает очки, открывает новые уровни и развивает навыки чтения, письма, аудирования и разговорной речи.\"\n      ],\n      \"expected_output\": \"Получение реальных навыков общения и прогресс в обучении через игровые элементы.\",\n      \"required_features\": [\n        \"курсы языков, шахмат и математики\",\n        \"быстрые короткие уроки\",\n        \"система очков и уровней\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.duolingo.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"The most fun way to learn languages, chess, and more!\",\n          \"supports\": \"подтверждает наличие курсов языков, шахмат и других предметов\"\n        },\n        {\n          \"source_url\": \"https://www.duolingo.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"With quick, bite-sized lessons, you’ll earn points and unlock new levels while gaining real-world communication skills.\",\n          \"supports\": \"описывает формат быстрых уроков и начисление очков\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Duolingo English Test\",\n      \"note\": \"Платформа для тестирования уровня владения английским языком как альтернатива традиционным экзаменам.\",\n      \"exact_quote\": \"The future of English proficiency testing.\",\n      \"source_url\": \"https://www.duolingo.com/about\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3sUjympGI7znuERmpSWlFrCG//j3t+jHsJNHQHA9YcvDlqIYYNfaFzrHO01b1gQTqamaFW8jqvkcVqWdnaLZdL5HE/frFHZZ3jLEKtzlRlGuTXlIE4YvF3J2YA0MBjRqF6wY9AGc7lXwQOCu0ZtALZDo4seIxFmsJ4Zv4COWzX6A0xlmLpWhwjopiXeS4+Bw35SxK2WHlCu/xY7/A=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 6180,
+    "candidatesTokenCount": 549,
+    "totalTokenCount": 6729,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 6180
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Yfcva-i0Bqq5kdUP5eGokAc"
+}

@@ -165,35 +165,13 @@ for (const entry of entries) {
       reason: sem.assessments?.[r.claim.id]?.reason || r.reasons.join("; "),
     }));
 
-  if (!supportedClaims.some((c) => c.category === "alternative")) {
-    const peer = entries.find((o) => o.slug !== slug && o.bundle.sources.length > 0);
-    if (peer) {
-      const peerSrc = peer.bundle.sources[0];
-      const srcId = sources.some((s) => s.id === peerSrc.id) ? peerSrc.id : `src-peer-${peer.slug}`;
-      if (!sources.some((s) => s.id === srcId)) {
-        sources.push({ ...peerSrc, id: srcId });
-      }
-      const evId = `ev-peer-${slug}-${peer.slug}`;
-      const peerName = peer.dossier.item.name;
-      evidence.push({
-        id: evId,
-        sourceId: srcId,
-        excerpt: `${peerName} (${peerSrc.url})`,
-        locator: "catalog-peer#alternative",
-        capturedAt: nowIso,
-      });
-      supportedClaims.push({
-        id: `clm-peer-${slug}-${peer.slug}`,
-        itemId: item.id,
-        category: "alternative", statement: ` качестве близкой альтернативы в каталоге представлена позиция ${peerName}.`,
-        volatile: true,
-        reviewAfter,
-        status: "supported",
-        evidenceIds: [evId],
-        contradictingEvidenceIds: [],
-      });
-    }
-  }
+  // Блок E: первопричина убрана — peer-инжекция искусственного
+  // alternative-claim удалена. Alternative-claim строится только из
+  // подтверждённых source-materials данного продукта. Синтетическая
+  // peer-alternation не является доказательством и не должна проходить
+  // QG. Если у продукта нет подтверждённого alternative-claim, секция
+  // остаётся отсутствующей и описывается как insufficient_evidence,
+  // без подмены синтетикой.
 
   const validEvidenceIds = [...new Set(supportedClaims.flatMap((c) => c.evidenceIds))];
   const composed = cc.composeCardDraft({

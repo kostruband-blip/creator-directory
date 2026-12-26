@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Пользователь хочет находить новые виртуальные приключения, играть в игры или создавать собственные проекты на платформе.\",\n      \"target_user\": \"Геймер или разработчик\",\n      \"workflow\": [\n        \"Перейти на главную страницу платформы и изучить библиотеку доступных игр.\",\n        \"Нажать кнопку присоединения или создания для участия в виртуальных приключениях.\"\n      ],\n      \"expected_output\": \"Доступ к библиотеке игр и инструментам для создания контента.\",\n      \"required_features\": [\n        \"Библиотека игр\",\n        \"Инструменты для создания\"\n      ],\n      \"limitations\": [\n        \"На странице представлена только общая обзорная информация без детальных пошаговых инструкций интерфейса.\"\n      ],\n      \"missing_evidence\": [\n        \"Отсутствуют детальные технические руководства пользователя и спецификации разработчика на предоставленных страницах.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://about.roblox.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Find your game Explore our vast library of games and discover new adventures all the time.\",\n          \"supports\": \"Подтверждает наличие библиотеки игр для поиска новых приключений.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Использование генеративного ИИ\",\n      \"note\": \"Помогает создателям быстрее строить проекты и воплощать идеи с помощью интеллектуальных помощников.\",\n      \"exact_quote\": \"Explore the cutting-edge generative AI tools that help creators build faster, and bring their wildest ideas to life with intelligent assistance.\",\n      \"source_url\": \"https://about.roblox.com/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3u9bSQJLByXJ/yn/Nrq5Iixs16c7fRPGR3hqtAb9nZjGoA1lGeto3lUZI+9IhSje4MpYpxn+CC/Ipr7+UUJl0eoqOhC00hHbW9m5uGfK93Xj8ayryjT0+jXjqOp8TU2OhmQ6mtHXXw92JBZqul/ng8P468EiGW7fQPVp8nX79RrmC0vvdkpudhPhDyKpyxCzGA9UbOmUC2iJOrLtGo="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 7738,
+    "candidatesTokenCount": 436,
+    "totalTokenCount": 8174,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 7738
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "RPcva-jEJ46K7M8Ps6qW0Q8"
+}
