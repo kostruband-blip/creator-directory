@@ -44,6 +44,19 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
         except json.JSONDecodeError:
             if _att == 1:
                 raise
+    # D.6: очистка зачинов в начале lead. Модель часто начинает lead с
+    # разговорных вводных «Слушай, / Смотри, / Знаешь, / Понимаешь,» — они
+    # нарушают лаконичность каталога. Удаляем их с начала lead (с запятой
+    # или без), не трогая остальный текст.
+    _lead = str(data.get("lead") or "")
+    _cleaned = re.sub(
+        r"^\s*(?:Слушай[,.]?|Смотри[,.]?|Знаешь[,.]?|Понимаешь[,.]?|Так[,.]?|Итак[,.]?)\s*",
+        "",
+        _lead,
+    )
+    if _cleaned != _lead:
+        data["lead"] = _cleaned.strip()
+
     lbl = "\u0414\u0430\u043d\u043d\u044b\u0435 \u0441\u0432\u0435\u0440\u0435\u043d\u044b \u0441 \u043f\u0435\u0440\u0432\u043e\u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430\u043c\u0438"
     on_lbl = "\u043d\u0430"
     data["disclosure"] = f"{lbl} ({sources_count}) {on_lbl} {checked_date}."

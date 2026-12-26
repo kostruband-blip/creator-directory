@@ -5,8 +5,17 @@ req_id = sys.argv[1] if len(sys.argv) > 1 else "manual"
 # Multi-catalog: пути из env с дефолтами, защищающими текущий каталог.
 MC_ROOT = pathlib.Path(os.environ.get("MC_ROOT", "/opt/megacatalog"))
 MC_DATA = pathlib.Path(os.environ.get("MC_DATA", "/var/lib/megacatalog"))
-MC_EXPORTS_DIR = pathlib.Path(os.environ.get("MC_EXPORTS_DIR", str(MC_ROOT / "data" / "exports")))
 MC_CATALOG = (os.environ.get("MC_CATALOG", "").strip() or "").strip()
+
+# C.1: изоляция по MC_CATALOG. Если MC_CATALOG задан и MC_EXPORTS_DIR не
+# передан явно — дефолтим /var/lib/megacatalog-<MC_CATALOG>/exports (как в
+# run-batch.sh). Иначе publish-run-report.py читает датасет основного каталога
+# (MC_ROOT/data/exports) и смешивает прогоны — это и была причина смешения в
+# c33fc89 (MC_CATALOG=kids-products → status.json с approved=28 saas-инструментов).
+if MC_CATALOG and "MC_EXPORTS_DIR" not in os.environ:
+    MC_EXPORTS_DIR = pathlib.Path(f"/var/lib/megacatalog-{MC_CATALOG}/exports")
+else:
+    MC_EXPORTS_DIR = pathlib.Path(os.environ.get("MC_EXPORTS_DIR", str(MC_ROOT / "data" / "exports")))
 
 out_root = pathlib.Path("/tmp/mc-status-export")
 if out_root.exists():
@@ -84,11 +93,32 @@ sugg_p = MC_DATA / "tab-suggestions" / "tab-suggestions.json"
 if sugg_p.exists() and sugg_p.stat().st_size <= MAX_BYTES:
     shutil.copy2(sugg_p, run_dir / "tab-suggestions.json")
 
+# C.2: профиль — для непустого MC_CATALOG не подставляем дефолт "saas",
+# а используем MC_CATALOG (или явный MC_PROFILE). Иначе kids-прогон откатывался
+# к profile=saas и смешивался с основным каталогом.
+MC_PROFILE_VAL = os.environ.get("MC_PROFILE", "").strip()
+if not MC_PROFILE_VAL:
+    MC_PROFILE_VAL = MC_CATALOG or "saas"
+
+# C.3: перенос 5 полей из .last-deploy-status.json в status.json
+_deploy_status = {}
+_ds_status_p = MC_DATA / ".last-deploy-status.json"
+if _ds_status_p.exists():
+    try:
+        _deploy_status = json.loads(_ds_status_p.read_text(encoding="utf-8"))
+    except Exception:
+        _deploy_status = {}
+
 status = {
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "catalog": MC_CATALOG or "main",
-    "profile": os.environ.get("MC_PROFILE", "saas"),
+    "profile": MC_PROFILE_VAL,
+    "vercel_deploy_status": _deploy_status.get("vercel_deploy_status"),
+    "deployment_id": _deploy_status.get("deployment_id"),
+    "deployment_url": _deploy_status.get("deployment_url"),
+    "production_verified": _deploy_status.get("production_verified"),
+    "deployment_error": _deploy_status.get("deployment_error"),
     "approved_count": len(approved_slugs),
     "approved_slugs": approved_slugs,
     "last_rejected": rejected_report,
@@ -144,6 +174,71 @@ sync_proc = subprocess.run(
     check=False,
 )
 (run_dir / "sync-diff.txt").write_text((sync_proc.stdout or "") + (sync_proc.stderr or ""), encoding="utf-8")
+
+# MC_FULL_RAW_AND_HTTP_EXPORT
+import pathlib as _pl
+import shutil as _sh
+import os as _os
+import json as _js
+
+_mc_data = _pl.Path(_os.environ.get("MC_DATA") or "/var/lib/megacatalog")
+_max_file_bytes = 15 * 1024 * 1024
+_raw_manifest = {"copied": [], "skipped": []}
+
+for _sub in ("research", "rejected-runs"):
+    _base = _mc_data / _sub
+    if not _base.exists():
+        continue
+    _slug_dirs = set()
+    for _gr in _base.rglob("gemini-runs"):
+        if _gr.is_dir():
+            _slug_dirs.add(_gr.parent)
+    for _sd in sorted(_slug_dirs):
+        _runs = sorted(p for p in (_sd / "gemini-runs").iterdir() if p.is_dir())
+        if not _runs:
+            continue
+        _latest = _runs[-1]
+        _bucket = "rejected" if _sub == "rejected-runs" else "approved"
+        _dst = run_dir / "raw" / _bucket / _sd.name / _latest.name
+        _dst.mkdir(parents=True, exist_ok=True)
+        for _jf in sorted(_latest.glob("*.json")):
+            if not _jf.is_file():
+                continue
+            _sz = _jf.stat().st_size
+            _rel = str(_dst.relative_to(run_dir) / _jf.name).replace("\\", "/")
+            if _sz > _max_file_bytes:
+                _raw_manifest["skipped"].append({"path": _rel, "bytes": _sz, "reason": "exceeds_15mb"})
+                continue
+            _sh.copy2(_jf, _dst / _jf.name)
+            _raw_manifest["copied"].append({"path": _rel, "bytes": _sz})
+
+_http_env = _os.environ.get("MC_RAW_HTTP_DIR")
+_http_src = _pl.Path(_http_env) if _http_env else None
+if not _http_src or not _http_src.exists():
+    _http_root = _mc_data / "raw-http"
+    if _http_root.exists():
+        _cands = sorted((p for p in _http_root.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime)
+        if _cands:
+            _http_src = _cands[-1]
+
+if _http_src and _http_src.exists():
+    _http_dst = run_dir / "raw-http" / _http_src.name
+    _http_dst.mkdir(parents=True, exist_ok=True)
+    for _hf in sorted(_http_src.iterdir()):
+        if not _hf.is_file():
+            continue
+        _sz = _hf.stat().st_size
+        _rel = str(_http_dst.relative_to(run_dir) / _hf.name).replace("\\", "/")
+        if _sz > _max_file_bytes:
+            _raw_manifest["skipped"].append({"path": _rel, "bytes": _sz, "reason": "exceeds_15mb"})
+            continue
+        _sh.copy2(_hf, _http_dst / _hf.name)
+        _raw_manifest["copied"].append({"path": _rel, "bytes": _sz})
+
+(run_dir / "raw-manifest.json").write_text(
+    _js.dumps(_raw_manifest, ensure_ascii=False, indent=2) + "\n",
+    encoding="utf-8",
+)
 
 wt = pathlib.Path("/tmp/mc-status-wt")
 if wt.exists():

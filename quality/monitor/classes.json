@@ -29,7 +29,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-15T21:28:47Z",
+      "checked_at": "2026-12-26T08:46:40Z",
       "failures": 0,
       "final_url": "https://brilliant.org/",
       "http_status": 200,
@@ -54,7 +54,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-15T21:28:47Z",
+      "checked_at": "2026-12-26T08:46:40Z",
       "failures": 0,
       "final_url": "https://www.cambly.com/english",
       "http_status": 200,
@@ -65,15 +65,15 @@
       "changes": [
         {
           "kind": "not_checked",
-          "new": 0,
+          "new": 403,
           "target": "https://www.chess.com/",
-          "why": "robots.txt is closed to visitors (HTTP 401/403)"
+          "why": "access denied (HTTP 403): not bypassed"
         }
       ],
-      "checked_at": "2026-12-15T21:28:47Z",
+      "checked_at": "2026-12-26T08:46:40Z",
       "failures": 0,
       "final_url": "https://www.chess.com/",
-      "http_status": 0,
+      "http_status": 403,
       "ok": false
     },
     "chessify": {
@@ -212,7 +212,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-23T08:49:46Z",
+      "checked_at": "2026-12-26T08:46:40Z",
       "failures": 0,
       "final_url": "https://mathema.me/en",
       "http_status": 200,
@@ -291,7 +291,7 @@
       "ok": true
     },
     "vipkid": {
-      "action": "RECHECK_REQUIRED",
+      "action": "HUMAN_REVIEW_REQUIRED",
       "changes": [
         {
           "kind": "site_down",
@@ -300,8 +300,8 @@
           "why": ""
         }
       ],
-      "checked_at": "2026-12-23T08:49:46Z",
-      "failures": 1,
+      "checked_at": "2026-12-26T08:46:40Z",
+      "failures": 2,
       "final_url": "https://www.vipkid.com/",
       "http_status": 200,
       "ok": false
@@ -309,7 +309,7 @@
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-23T08:49:46Z",
+    "checked_at": "2026-12-26T08:46:40Z",
     "duplicates": [],
     "issues": {
       "brilliant": [
@@ -373,6 +373,13 @@
     {
       "avg_score": 73.0,
       "date": "2026-12-23",
+      "duplicates": 0,
+      "pages_with_issues": 11,
+      "problem_cards": 5
+    },
+    {
+      "avg_score": 73.8,
+      "date": "2026-12-26",
       "duplicates": 0,
       "pages_with_issues": 11,
       "problem_cards": 5

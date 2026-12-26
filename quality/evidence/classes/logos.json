@@ -1,0 +1,1056 @@
+{
+  "schema_version": "1.0",
+  "item_id": "logos",
+  "catalog": "classes",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-26T08:39:27Z",
+  "checked_at": "2026-12-26T08:46:36Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://logos-school.com/",
+      "title": "Logos School 🏫 Школа, де діти щасливі, а батьки задоволені",
+      "type": "official_website",
+      "retrieved_at": "2026-12-26T08:39:27Z",
+      "last_checked_at": "2026-12-26T08:39:27Z",
+      "http_status": 200,
+      "final_url": "https://www.logos-school.com/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Logos School 🏫 Школа, де діти щасливі, а батьки задоволені"
+        },
+        {
+          "id": "s2",
+          "text": "Школа має власну ефективну методику освіти школярів, яка полягає в розумінні мотивації як рушійної сили в освіті дитини. Київ: 0676466340 Дніпро: 0670096600"
+        },
+        {
+          "id": "s3",
+          "text": "… навчання. Що Ми Пропонуємо? Для молодшої школи 1. Piskel: учні вивчають створення анімації та піксельних мультфільмів. 2. Програмування на Code.org: курси візуального програмування, які розвивають логічне мислення та навички комп’ютерної грамотності. 3. …"
+        },
+        {
+          "id": "s4",
+          "text": "… формат дитячого садка, але до школи ще не йдуть. 2. У першій половині дня проходять усі основні інтелектуальні заняття: математика, грамота, читання, навколишній світ, експерименти та English. 3. У другій половині дня — всі додаткові курси та студії: …"
+        },
+        {
+          "id": "s5",
+          "text": "… пропусками можуть продовжувати відвідувати школу. Які предмети вивчаються поглиблено? Ми завжди приділяємо особливу увагу англійській мові, але загалом ви самостійно обираєте предмети для поглибленого вивчення. Якщо учень у 8-му класі, а знання відстають …"
+        },
+        {
+          "id": "s6",
+          "text": "page language: en"
+        },
+        {
+          "id": "s7",
+          "text": "… в 4 роки, а вже з 5 років діти йдуть навчатися за програмою PreSchool! Наша програма PreSchool розрахована на дітей 5–6 років, які вже переросли формат дитячого садка, але до школи ще не йдуть. 2. У першій половині дня проходять усі основні …"
+        }
+      ],
+      "content_sha256": "0d188dca4fe5063d07d66a5f75499dba36281ca70a803d96c1392df87acb4520"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "ages",
+      "value": "5-6",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s7"
+      ],
+      "checked_at": "2026-12-26T08:39:27Z",
+      "confidence": "high",
+      "notes": "the age stated on the official page"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "learning_lang",
+      "value": "english-lang",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s6"
+      ],
+      "checked_at": "2026-12-26T08:39:27Z",
+      "confidence": "low",
+      "notes": "only the site's interface language is known; the language of the lessons is not stated"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "name",
+      "value": "Logos",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-26T08:39:27Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "purpose",
+      "value": "Школа має власну ефективну методику освіти школярів, яка полягає в розумінні мотивації як рушійної сили в освіті дитини. Київ: 0676466340 Дніпро: 0670096600",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-26T08:39:27Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "subject",
+      "value": [
+        "coding",
+        "english",
+        "math"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-001#s4",
+        "src-001#s5"
+      ],
+      "checked_at": "2026-12-26T08:39:27Z",
+      "confidence": "high",
+      "notes": "subjects named on the page: coding, english, math"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "url",
+      "value": "https://www.logos-school.com/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-26T08:39:27Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-26T08:39:27Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-26T08:39:31Z",
+    "profile": "classes",
+    "model_version": "gemini-3.1-flash-lite-preview",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "06e008e42cbaf31a7bcaeba567a4a109afcd909bdf0692ebe898d29cd310b480",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Logos is a school offering programs for children including coding, English, and math.",
+          "claims": [
+            "claim-003",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "The PreSchool program is for children aged 5-6.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "The site says the interface language is English.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": []
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Logos — это школа, предлагающая программы для детей, включая программирование, английский язык и математику.",
+          "claims": [
+            "claim-003",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Программа PreSchool предназначена для детей в возрасте 5-6 лет.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "На сайте сказано, что язык интерфейса — английский.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": []
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Logos — це школа, що пропонує програми для дітей, включаючи програмування, англійську мову та математику.",
+          "claims": [
+            "claim-003",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Програма PreSchool призначена для дітей віком 5-6 років.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "На сайті сказано, що мова інтерфейсу — англійська.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": []
+      }
+    },
+    "alternatives": [],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: trial_lesson, price",
+      "partially verified (hedged in the text): learning_lang",
+      "no licence found: texts, images and fragments of the source are not copied (own wording only)",
+      "no safety, medical or educational promises are made (nothing in the sources can prove them)"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-005"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-26T08:45:27Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-flash-lite-latest",
+      "writer_model_version": "gemini-3.1-flash-lite-preview",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "06e008e42cbaf31a7bcaeba567a4a109afcd909bdf0692ebe898d29cd310b480",
+      "summary": {
+        "verified": 2,
+        "partially_verified": 1,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 3
+      },
+      "critical_errors": [
+        {
+          "id": "card.learning_lang",
+          "kind": "card_field",
+          "text": "card.learning_lang: the card says \"ukrainian\", the sources say \"english-lang\""
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "card.learning_lang: the card's value differs from the sources - a person checks and fixes the card"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "Logos is a school offering programs for children including coding, English, and math.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-005",
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-005"
+          ],
+          "values": [
+            "Logos",
+            "https://www.logos-school.com/",
+            [
+              "coding",
+              "english",
+              "math"
+            ],
+            [
+              "coding",
+              "english",
+              "math"
+            ]
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-001#s3",
+            "src-001#s4"
+          ],
+          "source_urls": [
+            "https://www.logos-school.com/"
+          ],
+          "evidence_quote": "Logos School 🏫 Школа, де діти щасливі, а батьки задоволені",
+          "checker_verdict": "supported",
+          "explanation": "The quotes confirm it is a school offering coding, English, and math.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "The PreSchool program is for children aged 5-6.",
+          "type": "age_claim",
+          "types": [
+            "age_claim",
+            "audience_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            "5-6"
+          ],
+          "source_refs": [
+            "src-001#s7"
+          ],
+          "source_urls": [
+            "https://www.logos-school.com/"
+          ],
+          "evidence_quote": "Наша програма PreSchool розрахована на дітей 5–6 років",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly states the PreSchool program is for children 5-6 years old.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "format.1",
+          "section": "format",
+          "lang": "en",
+          "text": "The site says the interface language is English.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            "english-lang"
+          ],
+          "source_refs": [
+            "src-001#s6"
+          ],
+          "source_urls": [
+            "https://www.logos-school.com/"
+          ],
+          "evidence_quote": "page language: en",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly indicates that the page language is English.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.subject",
+          "field": "subject",
+          "card_value": "math",
+          "evidence_values": [
+            [
+              "coding",
+              "english",
+              "math"
+            ]
+          ],
+          "claim_ids": [
+            "claim-005"
+          ],
+          "status": "VERIFIED",
+          "critical": false,
+          "explanation": ""
+        },
+        {
+          "id": "card.learning_lang",
+          "field": "learning_lang",
+          "card_value": "ukrainian",
+          "evidence_values": [
+            "english-lang"
+          ],
+          "claim_ids": [
+            "claim-002"
+          ],
+          "status": "CONTRADICTED",
+          "critical": true,
+          "explanation": "the card says \"ukrainian\", the sources say \"english-lang\""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Educational center providing online math tutoring for schoolchildren.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [
+            "claim-003",
+            "claim-005",
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Logos",
+            "https://www.logos-school.com/",
+            [
+              "coding",
+              "english",
+              "math"
+            ]
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-001#s4"
+          ],
+          "source_urls": [
+            "https://www.logos-school.com/"
+          ],
+          "evidence_quote": "",
+          "checker_verdict": "partially_supported",
+          "explanation": "It is a school with math and schoolchildren programs, but online tutoring is not mentioned.",
+          "rule_notes": [
+            "the words it copied are not in the named quote - a model's own words are not proof"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "Live lessons help students master the school curriculum and prepare for exams.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "No quotes mention mastering the school curriculum or exam preparation.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "unverified": 2
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-26T08:46:36Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "06e008e42cbaf31a7bcaeba567a4a109afcd909bdf0692ebe898d29cd310b480",
+      "fact_check_version": 1,
+      "review_key": "1:06e008e42cbaf31a:1",
+      "scores": {
+        "information_value": {
+          "score": 7.3,
+          "explanation": "3 of 5 key facts in the text (subject, language of the lessons, ages); unknown in the sources: format, price",
+          "issues": []
+        },
+        "originality": {
+          "score": 7.5,
+          "explanation": "closest card: Robocode, 25% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 3 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 3.7,
+          "explanation": "29 words, 3 of 6 sections filled (length is not a goal)",
+          "issues": [
+            {
+              "criterion": "content_depth",
+              "kind": "short",
+              "severity": "warning",
+              "text": "only 29 words in 3 sections"
+            }
+          ]
+        },
+        "search_intent_match": {
+          "score": 6.0,
+          "explanation": "answers 3 of 5 questions of a visitor (not: the price, before signing up)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 2 of 3 statements verified, 1 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: card.learning_lang: the card says \"ukrainian\", the sources say \"english-lang\""
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 6.9,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: card.learning_lang: the card says \"ukrainian\", the sources say \"english-lang\""
+        }
+      ],
+      "human_review": [],
+      "warnings": [
+        {
+          "criterion": "content_depth",
+          "kind": "short",
+          "severity": "warning",
+          "text": "only 29 words in 3 sections"
+        }
+      ],
+      "weak_criteria": [
+        "content_depth",
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: format, price - research again instead of writing more",
+        "fix the Fact Checker's critical errors first",
+        "more confirmed facts would help - research, not longer wording"
+      ],
+      "similar_cards": [
+        {
+          "id": "robocode",
+          "name": "Robocode",
+          "similarity": 0.25,
+          "compared_with": "text"
+        },
+        {
+          "id": "art-classes-for-kids",
+          "name": "Art Classes for Kids",
+          "similarity": 0.176,
+          "compared_with": "published description"
+        },
+        {
+          "id": "it-step-academy",
+          "name": "IT Step Academy",
+          "similarity": 0.13,
+          "compared_with": "published description"
+        },
+        {
+          "id": "scratch",
+          "name": "Scratch",
+          "similarity": 0.075,
+          "compared_with": "published description"
+        },
+        {
+          "id": "mathema",
+          "name": "Mathema",
+          "similarity": 0.043,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://talenook.vercel.app/classes/logos/",
+          "ru": "https://talenook.vercel.app/ru/classes/logos/",
+          "uk": "https://talenook.vercel.app/uk/classes/logos/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-26T08:39:27Z",
+      "pages": [
+        {
+          "url": "https://logos-school.com/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [
+        {
+          "field": "learning_lang",
+          "card": "ukrainian",
+          "evidence": "english-lang"
+        }
+      ],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "logos",
+      "catalog": "classes",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-26T08:46:36Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REJECT",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:06e008e42cba:59e8ca7eed01:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 80,
+        "parts": {
+          "facts": 83,
+          "value": 66,
+          "editing": 100,
+          "originality": 75,
+          "technical": 100,
+          "structure": 37
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "card_field_contradicted",
+          "route": "reject",
+          "severity": "blocking",
+          "text": "card.learning_lang: the card says \"ukrainian\", the sources say \"english-lang\"",
+          "action": "a person corrects the card's field from the sources (or drops the card)"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "card.desc.1 (educational_claim): Educational center providing online math tutoring for school; card.desc.2 (educational_claim): Live lessons help students master the school curriculum and ",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "D",
+          "kind": "seo_short",
+          "route": null,
+          "severity": "warning",
+          "text": "only 29 words in 3 sections",
+          "action": ""
+        },
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "card.desc.1 (educational_claim): Educational center providing online math tutoring for school; card.desc.2 (educational_claim): Live lessons help students master the school curriculum and ",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "actions": [
+        "a person corrects the card's field from the sources (or drops the card)",
+        "a person decides the age / safety / learning statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-26T08:39:27Z",
+          "sources": 1,
+          "claims": 7,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.1-flash-lite-preview",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-flash-lite-latest",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/classes/logos.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "created",
+      "target": "logos"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://logos-school.com/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "ages",
+        "value": "5-6",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "learning_lang",
+        "value": "english-lang",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "name",
+        "value": "Logos",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "purpose",
+        "value": "Школа має власну ефективну методику освіти школярів, яка полягає в розумінні мотивації як рушійної сили в освіті дитини. Київ: 0676466340 Дніпро: 0670096600",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "subject",
+        "value": [
+          "coding",
+          "english",
+          "math"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "url",
+        "value": "https://www.logos-school.com/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:27Z",
+      "event": "status_changed",
+      "target": "logos",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:31Z",
+      "event": "enrichment_saved",
+      "target": "logos",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.1-flash-lite-preview",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-26T08:39:31Z",
+      "event": "status_changed",
+      "target": "logos",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-26T08:45:27Z",
+      "event": "fact_check_saved",
+      "target": "logos",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-flash-lite-latest",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-26T08:46:36Z",
+      "event": "seo_review_saved",
+      "target": "logos",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-26T08:46:36Z",
+      "event": "quality_decision",
+      "target": "logos",
+      "new": {
+        "decision": "REJECT",
+        "score": 80
+      },
+      "reason": "Quality Controller (quality-1): card_field_contradicted, child_safety"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "schema_version": "1.0",
+  "item_id": "solid",
+  "catalog": "classes",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2026-12-26T08:39:17Z",
+  "checked_at": "2026-12-26T08:46:36Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://solid.com.ua/",
+      "title": "SOLID English School - школа англійської мови",
+      "type": "official_website",
+      "retrieved_at": "2026-12-26T08:39:17Z",
+      "last_checked_at": "2026-12-26T08:39:17Z",
+      "http_status": 200,
+      "final_url": "https://solid.com.ua/",
+      "available": true,
+      "language": "uk",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "SOLID English School - школа англійської мови"
+        },
+        {
+          "id": "s2",
+          "text": "SOLID English School - школа англійської мови з практичним підходом до навчання ⚡ Курси для роботи, IT та повсякденного спілкування з фокусом на реальні результати"
+        },
+        {
+          "id": "s3",
+          "text": "SOLID English School - школа англійської мови -- IT-курси IT Starter Початковий рівень? Розумій IT-термінологію, читай документацію. Прокачайся до …"
+        },
+        {
+          "id": "s4",
+          "text": "… мовні норми. Digital Library 100+ відеоуроків у форматі microlearning. Велика граматика та зрозумілі приклади. Безоплатний пробний урок декоративні, бо видимий залежить від стану хедера, і alt на прихованому був би недоступний -- Онлайн тест Про школу …"
+        }
+      ],
+      "content_sha256": "38de009ad2d21209017ed9dff74d1b9ba03383ea483d5a73b4b32f6730d98b22"
+    },
+    {
+      "id": "src-002",
+      "url": "https://solid.com.ua/faq/",
+      "title": "FAQ - Часті запитання та відповіді на них | SOLID English School",
+      "type": "official_faq",
+      "retrieved_at": "2026-12-26T08:39:17Z",
+      "last_checked_at": "2026-12-26T08:39:17Z",
+      "http_status": 200,
+      "final_url": "https://solid.com.ua/faq/",
+      "available": true,
+      "language": "uk",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Розмовна практика в ком'юніті без домашки та нудних вправ. Спілкуйся щодня та обирай теми. Індивідуальні уроки Професійна англійська з персональним підходом — ідеально для тих, у кого щільний робочий графік. Самостійне навчання Відеокурси ділової …"
+        },
+        {
+          "id": "s2",
+          "text": "… мовні норми. Digital Library 100+ відеоуроків у форматі microlearning. Велика граматика та зрозумілі приклади. Безоплатний пробний урок декоративні, бо видимий залежить від стану хедера, і alt на прихованому був би недоступний -- Онлайн тест Про школу …"
+        }
+      ],
+      "content_sha256": "77f6ec28e6a3d6909e1c3cd899328a8c14b3f9c6671baa7dcc5b349b7dbef90c"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "Solid",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-26T08:39:17Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "purpose",
+      "value": "SOLID English School - школа англійської мови з практичним підходом до навчання ⚡ Курси для роботи, IT та повсякденного спілкування з фокусом на реальні результати",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-26T08:39:17Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "subject",
+      "value": [
+        "english"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-26T08:39:17Z",
+      "confidence": "high",
+      "notes": "subjects named on the page"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "trial_lesson",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-26T08:39:17Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "url",
+      "value": "https://solid.com.ua/",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-26T08:39:17Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-26T08:39:17Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-26T08:39:17Z",
+      "pages": [
+        {
+          "url": "https://solid.com.ua/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://solid.com.ua/faq/",
+          "kind": "faq",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [
+        "learning_lang"
+      ],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "solid",
+      "catalog": "classes",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-26T08:46:36Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:516f98f63d6c:c43e787381af:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "research_incomplete",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "required facts not confirmed: learning_lang",
+          "action": "research again: required facts are not confirmed"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [],
+      "actions": [
+        "research again: required facts are not confirmed"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2026-12-26T08:39:17Z",
+          "sources": 2,
+          "claims": 6,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/classes/solid.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "created",
+      "target": "solid"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://solid.com.ua/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://solid.com.ua/faq/",
+        "type": "official_faq"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "Solid",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "purpose",
+        "value": "SOLID English School - школа англійської мови з практичним підходом до навчання ⚡ Курси для роботи, IT та повсякденного спілкування з фокусом на реальні результати",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "subject",
+        "value": [
+          "english"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "trial_lesson",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "url",
+        "value": "https://solid.com.ua/",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:39:17Z",
+      "event": "status_changed",
+      "target": "solid",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-26T08:46:36Z",
+      "event": "quality_decision",
+      "target": "solid",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): research_incomplete"
+    }
+  ]
+}
