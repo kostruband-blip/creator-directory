@@ -1,0 +1,50 @@
+{
+  "dataset": "code-org",
+  "source": "https://code.org",
+  "generated_at": "2026-12-26T08:41:10Z",
+  "description": "Минимальная самодостаточная фикстура evidence-store-bundle для regression-теста классификации цены code.org (scope: бесплатные курсы ≠ бесплатный продукт). Содержимое — документированные подтверждённые pricing-facts, соответствующие структуре evidence-store-bundle.json.",
+  "facts": [
+    {
+      "id": "co-p-01",
+      "category": "pricing",
+      "statement": "Code.org предлагает бесплатные курсы по программированию для детей.",
+      "evidenceClass": "fact",
+      "excerpt": "All of our courses are free.",
+      "url": "https://code.org/courses"
+    },
+    {
+      "id": "co-p-02",
+      "category": "pricing",
+      "statement": "Code.org предлагает платные программы индивидуального обучения.",
+      "evidenceClass": "fact",
+      "excerpt": "We offer paid one-on-one tutoring programs.",
+      "url": "https://code.org/tutoring"
+    },
+    {
+      "id": "co-p-03",
+      "category": "pricing",
+      "statement": "Бесплатные курсы Code.org доступны в рамках бесплатного доступа к обучению.",
+      "evidenceClass": "fact",
+      "excerpt": "Our free courses are available under a free access program.",
+      "url": "https://code.org/learn"
+    },
+    {
+      "id": "co-p-04",
+      "category": "pricing",
+      "statement": "Платная подписка на программу обучения Code.org.",
+      "evidenceClass": "fact",
+      "excerpt": "A paid subscription is available for the tutoring program.",
+      "url": "https://code.org/membership"
+    }
+  ],
+  "counter_facts": [
+    {
+      "id": "co-c-01",
+      "category": "pricing",
+      "statement": "Продукт Code.org не является полностью бесплатным.",
+      "evidenceClass": "fact",
+      "excerpt": "Some programs require a paid subscription.",
+      "url": "https://code.org"
+    }
+  ]
+}

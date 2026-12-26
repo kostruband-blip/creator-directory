@@ -103,16 +103,71 @@ def _jina_fallback(target_url: str) -> str:
 
 
 def fetch_page(url: str, *args, **kwargs):
+    """Получение страницы с разграничением целевого и прокси-статуса.
+
+    Блок B: результат фиксирует, через какой путь получена страница
+    (direct / fallback), HTTP-статус целевого URL и HTTP-статус прокси.
+    Успешный ответ прокси НЕ маскирует ошибку целевого URL — статусы
+    записываются независимо.
+
+    target_status инициализируется ДО try: короткий успешный прямой
+    ответ (<1200 chars, без исключения) также переходит к fallback, и
+    в этом случае target_status берётся из прямого результата
+    (http_status / target_http_status). Иначе — UnboundLocalError.
+    """
+    target_status = None
     try:
         res = _fetch_page_direct(url, *args, **kwargs)
         txt = res.get("text", "") if isinstance(res, dict) else (res if isinstance(res, str) else "")
         if len(txt) >= 1200:
+            res.setdefault("via", "direct")
+            res.setdefault("target_http_status", 200)
+            res.setdefault("proxy_http_status", None)
             return res
-    except Exception:
-        pass
+        # Короткий успешный прямой ответ — сохраняем реальный HTTP-статус
+        # целевого URL перед переходом к fallback.
+        if isinstance(res, dict):
+            direct_status = res.get("http_status")
+            if not isinstance(direct_status, int):
+                direct_status = res.get("target_http_status")
+            if isinstance(direct_status, int):
+                target_status = direct_status
+        else:
+            # Строковый прямой ответ — HTTP 200.
+            target_status = 200
+    except Exception as first_err:
+        # Запоминаем цель-статус из исключения (HTTPError носит code).
+        code = getattr(first_err, "code", None)
+        if isinstance(code, int):
+            target_status = code
+        elif first_err is not None:
+            import re as _re
+            _m = _re.search(r"\b(4\d{2}|5\d{2})\b", str(first_err))
+            if _m:
+                target_status = int(_m.group(1))
     raw_text = _jina_fallback_raw(url)
     text = re.sub(r"\s+", " ", raw_text).strip()
-    return {"url": url, "final_url": url, "status": 200, "content_type": "text/plain; charset=utf-8", "text": text, "raw_text": raw_text, "text_length": len(text)}
+    return {
+        "url": url,
+        "final_url": url,
+        # Контракт результата fetch_page (Block B): direct и fallback
+        # возвращают одинаковую структуру. http_status — HTTP-статус
+        # соединения, через которое получен контент (fallback — 200 от
+        # прокси). target_http_status — HTTP-статус исходного сайта,
+        # proxy_http_status — HTTP-статус fallback-сервиса. Статусы
+        # разграничены: успешный ответ прокси не маскирует ошибку
+        # целевого URL.
+        "status": 200,
+        "http_status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "text": text,
+        "raw_text": raw_text,
+        "text_length": len(text),
+        # Блок B: разграничение статусов.
+        "via": "fallback",
+        "target_http_status": target_status,
+        "proxy_http_status": 200,
+    }
 
 def app_data_root():
     if os.environ.get("MC_DATA"):
@@ -153,6 +208,31 @@ def process_one():
                 continue
             try:
                 page = fetch_page(url)
+                # Блок B: валидация содержимого страницы перед формированием
+                # источников. soft-404 и generic shell НЕ добавляются в
+                # raw_sources и snippets — цитаты из них не могут быть
+                # доказательствами. Решение о пригодности принимается по
+                # результату classify_page(), а не только по HTTP-статусу:
+                # proxy_http_status=200 (fallback) не доказывает, что
+                # исходная страница существует и пригодна. Статусы цели и
+                # прокси сохраняются раздельно.
+                from research.content_validator import classify_page
+                validation = classify_page(page)
+                if not validation["usable"]:
+                    # Непригодная страница отбрасывается ДО формирования
+                    # raw_sources и snippets. Диагностика сохраняется,
+                    # обработка остальных источников продолжается.
+                    fetch_results.append({
+                        "requested_url": url,
+                        "final_url": page.get("url") or url,
+                        "content_status": validation["content_status"],
+                        "status": validation["content_status"],
+                        "target_http_status": validation["target_http_status"],
+                        "proxy_http_status": validation["proxy_http_status"],
+                        "text_length": page.get("text_length", 0),
+                        "reason": validation["reason"],
+                    })
+                    continue
                 excerpt = page["text"][:1200].strip()
                 snippets = []
                 if len(excerpt) >= 10:
@@ -172,7 +252,14 @@ def process_one():
                 fetch_results.append({
                     "requested_url": url,
                     "final_url": page["url"],
-                    "http_status": page["http_status"],
+                    # Контракт результата fetch_page: единая структура для
+                    # direct/fallback. http_status — статус соединения,
+                    # через которое получен контент; target/proxy — статусы
+                    # исходного сайта и fallback-сервиса (разграничены).
+                    "via": page.get("via", "direct"),
+                    "http_status": page.get("http_status"),
+                    "target_http_status": page.get("target_http_status"),
+                    "proxy_http_status": page.get("proxy_http_status"),
                     "content_type": page["content_type"],
                     "text_length": page["text_length"],
                     "excerpt_captured": bool(snippets),
