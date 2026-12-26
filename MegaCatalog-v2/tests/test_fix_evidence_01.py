@@ -269,6 +269,34 @@ class ETests(unittest.TestCase):
                          "Ages 3-6 Play & Learn Koala Crate")
 
 
+    def test_e11_span_heading_extracted(self):
+        """E11: heading фрагмента извлекается из страницы (близest заголовок)."""
+        page = (
+            "# Pricing\n\n"
+            "The price is $39.95 per month for the Koala Crate subscription."
+        )
+        claim = {
+            "quote": "The price is $39.95 per month",
+            "evidence_spans": [{"quote": "The price is $39.95 per month"}],
+        }
+        result = _match_claim_spans(claim, page, section="pricing")
+        self.assertIsNotNone(result)
+        match_type, spans = result
+        self.assertEqual(match_type, "exact")
+        self.assertEqual(spans[0]["heading"], "# Pricing")
+        # заголовок не влияет на тип совпадения и доказательность
+        self.assertEqual(spans[0]["match_type"], "exact")
+
+    def test_e11b_heading_none_without_heading(self):
+        """E11b: без заголовка на странице — heading None (не фабрикуется)."""
+        page = "Just a plain paragraph with no heading structure at all."
+        claim = {"quote": "plain paragraph with no heading",
+                 "evidence_spans": [{"quote": "plain paragraph with no heading"}]}
+        result = _match_claim_spans(claim, page)
+        self.assertIsNotNone(result)
+        self.assertIsNone(result[1][0]["heading"])
+
+
 def _fold(text: str) -> str:
     from research.gemini_pipeline import _fold_text
     return _fold_text(text)

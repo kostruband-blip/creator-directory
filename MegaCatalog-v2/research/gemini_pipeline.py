@@ -104,6 +104,42 @@ def _normalize_ws(s: str) -> str:
     return s.strip()
 
 
+def _nearest_heading(text: str, offset: int, max_lines: int = 60) -> str | None:
+    """FIX-EVIDENCE-01 (Блок B): ближайший заголовок перед фрагментом.
+
+    Сканирует строки назад от offset и возвращает первую строку-заголовок:
+    строку, начинающуюся с '#', или короткую строку (<= 100 символов, без
+    завершающей пунктуации), немедленно следующую за пустой строкой.
+    Диагностическое поле — не доказательство.
+    """
+    if not text or offset <= 0:
+        return None
+    head = text[:offset]
+    lines = head.splitlines()
+    # Если offset падает внутри строки, последняя строка head — частичная
+    # (начинается фрагмент) — заголовком не считается.
+    last = len(lines) - 1
+    if not head.endswith("\n") and last >= 0:
+        last -= 1
+    for i in range(last, max(-1, last - max_lines), -1):
+        s = lines[i].strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            return s
+        prev = lines[i - 1].strip() if i > 0 else ""
+        if prev:
+            continue
+        # Не-'#' кандидат: должна быть孤立ной строкой (после пустой строки
+        # и до пустой строки), без завершающей пунктуации.
+        nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+        if nxt:
+            continue
+        if len(s) <= 100 and s[-1] not in ".,;:!?":
+            return s
+    return None
+
+
 def _match_span(quote: str, page_text: str):
     """FIX-EVIDENCE-01 (Блок B): сопоставление одного фрагмента цитаты.
 
@@ -130,6 +166,7 @@ def _match_span(quote: str, page_text: str):
             "matched": quote,
             "start_offset": idx,
             "end_offset": idx + len(quote),
+            "heading": _nearest_heading(page_text, idx),
         }
     # 2) normalized_exact — нормализация только пробелов.
     nq = _normalize_ws(quote)
@@ -142,6 +179,7 @@ def _match_span(quote: str, page_text: str):
                 "matched": nt[idx: idx + len(nq)],
                 "start_offset": idx,
                 "end_offset": idx + len(nq),
+                "heading": _nearest_heading(nt, idx),
             }
     # 3) exact (fold) — дрейф пунктуации при «вербатальной копии» модели.
     fq = _fold_text(quote)
@@ -155,6 +193,7 @@ def _match_span(quote: str, page_text: str):
             "matched": ft[idx: idx + len(fq)],
             "start_offset": idx,
             "end_offset": idx + len(fq),
+            "heading": _nearest_heading(ft, idx),
         }
     # 4) fuzzy — окно страницы вокруг самого длинного общего блока.
     sm = difflib.SequenceMatcher(None, fq, ft, autojunk=False)
@@ -175,6 +214,7 @@ def _match_span(quote: str, page_text: str):
             "matched": window,
             "start_offset": start,
             "end_offset": end,
+            "heading": _nearest_heading(ft, start),
         }
     return None
 
@@ -217,13 +257,13 @@ def _match_claim_spans(claim: dict, folded_page: str, *, source_url: str = "",
             "start_offset": _m["start_offset"],
             "end_offset": _m["end_offset"],
             "match_type": _m["mode"],
+            "heading": _m.get("heading"),
         })
     for _i, _r in enumerate(span_records):
         _r.setdefault("span_id", f"span-{_i}")
         _r.setdefault("source_url", source_url)
         _r.setdefault("final_url", final_url)
         _r.setdefault("raw_response_id", raw_response_id)
-        _r.setdefault("heading", None)
         _r.setdefault("section", section)
     modes = [r["match_type"] for r in span_records]
     if len(span_records) == 1:
