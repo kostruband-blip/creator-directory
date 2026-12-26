@@ -705,6 +705,82 @@ class PriceTierInteractionTests(unittest.TestCase):
         ]
         self.assertEqual(classify_price(facts), "paid")
 
+    def test_free_with_consistent_tier_plus_mandatory_unknown(self):
+        # free + price_tier=free + mandatory payment без tier → unknown.
+        # price_tier согласуется с одним claim, но глобальная агрегация
+        # видит противоречие — tier не обходит его.
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "The product requires payment."),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_free_mandatory_with_any_consistent_local_tier_unknown(self):
+        # free + mandatory payment с любым согласованным локальным
+        # price_tier → unknown (глобальное противоречие победит).
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "The product requires payment.", price_tier="paid"),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_free_with_consistent_tier_plus_paid_plans_freemium(self):
+        # free + price_tier=free + paid plans → freemium (tier=free
+        # согласуется с итоговой категорией freemium).
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "Paid plans are available."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_free_with_consistent_tier_plus_paid_features_freemium(self):
+        # free + price_tier=free + paid features → freemium.
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "Paid features are available."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_paid_plans_with_paid_tier_unknown_global(self):
+        # paid plans + price_tier=paid → unknown: tier не доказывает
+        # mandatory_payment, итог по агрегации — unknown.
+        facts = [claim("f1", "Paid plans are available.",
+                       price_tier="paid")]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_two_consistent_free_claims_free(self):
+        # Два согласованных free claims → free.
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "The product is free to use.", price_tier="free"),
+        ]
+        self.assertEqual(classify_price(facts), "free")
+
+    def test_conflicting_price_tiers_on_different_claims_unknown(self):
+        # Противоречащие price_tier на разных claims → unknown.
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "The product is free.", price_tier="paid"),
+        ]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    def test_pinned_slug_does_not_bypass_tier_contradiction(self):
+        # PINNED slug не обходит глобальную проверку: free + price_tier
+        # + mandatory payment → unknown, независимо от slug.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [
+            claim("f1", "The product is free.", price_tier="free"),
+            claim("f2", "The product requires payment."),
+        ]
+        self.assertEqual(detect_price(raw, facts), "unknown")
+
+    def test_pinned_slug_does_not_bypass_tier_paid_plans(self):
+        # PINNED slug + paid plans + price_tier=paid → unknown.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        facts = [claim("f1", "Paid plans are available.",
+                       price_tier="paid")]
+        self.assertEqual(detect_price(raw, facts), "unknown")
+
 
 class CodeOrgRegressionTests(unittest.TestCase):
     """Regression на self-contained code-org fixture (tests/data).

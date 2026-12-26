@@ -25,11 +25,14 @@ semanticStatus == "entailed". Без семантического подтвер
   (сочетание с бесплатным доступом → freemium).
 
 Доверенное происхождение price_tier:
-- Явное поле price_tier НЕ является самостоятельным доказательством.
-  Оно доверяется ТОЛЬКО на pricing-fact с доказательной цепочкой
-  (evidenceClass == "fact" + quoteVerified + semanticStatus == "entailed")
-  И при согласовании с семантически подтверждённым содержанием claim.
-  При противоречии price_tier vs доказательства — unknown.
+- Явное поле price_tier НЕ является самостоятельным доказательством и
+  НЕ имеет приоритета. Агрегация семантических сигналов ВСЕХ
+  допустимых pricing-claims — единственный источник итоговой
+  классификации. price_tier допустимо только как вето-проверка:
+  он принимается после агрегации, если не противоречит итоговой
+  категории (free допускает freemium), иначе — unknown. Согласованный
+  с отдельным claim price_tier НЕ может перекрыть противоречащий ему
+  итог по всем доказательствам.
   price_tier из raw (непроверенный ввод) НЕ доверяется.
 
 Scope (область действия):
@@ -494,13 +497,17 @@ def _classify_claim(fact: dict) -> dict:
 def _trusted_price_tier(facts: list) -> str | None:
     """Согласованное явное price_tier из подтверждённого pricing-fact.
 
-    price_tier НЕ является самостоятельным доказательством. Он принимается
-    ТОЛЬКО тогда, когда согласуется с семантически подтверждённым
-    содержанием claim (доказательная цепочка: evidenceClass "fact" +
-    непустая цитата + semantic_verifier == entailed). При любом
-    противоречии price_tier vs доказательства — возвращается unknown,
-    спорное значение не выдаётся. Multiple противоречащих подтверждённых
-    tier → unknown. price_tier из raw НЕ доверяется.
+    price_tier НЕ является самостоятельным доказательством и НЕ имеет
+    приоритета. Возвращает согласованное значение tier ONLY как
+    вето-проверку для classify_price(): принимается после агрегации
+    сигналов ВСЕХ допустимых claims, если не противоречит итоговой
+    категории (см. _TIER_COMPATIBLE_WITH). price_tier принимается ТОЛЬКО
+    тогда, когда согласуется с семантически подтверждённым содержанием
+    своего claim (доказательная цепочка: evidenceClass "fact" + непустая
+    цитата + semantic_verifier == entailed). При любом противоречии
+    price_tier vs содержание claim — возвращается unknown, спорное значение
+    не выдаётся. Несколько противоречащих подтверждённых tier → unknown.
+    price_tier из raw НЕ доверяется.
     """
     trusted = []
     for f in (facts or []):
@@ -566,15 +573,91 @@ def _admissible_pricing_claims(facts: list) -> list:
     ]
 
 
+# Совместимость price_tier с итоговой классификацией по доказательствам.
+# price_tier НЕ является самостоятельным доказательством и не имеет
+# приоритета: он допускается только как вето-проверка после агрегации
+# ВСЕХ подтверждённых claims. tier принимается, если не противоречит
+# итоговой категории (free допускает freemium — бесплатный доступ есть
+# в обоих случаях); любое противоречие → unknown.
+_TIER_COMPATIBLE_WITH = {
+    "free": ("free", "freemium"),
+    "freemium": ("freemium",),
+    "paid": ("paid",),
+    "unknown": ("unknown",),
+}
+
+
+def _aggregate_signals(pricing: list) -> dict:
+    """Агрегация семантических сигналов ВСЕХ допустимых pricing-claims.
+
+    Единый источник итоговой классификации: агрегация проводится по
+    всем подтверждённым claims, а не по первому попавшему.
+    """
+    signals = {
+        "free": False,
+        "free_scoped": False,
+        "mandatory_payment": False,
+        "paid_plans": False,
+        "paid_features": False,
+    }
+    for fact in pricing:
+        s = _classify_claim(fact)
+        for key in signals:
+            signals[key] = signals[key] or s[key]
+    return signals
+
+
+def _classify_from_signals(signals: dict) -> str:
+    """Итоговая категория по агрегированным сигналам доказательств.
+
+    Единственный источник итоговой классификации. price_tier здесь
+    не участвует — он может лишь наложить вето на результат.
+    """
+    # Противоречие: подтверждённый бесплатный продукт + обязательная оплата.
+    if signals["free"] and signals["mandatory_payment"]:
+        return "unknown"
+
+    # Обязательная оплата за использование — платный продукт.
+    if signals["mandatory_payment"]:
+        return "paid"
+
+    # Бесплатный продукт/доступ.
+    if signals["free"]:
+        if signals["paid_plans"] or signals["paid_features"]:
+            # Бесплатный доступ + платные функции/тарифы → freemium.
+            return "freemium"
+        return "free"
+
+    # Бесплатность только части продукта — не бесплатный продукт.
+    if signals["free_scoped"]:
+        return "unknown"
+
+    # Только наличие платных тарифов/функций — не платный продукт.
+    # Наличие платных тарифов НЕ доказывает обязательную оплату.
+    if signals["paid_plans"] or signals["paid_features"]:
+        return "unknown"
+
+    return "unknown"
+
+
 def classify_price(facts: list) -> str:
     """Строгий классификатор цены по структурированным pricing-claims.
 
     facts: список фактов из approved-dataset
     ({id, category, statement, evidenceClass, excerpt, url}).
     Учитываются только подтверждённые pricing-claims
-    (evidenceClass "fact"). price_tier не является самостоятельным
-    доказательством — принимается только при согласовании с
-    семантически подтверждённым содержанием claim. Запрещён дефолт paid.
+    (evidenceClass "fact").
+
+    Архитектура (price_tier не обходит глобальную проверку):
+    1. Агрегация семантических сигналов ВСЕХ допустимых pricing-claims
+       через _admissible_pricing_claims() — единственный источник
+       итоговой классификации.
+    2. Глобальные противоречия (free + mandatory_payment) → unknown.
+    3. price_tier НЕ является самостоятельным доказательством и не
+       имеет приоритета: после агрегации он принимается только как
+       вето-проверка (см. _TIER_COMPATIBLE_WITH). При любом
+       противоречии с итоговой категорией → unknown, даже если
+       price_tier согласуется с отдельным claim.
 
     Итоговые правила (разделение mandatory_payment и paid_plans):
     - free      — подтверждён бесплатный продукт/доступ, без доказанной
@@ -585,86 +668,52 @@ def classify_price(facts: list) -> str:
       противоречивые или недостаточные доказательства.
 
     Отсутствие упоминания бесплатного тарифа НЕ доказывает его отсутствие.
+    Запрещён дефолт paid.
     """
-    # 1. Доверенное явное price_tier (на подтверждённом pricing-fact).
-    explicit = _trusted_price_tier(facts)
-    if explicit is not None:
-        return explicit
-
-    # 2. Подтверждённые pricing-claims с доказательной цепочкой.
+    # 1. Агрегация сигналов всех допустимых pricing-claims.
     pricing = _admissible_pricing_claims(facts)
     if not pricing:
         return "unknown"
 
-    free_any = False
-    free_scoped_any = False
-    mandatory_any = False
-    paid_plans_any = False
-    paid_features_any = False
-    for fact in pricing:
-        s = _classify_claim(fact)
-        free_any = free_any or s["free"]
-        free_scoped_any = free_scoped_any or s["free_scoped"]
-        mandatory_any = mandatory_any or s["mandatory_payment"]
-        paid_plans_any = paid_plans_any or s["paid_plans"]
-        paid_features_any = paid_features_any or s["paid_features"]
+    signals = _aggregate_signals(pricing)
+    evidence_class = _classify_from_signals(signals)
 
-    # Противоречие: подтверждённый бесплатный продукт + обязательная оплата.
-    if free_any and mandatory_any:
-        return "unknown"
+    # 2. price_tier как вето-проверка (не приоритетный источник):
+    #    согласованный с отдельным claim price_tier не может перекрыть
+    #    противоречащий ему итог по всем доказательствам.
+    explicit = _trusted_price_tier(facts)
+    if explicit is not None:
+        allowed = _TIER_COMPATIBLE_WITH.get(explicit, ())
+        if evidence_class not in allowed:
+            return "unknown"
 
-    # Обязательная оплата за использование — платный продукт.
-    if mandatory_any:
-        return "paid"
-
-    # Бесплатный продукт/доступ.
-    if free_any:
-        if paid_plans_any or paid_features_any:
-            # Бесплатный доступ + платные функции/тарифы → freemium.
-            return "freemium"
-        return "free"
-
-    # Бесплатность только части продукта — не бесплатный продукт.
-    if free_scoped_any:
-        return "unknown"
-
-    # Только наличие платных тарифов/функций — не платный продукт.
-    # Наличие платных тарифов НЕ доказывает обязательную оплату.
-    if paid_plans_any or paid_features_any:
-        return "unknown"
-
-    return "unknown"
+    return evidence_class
 
 
 def detect_price(raw, facts):
     """Классификация цены для build-full-cards.py.
 
+    price_tier НЕ имеет приоритета: агрегация доказательств по всем
+    допустимым claims — единственный источник итоговой классификации.
+    _trusted_price_tier() вызывается только внутри classify_price() как
+    вето-проверка, а не как ранний приоритетный источник результата.
+
     Приоритет:
-    1. Согласованное price_tier на подтверждённом pricing-fact
-       (evidenceClass "fact") — только при согласовании с семантически
-       подтверждённым содержанием claim, иначе unknown. price_tier из
-       raw НЕ доверяется.
-    2. Противоречие по всем допустимым pricing-claims: подтверждённая
+    1. Противоречие по всем допустимым pricing-claims: подтверждённая
        бесплатность всего продукта + подтверждённая обязательная оплата
        → unknown — независимо от slug.
-    3. Закреплённый реестр (PINNED_FREE_SLUGS) — только при corroboration:
-       наличие подтверждённого unscoped free-claim и отсутствие
-       противоречий. Без corroboration — классификация по claims
-       (не принудительно free).
-    4. Строгая классификация по подтверждённым pricing-claims
-       (classify_price).
+    2. Закреплённый реестр (PINNED_FREE_SLUGS) — corroboration, не
+       самостоятельное доказательство: не обходит глобальную проверку
+       противоречий и классификацию по claims.
+    3. Строгая классификация по подтверждённым pricing-claims
+       (classify_price: агрегация сигналов + вето price_tier).
 
     Запрещён дефолт paid.
     """
-    # 1. Согласованное price_tier (только на подтверждённом fact).
-    explicit = _trusted_price_tier(facts)
-    if explicit is not None:
-        return explicit
-
     # Допустимые pricing-claims (общая агрегация для всех этапов).
     pricing = _admissible_pricing_claims(facts)
 
-    # 2. Противоречие: подтверждённая бесплатность всего продукта +
+    # 1. Противоречие: подтверждённая бесплатность всего продукта +
     #    подтверждённая обязательная оплата → unknown, независимо от
     #    slug. Закреплённый реестр не обходит эту проверку.
     free_any = any(_classify_claim(f)["free"] for f in pricing)
@@ -673,17 +722,19 @@ def detect_price(raw, facts):
     if free_any and mandatory_any:
         return "unknown"
 
-    # 3. Закреплённый реестр с corroboration-проверкой.
+    # 2. Закреплённый реестр — corroboration, не самостоятельное
+    #    доказательство. Подтверждает бесплатность только при corroboration
+    #    (допустимый unscoped free-claim), но не обходит глобальную
+    #    классификацию: итог определяется classify_price().
     pinned = _pinned_slug(raw)
     if pinned is not None:
         # Corroboration: должен быть подтверждённый unscoped free-claim.
-        # При наличии corroboration и отсутствии противоречий итог
-        # определяется полной классификацией по claims (free/freemium).
+        # Без corroboration реестр ничего не даёт (не принудительно free).
         has_unscoped_free = any(
             _classify_claim(f)["free"] for f in pricing)
-        if has_unscoped_free:
+        if not has_unscoped_free:
+            # Pinned без corroboration — классификация по claims.
             return classify_price(facts)
-        # Pinned без corroboration — не принудительно free.
 
-    # 4. Строгая классификация по claims.
+    # 3. Строгая классификация по claims (агрегация + вето price_tier).
     return classify_price(facts)
