@@ -3,9 +3,12 @@
 
 Тесты чистые (без сетевых вызовов): generate_content mocked для J06/S06.
 Обязательные проверки:
-- J01–J06 — raw-сохранение, строгий режим, retry ≤2, изоляция секций;
-- E01–E10 — multi-span evidence_spans[], типы совпадений, без склеивания;
-- S01–S07 — все фрагменты на оценку, диагностические статусы отдельно.
+- J01–J08 — raw-сохранение, строгий режим (mutations), retry ≤2,
+  изоляция секций, attempt-номерация;
+- E01–E15 — multi-span evidence_spans[], типы совпадений, без склеивания,
+  heading, offsets→исходный текст, fuzzy-бан в evidence, multi-source;
+- S01–S09 — все фрагменты на оценку, diagnostics отдельно, --reverify,
+  provenance в bundle.
 """
 
 import json
@@ -125,6 +128,78 @@ class JTests(unittest.TestCase):
                               item_id="kiwico", raw_dir=Path(td))
             self.assertIn("audience", _STAGE1_SECTION_FAILURES)
             self.assertTrue(any(d["parse_status"] == "failed" for d in _STAGE1_JSON_DIAG))
+
+    def test_j07_empty_claims_retry_no_overwrite(self):
+        """J07 (ISSUE-05): второй ответ при пустом claims сохраняется под
+        СВОЁЙ номерацией attempt — не перезаписывает первый raw response."""
+        _STAGE1_JSON_DIAG.clear()
+        mat = [{"url": "https://x.test", "text": "some page content"}]
+        empty = '{"claims": []}'
+        valid = json.dumps({"claims": [{
+            "category": "pricing", "statement": "Цена есть",
+            "source_url": "https://x.test", "quote": "some page content",
+        }]})
+        with tempfile.TemporaryDirectory() as td:
+            with patch("research.gemini_pipeline.generate_content") as g:
+                g.side_effect = [
+                    {"text": empty, "model": "m1"},
+                    {"text": valid, "model": "m2"},
+                ]
+                out, _ = _ask_pass(mat, "audience", "focus", "KiwiCo",
+                                  item_id="kiwico", raw_dir=Path(td))
+            self.assertEqual(len(out["claims"]), 1)
+            a0 = (Path(td) / "audience.attempt-0.txt").read_text(encoding="utf-8")
+            a1 = (Path(td) / "audience.attempt-1.txt").read_text(encoding="utf-8")
+            self.assertEqual(a0, empty)
+            self.assertEqual(a1, valid)
+            # оба ответа в диагностике по尝试ам
+            self.assertEqual(
+                len([d for d in _STAGE1_JSON_DIAG if d.get("attempt") == 0]), 1)
+            self.assertEqual(
+                len([d for d in _STAGE1_JSON_DIAG if d.get("attempt") == 1]), 1)
+
+    def test_j07b_empty_claims_retry_invalid_logged(self):
+        """J07b (ISSUE-05): если вторая попытка не разбирается — ошибка
+        фиксируется в _STAGE1_JSON_DIAG."""
+        _STAGE1_JSON_DIAG.clear()
+        mat = [{"url": "https://x.test", "text": "some page content"}]
+        empty = '{"claims": []}'
+        invalid = '{"claims": [broken'
+        with tempfile.TemporaryDirectory() as td:
+            with patch("research.gemini_pipeline.generate_content") as g:
+                g.side_effect = [
+                    {"text": empty, "model": "m1"},
+                    {"text": invalid, "model": "m2"},
+                ]
+                out, _ = _ask_pass(mat, "audience", "focus", "KiwiCo",
+                                  item_id="kiwico", raw_dir=Path(td))
+            self.assertEqual(out["claims"], [])
+            failed = [d for d in _STAGE1_JSON_DIAG if d.get("parse_status") == "failed"]
+            self.assertTrue(any(d.get("attempt") == 1 for d in failed))
+
+    def test_j08_diagnosed_mutations_recorded(self):
+        """J08 (ISSUE-06): внутренние преобразования содержимого
+        фиксируются отдельно от удаления внешней Markdown-обёртки."""
+        # управляющие символы внутри строки → мутация + recovered=True
+        raw = '{"claims": [{"statement": "ab\x00cd"}]}'
+        diag = parse_json_diagnosed(raw)
+        self.assertIsNone(diag["error"])
+        self.assertTrue(diag["recovered"])
+        self.assertIn("control_chars_replaced", diag["mutations"])
+        self.assertFalse(diag["fence_stripped"])
+        # висячая запятая → мутация + recovered=True
+        raw2 = '{"claims": [{"statement": "x"},]}'
+        diag2 = parse_json_diagnosed(raw2)
+        self.assertIsNone(diag2["error"])
+        self.assertTrue(diag2["recovered"])
+        self.assertIn("trailing_commas_removed", diag2["mutations"])
+        # внешний fence — удаление без мутации содержимого
+        raw3 = '```json\n{"claims": []}\n```'
+        diag3 = parse_json_diagnosed(raw3)
+        self.assertIsNone(diag3["error"])
+        self.assertTrue(diag3["fence_stripped"])
+        self.assertEqual(diag3["mutations"], [])
+        self.assertFalse(diag3["recovered"])
 
 
 # ---------------------------------------------------------------------------
@@ -297,6 +372,134 @@ class ETests(unittest.TestCase):
         self.assertIsNone(result[1][0]["heading"])
 
 
+    def test_e12_fuzzy_not_evidence_ready(self):
+        """E12 (BLOCKER-01): fuzzy/not_found не дают доказательности —
+        только exact/normalized_exact/multi_span допускаются в evidence."""
+        from research.gemini_pipeline import _is_evidence_match
+        self.assertTrue(_is_evidence_match("exact"))
+        self.assertTrue(_is_evidence_match("normalized_exact"))
+        self.assertTrue(_is_evidence_match("multi_span"))
+        self.assertFalse(_is_evidence_match("fuzzy"))
+        self.assertFalse(_is_evidence_match("not_found"))
+
+    def test_e13_offsets_map_to_original_page(self):
+        """E13 (BLOCKER-03): offsets normalized_exact/fold указывают на
+        исходный текст страницы, а не на преобразованное представление."""
+        from research.gemini_pipeline import _normalize_ws
+        page = (
+            "KiwiCo crates:\n"
+            "Age\u00a03-6   Play\u00a0&\u00a0Learn Koala Crate is fun. "
+            "The price is $39.95 per month."
+        )
+        quote = "Age 3-6 Play & Learn Koala Crate"
+        res = _match_span(quote, page)
+        self.assertIsNotNone(res)
+        self.assertEqual(res["mode"], "normalized_exact")
+        s, e = res["start_offset"], res["end_offset"]
+        self.assertLess(s, e)
+        self.assertLessEqual(e, len(page))
+        # отображенные координаты — на исходной странице: подстрока
+        # соответствует цитате после ws-нормализации
+        self.assertEqual(_normalize_ws(page[s:e]), _normalize_ws(quote))
+        self.assertIn("Koala Crate", page[s:e])
+        # fold-exact: умная пунктуация в странице, прямые — в цитате
+        page2 = (
+            'KiwiCo \u201cKoala Crate\u201d \u2014 monthly fun. '
+            "The price is $39.95 per month."
+        )
+        quote2 = 'KiwiCo "Koala Crate" - monthly fun.'
+        res2 = _match_span(quote2, page2)
+        self.assertIsNotNone(res2)
+        self.assertEqual(res2["mode"], "exact")  # fold-exact
+        s2, e2 = res2["start_offset"], res2["end_offset"]
+        self.assertLess(s2, e2)
+        self.assertEqual(_fold(page2[s2:e2]), _fold(quote2))
+
+    def test_e14_prompt_requires_evidence_spans(self):
+        """E14 (BLOCKER-02): промпы запросов требуют evidence_spans[] —
+        multi-span согласован с обработкой результата."""
+        from research.gemini_pipeline import _ask_pass_prompt, _ask_gemini_prompt
+        mat = [{"url": "https://x.test", "text": "some content"}]
+        pr = _ask_pass_prompt("pricing", "focus", "KiwiCo", mat)
+        self.assertIn("evidence_spans", pr)
+        self.assertIn("source_url", pr)
+        pr2 = _ask_gemini_prompt(mat)
+        self.assertIn("evidence_spans", pr2)
+
+    def test_e14b_model_response_with_spans_matches(self):
+        """E14b (BLOCKER-02): ответ модели с evidence_spans разбирается,
+        каждый фрагмент сопоставляется независимо (запрос → разбор →
+        сопоставление → span_records)."""
+        _STAGE1_JSON_DIAG.clear()
+        mat = [{"url": "https://x.test", "text": PAGE}]
+        resp = json.dumps({"claims": [{
+            "category": "pricing", "statement": "Цена есть",
+            "source_url": "https://x.test",
+            "quote": "The price is $39.95 per month",
+            "evidence_spans": [
+                {"quote": "Ages 3-6 Play & Learn Koala Crate",
+                 "source_url": "https://x.test"},
+                {"quote": "The price is $39.95 per month",
+                 "source_url": "https://x.test"},
+            ],
+        }]})
+        with patch("research.gemini_pipeline.generate_content") as g:
+            g.return_value = {"text": resp, "model": "m"}
+            out, _ = _ask_pass(mat, "pricing", "focus", "KiwiCo",
+                               item_id="kiwico", raw_dir=None)
+        self.assertEqual(len(out["claims"]), 1)
+        cl = out["claims"][0]
+        self.assertEqual(len(cl["evidence_spans"]), 2)
+        result = _match_claim_spans(
+            cl, {"https://x.test": {"text": PAGE, "url": "https://x.test"}},
+            source_url="https://x.test")
+        self.assertIsNotNone(result)
+        self.assertEqual(result[0], "multi_span")
+        self.assertEqual(len(result[1]), 2)
+
+    def test_e15_multi_source_provenance(self):
+        """E15 (ISSUE-07): фрагменты с собственными source_url
+        сопоставляются со своими страницами — multi-source, а не только
+        multi-span одной страницы."""
+        page_a = "Alpha source: The price is $39.95 per month for Koala."
+        page_b = "Beta source: Koala Crate ships monthly to subscribers."
+        pages = {
+            "https://a.test": {"text": page_a, "url": "https://a.test"},
+            "https://b.test": {"text": page_b, "url": "https://b.test"},
+        }
+        claim = {
+            "quote": "The price is $39.95 per month",
+            "evidence_spans": [
+                {"quote": "The price is $39.95 per month", "source_url": "https://a.test"},
+                {"quote": "Koala Crate ships monthly", "source_url": "https://b.test"},
+            ],
+        }
+        result = _match_claim_spans(claim, pages, source_url="https://a.test")
+        self.assertIsNotNone(result)
+        mt, spans = result
+        self.assertEqual(mt, "multi_span")
+        self.assertEqual(spans[0]["source_url"], "https://a.test")
+        self.assertEqual(spans[1]["source_url"], "https://b.test")
+        # offsets — в пределах соответствующих страниц
+        self.assertIn("$39.95",
+                      page_a[spans[0]["start_offset"]:spans[0]["end_offset"]])
+        self.assertIn("ships monthly",
+                      page_b[spans[1]["start_offset"]:spans[1]["end_offset"]])
+
+    def test_e15b_multi_source_unknown_url_drops(self):
+        """E15b (ISSUE-07): фрагмент с незагруженной страницей — claim
+        не принимается (None)."""
+        pages = {"https://a.test": {"text": "Alpha text here for sure."}}
+        claim = {
+            "quote": "x",
+            "evidence_spans": [
+                {"quote": "Alpha text here for sure", "source_url": "https://a.test"},
+                {"quote": "Beta text missing", "source_url": "https://b.test"},
+            ],
+        }
+        self.assertIsNone(_match_claim_spans(claim, pages, source_url="https://a.test"))
+
+
 def _fold(text: str) -> str:
     from research.gemini_pipeline import _fold_text
     return _fold_text(text)
@@ -414,6 +617,69 @@ class STests(unittest.TestCase):
             # roundtrip
             state = _read_existing(run_dir)
             self.assertEqual(state["diagnostics"]["c1"]["status"], "assessment_failed")
+
+    def test_s08_reverify_force_recomputes(self):
+        """S08 (BLOCKER-04): force=True (--reverify) не падает по
+        отсутствующему ключу и пересчитает вердикты."""
+        with tempfile.TemporaryDirectory() as td:
+            run_dir = Path(td)
+            bundle = {
+                "claims": [
+                    {"id": "c1", "category": "pricing", "statement": "Цена есть",
+                     "evidenceIds": ["e1"]},
+                ],
+                "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+            }
+            (run_dir / "evidence-store-bundle.json").write_text(
+                json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
+            )
+            results = {"results": [{"id": "c1", "verdict": "entailed", "reason": "ok"}]}
+            with patch("research.semantic_verifier.generate_content") as g:
+                g.return_value = {"text": json.dumps(results), "model": "m"}
+                out1 = verify_run_dir(run_dir)
+            data1 = json.loads(out1.read_text(encoding="utf-8"))
+            self.assertIn("c1", data1["assessments"])
+            # force-пересчёт: старые вердикты не читаются, заново оцениваются
+            with patch("research.semantic_verifier.generate_content") as g2:
+                g2.return_value = {"text": json.dumps(results), "model": "m"}
+                out2 = verify_run_dir(run_dir, force=True)
+            data2 = json.loads(out2.read_text(encoding="utf-8"))
+            self.assertIn("c1", data2["assessments"])
+            self.assertEqual(data2["assessments"]["c1"]["verdict"], "entailed")
+            self.assertEqual(data2["counts"].get("entailed"), 1)
+
+    def test_s09_bundle_provenance_reaches_verifier(self):
+        """S09 (ISSUE-08): bundle-claim несёт структурированную provenance;
+        _row_for передаёт её верификатору (не только тексты excerpt)."""
+        from research.gemini_pipeline import _enrich_bundle_provenance
+        accepted = [{
+            "category": "pricing", "statement": "Цена есть",
+            "source_url": "https://x.test",
+            "matched_quote": "The price is $39.95 per month",
+            "evidence_spans": [{
+                "span_id": "span-0", "source_url": "https://x.test",
+                "final_url": "https://x.test", "raw_response_id": "hash123",
+                "original_quote": "The price is $39.95 per month",
+                "normalized_quote": "The price is $39.95 per month",
+                "start_offset": 0, "end_offset": 28, "match_type": "exact",
+                "heading": "# Pricing", "section": "pricing",
+            }],
+        }]
+        bundle = {
+            "claims": [
+                {"id": "c1", "category": "pricing", "statement": "Цена есть",
+                 "evidenceIds": ["e1"]},
+            ],
+            "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+        }
+        _enrich_bundle_provenance(bundle, accepted)
+        cl = bundle["claims"][0]
+        self.assertEqual(len(cl["evidence_spans"]), 1)
+        self.assertEqual(cl["evidence_spans"][0]["heading"], "# Pricing")
+        self.assertEqual(cl["evidence_spans"][0]["raw_response_id"], "hash123")
+        row = _row_for(cl, {})
+        self.assertIn("The price is $39.95 per month", row["excerpt"])
+        self.assertEqual(len(row["evidence_spans"]), 1)
 
     def test_s07b_finalize_not_assessed(self):
         """S07b: claim, не дошедший до оценки, получает not_assessed."""

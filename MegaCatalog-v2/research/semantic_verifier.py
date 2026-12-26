@@ -201,7 +201,9 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     out_path = run_dir / "semantic-assessments.json"
     if force:
         # Принудительный пересчёт: не читать старые вердикты.
-        state = {"model": None, "counts": {}, "assessments": {}}
+        # diagnostics ключ обязателен (BLOCKER-04: ранее force=True
+        # падал на отсутствующем ключе state["diagnostics"]).
+        state = {"model": None, "counts": {}, "assessments": {}, "diagnostics": {}}
     else:
         state = _read_existing(run_dir)
 
