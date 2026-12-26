@@ -67,20 +67,44 @@ export function linkClaims(assertionText, claims) {
 }
 
 /**
+ * Допустимые статусы: строгий allowlist положительных значений.
+ * Unknown/отсутствующий статус НЕ пропускает проверку (ТЗ D: отсутствие
+ * статуса — недостаток доказательств).
+ */
+const _USABLE_CLAIM_STATUSES = new Set([
+  "passed", "verified", "supported", "confirmed", "accepted",
+]);
+
+/**
+ * Принимать quote_validation / semantic_verification: строго "passed".
+ * semantic_verification может приходить как строка (Python
+ * semantic_verifier: entailed/contradicted/insufficient/not_checked) или
+ * как объект с полем status — форматы согласованы явно.
+ */
+function _validationPassed(value) {
+  if (value == null || value === "") return false; // отсутствие — недостаток
+  if (typeof value === "string") {
+    return value.toLowerCase() === "passed" || value.toLowerCase() === "entailed";
+  }
+  const status = String((value && value.status) || "").toLowerCase();
+  if (!status) return false; // отсутствие status в объекте — недостаток
+  return status === "passed" || status === "entailed";
+}
+
+/**
  * Статус claim приемлем для использования как подтверждение published
- * assertion: прошедшие проверки, без конфликтов и без признаков недостатка.
- * pending / contradicted / insufficient / stale запрещены (ТЗ D).
+ * assertion: строго допустимый статус, прошедшие проверки, без конфликтов.
+ * Unknown/отсутствующий статус или проверка — недостаток доказательств.
  */
 export function claimStatusUsable(claim) {
   if (!claim || !claim.id) return false;
-  const status = (claim.status || "").toLowerCase();
-  if (status === "pending" || status === "contradicted" || status === "insufficient" || status === "stale") {
+  const status = String(claim.status || "").toLowerCase();
+  if (!_USABLE_CLAIM_STATUSES.has(status)) {
+    // Unknown/отсутствующий статус — недостаток доказательств
     return false;
   }
-  const quote = claim.quote_validation || {};
-  if (quote.status && String(quote.status).toLowerCase() !== "passed") return false;
-  const sem = claim.semantic_verification || {};
-  if (sem.status && String(sem.status).toLowerCase() !== "passed") return false;
+  if (!_validationPassed(claim.quote_validation)) return false;
+  if (!_validationPassed(claim.semantic_verification)) return false;
   if ((claim.conflictingClaimIds || []).length > 0) return false;
   return true;
 }
@@ -133,19 +157,10 @@ export function checkEditorialLimits(text, allClaims = [], supportedClaims = [])
       if ((c.conflictingClaimIds || []).length > 0) {
         issues.push(`conflict_claim_in_editorial:${c.id}`);
       }
-      const status = (c.status || "").toLowerCase();
-      if (status === "pending" || status === "contradicted" || status === "insufficient" || status === "stale") {
-        issues.push(`insufficient_claim_in_editorial:${c.id}:${status}`);
-        badClaimIds.push(c.id);
-      }
-      const quote = c.quote_validation || {};
-      if (quote.status && String(quote.status).toLowerCase() !== "passed") {
-        issues.push(`quote_validation_failed_claim:${c.id}`);
-        badClaimIds.push(c.id);
-      }
-      const sem = c.semantic_verification || {};
-      if (sem.status && String(sem.status).toLowerCase() !== "passed") {
-        issues.push(`semantic_verification_failed_claim:${c.id}`);
+      if (!claimStatusUsable(c)) {
+        // Недостаток доказательств: неизвестный/отсутствующий статус или
+        // непройденная проверка — claim нельзя использовать как подтверждение
+        issues.push(`insufficient_claim_in_editorial:${c.id}`);
         badClaimIds.push(c.id);
       }
     }

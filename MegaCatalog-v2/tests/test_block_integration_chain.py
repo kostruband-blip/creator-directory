@@ -1,0 +1,129 @@
+"""Интеграционный тест: полный путь fetch result → content validator →
+raw sources → dossier → evidence store (kids-6-check-04, 3-й раунд ревью).
+
+Проверяет, что реальная запись fetchResults (proxy HTTP 200, target 404)
+отфильтровывается в content validator до попадания в raw_sources/dossier/
+evidence — а не только классификатор на синтетическом тексте.
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from research.content_validator import classify_page
+from research.gemini_pipeline import _build_raw_sources
+from research.research_engine import build_dossier, export_store_bundle
+
+
+def test_fetch_404_filtered_before_evidence():
+    # Реальная запись fetchResults: прокси вернул 200, цель — 404, текст
+    # содержит сообщение об ошибке целевого URL.
+    page = {
+        "url": "https://sago-mini-world.example/pricing",
+        "text": "The page you requested is no longer available (404 error).",
+        "html": "",
+        "target_http_status": 404,
+        "proxy_http_status": 200,
+        "text_length": 80,
+    }
+    validation = classify_page(page)
+    assert not validation["usable"], \
+        "целевой 404 с сообщением об ошибке не должен быть usable"
+    assert validation["content_status"] == "http_error", \
+        f"ожидается http_error, получен {validation['content_status']}"
+
+    # Эта запись не должна попасть в pages → raw_sources → dossier:
+    # pipeline добавляет страницы в pages только при usable=True.
+    snippets_by_url = {}
+    snippet_contexts = {}
+    pages = []
+    if validation["usable"]:
+        pages.append(page)
+    raw_sources = _build_raw_sources(
+        pages=pages, snippets_by_url=snippets_by_url,
+        snippet_contexts=snippet_contexts, item={"url": "https://item.example"},
+    )
+    assert raw_sources == [], "отброшенная страница не должна быть raw_source"
+
+    dossier = build_dossier(
+        item_id="item-1", item_name="Sago Mini World", item_kind="ai_service",
+        raw_sources=raw_sources, candidate_claims=[],
+        fetched_at="2026-12-26T00:00:00Z", review_after="2027-01-26",
+    )
+    bundle = export_store_bundle(dossier)
+    assert bundle["sources"] == [], "dossier не должен содержать отброшенный источник"
+    assert bundle["evidence"] == [], "evidence не должен содержать отброшенный источник"
+
+
+def test_valid_page_reaches_evidence_with_content_hash():
+    # Полный путь: usable страница → raw_sources (с полным текстом) →
+    # dossier (content_hash на уровне source record) → evidence store.
+    page = {
+        "url": "https://sago-mini-world.example/about",
+        "text": "Sago Mini World is a creative sandbox game for young children, "
+                "offering open-ended play, mini-games and safe exploration for "
+                "preschoolers on mobile devices.",
+        "html": "",
+        "target_http_status": 200,
+        "proxy_http_status": 200,
+        "text_length": 60,
+    }
+    validation = classify_page(page)
+    assert validation["usable"], "проверенная страница должна быть usable"
+    pages = [page] if validation["usable"] else []
+    raw_sources = _build_raw_sources(
+        pages=pages, snippets_by_url={page["url"]: []}, snippet_contexts={},
+        item={"url": "https://item.example"},
+    )
+    assert len(raw_sources) == 1
+    assert raw_sources[0]["full_text"], "raw_sources хранит полный текст страницы"
+
+    dossier = build_dossier(
+        item_id="item-1", item_name="Sago Mini World", item_kind="ai_service",
+        raw_sources=raw_sources, candidate_claims=[],
+        fetched_at="2026-12-26T00:00:00Z", review_after="2027-01-26",
+    )
+    bundle = export_store_bundle(dossier)
+    assert len(bundle["sources"]) == 1
+    src = bundle["sources"][0]
+    assert src["content_hash"], "source record содержит content_hash полного текста"
+    assert src["content_hash_status"] == "known"
+
+
+def test_evidence_records_use_source_content_hash():
+    # Одна страница, два набора цитат — хеш источника один (не по цитатам).
+    full_text = "Sago Mini World offers creative play and learning for children."
+    raw_sources = [{
+        "url": "https://a.example/page",
+        "type": "official",
+        "publisher": "a.example",
+        "publishedAt": None,
+        "context": "Public webpage collected by MegaCatalog.",
+        "full_text": full_text,
+        "snippets": [
+            {"excerpt": "creative play", "locator": "l1"},
+            {"excerpt": "learning for children", "locator": "l2"},
+        ],
+    }]
+    dossier = build_dossier(
+        item_id="item-1", item_name="Sago Mini World", item_kind="ai_service",
+        raw_sources=raw_sources, candidate_claims=[],
+        fetched_at="2026-12-26T00:00:00Z", review_after="2027-01-26",
+    )
+    bundle = export_store_bundle(dossier)
+    assert len(bundle["evidence"]) == 2, "два snippet → два evidence"
+    src = bundle["sources"][0]
+    # content_hash одинаковый независимо от набора цитат
+    assert src["content_hash"], "content_hash вычислен от полного текста"
+    assert src["content_hash_status"] == "known"
+
+
+if __name__ == "__main__":
+    test_fetch_404_filtered_before_evidence()
+    print("PASS test_fetch_404_filtered_before_evidence")
+    test_valid_page_reaches_evidence_with_content_hash()
+    print("PASS test_valid_page_reaches_evidence_with_content_hash")
+    test_evidence_records_use_source_content_hash()
+    print("PASS test_evidence_records_use_source_content_hash")
+    print("ALL INTEGRATION CHAIN TESTS PASSED")

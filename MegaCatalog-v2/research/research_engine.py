@@ -130,6 +130,17 @@ def canonicalize_url(raw_url: Any) -> str:
     path = parts.path.rstrip("/") or "/"
     return urlunsplit((scheme, netloc, path, urlencode(kept, doseq=True), ""))
 
+def _content_sha256(text: str) -> str:
+    """SHA-256 от нормализованного полного текста источника (Блок C)."""
+    import hashlib
+    return hashlib.sha256(_normalize_text(text).encode("utf-8")).hexdigest()
+
+
+def _normalize_text(text: str) -> str:
+    import re
+    return re.sub(r"\s+", " ", str(text or "")).strip().lower()
+
+
 def _stable_id(prefix: str, seed: str) -> str:
     return f"{prefix}-{hashlib.sha256(seed.encode('utf-8')).hexdigest()[:12]}"
 
@@ -214,6 +225,27 @@ def _claim_dates(statement: str) -> set[str]:
     return {m.group(1) for m in _DATE_PAT.finditer(statement or "")}
 
 
+def _claim_valid_froms(statement: str) -> set[str]:
+    """Даты начала действия из утверждения — только при явном указании.
+
+    Обычная дата в тексте (упомянутая в шапке, дате составления, библиографии)
+    не является датой начала действия цены/ограничения: требуется конструкция
+    "as of", "from", "starting", "действует с", "от" и т.п. (B.3).
+    """
+    st = str(statement or "")
+    out: set[str] = set()
+    inner = _DATE_PAT.pattern[2:]  # без ведущего \b( и закрывающей )
+    pats = (
+        r"(?:as of|from|starting|effective (?:from|on)|since)\s*(" + inner + r")",
+        r"(?:действует\s+с|с\s+(?:которого|...))\s*(" + inner + r")",
+    )
+    for pat in pats:
+        for m in re.finditer(pat, st, re.I):
+            if m.group(1):
+                out.add(m.group(1))
+    return out
+
+
 # Блок C: расширяемый классификатор типов конфликтов (ТЗ доработки PR #162).
 # Перечень категорий для классификатора — не утверждение, что каждый
 # случай автоматически является настоящим конфликтом.
@@ -252,7 +284,7 @@ def _claim_context(c: dict, source_meta: dict) -> dict:
         "region": sorted(_claim_regions(st)),
         "plan": sorted(_claim_plan_names(st)),
         "platform": sorted(_claim_platforms(st)),
-        "valid_from": sorted(_claim_dates(st)),
+        "valid_from": sorted(_claim_valid_froms(st)),
         "valid_until": sorted(_claim_valid_untils(st)),
         "audience": [],
         # Отдельные даты источника (не доказательство действия цены).
@@ -305,8 +337,10 @@ def _contexts_comparable(ctx1: dict, ctx2: dict) -> str:
 
     Возвращает состояние: compatible / incompatible / unknown.
 
-    Неизвестные значения НЕ считаются совпадающими:
-    - известно в одном, неизвестно в другом → incompatible;
+    Неизвестные значения НЕ считаются совпадающими, но и НЕ подменяют
+    несовместимостью:
+    - известно в одном, неизвестно в другом → unknown (недостаток
+      информации — нельзя утверждать, что это разные условия);
     - разные известные значения → incompatible;
     - оба неизвестны по всем измерениям → unknown (недостаток информации,
       а не автоматическое совпадение).
@@ -314,18 +348,18 @@ def _contexts_comparable(ctx1: dict, ctx2: dict) -> str:
     разные даты с разными значениями — это conflict_type
     date_validity_mismatch, а не различие условий (B.3).
     """
-    has_known = False
+    state = _CONTEXT_UNKNOWN
     for key in ("region", "plan", "platform"):
         v1, v2 = ctx1.get(key), ctx2.get(key)
         if v1 and v2:
-            has_known = True
             if set(v1) != set(v2):
                 return _CONTEXT_INCOMPATIBLE
+            state = _CONTEXT_COMPATIBLE
         elif v1 or v2:
-            # известно в одном, неизвестно в другом — не факт, что
-            # одни и те же условия
-            return _CONTEXT_INCOMPATIBLE
-    return _CONTEXT_COMPATIBLE if has_known else _CONTEXT_UNKNOWN
+            # известно в одном, неизвестно в другом — недостаток
+            # информации, а не несовместимость
+            state = _CONTEXT_UNKNOWN
+    return state
 
 
 def _detect_claim_conflicts(
@@ -549,6 +583,16 @@ def build_dossier(
             "publisher": publisher, "type": src_type, "publishedAt": published_at,
             "fetchedAt": fetched_at, "checkedAt": fetched_at, "context": context,
         }
+        # Блок C: хеш полного доступного текста ИСТОЧНИКА на уровне
+        # source record (не от совокупности excerpt). Если полного текста
+        # нет — явный статус unknown, не хеш фрагментов.
+        full_text = str(entry.get("full_text") or "")
+        if full_text:
+            candidate_src["content_hash"] = _content_sha256(full_text)
+            candidate_src["content_hash_status"] = "known"
+        else:
+            candidate_src["content_hash"] = ""
+            candidate_src["content_hash_status"] = "unknown"
         if canon_url not in sources_by_url:
             sources_by_url[canon_url] = candidate_src
         else:

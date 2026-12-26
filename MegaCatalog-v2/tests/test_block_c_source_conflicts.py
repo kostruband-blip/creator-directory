@@ -66,11 +66,14 @@ def test_same_conditions_different_currency_conflict():
 
 
 def test_context_unknown_not_assumed_same():
-    # Контекст известен в одном, unknown в другом — не сравнимо
+    # Контекст известен в одном, unknown в другом — неизвестность НЕ
+    # подменяется несовместимостью: это недостаток информации, сравнение
+    # значений продолжается с пометкой context_status=unknown
     c1 = _claim("c1", "pricing", "$7.99 per month in the US", "https://a.example/pricing")
     c2 = _claim("c2", "pricing", "$9.99 per month", "https://b.example/pricing")
     conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
-    assert conflicts == [], "неизвестный контекст не считается одинаковым"
+    assert conflicts, "разные цены при неполном контексте — конфликт по значению"
+    assert conflicts[0]["context_status"] == "unknown"
 
 
 def test_age_ranges_mismatch_detected():
@@ -202,6 +205,44 @@ def test_feature_availability_mismatch():
     assert conflicts[0]["conflict_type"] == "feature_availability_mismatch"
 
 
+def test_only_one_region_known_is_unknown():
+    # Регион известен только в одном утверждении — unknown (не
+    # несовместимость, не автоматическое совпадение)
+    from research.research_engine import _claim_context, _contexts_comparable
+    c1 = _claim("c1", "pricing", "$7.99 per month in the US", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month", "https://b.example/pricing")
+    st = _contexts_comparable(_claim_context(c1, {}), _claim_context(c2, {}))
+    assert st == "unknown", f"ожидается unknown, получен {st}"
+
+
+def test_only_one_plan_known_is_unknown():
+    # Тариф известен только в одном утверждении — unknown
+    from research.research_engine import _claim_context, _contexts_comparable
+    c1 = _claim("c1", "pricing", "$7.99 per month Basic plan", "https://a.example/pricing")
+    c2 = _claim("c2", "pricing", "$9.99 per month", "https://b.example/pricing")
+    st = _contexts_comparable(_claim_context(c1, {}), _claim_context(c2, {}))
+    assert st == "unknown", f"ожидается unknown, получен {st}"
+
+
+def test_date_in_text_not_valid_from():
+    # Дата упомянута в тексте, но не относится к действию цены:
+    # valid_from остаётся пустым, без конструкции «as of»/«с».
+    from research.research_engine import _claim_context
+    c1 = _claim("c1", "pricing", "$7.99 per month announced on 2026-03-15",
+                "https://a.example/pricing")
+    ctx = _claim_context(c1, {})
+    assert ctx["valid_from"] == [],         "обычная дата в тексте не является датой начала действия цены"
+
+
+def test_valid_from_requires_explicit_marker():
+    # Явное указание начала действия («as of») извлекается в valid_from
+    from research.research_engine import _claim_context
+    c1 = _claim("c1", "pricing", "$7.99 per month as of 2026-03-15",
+                "https://a.example/pricing")
+    ctx = _claim_context(c1, {})
+    assert "2026-03-15" in ctx["valid_from"]
+
+
 def test_conflict_has_context_status_field():
     # ТЗ B.5: каждый конфликт носит контекстное состояние
     c1 = _claim("c1", "pricing", "$7.99 per month subscription plan", "https://a.example/pricing")
@@ -272,6 +313,10 @@ if __name__ == "__main__":
         test_conflicting_claims_are_preserved,
         test_conflict_explanation_includes_source_notes,
         test_context_helpers,
+        test_only_one_region_known_is_unknown,
+        test_only_one_plan_known_is_unknown,
+        test_date_in_text_not_valid_from,
+        test_valid_from_requires_explicit_marker,
         test_conflict_has_context_status_field,
         test_incompatible_context_blocks_conflict,
         test_unknown_context_continues_with_status_marker,

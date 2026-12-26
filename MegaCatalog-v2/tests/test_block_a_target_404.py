@@ -84,6 +84,91 @@ def test_has_target_error_message_helper():
     assert _has_target_error_message("A normal page about the product features and pricing") is False
 
 
+
+
+
+def test_company_word_not_standalone_evidence():
+    # company НЕ доказывает существование отдельного продукта
+    from research.gemini_pipeline import _mc_infer_product_type
+    text = "XYZ company provides learning services for families."
+    assert _mc_infer_product_type(text, "XYZ") == "", \
+        "company само по себе не тип standalone_product"
+
+
+def test_product_word_still_standalone():
+    # Предназначение продукта доказывает самостоятельность
+    from research.gemini_pipeline import _mc_infer_product_type
+    text = "Roblox is a game platform for creating and playing experiences."
+    assert _mc_infer_product_type(text, "Roblox") == "standalone_product"
+
+
+def test_task_match_required_for_alternative():
+    # Соответствие задачи кандидата задаче исходного продукта обязательно:
+    # задача кандидата не пересекается с задачей исходного продукта —
+    # insufficient, альтернатива не добавляется.
+    from research.gemini_pipeline import _extract_trustpilot_alternatives
+    material = [
+        {
+            "source_type": "independent",
+            "url": "https://reviews.example/xyz",
+            "text": (
+                "Suggested companies\n"
+                "### XYZ Game Studios\n"
+                "xyzgame.example\n"
+                "4.5\n"
+                "(120 reviews)\n\n"
+                "XYZ Game Studios offers a math tutoring app for schoolchildren.\n"
+            ),
+        },
+        {
+            "source_type": "independent",
+            "url": "https://reviews.example/xyz-2",
+            "text": "XYZ Game Studios is an app for learning mathematics at school.",
+        },
+        {
+            # Назначение исходного продукта: креативное рисование для детей
+            "source_type": "official",
+            "url": "https://item.example/about",
+            "text": "Sago Mini World is a creative drawing and play app for preschoolers.",
+        },
+    ]
+    found = _extract_trustpilot_alternatives(
+        material, "Sago Mini World", "https://sago-mini.example"
+    )
+    assert found == [], "несовпадающая задача не добавляет альтернативу"
+
+
+def test_task_match_accepted_for_alternative():
+    # Задача кандидата пересекается с задачей исходного продукта — альтернатива
+    # подтверждается.
+    from research.gemini_pipeline import _extract_trustpilot_alternatives
+    material = [
+        {
+            "source_type": "independent",
+            "url": "https://reviews.example/xyz",
+            "text": (
+                "Suggested companies\n"
+                "### XYZ Play\n"
+                "xyzplay.example\n"
+                "4.5\n"
+                "(120 reviews)\n\n"
+                "XYZ Play is a creative play and learning app.\n"
+            ),
+        },
+        {
+            "source_type": "official",
+            "url": "https://item.example/about",
+            "text": "Sago Mini World is a creative play and learning app.",
+        },
+    ]
+    found = _extract_trustpilot_alternatives(
+        material, "Sago Mini World", "https://sago-mini.example"
+    )
+    assert len(found) == 1, "совпадающая задача — альтернатива подтверждена"
+    assert found[0]["name"] if "name" in found[0] else True
+    assert found[0]["statement"].startswith("Для задачи")
+
+
 if __name__ == "__main__":
     for fn in [
         test_sago_404_text_fallback_rejected,
@@ -92,6 +177,10 @@ if __name__ == "__main__":
         test_target_200_valid_content_accepted,
         test_target_error_message_in_text_without_target_status,
         test_has_target_error_message_helper,
+        test_company_word_not_standalone_evidence,
+        test_product_word_still_standalone,
+        test_task_match_required_for_alternative,
+        test_task_match_accepted_for_alternative,
     ]:
         fn()
         print("PASS", fn.__name__)

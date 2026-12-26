@@ -607,21 +607,37 @@ def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = 
     return out
 
 def _mc_extract_quote_around(text: str, needle: str, min_len: int = 10) -> str:
-    """Выделить цитату из текста вокруг упоминания needle (предложение/фрагмент)."""
-    low = str(text or "").lower()
-    idx = low.find(str(needle).lower())
-    if idx < 0:
-        return ""
-    # граница предложения
-    start = max(low.rfind(".", 0, idx), low.rfind("!", 0, idx), low.rfind("?", 0, idx))
-    start = start + 1 if start >= 0 else 0
-    end = low.find(".", idx)
-    if end < 0:
-        end = low.find("\n", idx)
-    if end < 0:
-        end = len(low)
-    quote = str(text or "")[start:end].strip()
-    return quote if len(quote) >= min_len else ""
+    """Выделить цитату из текста вокруг упоминания needle (предложение/фрагмент).
+
+    Упоминание в блоке обнаружения кандидата (Suggested companies /
+    People also looked at / заголовки ###) не является доказательством:
+    в таком фрагменте нет описания продукта — пропускается, и цитата
+    берётся из следующего упоминания.
+    """
+    import re as _re
+    raw = str(text or "")
+    low = raw.lower()
+    needle_low = str(needle).lower()
+    start = 0
+    while True:
+        idx = low.find(needle_low, start)
+        if idx < 0:
+            return ""
+        # граница предложения
+        s = max(low.rfind(".", 0, idx), low.rfind("!", 0, idx), low.rfind("?", 0, idx))
+        s = s + 1 if s >= 0 else 0
+        e = low.find(".", idx)
+        if e < 0:
+            e = low.find("\n", idx)
+        if e < 0:
+            e = len(low)
+        quote = raw[s:e].strip()
+        start = idx + 1
+        if len(quote) >= min_len and not _re.search(
+            r"suggested companies|people also looked at|^#{1,4}\s", quote, _re.I
+        ):
+            return quote
+    return ""
 
 
 # Кандидаты альтернатив, для которых нет подтверждающего источника —
@@ -647,7 +663,9 @@ def _mc_infer_product_type(text: str, name: str) -> str:
     for kw in ("plan", "tier", "course", "library", "section", "feature", "version"):
         if re.search(r"\b" + kw + r"\b", window):
             return kw
-    if re.search(r"\b(app|game|platform|service|tool|website|product|company)\b", window):
+    # Существование компании НЕ доказывает существование отдельного продукта:
+    # company из знаков самостоятельности исключено.
+    if re.search(r"\b(app|game|platform|service|tool|website|product)\b", window):
         return "standalone_product"
     return ""
 
@@ -667,6 +685,48 @@ def _mc_infer_user_task(quote: str) -> str:
     return ""
 
 
+_MC_TASK_STOP = {"the", "a", "an", "for", "and", "with", "of", "in", "on", "is", "it"}
+
+
+def _mc_task_tokens(task: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9а-яё]{3,}", str(task or "").lower())
+            if t not in _MC_TASK_STOP}
+
+
+def _mc_infer_item_task(material: list[dict], item_name: str) -> str:
+    """Назначение исходного продукта из цитат материала (только доказательства).
+
+    Наличие приложения/сайта недостаточно: задача извлекается из цитат,
+    упоминающих исходный продукт, без доказательства — пустая строка.
+    """
+    for m in material or []:
+        murl = str(m.get("url") or "")
+        mtext = str(m.get("text") or "")
+        if not murl or not mtext or "trustpilot" in murl.lower():
+            continue
+        if str(item_name).lower() not in mtext.lower():
+            continue
+        quote = _mc_extract_quote_around(mtext, item_name, min_len=10)
+        if not quote:
+            continue
+        task = _mc_infer_user_task(quote)
+        if task:
+            return task
+    return ""
+
+
+def _mc_tasks_match(cand_task: str, item_task: str) -> bool:
+    """Соответствие задач кандидата и исходного продукта по доказательствам.
+
+    Недостаточно общих слов: задачи должны пересекаться по значимым
+    токенам назначения."""
+    c = _mc_task_tokens(cand_task)
+    i = _mc_task_tokens(item_task)
+    if not c or not i:
+        return False
+    return bool(c & i)
+
+
 def _mc_confirm_candidate(material: list[dict], name: str, dom: str,
                           item_name: str, item_url: str) -> dict | None:
     """Подтвердить кандидата по источникам кандидата.
@@ -674,9 +734,10 @@ def _mc_confirm_candidate(material: list[dict], name: str, dom: str,
     Trustpilot используется только для обнаружения кандидата (название +
     домен). Проверка самостоятельности выполняется по другим источникам
     материала, которые упоминают кандидата: доказательство существования
-    отдельного продукта (цитата), его назначения (user_task) и источника
-    (relationship). При отсутствии подтверждающего источника — None
-    (insufficient), кандидат не включается в подтверждённые альтернативы.
+    отдельного продукта (цитата), его назначения (user_task) и соответствия
+    задаче исходного продукта. При отсутствии подтверждающего источника или
+    доказательства соответствия задачи — None (insufficient), кандидат не
+    включается в подтверждённые альтернативы.
     """
     from scripts.pipeline_guards import domain_of as _dom, is_independent_source as _ind
     product_host = _dom(item_url)
@@ -705,6 +766,11 @@ def _mc_confirm_candidate(material: list[dict], name: str, dom: str,
         if not user_task:
             # доказательство назначения/соответствия задаче отсутствует —
             # недостаточно информации, не придумывать
+            return None
+        item_task = _mc_infer_item_task(material, item_name)
+        if not item_task or not _mc_tasks_match(user_task, item_task):
+            # соответствие задачи кандидата и задачи исходного продукта не
+            # доказано — недостаточно информации (не добавлять альтернативу)
             return None
         cand_host = _dom(murl)
         if product_host and cand_host == product_host:
@@ -1223,6 +1289,9 @@ def _build_raw_sources(pages: list, snippets_by_url: dict, snippet_contexts: dic
                 "Public webpage collected by MegaCatalog. "
                 "AI-generated claims require independent review."
             ),
+            # Полный доступный текст страницы (для content_hash дедупликации
+            # по содержимому ИСТОЧНИКА, не по цитатам — Блок C).
+            "full_text": page.get("text") or "",
             "snippets": [
                 {
                     "excerpt": excerpt,

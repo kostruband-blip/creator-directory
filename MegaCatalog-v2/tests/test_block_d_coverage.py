@@ -187,9 +187,15 @@ def test_validate_quote_technical_normalization():
 
 def test_evidence_verification_records():
     bundle = {
+        # Реальная структура source record: полный текст + content_hash
+        # на уровне источника (build_dossier, Блок C).
         "sources": [
-            {"id": "src-1", "url": "https://a.example/1"},
-            {"id": "src-2", "url": "https://b.example/2"},
+            {"id": "src-1", "url": "https://a.example/1",
+             "full_text": "The product supports captions export for videos",
+             "content_hash": "hash-a", "content_hash_status": "known"},
+            {"id": "src-2", "url": "https://b.example/2",
+             "full_text": "The product does not support captions export",
+             "content_hash": "hash-b", "content_hash_status": "known"},
         ],
         "evidence": [
             {"id": "ev-1", "sourceId": "src-1", "excerpt": "The product supports captions export"},
@@ -226,11 +232,100 @@ def test_evidence_verification_records():
     assert r1["content_hash"] != r2["content_hash"]
 
 
+def test_same_excerpts_different_full_content_different_hash():
+    # Одинаковые excerpt на разных страницах с разным полным содержимым —
+    # разные content_hash (не dedup по цитатам, dedup по полному тексту
+    # источника).
+    bundle = {
+        "sources": [
+            {"id": "src-1", "url": "https://a.example/1",
+             "full_text": "Official pricing page: $7.99 per month for the full plan.",
+             "content_hash": "hash-full-a", "content_hash_status": "known"},
+            {"id": "src-2", "url": "https://b.example/2",
+             "full_text": "Review article: the product costs $7.99 per month with ads.",
+             "content_hash": "hash-full-b", "content_hash_status": "known"},
+        ],
+        "evidence": [
+            {"id": "ev-1", "sourceId": "src-1", "excerpt": "$7.99 per month"},
+            {"id": "ev-2", "sourceId": "src-2", "excerpt": "$7.99 per month"},
+        ],
+        "claims": [
+            {"id": "c1", "category": "pricing", "statement": "pricing",
+             "evidenceIds": ["ev-1"], "evidence_spans": [
+                 {"quote": "$7.99 per month", "source_url": "https://a.example/1"}]},
+            {"id": "c2", "category": "pricing", "statement": "pricing",
+             "evidenceIds": ["ev-2"], "evidence_spans": [
+                 {"quote": "$7.99 per month", "source_url": "https://b.example/2"}]},
+        ],
+    }
+    records = _verify_evidence_records(bundle, {})
+    assert len(records) == 2
+    assert records[0]["content_hash"] == "hash-full-a"
+    assert records[1]["content_hash"] == "hash-full-b"
+    assert records[0]["content_hash"] != records[1]["content_hash"],         "одинаковые excerpt на разном полном содержимом — разные хеши"
+    assert records[0]["source_independence"] == "unique"
+    assert records[1]["source_independence"] == "unique"
+
+
+def test_same_page_different_quote_sets_same_hash():
+    # Одна страница с разными наборами извлечённых цитат — один content_hash
+    # (хеш несвязан с набором цитат).
+    full_text = "Official page about the product with pricing and features."
+    bundle1 = {
+        "sources": [
+            {"id": "src-1", "url": "https://a.example/1",
+             "full_text": full_text, "content_hash": "hash-page",
+             "content_hash_status": "known"}],
+        "evidence": [{"id": "ev-1", "sourceId": "src-1", "excerpt": "pricing"}],
+        "claims": [{"id": "c1", "category": "pricing", "statement": "pricing",
+                    "evidenceIds": ["ev-1"], "evidence_spans": [
+                        {"quote": "pricing", "source_url": "https://a.example/1"}]}],
+    }
+    bundle2 = {
+        "sources": [
+            {"id": "src-1", "url": "https://a.example/1",
+             "full_text": full_text, "content_hash": "hash-page",
+             "content_hash_status": "known"}],
+        "evidence": [
+            {"id": "ev-1", "sourceId": "src-1", "excerpt": "pricing"},
+            {"id": "ev-2", "sourceId": "src-1", "excerpt": "features"},
+        ],
+        "claims": [{"id": "c1", "category": "pricing", "statement": "pricing",
+                    "evidenceIds": ["ev-1"], "evidence_spans": [
+                        {"quote": "pricing", "source_url": "https://a.example/1"}]}],
+    }
+    r1 = _verify_evidence_records(bundle1, {})
+    r2 = _verify_evidence_records(bundle2, {})
+    assert r1[0]["content_hash"] == r2[0]["content_hash"] == "hash-page",         "одна страница с разными наборами цитат — один хеш"
+
+
+def test_no_full_text_is_unknown_status():
+    # Полного текста нет — явный статус unknown (не хеш фрагментов
+    # выдавать за хеш полного источника)
+    bundle = {
+        "sources": [
+            {"id": "src-1", "url": "https://a.example/1",
+             "content_hash": "", "content_hash_status": "unknown"}],
+        "evidence": [{"id": "ev-1", "sourceId": "src-1", "excerpt": "pricing"}],
+        "claims": [{"id": "c1", "category": "pricing", "statement": "pricing",
+                    "evidenceIds": ["ev-1"], "evidence_spans": [
+                        {"quote": "pricing", "source_url": "https://a.example/1"}]}],
+    }
+    records = _verify_evidence_records(bundle, {})
+    assert records[0]["content_hash"] == "", "без полного текста хеш не выдаётся"
+    assert records[0]["content_hash_status"] == "unknown"
+    assert records[0]["source_independence"] == "unknown"
+
+
 def test_evidence_verification_duplicate_content():
     bundle = {
         "sources": [
-            {"id": "src-1", "url": "https://a.example/1"},
-            {"id": "src-2", "url": "https://b.example/2"},
+            {"id": "src-1", "url": "https://a.example/1",
+             "full_text": "Same page content about the product",
+             "content_hash": "hash-same", "content_hash_status": "known"},
+            {"id": "src-2", "url": "https://b.example/2",
+             "full_text": "Same page content about the product",
+             "content_hash": "hash-same", "content_hash_status": "known"},
         ],
         "evidence": [
             {"id": "ev-1", "sourceId": "src-1", "excerpt": "Same page content"},
@@ -307,6 +402,9 @@ if __name__ == "__main__":
         test_validate_quote_technical_normalization,
         test_evidence_verification_records,
         test_evidence_verification_duplicate_content,
+        test_same_excerpts_different_full_content_different_hash,
+        test_same_page_different_quote_sets_same_hash,
+        test_no_full_text_is_unknown_status,
         test_section_diagnostics_structure,
         test_insufficient_reasons_categories,
     ]:

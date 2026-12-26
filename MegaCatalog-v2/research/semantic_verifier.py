@@ -292,23 +292,34 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
     claims = bundle.get("claims") or []
     evidence = bundle.get("evidence") or []
     sources = bundle.get("sources") or []
-    # Полный доступный текст источника: все excerpt evidence по sourceId.
+    # Полный доступный текст источника теперь хешируется на уровне
+    # source record (content_hash в dossier.sources, ТЗ блока C).
+    # Совокупность excerpt НЕ используется как хеш источника: одна
+    # страница с разными наборами цитат даёт один хеш, разные страницы
+    # с одинаковым фрагментом — разные хеши.
     text_by_source: dict[str, str] = {}
-    for ev in evidence:
-        sid = ev.get("sourceId")
+    content_hash_by_source: dict[str, str] = {}
+    content_hash_status_by_source: dict[str, str] = {}
+    for s in sources:
+        sid = s.get("id")
         if sid:
-            text_by_source[sid] = (text_by_source.get(sid, "") + " " + str(ev.get("excerpt") or "")).strip()
+            ch = str(s.get("content_hash") or "")
+            content_hash_by_source[sid] = ch
+            content_hash_status_by_source[sid] = str(s.get("content_hash_status") or "unknown")
+            if ch:
+                text_by_source[sid] = str(s.get("full_text") or "")
     # sourceId по URL
     src_id_by_url = {s.get("url"): s.get("id") for s in sources}
     url_of_source = {s.get("id"): s.get("url") for s in sources if s.get("id")}
 
     # --- Дедупликация по содержимому на уровне source record ---
     # content_hash: SHA-256 от нормализованного полного доступного текста
-    # источника. Content count > 1 → duplicate_content: одинаковое
-    # содержимое с разных URL не независимое доказательство.
-    source_content: dict[str, str] = {}
-    for sid, text in text_by_source.items():
-        source_content[sid] = _content_fingerprint(text) or hashlib.sha256(_norm_text(text).encode("utf-8")).hexdigest()
+    # источника, вычисленный на уровне source record (build_dossier).
+    # Content count > 1 → duplicate_content: одинаковое содержимое с
+    # разных URL не независимое доказательство. Если полного текста
+    # нет — явный статус unknown (не хеш фрагментов выдавать за хеш
+    # полного источника).
+    source_content: dict[str, str] = dict(content_hash_by_source)
     content_counts: dict[str, int] = {}
     for h in source_content.values():
         if h:
@@ -349,6 +360,7 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
             # content_hash — хеш содержимого ИСТОЧНИКА (полный доступный
             # текст), а не цитаты: дедупликация по источникам, не по цитатам.
             content_hash = source_content.get(src_id) or ""
+            content_hash_status = content_hash_status_by_source.get(src_id, "unknown")
             if content_hash and content_counts.get(content_hash, 0) > 1:
                 independence = "duplicate_content"
             elif source_text:
@@ -369,6 +381,7 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
                 "quote_validation": quote_validation,
                 "semantic_verification": sem_status,
                 "content_hash": content_hash,
+                "content_hash_status": content_hash_status,
                 "quote_hash": quote_hash,
                 "source_urls": sorted(set(urls_by_content.get(content_hash, [])) - {""}) or ([source_url] if source_url else []),
                 "source_independence": independence,

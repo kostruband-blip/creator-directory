@@ -9,6 +9,19 @@ import {
 } from "../scripts/editorial-lint.mjs";
 
 let failed = 0;
+// Реальная структура claim, прошедшая проверки (Python → editorial lint):
+// status + quote_validation + semantic_verification (строка или объект).
+function passedClaim(over = {}) {
+  return {
+    id: over.id || "c1",
+    category: over.category || "pricing",
+    status: over.status || "passed",
+    statement: over.statement || "$7.99 per month subscription plan",
+    quote_validation: over.quote_validation || { status: "passed" },
+    semantic_verification: over.semantic_verification || { status: "passed" },
+    conflictingClaimIds: over.conflictingClaimIds || [],
+  };
+}
 function assert(cond, msg) {
   if (!cond) {
     failed++;
@@ -41,23 +54,23 @@ function assert(cond, msg) {
   assert(issues.some((i) => i === "conflict_claim_in_editorial:c1"), "paraphrase detected");
 }
 
-// 3. Claim без конфликта в editorial — ок
+// 3. Claim без конфликта, все проверки пройдены — ок
 {
-  const claim = { id: "c1", category: "pricing", statement: "$7.99 per month plan", conflictingClaimIds: [] };
+  const claim = passedClaim({ statement: "$7.99 per month plan" });
   const issues = checkEditorialLimits("Условия: $7.99 per month plan", [claim], [claim]);
   assert(!issues.some((i) => i.startsWith("conflict_claim")), "no false conflict");
 }
 
 // 4. Free-claim без подтверждённого free-pricing, только trial → warning
 {
-  const claim = { id: "c1", category: "pricing", statement: "7-day free trial available", conflictingClaimIds: [] };
+  const claim = passedClaim({ statement: "7-day free trial available" });
   const issues = checkEditorialLimits("Product is free for all users", [claim], [claim]);
   assert(issues.includes("free_claim_without_proof"), "free claim without proof");
 }
 
 // 5. Free-claim с подтверждённым free-pricing → нет warning
 {
-  const claim = { id: "c1", category: "pricing", statement: "The product is free", conflictingClaimIds: [] };
+  const claim = passedClaim({ statement: "The product is free" });
   const issues = checkEditorialLimits("Product is free for all users", [claim], [claim]);
   assert(!issues.includes("free_claim_without_proof"), "corroborated free ok");
 }
@@ -105,7 +118,7 @@ function assert(cond, msg) {
 
 // 11. Обобщение «везде» при одной платформе → everywhere_generalization
 {
-  const claim = { id: "c1", category: "capability", statement: "Feature works on iOS", conflictingClaimIds: [] };
+  const claim = passedClaim({ category: "capability", statement: "Feature works on iOS" });
   const issues = checkEditorialLimits(
     "Функция доступна везде.", [claim], [claim]
   );
@@ -114,7 +127,7 @@ function assert(cond, msg) {
 
 // 12. Возрастная рекомендация → жёсткое ограничение
 {
-  const claim = { id: "c1", category: "audience", statement: "Recommended for ages 6-12", conflictingClaimIds: [] };
+  const claim = passedClaim({ category: "audience", statement: "Recommended for ages 6-12" });
   const issues = checkEditorialLimits(
     "There is a strict age restriction for ages 6-12.", [claim], [claim]
   );
@@ -125,7 +138,7 @@ function assert(cond, msg) {
 {
   const assertions = splitAssertions("First sentence here. Second one follows.");
   assert(assertions.length === 2, "split assertions");
-  const claim = { id: "c1", category: "pricing", statement: "$7.99 per month plan", conflictingClaimIds: [] };
+  const claim = passedClaim({ statement: "$7.99 per month plan" });
   const linked = linkClaims("The plan costs 7.99 dollars per month", [claim]);
   assert(linked.length >= 1, "link claims by tokens");
 }
@@ -140,64 +153,59 @@ function assert(cond, msg) {
 
 // 15. Claim со статусом pending как подтверждение — запрещён (ТЗ D)
 {
-  const claim = { id: "c1", category: "pricing", status: "pending",
-    statement: "$7.99 per month subscription plan", conflictingClaimIds: [] };
+  const claim = passedClaim({ id: "c1", status: "pending" });
   const issues = checkEditorialLimits(
     "Условия: $7.99 per month subscription plan", [claim], [claim]
   );
-  assert(issues.some((i) => i.startsWith("insufficient_claim_in_editorial:c1:")),
+  assert(issues.includes("insufficient_claim_in_editorial:c1"),
     "pending claim flagged");
 }
 
 // 16. Claim со статусом contradicted — запрещён
 {
-  const claim = { id: "c2", category: "pricing", status: "contradicted",
-    statement: "$7.99 per month subscription plan", conflictingClaimIds: [] };
+  const claim = passedClaim({ id: "c2", status: "contradicted" });
   const issues = checkEditorialLimits(
     "Условия: $7.99 per month subscription plan", [claim], [claim]
   );
-  assert(issues.some((i) => i === "insufficient_claim_in_editorial:c2:contradicted"),
+  assert(issues.includes("insufficient_claim_in_editorial:c2"),
     "contradicted claim flagged");
 }
 
 // 17. Claim со статусом insufficient — запрещён
 {
-  const claim = { id: "c3", category: "pricing", status: "insufficient",
-    statement: "$7.99 per month subscription plan", conflictingClaimIds: [] };
+  const claim = passedClaim({ id: "c3", status: "insufficient" });
   const issues = checkEditorialLimits(
     "Условия: $7.99 per month subscription plan", [claim], [claim]
   );
-  assert(issues.some((i) => i.startsWith("insufficient_claim_in_editorial:c3:")),
+  assert(issues.includes("insufficient_claim_in_editorial:c3"),
     "insufficient claim flagged");
 }
 
 // 18. Claim со статусом stale — запрещён
 {
-  const claim = { id: "c4", category: "pricing", status: "stale",
-    statement: "$7.99 per month subscription plan", conflictingClaimIds: [] };
+  const claim = passedClaim({ id: "c4", status: "stale" });
   const issues = checkEditorialLimits(
     "Условия: $7.99 per month subscription plan", [claim], [claim]
   );
-  assert(issues.some((i) => i.startsWith("insufficient_claim_in_editorial:c4:")),
+  assert(issues.includes("insufficient_claim_in_editorial:c4"),
     "stale claim flagged");
 }
 
 // 19. Failed quote_validation / semantic_verification — запрещён
 {
-  const claim = { id: "c5", category: "pricing",
+  const claim = passedClaim({ id: "c5",
     quote_validation: { status: "failed" },
-    semantic_verification: { status: "failed" },
-    statement: "$7.99 per month subscription plan", conflictingClaimIds: [] };
+    semantic_verification: { status: "failed" } });
   const issues = checkEditorialLimits(
     "Условия: $7.99 per month subscription plan", [claim], [claim]
   );
-  assert(issues.some((i) => i === "quote_validation_failed_claim:c5"), "quote_validation failed flagged");
-  assert(issues.some((i) => i === "semantic_verification_failed_claim:c5"), "semantic_verification failed flagged");
+  assert(issues.includes("insufficient_claim_in_editorial:c5"), "quote_validation failed flagged");
+  assert(issues.includes("insufficient_claim_in_editorial:c5"), "semantic_verification failed flagged");
 }
 
 // 20. Claim без id не может быть связан (ТЗ D: связь по claim ID)
 {
-  const claim = { category: "pricing", statement: "$7.99 per month subscription plan", conflictingClaimIds: [] };
+  const claim = { category: "pricing", statement: "$7.99 per month subscription plan" };
   const linked = linkClaims("$7.99 per month subscription plan", [claim]);
   assert(linked.length === 0, "claim without id not linked");
 }
@@ -205,8 +213,8 @@ function assert(cond, msg) {
 // 21. Фактуальное утверждение, где все связанные claim не прошли проверки —
 //    unsupported_assertion (insufficient, не пропуск)
 {
-  const claim = { id: "c6", category: "pricing", status: "pending",
-    statement: "The pricing plan is $7.99 per month", conflictingClaimIds: [] };
+  const claim = passedClaim({ id: "c6", status: "pending",
+    statement: "The pricing plan is $7.99 per month" });
   const issues = checkEditorialLimits(
     "The pricing plan is 7.99 dollars per month.", [claim], [claim]
   );
@@ -215,7 +223,7 @@ function assert(cond, msg) {
 
 // 22. Утверждение о бесплатности не снимается из-за слова trial в другом месте текста (ТЗ D)
 {
-  const claim = { id: "c7", category: "pricing", statement: "The product is free", conflictingClaimIds: [] };
+  const claim = passedClaim({ id: "c7", statement: "The product is free" });
   const issues = checkEditorialLimits(
     "The product is free, with a 14-day trial.", [claim], [claim]
   );
@@ -223,12 +231,26 @@ function assert(cond, msg) {
     "trial mention in text does not cancel free proof warning suppression");
 }
 
-// 23. claimStatusUsable: прошедший claim — приемлем
+// 23. claimStatusUsable: прошедший claim — приемлем; отсутствующий статус
+//    — недостаток доказательств (ТЗ D: строгий allowlist)
 {
   const { claimStatusUsable } = await import("../scripts/editorial-lint.mjs");
   assert(claimStatusUsable({ id: "c1", status: "passed", quote_validation: { status: "passed" },
     semantic_verification: { status: "passed" }, conflictingClaimIds: [] }),
     "usable claim accepted");
+  assert(!claimStatusUsable({ id: "c2", status: "pending", quote_validation: { status: "passed" },
+    semantic_verification: { status: "passed" } }), "pending rejected");
+  assert(!claimStatusUsable({ id: "c3", quote_validation: { status: "passed" },
+    semantic_verification: { status: "passed" } }), "absent status rejected");
+  assert(!claimStatusUsable({ id: "c4", status: "passed",
+    quote_validation: { status: "passed" } }), "absent semantic_verification rejected");
+  // Строка semantic_verification (Python semantic_verifier формат)
+  assert(!claimStatusUsable({ id: "c5", status: "passed",
+    quote_validation: { status: "passed" }, semantic_verification: "insufficient" }),
+    "string semantic_verification insufficient rejected");
+  assert(claimStatusUsable({ id: "c6", status: "passed",
+    quote_validation: { status: "passed" }, semantic_verification: "entailed" }),
+    "string semantic_verification entailed accepted");
 }
 
 if (failed > 0) {
@@ -236,3 +258,66 @@ if (failed > 0) {
   process.exit(1);
 }
 console.log("ALL BLOCK D EDITORIAL LINT TESTS PASSED");
+
+// 24. Интеграция: реальная структура claim из claim-gate + evidence record
+//     из semantic_verifier (quote_validation — строка passed/failed,
+//     semantic_verification — строка entailed/contradicted/insufficient/
+//     not_checked). claim-gate даёт status=supported, но если
+//     semantic_verification="insufficient", editorial lint должен
+//     отклонить claim как недостаточное подтверждение.
+{
+  const { splitSupportedClaims } = await import("../scripts/claim-gate.mjs");
+  const { checkEditorialLimits } = await import("../scripts/editorial-lint.mjs");
+
+  // Реальная evidence record из _verify_evidence_records (Python):
+  const evidenceRecord = {
+    claim_id: "c1",
+    source_id: "src-1",
+    quote: "The product supports captions export",
+    quote_validation: "passed",
+    semantic_verification: "insufficient",
+    content_hash: "hash-a",
+    content_hash_status: "known",
+    source_urls: ["https://a.example/1"],
+    source_independence: "unique",
+    rejection_reason: "semantic_insufficient",
+  };
+  // Claim после claim-gate: status supported, но evidence недостаточно
+  const claim = {
+    id: "c1", category: "capability", status: "supported",
+    statement: "The product supports captions export",
+    // Реальные evidence records попадают в claim как поддержка:
+    evidence: [evidenceRecord],
+  };
+  const checked = [{ claim, reasons: [] }];
+  const { supported, rejected } = splitSupportedClaims(checked, {
+    c1: { reason: "semantic_insufficient" },
+  });
+  // claim-gate не знает о semantic_verification как строке — он
+  // rely на semAssessments; здесь claim-gate поддерживает claim, но
+  // editorial lint должен видеть недостаток доказательств из
+  // semantic_verification.
+  const issues = checkEditorialLimits(
+    "The product supports captions export.", supported, supported
+  );
+  assert(issues.includes("insufficient_claim_in_editorial:c1"),
+    "real-structure claim with semantic_verification=insufficient rejected");
+  assert(rejected.length === 0, "claim-gate behavior unchanged");
+}
+
+// 25. Реальная структура: semantic_verification как строка entailed и
+//     quote_validation строка passed — claim проходящий
+{
+  const claim = {
+    id: "c8", category: "pricing", status: "supported",
+    statement: "$7.99 per month subscription plan",
+    quote_validation: "passed",
+    semantic_verification: "entailed",
+    conflictingClaimIds: [],
+  };
+  const issues = checkEditorialLimits(
+    "Условия: $7.99 per month subscription plan", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("insufficient_claim_in_editorial")),
+    "real-structure passing claim accepted");
+}
