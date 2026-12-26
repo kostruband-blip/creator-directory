@@ -109,7 +109,13 @@ def fetch_page(url: str, *args, **kwargs):
     (direct / fallback), HTTP-статус целевого URL и HTTP-статус прокси.
     Успешный ответ прокси НЕ маскирует ошибку целевого URL — статусы
     записываются независимо.
+
+    target_status инициализируется ДО try: короткий успешный прямой
+    ответ (<1200 chars, без исключения) также переходит к fallback, и
+    в этом случае target_status берётся из прямого результата
+    (http_status / target_http_status). Иначе — UnboundLocalError.
     """
+    target_status = None
     try:
         res = _fetch_page_direct(url, *args, **kwargs)
         txt = res.get("text", "") if isinstance(res, dict) else (res if isinstance(res, str) else "")
@@ -118,9 +124,19 @@ def fetch_page(url: str, *args, **kwargs):
             res.setdefault("target_http_status", 200)
             res.setdefault("proxy_http_status", None)
             return res
+        # Короткий успешный прямой ответ — сохраняем реальный HTTP-статус
+        # целевого URL перед переходом к fallback.
+        if isinstance(res, dict):
+            direct_status = res.get("http_status")
+            if not isinstance(direct_status, int):
+                direct_status = res.get("target_http_status")
+            if isinstance(direct_status, int):
+                target_status = direct_status
+        else:
+            # Строковый прямой ответ — HTTP 200.
+            target_status = 200
     except Exception as first_err:
         # Запоминаем цель-статус из исключения (HTTPError носит code).
-        target_status = None
         code = getattr(first_err, "code", None)
         if isinstance(code, int):
             target_status = code

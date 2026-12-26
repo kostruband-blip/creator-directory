@@ -173,6 +173,16 @@ def _claim_is_admissible(fact: dict) -> bool:
     Требуется evidenceClass == "fact" (подтверждённый факт). Claim с
     evidenceClass "experience"/"inference" или без evidenceClass — не
     доказательство, не участвует в классификации цены.
+
+    Контракт evidenceClass == "fact" (из gemini_pipeline._evidence_class_for):
+    - "fact" присваивается claims всех категорий, кроме caveat
+      (caveat → "experience", субъективный, не доказательство).
+    - "fact"-claim попадает в evidence-store ТОЛЬКО после прохождения
+      gate проверки цитаты (exact / normalized_exact / multi_span);
+      fuzzy-only отклоняется (BLOCKER-01: fuzzy != evidence).
+    Следовательно, "fact" гарантирует, что цитата присутствует в
+    странице (entailed) и claim прошёл проверку — это достаточное
+    условие для классификации цены по доказательствам.
     """
     return str(fact.get("evidenceClass") or "").strip() == _EVIDENCE_FACT
 
