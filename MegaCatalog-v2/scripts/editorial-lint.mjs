@@ -131,25 +131,65 @@ export function linkClaims(assertionText, claims) {
  * reasons: [] }.
  */
 const _CURRENCY_PAT = /\$|€|₽|£|¥|(?:\b| )(usd|eur|rub|gbp|cny|руб|доллар|евро)(?:\b| )/gi;
-const _PERIOD_PAT = /(per\s+(?:month|year)|monthly|yearly|annually|in\s+a\s+month|every\s+month|every\s+year|в\s+месяц|в\s+год|месяц(?:ный)?|год(?:овой)?)/gi;
+const _PERIOD_PAT = /(per\s+(?:day|week|month|year)|daily|weekly|monthly|yearly|annually|in\s+a\s+(?:day|week|month|year)|every\s+(?:day|week|month|year)|one-time|одноразово|в\s+день|в\s+неделю|в\s+месяц|в\s+год|каждый\s+день|каждый\s+неделю|каждый\s+месяц|каждый\s+год|день|неделя|неделю|месяц|год|сутки)/gi;
 // Признак лимита: число + единица измерения (generations/minutes/actions).
 const _LIMIT_PAT = /(limit|ограничен|максимум|maximum|до\s+\d|до\s+скольких|free\s+tier\s+includes)/i;
 // Единицы измерения лимита.
 const _LIMIT_UNIT_PAT = /(generations?|генерации|генераций|actions?|действия|действий|minutes?|минут|результатов|выводов)/gi;
-// Период действия лимита.
-const _LIMIT_PERIOD_PAT = /(per\s+day|daily|в\s+день|каждый\s+день|per\s+month|monthly|в\s+месяц|каждый\s+месяц)/gi;
+// Период действия лимита (нормализуется к day/week/month/year).
+const _LIMIT_PERIOD_PAT = /(per\s+(?:day|week|month|year)|daily|weekly|monthly|yearly|в\s+день|в\s+неделю|в\s+месяц|в\s+год|каждый\s+день|каждый\s+неделю|каждый\s+месяц|каждый\s+год|сутки)/gi;
+
+// Нормализация периодов к единым ключам: day/week/month/year/one-time.
+const _PERIOD_SYNONYMS = [
+  ["day", /\b(?:per\s+day|daily|every\s+day|in\s+a\s+day|день|сутки|в\s+день|каждый\s+день)/i],
+  ["week", /\b(?:per\s+week|weekly|every\s+week|in\s+a\s+week|неделя|неделю|в\s+неделю|каждый\s+неделю)/i],
+  ["month", /\b(?:per\s+month|monthly|every\s+month|in\s+a\s+month|месяц|месяца|в\s+месяц|каждый\s+месяц)/i],
+  ["year", /\b(?:per\s+year|yearly|annually|every\s+year|in\s+a\s+year|год|года|в\s+год|каждый\s+год)/i],
+  ["one-time", /\b(?:one-time|одноразово|единоразово)/i],
+];
+
+// Единая функция сравнения нормализованных множеств периодов.
+// Возвращает: "match" | "mismatch" | "unknown".
+// unknown — один из наборов пуст (неизвестно) — не считается совпадением.
+function _comparePeriodSets(aPer, cPer) {
+  if (!aPer.size || !cPer.size) return "unknown";
+  // Полное совпадение множеств: все известные периоды совпадают
+  for (const k of aPer) {
+    if (!cPer.has(k)) return "mismatch";
+  }
+  for (const k of cPer) {
+    if (!aPer.has(k)) return "mismatch";
+  }
+  return "match";
+}
 
 function _currencies(text) {
   return new Set((String(text || "").match(_CURRENCY_PAT) || []).map((x) => x.toLowerCase()));
 }
 function _periods(text) {
-  return new Set((String(text || "").match(_PERIOD_PAT) || []).map((x) => x.toLowerCase()));
+  const out = new Set();
+  for (const [key, pat] of _PERIOD_SYNONYMS) {
+    if (pat.test(String(text || ""))) out.add(key);
+  }
+  return out;
 }
 function _limitUnits(text) {
   return new Set((String(text || "").match(_LIMIT_UNIT_PAT) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ").trim()));
 }
+// Синонимы периодов лимита к единым ключам.
+const _LIMIT_PERIOD_SYNONYMS = [
+  ["day", /\b(?:per\s+day|daily|every\s+day|в\s+день|каждый\s+день|сутки)/i],
+  ["week", /\b(?:per\s+week|weekly|every\s+week|в\s+неделю|каждый\s+неделю)/i],
+  ["month", /\b(?:per\s+month|monthly|every\s+month|в\s+месяц|каждый\s+месяц)/i],
+  ["year", /\b(?:per\s+year|yearly|every\s+year|в\s+год|каждый\s+год)/i],
+];
+
 function _limitPeriods(text) {
-  return new Set((String(text || "").match(_LIMIT_PERIOD_PAT) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ").trim()));
+  const out = new Set();
+  for (const [key, pat] of _LIMIT_PERIOD_SYNONYMS) {
+    if (pat.test(String(text || ""))) out.add(key);
+  }
+  return out;
 }
 function _hasLimit(text) {
   return _LIMIT_PAT.test(String(text || ""));
@@ -210,10 +250,12 @@ export function validateAssertionClaimLink(assertionText, claim) {
     }
     // 4b. валюта в утверждении должна быть в claim (правило 1)
     //    (проверка ниже в блоке валюты)
-    // 4c. период оплаты в утверждении должен быть в claim (правило 2)
+    // 4c. период оплаты в утверждении должен быть в claim (правило 2):
+    //    единое сравнение нормализованных множеств периодов (day/week/
+    //    month/year/one-time + русские эквиваленты).
     const aPer = _periods(aText);
-    if (aPer.size > 0 && _periods(cText).size === 0) {
-      reasons.push("assertion_price_period_not_in_claim");
+    if (_comparePeriodSets(aPer, _periods(cText)) === "mismatch") {
+      reasons.push("assertion_price_period_mismatch:" + [...aPer].join(","));
     }
   }
 
@@ -236,14 +278,13 @@ export function validateAssertionClaimLink(assertionText, claim) {
         }
       }
     }
-    // 4f. период лимита в утверждении должен быть в claim (правило 6)
+    // 4f. период лимита в утверждении должен быть в claim (правило 6):
+    //    единое сравнение нормализованных множеств периодов.
     const aLPer = _limitPeriods(aText);
     if (aLPer.size > 0) {
       const cLPer = _limitPeriods(cText);
-      for (const per of aLPer) {
-        if (!cLPer.has(per)) {
-          reasons.push("assertion_limit_period_not_in_claim:" + per);
-        }
+      if (_comparePeriodSets(aLPer, cLPer) === "mismatch") {
+        reasons.push("assertion_limit_period_mismatch:" + [...aLPer].join(","));
       }
     }
   }
@@ -257,21 +298,16 @@ export function validateAssertionClaimLink(assertionText, claim) {
       }
     }
   }
-  // 6. Период оплаты: утверждение с периодом, claim без периода —
-  //    insufficient (правило 2). month ≠ year — тоже несовпадение.
+  // 6. Период оплаты: единое сравнение нормализованных множеств периодов
+  //    (day/week/month/year/one-time + русские эквиваленты). Неизвестный
+  //    период (одна сторона пуста) — unknown, не совпадение.
   const aPer = _periods(aText);
   const cPer = _periods(cText);
   if (aPer.size > 0 && cPer.size === 0) {
     reasons.push("assertion_price_period_not_in_claim");
   }
-  if (aPer.size > 0 && cPer.size > 0) {
-    const aMonthly = [...aPer].some((p) => /month|месяц/i.test(p));
-    const cMonthly = [...cPer].some((p) => /month|месяц/i.test(p));
-    const aYearly = [...aPer].some((p) => /year|год/i.test(p));
-    const cYearly = [...cPer].some((p) => /year|год/i.test(p));
-    if ((aMonthly && cYearly && !cMonthly) || (aYearly && cMonthly && !cYearly)) {
-      reasons.push("assertion_period_mismatch");
-    }
+  if (_comparePeriodSets(aPer, cPer) === "mismatch") {
+    reasons.push("assertion_price_period_mismatch:" + [...aPer].join(","));
   }
   // 4. Платформы: утверждение не должно распространять claim на другие
   //    платформы

@@ -248,18 +248,46 @@ def _normalize_numbers(text: str) -> set[str]:
     return {m.group(0) for m in re.finditer(r"\d+(?:[.,]\d+)?", text or "")}
 
 
-# Единицы измерения лимита (не период: generations/minutes/actions).
-_LIMIT_UNIT_PAT = re.compile(
-    r"\b(generations?|generation|генерации|генераций|actions?|action|"
-    r"действия|действий|minutes?|minute|минут|результатов|выводов)\b",
-    re.I,
-)
-# Период действия лимита (день/месяц).
-_LIMIT_PERIOD_PAT = re.compile(
-    r"\b(?:per\s+day|daily|в\s+день|каждый\s+день)\b"
-    r"|\b(?:per\s+month|monthly|в\s+месяц|каждый\s+месяц)\b",
-    re.I,
-)
+# Единицы измерения лимита с нормализации синонимов. generation/generations
+# — одна единица; экспорты/запросы/выводы — отдельные единицы.
+_LIMIT_UNIT_SYNONYMS = {
+    "generation": re.compile(
+        r"\b(generations?|generation|генерации|генераций|генерация)\b", re.I),
+    "export": re.compile(
+        r"\b(exports?|export|экспорт|экспорты|выводы?)\b", re.I),
+    "action": re.compile(
+        r"\b(actions?|action|действия|действий|действие)\b", re.I),
+    "minute": re.compile(
+        r"\b(minutes?|minute|минут)\b", re.I),
+    "request": re.compile(
+        r"\b(requests?|request|запросы?|запрос)\b", re.I),
+    "result": re.compile(
+        r"\b(results?|result|результаты?|результат)\b", re.I),
+    "image": re.compile(
+        r"\b(images?|image|изображения?|картинки?)\b", re.I),
+    "video": re.compile(
+        r"\b(videos?|video|видео)\b", re.I),
+}
+
+# Период действия лимита с нормализации синонимов: день/неделя/месяц/год.
+_LIMIT_PERIOD_SYNONYMS = {
+    "day": re.compile(
+        r"\b(?:per\s+day|daily|every\s+day|в\s+день|каждый\s+день|сутки|"
+        r"в\s+сутки|каждые\s+сутки)\b", re.I),
+    "week": re.compile(
+        r"\b(?:per\s+week|weekly|every\s+week|в\s+неделю|каждый\s+неделю|"
+        r"в\s+неделе|каждые\s+недели)\b", re.I),
+    "month": re.compile(
+        r"\b(?:per\s+month|monthly|every\s+month|в\s+месяц|каждый\s+месяц|"
+        r"в\s+месяце|каждые\s+месяцы)\b", re.I),
+    "year": re.compile(
+        r"\b(?:per\s+year|yearly|every\s+year|в\s+год|каждый\s+год|"
+        r"в\s+году|каждый\s+год)\b", re.I),
+    "subscription": re.compile(
+        r"\b(?:per\s+subscription|for\s+the\s+subscription|за\s+весь\s+"
+        r"срок\s+подписки|на\s+весь\s+срок|subscription\s+(?:term|period)|"
+        r"на\s+срок\s+подписки)\b", re.I),
+}
 
 
 def _claim_limit_parts(statement: str) -> tuple[str, str, str]:
@@ -272,11 +300,14 @@ def _claim_limit_parts(statement: str) -> tuple[str, str, str]:
     st = str(statement or "")
     m = re.search(r"\d+(?:[.,]\d+)?", st)
     value = m.group(0) if m else ""
-    units = {mm.group(1).lower() for mm in _LIMIT_UNIT_PAT.finditer(st)}
-    periods = set()
-    for mm in _LIMIT_PERIOD_PAT.finditer(st):
-        p = mm.group(0).lower()
-        periods.add("day" if "день" in p or "day" in p else "month")
+    units = {
+        key for key, pat in _LIMIT_UNIT_SYNONYMS.items()
+        if pat.search(st)
+    }
+    periods = {
+        key for key, pat in _LIMIT_PERIOD_SYNONYMS.items()
+        if pat.search(st)
+    }
     unit = sorted(units)[0] if units else ""
     period = sorted(periods)[0] if periods else ""
     return value, unit, period

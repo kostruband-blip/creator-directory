@@ -323,7 +323,7 @@ function assert(cond, msg) {
   );
   assert(issues.some((i) => i.includes("assertion_currency_not_in_claim")),
     "currency mismatch flagged");
-  assert(issues.some((i) => i.includes("assertion_period_mismatch")),
+  assert(issues.some((i) => i.includes("assertion_price_period_mismatch")),
     "period mismatch flagged");
 }
 
@@ -373,7 +373,7 @@ function assert(cond, msg) {
   const issues = checkEditorialLimits(
     "Free tier includes 100 per day.", [claim], [claim]
   );
-  assert(issues.some((i) => i.includes("assertion_limit_period_not_in_claim")),
+  assert(issues.some((i) => i.includes("assertion_limit_period_mismatch")),
     "limit period mismatch flagged");
   assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c23:")),
     "limit assertion not supported");
@@ -438,6 +438,68 @@ function assert(cond, msg) {
   );
   assert(issues.some((i) => i.includes("assertion_price_period_not_in_claim")),
     "unknown period never treated as match");
+}
+
+// 42. ТЗ H.2 D: claim $7.99 per week не подтверждает $7.99 per month
+{
+  const claim = passedClaim({
+    id: "c30", category: "pricing",
+    statement: "The price is $7.99 per week" });
+  const issues = checkEditorialLimits(
+    "The price is $7.99 per month.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_price_period_mismatch")),
+    "week vs month mismatch flagged");
+  assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c30:")),
+    "week/month assertion not supported");
+}
+
+// 43. ТЗ H.2 D: одинаковые нормализованные периоды — supported
+{
+  const claim = passedClaim({
+    id: "c31", category: "pricing",
+    statement: "The subscription costs $7.99 every month" });
+  const issues = checkEditorialLimits(
+    "The subscription costs $7.99 per month.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link:c31:")),
+    "matching normalized periods supported");
+}
+
+// 44. ТЗ H.2 D: день vs неделя лимита — несовпадение
+{
+  const claim = passedClaim({
+    id: "c32", category: "limit",
+    statement: "The free tier includes 100 generations per week" });
+  const issues = checkEditorialLimits(
+    "The free tier includes 100 generations per day.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_limit_period_mismatch")),
+    "limit week vs day mismatch flagged");
+}
+
+// 45. ТЗ H.2 D: одинаковые нормализованные периоды лимита — supported
+{
+  const claim = passedClaim({
+    id: "c33", category: "limit",
+    statement: "The free tier includes 100 generations per week" });
+  const issues = checkEditorialLimits(
+    "The free tier includes 100 generations weekly.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link:c33:")),
+    "matching normalized limit periods supported");
+}
+
+// 46. ТЗ H.2 D: день vs сутки — нормализованное совпадение
+{
+  const claim = passedClaim({
+    id: "c34", category: "limit",
+    statement: "The free tier includes 100 generations per day" });
+  const issues = checkEditorialLimits(
+    "The free tier includes 100 generations в сутки.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link:c34:")),
+    "day vs сутки normalized match");
 }
 
 // 32. Атомарное разбиение в основном процессе: «бесплатный и работает на

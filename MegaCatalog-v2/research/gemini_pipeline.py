@@ -790,6 +790,12 @@ def _mc_compare_tasks(original_task: dict, candidate_task: dict) -> str:
     c_groups = {_MC_AUDIENCE_GROUPS.get(a, a) for a in c_aud}
     if o_groups and c_groups and not (o_groups & c_groups):
         return "different"
+    # Аудитория обязательна для сравнения задач: неизвестная аудитория
+    # (известна только у одной стороны или отсутствует у обеих) НЕ
+    # является доказательством совпадения — результат insufficient,
+    # не equivalent (ТЗ H.2 A.2).
+    if not o_groups or not c_groups:
+        return "insufficient"
 
     action_match = bool(o_action & c_action)
     object_match = bool(o_object & c_object)

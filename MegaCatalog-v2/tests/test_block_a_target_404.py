@@ -161,17 +161,23 @@ def test_related_not_equivalent():
         "XYZ Play is a play app for children with learning features.",
         "XYZ Play")
     cmp = _mc_compare_tasks(orig, cand)
-    # совпадает действие play, но объект набора разный — не equivalent
-    assert cmp in ("related", "equivalent"), cmp
+    # совпадает действие play, но объект набора разный — не equivalent.
+    # По ТЗ H.2 A.2: аудитория известна только у одной стороны —
+    # unknown не доказывает совпадение, результат insufficient.
+    assert cmp in ("related", "insufficient"), cmp
 
 
 def test_task_equivalent_accepted():
-    # Полное совпадение действия и объекта — equivalent
+    # Полное совпадение действия и объекта — equivalent.
+    # Аудитория обязательна (ТЗ H.2 A.2): совпадение проверяется
+    # при совпадающей подтверждённой аудитории.
     from research.gemini_pipeline import _mc_extract_task, _mc_compare_tasks
     orig = _mc_extract_task(
-        "Sago Mini World is a creative play and learning app.", "Sago Mini World")
+        "Sago Mini World is a creative play and learning app for children.",
+        "Sago Mini World")
     cand = _mc_extract_task(
-        "XYZ Play is a creative play and learning app.", "XYZ Play")
+        "XYZ Play is a creative play and learning app for kids.",
+        "XYZ Play")
     cmp = _mc_compare_tasks(orig, cand)
     assert cmp == "equivalent", cmp
 
@@ -190,13 +196,13 @@ def test_task_match_accepted_for_alternative():
                 "xyzplay.example\n"
                 "4.5\n"
                 "(120 reviews)\n\n"
-                "XYZ Play is a creative play and learning app.\n"
+                "XYZ Play is a creative play and learning app for children.\n"
             ),
         },
         {
             "source_type": "official",
             "url": "https://item.example/about",
-            "text": "Sago Mini World is a creative play and learning app.",
+            "text": "Sago Mini World is a creative play and learning app for kids.",
         },
     ]
     found = _extract_trustpilot_alternatives(

@@ -100,19 +100,25 @@ def test_same_action_object_contradictory_audience():
 
 
 def test_missing_audience_not_proof_of_match():
-    # Отсутствие подтверждённой аудитории не считается доказательством
-    # совпадения аудитории: audience unknown ≠ совпадение
+    # Отсутствие подтверждённой аудитории не является доказательством
+    # совпадения аудитории: unknown → insufficient, не equivalent.
+    # Аудитория обязательна для сравнения задач.
     t1 = {"action": {"create"}, "object": {"games"}, "outcome": set(),
           "audience": {"children"}, "quote": "q1", "source_url": "u"}
     t2 = {"action": {"create"}, "object": {"games"}, "outcome": set(),
           "audience": set(), "quote": "q2", "source_url": "u"}
-    # audience unknown у одной стороны — не противоречие, но и не
-    # доказательство совпадения; задачи по действию/объекту equivalent,
-    # но аудитория неизвестна — результат не автоматически downgrade,
-    # так как противоречия нет. Проверяем, что unknown не становится
-    # противоречием.
     res = _mc_compare_tasks(t1, t2)
-    assert res != "different", "неизвестная аудитория не противоречие"
+    assert res == "insufficient",         f"неизвестная аудитория не доказывает совпадение: {res}"
+
+
+def test_unknown_audience_both_sides_not_equivalent():
+    # Обе стороны без аудитории: unknown не доказывает совпадение
+    t1 = {"action": {"create"}, "object": {"games"}, "outcome": set(),
+          "audience": set(), "quote": "q1", "source_url": "u"}
+    t2 = {"action": {"create"}, "object": {"games"}, "outcome": set(),
+          "audience": set(), "quote": "q2", "source_url": "u"}
+    res = _mc_compare_tasks(t1, t2)
+    assert res == "insufficient",         f"неизвестная аудитория с обеих сторон не доказывает совпадение: {res}"
 
 
 if __name__ == "__main__":
@@ -129,6 +135,7 @@ if __name__ == "__main__":
         test_same_action_different_outcomes_not_equivalent,
         test_same_action_object_contradictory_audience,
         test_missing_audience_not_proof_of_match,
+        test_unknown_audience_both_sides_not_equivalent,
     ]:
         try:
             fn()

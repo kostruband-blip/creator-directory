@@ -431,6 +431,83 @@ def test_limit_unknown_period_not_conflict():
     assert len(conflicts) == 0, "неизвестный период — не конфликт (unknown)"
 
 
+def test_limit_exports_per_week_extracted():
+    # ТЗ H.2 B: 100 экспортов в неделю — единица export, период week
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("The free plan allows 100 exports per week")
+    assert v == "100", f"value={v}"
+    assert u == "export", f"unit={u}"
+    assert p == "week", f"period={p}"
+
+
+def test_limit_minutes_per_year_extracted():
+    # ТЗ H.2 B: 100 минут в год — единица minute, период year
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("The free plan allows 100 minutes per year")
+    assert v == "100", f"value={v}"
+    assert u == "minute", f"unit={u}"
+    assert p == "year", f"period={p}"
+
+
+def test_limit_requests_per_day_extracted():
+    # ТЗ H.2 B: 100 запросов в сутки — единица request, период day
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("The free plan allows 100 requests в сутки")
+    assert v == "100", f"value={v}"
+    assert u == "request", f"unit={u}"
+    assert p == "day", f"period={p}"
+
+
+def test_limit_generations_per_subscription_extracted():
+    # ТЗ H.2 B: 100 генераций за весь срок подписки — период subscription
+    from research.research_engine import _claim_limit_parts
+    v, u, p = _claim_limit_parts("The free plan allows 100 generations за весь срок подписки")
+    assert v == "100", f"value={v}"
+    assert u == "generation", f"unit={u}"
+    assert p == "subscription", f"period={p}"
+
+
+def test_limit_generation_singular_plural_same_unit():
+    # ТЗ H.2 B: generation и generations — одна единица (нормализация)
+    from research.research_engine import _claim_limit_parts
+    u1 = _claim_limit_parts("The free plan allows 100 generation per month")[1]
+    u2 = _claim_limit_parts("The free plan allows 100 generations per month")[1]
+    assert u1 == u2 == "generation", f"u1={u1}, u2={u2}"
+
+
+def test_limit_generation_vs_export_different_units():
+    # ТЗ H.2 B: generation vs export — разные единицы, не конфликт
+    c1 = _claim("c1", "limit", "The free plan allows 100 generations per month", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 100 exports per month", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "разные единицы — не конфликт"
+
+
+def test_limit_minute_vs_generation_different_units():
+    # ТЗ H.2 B: minute vs generation — разные единицы, не конфликт
+    c1 = _claim("c1", "limit", "The free plan allows 100 minutes per month", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 100 generations per month", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "разные единицы — не конфликт"
+
+
+def test_limit_day_vs_week_different_periods():
+    # ТЗ H.2 B: day vs week — разные периоды, не конфликт
+    c1 = _claim("c1", "limit", "The free plan allows 100 generations per day", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 200 generations per week", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "разные периоды — не конфликт"
+
+
+def test_limit_same_unit_period_different_values_conflict():
+    # ТЗ H.2 B: одинаковые нормализованные единица+период, разные значения
+    c1 = _claim("c1", "limit", "The free plan allows 100 generations per week", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 200 generations per week", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) >= 1
+    assert conflicts[0]["conflict_type"] == "limit_value_mismatch"
+
+
 def test_audience_context_without_platform_unknown_not_supported():
     # ТЗ H: unknown не превращается в supported — контекст без platform
     from research.research_engine import _claim_context, compare_context_value
@@ -481,6 +558,15 @@ if __name__ == "__main__":
     test_limit_same_value_different_plans_not_conflict,
     test_limit_unknown_unit_not_conflict,
     test_limit_unknown_period_not_conflict,
+    test_limit_exports_per_week_extracted,
+    test_limit_minutes_per_year_extracted,
+    test_limit_requests_per_day_extracted,
+    test_limit_generations_per_subscription_extracted,
+    test_limit_generation_singular_plural_same_unit,
+    test_limit_generation_vs_export_different_units,
+    test_limit_minute_vs_generation_different_units,
+    test_limit_day_vs_week_different_periods,
+    test_limit_same_unit_period_different_values_conflict,
     test_audience_context_without_platform_unknown_not_supported,
     ]:
         fn()
