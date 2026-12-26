@@ -103,16 +103,47 @@ def _jina_fallback(target_url: str) -> str:
 
 
 def fetch_page(url: str, *args, **kwargs):
+    """Получение страницы с разграничением целевого и прокси-статуса.
+
+    Блок B: результат фиксирует, через какой путь получена страница
+    (direct / fallback), HTTP-статус целевого URL и HTTP-статус прокси.
+    Успешный ответ прокси НЕ маскирует ошибку целевого URL — статусы
+    записываются независимо.
+    """
     try:
         res = _fetch_page_direct(url, *args, **kwargs)
         txt = res.get("text", "") if isinstance(res, dict) else (res if isinstance(res, str) else "")
         if len(txt) >= 1200:
+            res.setdefault("via", "direct")
+            res.setdefault("target_http_status", 200)
+            res.setdefault("proxy_http_status", None)
             return res
-    except Exception:
-        pass
+    except Exception as first_err:
+        # Запоминаем цель-статус из исключения (HTTPError носит code).
+        target_status = None
+        code = getattr(first_err, "code", None)
+        if isinstance(code, int):
+            target_status = code
+        elif first_err is not None:
+            import re as _re
+            _m = _re.search(r"\b(4\d{2}|5\d{2})\b", str(first_err))
+            if _m:
+                target_status = int(_m.group(1))
     raw_text = _jina_fallback_raw(url)
     text = re.sub(r"\s+", " ", raw_text).strip()
-    return {"url": url, "final_url": url, "status": 200, "content_type": "text/plain; charset=utf-8", "text": text, "raw_text": raw_text, "text_length": len(text)}
+    return {
+        "url": url,
+        "final_url": url,
+        "status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "text": text,
+        "raw_text": raw_text,
+        "text_length": len(text),
+        # Блок B: разграничение статусов.
+        "via": "fallback",
+        "target_http_status": target_status,
+        "proxy_http_status": 200,
+    }
 
 def app_data_root():
     if os.environ.get("MC_DATA"):

@@ -474,6 +474,11 @@ def _fetch_with_fallback(url: str) -> dict:
         print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK start: {url}", flush=True)
         rpg = dict(fetch_page(reader))
         rpg["url"] = url
+        # Блок B: статус целевого URL (из исходной ошибки) и прокси
+        # (200 от r.jina.ai) разграничиваются.
+        _code = getattr(first_err, "code", None)
+        rpg["target_http_status"] = _code if isinstance(_code, int) else None
+        rpg["proxy_http_status"] = 200
         print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK ok ({round(_t.monotonic() - t1, 1)}s, {len(rpg.get('text', ''))} chars): {url}", flush=True)
         return rpg
 
@@ -630,6 +635,58 @@ def _mc_flatten_claims(obj):
         elif obj.get("quote") or obj.get("statement"):
             out.append(obj)
     return out
+
+
+def _build_section_diagnostics(pass_specs, raw_log, json_diag, section_failures, accepted_claims):
+    """Блок C/F: сводка по секциям для report.json.
+
+    Для каждой секции: попытки, пустые ответы, claims, exact-проверка,
+    семантика, причины. Пустой ответ → empty_claims/insufficient_evidence,
+    не заполняется из знаний.
+    """
+    accepted_by_cat: dict[str, list] = {}
+    for c in accepted_claims:
+        accepted_by_cat.setdefault(c.get("category", ""), []).append(c)
+    sections = []
+    for cat, _types, _foc in pass_specs:
+        attempts = [d for d in json_diag if d.get("section") == cat]
+        empty_claims = any(d.get("empty_claims") for d in attempts)
+        parse_failed = any(d.get("parse_status") == "failed" for d in attempts)
+        section_claims = accepted_by_cat.get(cat, [])
+        reasons = []
+        if section_failures.get(cat):
+            reasons.append(section_failures[cat])
+        if empty_claims:
+            reasons.append("empty_claims")
+        if parse_failed:
+            reasons.append("json_parse_failure")
+        if not section_claims and not parse_failed:
+            reasons.append("insufficient_evidence")
+        exact_count = sum(
+            1 for c in section_claims
+            if _is_evidence_match(c.get("match_type", ""))
+        )
+        fuzzy_count = sum(
+            1 for c in section_claims
+            if c.get("match_type") == "fuzzy"
+        )
+        sections.append({
+            "section": cat,
+            "attempts": len(attempts),
+            "attempt_indices": sorted({d.get("attempt") for d in attempts}),
+            "empty_claims": empty_claims,
+            "claims_returned": sum(len(d.get("parsed_claims") or []) for d in attempts),
+            "claims_accepted": len(section_claims),
+            "exact_accepted": exact_count,
+            "fuzzy_only": fuzzy_count,
+            "semantic_assessed": len(section_claims),
+            "sources_used": sorted({
+                c.get("source_url") for c in section_claims
+                if c.get("source_url")
+            }),
+            "reasons": reasons,
+        })
+    return sections
 
 def _mc_walk_jsonld(obj, qn):
     if isinstance(obj, list):
@@ -1023,7 +1080,10 @@ def process_one():
         pages = []
         fetch_results = []
         seen_text_hashes = set()
+        seen_urls = set()
         duplicate_text_count = 0
+        soft_404_count = 0
+        shell_count = 0
 
         base_url = urls[0] if urls else ""
 
@@ -1064,6 +1124,28 @@ def process_one():
                         urls = urls[:MAX_TOTAL_FETCH]
                 if not page["text"].strip():
                     raise RuntimeError("No readable page text")
+                # Блок B: валидация содержимого страницы. soft-404 и
+                # generic shell НЕ добавляются в pages — цитаты из них
+                # не могут быть доказательствами. Статусы разграничены:
+                # HTTP-статус целевого URL и прокси записываются независимо.
+                from research.content_validator import classify_page
+                validation = classify_page(page)
+                if not validation["usable"]:
+                    if validation["content_status"] == "soft_404":
+                        soft_404_count += 1
+                    elif validation["content_status"] == "generic_shell":
+                        shell_count += 1
+                    fetch_results.append({
+                        "url": page.get("url") or url,
+                        "requested_url": url,
+                        "content_status": validation["content_status"],
+                        "target_http_status": validation["target_http_status"],
+                        "proxy_http_status": validation["proxy_http_status"],
+                        "text_length": page.get("text_length", 0),
+                        "status": validation["content_status"],
+                        "reason": validation["reason"],
+                    })
+                    continue
                 # Дедупликация по нормализованному тексту: страницы-заглушки
                 # (SPA-shell / языковой редирект) могут отличаться только
                 # вставленным URL в теле на 2–16 байт, поэтому точный SHA их
@@ -1080,21 +1162,52 @@ def process_one():
                     duplicate_text_count += 1
                     fetch_results.append({
                         "url": page["url"],
-                        "status": "duplicate_text",
+                        "requested_url": url,
+                        "content_status": "duplicate_content",
+                        "target_http_status": validation.get("target_http_status"),
+                        "proxy_http_status": validation.get("proxy_http_status"),
                         "text_length": page["text_length"],
+                        "status": "duplicate_text",
                         "reason": "identical_text_as_earlier_page"
                     })
                     continue
                 seen_text_hashes.add(text_hash)
+                # Блок B: дубли URL — одна и та же каноническая URL уже
+                # обработана. Не считаются независимым источником.
+                canonical_url = canonicalize_url(str(page.get("url") or url))
+                if canonical_url in seen_urls:
+                    duplicate_text_count += 1
+                    fetch_results.append({
+                        "url": page["url"],
+                        "requested_url": url,
+                        "content_status": "duplicate_content",
+                        "target_http_status": validation.get("target_http_status"),
+                        "proxy_http_status": validation.get("proxy_http_status"),
+                        "text_length": page["text_length"],
+                        "status": "duplicate_url",
+                        "reason": "duplicate_canonical_url"
+                    })
+                    continue
+                seen_urls.add(canonical_url)
                 pages.append(page)
                 fetch_results.append({
                     "url": page["url"],
+                    "requested_url": url,
+                    "content_status": "valid_content",
+                    "target_http_status": validation.get("target_http_status"),
+                    "proxy_http_status": validation.get("proxy_http_status"),
                     "text_length": page["text_length"],
                     "status": "fetched"
                 })
             except Exception as exc:
+                from research.content_validator import classify_fetch_failure
+                _fail_info = classify_fetch_failure(str(exc))
                 fetch_results.append({
                     "url": url,
+                    "requested_url": url,
+                    "content_status": _fail_info["content_status"],
+                    "target_http_status": _fail_info["target_http_status"],
+                    "proxy_http_status": _fail_info["proxy_http_status"],
                     "status": "failed",
                     "error": str(exc)[:500]
                 })
@@ -1443,6 +1556,18 @@ def process_one():
             "item_name": item_name,
             "fetched_at": fetched_at,
             "fetch_results": fetch_results,
+            # Блок B/F: сводка по статусам получения.
+            "fetch_summary": {
+                "total_requests": len(fetch_results),
+                "fetched": sum(1 for r in fetch_results if r.get("status") == "fetched"),
+                "failed": sum(1 for r in fetch_results if r.get("status") == "failed"),
+                "duplicate_text": duplicate_text_count,
+                "duplicate_url": sum(1 for r in fetch_results if r.get("status") == "duplicate_url"),
+                "soft_404": soft_404_count,
+                "generic_shell": shell_count,
+                "empty_content": sum(1 for r in fetch_results if r.get("content_status") == "empty_content"),
+                "http_error": sum(1 for r in fetch_results if r.get("content_status") == "http_error"),
+            },
             "duplicate_text_pages_skipped": duplicate_text_count,
             "gemini_model": gemini_result.get("model"),
             "gemini_usage": gemini_result.get("response", {}).get(
@@ -1456,6 +1581,14 @@ def process_one():
             "quote_match_fuzzy": quote_match_fuzzy,
             # FIX-EVIDENCE-01 (Блок A): статусы обработки секций.
             "sections_failed": dict(_STAGE1_SECTION_FAILURES),
+            # Блок C/F: подробная диагностика по секциям. Для каждой
+            # секции — попытки, пустые ответы, claims, exact-проверка,
+            # причины. Пустой ответ → empty_claims/insufficient_evidence,
+            # не заполняется из знаний.
+            "section_diagnostics": _build_section_diagnostics(
+                pass_specs, _STAGE1_RAW_LOG, _STAGE1_JSON_DIAG,
+                _STAGE1_SECTION_FAILURES, accepted,
+            ),
             "json_parse_failures": sum(
                 1 for d in _STAGE1_JSON_DIAG if d.get("parse_status") == "failed"
             ),

@@ -1,0 +1,223 @@
+"""Блок B: валидация содержимого страницы (soft-404, generic shell).
+
+Разделяет четыре независимых результата:
+1. HTTP-статус целевого URL (target_http_status).
+2. HTTP-статус fallback/прокси (proxy_http_status).
+3. Результат проверки содержимого (content_status).
+4. Решение о пригодности страницы для evidence extraction (usable).
+
+Успешный HTTP 200 прокси НЕ считается доказательством успешной загрузки
+целевого URL. Статусы:
+- valid_content   — страница с содержательным текстом;
+- soft_404        — формально HTTP 200, но содержимое — страница ошибки
+                    (заголовок 404, «page not found», редирект на 404);
+- generic_shell   — общая оболочка (навигация, cookie-banner, footer,
+                    SPA-заглушка) без содержательного текста;
+- http_error      — HTTP-ошибка целевого URL (4xx/5xx);
+- empty_content   — пустая страница;
+- duplicate_content — дубликат по тексту (отдельный результат,
+                    не независимый источник);
+- fetch_failed    — сбой получения (исключение, timeout).
+"""
+
+import re
+
+# Статусы содержимого.
+VALID_CONTENT = "valid_content"
+SOFT_404 = "soft_404"
+GENERIC_SHELL = "generic_shell"
+HTTP_ERROR = "http_error"
+EMPTY_CONTENT = "empty_content"
+DUPLICATE_CONTENT = "duplicate_content"
+FETCH_FAILED = "fetch_failed"
+
+# Минимальная длина содержательного текста страницы. Primary gate
+# (>=1200 chars) сохранён в _fetch_with_fallback; здесь — вторичная
+# защита от пустых/коротких страниц и shell'ов.
+MIN_USABLE_TEXT = 100
+
+# Признаки soft-404 в тексте.
+_SOFT_404_PATTERNS = (
+    re.compile(r"\b404\b", re.I),
+    re.compile(r"\bpage not found\b", re.I),
+    re.compile(r"страница не найдена", re.I),
+    re.compile(r"не удалось найти страницу", re.I),
+    re.compile(r"ошибка 404", re.I),
+    re.compile(r"not found", re.I),
+    re.compile(r"\b404 error\b", re.I),
+)
+
+# Признаки generic shell: текст состоит из навигации/cookie/footer.
+_SHELL_PATTERNS = (
+    re.compile(r"\bcookie\b", re.I),
+    re.compile(r"принять\s+cookie|accept\s+cookies", re.I),
+    re.compile(r"\bcookies?\s+(?:are|banner)", re.I),
+)
+
+# Заголовки/навигационные слова, которые сами по себе не содержательный
+# контент. Считаются shell, если текст состоит из них.
+_NAV_WORDS = re.compile(
+    r"\b(home|about|contact|menu|footer|navigation|sign\s*in|sign\s*up|"
+    r"login|logout|register|subscribe|newsletter|cookie|privacy|"
+    r"terms|help|support|faq|shop|store|search)\b",
+    re.I,
+)
+
+
+def _norm_text(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "")).strip()
+
+
+def _looks_like_shell(text: str) -> bool:
+    """Проверка на generic shell.
+
+    Страница — shell, если текст состоит из навигационных
+    элементов (меню, cookie, footer). Короткий текст без
+    навигационных элементов — не shell, а empty_content.
+    """
+    if not text:
+        return False
+    words = text.split()
+    if not words:
+        return True
+    nav_hits = sum(1 for w in words if _NAV_WORDS.search(w))
+    if len(text) < MIN_USABLE_TEXT:
+        # Короткий текст — shell, только если навигационные элементы
+        # составляют его основной объём.
+        return nav_hits >= max(2, len(words) // 2)
+    # Длинный текст: shell, если навигационные слова составляют
+    # большинство (навигация + cookie без содержательного контента).
+    return nav_hits / len(words) > 0.6
+
+
+def _is_substantive(text: str, html: str = "") -> bool:
+    """Проверка, является ли содержимое страницы содержательным."""
+    if not text:
+        return False
+    if len(text) < MIN_USABLE_TEXT:
+        return False
+    if _looks_like_soft_404(text, extract_title(html or "")):
+        return False
+    if _looks_like_shell(text):
+        return False
+    return True
+
+
+def _looks_like_soft_404(text: str, title: str = "") -> bool:
+    """Проверка soft-404: текст или заголовок содержат признаки ошибки."""
+    combined = f"{title} {text}"
+    if not _norm_text(combined):
+        return False
+    # «not found» как часть длинного содержательного текста не считаем —
+    # проверяем наличие явных шаблонов ошибки.
+    for pat in _SOFT_404_PATTERNS:
+        if pat.search(combined):
+            return True
+    return False
+
+
+def extract_title(html: str) -> str:
+    """Извлечение <title> из HTML (если есть)."""
+    if not html:
+        return ""
+    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    if m:
+        return re.sub(r"\s+", " ", m.group(1)).strip()
+    return ""
+
+
+def classify_page(page: dict) -> dict:
+    """Классификация страницы по четырем независимым результатам.
+
+    Возвращает:
+    {
+        "content_status": valid_content|soft_404|generic_shell|http_error|
+                          empty_content|fetch_failed,
+        "target_http_status": int|None,
+        "proxy_http_status": int|None,
+        "usable": bool,           # пригодна для evidence extraction
+        "reason": str,
+    }
+    """
+    text = _norm_text(str(page.get("text") or ""))
+    target_status = page.get("target_http_status")
+    proxy_status = page.get("proxy_http_status")
+
+    # 1. HTTP-статус целевого URL. Если цель вернула 4xx/5xx, содержимое
+    # извлекается только тогда, когда прокси (fallback) вернул содержательный
+    # текст. Прокси-200 не скрывает ошибку целевого URL — статусы
+    # разграничиваются, но пригодное содержимое используется.
+    target_error = isinstance(target_status, int) and (target_status >= 400 or target_status == 0)
+    proxy_ok = isinstance(proxy_status, int) and proxy_status < 400
+    substantive = _is_substantive(text, str(page.get("html") or ""))
+    if target_error and not (proxy_ok and substantive):
+        return {
+            "content_status": HTTP_ERROR,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": f"target_http_{target_status}",
+        }
+
+    # 2. Пустое содержимое.
+    if not text:
+        return {
+            "content_status": EMPTY_CONTENT,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": "empty_page_text",
+        }
+
+    # 3. Soft-404: заголовок/текст содержат признаки ошибки.
+    html = page.get("html") or ""
+    title = extract_title(html)
+    if _looks_like_soft_404(text, title):
+        return {
+            "content_status": SOFT_404,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": "soft_404_content",
+        }
+
+    # 4. Generic shell.
+    if _looks_like_shell(text):
+        return {
+            "content_status": GENERIC_SHELL,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": "generic_shell_no_substantive_text",
+        }
+
+    # 5. Короткий текст — не пригоден.
+    if len(text) < MIN_USABLE_TEXT:
+        return {
+            "content_status": EMPTY_CONTENT,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": f"text_too_short_{len(text)}",
+        }
+
+    # 6. Успешный ответ целевого URL (или прокси, если цель упала, но
+    # прокси вернул содержательный текст — status разграничен).
+    return {
+        "content_status": VALID_CONTENT,
+        "target_http_status": target_status,
+        "proxy_http_status": proxy_status,
+        "usable": True,
+        "reason": "ok",
+    }
+
+
+def classify_fetch_failure(error: str) -> dict:
+    """Классификация сбоя получения страницы."""
+    return {
+        "content_status": FETCH_FAILED,
+        "target_http_status": None,
+        "proxy_http_status": None,
+        "usable": False,
+        "reason": str(error)[:500],
+    }

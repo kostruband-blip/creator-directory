@@ -17,7 +17,7 @@ h1{margin:0 0 8px;font-size:28px}
 .card:hover{border-color:#60a5fa;box-shadow:0 6px 18px rgba(37,99,235,.09)}
 .top{display:flex;justify-content:space-between;gap:6px;margin-bottom:8px}
 .b{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef2ff;color:#3730a3}
-.p-free{background:#dcfce7;color:#166534}.p-freemium{background:#fef3c7;color:#92400e}.p-paid{background:#fee2e2;color:#991b1b}
+.p-free{background:#dcfce7;color:#166534}.p-freemium{background:#fef3c7;color:#92400e}.p-paid{background:#fee2e2;color:#991b1b}.p-unknown{background:#e2e8f0;color:#475569}
 .ct{font-weight:700;font-size:16px;margin-bottom:6px}
 .cd{font-size:13px;color:#475569;margin-bottom:10px;flex:1}
 .cf{font-size:12px;font-weight:600;color:#1d4ed8}
@@ -38,7 +38,7 @@ export const CATS = {
   telegram: "Telegram-боты",
 };
 
-export const PRICES = { free: "Бесплатно", freemium: "Freemium", paid: "Платный" };
+export const PRICES = { free: "Бесплатно", freemium: "Freemium", paid: "Платный", unknown: "Неизвестно" };
 
 export const SCRIPT = `
 (function(){
