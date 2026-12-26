@@ -192,10 +192,10 @@ def test_evidence_verification_records():
         "sources": [
             {"id": "src-1", "url": "https://a.example/1",
              "full_text": "The product supports captions export for videos",
-             "content_hash": "hash-a", "content_hash_status": "known"},
+             "content_hash": "hash-a", "content_hash_status": "verified"},
             {"id": "src-2", "url": "https://b.example/2",
              "full_text": "The product does not support captions export",
-             "content_hash": "hash-b", "content_hash_status": "known"},
+             "content_hash": "hash-b", "content_hash_status": "verified"},
         ],
         "evidence": [
             {"id": "ev-1", "sourceId": "src-1", "excerpt": "The product supports captions export"},
@@ -240,10 +240,10 @@ def test_same_excerpts_different_full_content_different_hash():
         "sources": [
             {"id": "src-1", "url": "https://a.example/1",
              "full_text": "Official pricing page: $7.99 per month for the full plan.",
-             "content_hash": "hash-full-a", "content_hash_status": "known"},
+             "content_hash": "hash-full-a", "content_hash_status": "verified"},
             {"id": "src-2", "url": "https://b.example/2",
              "full_text": "Review article: the product costs $7.99 per month with ads.",
-             "content_hash": "hash-full-b", "content_hash_status": "known"},
+             "content_hash": "hash-full-b", "content_hash_status": "verified"},
         ],
         "evidence": [
             {"id": "ev-1", "sourceId": "src-1", "excerpt": "$7.99 per month"},
@@ -275,7 +275,7 @@ def test_same_page_different_quote_sets_same_hash():
         "sources": [
             {"id": "src-1", "url": "https://a.example/1",
              "full_text": full_text, "content_hash": "hash-page",
-             "content_hash_status": "known"}],
+             "content_hash_status": "verified"}],
         "evidence": [{"id": "ev-1", "sourceId": "src-1", "excerpt": "pricing"}],
         "claims": [{"id": "c1", "category": "pricing", "statement": "pricing",
                     "evidenceIds": ["ev-1"], "evidence_spans": [
@@ -285,7 +285,7 @@ def test_same_page_different_quote_sets_same_hash():
         "sources": [
             {"id": "src-1", "url": "https://a.example/1",
              "full_text": full_text, "content_hash": "hash-page",
-             "content_hash_status": "known"}],
+             "content_hash_status": "verified"}],
         "evidence": [
             {"id": "ev-1", "sourceId": "src-1", "excerpt": "pricing"},
             {"id": "ev-2", "sourceId": "src-1", "excerpt": "features"},
@@ -322,10 +322,10 @@ def test_evidence_verification_duplicate_content():
         "sources": [
             {"id": "src-1", "url": "https://a.example/1",
              "full_text": "Same page content about the product",
-             "content_hash": "hash-same", "content_hash_status": "known"},
+             "content_hash": "hash-same", "content_hash_status": "verified"},
             {"id": "src-2", "url": "https://b.example/2",
              "full_text": "Same page content about the product",
-             "content_hash": "hash-same", "content_hash_status": "known"},
+             "content_hash": "hash-same", "content_hash_status": "verified"},
         ],
         "evidence": [
             {"id": "ev-1", "sourceId": "src-1", "excerpt": "Same page content"},

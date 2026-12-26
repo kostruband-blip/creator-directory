@@ -130,10 +130,36 @@ def canonicalize_url(raw_url: Any) -> str:
     path = parts.path.rstrip("/") or "/"
     return urlunsplit((scheme, netloc, path, urlencode(kept, doseq=True), ""))
 
+# Версия алгоритма нормализации полного текста: при изменении правил
+# нормализации хеши не смешиваются (Блок C).
+_CONTENT_HASH_VERSION = "v1"
+
+
 def _content_sha256(text: str) -> str:
     """SHA-256 от нормализованного полного текста источника (Блок C)."""
     import hashlib
-    return hashlib.sha256(_normalize_text(text).encode("utf-8")).hexdigest()
+    return "sha256:" + _CONTENT_HASH_VERSION + ":" + hashlib.sha256(
+        _normalize_text(text).encode("utf-8")
+    ).hexdigest()
+
+
+def build_source_record(url: str, full_text) -> dict:
+    """Создать запись источника с хешем полного доступного текста.
+
+    verified означает, что хеш рассчитан от полного доступного текста
+    — не что достоверность содержания страницы подтверждена.
+    """
+    if not full_text:
+        return {
+            "content_hash": None,
+            "content_hash_status": "unknown",
+            "content_hash_version": _CONTENT_HASH_VERSION,
+        }
+    return {
+        "content_hash": _content_sha256(str(full_text)),
+        "content_hash_status": "verified",
+        "content_hash_version": _CONTENT_HASH_VERSION,
+    }
 
 
 def _normalize_text(text: str) -> str:
@@ -281,6 +307,7 @@ def _claim_context(c: dict, source_meta: dict) -> dict:
     """
     st = c.get("statement") or ""
     ctx = {
+        "category": c.get("category") or "",
         "region": sorted(_claim_regions(st)),
         "plan": sorted(_claim_plan_names(st)),
         "platform": sorted(_claim_platforms(st)),
@@ -332,6 +359,53 @@ _CONTEXT_INCOMPATIBLE = "incompatible"
 _CONTEXT_UNKNOWN = "unknown"
 
 
+def compare_context_value(v1, v2) -> str:
+    """Независимая оценка одного измерения контекста.
+
+    unknown / incompatible / compatible. Неизвестность НЕ подменяется
+    несовместимостью и НЕ считается совпадением.
+    """
+    a, b = set(v1 or []), set(v2 or [])
+    if not a or not b:
+        return _CONTEXT_UNKNOWN
+    if a != b:
+        return _CONTEXT_INCOMPATIBLE
+    return _CONTEXT_COMPATIBLE
+
+
+def aggregate_context_status(statuses) -> str:
+    """Агрегация состояний измерений: независима от порядка.
+
+    1. incompatible — есть доказанное различие;
+    2. unknown — различий нет, но есть недостаток информации;
+    3. compatible — все измерения известны и совпадают.
+    """
+    if _CONTEXT_INCOMPATIBLE in statuses:
+        return _CONTEXT_INCOMPATIBLE
+    if _CONTEXT_UNKNOWN in statuses:
+        return _CONTEXT_UNKNOWN
+    return _CONTEXT_COMPATIBLE
+
+
+# Измерения контекста, обязательные для сравнения по категории claim.
+# Цена: тариф, регион, валюта, период. Возраст: возраст, тип ограничения.
+# Доступность функции: платформа, тариф, регион (если применим).
+# Лимит: тариф, период действия, единица измерения.
+_CONTEXT_REQUIRED_BY_CATEGORY = {
+    "pricing": ("region", "plan", "platform"),
+    # Для audience возрастной диапазон — это сравниваемое значение
+    # (конфликт audience_range_mismatch), а не измерение контекста.
+    "audience": ("region", "platform"),
+    "capability": ("region", "plan", "platform"),
+    "limit": ("plan",),
+}
+
+
+def required_context_fields(category: str) -> tuple:
+    """Измерения контекста, необходимые для сравнения claims категории."""
+    return _CONTEXT_REQUIRED_BY_CATEGORY.get(category, ("region", "plan", "platform"))
+
+
 def _contexts_comparable(ctx1: dict, ctx2: dict) -> str:
     """Сравнение контекстов двух утверждений (B.1/B.5).
 
@@ -348,18 +422,11 @@ def _contexts_comparable(ctx1: dict, ctx2: dict) -> str:
     разные даты с разными значениями — это conflict_type
     date_validity_mismatch, а не различие условий (B.3).
     """
-    state = _CONTEXT_UNKNOWN
-    for key in ("region", "plan", "platform"):
-        v1, v2 = ctx1.get(key), ctx2.get(key)
-        if v1 and v2:
-            if set(v1) != set(v2):
-                return _CONTEXT_INCOMPATIBLE
-            state = _CONTEXT_COMPATIBLE
-        elif v1 or v2:
-            # известно в одном, неизвестно в другом — недостаток
-            # информации, а не несовместимость
-            state = _CONTEXT_UNKNOWN
-    return state
+    statuses = [
+        compare_context_value(ctx1.get(key), ctx2.get(key))
+        for key in required_context_fields(ctx1.get("category") or ctx2.get("category"))
+    ]
+    return aggregate_context_status(statuses)
 
 
 def _detect_claim_conflicts(
@@ -586,13 +653,11 @@ def build_dossier(
         # Блок C: хеш полного доступного текста ИСТОЧНИКА на уровне
         # source record (не от совокупности excerpt). Если полного текста
         # нет — явный статус unknown, не хеш фрагментов.
-        full_text = str(entry.get("full_text") or "")
-        if full_text:
-            candidate_src["content_hash"] = _content_sha256(full_text)
-            candidate_src["content_hash_status"] = "known"
-        else:
-            candidate_src["content_hash"] = ""
-            candidate_src["content_hash_status"] = "unknown"
+        candidate_src.update(build_source_record(canon_url, entry.get("full_text")))
+        # Полный текст источника в source record: quote_validation и
+        # dedup работают по полному тексту, а не по цитатам (Блок C).
+        if entry.get("full_text"):
+            candidate_src["full_text"] = str(entry.get("full_text"))
         if canon_url not in sources_by_url:
             sources_by_url[canon_url] = candidate_src
         else:

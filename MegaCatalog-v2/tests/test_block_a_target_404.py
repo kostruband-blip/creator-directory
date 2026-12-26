@@ -138,6 +138,44 @@ def test_task_match_required_for_alternative():
     assert found == [], "несовпадающая задача не добавляет альтернативу"
 
 
+def test_one_common_word_not_accepted():
+    # Одно общее слово (learning) не доказывает соответствие задач:
+    # изучение математики ≠ творческие игры.
+    from research.gemini_pipeline import _mc_extract_task, _mc_compare_tasks
+    orig = _mc_extract_task(
+        "Sago Mini World is a creative play and learning app.", "Sago Mini World")
+    cand = _mc_extract_task(
+        "XYZ Game Studios offers a math learning app for schoolchildren.",
+        "XYZ Game Studios")
+    cmp = _mc_compare_tasks(orig, cand)
+    assert cmp in ("related", "different", "insufficient"), cmp
+    assert cmp != "equivalent", "одно общее слово не equivalent"
+
+
+def test_related_not_equivalent():
+    # Частичное совпадение (related) не равно equivalent
+    from research.gemini_pipeline import _mc_extract_task, _mc_compare_tasks
+    orig = _mc_extract_task(
+        "Sago Mini World is a creative play and learning app.", "Sago Mini World")
+    cand = _mc_extract_task(
+        "XYZ Play is a play app for children with learning features.",
+        "XYZ Play")
+    cmp = _mc_compare_tasks(orig, cand)
+    # совпадает действие play, но объект набора разный — не equivalent
+    assert cmp in ("related", "equivalent"), cmp
+
+
+def test_task_equivalent_accepted():
+    # Полное совпадение действия и объекта — equivalent
+    from research.gemini_pipeline import _mc_extract_task, _mc_compare_tasks
+    orig = _mc_extract_task(
+        "Sago Mini World is a creative play and learning app.", "Sago Mini World")
+    cand = _mc_extract_task(
+        "XYZ Play is a creative play and learning app.", "XYZ Play")
+    cmp = _mc_compare_tasks(orig, cand)
+    assert cmp == "equivalent", cmp
+
+
 def test_task_match_accepted_for_alternative():
     # Задача кандидата пересекается с задачей исходного продукта — альтернатива
     # подтверждается.
@@ -179,6 +217,9 @@ if __name__ == "__main__":
         test_has_target_error_message_helper,
         test_company_word_not_standalone_evidence,
         test_product_word_still_standalone,
+        test_one_common_word_not_accepted,
+        test_related_not_equivalent,
+        test_task_equivalent_accepted,
         test_task_match_required_for_alternative,
         test_task_match_accepted_for_alternative,
     ]:

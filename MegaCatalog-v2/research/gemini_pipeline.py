@@ -670,35 +670,55 @@ def _mc_infer_product_type(text: str, name: str) -> str:
     return ""
 
 
-def _mc_infer_user_task(quote: str) -> str:
-    """Назначение кандидата из цитаты (только из доказательств)."""
-    q = str(quote or "")
-    m = re.search(
-        r"\b(?:for|for the|designed for|intended for|aimed at)\s+([a-z0-9а-яё][a-z0-9а-яё ]{2,30})\b",
-        q, re.I,
-    )
-    if m:
-        return m.group(1).strip()
-    m = re.search(r"\b(learning|teaching|education|gaming|creativity|reading|writing|math)\b", q, re.I)
-    if m:
-        return m.group(1).lower()
-    return ""
+# Лексика структурированного описания пользовательской задачи. Извлечение
+# НЕ является доказательством: каждое значение сохраняет цитату и
+# источник (проvenance).
+_MC_TASK_ACTIONS = ("play", "draw", "create", "learn", "study", "teach",
+                    "read", "write", "build", "game", "practice", "explore",
+                    "develop", "make", "design", "solve", "train")
+_MC_TASK_OBJECTS = ("math", "languages", "language", "reading", "writing",
+                    "creativity", "creative", "drawing", "games", "play",
+                    "music", "art", "science", "stories", "coding", "video",
+                    "captions", "education")
+_MC_TASK_OUTCOMES = ("development", "learning", "education", "skills",
+                     "creativity", "progress", "knowledge")
+_MC_TASK_AUDIENCE = ("children", "kids", "preschoolers", "toddlers",
+                     "students", "schoolchildren", "adults", "families",
+                     "teenagers", "toddlers")
 
 
-_MC_TASK_STOP = {"the", "a", "an", "for", "and", "with", "of", "in", "on", "is", "it"}
+def _mc_extract_task(text: str, product_name: str, source_url: str = "") -> dict:
+    """Структурированное описание пользовательской задачи из доказательств.
 
-
-def _mc_task_tokens(task: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9а-яё]{3,}", str(task or "").lower())
-            if t not in _MC_TASK_STOP}
-
-
-def _mc_infer_item_task(material: list[dict], item_name: str) -> str:
-    """Назначение исходного продукта из цитат материала (только доказательства).
-
-    Наличие приложения/сайта недостаточно: задача извлекается из цитат,
-    упоминающих исходный продукт, без доказательства — пустая строка.
+    Возвращает: action (множество), object (множество), outcome (множество),
+    audience (множество), quote (цитата-доказательство), source_url.
+    Если доказательства недостаточны — пустые значения.
     """
+    quote = _mc_extract_quote_around(str(text or ""), str(product_name or ""), min_len=10)
+    if not quote:
+        return {"action": set(), "object": set(), "outcome": set(),
+                "audience": set(), "quote": "", "source_url": source_url}
+    low = quote.lower()
+    tokens = set(re.findall(r"[a-z0-9а-яё]+", low))
+    return {
+        "action": {a for a in _MC_TASK_ACTIONS if a in tokens},
+        "object": {o for o in _MC_TASK_OBJECTS if o in tokens},
+        "outcome": {o for o in _MC_TASK_OUTCOMES if o in tokens},
+        "audience": {a for a in _MC_TASK_AUDIENCE if a in tokens},
+        "quote": quote,
+        "source_url": source_url,
+    }
+
+
+def _mc_infer_user_task(quote: str) -> str:
+    """Краткое назначение кандидата из цитаты (только из доказательств)."""
+    task = _mc_extract_task(quote, "x", "")
+    parts = sorted(task["action"] | task["object"])
+    return ", ".join(parts)
+
+
+def _mc_extract_item_task(material: list[dict], item_name: str) -> dict:
+    """Структурированная задача исходного продукта из цитат материала."""
     for m in material or []:
         murl = str(m.get("url") or "")
         mtext = str(m.get("text") or "")
@@ -706,25 +726,47 @@ def _mc_infer_item_task(material: list[dict], item_name: str) -> str:
             continue
         if str(item_name).lower() not in mtext.lower():
             continue
-        quote = _mc_extract_quote_around(mtext, item_name, min_len=10)
-        if not quote:
-            continue
-        task = _mc_infer_user_task(quote)
-        if task:
+        task = _mc_extract_task(mtext, item_name, murl)
+        if task["action"] or task["object"]:
             return task
-    return ""
+    return {"action": set(), "object": set(), "outcome": set(),
+            "audience": set(), "quote": "", "source_url": ""}
 
 
-def _mc_tasks_match(cand_task: str, item_task: str) -> bool:
-    """Соответствие задач кандидата и исходного продукта по доказательствам.
+def _mc_infer_item_task(material: list[dict], item_name: str) -> str:
+    """Назначение исходного продукта из цитат материала (только доказательства)."""
+    task = _mc_extract_item_task(material, item_name)
+    parts = sorted(task["action"] | task["object"])
+    return ", ".join(parts)
 
-    Недостаточно общих слов: задачи должны пересекаться по значимым
-    токенам назначения."""
-    c = _mc_task_tokens(cand_task)
-    i = _mc_task_tokens(item_task)
-    if not c or not i:
-        return False
-    return bool(c & i)
+
+def _mc_compare_tasks(original_task: dict, candidate_task: dict) -> str:
+    """Сравнение структурированных задач: equivalent/related/different/insufficient.
+
+    accepted требует equivalent: совпадают конкретное действие и объект
+    задачи, и нет противоречия по назначению. related (частичное
+    совпадение) НЕ равно equivalent — недостаточно для accepted.
+    """
+    o, c = original_task, candidate_task
+    if not o.get("quote") or not c.get("quote"):
+        return "insufficient"
+    o_action, o_object = o.get("action"), o.get("object")
+    c_action, c_object = c.get("action"), c.get("object")
+    if not o_action and not o_object:
+        return "insufficient"
+    if not c_action and not c_object:
+        return "insufficient"
+    action_match = bool(o_action & c_action)
+    object_match = bool(o_object & c_object)
+    if action_match and object_match:
+        # противоречие по назначению: разные объекты задачи при совпадающем
+        # действии — не equivalent
+        if o_object and c_object and not (o_object & c_object):
+            return "different"
+        return "equivalent"
+    if action_match or object_match:
+        return "related"
+    return "different"
 
 
 def _mc_confirm_candidate(material: list[dict], name: str, dom: str,
@@ -762,15 +804,16 @@ def _mc_confirm_candidate(material: list[dict], name: str, dom: str,
         if product_type != "standalone_product":
             # функция/тариф/раздел основного продукта — rejected
             return {"status": "rejected", "reason": f"non_standalone_type:{product_type}"}
-        user_task = _mc_infer_user_task(quote)
-        if not user_task:
+        user_task_struct = _mc_extract_task(mtext, name, murl)
+        if not (user_task_struct["action"] or user_task_struct["object"]):
             # доказательство назначения/соответствия задаче отсутствует —
             # недостаточно информации, не придумывать
             return None
-        item_task = _mc_infer_item_task(material, item_name)
-        if not item_task or not _mc_tasks_match(user_task, item_task):
-            # соответствие задачи кандидата и задачи исходного продукта не
-            # доказано — недостаточно информации (не добавлять альтернативу)
+        item_task_struct = _mc_extract_item_task(material, item_name)
+        task_cmp = _mc_compare_tasks(item_task_struct, user_task_struct)
+        if task_cmp != "equivalent":
+            # соответствие задачи не доказано: related/different/insufficient
+            # — недостаточно информации (не добавлять альтернативу)
             return None
         cand_host = _dom(murl)
         if product_host and cand_host == product_host:
@@ -779,12 +822,15 @@ def _mc_confirm_candidate(material: list[dict], name: str, dom: str,
             relationship = "independent"
         else:
             relationship = ""
+        user_task_str = ", ".join(
+            sorted(user_task_struct["action"] | user_task_struct["object"])
+        )
         identity = _mc_build_alt(
             name=name,
             vendor="",
             canonical_url=dom,
             product_type=product_type,
-            user_task=user_task,
+            user_task=user_task_str,
             evidence_source_url=murl,
             evidence_quote=quote,
             relationship=relationship,

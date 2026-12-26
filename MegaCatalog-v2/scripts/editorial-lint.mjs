@@ -16,7 +16,7 @@ const TRIAL_PAT = /trial|пробный|пробный период|test/i;
 const FACTUAL_PAT = /(free|бесплатн|цена|price|pricing|tariff|тариф|подписк|возраст|age|\d+\s*(?:лет|years)|функци|feature|поддержк|ограничен|limit)/i;
 
 // Преувеличения (запрещённые обобщения).
-const ALL_PLANS_PAT = /все\s+тарифы|каждый\s+тариф|все\s+планы|all\s+plans|every\s+plan|all\s+tiers/i;
+const ALL_PLANS_PAT = /все\s+(?:\w+\s+)*(?:тарифы|планы)|каждый\s+(?:\w+\s+)*тариф|all\s+(?:\w+\s+)*plans|every\s+(?:\w+\s+)*plan|all\s+(?:\w+\s+)*tiers/i;
 const EVERYWHERE_PAT = /везде|everywhere|на\s+всех\s+платформ|all\s+platforms|на\s+любой\s+платформ/i;
 const AGE_HARD_PAT = /только\s+для\s+возраста|строгое\s+возраст|возрастное\s+ограничение|strict\s+age|age\s+restriction|hard\s+age|strictly\s+(?:for|ages)/i;
 const AGE_RECOMMEND_PAT = /рекомендован|подходит|recommend|designed\s+for|targeted|предназначен/i;
@@ -52,6 +52,25 @@ export function splitAssertions(text) {
 }
 
 /**
+ * Разбить составное утверждение на атомарные факты: цена / платформа /
+ * возраст / доступность и т.п. Подтверждение одного факта не может
+ * автоматически подтверждать остальные (ТЗ D: атомарные утверждения).
+ */
+export function splitAtomicAssertions(assertionText) {
+  const text = String(assertionText || "").trim();
+  if (!text) return [];
+  // Разделитель по союзам: «и», «а также», «кроме того», «, and», «, и»
+  const parts = text.split(/(?:,|;|\band\b|\ba\s+also\b|\balso\b|,\s*и\s+|\s+и\s+)/i)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+  // Если разбивка не дала больше одного факта — оставляем как есть
+  return parts.map((s, i) => ({
+    assertion_id: `atomic_${i + 1}`,
+    text: s,
+  }));
+}
+
+/**
  * Связать утверждение с claims по токенному покрытию.
  * Возвращает только те links, у которых есть конкретный claim.id —
  * без идентификатора связь с claim невозможна (ТЗ D: связь по ID).
@@ -64,6 +83,72 @@ export function linkClaims(assertionText, claims) {
     if (cov >= 0.3) linked.push({ claim: c, coverage: cov });
   }
   return linked;
+}
+
+/**
+ * Детерминированная проверка, что claim действительно подтверждает
+ * утверждение: предмет, числовое значение, валюта/период/тариф,
+ * платформа/регион, обобщения. Токенное совпадение само по себе не
+ * является доказательством (ТЗ D: частичное совпадение не означает
+ * поддержку).
+ *
+ * Возвращает { status: "supported" | "insufficient" | "contradicted",
+ * reasons: [] }.
+ */
+export function validateAssertionClaimLink(assertionText, claim) {
+  const reasons = [];
+  const aText = String(assertionText || "").toLowerCase();
+  const cText = String((claim && claim.statement) || "").toLowerCase();
+
+  // 1. Обобщения в утверждении: claim должен поддерживать их полноту
+  if (ALL_PLANS_PAT.test(aText) && !ALL_PLANS_PAT.test(cText)) {
+    reasons.push("assertion_generalizes_all_plans");
+  }
+  if (EVERYWHERE_PAT.test(aText) && !EVERYWHERE_PAT.test(cText)) {
+    reasons.push("assertion_generalizes_everywhere");
+  }
+  // 2. Жёсткое возрастное ограничение из рекомендации
+  if (AGE_HARD_PAT.test(aText) && !AGE_HARD_PAT.test(cText)) {
+    reasons.push("assertion_hardens_age_recommendation");
+  }
+  // 3. Ценовые значения: каждое число в утверждении должно присутствовать
+  //    в claim, и наоборот для ценовых утверждений
+  const aNums = new Set((aText.match(/\d+(?:[.,]\d+)?/g) || []));
+  const cNums = new Set((cText.match(/\d+(?:[.,]\d+)?/g) || []));
+  if (FACTUAL_PAT.test(aText) && /price|прицена|тариф|price|cost/i.test(aText)
+      && aNums.size > 0) {
+    const missing = [...aNums].filter((n) => !cNums.has(n));
+    if (missing.length > 0) {
+      reasons.push("assertion_value_not_in_claim:" + missing.join(","));
+    }
+  }
+  // 4. Платформы: утверждение не должно распространять claim на другие
+  //    платформы
+  const PLATFORM_RE = /ios|android|web|windows|macos|linux/gi;
+  const aPlats = new Set((aText.match(PLATFORM_RE) || []).map((x) => x.toLowerCase()));
+  const cPlats = new Set((cText.match(PLATFORM_RE) || []).map((x) => x.toLowerCase()));
+  if (aPlats.size > 0 && EVERYWHERE_PAT.test(aText) && cPlats.size < 2) {
+    reasons.push("assertion_platform_generalization");
+  }
+  if (aPlats.size > 0 && cPlats.size > 0) {
+    for (const p of aPlats) {
+      if (!cPlats.has(p)) reasons.push("assertion_platform_not_in_claim:" + p);
+    }
+  }
+  // 5. Возрастные диапазоны: утверждение не должен распространять claim
+  const aAges = aText.match(/(?:от|ages?\s*)\s*(\d+(?:\s*[-–]\s*\d+)?)\s*(?:лет|years)?/gi) || [];
+  const cAges = cText.match(/(?:от|ages?\s*)\s*(\d+(?:\s*[-–]\s*\d+)?)\s*(?:лет|years)?/gi) || [];
+  if (aAges.length > 0 && cAges.length === 0) {
+    reasons.push("assertion_age_not_in_claim");
+  }
+  // 6. Бесплатность: утверждение free требует free в claim (не trial)
+  if (FREE_ASSERTION_PAT.test(aText) && !FREE_ASSERTION_PAT.test(cText)) {
+    reasons.push("assertion_free_not_in_claim");
+  }
+  if (reasons.length > 0) {
+    return { status: "insufficient", reasons };
+  }
+  return { status: "supported", reasons: [] };
 }
 
 /**
@@ -164,15 +249,38 @@ export function checkEditorialLimits(text, allClaims = [], supportedClaims = [])
         badClaimIds.push(c.id);
       }
     }
-    // 2. фактическое утверждение без подключенного claim — необоснованное.
-    //    Если link есть, но ни один claim не прошёл проверки — утверждение
+    // 2. Проверка, что связанные claims действительно подтверждают
+    //    утверждение: token-link — предварительный поиск, смысловое
+    //    соответствие проверяется отдельно (validateAssertionClaimLink).
+    //    Атомарные утверждения: подтверждение одного факта не
+    //    автоматически подтверждает другие.
+    const supportedLinks = [];
+    for (const l of linked) {
+      // Подтверждение requires и статус claim (allowlist) и смысловое
+      // соответствие: без одного из двух — недостаток доказательств.
+      if (!claimStatusUsable(l.claim)) {
+        continue;
+      }
+      const v = validateAssertionClaimLink(a.text, l.claim);
+      if (v.status === "supported") {
+        supportedLinks.push(l);
+      } else if (v.status === "contradicted") {
+        issues.push(`contradicted_claim_in_editorial:${l.claim.id}`);
+      } else {
+        issues.push(`unsupported_assertion_link:${l.claim.id}:${v.reasons.join("|")}`);
+      }
+    }
+    // 3. Фактуальное утверждение: если нет ни одного supported link —
     //    недостаточно обосновано (insufficient, не пропуск).
-    if (FACTUAL_PAT.test(a.text) && linked.length === 0) {
+    const factual = FACTUAL_PAT.test(a.text);
+    if (factual && linked.length === 0) {
       issues.push(`ungrounded_assertion:${a.assertion_id}`);
-    } else if (FACTUAL_PAT.test(a.text) && linked.length > 0 && badClaimIds.length === linked.length) {
+    } else if (factual && supportedLinks.length === 0) {
       issues.push(`unsupported_assertion:${a.assertion_id}`);
     }
-    // 3. усиление факта
+    // 4. усиление факта (проверка по всем связанным claims: claim
+    //    рассматривается как предмет обобщения, независимо от
+    //    поддерживающей силы link)
     issues.push(...checkStrengthening(a.text, linked));
   }
 

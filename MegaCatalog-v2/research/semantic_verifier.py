@@ -300,13 +300,18 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
     text_by_source: dict[str, str] = {}
     content_hash_by_source: dict[str, str] = {}
     content_hash_status_by_source: dict[str, str] = {}
+    content_hash_version_by_source: dict[str, str] = {}
     for s in sources:
         sid = s.get("id")
         if sid:
             ch = str(s.get("content_hash") or "")
-            content_hash_by_source[sid] = ch
-            content_hash_status_by_source[sid] = str(s.get("content_hash_status") or "unknown")
-            if ch:
+            status = str(s.get("content_hash_status") or "unknown")
+            content_hash_by_source[sid] = ch if status == "verified" else ""
+            content_hash_status_by_source[sid] = status
+            content_hash_version_by_source[sid] = str(
+                s.get("content_hash_version") or "v1"
+            )
+            if ch and status == "verified":
                 text_by_source[sid] = str(s.get("full_text") or "")
     # sourceId по URL
     src_id_by_url = {s.get("url"): s.get("id") for s in sources}
@@ -382,6 +387,7 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
                 "semantic_verification": sem_status,
                 "content_hash": content_hash,
                 "content_hash_status": content_hash_status,
+                "content_hash_version": content_hash_version_by_source.get(src_id, "v1"),
                 "quote_hash": quote_hash,
                 "source_urls": sorted(set(urls_by_content.get(content_hash, [])) - {""}) or ([source_url] if source_url else []),
                 "source_independence": independence,

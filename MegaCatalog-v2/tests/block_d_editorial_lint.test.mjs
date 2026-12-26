@@ -253,6 +253,40 @@ function assert(cond, msg) {
     "string semantic_verification entailed accepted");
 }
 
+// 26. Claim про Basic-тариф, утверждение «все тарифы» — ложная связь
+//     (токенное покрытие высокое, но смысл не подтверждён)
+{
+  const claim = passedClaim({
+    id: "c9", statement: "The basic subscription plan costs 7.99 dollars monthly" });
+  const issues = checkEditorialLimits(
+    "All subscription plans have a monthly price of 7.99 dollars.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c9:")),
+    "all-plans generalization from Basic-plan claim flagged");
+  assert(issues.includes("unsupported_assertion:editorial_1"),
+    "assertion without supported link flagged");
+}
+
+// 27. Claim про все тарифы — утверждение «все тарифы» supported
+{
+  const claim = passedClaim({
+    id: "c10", statement: "All plans cost $7.99 per month" });
+  const issues = checkEditorialLimits(
+    "All plans cost $7.99 per month.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link")),
+    "all-plans claim supports all-plans assertion");
+}
+
+// 28. splitAtomicAssertions: составное утверждение разбивается
+{
+  const { splitAtomicAssertions } = await import("../scripts/editorial-lint.mjs");
+  const atoms = splitAtomicAssertions(
+    "Product is free, works on iOS and Android, supports kids ages 3-8."
+  );
+  assert(atoms.length >= 3, "composite assertion split into atomic facts");
+}
+
 if (failed > 0) {
   console.error(`${failed} TESTS FAILED`);
   process.exit(1);

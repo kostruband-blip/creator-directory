@@ -88,7 +88,7 @@ def test_valid_page_reaches_evidence_with_content_hash():
     assert len(bundle["sources"]) == 1
     src = bundle["sources"][0]
     assert src["content_hash"], "source record содержит content_hash полного текста"
-    assert src["content_hash_status"] == "known"
+    assert src["content_hash_status"] == "verified"
 
 
 def test_evidence_records_use_source_content_hash():
@@ -116,7 +116,89 @@ def test_evidence_records_use_source_content_hash():
     src = bundle["sources"][0]
     # content_hash одинаковый независимо от набора цитат
     assert src["content_hash"], "content_hash вычислен от полного текста"
-    assert src["content_hash_status"] == "known"
+    assert src["content_hash_status"] == "verified"
+    assert src["content_hash_version"] == "v1"
+
+
+def test_full_chain_claim_evidence_verification():
+    # Полноценная цепочка: fetch result → validator → raw sources →
+    # dossier → evidence verification. Реальный claim, привязанный к
+    # snippet, с полным текстом источника: evidence record получает
+    # content_hash (от полного текста), quote_validation и связь с
+    # source record.
+    page = {
+        "url": "https://sago-mini-world.example/about",
+        "text": ("Sago Mini World is a creative sandbox game for young children, "
+                 "offering open-ended play, mini-games and safe exploration "
+                 "for preschoolers on mobile devices."),
+        "html": "",
+        "target_http_status": 200,
+        "proxy_http_status": 200,
+        "text_length": 200,
+    }
+    validation = classify_page(page)
+    assert validation["usable"], "проверенная страница должна быть usable"
+
+    pages = [page] if validation["usable"] else []
+    # snippet, извлеченный из страницы (как pipeline): реальная цитата
+    excerpt = "creative sandbox game for young children"
+    snippets_by_url = {page["url"]: [excerpt]}
+    raw_sources = _build_raw_sources(
+        pages=pages, snippets_by_url=snippets_by_url, snippet_contexts={},
+        item={"url": "https://item.example"},
+    )
+    assert raw_sources[0]["full_text"], "raw_sources хранит полный текст"
+
+    # Reальный claim, привязанный к snippet: evidence_id вычисляется
+    # как в build_dossier (stable id: src_id|locator|excerpt).
+    from research.research_engine import _stable_id, canonicalize_url
+    canon = canonicalize_url(page["url"])
+    src_id = _stable_id("src", canon)
+    # locator, который _build_raw_sources кладёт в snippet
+    locator = ("Text substring from fetched webpage "
+               "(whitespace/punctuation-normalized)")
+    ev_id = _stable_id("ev", f"{src_id}|{locator}|{excerpt}")
+    claim = {
+        "id": "c1", "category": "capability",
+        "statement": "Sago Mini World is a creative sandbox game for children",
+        "evidenceIds": [ev_id],
+        # evidence_spans добавляет verifyClaim в реальном потоке
+        "evidence_spans": [
+            {"quote": excerpt, "source_url": page["url"]},
+        ],
+    }
+    dossier = build_dossier(
+        item_id="item-1", item_name="Sago Mini World", item_kind="ai_service",
+        raw_sources=raw_sources, candidate_claims=[claim],
+        fetched_at="2026-12-26T00:00:00Z", review_after="2027-01-26",
+    )
+    bundle = export_store_bundle(dossier)
+    assert len(bundle["claims"]) == 1
+
+    # В реальном потоке verifyClaim добавляет evidence_spans к claim
+    # dossier (как в semantic_verifier). Повторяем这一步 для цепочки.
+    real_claim = bundle["claims"][0]
+    real_claim["evidence_spans"] = [
+        {"quote": excerpt, "source_url": page["url"]},
+    ]
+
+    from research.semantic_verifier import _verify_evidence_records
+    records = _verify_evidence_records(
+        bundle, {real_claim["id"]: {"verdict": "entailed"}}
+    )
+    assert len(records) == 1
+    r = records[0]
+    # content_hash вычислен от полного текста источника, а не цитаты
+    src = bundle["sources"][0]
+    assert r["content_hash"] == src["content_hash"], "хеш от полного текста"
+    assert r["content_hash_status"] == "verified"
+    assert r["content_hash_version"] == "v1"
+    # цитата найдена в полном тексте источника
+    assert r["quote_validation"] == "passed",         f"цитата должна совпадать с полным текстом, получен {r['quote_validation']}"
+    # связь с source record
+    assert r["source_id"] == src["id"], "связь с source record"
+    assert src["url"] in r["source_urls"]
+    assert r["source_independence"] == "unique"
 
 
 if __name__ == "__main__":
@@ -126,4 +208,6 @@ if __name__ == "__main__":
     print("PASS test_valid_page_reaches_evidence_with_content_hash")
     test_evidence_records_use_source_content_hash()
     print("PASS test_evidence_records_use_source_content_hash")
+    test_full_chain_claim_evidence_verification()
+    print("PASS test_full_chain_claim_evidence_verification")
     print("ALL INTEGRATION CHAIN TESTS PASSED")

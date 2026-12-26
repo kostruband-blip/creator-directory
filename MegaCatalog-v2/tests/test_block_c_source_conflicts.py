@@ -243,6 +243,39 @@ def test_valid_from_requires_explicit_marker():
     assert "2026-03-15" in ctx["valid_from"]
 
 
+def test_aggregation_order_independent():
+    # Результат не зависит от порядка полей: unknown в одном измерении
+    # не переписывается compatible другим измерением.
+    from research.research_engine import (
+        _claim_context, _contexts_comparable, aggregate_context_status,
+        compare_context_value, required_context_fields,
+        _CONTEXT_COMPATIBLE, _CONTEXT_INCOMPATIBLE, _CONTEXT_UNKNOWN,
+    )
+    # region unknown + plan compatible → unknown (не compatible)
+    ctx1 = {"category": "pricing", "region": ["us"], "plan": ["basic"], "platform": ["web"]}
+    ctx2 = {"category": "pricing", "region": [], "plan": ["basic"], "platform": ["web"]}
+    assert _contexts_comparable(ctx1, ctx2) == "unknown"
+    assert _contexts_comparable(ctx2, ctx1) == "unknown", "симметрично"
+    # region incompatible + plan compatible → incompatible
+    ctx3 = {"category": "pricing", "region": ["eu"], "plan": ["basic"], "platform": ["web"]}
+    assert _contexts_comparable(ctx1, ctx3) == "incompatible"
+    # все измерения известны и совпадают → compatible
+    assert _contexts_comparable(ctx1, ctx1) == "compatible"
+    # агрегатор: incompatible > unknown > compatible
+    assert aggregate_context_status([_CONTEXT_COMPATIBLE, _CONTEXT_UNKNOWN]) == "unknown"
+    assert aggregate_context_status([_CONTEXT_UNKNOWN, _CONTEXT_INCOMPATIBLE]) == "incompatible"
+    assert aggregate_context_status([_CONTEXT_COMPATIBLE, _CONTEXT_COMPATIBLE]) == "compatible"
+    # compare_context_value
+    assert compare_context_value(["us"], []) == "unknown"
+    assert compare_context_value(["us"], ["us"]) == "compatible"
+    assert compare_context_value(["us"], ["eu"]) == "incompatible"
+    assert compare_context_value([], []) == "unknown"
+    # required_context_fields по категории
+    assert required_context_fields("pricing") == ("region", "plan", "platform")
+    assert required_context_fields("limit") == ("plan",)
+    assert required_context_fields("unknown-cat") == ("region", "plan", "platform")
+
+
 def test_conflict_has_context_status_field():
     # ТЗ B.5: каждый конфликт носит контекстное состояние
     c1 = _claim("c1", "pricing", "$7.99 per month subscription plan", "https://a.example/pricing")
@@ -313,6 +346,7 @@ if __name__ == "__main__":
         test_conflicting_claims_are_preserved,
         test_conflict_explanation_includes_source_notes,
         test_context_helpers,
+        test_aggregation_order_independent,
         test_only_one_region_known_is_unknown,
         test_only_one_plan_known_is_unknown,
         test_date_in_text_not_valid_from,
