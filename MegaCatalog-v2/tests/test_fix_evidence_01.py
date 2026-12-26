@@ -33,6 +33,7 @@ from research.gemini_pipeline import (
     _quote_match,
     _save_raw_response,
     _STAGE1_JSON_DIAG,
+    _STAGE1_DROPPED,
     _STAGE1_SECTION_FAILURES,
 )
 from research.semantic_verifier import (
@@ -200,6 +201,26 @@ class JTests(unittest.TestCase):
         self.assertTrue(diag3["fence_stripped"])
         self.assertEqual(diag3["mutations"], [])
         self.assertFalse(diag3["recovered"])
+
+    def test_j09_ask_pass_diag_records_fence_and_mutations(self):
+        """J09 (ISSUE-06): _ask_pass передает raw_text в диагностический
+        парсер — _STAGE1_JSON_DIAG фиксирует fence_stripped и mutations
+        реально применённых преобразований."""
+        _STAGE1_JSON_DIAG.clear()
+        mat = [{"url": "https://x.test", "text": "some page content"}]
+        resp = ('```json\n{"claims": [{"category": "pricing", '
+                '"statement": "x\x00y", "source_url": "https://x.test", '
+                '"quote": "some page content"}]}\n```')
+        with patch("research.gemini_pipeline.generate_content") as g:
+            g.return_value = {"text": resp, "model": "m"}
+            out, _ = _ask_pass(mat, "audience", "focus", "KiwiCo",
+                               item_id="kiwico", raw_dir=None)
+        self.assertEqual(len(out["claims"]), 1)
+        ok = [d for d in _STAGE1_JSON_DIAG if d.get("parse_status") == "ok"]
+        self.assertEqual(len(ok), 1)
+        self.assertTrue(ok[0]["fence_stripped"])
+        self.assertIn("control_chars_replaced", ok[0]["mutations"])
+        self.assertTrue(ok[0]["recovered"])
 
 
 # ---------------------------------------------------------------------------
@@ -423,8 +444,11 @@ class ETests(unittest.TestCase):
         pr = _ask_pass_prompt("pricing", "focus", "KiwiCo", mat)
         self.assertIn("evidence_spans", pr)
         self.assertIn("source_url", pr)
+        # ISSUE-07: промпт разрешает фрагменты из разных источников
+        self.assertIn("DIFFERENT sources", pr)
         pr2 = _ask_gemini_prompt(mat)
         self.assertIn("evidence_spans", pr2)
+        self.assertIn("разных источников", pr2)
 
     def test_e14b_model_response_with_spans_matches(self):
         """E14b (BLOCKER-02): ответ модели с evidence_spans разбирается,
@@ -498,6 +522,103 @@ class ETests(unittest.TestCase):
             ],
         }
         self.assertIsNone(_match_claim_spans(claim, pages, source_url="https://a.test"))
+
+
+    def test_e16_fuzzy_offsets_map_to_original_page(self):
+        """E16 (BLOCKER-03): offsets fuzzy-совпадения отображаются на
+        исходную страницу — указаны на реальный fuzzy-регион."""
+        from difflib import SequenceMatcher
+        quote = "The price is $39.95 per month for the Koala Crate plan"
+        res = _match_span(quote, PAGE)
+        self.assertIsNotNone(res)
+        self.assertEqual(res["mode"], "fuzzy")
+        s, e = res["start_offset"], res["end_offset"]
+        self.assertLess(s, e)
+        self.assertLessEqual(e, len(PAGE))
+        # отображенный участок исходной страницы — именно fuzzy-регион:
+        # его свёрнутое представление сохраняет ratio >= 0.85 с цитатой
+        region = _fold(PAGE[s:e])
+        ratio = SequenceMatcher(None, _fold(quote), region, autojunk=False).ratio()
+        self.assertGreaterEqual(ratio, 0.85)
+        self.assertIn("$39.95", PAGE[s:e])
+
+    def test_e17_fuzzy_claim_not_in_dossier_integration(self):
+        """E17 (BLOCKER-01): fuzzy-Claim проходит весь process_one() и
+        НЕ попадает в итоговый dossier (полный интеграционный сценарий)."""
+        import research.gemini_pipeline as gp
+        _STAGE1_DROPPED.clear()
+        _STAGE1_SECTION_FAILURES.clear()
+        _STAGE1_JSON_DIAG.clear()
+        exact_quotes = [
+            "KiwiCo delivers monthly crates for children",
+            "Ages 3-6 Play & Learn Koala Crate",
+            "The price is $39.95 per month",
+            "for the Koala Crate subscription",
+        ]
+        fuzzy_quote = "The price is $39.95 per month for the Koala Crate plan"
+        cats = ["capability", "pricing", "limit", "caveat"]
+        responses = []
+        for i, cat in enumerate(cats):
+            responses.append({
+                "text": json.dumps({"claims": [
+                    {"category": cat, "statement": f"Утверждение {i} верно",
+                     "source_url": "https://kiwico.example/",
+                     "quote": exact_quotes[i]},
+                    {"category": cat, "statement": f"План {i} описан",
+                     "source_url": "https://kiwico.example/",
+                     "quote": fuzzy_quote},
+                ]}),
+                "model": "test-model",
+            })
+        queue_calls = []
+
+        class FakeQueue:
+            def claim_next(self):
+                return {
+                    "candidate_id": "cand-1", "name": "KiwiCo",
+                    "url": "https://kiwico.example/",
+                    "discovered_data": {"source_record": {
+                        "id": "kiwico", "item_kind": "ai_service"}},
+                }
+
+            def set_status(self, cid, status, error=None):
+                queue_calls.append((cid, status))
+
+        with tempfile.TemporaryDirectory() as td:
+            page = {"url": "https://kiwico.example/", "text": PAGE,
+                    "text_length": len(PAGE)}
+            with patch.object(gp, "CandidateQueue", lambda: FakeQueue()),                  patch.object(gp, "_active_profile", lambda: {
+                     "profile_id": "test", "url_suffixes": [],
+                     "external_sources": [], "passes": []}),                  patch.object(gp, "_fetch_with_fallback", lambda url: page),                  patch.object(gp, "generate_content", side_effect=responses),                  patch.object(gp, "app_data_root", lambda: Path(td)):
+                rc = gp.process_one()
+            self.assertEqual(rc, 0)
+            self.assertEqual(queue_calls, [("cand-1", "needs_review")])
+            runs = sorted((Path(td) / "kiwico" / "gemini-runs").iterdir())
+            self.assertEqual(len(runs), 1)
+            root = runs[0]
+            # dossier: только exact-claim, fuzzy не попал
+            dossier = json.loads(
+                (root / "stage4-dossier.json").read_text(encoding="utf-8"))
+            claims = dossier["candidateClaims"]
+            self.assertEqual(len(claims), 4)
+            self.assertTrue(all(not c["statement"].startswith("План")
+                                for c in claims))
+            # bundle тоже без fuzzy-claim, но с provenance
+            bundle = json.loads(
+                (root / "evidence-store-bundle.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(bundle["claims"]), 4)
+            self.assertTrue(all("evidence_spans" in c for c in bundle["claims"]))
+            # fuzzy-claim записан в диагностику отсея
+            dropped = json.loads(
+                (root / "dropped-claims.json").read_text(encoding="utf-8"))
+            fuzzy_dropped = [d for d in dropped
+                             if d.get("reason") == "quote_fuzzy_not_evidence"]
+            self.assertEqual(len(fuzzy_dropped), 4)
+            report = json.loads(
+                (root / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["quote_match_types"]["fuzzy"], 4)
+            self.assertEqual(report["quote_match_types"]["exact"], 4)
+            self.assertEqual(report["claims_accepted_after_exact_quote_check"], 4)
 
 
 def _fold(text: str) -> str:
@@ -680,6 +801,17 @@ class STests(unittest.TestCase):
         row = _row_for(cl, {})
         self.assertIn("The price is $39.95 per month", row["excerpt"])
         self.assertEqual(len(row["evidence_spans"]), 1)
+        # ISSUE-08: в row верификатора сохраняется ПОЛНАЯ provenance,
+        # а не только текст фрагмента
+        span = row["evidence_spans"][0]
+        self.assertEqual(span["quote"], "The price is $39.95 per month")
+        self.assertEqual(span["source_url"], "https://x.test")
+        self.assertEqual(span["final_url"], "https://x.test")
+        self.assertEqual(span["raw_response_id"], "hash123")
+        self.assertEqual(span["start_offset"], 0)
+        self.assertEqual(span["end_offset"], 28)
+        self.assertEqual(span["heading"], "# Pricing")
+        self.assertEqual(span["match_type"], "exact")
 
     def test_s07b_finalize_not_assessed(self):
         """S07b: claim, не дошедший до оценки, получает not_assessed."""

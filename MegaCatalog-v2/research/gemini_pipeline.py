@@ -749,11 +749,13 @@ def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
         "keeping all numbers, conditions, and examples; no marketing hype or first-person testing). "
         "Extract EVERY distinct verifiable fact with NO upper limit (one atomic fact per item). Take quote as 1-3 exact continuous sentences copied verbatim from a single paragraph. "
         "If a fact needs several non-contiguous fragments, split them into independent evidence_spans "
-        "(1-4 fragments, each 1-3 exact sentences copied verbatim from the SAME source_url; do NOT "
-        "rephrase or invent). Keep quote as the first (or only) fragment. "
+        "(1-4 fragments, each 1-3 exact sentences copied verbatim). Each fragment carries its own "
+        "source_url — fragments may come from DIFFERENT sources when the fact is confirmed by several "
+        "of them; never invent or rephrase fragments. Keep quote as the first (or only) fragment, with "
+        "the claim's primary source_url. "
         'JSON only: {"claims":[{"category":"' + cat + '","statement":"...",'
-        '"source_url":"url","quote":"...","evidence_spans":[{"quote":"...","source_url":"url"}],'
-        '"volatile":true}]}\n'
+        '"source_url":"url","quote":"...","evidence_spans":[{"quote":"...","source_url":"url"},'
+        '{"quote":"...","source_url":"url2"}],"volatile":true}]}\n'
         + json.dumps(mat, ensure_ascii=False)
     )
 
@@ -774,7 +776,6 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
             )
         res = generate_content(pr + note, temperature=0.1, max_output_tokens=8192, system_instruction="Return valid JSON only.")
         raw_text = res.get("text", "") or ""
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text.strip())
 
         # FIX-EVIDENCE-01 (Блок A): сохраняем сырой ответ ДО JSON-декодирования,
         # привязывая к карточке, секции и попытке.
@@ -787,19 +788,23 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
             "received_at": utc_now(),
             "bytes": len(raw_text or ""),
         }
-        parsed_diag = _parse_json_diagnosed_local(raw)
+        # ISSUE-06: диагностический парсер получает raw_text (без предварительного
+        # strip fences) — fence_stripped/mutations отражают реально применённые
+        # преобразования, а не всегда пустую диагностику.
+        parsed_diag = _parse_json_diagnosed_local(raw_text)
         if parsed_diag["error"] is None:
             parsed = parsed_diag["data"]
             cl = _mc_flatten_claims(parsed)
             out = {"claims": cl}
             _STAGE1_RAW_LOG.append({"pass": cat, "model": res.get("model"), "raw_text": raw_text, "parsed_claims": cl, "attempt": attempt})
             _STAGE1_JSON_DIAG.append({**diag, "parse_status": "ok", "parse_error": None,
-                                      "recovered": parsed_diag["recovered"]})
+                                      "recovered": parsed_diag["recovered"],
+                                      "fence_stripped": parsed_diag["fence_stripped"],
+                                      "mutations": parsed_diag["mutations"]})
             if not cl:
                 # Существующее поведение: пустой claims — одна попытка с
                 # явной заметкой. Не фабрикует данные.
                 res2 = generate_content(pr + "\nDo not return empty claims if any relevant sentence exists.", temperature=0.2, max_output_tokens=8192, system_instruction="Return valid JSON only.")
-                raw2 = re.sub(r"^```(?:json)?\s*|\s*```$", "", res2.get("text", "").strip())
                 # ISSUE-05: второй ответ сохраняется под СВОЁМ номером попытки
                 # (attempt+1) — не перезаписывает первый raw response.
                 diag2 = _save_raw_response(res2.get("text", ""), item_id or cat, cat, attempt + 1, raw_dir) if raw_dir is not None else {
@@ -809,7 +814,7 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                     "received_at": utc_now(),
                     "bytes": len(res2.get("text", "") or ""),
                 }
-                parsed2_diag = _parse_json_diagnosed_local(raw2)
+                parsed2_diag = _parse_json_diagnosed_local(res2.get("text", "") or "")
                 if parsed2_diag["error"] is None:
                     p2 = parsed2_diag["data"]
                     cl2 = _mc_flatten_claims(p2)
@@ -818,19 +823,25 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                         out, res = p2, res2
                         cl = out.get("claims") or []
                         _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "ok", "parse_error": None,
-                                                  "recovered": parsed2_diag["recovered"]})
+                                                  "recovered": parsed2_diag["recovered"],
+                                                  "fence_stripped": parsed2_diag["fence_stripped"],
+                                                  "mutations": parsed2_diag["mutations"]})
                 else:
                     # ISSUE-05: ошибка второй попытки тоже фиксируется —
                     # диагностика попыток достоверна.
                     _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "failed",
                                               "parse_error": parsed2_diag["error"],
-                                              "recovered": parsed2_diag["recovered"]})
+                                              "recovered": parsed2_diag["recovered"],
+                                              "fence_stripped": parsed2_diag["fence_stripped"],
+                                              "mutations": parsed2_diag["mutations"]})
             sample_u = cl[0].get("source_url") if cl else None
             print(f"  PASS done '{cat}': raw={len(cl)} sample_url={sample_u}", flush=True)
             return out, res
         last_error = parsed_diag["error"]
         _STAGE1_JSON_DIAG.append({**diag, "parse_status": "failed", "parse_error": last_error,
-                                  "recovered": parsed_diag["recovered"]})
+                                  "recovered": parsed_diag["recovered"],
+                                  "fence_stripped": parsed_diag["fence_stripped"],
+                                  "mutations": parsed_diag["mutations"]})
         print(f"  PASS json parse failed (attempt {attempt}) '{cat}': {last_error}", flush=True)
 
     # Все попытки истощились: изоляция сбоя только этой секции — результаты
@@ -842,11 +853,11 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
 
 
 def _ask_gemini_prompt(material) -> str:
-    """BLOCKER-02: промпт ask_gemini — multi-span evidence_spans[].
+    """BLOCKER-02/ISSUE-07: промпт ask_gemini — evidence_spans[].
 
     Запрос и пример JSON согласованы с обработкой результата: claim-loop
-    читает evidence_spans[] (несколько независимых фрагментов одного
-    source_url).
+    читает evidence_spans[] (независимые фрагменты, каждый со своим
+    source_url — multi-span одного источника и multi-source).
     """
     return """
 Ты — исследователь MegaCatalog.
@@ -866,10 +877,12 @@ def _ask_gemini_prompt(material) -> str:
   "volatile":true}
 ]}
 
-Каждое утверждение должно иметь один source_url. Если утверждение
-потребует нескольких непрерывных фрагментов одного источника, перечисли
-их независимо в evidence_spans (1-4 фрагмента, каждый — дословная
-непрерывная цитата). Не выдумывай фрагменты и не перефразируем.
+Каждое утверждение имеет один или несколько source_url: quote — главный
+фрагмент с основным source_url. Если утверждение подтверждается
+несколькими непрерывными фрагментами (из одного или разных источников),
+перечисли их независимо в evidence_spans (1-4 фрагмента, каждый —
+дословная непрерывная цитата со своим source_url). Не выдумывай
+фрагменты и не перефразируем.
 Не создавай утверждения без прямой цитаты.
 Не выдавай рекламные обещания за независимую проверку эффективности.
 Не заполняй пробелы предположениями.

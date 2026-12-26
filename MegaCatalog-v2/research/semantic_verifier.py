@@ -13,35 +13,57 @@ ALLOWED = {"entailed", "inconclusive", "contradicted"}
 CHUNK_SIZE = 9
 
 
+# ISSUE-08: поля provenance, которые _row_for передаёт верификатору
+# вместе с текстом фрагмента.
+_PROVENANCE_KEYS = (
+    "source_url", "final_url", "raw_response_id",
+    "start_offset", "end_offset", "heading", "match_type",
+)
+
+
 def _row_for(c, ev_map):
     """FIX-EVIDENCE-01 (Блок C): row для семантической оценки.
 
     Все найденные фрагменты evidence_spans[] передаются на оценку (каждый
-    фрагмент как отдельный элемент). Обратная совместимость: при наличии
+    фрагмент как отдельный элемент). ISSUE-08: для каждого фрагмента
+    передается ПОЛНАЯ provenance (source_url, final_url, raw_response_id,
+    offsets, heading, match_type) — а не только текст; model-верификатор
+    видит, откуда и где взят фрагмент. Обратная совместимость: при наличии
     одного excerpt по старому контракту строка ведёт себя как раньше.
     """
     excerpts = []
+    row_spans = []
     spans = c.get("evidence_spans")
     if isinstance(spans, list) and spans:
         for _sp in spans:
             if isinstance(_sp, dict):
                 _q = _sp.get("normalized_quote") or _sp.get("original_quote")
+                if _q and str(_q) not in excerpts:
+                    excerpts.append(str(_q))
+                if _q:
+                    entry = {"quote": str(_q)}
+                    for _k in _PROVENANCE_KEYS:
+                        if _sp.get(_k) is not None:
+                            entry[_k] = _sp.get(_k)
+                    row_spans.append(entry)
             else:
                 _q = _sp
-            if _q and str(_q) not in excerpts:
-                excerpts.append(str(_q))
+                if _q and str(_q) not in excerpts:
+                    excerpts.append(str(_q))
+                    row_spans.append({"quote": str(_q)})
     for i in c.get("evidenceIds") or []:
         _ex = ev_map.get(i, "")
         if _ex and _ex not in excerpts:
             excerpts.append(_ex)
+            row_spans.append({"quote": _ex})
     return {
         "id": c["id"],
         "cat": c["category"],
         "statement": c["statement"],
         "excerpt": " | ".join(excerpts),
-        # FIX-EVIDENCE-01 (Блок C): все найденные фрагменты — для оценки
-        # model-верификатором в полном объёме.
-        "evidence_spans": [{"quote": e} for e in excerpts],
+        # FIX-EVIDENCE-01 (Блок C) + ISSUE-08: все найденные фрагменты с
+        # полной provenance — для оценки model-верификатором.
+        "evidence_spans": row_spans,
     }
 
 
