@@ -20,3 +20,5 @@
 | [Kazky UA](items/tales--kazky-ua.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
 | [LinguaKids](items/tales--linguakids.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Yakaboo](items/tales--yakaboo.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Art Classes for Kids](items/classes--art-classes-for-kids.md) | classes | сомнительные сведения о безопасности или обучающие обещания; сомнительные сведения о безопасности или обучающие обещания | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Logos](items/classes--logos.md) | classes | сомнительные сведения о безопасности или обучающие обещания; сомнительные сведения о безопасности или обучающие обещания | REJECT | ждёт |
