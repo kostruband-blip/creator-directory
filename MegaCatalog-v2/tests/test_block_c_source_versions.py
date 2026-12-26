@@ -124,6 +124,70 @@ def test_old_record_not_overwritten():
     assert src["versions"][1]["content_hash"] != src["content_hash"]
 
 
+def test_full_text_of_each_version_saved():
+    # Полный текст каждой версии сохраняется (неизменяемое содержимое)
+    url = "https://a.example/pricing"
+    full_text_a = "The Basic plan costs $7.99 per month. Version one content."
+    full_text_b = "The Basic plan costs $9.99 per month. Version two content."
+    dossier = _build([_src(url, full_text_a), _src(url, full_text_b)])
+    bundle = export_store_bundle(dossier)
+    src = bundle["sources"][0]
+    versions = src.get("versions", [])
+    assert len(versions) == 2, "две версии"
+    assert versions[0]["full_text"] == full_text_a, "полный текст версии A"
+    assert versions[1]["full_text"] == full_text_b, "полный текст версии B"
+    assert versions[0]["url"] == url, "версия связана с URL"
+    assert versions[1]["url"] == url, "версия связана с URL"
+
+
+def test_restore_evidence_by_source_version_id():
+    # Возможность восстановить evidence по sourceVersionId: цитата
+    # находится в полном тексте своей версии.
+    url = "https://a.example/pricing"
+    full_text_a = "The Basic plan costs $7.99 per month. Alpha text here."
+    full_text_b = "The Basic plan costs $9.99 per month. Beta text here."
+    snippet_a = {"excerpt": "Alpha text here", "locator": "l1"}
+    snippet_b = {"excerpt": "Beta text here", "locator": "l1"}
+    dossier = _build([
+        _src(url, full_text_a, snippets=[snippet_a]),
+        _src(url, full_text_b, snippets=[snippet_b]),
+    ])
+    bundle = export_store_bundle(dossier)
+    src = bundle["sources"][0]
+    versions = {v["source_version_id"]: v for v in src.get("versions", [])}
+    evidence = bundle["evidence"]
+    assert len(evidence) == 2
+    for ev in evidence:
+        svid = ev.get("sourceVersionId")
+        version = versions[svid]
+        # цитата принадлежит конкретной версии: восстанавливаем полный
+        # текст версии и находим в нём цитату
+        assert ev["excerpt"] in version["full_text"],             f"цитата {ev['excerpt']!r} найдена в версии {svid}"
+
+
+def test_old_evidence_unchanged_after_new_version():
+    # Не меняется старое evidence при поступлении новой версии URL
+    url = "https://a.example/pricing"
+    full_text_a = "The Basic plan costs $7.99 per month. Old wording here."
+    full_text_b = "The Basic plan costs $9.99 per month. New wording here."
+    snippet_a = {"excerpt": "Old wording here", "locator": "l1"}
+    dossier = _build([_src(url, full_text_a, snippets=[snippet_a])])
+    bundle_1 = export_store_bundle(dossier)
+    old_ev = bundle_1["evidence"][0]
+    old_version_id = old_ev["sourceVersionId"]
+
+    # поступает новая версия
+    dossier_2 = _build([
+        _src(url, full_text_a, snippets=[snippet_a]),
+        _src(url, full_text_b),
+    ])
+    bundle_2 = export_store_bundle(dossier_2)
+    old_ev_2 = [ev for ev in bundle_2["evidence"] if ev["id"] == old_ev["id"]]
+    assert old_ev_2, "старое evidence сохраняется при новой версии"
+    assert old_ev_2[0]["sourceVersionId"] == old_version_id,         "старое evidence не привязалось к новой версии"
+    assert old_ev_2[0]["excerpt"] == old_ev["excerpt"]
+
+
 if __name__ == "__main__":
     failed = 0
     for fn in [
@@ -132,6 +196,9 @@ if __name__ == "__main__":
         test_missing_full_text_unknown,
         test_quotes_bound_to_specific_version,
         test_old_record_not_overwritten,
+        test_full_text_of_each_version_saved,
+        test_restore_evidence_by_source_version_id,
+        test_old_evidence_unchanged_after_new_version,
     ]:
         try:
             fn()

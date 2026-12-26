@@ -248,6 +248,40 @@ def _normalize_numbers(text: str) -> set[str]:
     return {m.group(0) for m in re.finditer(r"\d+(?:[.,]\d+)?", text or "")}
 
 
+# Единицы измерения лимита (не период: generations/minutes/actions).
+_LIMIT_UNIT_PAT = re.compile(
+    r"\b(generations?|generation|генерации|генераций|actions?|action|"
+    r"действия|действий|minutes?|minute|минут|результатов|выводов)\b",
+    re.I,
+)
+# Период действия лимита (день/месяц).
+_LIMIT_PERIOD_PAT = re.compile(
+    r"\b(?:per\s+day|daily|в\s+день|каждый\s+день)\b"
+    r"|\b(?:per\s+month|monthly|в\s+месяц|каждый\s+месяц)\b",
+    re.I,
+)
+
+
+def _claim_limit_parts(statement: str) -> tuple[str, str, str]:
+    """Извлечь (значение, единица, период) лимита из claim.
+
+    Значение — первое число; единица — generations/minutes/actions;
+    период — day/month. Пустые значения означают неизвестность:
+    неизвестное НЕ считается совпадением (ТЗ H.1).
+    """
+    st = str(statement or "")
+    m = re.search(r"\d+(?:[.,]\d+)?", st)
+    value = m.group(0) if m else ""
+    units = {mm.group(1).lower() for mm in _LIMIT_UNIT_PAT.finditer(st)}
+    periods = set()
+    for mm in _LIMIT_PERIOD_PAT.finditer(st):
+        p = mm.group(0).lower()
+        periods.add("day" if "день" in p or "day" in p else "month")
+    unit = sorted(units)[0] if units else ""
+    period = sorted(periods)[0] if periods else ""
+    return value, unit, period
+
+
 def _claim_regions(statement: str) -> set[str]:
     return {m.group(1).lower() for m in _REGION_PAT.finditer(statement or "")}
 
@@ -627,23 +661,31 @@ def _detect_claim_conflicts(
                              "monthly_price_currency",
                              f"Разные валюты для одинаковых условий: {cur1} vs {cur2}. {note}",
                              context_status=_context_state(c1, c2))
-    # --- Ограничения: разные значения при одних условиях ---
+    # --- Ограничения: сравнение по (значение, единица, период, тариф, платформа) ---
+    # ТЗ H.1: 100/day vs 200/day — потенциальное противоречие;
+    # 100/day vs 200/month — разные условия (период), не конфликт;
+    # 100 generations vs 100 minutes — разные единицы, не конфликт.
+    # Отсутствие единицы или периода хотя бы в одном claim — unknown:
+    # не эквивалент и не конфликт (неизвестное не считается совпадением).
     for i in range(len(limit)):
         for j in range(i + 1, len(limit)):
             c1, c2 = limit[i], limit[j]
             if not _different_sources(c1, c2) or not _comparable(c1, c2):
                 continue
-            nums1 = _normalize_numbers(c1["statement"])
-            nums2 = _normalize_numbers(c2["statement"])
-            toks1 = {t for t in re.findall(r"[a-z0-9а-яё]{4,}", c1["statement"].lower())}
-            toks2 = {t for t in re.findall(r"[a-z0-9а-яё]{4,}", c2["statement"].lower())}
-            if (
-                nums1 and nums2 and nums1 != nums2
-                and len(toks1 & toks2) >= 2
-            ):
+            v1, u1, p1 = _claim_limit_parts(c1["statement"])
+            v2, u2, p2 = _claim_limit_parts(c2["statement"])
+            # Неизвестная единица/период хотя бы в одном claim —
+            # контекст остаётся unknown: не объявляем эквивалентными
+            # или конфликтующими.
+            if not u1 or not u2 or not p1 or not p2:
+                continue
+            # Разные единицы или периоды — разные условия, не конфликт
+            if u1 != u2 or p1 != p2:
+                continue
+            if v1 and v2 and v1 != v2:
                 _add(c1, c2, "limit_value_mismatch", "medium", "limit_value",
                      f"Разные значения ограничений при одных условиях: "
-                     f"{sorted(nums1)} vs {sorted(nums2)}.",
+                     f"{v1} vs {v2} (единица: {u1}, период: {p1}).",
                      context_status=_context_state(c1, c2))
     # --- Возраст: разные диапазоны одной аудитории ---
     for i in range(len(audience)):
@@ -757,9 +799,13 @@ def build_dossier(
         if canon_url not in sources_by_url:
             candidate_src["versions"] = [{
                 "source_version_id": candidate_src.get("source_version_id"),
+                "url": canon_url,
                 "content_hash": candidate_src.get("content_hash"),
                 "content_hash_status": candidate_src.get("content_hash_status"),
                 "content_hash_version": candidate_src.get("content_hash_version"),
+                # Полный текст версии — неизменяемое содержимое версии
+                # (ТЗ H.1, блок C.1: восстановление evidence по версии).
+                "full_text": str(entry.get("full_text") or ""),
                 "fetched_at": fetched_at,
             }]
             sources_by_url[canon_url] = candidate_src
@@ -775,9 +821,12 @@ def build_dossier(
             if new_hash and new_hash not in _existing_hashes:
                 existing.setdefault("versions", []).append({
                     "source_version_id": candidate_src.get("source_version_id"),
+                    "url": canon_url,
                     "content_hash": candidate_src.get("content_hash"),
                     "content_hash_status": candidate_src.get("content_hash_status"),
                     "content_hash_version": candidate_src.get("content_hash_version"),
+                    # Полный текст версии — неизменяемое содержимое версии.
+                    "full_text": str(entry.get("full_text") or ""),
                     "fetched_at": fetched_at,
                 })
             diff_fields = [f for f in ("publisher", "type", "publishedAt", "context") if existing[f] != candidate_src[f]]

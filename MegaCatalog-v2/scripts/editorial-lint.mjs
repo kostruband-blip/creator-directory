@@ -132,12 +132,27 @@ export function linkClaims(assertionText, claims) {
  */
 const _CURRENCY_PAT = /\$|€|₽|£|¥|(?:\b| )(usd|eur|rub|gbp|cny|руб|доллар|евро)(?:\b| )/gi;
 const _PERIOD_PAT = /(per\s+(?:month|year)|monthly|yearly|annually|in\s+a\s+month|every\s+month|every\s+year|в\s+месяц|в\s+год|месяц(?:ный)?|год(?:овой)?)/gi;
+// Признак лимита: число + единица измерения (generations/minutes/actions).
+const _LIMIT_PAT = /(limit|ограничен|максимум|maximum|до\s+\d|до\s+скольких|free\s+tier\s+includes)/i;
+// Единицы измерения лимита.
+const _LIMIT_UNIT_PAT = /(generations?|генерации|генераций|actions?|действия|действий|minutes?|минут|результатов|выводов)/gi;
+// Период действия лимита.
+const _LIMIT_PERIOD_PAT = /(per\s+day|daily|в\s+день|каждый\s+день|per\s+month|monthly|в\s+месяц|каждый\s+месяц)/gi;
 
 function _currencies(text) {
   return new Set((String(text || "").match(_CURRENCY_PAT) || []).map((x) => x.toLowerCase()));
 }
 function _periods(text) {
   return new Set((String(text || "").match(_PERIOD_PAT) || []).map((x) => x.toLowerCase()));
+}
+function _limitUnits(text) {
+  return new Set((String(text || "").match(_LIMIT_UNIT_PAT) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ").trim()));
+}
+function _limitPeriods(text) {
+  return new Set((String(text || "").match(_LIMIT_PERIOD_PAT) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ").trim()));
+}
+function _hasLimit(text) {
+  return _LIMIT_PAT.test(String(text || ""));
 }
 function _ageRanges(text) {
   const out = [];
@@ -176,15 +191,60 @@ export function validateAssertionClaimLink(assertionText, claim) {
       reasons.push("assertion_subject_not_in_claim");
     }
   }
-  // 4. Ценовые значения: каждое число в утверждении должно присутствовать
-  //    в claim, и наоборот для ценовых утверждений
+  // 4. Категориальная проверка по каждой категории фактов (ТЗ H.1):
+  //    pricing — число + валюта + период оплаты; limit — число +
+  //    единица + период действия; platform — конкретная платформа;
+  //    audience — возраст + тип ограничения. Общая проверка чисел не
+  //    заменяет категориальную.
   const aNums = new Set((aText.match(/\d+(?:[.,]\d+)?/g) || []));
   const cNums = new Set((cText.match(/\d+(?:[.,]\d+)?/g) || []));
-  if (FACTUAL_PAT.test(aText) && /price|прицена|тариф|price|cost/i.test(aText)
-      && aNums.size > 0) {
-    const missing = [...aNums].filter((n) => !cNums.has(n));
-    if (missing.length > 0) {
-      reasons.push("assertion_value_not_in_claim:" + missing.join(","));
+
+  // --- pricing: утверждение о цене ---
+  if (/price|прицена|тариф|cost|подписк|pricing/i.test(aText)) {
+    // 4a. число цены в утверждении должно быть в claim
+    if (aNums.size > 0) {
+      const missing = [...aNums].filter((n) => !cNums.has(n));
+      if (missing.length > 0) {
+        reasons.push("assertion_price_value_not_in_claim:" + missing.join(","));
+      }
+    }
+    // 4b. валюта в утверждении должна быть в claim (правило 1)
+    //    (проверка ниже в блоке валюты)
+    // 4c. период оплаты в утверждении должен быть в claim (правило 2)
+    const aPer = _periods(aText);
+    if (aPer.size > 0 && _periods(cText).size === 0) {
+      reasons.push("assertion_price_period_not_in_claim");
+    }
+  }
+
+  // --- limit: утверждение о лимите ---
+  if (_hasLimit(aText)) {
+    // 4d. число лимита в утверждении должно быть в claim (правило 4)
+    if (aNums.size > 0) {
+      const missing = [...aNums].filter((n) => !cNums.has(n));
+      if (missing.length > 0) {
+        reasons.push("assertion_limit_value_not_in_claim:" + missing.join(","));
+      }
+    }
+    // 4e. единица лимита в утверждении должна быть в claim (правило 5)
+    const aUnits = _limitUnits(aText);
+    if (aUnits.size > 0) {
+      const cUnits = _limitUnits(cText);
+      for (const u of aUnits) {
+        if (!cUnits.has(u)) {
+          reasons.push("assertion_limit_unit_not_in_claim:" + u);
+        }
+      }
+    }
+    // 4f. период лимита в утверждении должен быть в claim (правило 6)
+    const aLPer = _limitPeriods(aText);
+    if (aLPer.size > 0) {
+      const cLPer = _limitPeriods(cText);
+      for (const per of aLPer) {
+        if (!cLPer.has(per)) {
+          reasons.push("assertion_limit_period_not_in_claim:" + per);
+        }
+      }
     }
   }
   // 5. Валюта: явная валюта в утверждении должна быть в claim
@@ -197,9 +257,13 @@ export function validateAssertionClaimLink(assertionText, claim) {
       }
     }
   }
-  // 6. Период оплаты: month ≠ year
+  // 6. Период оплаты: утверждение с периодом, claim без периода —
+  //    insufficient (правило 2). month ≠ year — тоже несовпадение.
   const aPer = _periods(aText);
   const cPer = _periods(cText);
+  if (aPer.size > 0 && cPer.size === 0) {
+    reasons.push("assertion_price_period_not_in_claim");
+  }
   if (aPer.size > 0 && cPer.size > 0) {
     const aMonthly = [...aPer].some((p) => /month|месяц/i.test(p));
     const cMonthly = [...cPer].some((p) => /month|месяц/i.test(p));
@@ -217,9 +281,15 @@ export function validateAssertionClaimLink(assertionText, claim) {
   if (aPlats.size > 0 && EVERYWHERE_PAT.test(aText) && cPlats.size < 2) {
     reasons.push("assertion_platform_generalization");
   }
-  if (aPlats.size > 0 && cPlats.size > 0) {
-    for (const p of aPlats) {
-      if (!cPlats.has(p)) reasons.push("assertion_platform_not_in_claim:" + p);
+  if (aPlats.size > 0) {
+    // Правило 3: утверждение содержит платформу, claim — не содержит
+    // платформы: недостаточно обосновано (insufficient).
+    if (cPlats.size === 0) {
+      reasons.push("assertion_platform_not_in_claim:" + [...aPlats].join(","));
+    } else {
+      for (const p of aPlats) {
+        if (!cPlats.has(p)) reasons.push("assertion_platform_not_in_claim:" + p);
+      }
     }
   }
   // 6. Возраст: диапазон в утверждении должен совпадать с диапазоном в

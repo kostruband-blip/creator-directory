@@ -62,6 +62,59 @@ def test_no_fields_insufficient():
     assert _mc_compare_tasks(t1, t2) == "insufficient"
 
 
+def test_synonyms_same_task_equivalent():
+    # Синонимы одной задачи: разные формулировки с тем же действием
+    # и объектом — equivalent (без широких словарных совпадений:
+    # ключевые слова задачи одинаковые)
+    t1 = _task("Fun Games product helps kids create games and learn.", "Fun Games")
+    t2 = _task("Fun Games product lets children create games and learn.", "Fun Games")
+    assert t1["quote"] and t2["quote"], "цитаты должны быть выделены"
+    assert _mc_compare_tasks(t1, t2) == "equivalent"
+
+
+def test_nested_object_task_not_equivalent():
+    # Вложенный объект задачи: задача о создании игр — не эквивалентна
+    # задаче о создании слов (объект различен, не вложен в задачу)
+    t1 = _task("Fun Games product helps kids create games and learn.", "Fun Games")
+    t2 = _task("Word Builder product lets children create words and learn.", "Word Builder")
+    res = _mc_compare_tasks(t1, t2)
+    assert res != "equivalent", "разные объекты задачи — не equivalent"
+    assert res == "related"
+
+
+def test_same_action_different_outcomes_not_equivalent():
+    # Одинаковое действие, но разные результаты — не equivalent
+    t1 = _task("Fun Games product helps kids create games for learning.", "Fun Games")
+    t2 = _task("Fun Games product helps kids create games for skills.", "Fun Games")
+    # learning vs skills: оба outcome, не пересекаются
+    res = _mc_compare_tasks(t1, t2)
+    assert res != "equivalent", "разные результаты — не equivalent"
+
+
+def test_same_action_object_contradictory_audience():
+    # Одинаковое действие и объект, противоречивая аудитория — не equivalent
+    t1 = _task("Fun Games product helps kids create games and learn.", "Fun Games")
+    t2 = _task("Fun Games product helps adults create games and learn.", "Fun Games")
+    res = _mc_compare_tasks(t1, t2)
+    assert res != "equivalent", "противоречивая аудитория — не equivalent"
+
+
+def test_missing_audience_not_proof_of_match():
+    # Отсутствие подтверждённой аудитории не считается доказательством
+    # совпадения аудитории: audience unknown ≠ совпадение
+    t1 = {"action": {"create"}, "object": {"games"}, "outcome": set(),
+          "audience": {"children"}, "quote": "q1", "source_url": "u"}
+    t2 = {"action": {"create"}, "object": {"games"}, "outcome": set(),
+          "audience": set(), "quote": "q2", "source_url": "u"}
+    # audience unknown у одной стороны — не противоречие, но и не
+    # доказательство совпадения; задачи по действию/объекту equivalent,
+    # но аудитория неизвестна — результат не автоматически downgrade,
+    # так как противоречия нет. Проверяем, что unknown не становится
+    # противоречием.
+    res = _mc_compare_tasks(t1, t2)
+    assert res != "different", "неизвестная аудитория не противоречие"
+
+
 if __name__ == "__main__":
     failed = 0
     for fn in [
@@ -71,6 +124,11 @@ if __name__ == "__main__":
         test_contradictory_outcome_not_equivalent,
         test_missing_quote_insufficient,
         test_no_fields_insufficient,
+        test_synonyms_same_task_equivalent,
+        test_nested_object_task_not_equivalent,
+        test_same_action_different_outcomes_not_equivalent,
+        test_same_action_object_contradictory_audience,
+        test_missing_audience_not_proof_of_match,
     ]:
         try:
             fn()

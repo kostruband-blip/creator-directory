@@ -327,6 +327,119 @@ function assert(cond, msg) {
     "period mismatch flagged");
 }
 
+// 33. ТЗ H.1 D: claim $7.99 не подтверждает $7.99/month
+{
+  const claim = passedClaim({
+    id: "c20", category: "pricing",
+    statement: "The price is $7.99" });
+  const issues = checkEditorialLimits(
+    "The price is $7.99 per month.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_price_period_not_in_claim")),
+    "price period not in claim flagged");
+  assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c20:")),
+    "price assertion not supported");
+}
+
+// 34. ТЗ H.1 D: claim без валюты не подтверждает $7.99
+{
+  const claim = passedClaim({
+    id: "c21", category: "pricing",
+    statement: "The price is 7.99 dollars monthly" });
+  const issues = checkEditorialLimits(
+    "The price is $7.99 per month.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_currency_not_in_claim")),
+    "currency missing in claim flagged");
+}
+
+// 35. ТЗ H.1 D: claim без платформы не подтверждает Android
+{
+  const claim = passedClaim({
+    id: "c22", category: "capability",
+    statement: "The app supports modern devices and runs smoothly." });
+  const issues = checkEditorialLimits(
+    "The app runs smoothly on Android.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_platform_not_in_claim:android")),
+    "platform missing in claim flagged");
+}
+
+// 36. ТЗ H.1 D: claim 100 per day не подтверждает 100 per month
+{
+  const claim = passedClaim({
+    id: "c23", category: "limit",
+    statement: "Free tier includes 100 per month" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 per day.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_limit_period_not_in_claim")),
+    "limit period mismatch flagged");
+  assert(issues.some((i) => i.startsWith("unsupported_assertion_link:c23:")),
+    "limit assertion not supported");
+}
+
+// 37. ТЗ H.1 D: claim 100 generations не подтверждает 100 minutes
+{
+  const claim = passedClaim({
+    id: "c24", category: "limit",
+    statement: "Free tier includes 100 generations" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 minutes.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_limit_unit_not_in_claim")),
+    "limit unit mismatch flagged");
+}
+
+// 38. ТЗ H.1 D: claim с возрастом 3-8 не подтверждает 3-12
+{
+  const claim = passedClaim({
+    id: "c25", category: "audience",
+    statement: "Recommended for ages 3-8 years" });
+  const issues = checkEditorialLimits(
+    "Strictly available for children aged 3-12 years.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_age_range_not_in_claim")),
+    "age range mismatch flagged");
+}
+
+// 39. ТЗ H.1 D: free trial не подтверждает бесплатный продукт
+{
+  const claim = passedClaim({
+    id: "c26", category: "pricing",
+    statement: "The product offers a free trial" });
+  const issues = checkEditorialLimits(
+    "The product is free.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_free_not_in_claim")),
+    "free trial does not support free product flagged");
+}
+
+// 40. ТЗ H.1 D: claim с подтверженной единицей и периодом подтверждает
+{
+  const claim = passedClaim({
+    id: "c27", category: "limit",
+    statement: "Free tier includes 100 generations per day" });
+  const issues = checkEditorialLimits(
+    "Free tier includes 100 generations per day.", [claim], [claim]
+  );
+  assert(!issues.some((i) => i.startsWith("unsupported_assertion_link:c27:")),
+    "matching limit claim supported");
+}
+
+// 41. ТЗ H.1 D: неизвестное значение не трактуется как совпадение —
+//    claim без периода не подтверждает утверждение с периодом
+{
+  const claim = passedClaim({
+    id: "c28", category: "pricing",
+    statement: "The subscription costs 7.99 dollars" });
+  const issues = checkEditorialLimits(
+    "The subscription costs $7.99 per month.", [claim], [claim]
+  );
+  assert(issues.some((i) => i.includes("assertion_price_period_not_in_claim")),
+    "unknown period never treated as match");
+}
+
 // 32. Атомарное разбиение в основном процессе: «бесплатный и работает на
 //     Android» — два факта, поддержка одного не подтверждает другой
 {

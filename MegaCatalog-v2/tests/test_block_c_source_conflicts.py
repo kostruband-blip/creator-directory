@@ -182,8 +182,9 @@ def test_context_helpers():
 
 
 def test_limit_value_mismatch():
-    c1 = _claim("c1", "limit", "Free plan allows 30 export minutes", "https://a.example/limits")
-    c2 = _claim("c2", "limit", "Free plan allows 10 export minutes", "https://b.example/limits")
+    # ТЗ H.1: одинаковые единица и период, разные значения — конфликт
+    c1 = _claim("c1", "limit", "Free plan allows 30 export minutes per month", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "Free plan allows 10 export minutes per month", "https://b.example/limits")
     conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
     assert len(conflicts) >= 1
     assert conflicts[0]["conflict_type"] == "limit_value_mismatch"
@@ -381,6 +382,55 @@ def test_limit_unit_difference_incompatible():
     assert _contexts_comparable(ctx1, ctx2) == "incompatible"
 
 
+def test_limit_day_vs_day_conflict():
+    # ТЗ H.1: 100/day vs 200/day — потенциальное противоречие
+    c1 = _claim("c1", "limit", "The free plan allows 100 generations per day", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 200 generations per day", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) >= 1
+    assert conflicts[0]["conflict_type"] == "limit_value_mismatch"
+
+
+def test_limit_day_vs_month_not_conflict():
+    # ТЗ H.1: 100/day vs 200/month — разные условия (период), не конфликт
+    c1 = _claim("c1", "limit", "The free plan allows 100 generations per day", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 200 generations per month", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "разные периоды — не конфликт"
+
+
+def test_limit_generations_vs_minutes_not_conflict():
+    # ТЗ H.1: 100 generations vs 100 minutes — разные единицы, не конфликт
+    c1 = _claim("c1", "limit", "The free plan allows 100 generations per month", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 100 minutes per month", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "разные единицы — не конфликт"
+
+
+def test_limit_same_value_different_plans_not_conflict():
+    # ТЗ H.1: разные тарифы — разные условия, не конфликт
+    c1 = _claim("c1", "limit", "The basic plan allows 100 generations per month", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The pro plan allows 200 generations per month", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "разные тарифы — не конфликт"
+
+
+def test_limit_unknown_unit_not_conflict():
+    # ТЗ H.1: неизвестная единица — контекст unknown, не конфликт
+    c1 = _claim("c1", "limit", "The free plan allows 100 credits per month", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 200 credits per month", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "неизвестная единица — не конфликт (unknown)"
+
+
+def test_limit_unknown_period_not_conflict():
+    # ТЗ H.1: неизвестный период — контекст unknown, не конфликт
+    c1 = _claim("c1", "limit", "The free plan allows 100 generations", "https://a.example/limits")
+    c2 = _claim("c2", "limit", "The free plan allows 200 generations", "https://b.example/limits")
+    conflicts, _ = _detect_claim_conflicts([c1, c2], "Curious World")
+    assert len(conflicts) == 0, "неизвестный период — не конфликт (unknown)"
+
+
 def test_audience_context_without_platform_unknown_not_supported():
     # ТЗ H: unknown не превращается в supported — контекст без platform
     from research.research_engine import _claim_context, compare_context_value
@@ -425,6 +475,12 @@ if __name__ == "__main__":
     test_pricing_currency_difference_incompatible,
     test_pricing_period_difference_incompatible,
     test_limit_unit_difference_incompatible,
+    test_limit_day_vs_day_conflict,
+    test_limit_day_vs_month_not_conflict,
+    test_limit_generations_vs_minutes_not_conflict,
+    test_limit_same_value_different_plans_not_conflict,
+    test_limit_unknown_unit_not_conflict,
+    test_limit_unknown_period_not_conflict,
     test_audience_context_without_platform_unknown_not_supported,
     ]:
         fn()
