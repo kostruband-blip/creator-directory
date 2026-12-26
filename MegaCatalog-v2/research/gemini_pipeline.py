@@ -735,12 +735,12 @@ def _parse_json_diagnosed_local(raw_text: str) -> dict:
 
 
 def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
-    """BLOCKER-02: промпт запроса — multi-span evidence_spans[].
+    """BLOCKER-02/ISSUE-07: промпт запроса — evidence_spans[].
 
     Модель должна сформировать evidence_spans[] с независимыми фрагментами
-    (1-4), каждый — дословные предложения из ONE source_url. Запрос и
-    пример JSON согласованы с обработкой результата (claim-loop читает
-    evidence_spans[]).
+    (1-4), каждый — дословные предложения со своим source_url (фрагменты
+    могут принадлежать разным источникам). Запрос и пример JSON согласованы
+    с обработкой результата (claim-loop читает evidence_spans[]).
     """
     return (
         f"Maximize factual recall for category='{cat}' ({foc}) about {name}: "
@@ -818,14 +818,19 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                 if parsed2_diag["error"] is None:
                     p2 = parsed2_diag["data"]
                     cl2 = _mc_flatten_claims(p2)
+                    # Финальная доработка: валидный ответ с пустым claims
+                    # тоже фиксируется — отдельная запись со статусом ok,
+                    # fence_stripped/mutations, номером попытки и признаком
+                    # пустого результата (diagnostics попыток достоверна).
+                    _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "ok", "parse_error": None,
+                                              "recovered": parsed2_diag["recovered"],
+                                              "fence_stripped": parsed2_diag["fence_stripped"],
+                                              "mutations": parsed2_diag["mutations"],
+                                              "empty_claims": not cl2})
                     if cl2:
                         out = {"claims": cl2}
                         out, res = p2, res2
                         cl = out.get("claims") or []
-                        _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "ok", "parse_error": None,
-                                                  "recovered": parsed2_diag["recovered"],
-                                                  "fence_stripped": parsed2_diag["fence_stripped"],
-                                                  "mutations": parsed2_diag["mutations"]})
                 else:
                     # ISSUE-05: ошибка второй попытки тоже фиксируется —
                     # диагностика попыток достоверна.

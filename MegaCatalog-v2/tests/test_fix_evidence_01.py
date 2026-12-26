@@ -222,6 +222,32 @@ class JTests(unittest.TestCase):
         self.assertIn("control_chars_replaced", ok[0]["mutations"])
         self.assertTrue(ok[0]["recovered"])
 
+    def test_j10_two_empty_claims_attempts_logged(self):
+        """J10 (финальная доработка): два подряд валидных ответа с пустым
+        claims — обе попытки зафиксированы в _STAGE1_JSON_DIAG со статусом
+        ok; ответ повторной попытки отмечен empty_claims."""
+        _STAGE1_JSON_DIAG.clear()
+        mat = [{"url": "https://x.test", "text": "some page content"}]
+        empty = '{"claims": []}'
+        with tempfile.TemporaryDirectory() as td:
+            with patch("research.gemini_pipeline.generate_content") as g:
+                g.side_effect = [
+                    {"text": empty, "model": "m1"},
+                    {"text": empty, "model": "m2"},
+                ]
+                out, _ = _ask_pass(mat, "audience", "focus", "KiwiCo",
+                                  item_id="kiwico", raw_dir=Path(td))
+            self.assertEqual(out["claims"], [])
+            ok = [d for d in _STAGE1_JSON_DIAG if d.get("parse_status") == "ok"]
+            # обе попытки зафиксированы: attempt 0 (первый ответ) и
+            # attempt 1 (повторный ответ)
+            self.assertEqual(len(ok), 2)
+            self.assertEqual({d.get("attempt") for d in ok}, {0, 1})
+            retry = next(d for d in ok if d.get("attempt") == 1)
+            self.assertTrue(retry["empty_claims"])
+            self.assertIn("fence_stripped", retry)
+            self.assertIn("mutations", retry)
+
 
 # ---------------------------------------------------------------------------
 # E01–E10: multi-span evidence (Блок B)
