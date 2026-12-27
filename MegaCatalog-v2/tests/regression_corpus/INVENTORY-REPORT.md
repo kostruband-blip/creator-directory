@@ -208,27 +208,45 @@
 6. **Sensitive data** — проверка секретов в candidates: **не найдены**
    (API keys, tokens, пароли отсутствуют в выбранных файлах).
 
-## 14. Предлагаемый состав корпуса V1 (для согласования)
+## 14. Утверждённый состав корпуса V1 (подтверждён пользователем)
 
 **Raw (неизменённые оригиналы):**
 
-- `kids-6-raw.tar.gz` → распакованные 70 JSON-файлов в
-  `regression_corpus/raw/kids-6/<slug>/gemini-runs/<run>/*.json`
-- `report.json` (top-level) → `raw/pipeline_inputs/kids-6-report.json`
+- `kids-6-raw.tar.gz` → **оригинал архив сохранён** в
+  `regression_corpus/raw/archive/kids-6-raw.tar.gz` (SHA-256 обязателен)
+- 52 распакованных JSON-файла в
+  `regression_corpus/raw/kids-6/20261224-155238Z/<slug>/gemini-runs/<run>/*.json`
+- top-level `report.json` (внутри archive root)
 
-**Expected baseline (зафиксированные ожидаемые результаты):**
+**Утверждённые решения:**
 
-- Структурные инварианты (counts: sources/evidence/claims по slug,
-  все claims pending, все draft QUARANTINED, publishable=false).
-- Связи Claim↔Evidence↔Source (каждый claim.evidenceIds → evidence.id
-  → sourceId → sources.id).
-- Validation: semantic assessments counts (entailed/inconclusive/contradicted
-  по slug), quote-validation результаты через `_verify_evidence_records`
-  (legacy-ветка).
-- Quality/Editorial: draft-report decisions, indexability issues.
+| Компонент | Решение |
+|---|---|
+| 52 JSON-файла из `kids-6-raw.tar.gz` | Включить |
+| `report.json` (top-level) | Включить |
+| Sources — 29 | Сохранить все |
+| Evidence — 119 | Сохранить все |
+| Claims — 102 | Сохранить все |
+| Semantic assessments — 102 | Сохранить все |
+| Editorial — 6 | Сохранить все |
+| Draft-reports — 6 | Сохранить все |
+| `kids-6-full.txt` | Не включать |
+| `kids-6-digest.txt` | Не включать |
+| `package-lock`, `tsconfig` | Не включать в raw |
+
+**Expected baseline — разделение (уточнение Б):**
+
+1. **Observed baseline** — что фактически выдавал production pipeline
+   в прогоне от 24 декабря (counts, statuses, verdicts, node-статы);
+2. **Required invariants** — что система обязана сохранять и проверять
+   (links Claim↔Evidence, отсутствие orphan-записей, draft statuses);
+3. **Known limitations** — legacy-данные не имеют `versions[]`,
+   `content_hash`, `sourceVersionId`; legacy quote-validation не
+   считается универсальным эталоном правильности; mechanics
+   sourceVersionId проверяются отдельными unit-фикстурами.
 
 **Не включаются:** derived text dumps (full/digest), package-lock,
 tsconfig, node_modules.
 
-**Контрольная точка №1:** остановка для аудита. Корпус и изменения
-тестового контура создаются только после подтверждения.
+**Контрольная точка №1:** подтверждена пользователем. Корпус создан
+(этапы 5–8 реализованы: runner, DATA-FLOW-MAP, baseline, тесты).
