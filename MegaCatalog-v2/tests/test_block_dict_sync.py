@@ -113,6 +113,34 @@ def _run_js_unit_cases():
         cases_path.unlink(missing_ok=True)
 
 
+def _run_js_price_cases():
+    """Прогон периодов цены через JS-реализацию (_periods),
+    возвражает словарь: phrase -> отсортированный список ключей."""
+    script = r'''
+    import { readFileSync } from "fs";
+    const mod = await import(process.argv[1] + "/scripts/editorial-lint.mjs");
+    const cases = JSON.parse(readFileSync(process.argv[2], "utf-8"));
+    const out = {};
+    for (const phrase of cases) {
+      out[phrase] = [...mod._periods(phrase)].sort();
+    }
+    console.log(JSON.stringify(out));
+    '''
+    cases_path = ROOT / "tests" / "_sync_cases.json"
+    cases_path.write_text(json.dumps([c for c, _ in PRICE_PERIOD_CASES],
+                                     ensure_ascii=False), encoding="utf-8")
+    try:
+        proc = subprocess.run(
+            ["node", "--input-type=module", "-e",
+             script, str(ROOT), str(cases_path)],
+            capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            raise RuntimeError(f"JS run failed: {proc.stderr}")
+        return json.loads(proc.stdout)
+    finally:
+        cases_path.unlink(missing_ok=True)
+
+
 def test_unit_dictionary_sync_py_vs_js():
     js_results = _run_js_unit_cases()
     for phrase, expected_unit, expected_period in UNIT_CASES:
@@ -129,12 +157,45 @@ def test_unit_dictionary_sync_py_vs_js():
 
 
 def test_price_period_dictionary_sync():
-    # Периоды цены: единый набор ключей в обеих реализациях.
+    # ТЗ H.4.1: периоды цены сравниваются между Python
+    # (_claim_billing_periods) и JavaScript (_periods) — полные
+    # множества нормализованных ключей должны быть одинаковыми.
+    js_results = _run_js_price_cases()
     for phrase, expected in PRICE_PERIOD_CASES:
-        py_periods = _claim_billing_periods(phrase)
+        py_periods = set(_claim_billing_periods(phrase))
+        js_periods = set(js_results.get(phrase, []))
         assert expected in py_periods, (
             f"Python billing_period для {phrase!r}: {py_periods}, "
             f"ожидается {expected!r}")
+        assert py_periods == js_periods, (
+            f"Расхождение периодов цены для {phrase!r}: "
+            f"Python {sorted(py_periods)}, JS {sorted(js_periods)}")
+
+
+def test_price_period_negative_scenarios():
+    # ТЗ H.4.1: отрицательные сценарии — неделя против месяца,
+    # разовый платёж против ежемесячной, неизвестный период.
+    # Сравнения полных множеств между обеими реализациями.
+    js = _run_js_price_cases()
+    # 1. неделя против месяца — несовпадение
+    py_w = set(_claim_billing_periods("$7.99 per week"))
+    js_w = set(js.get("$7.99 per week", []))
+    assert py_w == {"week"} and js_w == {"week"}
+    py_m = set(_claim_billing_periods("$7.99 per month"))
+    js_m = set(js.get("$7.99 per month", []))
+    assert py_m == {"month"} and js_m == {"month"}
+    assert py_w != py_m, "неделя и месяц — разные периоды"
+    # 2. разовый платёж против ежемесячной — несовпадение
+    py_one = set(_claim_billing_periods("$7.99 one-time"))
+    js_one = set(js.get("$7.99 one-time", []))
+    assert py_one == {"one-time"} and js_one == {"one-time"}
+    assert py_one != py_m, "one-time и month — разные периоды"
+    # 3. неизвестный период — пустое множество (не совпадение)
+    py_unknown = set(_claim_billing_periods("$7.99"))
+    js_unknown = set(js.get("$7.99", []))
+    assert py_unknown == set() and js_unknown == set(), \
+        "неизвестный период не должен давать ключей"
+
 
 
 def test_generator_not_generation_unit():
@@ -148,6 +209,7 @@ if __name__ == "__main__":
     for fn in [
         test_unit_dictionary_sync_py_vs_js,
         test_price_period_dictionary_sync,
+        test_price_period_negative_scenarios,
         test_generator_not_generation_unit,
     ]:
         try:
