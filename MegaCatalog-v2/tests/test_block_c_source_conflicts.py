@@ -342,11 +342,13 @@ def test_pricing_context_extracts_currency_and_period():
 
 
 def test_limit_context_extracts_unit():
-    # ТЗ H: единица измерения лимита — измерение контекста
+    # ТЗ H/H.4: единица измерения лимита — измерение контекста.
+    # unit — мерная единица (generation), период — billing_period (day).
     from research.research_engine import _claim_context
     ctx = _claim_context(
         {"id": "c1", "category": "limit", "statement": "max 100 generations per day"}, {})
-    assert set(ctx.get("unit", [])) == {"day"}
+    assert set(ctx.get("unit", [])) == {"generation"}
+    assert set(ctx.get("billing_period", [])) == {"day"}
 
 
 def test_pricing_currency_difference_incompatible():

@@ -140,12 +140,12 @@ const _LIMIT_PAT = /(limit|ограничен|максимум|maximum|до\s+\d
 const _LIMIT_UNIT_SYNONYMS = [
   ["generation", /(?<![\p{L}])(?:generations?|generation|генерация|генераций|генерации)(?![\p{L}])/iu],
   ["export", /(?<![\p{L}])(?:exports?|export|экспорт|экспорты|экспортов|экспорта|выводы?|вывода|выводов|выводе|вывод)(?![\p{L}])/iu],
-  ["action", /(?<![\p{L}])(?:actions?|action|действие|действий|действия|действию)(?![\p{L}])/iu],
+  ["action", /(?<![\p{L}])(?:actions?|action|действие|действий|действия|действию|действиях)(?![\p{L}])/iu],
   ["minute", /(?<![\p{L}])(?:minutes?|minute|минута|минут|минуте|минутам|минутах)(?![\p{L}])/iu],
   ["request", /(?<![\p{L}])(?:requests?|request|запрос|запроса|запросов|запросам|запросах)(?![\p{L}])/iu],
   ["result", /(?<![\p{L}])(?:results?|result|результат|результата|результатов|результатом|результатах)(?![\p{L}])/iu],
-  ["image", /(?<![\p{L}])(?:images?|image|изображение|изображения|изображений|изображению|картинка|картинки|картинок)(?![\p{L}])/iu],
-  ["video", /(?<![\p{L}])(?:videos?|video|видео)(?![\p{L}])/iu],
+  ["image", /(?<![\p{L}])(?:images?|image|изображение|изображения|изображений|изображению|изображениях|картинка|картинки|картинок)(?![\p{L}])/iu],
+  ["video", /(?<![\p{L}])(?:videos?|video|видео|видеозапись|видеозаписей)(?![\p{L}])/iu],
 ];
 
 // Нормализация периодов к единым ключам: day/week/month/year/one-time.
@@ -174,17 +174,17 @@ function _comparePeriodSets(aPer, cPer) {
   return "match";
 }
 
-function _currencies(text) {
+export function _currencies(text) {
   return new Set((String(text || "").match(_CURRENCY_PAT) || []).map((x) => x.toLowerCase()));
 }
-function _periods(text) {
+export function _periods(text) {
   const out = new Set();
   for (const [key, pat] of _PERIOD_SYNONYMS) {
     if (pat.test(String(text || ""))) out.add(key);
   }
   return out;
 }
-function _limitUnits(text) {
+export function _limitUnits(text) {
   const out = new Set();
   for (const [key, pat] of _LIMIT_UNIT_SYNONYMS) {
     if (pat.test(String(text || ""))) out.add(key);
@@ -201,7 +201,7 @@ const _LIMIT_PERIOD_SYNONYMS = [
   ["subscription", /(?<![\p{L}])(?:per\s+subscription|for\s+the\s+subscription|за\s+весь\s+срок\s+подписки|на\s+весь\s+срок|subscription\s+(?:term|period)|на\s+срок\s+подписки)(?![\p{L}])/iu],
 ];
 
-function _limitPeriods(text) {
+export function _limitPeriods(text) {
   const out = new Set();
   for (const [key, pat] of _LIMIT_PERIOD_SYNONYMS) {
     if (pat.test(String(text || ""))) out.add(key);

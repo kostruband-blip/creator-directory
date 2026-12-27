@@ -250,25 +250,26 @@ def _normalize_numbers(text: str) -> set[str]:
 
 # Единицы измерения лимита с нормализации синонимов. generation/generations
 # — одна единица; экспорты/запросы/выводы — отдельные единицы.
-# Единицы измерения лимита с нормализации синонимов. Все русские
-# падежные формы (экспорты/экспортов, запросы/запросов и т.д.) —
-# единая единица, чтобы разные формулировки одной единицы не
-# отклонялись как разные (ТЗ H.3, пункт 4).
+# Единицы измерения лимита с нормализации синонимов. Семантически
+# корректные группы: «генератор» не входит в группу generation
+# (это инструмент, а не единица лимита). Все русские падежные
+# формы (экспорты/экспортов, запросы/запросов и т.д.) — единая
+# единица. Набор форм согласован с JavaScript editorial-lint.mjs
+# (ТЗ H.4: единый словарь обеих реализаций).
 _LIMIT_UNIT_SYNONYMS = {
     "generation": re.compile(
-        r"\b(generations?|generation|генерация|генераций|генерации|"
-        r"генератор|генераторов)\b", re.I),
+        r"\b(generations?|generation|генерация|генераций|генерации)\b", re.I),
     "export": re.compile(
         r"\b(exports?|export|экспорт|экспорты|экспортов|экспорта|"
         r"выводы?|вывода|выводов|выводе|вывод)\b", re.I),
     "action": re.compile(
         r"\b(actions?|action|действие|действий|действия|действию|"
-        r"действиях|действиях)\b", re.I),
+        r"действиях)\b", re.I),
     "minute": re.compile(
         r"\b(minutes?|minute|минута|минут|минуте|минутам|минутах)\b", re.I),
     "request": re.compile(
         r"\b(requests?|request|запрос|запроса|запросов|запросам|"
-        r"запросах|запрос)\b", re.I),
+        r"запросах)\b", re.I),
     "result": re.compile(
         r"\b(results?|result|результат|результата|результатов|"
         r"результатом|результатах)\b", re.I),
@@ -347,12 +348,25 @@ def _claim_currencies(statement: str) -> set[str]:
 
 
 def _claim_billing_periods(statement: str) -> set[str]:
-    """Период оплаты/действия цены: month / year / неделя и т.п."""
+    """Период оплаты/действия цены.
+
+    Набор периодов согласован с JavaScript editorial-lint.mjs
+    (_PERIOD_SYNONYMS): day/week/month/year/one-time. Неизвестный
+    период не считается совпадением (ТЗ H.4: единые правила в
+    обеих реализациях).
+    """
     st = str(statement or "")
     out: set[str] = set()
     pats = {
-        "month": r"\b(?:per\s+month|monthly|each\s+month|в\s+месяц|месяц(?:ный)?)\b",
-        "year": r"\b(?:per\s+year|yearly|annually|each\s+year|в\s+год|год(?:овой)?)\b",
+        "day": r"\b(?:per\s+day|daily|every\s+day|in\s+a\s+day|"
+               r"день|сутки|в\s+день|каждый\s+день)\b",
+        "week": r"\b(?:per\s+week|weekly|every\s+week|in\s+a\s+week|"
+                r"неделя|неделю|в\s+неделю|каждый\s+неделю)\b",
+        "month": r"\b(?:per\s+month|monthly|every\s+month|in\s+a\s+month|"
+                 r"месяц|месяца|в\s+месяц|каждый\s+месяц)\b",
+        "year": r"\b(?:per\s+year|yearly|annually|every\s+year|in\s+a\s+year|"
+                r"год|года|в\s+год|каждый\s+год)\b",
+        "one-time": r"\b(?:one-time|одноразово|единоразово)\b",
     }
     for key, pat in pats.items():
         if re.search(pat, st, re.I):
@@ -361,19 +375,13 @@ def _claim_billing_periods(statement: str) -> set[str]:
 
 
 def _claim_units(statement: str) -> set[str]:
-    """Единица измерения лимита: день / месяц / действия / минуты и т.п."""
+    """Единицы измерения лимита — через единый нормализованный словарь
+    _LIMIT_UNIT_SYNONYMS (ТЗ H.4: единые правила в обеих реализациях)."""
     st = str(statement or "")
-    out: set[str] = set()
-    pats = {
-        "day": r"\b(?:per\s+day|daily|в\s+день|день)\b",
-        "month": r"\b(?:per\s+month|monthly|в\s+месяц|месяц)\b",
-        "minutes": r"\bminutes\b|минут",
-        "actions": r"\bactions\b|действий|генериру|выводов",
+    return {
+        key for key, pat in _LIMIT_UNIT_SYNONYMS.items()
+        if pat.search(st)
     }
-    for key, pat in pats.items():
-        if re.search(pat, st, re.I):
-            out.add(key)
-    return out
 
 
 def _claim_valid_froms(statement: str) -> set[str]:
