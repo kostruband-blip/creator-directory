@@ -1,0 +1,12 @@
+{
+  "name": "semantic-assessment",
+  "type": "object",
+  "required": ["verdict"],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["entailed", "contradicted", "inconclusive", "not_provided"]
+    },
+    "reason": {"type": "string"}
+  }
+}

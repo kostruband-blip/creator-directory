@@ -1,0 +1,147 @@
+{
+  "schema": "regression-corpus-manifest-v1",
+  "corpus_version": "1.0.0",
+  "generated_by": "MegaCatalog-v2/tests/regression_corpus/runners/run_regression.py (offline)",
+  "raw": {
+    "root": "raw/",
+    "archive": {
+      "path": "raw/archive/kids-6-raw.tar.gz",
+      "entries": 71
+    },
+    "archive_sha256": "eaf2da6a6d3e5f3d9ccde64d4dcc82ee54569b12e7a593432acce6c35267f633",
+    "run_id": "20261224-155238Z",
+    "total_files": 52,
+    "slugs": [
+      "abcmouse",
+      "duolingo-abc",
+      "little-passports",
+      "minecraft",
+      "pbs-kids-games",
+      "qustodio"
+    ]
+  },
+  "counts": {
+    "files": 52,
+    "slugs": 6,
+    "sources": 29,
+    "evidence": 119,
+    "claims": 102,
+    "assessments": 102,
+    "draft_reports": 6,
+    "top_level_report_entries": 6
+  },
+  "slug_stats": {
+    "abcmouse": {
+      "run_id": "20261224-152002-285012",
+      "files": 8,
+      "sources": 5,
+      "evidence": 20,
+      "claims": 18,
+      "assessments": 18,
+      "assessment_verdicts": {
+        "entailed": 16,
+        "inconclusive": 2
+      },
+      "draft_status": "QUARANTINED",
+      "publishable": false,
+      "candidate_id": "f1781768e0b47796ccca"
+    },
+    "duolingo-abc": {
+      "run_id": "20261224-151805-383543",
+      "files": 8,
+      "sources": 3,
+      "evidence": 19,
+      "claims": 18,
+      "assessments": 18,
+      "assessment_verdicts": {
+        "entailed": 17,
+        "inconclusive": 1
+      },
+      "draft_status": "QUARANTINED",
+      "publishable": false,
+      "candidate_id": "8e8bbc824fadbf3ffc1d"
+    },
+    "little-passports": {
+      "run_id": "20261224-152819-828725",
+      "files": 9,
+      "sources": 4,
+      "evidence": 34,
+      "claims": 32,
+      "assessments": 32,
+      "assessment_verdicts": {
+        "entailed": 20,
+        "inconclusive": 12
+      },
+      "draft_status": "QUARANTINED",
+      "publishable": false,
+      "candidate_id": "19b4a6892415d5523909"
+    },
+    "minecraft": {
+      "run_id": "20261224-152309-658604",
+      "files": 9,
+      "sources": 7,
+      "evidence": 20,
+      "claims": 15,
+      "assessments": 15,
+      "assessment_verdicts": {
+        "entailed": 7,
+        "inconclusive": 8
+      },
+      "draft_status": "QUARANTINED",
+      "publishable": false,
+      "candidate_id": "067535c3eeb5bb85776a"
+    },
+    "pbs-kids-games": {
+      "run_id": "20261224-152145-842747",
+      "files": 9,
+      "sources": 2,
+      "evidence": 2,
+      "claims": 1,
+      "assessments": 1,
+      "assessment_verdicts": {
+        "entailed": 1
+      },
+      "draft_status": "QUARANTINED",
+      "publishable": false,
+      "candidate_id": "6ef347b672879b7ef27d"
+    },
+    "qustodio": {
+      "run_id": "20261224-152624-644775",
+      "files": 8,
+      "sources": 8,
+      "evidence": 24,
+      "claims": 18,
+      "assessments": 18,
+      "assessment_verdicts": {
+        "entailed": 16,
+        "inconclusive": 2
+      },
+      "draft_status": "QUARANTINED",
+      "publishable": false,
+      "candidate_id": "80bc119a6a31067f3a24"
+    }
+  },
+  "top_level_report": {
+    "slug": "report.json",
+    "entries": 6,
+    "stages": [
+      "quality_gate"
+    ],
+    "errored": []
+  },
+  "structure": {
+    "README.md": "Corpus overview and usage",
+    "INVENTORY-REPORT.md": "Stage-1 inventory of real data (audit trail)",
+    "manifest.json": "This file — canonical inventory and counts",
+    "checksums.sha256": "SHA-256 of every raw file (archive + 52 JSON)",
+    "corpus-version.json": "Corpus version and provenance",
+    "raw/": "Immutable original data (archive + extracted JSON)",
+    "expected/": "Observed baseline, required invariants, known limitations",
+    "adapters/": "Adapters that load real inputs for production components",
+    "runners/": "Regression runner and modes",
+    "schemas/": "Validation schemas",
+    "reports/": "Run outputs (reports/runs/<run_id>/)",
+    "tests/": "Integrity, data-flow, regression and negative tests",
+    "DATA-FLOW-MAP.md": "Production data flow map (Mermaid)"
+  }
+}

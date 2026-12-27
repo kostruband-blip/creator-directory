@@ -1,0 +1,149 @@
+{
+  "observed": {
+    "slug_stats": {
+      "abcmouse": {
+        "sources": 5,
+        "evidence": 20,
+        "claims": 18,
+        "assessments": 18,
+        "draft_status": "QUARANTINED",
+        "publishable": false,
+        "supportedCount": 16,
+        "rejectedCount": 2,
+        "claim_gate_supported": 0,
+        "claim_gate_rejected": 18,
+        "editorial_lint_issues": 2
+      },
+      "duolingo-abc": {
+        "sources": 3,
+        "evidence": 19,
+        "claims": 18,
+        "assessments": 18,
+        "draft_status": "QUARANTINED",
+        "publishable": false,
+        "supportedCount": 17,
+        "rejectedCount": 1,
+        "claim_gate_supported": 0,
+        "claim_gate_rejected": 18,
+        "editorial_lint_issues": 0
+      },
+      "little-passports": {
+        "sources": 4,
+        "evidence": 34,
+        "claims": 32,
+        "assessments": 32,
+        "draft_status": "QUARANTINED",
+        "publishable": false,
+        "supportedCount": 20,
+        "rejectedCount": 12,
+        "claim_gate_supported": 0,
+        "claim_gate_rejected": 32,
+        "editorial_lint_issues": 4
+      },
+      "minecraft": {
+        "sources": 7,
+        "evidence": 20,
+        "claims": 15,
+        "assessments": 15,
+        "draft_status": "QUARANTINED",
+        "publishable": false,
+        "supportedCount": 7,
+        "rejectedCount": 8,
+        "claim_gate_supported": 0,
+        "claim_gate_rejected": 15,
+        "editorial_lint_issues": 1
+      },
+      "pbs-kids-games": {
+        "sources": 2,
+        "evidence": 2,
+        "claims": 1,
+        "assessments": 1,
+        "draft_status": "QUARANTINED",
+        "publishable": false,
+        "supportedCount": 2,
+        "rejectedCount": 0,
+        "claim_gate_supported": 0,
+        "claim_gate_rejected": 1,
+        "editorial_lint_issues": 0
+      },
+      "qustodio": {
+        "sources": 8,
+        "evidence": 24,
+        "claims": 18,
+        "assessments": 18,
+        "draft_status": "QUARANTINED",
+        "publishable": false,
+        "supportedCount": 17,
+        "rejectedCount": 2,
+        "claim_gate_supported": 0,
+        "claim_gate_rejected": 18,
+        "editorial_lint_issues": 3
+      }
+    },
+    "verdict_counts": {
+      "abcmouse": {
+        "entailed": 16,
+        "inconclusive": 2
+      },
+      "duolingo-abc": {
+        "entailed": 17,
+        "inconclusive": 1
+      },
+      "little-passports": {
+        "entailed": 20,
+        "inconclusive": 12
+      },
+      "minecraft": {
+        "entailed": 7,
+        "inconclusive": 8
+      },
+      "pbs-kids-games": {
+        "entailed": 1
+      },
+      "qustodio": {
+        "entailed": 16,
+        "inconclusive": 2
+      }
+    }
+  },
+  "required_invariants": {
+    "claim_evidence_linkage": {
+      "abcmouse": {
+        "broken_claims": [],
+        "claims_without_evidence": 0
+      },
+      "duolingo-abc": {
+        "broken_claims": [],
+        "claims_without_evidence": 0
+      },
+      "little-passports": {
+        "broken_claims": [],
+        "claims_without_evidence": 0
+      },
+      "minecraft": {
+        "broken_claims": [],
+        "claims_without_evidence": 0
+      },
+      "pbs-kids-games": {
+        "broken_claims": [],
+        "claims_without_evidence": 0
+      },
+      "qustodio": {
+        "broken_claims": [],
+        "claims_without_evidence": 0
+      }
+    },
+    "draft_status": {
+      "abcmouse": "QUARANTINED",
+      "duolingo-abc": "QUARANTINED",
+      "little-passports": "QUARANTINED",
+      "minecraft": "QUARANTINED",
+      "pbs-kids-games": "QUARANTINED",
+      "qustodio": "QUARANTINED"
+    },
+    "orphan_evidence_count": 0,
+    "orphan_claim_count": 0
+  },
+  "captured_at": "2026-12-27T07:40:47Z",
+  "git_sha": "757128729e43bde0dcc9aceff842f369fa75ae77"
+}

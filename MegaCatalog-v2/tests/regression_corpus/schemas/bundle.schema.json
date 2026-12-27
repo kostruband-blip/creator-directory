@@ -1,0 +1,53 @@
+{
+  "name": "evidence-store-bundle",
+  "type": "object",
+  "required": ["sources", "evidence", "claims"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url"],
+        "properties": {
+          "id": {"type": "string"},
+          "url": {"type": "string"},
+          "content_hash": {"type": ["string", "null"]},
+          "content_hash_status": {"type": "string"},
+          "source_version_id": {"type": ["string", "null"]},
+          "full_text": {"type": "string"}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sourceId", "excerpt"],
+        "properties": {
+          "id": {"type": "string"},
+          "sourceId": {"type": "string"},
+          "excerpt": {"type": "string"},
+          "locator": {"type": "string"},
+          "capturedAt": {"type": "string"}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "itemId", "category", "statement", "status", "evidenceIds"],
+        "properties": {
+          "id": {"type": "string"},
+          "itemId": {"type": "string"},
+          "category": {"type": "string"},
+          "statement": {"type": "string"},
+          "status": {"type": "string"},
+          "evidenceIds": {"type": "array", "items": {"type": "string"}},
+          "contradictingEvidenceIds": {"type": "array"},
+          "evidence_spans": {"type": "array"}
+        }
+      }
+    }
+  }
+}

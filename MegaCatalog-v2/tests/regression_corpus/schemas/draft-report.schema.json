@@ -1,0 +1,16 @@
+{
+  "name": "draft-report",
+  "type": "object",
+  "required": ["slug", "status", "publishable"],
+  "properties": {
+    "slug": {"type": "string"},
+    "status": {"type": "string"},
+    "publishable": {"type": "boolean"},
+    "supportedCount": {"type": ["integer", "null"]},
+    "rejectedCount": {"type": ["integer", "null"]},
+    "seoDecision": {"type": "string"},
+    "qualityGateDecision": {"type": "string"},
+    "indexabilityPassed": {"type": "boolean"},
+    "cardVersion": {"type": "object"}
+  }
+}
