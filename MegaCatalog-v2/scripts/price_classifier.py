@@ -259,7 +259,7 @@ _SHIPPING_PATTERNS = (
 )
 
 # Роль trial (пробный период): уже покрыта _TRIAL_PATTERNS; роль
-#单独 переиспользуется в агрегации.
+# переиспользуется в агрегации.
 
 # Роль scholarship_or_grant (ограниченная стипендия/грант): это
 # не бесплатность продукта, а ограниченная финансовая помощь.
@@ -308,7 +308,7 @@ _NEGATED_PRODUCT_FREE_PATTERNS = (
     re.compile(r"\bnot\s+free\s+to\s+use\b", re.I),
     re.compile(r"не\s+бесплатная\s+программа", re.I),
     re.compile(r"не\s+бесплатный\s+продукт", re.I),
-    re.compile(r"не\s+бесплатно", re.I),
+    re.compile(r"не\s+бесплатн", re.I),
 )
 
 
