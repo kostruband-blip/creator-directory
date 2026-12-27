@@ -1085,6 +1085,32 @@ def _build_raw_sources(pages: list, snippets_by_url: dict, snippet_contexts: dic
     return raw_sources
 
 
+def _gemini_dedup_key(page: dict, url: str) -> tuple:
+    """Дедупликациялық ключ для fetch-цикла gemini_pipeline.
+
+    Возвращает (canonical final_url, content_hash) — контентный хэш
+    строится БЕЗ заголовков метаданных прокси (URL Source: /
+    Final URL: / Markdown Content:), чтобы одна canonical страница
+    (кейс Khan Academy Kids) не считалась 21 независимым источником.
+    """
+    final_url = str(page.get("final_url") or page.get("url") or url)
+    content_for_hash = re.sub(
+        r"^\s*URL Source:\s*\S+\s*", "", page.get("text", ""),
+        flags=re.I | re.M)
+    content_for_hash = re.sub(
+        r"^\s*Final URL:\s*\S+\s*", "", content_for_hash,
+        flags=re.I | re.M)
+    content_for_hash = re.sub(
+        r"^\s*Markdown Content:[^\S\n]*\r?\n", "",
+        content_for_hash, flags=re.I | re.M)
+    content_for_hash = re.sub(r"^\s+", "", content_for_hash)
+    content_hash = hashlib.sha256(
+        content_for_hash.encode("utf-8", errors="replace")
+    ).hexdigest()
+    canon_final = canonicalize_url(final_url)
+    return canon_final, content_hash
+
+
 def process_one():
     queue = CandidateQueue()
     item = queue.claim_next()
@@ -1113,6 +1139,7 @@ def process_one():
         fetch_results = []
         seen_text_hashes = set()
         seen_urls = set()
+        seen_final_urls = set()  # dedup по каноническому final_url (Дефект 1.3)
         duplicate_text_count = 0
         soft_404_count = 0
         shell_count = 0
@@ -1121,6 +1148,19 @@ def process_one():
 
         for url in urls:
             if not url:
+                continue
+            # Дефект 1.2: статические ассеты фильтруются ДО загрузки —
+            # JS-контроллеры, стили, изображения не становятся
+            # источниками и не записываются в source-materials.json.
+            from research.content_validator import is_static_asset
+            if is_static_asset(url):
+                fetch_results.append({
+                    "url": url,
+                    "requested_url": url,
+                    "content_status": "static_asset",
+                    "status": "static_asset",
+                    "reason": "static_asset_filtered_before_fetch",
+                })
                 continue
             try:
                 page = _fetch_with_fallback(url)
@@ -1204,10 +1244,16 @@ def process_one():
                     })
                     continue
                 seen_text_hashes.add(text_hash)
-                # Блок B: дубли URL — одна и та же каноническая URL уже
-                # обработана. Не считаются независимым источником.
-                canonical_url = canonicalize_url(str(page.get("url") or url))
-                if canonical_url in seen_urls:
+                # Блок B/Дефект 1.3: дубли URL — одна и та же
+                # каноническая final_URL уже обработана. Не считаются
+                # независимым источником. Дедупликация по каноническому
+                # final_url и хешу содержимого БЕЗ заголовков метаданных
+                # прокси (URL Source: / Final URL:) — чтобы одна
+                # canonical страница (кейс Khan Academy Kids) не
+                # считалась 21 независимым источником.
+                canon_final, content_hash = _gemini_dedup_key(page, url)
+                dedup_key = (canon_final, content_hash)
+                if canon_final in seen_urls or dedup_key in seen_final_urls:
                     duplicate_text_count += 1
                     fetch_results.append({
                         "url": page["url"],
@@ -1217,10 +1263,11 @@ def process_one():
                         "proxy_http_status": validation.get("proxy_http_status"),
                         "text_length": page["text_length"],
                         "status": "duplicate_url",
-                        "reason": "duplicate_canonical_url"
+                        "reason": "duplicate_canonical_final_url"
                     })
                     continue
-                seen_urls.add(canonical_url)
+                seen_urls.add(canon_final)
+                seen_final_urls.add(dedup_key)
                 pages.append(page)
                 fetch_results.append({
                     "url": page["url"],

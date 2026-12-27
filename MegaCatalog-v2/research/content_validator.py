@@ -45,6 +45,8 @@ MIN_USABLE_TEXT = 100
 SOFT_404_BODY_MAX_LEN = 800
 
 # Признаки soft-404 в ЗАГОЛОВКЕ (заголовок страницы ошибки).
+# Маркеры 404 из fallback-ответа прокси (Target URL returned error 404,
+# Error 404, Title: 404) — безусловный отсев.
 _SOFT_404_TITLE_PATTERNS = (
     re.compile(r"\b404\b", re.I),
     re.compile(r"\bpage not found\b", re.I),
@@ -54,6 +56,9 @@ _SOFT_404_TITLE_PATTERNS = (
     re.compile(r"\bnot found\b", re.I),
     re.compile(r"\b404 error\b", re.I),
     re.compile(r"\b404\s*—\s*not found\b", re.I),
+    re.compile(r"target url returned error 404", re.I),
+    re.compile(r"\berror\s+404\b", re.I),
+    re.compile(r"title:\s*404", re.I),
 )
 
 # Признаки soft-404 в ТЕЛЕ. Применяются ТОЛЬКО на коротких страницах
@@ -67,6 +72,9 @@ _SOFT_404_BODY_PATTERNS = (
     re.compile(r"\bnot found\b", re.I),
     re.compile(r"\b404 error\b", re.I),
     re.compile(r"\b404\s*—\s*not found\b", re.I),
+    re.compile(r"target url returned error 404", re.I),
+    re.compile(r"\berror\s+404\b", re.I),
+    re.compile(r"title:\s*404", re.I),
 )
 
 # Признаки generic shell: текст состоит из навигации/cookie/footer.
@@ -88,6 +96,36 @@ _NAV_WORDS = re.compile(
 
 def _norm_text(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "")).strip()
+
+
+# Расширения статических ассетов, которые не могут быть источниками.
+_STATIC_ASSET_EXTENSIONS = (
+    ".js", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif",
+    ".woff", ".woff2",
+)
+
+# Пути статических ассетов.
+_STATIC_ASSET_PATHS = ("/raw/upload/", "/_next/static/")
+
+
+def is_static_asset(url: str) -> bool:
+    """Признак статического ассета (не страницы).
+
+    JS-контроллеры, стили, изображения, шрифты и ассеты приложений
+    (например, ``/_next/static/`` и ``/raw/upload/``) НЕ могут быть
+    источниками: они не содержат читаемого контента для claims.
+    Фильтр применяется ДО загрузки и ДО записи в source-materials.json.
+    """
+    if not url:
+        return False
+    path_l = url.lower()
+    for ext in _STATIC_ASSET_EXTENSIONS:
+        if path_l.endswith(ext):
+            return True
+    for p in _STATIC_ASSET_PATHS:
+        if p in path_l:
+            return True
+    return False
 
 
 def _looks_like_shell(text: str) -> bool:
@@ -205,6 +243,22 @@ def classify_page(page: dict) -> dict:
     target_error = isinstance(target_status, int) and (target_status >= 400 or target_status == 0)
     proxy_ok = isinstance(proxy_status, int) and proxy_status < 400
     substantive = _is_substantive(text, str(page.get("html") or ""))
+
+    # 1a. target_http_status == 404 — БЕЗУСЛОВНЫЙ отказ.
+    # Fallback-прокси (HTTP 200) и длинный содержательный текст НЕ
+    # оправдывают 404 целевого URL: прокси-200 не доказывает, что
+    # целевая страница существует и пригодна. Маркеры из ответа прокси
+    # (Target URL returned error 404, Error 404, Title: 404) также
+    # безусловно отсекаются.
+    if isinstance(target_status, int) and target_status == 404:
+        return {
+            "content_status": HTTP_ERROR,
+            "target_http_status": target_status,
+            "proxy_http_status": proxy_status,
+            "usable": False,
+            "reason": "target_http_404_explicit",
+        }
+
     if target_error and not (proxy_ok and substantive):
         return {
             "content_status": HTTP_ERROR,

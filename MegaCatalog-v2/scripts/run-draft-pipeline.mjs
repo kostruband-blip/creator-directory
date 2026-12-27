@@ -222,7 +222,10 @@ for (const entry of entries) {
     // indexability. Некорректные элементы (голые строки, пустые q/a,
     // не-вопросы) фильтруются; editorial.json на диске НЕ перезаписывается.
     // Если после очистки осталось < 2 корректных FAQ — карантин ниже.
-    const faqSanitized = sanitizeFaqList(ed.faq || []);
+    // Дефект 3: assignment внешней let faqSanitized (вместо const в
+    // блоке) — затенение оставляло external faqSanitized = null, поэтому
+    // editorial_faq_sanitized в отчёте всегда был [].
+    faqSanitized = sanitizeFaqList(ed.faq || []);
     if (faqSanitized.removed.length > 0) {
       console.log(
         `   editorial_faq_sanitized: removed=${faqSanitized.removed.length}`,
