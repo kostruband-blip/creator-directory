@@ -5,7 +5,7 @@
   "status": "researched",
   "publication": "published",
   "created_at": "2026-12-15T21:08:27Z",
-  "checked_at": "2026-12-24T08:44:12Z",
+  "checked_at": "2026-12-27T08:50:18Z",
   "sources": [
     {
       "id": "src-001",
@@ -2196,22 +2196,22 @@
       "item_id": "klap",
       "catalog": "creators",
       "pipeline_version": "quality-1",
-      "checked_at": "2026-12-15T21:17:06Z",
+      "checked_at": "2026-12-27T08:50:18Z",
       "mode": "observe",
       "enforced": false,
-      "decision": "REJECT",
+      "decision": "INSUFFICIENT_DATA",
       "may_publish": false,
-      "decision_key": "enriched:1:enriched:1:1:64a4bec68aca:75b91e4bc83e:0",
+      "decision_key": "researched:1:enriched:1:1:aee69e01059f:75b91e4bc83e:0",
       "enrichment_version": 1,
       "score": {
-        "total": 88,
+        "total": null,
         "parts": {
-          "facts": 85,
-          "value": 80,
-          "editing": 90,
-          "originality": 92,
-          "technical": 100,
-          "structure": 100
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
         },
         "weights": {
           "facts": 30,
@@ -2221,54 +2221,61 @@
           "technical": 10,
           "structure": 5
         },
-        "complete": true
+        "complete": false
       },
       "blocking": [
         {
-          "group": "C",
-          "kind": "card_field_contradicted",
-          "route": "reject",
+          "group": "B",
+          "kind": "text_stale",
+          "route": "insufficient",
           "severity": "blocking",
-          "text": "card.pricing_type: the card says \"paid\", the sources say \"freemium\"",
-          "action": "a person corrects the card's field from the sources (or drops the card)"
-        },
-        {
-          "group": "C",
-          "kind": "fact_errors",
-          "route": "revise",
-          "severity": "blocking",
-          "text": "pricing: the words it copied are not in the named quote - a model's own words are not proof",
-          "action": "a new text version without the unsupported / wrong statements"
+          "text": "the facts changed after text version 1",
+          "action": "wait for a new text version (the facts changed)"
         }
       ],
       "warnings": [
         {
-          "group": "D",
-          "kind": "seo_repeated",
+          "group": "A",
+          "kind": "evidence_warning",
           "route": null,
           "severity": "warning",
-          "text": "the same item twice: features.2 = advantages.3",
+          "text": "creators/klap fact_check: made for an older text or older facts - check again",
+          "action": ""
+        },
+        {
+          "group": "A",
+          "kind": "evidence_warning",
+          "route": null,
+          "severity": "warning",
+          "text": "creators/klap fact_check statements features.3: VERIFIED without an existing source quote",
+          "action": ""
+        },
+        {
+          "group": "A",
+          "kind": "evidence_warning",
+          "route": null,
+          "severity": "warning",
+          "text": "creators/klap fact_check statements advantages.1: VERIFIED without an existing source quote",
           "action": ""
         }
       ],
       "questions": [],
       "actions": [
-        "a person corrects the card's field from the sources (or drops the card)",
-        "a new text version without the unsupported / wrong statements"
+        "wait for a new text version (the facts changed)"
       ],
       "components": {
         "research": {
-          "status": "enriched",
+          "status": "researched",
           "engine": "research-1",
-          "at": "2026-12-15T21:08:27Z",
+          "at": "2026-12-24T08:44:12Z",
           "sources": 3,
-          "claims": 9,
+          "claims": 10,
           "open_conflicts": 0
         },
         "enrichment": {
           "status": "enriched",
           "version": 1,
-          "stale": false,
+          "stale": true,
           "model_version": "gemini-3.6-flash",
           "prompt_version": "enrich-1"
         },
@@ -2278,14 +2285,14 @@
           "enrichment_version": 1,
           "model_version": "gemini-3.1-flash-lite",
           "prompt_version": "factcheck-1",
-          "current": true
+          "current": false
         },
         "seo": {
           "status": "seo_failed",
           "version": 1,
           "enrichment_version": 1,
           "reviewer_version": "seo-1",
-          "current": true
+          "current": false
         }
       },
       "links": {
@@ -2297,9 +2304,35 @@
           "reviews.seo"
         ]
       },
-      "technical_checks": "not run (only in the daily update)",
+      "technical_checks": "run",
       "revision": {},
-      "previous": []
+      "previous": [
+        {
+          "decision": "REJECT",
+          "checked_at": "2026-12-15T21:17:06Z",
+          "score": {
+            "total": 88,
+            "parts": {
+              "facts": 85,
+              "value": 80,
+              "editing": 90,
+              "originality": 92,
+              "technical": 100,
+              "structure": 100
+            },
+            "weights": {
+              "facts": 30,
+              "value": 25,
+              "editing": 15,
+              "originality": 15,
+              "technical": 10,
+              "structure": 5
+            },
+            "complete": true
+          },
+          "enrichment_version": 1
+        }
+      ]
     },
     "monitoring": {
       "monitor_version": "monitor-1",
@@ -2726,6 +2759,19 @@
         "action": "UPDATE_REQUIRED"
       },
       "reason": "Quality Monitoring (monitor-1): claim_changed, claim_outdated, facts_changed, page_changed"
+    },
+    {
+      "at": "2026-12-27T08:50:18Z",
+      "event": "quality_decision",
+      "target": "klap",
+      "old": {
+        "decision": "REJECT"
+      },
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): text_stale"
     }
   ]
 }

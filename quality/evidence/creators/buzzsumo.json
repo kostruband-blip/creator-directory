@@ -1,0 +1,667 @@
+{
+  "schema_version": "1.0",
+  "item_id": "buzzsumo",
+  "catalog": "creators",
+  "status": "enrichment_review",
+  "publication": "published",
+  "created_at": "2026-12-27T08:43:09Z",
+  "checked_at": "2026-12-27T08:50:18Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://buzzsumo.com",
+      "title": "BuzzSumo | Media Mentions In Minutes. Content Ideas For Days.",
+      "type": "official_website",
+      "retrieved_at": "2026-12-27T08:43:09Z",
+      "last_checked_at": "2026-12-27T08:43:09Z",
+      "http_status": 200,
+      "final_url": "https://buzzsumo.com",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "BuzzSumo | Media Mentions In Minutes. Content Ideas For Days."
+        },
+        {
+          "id": "s2",
+          "text": "Get the inside scoop on your industry with BuzzSumo. From tracking mentions, to finding creative content ideas, we've got you covered. Let's make your brand the talk of the town."
+        },
+        {
+          "id": "s3",
+          "text": "… Cookie Preferences About About BuzzSumo Contact Us Pricing Testimonials Case Studies More Login Start Free Trial Copyright © 2026 BuzzSumo Ltd. All Rights Reserved. Sovereign House, Church Street, Brighton, BN1 1UJ | Company number: 11796969 | VAT number: …"
+        },
+        {
+          "id": "s4",
+          "text": "… How BuzzSumo helps customers level-up Testimonials What do our customer say? Wellbeing Hub Content to help you feel content API Docs For developers Help Pricing Company About Us Find out more about BuzzSumo Contact Us How can we help? Login Free Trial Login …"
+        }
+      ],
+      "content_sha256": "07b94067a20990098b9c66ad0d3a6d079305d91b3ab5ea708014f9f16c22cf89"
+    },
+    {
+      "id": "src-002",
+      "url": "https://buzzsumo.com/pricing/",
+      "title": "Affordable & Flexible Pricing For Your Business | BuzzSumo.com",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-27T08:43:09Z",
+      "last_checked_at": "2026-12-27T08:43:09Z",
+      "http_status": 200,
+      "final_url": "https://buzzsumo.com/pricing/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Cookie Preferences About About BuzzSumo Contact Us Pricing Testimonials Case Studies More Login Start Free Trial Copyright © 2026 BuzzSumo Ltd. All Rights Reserved. Sovereign House, Church Street, Brighton, BN1 1UJ | Company number: 11796969 | VAT number: …"
+        },
+        {
+          "id": "s2",
+          "text": "… How BuzzSumo helps customers level-up Testimonials What do our customer say? Wellbeing Hub Content to help you feel content API Docs For developers Help Pricing Company About Us Find out more about BuzzSumo Contact Us How can we help? Login Free Trial Login …"
+        },
+        {
+          "id": "s3",
+          "text": "… and save 20% Content Creation For marketers and marketing agencies wanting to take their content to the next level. $ 199 /mo Billed yearly, save $478/yr 1 User A user has access to the app and can run searches, export, and create alerts. Unlimited …"
+        },
+        {
+          "id": "s4",
+          "text": "… API Docs For developers Help Pricing Company About Us Find out more about BuzzSumo Contact Us How can we help? Login Free Trial Login Free Trial Pricing Plans Pay annually and save 20% Content Creation For marketers and marketing agencies wanting to …"
+        }
+      ],
+      "content_sha256": "f9a1abaa57b7d5bd65c5d191510544876814d618093a807c91b9e94d1f41cb09"
+    },
+    {
+      "id": "src-003",
+      "url": "https://buzzsumo.com/about/",
+      "title": "BuzzSumo | About",
+      "type": "official_website",
+      "retrieved_at": "2026-12-27T08:43:09Z",
+      "last_checked_at": "2026-12-27T08:43:09Z",
+      "http_status": 200,
+      "final_url": "https://buzzsumo.com/about/",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Cookie Preferences About About BuzzSumo Contact Us Pricing Testimonials Case Studies More Login Start Free Trial Copyright © 2026 BuzzSumo Ltd. All Rights Reserved. Sovereign House, Church Street, Brighton, BN1 1UJ | Company number: 11796969 | VAT number: …"
+        },
+        {
+          "id": "s2",
+          "text": "… How BuzzSumo helps customers level-up Testimonials What do our customer say? Wellbeing Hub Content to help you feel content API Docs For developers Help Pricing Company About Us Find out more about BuzzSumo Contact Us How can we help? Login Free Trial Login …"
+        }
+      ],
+      "content_sha256": "c285dafcd0c4779eb8794692ce4afc98517edee1b0cba5a4034f8983d2c837cb"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "api",
+      "value": true,
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s2",
+        "src-003#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "medium",
+      "notes": "an API is named on the official site"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "BuzzSumo",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.paid_from",
+      "value": "$ 199 /mo",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.trial",
+      "value": "free trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s4"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "publisher",
+      "value": "BuzzSumo Ltd",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1",
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "purpose",
+      "value": "Get the inside scoop on your industry with BuzzSumo. From tracking mentions, to finding creative content ideas, we've got you covered. Let's make your brand the talk of the town.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "url",
+      "value": "https://buzzsumo.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:09Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enrichment_review",
+    "created_at": "2026-12-27T08:49:10Z",
+    "profile": "creators",
+    "model_version": "gemini-3.5-flash",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "77552afd7198f64eb246965b3aa1ad98ad60d82865865945d785e68978cd2cae",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "BuzzSumo is a tool designed for tracking industry mentions and discovering content ideas.",
+          "claims": [
+            "claim-002",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "According to the pricing page, it is intended for marketers and marketing agencies.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Tracking industry mentions.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Finding creative content ideas.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Tools for tracking brand mentions and discovering content ideas.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "The website indicates API access for developers.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "BuzzSumo offers a free trial. According to the pricing page, it is a paid tool starting at $199 per month billed yearly.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "The official site indicates API availability for developer integration.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "According to the pricing page, it requires a paid plan starting at $199 per month.",
+            "claims": [
+              "claim-003",
+              "claim-005"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "When needing to monitor industry mentions and generate content ideas.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "When looking for a free plan or a lower starting price point.",
+            "claims": [
+              "claim-003",
+              "claim-005"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: platforms, features, audience, pricing.free_plan",
+      "partially verified (hedged in the text): api, pricing.paid_from, pricing.type, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005",
+      "claim-007"
+    ],
+    "problems": [
+      "when_alternative.1 (en): says free, but cites no free-plan / free-price fact"
+    ],
+    "previous": []
+  },
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-27T08:43:09Z",
+      "pages": [
+        {
+          "url": "https://buzzsumo.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://buzzsumo.com/pricing/",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://developers.buzzsumo.com/",
+          "kind": "docs",
+          "status": 0,
+          "read": false,
+          "why": "robots.txt disallows this page"
+        },
+        {
+          "url": "https://buzzsumo.com/about/",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [
+        {
+          "url": "https://developers.buzzsumo.com/",
+          "why": "robots.txt disallows this page"
+        }
+      ],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ]
+    },
+    "controller": {
+      "item_id": "buzzsumo",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-27T08:50:18Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REVISE",
+      "may_publish": false,
+      "decision_key": "enrichment_review:1:enrichment_review:None:None:77552afd7198:b1dda3dc0867:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "B",
+          "kind": "enrichment_review",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "when_alternative.1 (en): says free, but cites no free-plan / free-price fact",
+          "action": "write the text again with the checks' remarks"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "write the text again with the checks' remarks"
+      ],
+      "components": {
+        "research": {
+          "status": "enrichment_review",
+          "engine": "research-1",
+          "at": "2026-12-27T08:43:09Z",
+          "sources": 3,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enrichment_review",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.5-flash",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/buzzsumo.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {
+        "requested": true,
+        "attempt": 1,
+        "for_version": 1,
+        "fact_base_sha256": "77552afd7198f64eb246965b3aa1ad98ad60d82865865945d785e68978cd2cae",
+        "requested_at": "2026-12-27T08:50:18Z",
+        "problems": [
+          "enrichment_review: when_alternative.1 (en): says free, but cites no free-plan / free-price fact"
+        ]
+      },
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "created",
+      "target": "buzzsumo"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://buzzsumo.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://buzzsumo.com/pricing/",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://buzzsumo.com/about/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "api",
+        "value": true,
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "BuzzSumo",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$ 199 /mo",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.trial",
+        "value": "free trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "publisher",
+        "value": "BuzzSumo Ltd",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "purpose",
+        "value": "Get the inside scoop on your industry with BuzzSumo. From tracking mentions, to finding creative content ideas, we've got you covered. Let's make your brand the talk of the town.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "url",
+        "value": "https://buzzsumo.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:09Z",
+      "event": "status_changed",
+      "target": "buzzsumo",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:49:10Z",
+      "event": "enrichment_saved",
+      "target": "buzzsumo",
+      "new": {
+        "version": 1,
+        "status": "enrichment_review"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.5-flash",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-27T08:49:10Z",
+      "event": "status_changed",
+      "target": "buzzsumo",
+      "old": "researched",
+      "new": "enrichment_review",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-27T08:50:18Z",
+      "event": "quality_decision",
+      "target": "buzzsumo",
+      "new": {
+        "decision": "REVISE",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): enrichment_review"
+    }
+  ]
+}

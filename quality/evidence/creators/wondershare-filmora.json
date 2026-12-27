@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "item_id": "wondershare-filmora",
+  "catalog": "creators",
+  "status": "researched",
+  "publication": "published",
+  "created_at": "2026-12-27T08:43:27Z",
+  "checked_at": "2026-12-27T08:50:18Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://filmora.wondershare.com",
+      "title": "Filmora Video Editor | Professional AI Video Editing Software",
+      "type": "official_website",
+      "retrieved_at": "2026-12-27T08:43:27Z",
+      "last_checked_at": "2026-12-27T08:43:27Z",
+      "http_status": 200,
+      "final_url": "https://filmora.wondershare.com",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… MobileTrans About Us About Us About Us Our Story Careers Contact Us Newsroom Shop Support wondershare Explore Wondershare Filmora Try Now App Scan to get Filmora App -- Products Platforms Desktop Video Editor Mac Video Editor Mobile Video …"
+        },
+        {
+          "id": "s2",
+          "text": "Filmora Video Editor | Professional AI Video Editing Software"
+        },
+        {
+          "id": "s3",
+          "text": "Wondershare Filmora 16 is AI-powered video editing software for desktop and mobile. Edit videos with intuitive timeline tools, AI features, effects, captions, audio, and more."
+        },
+        {
+          "id": "s4",
+          "text": "… for Windows or macOS directly from this page. You can try Filmora's editing tools for free; videos exported from the free version include a Filmora watermark. Paid plans remove the watermark. Does Filmora include AI video editing? Yes. Filmora AI video …"
+        }
+      ],
+      "content_sha256": "bb39d3d100be8e6d17cfdfd5c3c434a3f3e8418f7e43b26af142d4668bf5fa9d"
+    },
+    {
+      "id": "src-002",
+      "url": "https://apps.apple.com/us/app/relumi-ai-retake-photo-editor/id6744875993",
+      "title": "‎Relumi: Restore Old Photos AI App - App Store",
+      "type": "official_app_store",
+      "retrieved_at": "2026-12-27T08:43:27Z",
+      "last_checked_at": "2026-12-27T08:43:27Z",
+      "http_status": 200,
+      "final_url": "https://apps.apple.com/us/app/relumi-restore-old-photos-ai/id6744875993",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Monthly Plan $12.99 Relumi Monthly Plan $8.99 Relumi 3600 AI Credits $24.99 Relumi Weekly Plan $5.99 Learn More Copyright © 2026 Wondershare. All rights reserved. Developer Website Privacy Policy More by Shenzhen Wondershare Software Co., Ltd View …"
+        },
+        {
+          "id": "s2",
+          "text": "‎Relumi: Restore Old Photos AI App - App Store"
+        },
+        {
+          "id": "s3",
+          "text": "… English, French, German, Italian, Japanese, Korean, Portuguese, Simplified Chinese, Spanish Age Rating 4+ 4+ Learn More In-App Purchases Yes Relumi Weekly Plan $7.99 Relumi Yearly Plan $34.99 Relumi 800 AI Credits $5.99 Relumi 1800 AI Credits $12.99 Relumi …"
+        }
+      ],
+      "content_sha256": "2d423b434efffee740fd5df5a879214675ee6f04bc003351aed442f65145d8a6"
+    },
+    {
+      "id": "src-003",
+      "url": "https://www.wondershare.com/about/",
+      "title": "About Wondershare",
+      "type": "official_website",
+      "retrieved_at": "2026-12-27T08:43:27Z",
+      "last_checked_at": "2026-12-27T08:43:27Z",
+      "http_status": 200,
+      "final_url": "https://www.wondershare.com/about/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Privacy Terms of Use Do Not Sell or Share My Personal Information Cookie Preferences Refund Policy Uninstall Copyright © Wondershare. All rights reserved. English English Arabic - العربية Chinese - 简体中文 Chinese Traditional - 繁體中文 French - Français German …"
+        }
+      ],
+      "content_sha256": "2ecb102ef35f54b27cd376ee30b33ca8b33440bdf40da79789c9a8c94404a579"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "Wondershare Filmora",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:27Z",
+      "confidence": "medium",
+      "notes": "the name is in the text, not in the page title"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "platforms",
+      "value": [
+        "ios"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:27Z",
+      "confidence": "high",
+      "notes": "an app-store listing linked from the official site"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.free_plan",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s4"
+      ],
+      "checked_at": "2026-12-27T08:43:27Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.type",
+      "value": "freemium",
+      "status": "verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-27T08:43:27Z",
+      "confidence": "high",
+      "notes": "store listing: free download with in-app purchases"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "publisher",
+      "value": "Wondershare",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-002#s1",
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:27Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "purpose",
+      "value": "Wondershare Filmora 16 is AI-powered video editing software for desktop and mobile. Edit videos with intuitive timeline tools, AI features, effects, captions, audio, and more.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2026-12-27T08:43:27Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://filmora.wondershare.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:27Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-27T08:43:27Z",
+      "pages": [
+        {
+          "url": "https://filmora.wondershare.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://apps.apple.com/us/app/relumi-ai-retake-photo-editor/id6744875993",
+          "kind": "apple",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.wondershare.com/about/",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007"
+      ]
+    },
+    "controller": {
+      "item_id": "wondershare-filmora",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-27T08:50:18Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "researched:None:None:None:None:2138468613f1:3f36f462e27b:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "B",
+          "kind": "no_text",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "no text written yet",
+          "action": "wait for the Enrichment Engine (text not written yet)"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "wait for the Enrichment Engine (text not written yet)"
+      ],
+      "components": {
+        "research": {
+          "status": "researched",
+          "engine": "research-1",
+          "at": "2026-12-27T08:43:27Z",
+          "sources": 3,
+          "claims": 7,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/wondershare-filmora.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "created",
+      "target": "wondershare-filmora"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://filmora.wondershare.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://apps.apple.com/us/app/relumi-ai-retake-photo-editor/id6744875993",
+        "type": "official_app_store"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://www.wondershare.com/about/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "Wondershare Filmora",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "platforms",
+        "value": [
+          "ios"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.free_plan",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.type",
+        "value": "freemium",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "publisher",
+        "value": "Wondershare",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "purpose",
+        "value": "Wondershare Filmora 16 is AI-powered video editing software for desktop and mobile. Edit videos with intuitive timeline tools, AI features, effects, captions, audio, and more.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://filmora.wondershare.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:27Z",
+      "event": "status_changed",
+      "target": "wondershare-filmora",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:50:18Z",
+      "event": "quality_decision",
+      "target": "wondershare-filmora",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): no_text"
+    }
+  ]
+}

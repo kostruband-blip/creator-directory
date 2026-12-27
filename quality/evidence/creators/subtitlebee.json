@@ -1,0 +1,1781 @@
+{
+  "schema_version": "1.0",
+  "item_id": "subtitlebee",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-27T08:43:03Z",
+  "checked_at": "2026-12-27T08:50:18Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://subtitlebee.com",
+      "title": "Add Subtitles to Video Online Free, 95% Accurate AI",
+      "type": "official_website",
+      "retrieved_at": "2026-12-27T08:43:03Z",
+      "last_checked_at": "2026-12-27T08:43:03Z",
+      "http_status": 200,
+      "final_url": "https://subtitlebee.com",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… aspect ratio and resolution works. 2. Choose the Language and Generate Subtitles Pick the language spoken in the video. SubtitleBee's AI transcribes the audio and syncs each subtitle line to the speech automatically, in more than 120 languages. 3. Edit …"
+        },
+        {
+          "id": "s2",
+          "text": "Add Subtitles to Video Online Free, 95% Accurate AI"
+        },
+        {
+          "id": "s3",
+          "text": "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+        },
+        {
+          "id": "s4",
+          "text": "… Generator Company About us SubtitleBee blog Become an affiliate Pricing Contact FAQs Contact us Contact sales ©2026 SubtitleBee Terms and conditions | Privacy policy | Cookie preferences This website uses cookies... We use cookies to make your experience …"
+        }
+      ],
+      "content_sha256": "f54ce672ef6935026faa0f0b4f82c206cc2069bb297fa9714da8fface911cef0"
+    },
+    {
+      "id": "src-002",
+      "url": "https://subtitlebee.com/pricing",
+      "title": "Pricing Plans | SubtitleBee",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-27T08:43:03Z",
+      "last_checked_at": "2026-12-27T08:43:03Z",
+      "http_status": 200,
+      "final_url": "https://subtitlebee.com/pricing",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Generator Company About us SubtitleBee blog Become an affiliate Pricing Contact FAQs Contact us Contact sales ©2026 SubtitleBee Terms and conditions | Privacy policy | Cookie preferences This website uses cookies... We use cookies to make your experience …"
+        },
+        {
+          "id": "s2",
+          "text": "… Subtitling Choose the plan that matches your content volume and workflow. Monthly Yearly ENJOY 12% OFF on all annual plans Free Plan Try out SubtitleBee for free to add accurate subtitles $0 Start for Free Auto subtitle 10 minutes video Audio transcription …"
+        },
+        {
+          "id": "s3",
+          "text": "… or longer duration? Get a custom plan! Let’s Talk! Compare Plans Monthly Yearly Free Starter Popular Premium Business Free Trial Starter 12% OFF Premium 12% OFF 🤩 Most Popular Business 12% OFF - 12% OFF $19 /mo $16.6 /month billed yearly at $199 12% …"
+        },
+        {
+          "id": "s4",
+          "text": "… Video compressor Starter Ideal for individuals to caption content and export watermark-free videos $19 /mo billed monthly $16.6 /mo billed yearly at $199 Get Started Get Started Everything in free PLAN, PLUS Translate to 120+ languages Auto subtitle or …"
+        }
+      ],
+      "content_sha256": "71ab3d1eaaf452cac20b32dbe0b4987a913c6adffabd29a692514921dc6d5f04"
+    },
+    {
+      "id": "src-003",
+      "url": "https://subtitlebee.com/about-us",
+      "title": "About Us | SubtitleBee - Adding subtitles to your videos",
+      "type": "official_website",
+      "retrieved_at": "2026-12-27T08:43:03Z",
+      "last_checked_at": "2026-12-27T08:43:03Z",
+      "http_status": 200,
+      "final_url": "https://subtitlebee.com/about-us",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Generator Company About us SubtitleBee blog Become an affiliate Pricing Contact FAQs Contact us Contact sales ©2026 SubtitleBee Terms and conditions | Privacy policy | Cookie preferences This website uses cookies... We use cookies to make your experience …"
+        }
+      ],
+      "content_sha256": "3ea6dea7a856a7f7d838051c4a775b62f5006b18b2866a2e5e75447285277b9b"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "SubtitleBee",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "medium",
+      "notes": "the name is in the text, not in the page title"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "pricing.free_plan",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.paid_from",
+      "value": "$16.6 /mo",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s4"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.trial",
+      "value": "free trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "pricing.type",
+      "value": "freemium",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "high",
+      "notes": "a free plan and paid prices on the same page"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "publisher",
+      "value": "SubtitleBee Terms and conditions",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s1",
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "purpose",
+      "value": "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "url",
+      "value": "https://subtitlebee.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:03Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-27T08:48:03Z",
+    "profile": "creators",
+    "model_version": "gemini-3.5-flash",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "adadbe59359f59f46edd83885651bf12d26a4616d9ee22d670eadd77fb4ca602",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "According to the site, SubtitleBee is an online tool that automatically adds subtitles to uploaded videos in over 120 languages, allowing users to edit, style, burn in, or download SRT files.",
+          "claims": [
+            "claim-001",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Individuals who need to caption video content.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Automatically transcribing audio and adding synced subtitles to uploaded videos in over 120 languages.",
+            "claims": [
+              "claim-001",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Editing, styling, burning in subtitles, or downloading SRT files.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "AI transcription that automatically syncs subtitle lines to speech in more than 120 languages.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Options to edit, style, burn in subtitles, or export SRT files without installing software.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "SubtitleBee offers a free plan, a free trial, and paid options. According to its pricing page, paid plans start at $16.6 per month when billed yearly at $199.",
+          "claims": [
+            "claim-001",
+            "claim-002",
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Can be used online without installing software.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Supports automatic subtitling in more than 120 languages.",
+            "claims": [
+              "claim-001",
+              "claim-007"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "The free plan includes 10 minutes of video auto-subtitling.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "According to the pricing page, exporting watermark-free videos requires a paid plan.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "When you want to generate, edit, style, burn in, or export subtitles online without installing software.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "When you need to export watermark-free videos without upgrading to a paid plan.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Согласно сайту, SubtitleBee — это онлайн-инструмент, который автоматически добавляет субтитры к загруженным видео более чем на 120 языках, позволяя пользователям редактировать, стилизовать, вшивать или скачивать файлы SRT.",
+          "claims": [
+            "claim-001",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Частные лица, которым необходимо добавлять субтитры к видеоконтенту.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Автоматическая транскрипция аудио и добавление синхронизированных субтитров к загруженным видео более чем на 120 языках.",
+            "claims": [
+              "claim-001",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Редактирование, стилизация, вшивание субтитров или скачивание файлов SRT.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "ИИ-транскрипция, которая автоматически синхронизирует строки субтитров с речью более чем на 120 языках.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Возможности редактировать, стилизовать, вшивать субтитры или экспортировать файлы SRT без установки программного обеспечения.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "SubtitleBee предлагает бесплатный тариф, бесплатный пробный период и платные варианты. Согласно странице с тарифами, платные тарифы начинаются от $16.6 в месяц при годовой оплате в размере $199.",
+          "claims": [
+            "claim-001",
+            "claim-002",
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Можно использовать онлайн без установки программного обеспечения.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Поддерживает автоматическое создание субтитров более чем на 120 языках.",
+            "claims": [
+              "claim-001",
+              "claim-007"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Бесплатный тариф включает 10 минут автоматического создания субтитров для видео.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Согласно странице с тарифами, для экспорта видео без водяных знаков требуется платный тариф.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Когда вы хотите создавать, редактировать, стилизовать, вшивать или экспортировать субтитры онлайн без установки программного обеспечения.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Когда вам нужно экспортировать видео без водяных знаков без перехода на платный тариф.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Згідно з сайтом, SubtitleBee — це онлайн-інструмент, який автоматично додає субтитри до завантажених відео понад 120 мовами, дозволяючи користувачам редагувати, стилізувати, вшивати або завантажувати файли SRT.",
+          "claims": [
+            "claim-001",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Приватні особи, яким потрібно додавати субтитри до відеоконтенту.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Автоматична транскрипція аудіо та додавання синхронізованих субтитрів до завантажених відео понад 120 мовами.",
+            "claims": [
+              "claim-001",
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Редагування, стилізація, вшивання субтитрів або завантаження файлів SRT.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "ШІ-транскрипція, яка автоматично синхронізує рядки субтитрів із мовленням понад 120 мовами.",
+            "claims": [
+              "claim-001"
+            ]
+          },
+          {
+            "text": "Можливості редагувати, стилізувати, вшивати субтитри або експортувати файли SRT без встановлення програмного забезпечення.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "SubtitleBee пропонує безкоштовний тариф, безкоштовний пробний період та платні варіанти. Згідно зі сторінкою з тарифами, платні тарифи починаються від $16.6 на місяць за умови річної оплати $199.",
+          "claims": [
+            "claim-001",
+            "claim-002",
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Можна використовувати онлайн без встановлення програмного забезпечення.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Підтримує автоматичне створення субтитрів понад 120 мовами.",
+            "claims": [
+              "claim-001",
+              "claim-007"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Безкоштовний тариф включає 10 хвилин автоматичного створення субтитрів для відео.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з тарифами, для експорту відео без водяних знаків потрібен платний тариф.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Коли ви хочете створювати, редагувати, стилізувати, вшивати або експортувати субтитри онлайн без встановлення програмного забезпечення.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Коли вам потрібно експортувати відео без водяних знаків без переходу на платний тариф.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [
+      "autocap",
+      "happy-scribe",
+      "kapwing"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: platforms, features, audience",
+      "partially verified (hedged in the text): name, pricing.paid_from, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005",
+      "claim-007"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-27T08:50:09Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.5-flash-lite",
+      "writer_model_version": "gemini-3.5-flash",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "adadbe59359f59f46edd83885651bf12d26a4616d9ee22d670eadd77fb4ca602",
+      "summary": {
+        "verified": 8,
+        "partially_verified": 4,
+        "unverified": 0,
+        "contradicted": 1,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 13
+      },
+      "critical_errors": [
+        {
+          "id": "when_alternative.1",
+          "kind": "contradicted",
+          "text": "when_alternative.1: The statement claims you can export watermark-free videos without upgrading, but the quote says it requires a paid plan."
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "when_alternative.1: contradicts the source - a person checks the quote, then the text is fixed and checked again"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "According to the site, SubtitleBee is an online tool that automatically adds subtitles to uploaded videos in over 120 languages, allowing users to edit, style, burn in, or download SRT files.",
+          "type": "availability_claim",
+          "types": [
+            "availability_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-007"
+          ],
+          "values": [
+            "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install.",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly confirms all the summary details about the product features.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "Individuals who need to caption video content.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$16.6 /mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com/pricing"
+          ],
+          "evidence_quote": "Starter Ideal for individuals to caption content",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quote mentions individuals captioning content in the context of the Starter plan, making it partially supported.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Automatically transcribing audio and adding synced subtitles to uploaded videos in over 120 languages.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-007"
+          ],
+          "values": [
+            "SubtitleBee"
+          ],
+          "source_refs": [
+            "src-001#s1"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "SubtitleBee's AI transcribes the audio and syncs each subtitle line to the speech automatically, in more than 120 languages.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly supports automatic audio transcription and syncing in over 120 languages.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.2",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Editing, styling, burning in subtitles, or downloading SRT files.",
+          "type": "availability_claim",
+          "types": [
+            "availability_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "Edit, style, burn in or download SRT.",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly lists editing, styling, burning in, and downloading SRT files.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "AI transcription that automatically syncs subtitle lines to speech in more than 120 languages.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            "SubtitleBee"
+          ],
+          "source_refs": [
+            "src-001#s1"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "SubtitleBee's AI transcribes the audio and syncs each subtitle line to the speech automatically, in more than 120 languages.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly confirms AI transcription and automatic syncing in over 120 languages.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "Options to edit, style, burn in subtitles, or export SRT files without installing software.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "Edit, style, burn in or download SRT. Free to try, no software to install.",
+          "checker_verdict": "supported",
+          "explanation": "The quote matches all mentioned actions and notes no software to install.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "SubtitleBee offers a free plan, a free trial, and paid options. According to its pricing page, paid plans start at $16.6 per month when billed yearly at $199.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-002",
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ],
+          "values": [
+            true,
+            "freemium",
+            "free trial",
+            "$16.6 /mo"
+          ],
+          "source_refs": [
+            "src-002#s2",
+            "src-002#s3",
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com/pricing"
+          ],
+          "evidence_quote": "$16.6 /mo billed yearly at $199",
+          "checker_verdict": "supported",
+          "explanation": "The pricing quotes confirm the free plan, free trial, and yearly pricing details.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Can be used online without installing software.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "no software to install",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly confirms that there is no software to install.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.2",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Supports automatic subtitling in more than 120 languages.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-007"
+          ],
+          "values": [
+            "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "adds subtitles automatically in 120+ languages",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly supports automatic subtitling in 120+ languages.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.1",
+          "section": "limitations",
+          "lang": "en",
+          "text": "The free plan includes 10 minutes of video auto-subtitling.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            true,
+            "freemium"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com/pricing"
+          ],
+          "evidence_quote": "Auto subtitle 10 minutes video",
+          "checker_verdict": "supported",
+          "explanation": "The quote states that the free plan includes 10 minutes of video auto-subtitling.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.2",
+          "section": "limitations",
+          "lang": "en",
+          "text": "According to the pricing page, exporting watermark-free videos requires a paid plan.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$16.6 /mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com/pricing"
+          ],
+          "evidence_quote": "export watermark-free videos $19 /mo",
+          "checker_verdict": "supported",
+          "explanation": "The quote indicates that exporting watermark-free videos is part of the paid Starter plan.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.1",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "When you want to generate, edit, style, burn in, or export subtitles online without installing software.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "Edit, style, burn in or download SRT. Free to try, no software to install.",
+          "checker_verdict": "supported",
+          "explanation": "The statement rephrases the verified online features and installation requirements.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_alternative.1",
+          "section": "when_alternative",
+          "lang": "en",
+          "text": "When you need to export watermark-free videos without upgrading to a paid plan.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "CONTRADICTED",
+          "kind": "contradicted",
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$16.6 /mo"
+          ],
+          "source_refs": [
+            "src-002#s4"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com/pricing"
+          ],
+          "evidence_quote": "export watermark-free videos $19 /mo",
+          "checker_verdict": "contradicted",
+          "explanation": "The statement claims you can export watermark-free videos without upgrading, but the quote says it requires a paid plan.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "freemium",
+          "evidence_values": [
+            "freemium"
+          ],
+          "claim_ids": [
+            "claim-005"
+          ],
+          "status": "VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "SubtitleBee automatically generates accurate subtitles in over 120 languages and styles them for vertical video feeds.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007",
+            "claim-008"
+          ],
+          "writer_claims": [],
+          "values": [
+            "https://subtitlebee.com",
+            "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install."
+          ],
+          "source_refs": [
+            "src-001#s2",
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://subtitlebee.com"
+          ],
+          "evidence_quote": "adds subtitles automatically in 120+ languages",
+          "checker_verdict": "partially_supported",
+          "explanation": "While generating subtitles in 120+ languages is supported, the specific styling for vertical video feeds is not found in the quotes.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "Built for TikTok, Instagram Reels, and YouTube creators who want higher retention from silent scrollers.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "No quotes mention TikTok, Instagram Reels, YouTube creators, or viewer retention.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 1,
+        "unverified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-27T08:50:18Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "adadbe59359f59f46edd83885651bf12d26a4616d9ee22d670eadd77fb4ca602",
+      "fact_check_version": 1,
+      "review_key": "1:adadbe59359f59f4:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.2,
+          "explanation": "closest card: Buffer, 7% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 14 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 10.0,
+          "explanation": "183 words, 9 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 10.0,
+          "explanation": "answers 6 of 6 questions of a visitor",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 8 of 13 statements verified, 4 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: when_alternative.1: The statement claims you can export watermark-free videos wi"
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.9,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: when_alternative.1: The statement claims you can export watermark-free videos wi"
+        }
+      ],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more",
+        "fix the Fact Checker's critical errors first"
+      ],
+      "similar_cards": [
+        {
+          "id": "buffer",
+          "name": "Buffer",
+          "similarity": 0.077,
+          "compared_with": "published description"
+        },
+        {
+          "id": "ko-fi",
+          "name": "Ko-fi",
+          "similarity": 0.077,
+          "compared_with": "published description"
+        },
+        {
+          "id": "zeemo",
+          "name": "Zeemo",
+          "similarity": 0.067,
+          "compared_with": "published description"
+        },
+        {
+          "id": "pixelied",
+          "name": "Pixelied",
+          "similarity": 0.065,
+          "compared_with": "published description"
+        },
+        {
+          "id": "suno",
+          "name": "Suno",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/subtitlebee/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/subtitlebee/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/subtitlebee/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-27T08:43:03Z",
+      "pages": [
+        {
+          "url": "https://subtitlebee.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://subtitlebee.com/pricing",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://subtitlebee.com/about-us",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ]
+    },
+    "controller": {
+      "item_id": "subtitlebee",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-27T08:50:18Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REVISE",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:adadbe59359f:36a43d88eaf4:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 87,
+        "parts": {
+          "facts": 77,
+          "value": 80,
+          "editing": 100,
+          "originality": 92,
+          "technical": 100,
+          "structure": 100
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "fact_errors",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "when_alternative.1: The statement claims you can export watermark-free videos without upgrading, but the quote says it requires a paid plan.",
+          "action": "a new text version without the unsupported / wrong statements"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "a new text version without the unsupported / wrong statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-27T08:43:03Z",
+          "sources": 3,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.5-flash",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.5-flash-lite",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/subtitlebee.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {
+        "requested": true,
+        "attempt": 1,
+        "for_version": 1,
+        "fact_base_sha256": "adadbe59359f59f46edd83885651bf12d26a4616d9ee22d670eadd77fb4ca602",
+        "requested_at": "2026-12-27T08:50:18Z",
+        "problems": [
+          "fact_errors: when_alternative.1: The statement claims you can export watermark-free videos without upgrading, but the quote says it requires a paid plan.",
+          "fix the Fact Checker's critical errors first"
+        ]
+      },
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "created",
+      "target": "subtitlebee"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://subtitlebee.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://subtitlebee.com/pricing",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://subtitlebee.com/about-us",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "SubtitleBee",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "pricing.free_plan",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$16.6 /mo",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.trial",
+        "value": "free trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "pricing.type",
+        "value": "freemium",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "publisher",
+        "value": "SubtitleBee Terms and conditions",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "purpose",
+        "value": "Upload a video and SubtitleBee adds subtitles automatically in 120+ languages. Edit, style, burn in or download SRT. Free to try, no software to install.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "url",
+        "value": "https://subtitlebee.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:03Z",
+      "event": "status_changed",
+      "target": "subtitlebee",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:48:03Z",
+      "event": "enrichment_saved",
+      "target": "subtitlebee",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.5-flash",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-27T08:48:03Z",
+      "event": "status_changed",
+      "target": "subtitlebee",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-27T08:50:09Z",
+      "event": "fact_check_saved",
+      "target": "subtitlebee",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-27T08:50:18Z",
+      "event": "seo_review_saved",
+      "target": "subtitlebee",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-27T08:50:18Z",
+      "event": "quality_decision",
+      "target": "subtitlebee",
+      "new": {
+        "decision": "REVISE",
+        "score": 87
+      },
+      "reason": "Quality Controller (quality-1): fact_errors"
+    }
+  ]
+}
