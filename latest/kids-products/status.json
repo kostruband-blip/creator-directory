@@ -1,14 +1,14 @@
 {
-  "request_id": "2026-12-27-kids-6-check-05",
-  "updated_at": "2026-12-27T12:26:56Z",
+  "request_id": "2026-12-27-kids-6-check-06",
+  "updated_at": "2026-12-27T15:34:59Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "CaamzkWwqPgTXdmMkhomL3hqWVGL",
-  "deployment_url": "https://megacatalog-kids-products-bh2jmaatq-kostruband-blip.vercel.app",
+  "deployment_id": "ExPPiCsPZXWNz9LWT1YerDct9bZR",
+  "deployment_url": "https://megacatalog-kids-products-izwvo1t7c-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
-  "approved_count": 23,
+  "approved_count": 25,
   "approved_slugs": [
     "audible-kids",
     "bark",
@@ -22,6 +22,7 @@
     "homer",
     "hooked-on-phonics",
     "kahoot",
+    "khan-academy-kids",
     "kiwico",
     "lingokids",
     "mobicip",
@@ -32,21 +33,12 @@
     "raddish-kids",
     "reading-eggs",
     "toca-boca",
+    "tynker",
     "vozrast"
   ],
   "last_rejected": [
     {
-      "slug": "khan-academy-kids",
-      "stage": "quality_gate",
-      "error": null,
-      "reasons": [
-        "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)",
-        "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)",
-        "insufficient_faq_for_indexability"
-      ]
-    },
-    {
-      "slug": "starfall",
+      "slug": "brainpop",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
@@ -56,9 +48,29 @@
       ]
     },
     {
-      "slug": "zearn",
+      "slug": "prodigy-english",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: limit",
+        "Required section lacks current supported coverage: limit",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
+      "slug": "splashlearn",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: pricing",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
+      "slug": "starfall",
       "stage": "collect",
-      "error": "No source pages could be collected",
+      "error": "'list' object has no attribute 'get'",
       "reasons": []
     }
   ],

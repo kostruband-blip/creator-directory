@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="authoring-tool" content="Adobe_Animate_CC">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Expires" content="0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>File Not Found</title>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style type="text/css">
+body {
+	margin:0;
+	background: #FC3;
+	font-family: "Trebuchet MS", Verdana, sans-serif; color:#FFF;
+}
+a {color:#39F; text-decoration:none;}
+img {border:0}
+img.logo {float:right;}
+img.arrow{float:left;}
+#animation_container{float:left; margin-right:3%;border:0;}
+h1 { font-size: 36px; padding-top:2%;}
+p {font-size:21px}
+.message {width:600px; margin:15% auto}
+@media only screen and (max-width: 600px){
+	.message{text-align:center !important; width:90%;}
+	img{float:none !important}
+	#animation_container{height:250px !important; width: auto !important; margin:1%;float:none !important;}
+	h1{padding-top: 0; margin-top:1%;}
+}
+</style>
+<script src="/h/_js/createjs/createjs-2015.11.26.min.js"></script>
+<script src="/h/_js/starfall/404/zac_juggles_canvas.js?1534464083164"></script>
+<script>
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+function init() {
+	canvas = document.getElementById("canvas");
+	anim_container = document.getElementById("animation_container");
+	dom_overlay_container = document.getElementById("dom_overlay_container");
+	var comp=AdobeAn.getComposition("5493408E0EDE4AABA7B14849295B54E0");
+	var lib=comp.getLibrary();
+	handleComplete({},comp);
+}
+function handleComplete(evt,comp) {
+	//This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+	var lib=comp.getLibrary();
+	var ss=comp.getSpriteSheet();
+	exportRoot = new lib.zac_juggles_canvas();
+	stage = new lib.Stage(canvas);	
+	//Registers the "tick" event listener.
+	fnStartAnimation = function() {
+		stage.addChild(exportRoot);
+		createjs.Ticker.setFPS(lib.properties.fps);
+		createjs.Ticker.addEventListener("tick", stage);
+	}	    
+	//Code to support hidpi screens and responsive scaling.
+	function makeResponsive(isResp, respDim, isScale, scaleType) {		
+		var lastW, lastH, lastS=1;		
+		window.addEventListener('resize', resizeCanvas);		
+		resizeCanvas();		
+		function resizeCanvas() {			
+			var w = lib.properties.width, h = lib.properties.height;			
+			var iw = window.innerWidth, ih=window.innerHeight;			
+			var pRatio = window.devicePixelRatio || 1, xRatio=iw/w, yRatio=ih/h, sRatio=1;			
+			if(isResp) {                
+				if((respDim=='width'&&lastW==iw) || (respDim=='height'&&lastH==ih)) {                    
+					sRatio = lastS;                
+				}				
+				else if(!isScale) {					
+					if(iw<w || ih<h)						
+						sRatio = Math.min(xRatio, yRatio);				
+				}				
+				else if(scaleType==1) {					
+					sRatio = Math.min(xRatio, yRatio);				
+				}				
+				else if(scaleType==2) {					
+					sRatio = Math.max(xRatio, yRatio);				
+				}			
+			}			
+			canvas.width = w*pRatio*sRatio;			
+			canvas.height = h*pRatio*sRatio;
+			canvas.style.width = dom_overlay_container.style.width = anim_container.style.width =  w*sRatio+'px';				
+			canvas.style.height = anim_container.style.height = dom_overlay_container.style.height = h*sRatio+'px';
+			stage.scaleX = pRatio*sRatio;			
+			stage.scaleY = pRatio*sRatio;			
+			lastW = iw; lastH = ih; lastS = sRatio;            
+			stage.tickOnUpdate = false;            
+			stage.update();            
+			stage.tickOnUpdate = true;		
+		}
+	}
+	makeResponsive(false,'both',false,1);	
+	AdobeAn.compositionLoaded(lib.properties.id);
+	fnStartAnimation();
+	setTimeout(stopAnime, 120000);
+	function stopAnime () {
+		exportRoot.gotoAndStop(0);
+		createjs.Ticker.removeEventListener("tick", stage);
+	}
+}
+</script>
+<!-- write your code here -->
+</head>
+<body onload="init();" style="margin:0px;">
+<div class="message">
+	<div id="animation_container">
+		<canvas id="canvas"></canvas><div id="dom_overlay_container"></div></div>
+	<h1>Oops!</h1>
+	<p>We dropped the ball! <a href="/">Head back to Starfall</a>.</p>
+	<p><a href="/"><img src="/h/_images/green_button3.png" height="100" class="arrow"><img src="/gi/starfall-2017.png" width="163" height="44" class="logo"></a></p>
+<div>
+</body>
+	
+</body>
+</html>

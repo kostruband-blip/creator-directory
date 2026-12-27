@@ -178,7 +178,48 @@ class FetchPageContractTests(unittest.TestCase):
                                   return_value=LONG_TEXT):
             pg = ap.fetch_page(self.url)
         self.assertEqual(pg["target_http_status"], 503)
-        self.assertEqual(pg["proxy_http_status"], 200)
+
+    def test_fallback_extracts_real_final_url_from_proxy_body(self):
+        # Дефект 1.3 (кейс KiwiCo): fallback не записывает final_url
+        # вслепую — реальный конечный адрес извлекается из ответа
+        # прокси (Final URL: / URL Source: в теле r.jina.ai).
+        proxy_body = (
+            "URL Source: https://kiwico.example/pricing\n"
+            "Markdown Content:\n" + LONG_TEXT
+        )
+        with mock.patch.object(ap, "_fetch_page_direct",
+                               side_effect=_http_error(404)), \
+                mock.patch.object(ap, "_jina_fallback_raw",
+                                  return_value=proxy_body):
+            pg = ap.fetch_page(self.url)
+        self.assertEqual(pg["final_url"], "https://kiwico.example/pricing")
+        # Не записан вслепую requested url.
+        self.assertNotEqual(pg["final_url"], self.url)
+
+    def test_fallback_final_url_falls_back_to_requested_url(self):
+        # Без маркеров прокси final_url = requested url (старый контракт).
+        with mock.patch.object(ap, "_fetch_page_direct",
+                               side_effect=_http_error(404)), \
+                mock.patch.object(ap, "_jina_fallback_raw",
+                                  return_value=LONG_TEXT):
+            pg = ap.fetch_page(self.url)
+        self.assertEqual(pg["final_url"], self.url)
+
+    def test_extract_proxy_final_url_variants(self):
+        # Разные вариации маркеров прокси.
+        cases = [
+            ("URL Source: https://x.example/page\n" + LONG_TEXT,
+             "https://x.example/page"),
+            ("Final URL: https://x.example/page\n" + LONG_TEXT,
+             "https://x.example/page"),
+            ("no marker here " + LONG_TEXT, None),
+        ]
+        for body, expected in cases:
+            got = ap._extract_proxy_final_url(body, "https://req.example/")
+            if expected is None:
+                self.assertEqual(got, "https://req.example/")
+            else:
+                self.assertEqual(got, expected)
 
 
 class ProcessOnePageUsabilityTests(unittest.TestCase):
@@ -320,18 +361,34 @@ class ProcessOnePageUsabilityTests(unittest.TestCase):
     def test_e_fallback_200_with_target_404_status_preserved(self):
         # Тест E: fallback вернул 200, цель — 404. Статусы сохраняются
         # раздельно; решение о пригодности — по classify_page().
+        # Дефект 1 (audit 2026-12-27-kids-6-check-05): target 404 —
+        # безусловный отказ, даже если fallback-прокси вернул HTTP 200
+        # и длинный содержательный текст (Reading Eggs кейс).
         page = _fallback_page(LONG_TEXT, url="https://e.example/")
         page["target_http_status"] = 404
         report, sources = self._run_process_one(
             {"https://e.example/": page})
         fr = report["fetch_results"][0]
-        self.assertEqual(fr["http_status"], 200)
         self.assertEqual(fr["target_http_status"], 404)
         self.assertEqual(fr["proxy_http_status"], 200)
-        # Содержательный текст fallback-прокси → пригоден, но статусы
-        # целевого URL не заменены на 200 прокси.
-        self.assertTrue(fr["excerpt_captured"])
-        self.assertEqual(len(sources), 1)
+        # Безусловный отказ: не пригодно, не попадает в raw_sources.
+        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(fr["reason"], "target_http_404_explicit")
+        # Запись отказа не содержит captured-контент и не тянется в sources.
+        self.assertNotIn("excerpt_captured", fr)
+        self.assertEqual(sources, [])
+
+    def test_g_target_404_unconditional_refusal_even_with_substantive_text(self):
+        # Дефект 1: 404 безусловный отказ — даже при proxy 200 и
+        # содержательном тексте (кейс Reading Eggs).
+        page = _fallback_page(LONG_TEXT, url="https://e3.example/")
+        page["target_http_status"] = 404
+        report, sources = self._run_process_one(
+            {"https://e3.example/": page})
+        fr = report["fetch_results"][0]
+        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(fr.get("reason", ""), "target_http_404_explicit")
+        self.assertEqual(sources, [])
 
     def test_f_target_error_without_substantive_text_excluded(self):
         # Тест E (дополнение): цель 404, fallback-текст не содержательный
@@ -406,11 +463,14 @@ class ProcessOneFallbackTests(unittest.TestCase):
 
     def test_process_one_fallback_with_target_error(self):
         # Fallback-результат с ошибкой целевого сайта (404).
+        # Дефект 1: target 404 — безусловный отказ (Reading Eggs),
+        # даже при proxy_http_status=200 и содержательном тексте.
         page = _fallback_page(LONG_TEXT)
         page["target_http_status"] = 404
         report = self._run_process_one(page)
         fr = report["fetch_results"][0]
-        self.assertEqual(fr["http_status"], 200)
+        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(fr["reason"], "target_http_404_explicit")
         self.assertEqual(fr["target_http_status"], 404)
         self.assertEqual(fr["proxy_http_status"], 200)
 
@@ -461,6 +521,134 @@ class ProcessOneFallbackTests(unittest.TestCase):
         fr = report["fetch_results"][0]
         self.assertIn("error", fr)
         self.assertIn("boom", fr["error"])
+
+
+class StaticAssetAndDedupTests(unittest.TestCase):
+    """Дефект 1 (audit 2026-12-27-kids-6-check-05): фильтр статических
+    ассетов до загрузки и дедупликация по каноническому final_url.
+
+    - Mystery Science: JS-контроллеры (orders_controller-*.js) не
+      могут стать источниками;
+    - Khan Academy Kids: несколько записей с одним canonical final_url
+      → один источник, не несколько.
+    """
+
+    def _run_process_one(self, pages_by_url):
+        """Запуск process_one с замоканной очередью и fetch_page.
+
+        pages_by_url: {url: page}. Возвращает (report, raw_sources).
+        """
+        ap._STAGE1_DROPPED.clear() if hasattr(ap, "_STAGE1_DROPPED") else None
+        urls = list(pages_by_url.keys())
+
+        class FakeQueue:
+            def claim_next(self):
+                return {
+                    "candidate_id": "cand-ap-static",
+                    "name": "Test Product",
+                    "url": urls[0],
+                    "discovered_data": {"source_record": {
+                        "id": "test-static",
+                        "item_kind": "ai_service",
+                        "tg": urls[1] if len(urls) > 1 else None,
+                    }},
+                }
+
+            def set_status(self, cid, status, error=None):
+                self.status = status
+
+        fake_dossier = {
+            "candidateClaims": [],
+            "evidence": [],
+            "evidenceCoverage": {"missingSections": []},
+            "publishable": False,
+        }
+        captured = {}
+
+        def capture_dossier(*a, **k):
+            captured["raw_sources"] = k.get("raw_sources", [])
+            return fake_dossier
+
+        with tempfile.TemporaryDirectory() as td:
+            with mock.patch.object(ap, "CandidateQueue", lambda: FakeQueue()), \
+                    mock.patch.object(ap, "fetch_page",
+                                      side_effect=lambda u, *a, **k: pages_by_url[u]), \
+                    mock.patch.object(ap, "build_dossier",
+                                      side_effect=capture_dossier), \
+                    mock.patch.object(ap, "export_store_bundle",
+                                      return_value={}), \
+                    mock.patch.object(ap, "write_dossier", lambda *a, **k: None), \
+                    mock.patch.object(ap, "app_data_root", lambda: Path(td)):
+                ap.process_one()
+            report = json.loads(
+                (Path(td) / "test-static" / "collection-report.json")
+                .read_text(encoding="utf-8"))
+        return report, captured.get("raw_sources", [])
+
+    def test_static_asset_js_controller_filtered_before_fetch(self):
+        # Mystery Science: JS-контроллер не должен даже загружаться.
+        js_url = ("https://mystery-science.example/"
+                  "static/js/orders_controller-abc123.js")
+        html_url = "https://mystery-science.example/pricing"
+        pages = {
+            js_url: _fallback_page(LONG_TEXT, url=js_url),
+            html_url: _fallback_page(LONG_TEXT, url=html_url),
+        }
+        report, sources = self._run_process_one(pages)
+        frs = {fr["requested_url"]: fr for fr in report["fetch_results"]}
+        # JS-файл не загружался, записан как static_asset.
+        self.assertEqual(frs[js_url]["content_status"], "static_asset")
+        self.assertEqual(
+            frs[js_url].get("reason"),
+            "static_asset_filtered_before_fetch")
+        # HTML-страница проходит.
+        self.assertTrue(frs[html_url]["excerpt_captured"])
+        # raw_sources содержит только HTML-страницу, не JS.
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["url"], html_url)
+
+    def test_dedup_by_canonical_final_url_one_source(self):
+        # Khan Academy Kids: два requested_url → один canonical final_url
+        # → один источник (не два).
+        url_a = "https://www.khanacademy.org/kids"
+        url_b = "https://www.khanacademy.org/kids?utm_source=nav"
+        page_a = _fallback_page(LONG_TEXT, url=url_a)
+        page_a["final_url"] = url_a
+        page_b = _fallback_page(LONG_TEXT, url=url_b)
+        page_b["final_url"] = url_a
+        pages = {url_a: page_a, url_b: page_b}
+        report, sources = self._run_process_one(pages)
+        frs = {fr["requested_url"]: fr for fr in report["fetch_results"]}
+        # Первый URL проходит, второй — duplicate.
+        self.assertTrue(frs[url_a]["excerpt_captured"])
+        self.assertEqual(frs[url_b]["status"], "duplicate_url")
+        self.assertEqual(
+            frs[url_b].get("reason"),
+            "duplicate_canonical_final_url")
+        # raw_sources содержит ровно один источник.
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["url"], url_a)
+
+    def test_dedup_content_hash_ignores_proxy_metadata_headers(self):
+        # Два разных requested_url, один canonical final_url, текст
+        # отличается только строками URL Source / Final URL прокси →
+        # один источник (хэш без заголовков метаданных прокси).
+        url_a = "https://kids.example/a"
+        url_b = "https://kids.example/b"
+        text = "Содержательный текст страницы. " * 40
+        page_a = _fallback_page(text, url=url_a)
+        page_a["final_url"] = "https://kids.example/page"
+        page_b = _fallback_page(
+            "URL Source: https://kids.example/page\n"
+            "Markdown Content:\n" + text,
+            url=url_b)
+        page_b["final_url"] = "https://kids.example/page"
+        pages = {url_a: page_a, url_b: page_b}
+        report, sources = self._run_process_one(pages)
+        frs = {fr["requested_url"]: fr for fr in report["fetch_results"]}
+        self.assertTrue(frs[url_a]["excerpt_captured"])
+        self.assertEqual(frs[url_b]["status"], "duplicate_url")
+        self.assertEqual(len(sources), 1)
 
 
 if __name__ == "__main__":

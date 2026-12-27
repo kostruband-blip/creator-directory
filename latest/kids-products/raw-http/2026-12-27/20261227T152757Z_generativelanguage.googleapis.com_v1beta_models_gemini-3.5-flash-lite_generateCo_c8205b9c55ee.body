@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родители и учителя ищут бесплатную и безопасную развивающую программу без навязчивой рекламы и платных подписок, которая помогала бы детям от 2 до 8 лет осваивать базовые навыки чтения, счета и развивать эмоциональную сферу.\",\n      \"target_user\": \"Родитель или преподаватель детей дошкольного и младшего школьного возраста (от 2 до 8 лет)\",\n      \"workflow\": [\n        \"Откройте приложение Khan Academy Kids на устройстве, чтобы начать занятия.\",\n        \"Изучайте сотни доступных книг, видео и интерактивных обучающих игр в своем темпе или по индивидуальной программе.\",\n        \"Выполняйте задания с помощью персонажей, таких как медведь Коди, которые помогают осваивать раннюю грамотность, чтение, письмо, математику и социально-эмоциональные навыки.\"\n      ],\n      \"expected_output\": \"Ребенок получает увлекательные и полезные занятия по академическим и социальным навыкам совершенно бесплатно, без рекламы и платных подписок.\",\n      \"required_features\": [\n        \"Interactive learning games\",\n        \"Personalized path\",\n        \"Classroom-ready features\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.khanacademy.org/kids\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"100% free! Watch how our fun learning games and story-based lessons help kids grow foundational reading and math skills!\",\n          \"supports\": \"Подтверждает бесплатность и наличие игровых уроков для чтения и математики.\"\n        },\n        {\n          \"source_url\": \"https://www.khanacademy.org/kids\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"100% free - forever No ads, no subscriptions - just high-quality learning for every child, at home or in the classroom.\",\n          \"supports\": \"Подтверждает отсутствие рекламы и подписок.\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Учителям в классе нужны удобные инструменты для организации учебного процесса, выдачи заданий и мониторинга успеваемости учеников, соответствующие образовательным стандартам.\",\n      \"target_user\": \"Преподаватель начальной школы или детского сада\",\n      \"workflow\": [\n        \"Настройте бесплатный аккаунт учителя для работы в классе.\",\n        \"Назначайте уроки ученикам и подбирайте активности в соответствии со стандартами.\",\n        \"Просматривайте отчеты по классу и отслеживайте прогресс учащихся с помощью аналитических инструментов.\"\n      ],\n      \"expected_output\": \"Учитель получает готовые классные инструменты для назначения уроков и проверки успеваемости учеников.\",\n      \"required_features\": [\n        \"Classroom-ready features\",\n        \"Assign lessons\",\n        \"Track student progress\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.khanacademy.org/kids\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Classroom-ready features Assign lessons, track student progress, and teach with confidence with actionable insights.\",\n          \"supports\": \"Описывает инструменты для учителей: назначение уроков и отслеживание прогресса.\"\n        },\n        {\n          \"source_url\": \"https://www.khanacademy.org/kids\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Any teacher can set up a free account, assign lessons, view activities by standard, and see class reports.\",\n          \"supports\": \"Подтверждает возможность создания бесплатного аккаунта для учителя, просмотра стандартов и отчетов.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Khan Academy Districts\",\n      \"note\": \"Инструменты поддержки обучения в школах и округах, помогающие учащимся эффективнее достигать рекомендуемых уровней практики.\",\n      \"exact_quote\": \"Support learning across schools with Khan Academy Districts.\",\n      \"source_url\": \"https://www.khanacademy.org/about\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3uBBqvIb2SJc0JVMCHEiH5j3xgES4fzzVZGFyO81YMRBF4Lh1osB22Laer77d+C8NAo5P1helFI1JLLBCbQvis8U2VyMwa/a6J2XDj2Qal4621C+ipO+L5g92wEPlUKdcy130npXQRu+MHs+L4zBg5FNSY6hhlqXqwcHJEHyjc2KJrt6d/5NLMYzNs+UIIvR9zeLAqZZ/eC74+YcWI="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 14917,
+    "candidatesTokenCount": 1024,
+    "totalTokenCount": 15941,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14917
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "dy4xa4-JKuChvdIPjMuNgAg"
+}

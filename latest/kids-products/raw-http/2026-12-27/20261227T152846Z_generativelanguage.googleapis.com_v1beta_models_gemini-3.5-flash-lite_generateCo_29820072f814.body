@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родитель хочет выбрать подходящую подписку на платформу сразу для нескольких детей и следить за их успехами в программировании.\",\n      \"target_user\": \"Родитель\",\n      \"workflow\": [\n        \"Перейти на страницу планов и цен на сайте Tynker.\",\n        \"Выбрать подходящий тарифный план (например, ежеквартальный, годовой или пожизненный), который включает доступ для трех детей.\",\n        \"Оформить подписку и использовать родительскую панель управления для отслеживания прогресса ребенка.\"\n      ],\n      \"expected_output\": \"Доступ к обучающим материалам для трех детей и родительская панель управления со статистикой усвоения материала.\",\n      \"required_features\": [\n        \"Parent dashboard with mastery stats\",\n        \"Plans & Pricing\"\n      ],\n      \"limitations\": [\n        \"Необходимо оформление платного тарифа для получения полного доступа к панели управления и курсам.\"\n      ],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.tynker.com/parents/pricing/\",\n          \"source_type\": \"pricing\",\n          \"exact_quote\": \"Every paid plan covers up to 3 children and includes all of Tynker's courses and mobile apps.\",\n          \"supports\": \"Подтверждает, что каждый платный план включает доступ для трех детей.\"\n        },\n        {\n          \"source_url\": \"https://www.tynker.com/parents/pricing/\",\n          \"source_type\": \"pricing\",\n          \"exact_quote\": \"Parent dashboard with mastery stats - watch as they progress from novice to expert\",\n          \"supports\": \"Подтверждает наличие родительской панели управления со статистикой успехов.\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Ребенок хочет самостоятельно создавать моды, скины и аддоны для Minecraft.\",\n      \"target_user\": \"Ребенок или подросток\",\n      \"workflow\": [\n        \"Открыть мобильное приложение Mod Creator или раздел с материалами по Minecraft.\",\n        \"Использовать визуальные блоки для создания собственных скинов, модов и элементов игры.\",\n        \"Запустить игру и опробовать созданные изменения.\"\n      ],\n      \"expected_output\": \"Готовые кастомные скины, моды и аддоны для Minecraft, созданные с помощью визуального программирования.\",\n      \"required_features\": [\n        \"Mod Creator app\",\n        \"Minecraft coding blocks\"\n      ],\n      \"limitations\": [\n        \"Полный функционал мобильных приложений доступен в рамках платных планов платформы.\"\n      ],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.tynker.com/parents/pricing/\",\n          \"source_type\": \"pricing\",\n          \"exact_quote\": \"Mod Creator - Block coding; build Minecraft add-ons, skins and mods\",\n          \"supports\": \"Подтверждает использование приложения Mod Creator для создания модов и скинов Minecraft через блочное кодирование.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Бесплатный план Tynker\",\n      \"note\": \"Позволяет бесплатно попробовать первые три урока и поиграть в обучающие игры без доступа к полному каталогу и родительской панели.\",\n      \"exact_quote\": \"A free Tynker account lets your child try the first three lessons and play coding games at no cost.\",\n      \"source_url\": \"https://www.tynker.com/parents/pricing/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3s353+uON6Ppok1zl5OeuJ7TYgHAI6xz3/aDqvuO67zzahwOb17nWxl2LT/2HvQ5vN9olvLtrklRLXbooqYBJnOQgYso+s0FWL2MfLm9lWgg8F7XLHeER/tiPZviefwON0YMMmkJFZHhQd97ShMUwp172Lh4CXwOnxm1vMXAl9UZXFwi6uCRkJjgGe9mJCcWkC208gix2hDjn5s3XQ="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 4756,
+    "candidatesTokenCount": 872,
+    "totalTokenCount": 5628,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4756
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "rC4xa4bOKqSJxN8P5qyo-Q0"
+}

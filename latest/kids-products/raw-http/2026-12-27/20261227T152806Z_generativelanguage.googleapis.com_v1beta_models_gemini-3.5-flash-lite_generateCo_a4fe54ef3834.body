@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"ребенок не хочет тратить время на учебу и чтение, а родителям нужно сделать экранное время полезным\",\n      \"target_user\": \"родитель\",\n      \"workflow\": [\n        \"Зайти на платформу и изучить возможности для организации полезного экранного времени\",\n        \"Инвестировать в игровой процесс через чтение и языковую практику, где правильные ответы дают энергию для сбора ресурсов и строительства деревни\"\n      ],\n      \"expected_output\": \"полезное экранное время, улучшение навыков и уверенности ребенка в безопасной среде\",\n      \"required_features\": [\n        \"Prodigy English\"\n      ],\n      \"limitations\": [\n        \"нет детального описания всех шагов интерфейса для родителей на загруженных страницах\"\n      ],\n      \"missing_evidence\": [\n        \"нет пошаговой инструкции для настройки родительского аккаунта\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.prodigygame.com/main-en\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Make screen time learning time. Learn more\",\n          \"supports\": \"подтверждает цель превратить экранное время в обучение\"\n        },\n        {\n          \"source_url\": \"https://www.prodigygame.com/main-en\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Prodigy English Power your imagination! Create a custom-built world through reading and language practice. Every correct answer gives students more energy to gather supplies and build up your village.\",\n          \"supports\": \"описывает механику Prodigy English через чтение, практику языка и постройку деревни\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"учителю нужен бесплатный инструмент для класса, чтобы помогать ученикам осваивать стандарты и отслеживать их успехи\",\n      \"target_user\": \"учитель\",\n      \"workflow\": [\n        \"Создать бесплатный аккаунт учителя на платформе\",\n        \"Адаптировать и выстраивать игровой контент под школьные планы уроков, а также отслеживать развитие учеников\"\n      ],\n      \"expected_output\": \"вовлеченные ученики и понятная статистика для распределения учебного времени\",\n      \"required_features\": [\n        \"Teacher tools\",\n        \"Curriculum alignment\"\n      ],\n      \"limitations\": [\n        \"детализированный интерфейс кабинета учителя не приведен в источниках\"\n      ],\n      \"missing_evidence\": [\n        \"нет скриншотов панели учителя\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.prodigygame.com/main-en\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Adjust and align Prodigy's in-game math content with your lesson plans Track student development to decide where to best spend your time No trial period, no hidden costs for educators.\",\n          \"supports\": \"описывает шаги преподавателя по настройке контента под уроки и отслеживанию развития\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Prodigy Math\",\n      \"note\": \"альтернативная игра для погружения в мир математики через квесты, сражения и заклинания\",\n      \"exact_quote\": \"Prodigy Math Discover the magic of math! Players embark on a journey filled with quests, battles, spells and rewards.\",\n      \"source_url\": \"https://www.prodigygame.com/main-en\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3v6CPNOyZQN3oF+taRpEF4szLP5SECjzCXGupWnUVKAq3UMljiPBWFkucutge/0PLK2CXzrgSuEhnNCndoblXCeDp2rPO1BfUKcKPFrEFJ16Fa73zi+VpgVfWDV/PVudcT0dPZULXDOQk9ka2br60PJ+s5uzWMoCVooj493ENAPFHRmI3bUnU7E3BXjnj8YVkI04beeMNMLqeK42g=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 17535,
+    "candidatesTokenCount": 888,
+    "totalTokenCount": 18423,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 17535
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "gy4xa4epCZyO28oP-5OW6QE"
+}

@@ -1,0 +1,79 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "ребенок не хочет тратить время на учебу и чтение, а родителям нужно сделать экранное время полезным",
+      "target_user": "родитель",
+      "workflow": [
+        "Зайти на платформу и изучить возможности для организации полезного экранного времени",
+        "Инвестировать в игровой процесс через чтение и языковую практику, где правильные ответы дают энергию для сбора ресурсов и строительства деревни"
+      ],
+      "expected_output": "полезное экранное время, улучшение навыков и уверенности ребенка в безопасной среде",
+      "required_features": [
+        "Prodigy English"
+      ],
+      "limitations": [
+        "нет детального описания всех шагов интерфейса для родителей на загруженных страницах"
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.prodigygame.com/main-en",
+          "source_type": "official",
+          "exact_quote": "Make screen time learning time. Learn more",
+          "supports": "подтверждает цель превратить экранное время в обучение"
+        },
+        {
+          "source_url": "https://www.prodigygame.com/main-en",
+          "source_type": "official",
+          "exact_quote": "Prodigy English Power your imagination! Create a custom-built world through reading and language practice. Every correct answer gives students more energy to gather supplies and build up your village.",
+          "supports": "описывает механику Prodigy English через чтение, практику языка и постройку деревни"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "учителю нужен бесплатный инструмент для класса, чтобы помогать ученикам осваивать стандарты и отслеживать их успехи",
+      "target_user": "учитель",
+      "workflow": [
+        "Создать бесплатный аккаунт учителя на платформе",
+        "Адаптировать и выстраивать игровой контент под школьные планы уроков, а также отслеживать развитие учеников"
+      ],
+      "expected_output": "вовлеченные ученики и понятная статистика для распределения учебного времени",
+      "required_features": [
+        "Teacher tools",
+        "Curriculum alignment"
+      ],
+      "limitations": [
+        "детализированный интерфейс кабинета учителя не приведен в источниках"
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.prodigygame.com/main-en",
+          "source_type": "official",
+          "exact_quote": "Adjust and align Prodigy's in-game math content with your lesson plans Track student development to decide where to best spend your time No trial period, no hidden costs for educators.",
+          "supports": "описывает шаги преподавателя по настройке контента под уроки и отслеживанию развития"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Prodigy Math",
+      "note": "альтернативная игра для погружения в мир математики через квесты, сражения и заклинания",
+      "exact_quote": "Prodigy Math Discover the magic of math! Players embark on a journey filled with quests, battles, spells and rewards.",
+      "source_url": "https://www.prodigygame.com/main-en"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
