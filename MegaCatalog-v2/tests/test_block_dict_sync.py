@@ -69,6 +69,10 @@ UNIT_CASES = [
     ("100 generations per subscription", "generation", "subscription"),
 ]
 
+# Фраза с неизвестным периодом: не числится в PRICE_PERIOD_CASES
+# (нет ожидаемого периода), но передаётся в JS как отрицательный случай.
+UNKNOWN_PRICE_PHRASE = "$7.99"
+
 # Периоды цены — общие случаи для обеих реализаций
 PRICE_PERIOD_CASES = [
     ("$7.99 per month", "month"),
@@ -127,8 +131,11 @@ def _run_js_price_cases():
     console.log(JSON.stringify(out));
     '''
     cases_path = ROOT / "tests" / "_sync_cases.json"
-    cases_path.write_text(json.dumps([c for c, _ in PRICE_PERIOD_CASES],
-                                     ensure_ascii=False), encoding="utf-8")
+    # ТЗ H.4.2: неизвестная фраза добавляется в реальный вход JS,
+    # чтобы результат для неё присутствовал в ответе (не в PRICE_PERIOD_CASES).
+    price_phrases = [c for c, _ in PRICE_PERIOD_CASES] + [UNKNOWN_PRICE_PHRASE]
+    cases_path.write_text(json.dumps(price_phrases, ensure_ascii=False),
+                          encoding="utf-8")
     try:
         proc = subprocess.run(
             ["node", "--input-type=module", "-e",
@@ -173,26 +180,31 @@ def test_price_period_dictionary_sync():
 
 
 def test_price_period_negative_scenarios():
-    # ТЗ H.4.1: отрицательные сценарии — неделя против месяца,
+    # ТЗ H.4.2: отрицательные сценарии — неделя против месяца,
     # разовый платёж против ежемесячной, неизвестный период.
-    # Сравнения полных множеств между обеими реализациями.
+    # Сравнения полных множеств между обеими реализациями;
+    # отсутствие ключа в JS-ответе — ошибка теста (прямой доступ).
     js = _run_js_price_cases()
     # 1. неделя против месяца — несовпадение
     py_w = set(_claim_billing_periods("$7.99 per week"))
-    js_w = set(js.get("$7.99 per week", []))
+    js_w = set(js["$7.99 per week"])
     assert py_w == {"week"} and js_w == {"week"}
     py_m = set(_claim_billing_periods("$7.99 per month"))
-    js_m = set(js.get("$7.99 per month", []))
+    js_m = set(js["$7.99 per month"])
     assert py_m == {"month"} and js_m == {"month"}
     assert py_w != py_m, "неделя и месяц — разные периоды"
     # 2. разовый платёж против ежемесячной — несовпадение
     py_one = set(_claim_billing_periods("$7.99 one-time"))
-    js_one = set(js.get("$7.99 one-time", []))
+    js_one = set(js["$7.99 one-time"])
     assert py_one == {"one-time"} and js_one == {"one-time"}
     assert py_one != py_m, "one-time и month — разные периоды"
-    # 3. неизвестный период — пустое множество (не совпадение)
-    py_unknown = set(_claim_billing_periods("$7.99"))
-    js_unknown = set(js.get("$7.99", []))
+    # 3. неизвестный период: JS-ответ должен содержать ключ этой фразы
+    #    (ТЗ H.4.2), и обе реализации независимо возвращают пустое множество.
+    assert UNKNOWN_PRICE_PHRASE in js, (
+        f"JS-ответ не содержит неизвестную фразу {UNKNOWN_PRICE_PHRASE!r}: "
+        f"возможно, она не была передана в JS-реализацию")
+    py_unknown = set(_claim_billing_periods(UNKNOWN_PRICE_PHRASE))
+    js_unknown = set(js[UNKNOWN_PRICE_PHRASE])
     assert py_unknown == set() and js_unknown == set(), \
         "неизвестный период не должен давать ключей"
 
