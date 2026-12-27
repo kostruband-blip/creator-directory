@@ -1,0 +1,153 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ученикам скучно на уроках, а учителю сложно объяснять научные темы и организовывать практические опыты без долгой подготовки.",
+      "target_user": "Учитель начальных классов (K-5)",
+      "workflow": [
+        "Выбрать свой класс и интересующую тему в каталоге (например, 3-й класс, раздел 'Weather & Climate').",
+        "Запустить видео-урок, основанный на научном феномене (например, 'Откуда берутся облака?').",
+        "Провести практическое исследование (hands-on investigation) по готовой инструкции из урока.",
+        "Распечатать готовые задания или тесты для оценки знаний учеников."
+      ],
+      "expected_output": "Вовлеченные ученики, которые понимают научные концепции через практику и обсуждения.",
+      "required_features": [
+        "Hands-on investigations",
+        "Phenomena-driven instruction",
+        "Standards-aligned curriculum",
+        "Student Printouts & Assessments"
+      ],
+      "limitations": [
+        "Для некоторых уроков требуются физические материалы, которые нужно готовить заранее или заказывать отдельно через Mystery Packs."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://mysteryscience.com/",
+          "source_type": "official",
+          "exact_quote": "Mystery Science is an innovative, standards-aligned, hands-on curriculum that teaches children how to think like scientists. Our phenomena-driven instruction helps kids to better understand and communicate about the world around them through writing, discussion, and exploration.",
+          "supports": "Общий подход к обучению через феномены и практику."
+        },
+        {
+          "source_url": "https://mysteryscience.com/resources",
+          "source_type": "official",
+          "exact_quote": "Student Printouts & Assessments",
+          "supports": "Наличие печатных материалов для работы в классе."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учителю в двуязычном классе трудно найти качественные научные статьи и видео на испанском языке.",
+      "target_user": "Учитель двуязычного (bilingual) класса",
+      "workflow": [
+        "Найти нужный научный юнит в библиотеке Mystery Science.",
+        "Переключить материалы урока на испанский язык.",
+        "Использовать видео и статьи на испанском для обучения группы."
+      ],
+      "expected_output": "Доступ к полноценным научным материалам на испанском языке, соответствующим учебной программе.",
+      "required_features": [
+        "Spanish language support"
+      ],
+      "limitations": [
+        "Не указано, все ли 200+ уроков переведены на испанский или только часть."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://mysteryscience.com/",
+          "source_type": "official",
+          "exact_quote": "I love that Mystery Science is in Spanish. The students love Mystery Science! It is not easy to find good articles/videos in Spanish. This is great for our bilingual group.",
+          "supports": "Наличие контента на испанском языке для двуязычных групп."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Учитель хочет использовать сервис, но у школы сейчас нет бюджета на покупку полной подписки.",
+      "target_user": "Учитель, самостоятельно ищущий ресурсы для класса",
+      "workflow": [
+        "Проверить свою школу на право получения стипендии (Classroom Scholarship) на странице ценообразования.",
+        "Указать контактные данные администратора школы (директора или завуча) для согласования.",
+        "Получить бесплатный доступ ко всем урокам до 30 июня 2027 года после одобрения заявки."
+      ],
+      "expected_output": "Бесплатный полный доступ к ресурсам Mystery Science на длительный срок.",
+      "required_features": [
+        "Classroom Scholarships",
+        "Free trial access"
+      ],
+      "limitations": [
+        "Стипендия предоставляется только одному учителю на одну классную комнату (homeroom) и количество стипендий на школу ограничено."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://mysteryscience.com/pricing",
+          "source_type": "pricing",
+          "exact_quote": "Classroom Scholarships are for teachers who want to keep using Mystery Science but need more time to advocate for a School Membership. Gives free access to all lessons until June 30, 2027",
+          "supports": "Возможность получения бесплатного доступа через систему стипендий."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "Администратору школы нужно закупить лицензии для нескольких учителей и распределить бюджет между научными и литературными программами.",
+      "target_user": "Администратор школы или округа (Class A)",
+      "workflow": [
+        "Выбрать тип продукта (Science, Writing или Bundle) в панели управления заказами.",
+        "Найти свою организацию (школу или округ) через поиск.",
+        "Указать количество лицензий для разных типов школ (Standard, Small, Micro).",
+        "Распределить выделенный бюджет (allocated amount) между научным и литературным направлениями в случае покупки бандла."
+      ],
+      "expected_output": "Сформированный заказ на подписку с корректным распределением средств и доступом для учителей.",
+      "required_features": [
+        "Provisioning orders controller",
+        "Custom allocation",
+        "Account search",
+        "Science + Writing Bundle"
+      ],
+      "limitations": [
+        "Для отображения цены необходимо предоставить данные о лице, принимающем решения о закупках (decision maker)."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://cloud.mysteryscience.com/raw/upload/assets/controllers/admin/subscriptions/orders_controller-df0fb1773b27c312a658bf9b0ea106a78e99b031b7bff15a436db7bdef2e5160.js",
+          "source_type": "official",
+          "exact_quote": "At least one school quantity (Standard, Small, or Micro) must be greater than zero.",
+          "supports": "Техническая возможность выбора масштаба школы при заказе."
+        },
+        {
+          "source_url": "https://cloud.mysteryscience.com/raw/upload/assets/controllers/admin/subscriptions/provisioning_orders_controller-19b3c488c1456445832c9c2c7ea4d70c3e9e46b13fd7e18b0b5fe4d19865c385.js",
+          "source_type": "official",
+          "exact_quote": "this.element.querySelectorAll('[name^=\"science_net_allocated_amount\"]').forEach(e=>{e.disabled=!t.includes(\"science\")})",
+          "supports": "Функционал распределения бюджета между продуктами (Science/Writing)."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Mystery Packs",
+      "note": "Готовые наборы физических материалов для проведения опытов, чтобы учителю не пришлось покупать их самостоятельно.",
+      "exact_quote": "Get science supplies for the year organized & delivered to your classroom.",
+      "source_url": "https://mysteryscience.com/pricing"
+    }
+  ],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

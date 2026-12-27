@@ -1,0 +1,8 @@
+Title: 
+
+URL Source: https://cloud.mysteryscience.com/raw/upload/assets/helpers/form_helpers-49280d89483b2617dae90c7d6e61890f0d3e0a55b49b6ea8845e711eec478bd2.js
+
+Published Time: Thu, 19 Feb 2026 09:26:27 GMT
+
+Markdown Content:
+import{FetchRequest}from"@rails/request.js";export async function submitForm(t){const e=new FetchRequest(t.method,t.action,{body:new FormData(t)});return await e.perform()}

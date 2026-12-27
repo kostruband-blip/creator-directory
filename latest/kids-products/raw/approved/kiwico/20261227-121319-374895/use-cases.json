@@ -1,0 +1,100 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет заниматься с ребенком чем-то полезным и развивающим, но у него нет времени искать идеи в интернете и закупать кучу материалов для поделок.",
+      "target_user": "Родители детей от 0 до 16+ лет",
+      "workflow": [
+        "Выбираю на сайте подходящую линейку подписки, ориентируясь на возраст ребенка (например, Panda Crate для малышей или Tinker Crate для школьников).",
+        "Раз в месяц получаю по почте готовую коробку со всеми необходимыми материалами и пошаговой инструкцией.",
+        "Провожу время с ребенком, собирая научный проект или создавая арт-объект, не отвлекаясь на подготовку."
+      ],
+      "expected_output": "Ежемесячный набор для творчества и обучения, полностью готовый к использованию.",
+      "required_features": [
+        "Subscription crates",
+        "Age-appropriate projects"
+      ],
+      "limitations": [
+        "Подписочные коробки (subscription crates) не подлежат возврату."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.kiwico.com/",
+          "source_type": "official",
+          "exact_quote": "1 Pick a subscription 2 Receive a monthly crate 3 Continue the fun",
+          "supports": "workflow"
+        },
+        {
+          "source_url": "https://www.kiwico.com/about-us",
+          "source_type": "official",
+          "exact_quote": "It was tough to find the time to do the research and come up with a great idea, let alone gather all the materials. KiwiCo was created to celebrate kids' natural creativity and curiosity , while helping parents who want to bring enriching experiences to their children.",
+          "supports": "problem"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учителю нужно закупить качественные STEAM-проекты для целого класса, при этом желательно получить скидку для образовательного учреждения.",
+      "target_user": "Педагоги и администраторы школ",
+      "workflow": [
+        "Захожу в раздел Education Catalog и выбираю проекты, подходящие под мой учебный план и класс (например, наборы для 3-5 или 6-8 классов).",
+        "Выбираю групповые упаковки (Classroom packs) или бандлы из нескольких наборов.",
+        "При оформлении заказа на 10 и более коробок применяю промокод EDU10, чтобы получить скидку 10%."
+      ],
+      "expected_output": "Партия образовательных наборов для работы в классе со скидкой для педагогов.",
+      "required_features": [
+        "Education Catalog",
+        "Classroom packs",
+        "Bulk discount"
+      ],
+      "limitations": [
+        "Наборы, купленные с оптовой скидкой (bulk discount), нельзя вернуть."
+      ],
+      "missing_evidence": [
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://education.kiwico.com/catalog",
+          "source_type": "official",
+          "exact_quote": "Curated selection of easy-to-implement, hands-on projects for the busy educator",
+          "supports": "problem"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Покупатель приобрел отдельный набор в магазине KiwiCo Store, но передумал и хочет вернуть товар, сохранив его в целости.",
+      "target_user": "Розничный покупатель магазина KiwiCo",
+      "workflow": [
+        "Убеждаюсь, что товар был куплен именно в разделе Store как индивидуальный набор, а не по подписке.",
+        "В течение 60 дней с момента покупки упаковываю неиспользованный и неповрежденный набор в оригинальную упаковку.",
+        "Вкладываю внутрь номер заказа, имя аккаунта и причину возврата, после чего отправляю посылку за свой счет на склад в Латроп, Калифорния."
+      ],
+      "expected_output": "Возврат денежных средств после проверки товара на складе.",
+      "required_features": [
+        "Return policy",
+        "Store section"
+      ],
+      "limitations": [
+        "Стоимость обратной доставки оплачивает покупатель.",
+        "Возврат должен быть инициирован строго в течение 60 дней."
+      ],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

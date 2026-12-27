@@ -1,0 +1,1 @@
+import{FetchRequest}from"@rails/request.js";export async function submitForm(t){const e=new FetchRequest(t.method,t.action,{body:new FormData(t)});return await e.perform()}

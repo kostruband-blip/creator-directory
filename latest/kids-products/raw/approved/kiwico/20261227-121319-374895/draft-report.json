@@ -1,0 +1,103 @@
+{
+  "slug": "kiwico",
+  "itemName": "KiwiCo",
+  "runId": "20261227-121319-374895",
+  "evaluatedAt": "2026-12-27T12:18:27Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "publishable": true,
+  "supportedCount": 18,
+  "rejectedCount": 2,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Это отличный способ занять детей интересным делом и провести время вместе за творчеством или исследованиями. Сервис предлагает подписки под разные увлечения и возраст — от малышей до взрослых.",
+    "pros": [
+      "Большой выбор линеек: от Panda Crate до Eureka и Maker.",
+      "Доставка работает в 40 стран мира.",
+      "Для подписчиков в США доставка бесплатная."
+    ],
+    "tradeoffs": [
+      "При возврате товара всю обратную доставку оплачивает покупатель.",
+      "Если посылка потеряется или повредится при возврате, компания за это не отвечает.",
+      "Скидка 40% на первый набор по подписке на почту действует с некоторыми исключениями."
+    ],
+    "verdict": "Сервис подойдёт родителям, которые ищут развивающие занятия для детей любого возраста. Перед оформлением возврата или скидки стоит учесть правила доставки и исключения.",
+    "faq": [
+      {
+        "q": "А сколько стоит доставка и есть ли она бесплатная?",
+        "a": "Для подписчиков из США доставка бесплатная."
+      },
+      {
+        "q": "С какого возраста можно брать подписку Panda Crate?",
+        "a": "Она рассчитана на малышей от 0 до 36 месяцев."
+      },
+      {
+        "q": "Куда вообще отправляют заказы?",
+        "a": "Продукция компании отправляется в 40 стран мира."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (5) на 2026-12-27.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-4b6b62ae168e",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Возрастные категории наборов охватывают диапазон от 0 до 100 лет.",
+      "reason": "missing_numbers_in_excerpt:0"
+    },
+    {
+      "id": "clm-dcb277c1b626",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Отсутствие в возвратной посылке номера заказа, имени аккаунта или причины возврата может привести к задержке обработки.",
+      "reason": "В выдержке говорится лишь об отсутствии или неполноте информации в общем, без конкретизации про номер заказа, имя аккаунта или причину возврата."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-kiwico-1",
+    "itemId": "kiwico",
+    "version": 1,
+    "locale": "ru",
+    "summary": "KiwiCo: draft v1 (18 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-765e63c8ccf9",
+      "clm-d3f988162796",
+      "clm-0f3b070fe81d",
+      "clm-80f1e058e37e",
+      "clm-97b5d2e6b75e",
+      "clm-c79f305fd95a",
+      "clm-4c70defee50f",
+      "clm-6b50f6da3cf4",
+      "clm-a454dbb3e29c",
+      "clm-ec4c870309cc",
+      "clm-ada1b87e2b92",
+      "clm-388317e8eec5",
+      "clm-4998d7f13717",
+      "clm-489ed527c701",
+      "clm-4a75596d1ab4",
+      "clm-c5fd86d64b60",
+      "clm-53e59a960cce",
+      "clm-45dc73970a6d"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-27T12:18:27Z"
+  }
+}
