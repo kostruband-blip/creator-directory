@@ -1,0 +1,43 @@
+{
+  "evidence_status": "insufficient",
+  "use_cases": [
+    {
+      "use_case_id": "uc-2",
+      "problem": "Пользователь хочет найти видео на сайте PBS KIDS",
+      "target_user": "Родитель или ребёнок",
+      "workflow": [
+        "Зайти на главную страницу PBS KIDS",
+        "Нажать на пункт меню Videos"
+      ],
+      "expected_output": "Переход к просмотру видеоконтента",
+      "required_features": [
+        "Site Menu",
+        "Videos link"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    },
+    {
+      "name": "PBS KIDS Help",
+      "note": "Если возникли технические проблемы с сайтом или приложением, можно обратиться к разделу справки и поддержки",
+      "exact_quote": "PBS Help Solution home PBS KIDS Enter your search term here... Search Back to PBS Help Home Page",
+      "source_url": "https://help.pbs.org/support/solutions/12000004780",
+      "evidence": [],
+      "use_case_id": "uc-2",
+      "evidence_status": "insufficient",
+      "missing_evidence": [
+        "missing_problem",
+        "missing_workflow",
+        "no_verified_quote"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
