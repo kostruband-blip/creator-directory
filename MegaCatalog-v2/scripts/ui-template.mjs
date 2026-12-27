@@ -1,4 +1,4 @@
-﻿export const STYLE = `
+export const STYLE = `
 *{box-sizing:border-box}
 body{margin:0;padding:24px 16px 48px;font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.5}
 nav{max-width:1060px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px}
@@ -17,7 +17,7 @@ h1{margin:0 0 8px;font-size:28px}
 .card:hover{border-color:#60a5fa;box-shadow:0 6px 18px rgba(37,99,235,.09)}
 .top{display:flex;justify-content:space-between;gap:6px;margin-bottom:8px}
 .b{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef2ff;color:#3730a3}
-.p-free{background:#dcfce7;color:#166534}.p-freemium{background:#fef3c7;color:#92400e}.p-paid{background:#fee2e2;color:#991b1b}
+.p-free{background:#dcfce7;color:#166534}.p-freemium{background:#fef3c7;color:#92400e}.p-paid{background:#fee2e2;color:#991b1b}.p-unknown{background:#e2e8f0;color:#475569}
 .ct{font-weight:700;font-size:16px;margin-bottom:6px}
 .cd{font-size:13px;color:#475569;margin-bottom:10px;flex:1}
 .cf{font-size:12px;font-weight:600;color:#1d4ed8}
@@ -38,15 +38,25 @@ export const CATS = {
   telegram: "Telegram-боты",
 };
 
-export const PRICES = { free: "Бесплатно", freemium: "Freemium", paid: "Платный" };
+export const PRICES = { free: "Бесплатно", freemium: "Freemium", paid: "Платный", unknown: "Неизвестно" };
+
+// Фильтр цены: точное сравнение категории. price_tier-категории
+// (free/freemium/paid/unknown) сравниваются напрямую с data-price —
+// без бинарной ветки free/paid, которая ошибочно включала unknown
+// в категорию paid. Eдиный источник логики: функция используется и
+// в браузере (через внешнюю вставку), и в тестах.
+export function priceFilter(card, pr) {
+  return pr === "all" || card.dataset.price === pr;
+}
 
 export const SCRIPT = `
 (function(){
   var q=document.getElementById('q'),cs=[].slice.call(document.querySelectorAll('.card')),cat='all',pr='all',cnt=document.getElementById('cnt');
+  var priceFilter=${priceFilter.toString()};
   function go(){
     var s=(q&&q.value||'').toLowerCase().trim(),n=0;
     cs.forEach(function(c){
-      var ok=(cat==='all'||c.dataset.cat===cat)&&(pr==='all'||(pr==='free'?c.dataset.price!=='paid':c.dataset.price==='paid'))&&(!s||c.textContent.toLowerCase().indexOf(s)!==-1);
+      var ok=(cat==='all'||c.dataset.cat===cat)&&priceFilter(c,pr)&&(!s||c.textContent.toLowerCase().indexOf(s)!==-1);
       c.style.display=ok?'flex':'none';if(ok)n++;
     });
     if(cnt)cnt.textContent='Показано: '+n+' из '+cs.length;

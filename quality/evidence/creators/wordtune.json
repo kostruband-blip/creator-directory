@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "item_id": "wordtune",
+  "catalog": "creators",
+  "status": "researched",
+  "publication": "published",
+  "created_at": "2026-12-27T08:43:21Z",
+  "checked_at": "2026-12-27T08:50:18Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.wordtune.com",
+      "title": "Wordtune — Express yourself with confidence",
+      "type": "official_website",
+      "retrieved_at": "2026-12-27T08:43:21Z",
+      "last_checked_at": "2026-12-27T08:43:21Z",
+      "http_status": 200,
+      "final_url": "https://www.wordtune.com",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Wordtune — Express yourself with confidence"
+        },
+        {
+          "id": "s2",
+          "text": "Perfect your English with a free AI writer that can paraphrase, rewrite, correct your grammar and more."
+        },
+        {
+          "id": "s3",
+          "text": "… tool Get Wordtune Chrome extension Microsoft Edge extension Wordtune for iOS Wordtune for business All Rights Reserved © AI21 Labs, 2025 We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. Some are …"
+        }
+      ],
+      "content_sha256": "d7713948b371dc7a100aeec0109661bf109a897589a8eebf3b5399e93767764a"
+    },
+    {
+      "id": "src-002",
+      "url": "https://www.wordtune.com/plans",
+      "title": "Wordtune Pricing and Plans | Choose Your Plan",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-27T08:43:21Z",
+      "last_checked_at": "2026-12-27T08:43:21Z",
+      "http_status": 200,
+      "final_url": "https://www.wordtune.com/plans",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… tool Get Wordtune Chrome extension Microsoft Edge extension Wordtune for iOS Wordtune for business All Rights Reserved © AI21 Labs, 2025 We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. Some are …"
+        },
+        {
+          "id": "s2",
+          "text": "… Spelling corrections Grammar checks Advanced For those looking to perfect their writing — for limited daily use. $6.99 $4.89 per month / billed annually Start 3-day free trial See all features Limited daily use: 30 Rewrites & AI suggestions Limited …"
+        },
+        {
+          "id": "s3",
+          "text": "… For those looking to perfect their writing — for limited daily use. $6.99 $4.89 per month / billed annually Start 3-day free trial See all features Limited daily use: 30 Rewrites & AI suggestions Limited monthly use: 15 AI summarizations Unlimited: AI …"
+        }
+      ],
+      "content_sha256": "817d18a3492dd7c401c1ca004260925bc8d28f03a900f98539289ace2f911453"
+    },
+    {
+      "id": "src-003",
+      "url": "https://www.wordtune.com/faq",
+      "title": "Frequently Asked Questions | Wordtune",
+      "type": "official_faq",
+      "retrieved_at": "2026-12-27T08:43:21Z",
+      "last_checked_at": "2026-12-27T08:43:21Z",
+      "http_status": 200,
+      "final_url": "https://www.wordtune.com/faq",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… tool Get Wordtune Chrome extension Microsoft Edge extension Wordtune for iOS Wordtune for business All Rights Reserved © AI21 Labs, 2025 We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. Some are …"
+        }
+      ],
+      "content_sha256": "e729c01f70940146f2858a3602873e6629707d2902507dbe11c83909b868c1b2"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "Wordtune",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:21Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "pricing.paid_from",
+      "value": "$4.89 per month",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:21Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.trial",
+      "value": "3-day free trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-27T08:43:21Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:21Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "publisher",
+      "value": "AI",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-003"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1",
+        "src-003#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:21Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "purpose",
+      "value": "Perfect your English with a free AI writer that can paraphrase, rewrite, correct your grammar and more.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-27T08:43:21Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://www.wordtune.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-27T08:43:21Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-27T08:43:21Z",
+      "pages": [
+        {
+          "url": "https://www.wordtune.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.wordtune.com/plans",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.wordtune.com/faq",
+          "kind": "faq",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [
+        {
+          "field": "pricing.type",
+          "card": "freemium",
+          "evidence": "paid"
+        }
+      ],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007"
+      ]
+    },
+    "controller": {
+      "item_id": "wordtune",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-27T08:50:18Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "researched:None:None:None:None:b58cc5ba4453:5aea7557f421:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "B",
+          "kind": "no_text",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "no text written yet",
+          "action": "wait for the Enrichment Engine (text not written yet)"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "wait for the Enrichment Engine (text not written yet)"
+      ],
+      "components": {
+        "research": {
+          "status": "researched",
+          "engine": "research-1",
+          "at": "2026-12-27T08:43:21Z",
+          "sources": 3,
+          "claims": 7,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/wordtune.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "created",
+      "target": "wordtune"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.wordtune.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://www.wordtune.com/plans",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://www.wordtune.com/faq",
+        "type": "official_faq"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "Wordtune",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$4.89 per month",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.trial",
+        "value": "3-day free trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "publisher",
+        "value": "AI",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "purpose",
+        "value": "Perfect your English with a free AI writer that can paraphrase, rewrite, correct your grammar and more.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://www.wordtune.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:43:21Z",
+      "event": "status_changed",
+      "target": "wordtune",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-27T08:50:18Z",
+      "event": "quality_decision",
+      "target": "wordtune",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): no_text"
+    }
+  ]
+}

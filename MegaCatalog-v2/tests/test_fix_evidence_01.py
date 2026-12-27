@@ -653,6 +653,231 @@ def _fold(text: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# D01–D05: интеграционные тесты multi-span (Блок D)
+# ---------------------------------------------------------------------------
+
+class DTests(unittest.TestCase):
+    """Интеграционные тесты FIX-EVIDENCE-01 архитектуры (Блок D).
+
+    Прогоняют весь process_one() с multi-span claims и проверяют:
+    2 spans на 1 URL, 2 URL, offsets, fuzzy≠evidence, provenance в
+    bundle + verifier.
+    """
+
+    PAGE = (
+        "KiwiCo delivers monthly crates for children. Ages 3-6 Play & Learn "
+        "Koala Crate includes hands-on activities. The price is $39.95 per "
+        "month for the Koala Crate subscription. Koala Crate ships monthly "
+        "to subscribers across the region."
+    )
+
+    def _run_process(self, responses, pages, url_suffixes=None,
+                     item_url="https://kiwico.example/", extra_urls=None):
+        import research.gemini_pipeline as gp
+        _STAGE1_DROPPED.clear()
+        _STAGE1_SECTION_FAILURES.clear()
+        _STAGE1_JSON_DIAG.clear()
+        queue_calls = []
+
+        class FakeQueue:
+            def claim_next(self):
+                rec = {
+                    "id": "kiwico", "item_kind": "ai_service",
+                }
+                if extra_urls:
+                    rec["extra_urls"] = list(extra_urls)
+                return {
+                    "candidate_id": "cand-1", "name": "KiwiCo",
+                    "url": item_url,
+                    "discovered_data": {"source_record": rec},
+                }
+
+            def set_status(self, cid, status, error=None):
+                queue_calls.append((cid, status))
+
+        with tempfile.TemporaryDirectory() as td:
+            def _fetch(url):
+                return pages.get(url, {"url": url, "text": self.PAGE,
+                                       "text_length": len(self.PAGE)})
+            # process_one вызывает generate_content по pass'ам (capability,
+            # pricing, ...). Возвращаем один ответ на каждый вызов.
+            def _gen(*args, **kwargs):
+                return responses[0]
+            with patch.object(gp, "CandidateQueue", lambda: FakeQueue()), \
+                    patch.object(gp, "_active_profile", lambda: {
+                        "profile_id": "test",
+                        "url_suffixes": url_suffixes or [],
+                        "external_sources": [], "passes": []}), \
+                    patch.object(gp, "_fetch_with_fallback", _fetch), \
+                    patch.object(gp, "generate_content", side_effect=_gen), \
+                    patch.object(gp, "app_data_root", lambda: Path(td)):
+                rc = gp.process_one()
+                # Файлы читаем ВНУТРИ with-блока — TemporaryDirectory
+                # удаляется по выходе.
+                root = sorted((Path(td) / "kiwico" / "gemini-runs").iterdir())[0]
+                out = {}
+                for name in ("evidence-store-bundle.json", "stage4-dossier.json",
+                             "report.json", "dropped-claims.json"):
+                    p = root / name
+                    if p.exists():
+                        out[name] = json.loads(p.read_text(encoding="utf-8"))
+                return rc, queue_calls, out, root
+
+    def test_d01_two_spans_one_url(self):
+        """D01: 2 spans на 1 URL — claim с 2 evidence_spans одной страницы
+        принимается, provenance ведёт в bundle и verifier."""
+        response = {
+            "text": json.dumps({"claims": [{
+                "category": "pricing", "statement": "Цена 39.95 в месяц",
+                "source_url": "https://kiwico.example/",
+                "quote": "The price is $39.95 per month",
+                "evidence_spans": [
+                    {"quote": "The price is $39.95 per month",
+                     "source_url": "https://kiwico.example/"},
+                    {"quote": "for the Koala Crate subscription",
+                     "source_url": "https://kiwico.example/"},
+                ],
+            }]}),
+            "model": "test-model",
+        }
+        pages = {"https://kiwico.example/": {
+            "url": "https://kiwico.example/", "text": self.PAGE,
+            "text_length": len(self.PAGE)}}
+        rc, _, out, root = self._run_process([response], pages)
+        self.assertEqual(rc, 0)
+        bundle = out["evidence-store-bundle.json"]
+        claim = bundle["claims"][0]
+        self.assertEqual(len(claim["evidence_spans"]), 2)
+        self.assertTrue(all(s["source_url"] == "https://kiwico.example/"
+                            for s in claim["evidence_spans"]))
+        # offsets — в пределах страницы
+        for span in claim["evidence_spans"]:
+            self.assertLessEqual(span["end_offset"], len(self.PAGE))
+            self.assertIn(span["match_type"], ("exact", "fuzzy"))
+
+    def test_d02_two_urls_multi_source(self):
+        """D02: 2 URL — multi-source claim с фрагментами разных страниц."""
+        response = {
+            "text": json.dumps({"claims": [{
+                "category": "capability", "statement": "Поставка ежемесячно",
+                "source_url": "https://kiwico.example/",
+                "quote": "KiwiCo delivers monthly crates for children",
+                "evidence_spans": [
+                    {"quote": "KiwiCo delivers monthly crates for children",
+                     "source_url": "https://kiwico.example/"},
+                    {"quote": "Koala Crate ships monthly to subscribers",
+                     "source_url": "https://koala.example/"},
+                ],
+            }]}),
+            "model": "test-model",
+        }
+        pages = {
+            "https://kiwico.example/": {
+                "url": "https://kiwico.example/", "text": self.PAGE,
+                "text_length": len(self.PAGE)},
+            "https://koala.example/": {
+                "url": "https://koala.example/",
+                "text": "Koala Crate ships monthly to subscribers across the "
+                        "region. Koala Crate ships monthly to subscribers "
+                        "every month. Koala Crate ships monthly to subscribers "
+                        "without interruption.",
+                "text_length": 175},
+        }
+        rc, _, out, root = self._run_process(
+            [response], pages, extra_urls=["https://koala.example/"])
+        self.assertEqual(rc, 0)
+        bundle = out["evidence-store-bundle.json"]
+        claim = bundle["claims"][0]
+        self.assertEqual(len(claim["evidence_spans"]), 2)
+        urls = {s["source_url"] for s in claim["evidence_spans"]}
+        self.assertEqual(urls, {"https://kiwico.example/", "https://koala.example/"})
+
+    def test_d03_fuzzy_not_evidence(self):
+        """D03: fuzzy — диагностика, не evidence. Fuzzy-claim не попадает
+        в dossier как supported evidence."""
+        fuzzy_quote = "The price is $39.95 per month for the Koala Crate plan"
+        response = {
+            "text": json.dumps({"claims": [
+                {"category": "pricing", "statement": "Цена есть",
+                 "source_url": "https://kiwico.example/",
+                 "quote": "The price is $39.95 per month"},
+                {"category": "capability", "statement": "План описан",
+                 "source_url": "https://kiwico.example/",
+                 "quote": fuzzy_quote},
+            ]}),
+            "model": "test-model",
+        }
+        pages = {"https://kiwico.example/": {
+            "url": "https://kiwico.example/", "text": self.PAGE,
+            "text_length": len(self.PAGE)}}
+        rc, _, out, root = self._run_process([response], pages)
+        self.assertEqual(rc, 0)
+        dossier = out["stage4-dossier.json"]
+        statements = [c["statement"] for c in dossier["candidateClaims"]]
+        self.assertNotIn("План описан", statements)
+        report = out["report.json"]
+        self.assertGreaterEqual(report["quote_match_types"]["fuzzy"], 1)
+        self.assertGreaterEqual(report["quote_match_types"]["exact"], 1)
+
+    def test_d04_offsets_and_provenance_in_bundle(self):
+        """D04: offsets и provenance сохраняются в bundle."""
+        response = {
+            "text": json.dumps({"claims": [{
+                "category": "pricing", "statement": "Цена 39.95",
+                "source_url": "https://kiwico.example/",
+                "quote": "The price is $39.95 per month",
+            }]}),
+            "model": "test-model",
+        }
+        pages = {"https://kiwico.example/": {
+            "url": "https://kiwico.example/", "text": self.PAGE,
+            "text_length": len(self.PAGE)}}
+        rc, _, out, root = self._run_process([response], pages)
+        self.assertEqual(rc, 0)
+        bundle = out["evidence-store-bundle.json"]
+        claim = bundle["claims"][0]
+        self.assertIn("evidence_spans", claim)
+        span = claim["evidence_spans"][0]
+        # offsets относятся к исходной странице
+        s, e = span["start_offset"], span["end_offset"]
+        self.assertLess(s, e)
+        self.assertLessEqual(e, len(self.PAGE))
+        self.assertIn("$39.95", self.PAGE[s:e])
+        # provenance-ключ присутствует
+        self.assertIn("source_url", span)
+        self.assertEqual(span["source_url"], "https://kiwico.example/")
+
+    def test_d05_provenance_reaches_verifier(self):
+        """D05: provenance (evidence_spans) достигает semantic_verifier."""
+        response = {
+            "text": json.dumps({"claims": [{
+                "category": "pricing", "statement": "Цена 39.95 в месяц",
+                "source_url": "https://kiwico.example/",
+                "quote": "The price is $39.95 per month",
+                "evidence_spans": [
+                    {"quote": "The price is $39.95 per month",
+                     "source_url": "https://kiwico.example/"},
+                ],
+            }]}),
+            "model": "test-model",
+        }
+        pages = {"https://kiwico.example/": {
+            "url": "https://kiwico.example/", "text": self.PAGE,
+            "text_length": len(self.PAGE)}}
+        rc, _, out, root = self._run_process([response], pages)
+        self.assertEqual(rc, 0)
+        # verifier reads evidence_spans — проверяем через _row_for
+        from research.semantic_verifier import _row_for
+        bundle = out["evidence-store-bundle.json"]
+        claim = bundle["claims"][0]
+        # _row_for принимает evidence-map: id -> excerpt (str)
+        evidence = {e["id"]: e.get("excerpt", "") for e in bundle.get("evidence", [])}
+        row = _row_for(claim, evidence)
+        self.assertIn("evidence_spans", row)
+        self.assertTrue(row["evidence_spans"])
+
+
+# ---------------------------------------------------------------------------
 # S01–S07: semantic_verifier (Блок C)
 # ---------------------------------------------------------------------------
 

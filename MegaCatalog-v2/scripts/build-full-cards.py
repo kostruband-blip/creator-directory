@@ -39,6 +39,7 @@ def _fix_lead(v):
     return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
 
 from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_profile, mc_root, mc_site
+from scripts.price_classifier import detect_price, PRICE_LABELS
 import html, json, os, pathlib, re, shutil
 
 # Декларативные вкладки витрины из профиля (storefront.tabs).
@@ -448,7 +449,7 @@ CAT_LBL = {
 for _t in STOREFRONT_TABS:
     if _t["key"] not in CAT_LBL:
         CAT_LBL[_t["key"]] = _t["label_ru"]
-PRICE_LBL = {"free": "Бесплатно", "freemium": "Freemium", "paid": "Платный"}
+PRICE_LBL = PRICE_LABELS  # free / freemium / paid / unknown
 SRC_LBL = {
     "official": "официальный сайт",
     "pricing": "страница тарифов",
@@ -506,15 +507,6 @@ def detect_cat(raw):
             best_cat, best_score = key, score
     return best_cat
 
-def detect_price(raw, facts):
-    s = str(raw.get("slug") or "").lower()
-    blob = " ".join(f"{f.get('statement','')} {f.get('quote','')}" for f in facts).lower()
-    if s == "shotcut" or (re.search(r"open[- ]source|открытым исходным кодом", blob) and not re.search(r"\$\s*[1-9]", blob)):
-        return "free"
-    if re.search(r"free plan|start for free|\$0\b|бесплатн\w* (тариф|режим|верси|старт|10 видео)", blob):
-        return "freemium"
-    return "paid"
-
 def clean_lead(raw, facts):
     lead = str((raw.get("editorial") or {}).get("lead") or raw.get("summary") or "").strip()
     if lead and "позиция каталога" not in lead.lower():
@@ -535,7 +527,7 @@ CSS = (
     "h1{margin:6px 0 10px;font-size:30px}h2{margin:26px 0 10px;font-size:19px}h3{margin:0 0 8px;font-size:15px}"
     ".lead{margin:0 0 14px;color:#334155;font-size:15.5px}.badges{display:flex;flex-wrap:wrap;gap:8px}"
     ".b{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eef2ff;color:#3730a3}"
-    ".p-free{background:#dcfce7;color:#166534}.p-freemium{background:#fef3c7;color:#92400e}.p-paid{background:#fee2e2;color:#991b1b}"
+    ".p-free{background:#dcfce7;color:#166534}.p-freemium{background:#fef3c7;color:#92400e}.p-paid{background:#fee2e2;color:#991b1b}.p-unknown{background:#e2e8f0;color:#475569}"
     ".btn{display:inline-block;margin:6px 0 4px;padding:9px 16px;border-radius:9px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:14px;font-weight:600}"
     ".cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}"
     ".box{padding:16px;border-radius:12px;border:1px solid #e2e8f0}.pros{background:#f0fdf4;border-color:#bbf7d0}.cons{background:#fef2f2;border-color:#fecaca}"
@@ -705,7 +697,7 @@ _ru_title = _catalog_title("ru")
 _index_desc = (_catalog_title("ru") + " — каталог с проверенными описаниями, тарифами и первоисточниками.")
 _index_canon = _site_origin() + "/ru/"
 (out_dir / "ru" / "index.html").write_text(
-    shell(_ru_title, f'<main><h1>{esc(_ru_title)}</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}',
+    shell(_ru_title, f'<main><h1>{esc(_ru_title)}</h1><div class="bar"><input id="q" class="q" type="search" placeholder="Поиск по названию или описанию..."><div class="chips"><button class="chip active" data-p="all">Любая цена</button><button class="chip" data-p="free">Бесплатно</button><button class="chip" data-p="freemium">Freemium</button><button class="chip" data-p="paid">Платный</button><button class="chip" data-p="unknown">Неизвестно</button></div><div class="chips">{_cat_btns}</div><p id="cnt" class="cnt">Показано: {len(cards)} из {len(cards)}</p></div><div class="grid">{grid}</div></main>{_filter_js}',
           description=_index_desc, canonical=_index_canon, og_type="website"),
     encoding="utf-8",
 )
