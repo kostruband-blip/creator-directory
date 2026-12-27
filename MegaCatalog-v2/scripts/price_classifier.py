@@ -326,6 +326,53 @@ _NON_PRODUCT_WINDOW_RE = re.compile(
 # Пробный период ДО термина тарифа (trial subscription / пробная подписка).
 _TRIAL_PREFIX_RE = re.compile(r"\btrial\b|пробн", re.I)
 
+# Распространённые аббревиатуры: точка внутри них НЕ разрывает предложение.
+_ABBREVIATIONS = frozenset({
+    "e.g", "i.e", "u.s", "dr", "mr", "mrs", "ms", "inc", "ltd", "co",
+    "etc", "vs", "approx", "dept", "est", "no", "fig", "al", "jr", "sr",
+    "st", "ave", "blvd", "ph.d", "b.a", "m.a", "cf", "resp",
+})
+
+# Максимальная длина окна между термином тарифа и признаком стоимости
+# (название продукта/тарифа/аудитории). Граница предложения всегда
+# ограничивает окно — кап — только защита от бесконечного сканирования.
+_TARIFF_WINDOW_MAX = 80
+
+
+def _sentence_boundary(text: str, pos: int) -> int:
+    """Индекс границы предложения после pos (или len(text)).
+
+    Точка — граница предложения, если за ней идёт пробел/конец и это НЕ
+    десятичная точка (9.99, .99) и НЕ аббревиатура (e.g., u.s., inc.).
+    Аббревиатуры с точкой внутри слова не разрывают окно, когда их точка
+    не завершает предложение.
+    """
+    n = len(text)
+    i = pos
+    while i < n:
+        ch = text[i]
+        if ch in "!?\n":
+            return i
+        if ch == ".":
+            prev = text[i - 1] if i > 0 else ""
+            nxt = text[i + 1] if i + 1 < n else ""
+            # Десятичная точка: 9.99, .99, $9.99.
+            if (prev.isdigit() and nxt.isdigit()) or nxt.isdigit():
+                i += 1
+                continue
+            # Точка + пробел/конец — граница предложения.
+            if not nxt or nxt.isspace():
+                # Аббревиатура: слово до точки — в списке аббревиатур.
+                tok_m = re.search(r"([A-Za-z.]+)\s*$", text[:i])
+                if tok_m:
+                    tok = tok_m.group(1).rstrip(".").lower()
+                    if tok in _ABBREVIATIONS:
+                        i += 1
+                        continue
+                return i
+        i += 1
+    return n
+
 
 def product_tariff_price_match(text: str) -> bool:
     """Роль подтверждённой цены тарифа/членства самого продукта.
@@ -334,19 +381,17 @@ def product_tariff_price_match(text: str) -> bool:
     признак стоимости (is / costs / prices / at / стоит / составляет +
     сумма с валютой) могут отделяться названием продукта, тарифа или
     аудитории в пределах одного простого предложения (без привязки к
-    конкретным брендам). Не срабатывает, когда окно содержит пожертвования,
-    доставку, скидки или пробный период — такие формулировки не подтверждают
-    цену самого продукта.
+    конкретным брендам). Не срабатывает, когда область между термином и
+    признаком стоимости содержит пожертвования, доставку, скидки или пробный
+    период — такие формулировки не подтверждают цену самого продукта.
+    Упоминания доставки/пробного периода ПОСЛЕ приведённой цены возможны и
+    не отменяют подтверждённую цену тарифа.
     """
     if not text:
         return False
     # Прямая форма «цена подписки/членства — сумма».
     for m in _PRICE_OF_TARIFF_RE.finditer(text):
-        sent = text[m.end():]
-        for i, ch in enumerate(sent):
-            if ch in ".!?\n":
-                sent = sent[:i]
-                break
+        sent = text[m.end():_sentence_boundary(text, m.end())]
         if _AMOUNT_RE.search(sent[:40]):
             return True
     for m in _TARIFF_TERM_RE.finditer(text):
@@ -354,18 +399,18 @@ def product_tariff_price_match(text: str) -> bool:
         prefix = text[max(0, m.start() - 40):m.start()]
         if _TRIAL_PREFIX_RE.search(prefix):
             continue
-        # Окно после термина: до конца предложения, максимум 60 символов.
+        # Окно после термина: до границы предложения, максимум 80 символов.
         start = m.end()
-        sent_end = len(text)
-        for i, ch in enumerate(text[start:], start):
-            if ch in ".!?\n":
-                sent_end = i
-                break
-        window = text[start:min(sent_end, start + 60)]
-        if _NON_PRODUCT_WINDOW_RE.search(window):
-            continue
-        # Признак стоимости + сумма в окне.
+        window = text[start:_sentence_boundary(text, start)]
+        if len(window) > _TARIFF_WINDOW_MAX:
+            window = window[:_TARIFF_WINDOW_MAX]
+        # Признак стоимости + сумма в окне. Фильтр не-продуктовых слов
+        # применяется к ОБЛАСТИ МЕЖДУ термином и признаком стоимости —
+        # именно там должно стоять название продукта/тарифа/аудитории.
         for cm in _COST_MARKER_RE.finditer(window):
+            gap = window[:cm.start()]
+            if _NON_PRODUCT_WINDOW_RE.search(gap):
+                continue
             if _AMOUNT_RE.search(window[cm.end():]):
                 return True
     return False
