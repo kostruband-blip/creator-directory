@@ -8,6 +8,94 @@ from scripts.pipeline_guards import parse_json_resilient
 _WS = lambda s: re.sub(r"\s+", " ", str(s or "")).strip()
 _SUBPATHS = ("/tutorials", "/guides", "/use-cases", "/examples", "/docs", "/blog")
 
+
+def _product_brand(bundle: dict, base_url: str) -> str:
+    """Бренд основного продукта для проверки альтернатив."""
+    name = _WS(bundle.get("itemName") or "")
+    # Первый содержательный токен названия — бренд (e.g. "Reading Eggs").
+    toks = [t for t in re.findall(r"[A-Za-zа-яё][\wа-яё-]*", name) if t.lower() not in {
+        "the", "a", "an", "and", "for", "with", "online", "platform",
+    }]
+    brand = toks[0] if toks else ""
+    host = (urlparse(base_url or "").hostname or "").lower().removeprefix("www.")
+    return brand or host
+
+
+def _brand_root(brand: str) -> str:
+    """Корень бренда: первый ключевой токен, больше не разбиваем."""
+    return (brand or "").lower().strip()
+
+
+def _same_brand_or_company(name: str, brand: str) -> bool:
+    """Признак совпадения бренда/компании альтернативы с основным продуктом."""
+    if not name or not brand:
+        return False
+    n = name.lower().strip()
+    b = _brand_root(brand)
+    if not b:
+        return False
+    # Полное или частичное совпадение бренда.
+    if n == b or b in n or n in b:
+        return True
+    # Бренд-токены перекрываются по значимым словам.
+    n_toks = {t for t in re.findall(r"[a-zа-яё][\wа-яё-]*", n)}
+    b_toks = {t for t in re.findall(r"[a-zа-яё][\wа-яё-]*", b)}
+    if b_toks and (b_toks <= n_toks or n_toks & b_toks):
+        return True
+    return False
+
+
+def _brand_ownership_confirmed(name: str, brand: str, page_texts: list[str]) -> bool:
+    """Принадлежность альтернативы бренду подтверждена текстами страниц.
+
+    Не подтверждённая принадлежность — альтернатива остаётся на
+    проверке (ownership_unverified), не объявляется собственным.
+    """
+    if not name or not brand:
+        return False
+    blob = " ".join(page_texts)
+    # Явное упоминание ownership/company/same-brand в тексте.
+    if re.search(
+        r"(same (brand|company)|own (brand|company)|бренд|компания)\b",
+        blob, re.I) and _same_brand_or_company(name, brand):
+        return True
+    return False
+
+
+def _is_brand_product(name: str, brand: str) -> bool:
+    """Альтернатива — продукт того же бренда (product), не компания."""
+    n = (name or "").lower()
+    b = _brand_root(brand)
+    # "Reading Eggs Math" — продукт бренда Reading Eggs.
+    if b and n.startswith(b):
+        return True
+    # "Product X by <brand>" / "<brand> <product>".
+    if b and re.search(rf"\b{re.escape(b)}\b", n):
+        return True
+    return False
+
+
+def _is_own_feature(name: str, item_name: str, page_texts: list[str]) -> bool:
+    """Альтернатива — собственная функция/возможность основного продукта."""
+    if not name:
+        return False
+    n = name.lower().strip()
+    base = _WS(item_name).lower()
+    # Под pangalan и ключевые функции продукта.
+    blob = " ".join(page_texts).lower()
+    # Собственная функция: упоминание name в тексте продукта + короткий
+    # names производных.
+    if base and (base in n or n in base) and len(n) <= len(base) + 12:
+        return True
+    if n and n in blob and len(n) <= 40:
+        # Функция продукта, упомянутая в его же тексте.
+        feat_markers = (
+            "feature", "возможность", "функция", "capability", "опция",
+        )
+        if any(m in n for m in feat_markers):
+            return True
+    return False
+
 def validate_use_case(uc: dict, page_texts: list[str]) -> tuple[str, list[str]]:
     missing = []
     if not isinstance(uc, dict):
@@ -155,13 +243,53 @@ def run_for_slug(slug: str) -> dict:
         uc["missing_evidence"] = miss
         checked_ucs.append(uc)
 
-    checked_alts = [
-        a for a in raw_alts
-        if isinstance(a, dict)
-        and _WS(a.get("name"))
-        and len(_WS(a.get("exact_quote"))) >= 10
-        and any(_WS(a.get("exact_quote")).lower() in pt for pt in page_texts)
-    ]
+    # Блок 5: альтернативы отклоняются с конкретной причиной. При
+    # неподтверждённой принадлежности (same_brand/same_company) альтернатива
+    # не объявляется собственным продуктом — остаётся на проверке
+    # (ownership_unverified). Нуль валидных внешних альтернатив —
+    # диагностика, не тихое отбрасывание.
+    brand = _product_brand(bundle, base_url)
+
+    def _rejection_reason(alt: dict) -> str | None:
+        """Причина отклонения альтернативы или None приём."""
+        name = _WS(alt.get("name"))
+        # Одна и та же компания/бренд — это собственный продукт, не
+        # альтернатива. Не подтверждённая принадлежность — на проверке.
+        if brand and _same_brand_or_company(name, brand):
+            if _brand_ownership_confirmed(name, brand, page_texts):
+                return "same_brand_product" if _is_brand_product(name, brand) else "same_company_product"
+            return "ownership_unverified"
+        # Собственная функция/возможность продуктивного продукта.
+        if _is_own_feature(name, item_name, page_texts):
+            return "own_feature"
+        # Недопустимая альтернатива по содержимому/не сравнение.
+        if not (_WS(alt.get("exact_quote")) and len(_WS(alt.get("exact_quote"))) >= 10):
+            return "not_comparable"
+        if not any(_WS(alt.get("exact_quote")).lower() in pt for pt in page_texts):
+            return "not_comparable"
+        return None
+
+    checked_alts = []
+    rejected_alts = []
+    for alt in raw_alts:
+        if not isinstance(alt, dict):
+            rejected_alts.append({"name": "", "reason": "not_comparable"})
+            continue
+        reason = _rejection_reason(alt)
+        if reason is None:
+            checked_alts.append(alt)
+        else:
+            rejected_alts.append({
+                "name": _WS(alt.get("name")) or None,
+                "reason": reason,
+            })
+    # Нуль валидных внешних альтернатив — явная диагностика.
+    alternatives_diagnostics = {
+        "valid_count": len(checked_alts),
+        "rejected_count": len(rejected_alts),
+        "rejected": rejected_alts,
+        "zero_valid_alternatives": len(checked_alts) == 0,
+    }
     sup_n = sum(1 for u in checked_ucs if u["evidence_status"] == "supported")
     par_n = sum(1 for u in checked_ucs if u["evidence_status"] == "partial")
     overall = "supported" if sup_n else ("partial" if par_n else "insufficient")
@@ -169,6 +297,7 @@ def run_for_slug(slug: str) -> dict:
         "evidence_status": overall,
         "use_cases": checked_ucs,
         "alternatives": checked_alts,
+        "alternative_diagnostics": alternatives_diagnostics,
         "missing_evidence": [] if sup_n else ["No fully step-verified workflow found"],
     }
     (run_dir / "use-cases.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

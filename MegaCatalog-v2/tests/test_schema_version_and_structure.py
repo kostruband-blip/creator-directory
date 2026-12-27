@@ -1,0 +1,221 @@
+"""Тесты ТЗ: политика schema_version, структурный валидатор (Блок 2),
+проверка offsets цитат (Блок 3), request_id сетевого слоя (Блок 1).
+"""
+
+import json
+import unittest
+
+from scripts.schema_version import (
+    CURRENT_SCHEMA_VERSION, SCHEMA_STATUS_CURRENT, SCHEMA_STATUS_LEGACY,
+    SCHEMA_STATUS_UNKNOWN_FUTURE, make_diagnostic, normalize_schema_version,
+    read_schema_version,
+)
+from scripts.pipeline_guards import (
+    validate_response_structure, parse_json_diagnosed_strict,
+)
+from research.gemini_pipeline import _match_claim_spans, _match_span
+
+
+class SchemaVersionPolicyTests(unittest.TestCase):
+    """Пункт 1: политика schema_version."""
+
+    def test_new_record_has_current_version(self):
+        rec = make_diagnostic("test-kind", foo="bar")
+        self.assertEqual(rec["schema_version"], CURRENT_SCHEMA_VERSION)
+        self.assertEqual(rec["kind"], "test-kind")
+        self.assertEqual(rec["foo"], "bar")
+
+    def test_missing_version_is_legacy_not_error(self):
+        self.assertIsNone(read_schema_version({"kind": "x"}))
+        status = normalize_schema_version({"kind": "x"})[1]
+        self.assertEqual(status, SCHEMA_STATUS_LEGACY)
+
+    def test_current_version(self):
+        status = normalize_schema_version(
+            {"schema_version": CURRENT_SCHEMA_VERSION})[1]
+        self.assertEqual(status, SCHEMA_STATUS_CURRENT)
+
+    def test_unknown_future_version_is_explicit(self):
+        status = normalize_schema_version(
+            {"schema_version": CURRENT_SCHEMA_VERSION + 5})[1]
+        self.assertEqual(status, SCHEMA_STATUS_UNKNOWN_FUTURE)
+        self.assertTrue(
+            normalize_schema_version(
+                {"schema_version": CURRENT_SCHEMA_VERSION + 5})[1]
+            == SCHEMA_STATUS_UNKNOWN_FUTURE
+        )
+
+    def test_non_dict_is_legacy(self):
+        status = normalize_schema_version([1, 2, 3])[1]
+        self.assertEqual(status, SCHEMA_STATUS_LEGACY)
+
+    def test_normalization_does_not_mutate(self):
+        src = {"schema_version": CURRENT_SCHEMA_VERSION + 1, "x": 1}
+        snapshot = dict(src)
+        normalize_schema_version(src)
+        self.assertEqual(src, snapshot)
+
+
+class StructureValidatorTests(unittest.TestCase):
+    """Блок 2: явный структурный валидатор."""
+
+    def test_valid_structure_no_errors(self):
+        data = {"claims": [{
+            "category": "pricing", "statement": "s",
+            "source_url": "https://a", "quote": "q",
+        }]}
+        self.assertEqual(validate_response_structure(data), [])
+
+    def test_root_not_object(self):
+        errors = validate_response_structure([1, 2, 3])
+        self.assertTrue(errors)
+        self.assertEqual(errors[0]["reason"], "root_not_object")
+
+    def test_missing_required_section(self):
+        errors = validate_response_structure({"other": []})
+        self.assertTrue(any(
+            e["reason"] == "missing_required_section" for e in errors))
+
+    def test_claims_not_list(self):
+        errors = validate_response_structure({"claims": "nope"})
+        self.assertTrue(any(
+            e["reason"] == "claims_not_list" for e in errors))
+
+    def test_claim_missing_required_field(self):
+        errors = validate_response_structure({"claims": [
+            {"category": "pricing", "statement": "s"}]})
+        reasons = {e["reason"] for e in errors}
+        self.assertIn("missing_required_field", reasons)
+
+    def test_claim_not_object(self):
+        errors = validate_response_structure({"claims": ["nope"]})
+        self.assertTrue(any(e["reason"] == "claim_not_object" for e in errors))
+
+    def test_invalid_category(self):
+        errors = validate_response_structure({"claims": [
+            {"category": "bogus", "statement": "s",
+             "source_url": "u", "quote": "q"}]})
+        self.assertTrue(any(
+            e["reason"] == "invalid_category" and e.get("category") == "bogus"
+            for e in errors))
+
+    def test_invalid_status(self):
+        errors = validate_response_structure({"claims": [
+            {"category": "pricing", "statement": "s",
+             "source_url": "u", "quote": "q", "status": "bogus"}]})
+        self.assertTrue(any(
+            e["reason"] == "invalid_status" for e in errors))
+
+    def test_nested_metadata_source_evidence(self):
+        errors = validate_response_structure({"claims": [{
+            "category": "pricing", "statement": "s",
+            "source_url": "u", "quote": "q",
+            "metadata": "not-a-dict",
+            "source": "not-a-dict",
+            "evidence": "not-a-list",
+        }]})
+        reasons = {e["reason"] for e in errors}
+        self.assertIn("metadata_not_object", reasons)
+        self.assertIn("source_not_object", reasons)
+        self.assertIn("evidence_not_list", reasons)
+
+    def test_evidence_entry_not_object(self):
+        errors = validate_response_structure({"claims": [{
+            "category": "pricing", "statement": "s",
+            "source_url": "u", "quote": "q",
+            "evidence": ["not-a-dict"],
+        }]})
+        self.assertTrue(any(
+            e["reason"] == "evidence_not_object" for e in errors))
+
+    def test_parse_json_diagnosed_strict(self):
+        good = '{"claims":[{"category":"pricing","statement":"s","source_url":"u","quote":"q"}]}'
+        diag = parse_json_diagnosed_strict(good)
+        self.assertEqual(diag["error"], None)
+        self.assertEqual(diag["structure_errors"], [])
+        bad = '{"claims":[{"category":"nope"}]}'
+        diag2 = parse_json_diagnosed_strict(bad)
+        self.assertTrue(diag2["structure_errors"])
+
+
+class OffsetsVerificationTests(unittest.TestCase):
+    """Блок 3: проверка original_quote == source_text[start:end]."""
+
+    def test_exact_match_offsets_verify(self):
+        text = "The product costs $10 per month. It supports 10 users."
+        quote = "The product costs $10 per month."
+        m = _match_span(quote, text)
+        self.assertIsNotNone(m)
+        self.assertEqual(m["mode"], "exact")
+        self.assertEqual(text[m["start_offset"]:m["end_offset"]], quote)
+
+    def test_multi_span_claim(self):
+        page_text = "First sentence about features. Second sentence about pricing."
+        claim = {
+            "quote": "First sentence about features.",
+            "evidence_spans": [
+                {"quote": "First sentence about features.", "source_url": ""},
+                {"quote": "Second sentence about pricing.", "source_url": ""},
+            ],
+        }
+        mtype, records = _match_claim_spans(claim, page_text)
+        self.assertEqual(mtype, "multi_span")
+        self.assertEqual(len(records), 2)
+        for rec in records:
+            start, end = rec["start_offset"], rec["end_offset"]
+            self.assertEqual(page_text[start:end], rec["original_quote"])
+            self.assertTrue(rec["offsets_verified"])
+
+    def test_ambiguous_quote_flagged(self):
+        text = "Costs $10. Costs $10."
+        quote = "Costs $10."
+        claim = {"quote": quote, "evidence_spans": [
+            {"quote": quote, "source_url": ""}]}
+        mtype, records = _match_claim_spans(claim, text)
+        self.assertIsNotNone(mtype)
+        rec = records[0]
+        self.assertTrue(rec["ambiguous_quote"])
+        self.assertEqual(rec["quote_occurrences"], 2)
+
+    def test_unmatched_claim_returns_none(self):
+        claim = {"quote": "nonexistent", "evidence_spans": [
+            {"quote": "nonexistent", "source_url": ""}]}
+        self.assertIsNone(_match_claim_spans(claim, "some other text"))
+
+
+class RequestIdTests(unittest.TestCase):
+    """Блок 1: единый request_id."""
+
+    def test_make_request_id(self):
+        from research.automatic_pipeline import make_request_id
+        rid = make_request_id("batch-1", "reading-eggs", 0)
+        self.assertEqual(rid, "batch-1:reading-eggs:0")
+
+    def test_request_id_in_fetch_page_result(self):
+        # fetch_page без сети: проверяем структуру результата.
+        from research.automatic_pipeline import fetch_page
+        # Не вызываем сеть — проверяем контракт через inject-able.
+        # Заменяем _fetch_page_direct и _jina_fallback_raw.
+        import research.automatic_pipeline as ap
+        orig_direct, orig_fb = ap._fetch_page_direct, ap._jina_fallback_raw
+        try:
+            ap._fetch_page_direct = lambda url, request_id="": (
+                {"text": "short", "url": url, "final_url": url,
+                 "http_status": 200, "request_id": request_id})
+            ap._jina_fallback_raw = lambda url, request_id="": (
+                "URL Source: https://example.com\nFinal URL: https://example.com/x\nMarkdown Content:\n"
+                + "x" * 2000)
+            res = fetch_page("https://example.com", request_id="req-42")
+            self.assertEqual(res["request_id"], "req-42")
+            self.assertEqual(res["requested_url"], "https://example.com")
+            self.assertEqual(res["final_url"], "https://example.com/x")
+            self.assertEqual(res["via"], "fallback")
+            self.assertEqual(res["target_http_status"], 200)
+            self.assertEqual(res["proxy_http_status"], 200)
+        finally:
+            ap._fetch_page_direct = orig_direct
+            ap._jina_fallback_raw = orig_fb
+
+
+if __name__ == "__main__":
+    unittest.main()

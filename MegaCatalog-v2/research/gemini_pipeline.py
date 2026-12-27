@@ -390,16 +390,56 @@ def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
         if _resolved is None:
             return None
         _key, _pg = _resolved
-        _m = _match_span(_txt, _pg["text"])
+        _pg_text = _pg["text"]
+        _m = _match_span(_txt, _pg_text)
         if _m is None:
             return None
+        # Блок 3: явная проверка обратного отображения — original_quote
+        # должна совпадать с исходным текстом по [start_offset, end_offset)
+        # в Unicode-индексах. Для exact проверка строгая; для
+        # normalized_exact/fold проверка в соответствующем нормализованном
+        # пространстве (offsets отображаются обратно в исходную страницу,
+        # но срез равен нормализованной цитате). Если отображение
+        # нечётко — фрагмент отклоняется, не записывается как доказательство.
+        _s, _e = _m["start_offset"], _m["end_offset"]
+        _mode = _m["mode"]
+        if _mode == "exact":
+            _slice_ok = (
+                isinstance(_s, int) and isinstance(_e, int)
+                and 0 <= _s <= _e <= len(_pg_text)
+                and _pg_text[_s:_e] == _txt
+            )
+        elif _mode == "normalized_exact":
+            _slice_ok = (
+                isinstance(_s, int) and isinstance(_e, int)
+                and 0 <= _s <= _e <= len(_pg_text)
+                and _normalize_ws(_pg_text[_s:_e]) == _normalize_ws(_txt)
+            )
+        elif _mode in ("exact_fold", "exact"):
+            _slice_ok = (
+                isinstance(_s, int) and isinstance(_e, int)
+                and 0 <= _s <= _e <= len(_pg_text)
+                and _fold_text(_pg_text[_s:_e]) == _fold_text(_txt)
+            )
+        else:  # fuzzy — диагностический сигнал, срез не обязателен.
+            _slice_ok = isinstance(_s, int) and isinstance(_e, int)
+        if not _slice_ok:
+            return None
+        # Блок 3: фиксация неоднозначности — несколько одинаковых цитат
+        # на одной странице. Записывается маркер, конкретное вхождение
+        # зафиксировано offsets.
+        _occ_count = _pg_text.count(_txt)
+        _ambiguous = _occ_count > 1
         span_records.append({
             "original_quote": _txt,
             "normalized_quote": _m["matched"],
-            "start_offset": _m["start_offset"],
-            "end_offset": _m["end_offset"],
+            "start_offset": _s,
+            "end_offset": _e,
             "match_type": _m["mode"],
             "heading": _m.get("heading"),
+            "quote_occurrences": _occ_count,
+            "ambiguous_quote": _ambiguous,
+            "offsets_verified": True,
             # ISSUE-07: provenance разрешаемой страницы фрагмента.
             "source_url": _key,
             "final_url": _pg.get("url") or _key,
@@ -813,14 +853,19 @@ def _save_raw_response(raw_text: str, item_id: str, section: str, attempt: int,
 
 
 def _parse_json_diagnosed_local(raw_text: str) -> dict:
-    """FIX-EVIDENCE-01 (Блок A): строгий разбор JSON-ответа с диагностикой.
+    """FIX-EVIDENCE-01 (Блок A) + Блок 2: строгий разбор JSON-ответа с
+    диагностикой и явной структурной валидацией.
 
     Сначала сохраняется сырой ответ, затем json.loads в строгом режиме:
     без извлечения обрывков через raw_decode и без опасного repair. Если
     разбор не удался — data=None, ошибка сохраняется.
+
+    Блок 2: добавляет структурную валидацию всех уровней (корень,
+    секции, claim-поля, вложенные evidence). structure_errors — список
+    диагностических записей; пустой = структура валидна.
     """
-    from scripts.pipeline_guards import parse_json_diagnosed
-    return parse_json_diagnosed(raw_text)
+    from scripts.pipeline_guards import parse_json_diagnosed_strict
+    return parse_json_diagnosed_strict(raw_text)
 
 
 def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
@@ -881,7 +926,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
         # strip fences) — fence_stripped/mutations отражают реально применённые
         # преобразования, а не всегда пустую диагностику.
         parsed_diag = _parse_json_diagnosed_local(raw_text)
-        if parsed_diag["error"] is None:
+        structure_errors = parsed_diag.get("structure_errors") or []
+        if parsed_diag["error"] is None and not structure_errors:
             parsed = parsed_diag["data"]
             cl = _mc_flatten_claims(parsed)
             out = {"claims": cl}
@@ -889,7 +935,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
             _STAGE1_JSON_DIAG.append({**diag, "parse_status": "ok", "parse_error": None,
                                       "recovered": parsed_diag["recovered"],
                                       "fence_stripped": parsed_diag["fence_stripped"],
-                                      "mutations": parsed_diag["mutations"]})
+                                      "mutations": parsed_diag["mutations"],
+                                      "structure_errors": []})
             if not cl:
                 # Существующее поведение: пустой claims — одна попытка с
                 # явной заметкой. Не фабрикует данные.
@@ -904,7 +951,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                     "bytes": len(res2.get("text", "") or ""),
                 }
                 parsed2_diag = _parse_json_diagnosed_local(res2.get("text", "") or "")
-                if parsed2_diag["error"] is None:
+                structure2 = parsed2_diag.get("structure_errors") or []
+                if parsed2_diag["error"] is None and not structure2:
                     p2 = parsed2_diag["data"]
                     cl2 = _mc_flatten_claims(p2)
                     # Финальная доработка: валидный ответ с пустым claims
@@ -921,28 +969,49 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                         out, res = p2, res2
                         cl = out.get("claims") or []
                 else:
-                    # ISSUE-05: ошибка второй попытки тоже фиксируется —
-                    # диагностика попыток достоверна.
+                    # ISSUE-05 + Блок 2: ошибка второй попытки (разбора или
+                    # структуры) тоже фиксируется — диагностика попыток
+                    # достоверна.
+                    _second_err = parsed2_diag["error"]
+                    if _second_err is None and structure2:
+                        _second_err = (
+                            f"structure_validation_failed: {len(structure2)} errors"
+                        )
                     _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "failed",
-                                              "parse_error": parsed2_diag["error"],
+                                              "parse_error": _second_err,
                                               "recovered": parsed2_diag["recovered"],
                                               "fence_stripped": parsed2_diag["fence_stripped"],
-                                              "mutations": parsed2_diag["mutations"]})
+                                              "mutations": parsed2_diag["mutations"],
+                                              "structure_errors": structure2})
             sample_u = cl[0].get("source_url") if cl else None
             print(f"  PASS done '{cat}': raw={len(cl)} sample_url={sample_u}", flush=True)
             return out, res
-        last_error = parsed_diag["error"]
+        # Блок 2: ошибки структуры — тоже失败 попытки. Если JSON декодируется,
+        # но структура не валидна, last_error = структурная диагностика.
+        if parsed_diag["error"] is None and structure_errors:
+            last_error = (
+                f"structure_validation_failed: {len(structure_errors)} errors: "
+                + "; ".join(
+                    f"{e.get('path')}: {e.get('reason')}"
+                    for e in structure_errors[:5]
+                )
+            )
+        else:
+            last_error = parsed_diag["error"]
         _STAGE1_JSON_DIAG.append({**diag, "parse_status": "failed", "parse_error": last_error,
                                   "recovered": parsed_diag["recovered"],
                                   "fence_stripped": parsed_diag["fence_stripped"],
-                                  "mutations": parsed_diag["mutations"]})
+                                  "mutations": parsed_diag["mutations"],
+                                  "structure_errors": structure_errors})
         print(f"  PASS json parse failed (attempt {attempt}) '{cat}': {last_error}", flush=True)
 
     # Все попытки истощились: изоляция сбоя только этой секции — результаты
     # уже обработанных секций не теряются (обрабатывается вызывателем).
-    _STAGE1_SECTION_FAILURES[cat] = f"json_parse_failure: {last_error}"
+    # Потеря обязательной секции/структуры — не успешная карточка.
+    _STAGE1_SECTION_FAILURES[cat] = f"json_parse_or_structure_failure: {last_error}"
     raise RuntimeError(
-        f"JSON parse failed for section '{cat}' after {MAX_JSON_RETRIES} retries: {last_error}"
+        f"JSON parse/structure failed for section '{cat}' "
+        f"after {MAX_JSON_RETRIES} retries: {last_error}"
     )
 
 

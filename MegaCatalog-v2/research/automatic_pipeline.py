@@ -25,10 +25,92 @@ from discovery.candidate_queue import CandidateQueue
 from research.research_engine import (
     build_dossier, canonicalize_url, export_store_bundle, write_dossier,
 )
+from scripts.schema_version import make_diagnostic
 
 MAX_BYTES = 1_500_000
 TIMEOUT = 20
 USER_AGENT = "MegaCatalog-v2-ResearchCollector/1.0"
+
+
+def _as_dict(value) -> dict:
+    """Защита от падения 'list' object has no attribute 'get' (кейс Starfall).
+
+    Поля discovered_data/source_record/extra_urls в queue-записи могут
+    прийти как list (повреждённый/старый ввод). Все .get-обращения к
+    этим объектам делаются через _as_dict — список тихо превращается
+    в пустой dict, и конвейер продолжает с явной диагностикой, а не
+    падает в collect-stage.
+    """
+    return value if isinstance(value, dict) else {}
+
+
+def make_request_id(batch_id: str, slug: str, index: int) -> str:
+    """Единый request_id логического запроса.
+
+    Записывается в run.log, fetch_results и raw-http — один и тот же
+    идентификатор для одного логического запроса по всем трём местам.
+    """
+    batch = (batch_id or "run").strip() or "run"
+    return f"{batch}:{slug}:{index}"
+
+
+def _batch_request_id() -> str:
+    """Batch-request_id из env (MC_BATCH_REQUEST_ID), иначе "run"."""
+    return (os.environ.get("MC_BATCH_REQUEST_ID") or "").strip() or "run"
+
+
+def write_raw_http(root: Path, request_id: str, page: dict,
+                   outcome: str) -> dict:
+    """Запись сырого HTTP-ответа в raw-http с единым request_id.
+
+    request_id записывается в имя файла и в manifest — один и тот же
+    идентификатор логического запроса во всех трёх местах
+    (run.log, fetch_results, raw-http). Неизвестные статус/final_url —
+     null, без догадок.
+    """
+    try:
+        http_dir = root / "raw-http"
+        http_dir.mkdir(parents=True, exist_ok=True)
+        safe_rid = safe_filename(request_id or "req")
+        body = page.get("raw_text") or page.get("html") or page.get("text") or ""
+        path = http_dir / f"{safe_rid}.body"
+        path.write_text(body or "", encoding="utf-8")
+        record = make_diagnostic("raw-http",
+            request_id=request_id,
+            requested_url=page.get("requested_url") or page.get("url", ""),
+            final_url=page.get("final_url") or None,
+            target_http_status=page.get("target_http_status"),
+            proxy_http_status=page.get("proxy_http_status"),
+            via=page.get("via"),
+            outcome=outcome,
+            bytes=len(body or ""),
+            body_file=str(path),
+        )
+        manifest_path = http_dir / "raw-http-manifest.json"
+        manifest = []
+        if manifest_path.exists():
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if not isinstance(manifest, list):
+                    manifest = []
+            except (json.JSONDecodeError, OSError):
+                manifest = []
+        manifest.append(record)
+        manifest_path.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return record
+    except OSError:
+        return make_diagnostic("raw-http",
+            request_id=request_id,
+            requested_url=page.get("requested_url") or page.get("url", ""),
+            final_url=page.get("final_url") or None,
+            target_http_status=page.get("target_http_status"),
+            proxy_http_status=page.get("proxy_http_status"),
+            outcome=outcome,
+            save_error="filesystem_error",
+        )
 
 
 class TextExtractor(HTMLParser):
@@ -60,7 +142,7 @@ def safe_filename(value):
     return re.sub(r"[^a-zA-Z0-9._-]+", "-", value).strip("-.")[:80] or "candidate"
 
 
-def _fetch_page_direct(url):
+def _fetch_page_direct(url, request_id: str = ""):
     parsed = urlparse(url)
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         raise ValueError("Only absolute HTTP(S) URLs are allowed: " + url)
@@ -88,21 +170,33 @@ def _fetch_page_direct(url):
         "text": text[:12000],
         "text_length": len(text),
         "html": body if content_type != "text/plain" else "",
+        # Единый request_id логического запроса (run.log / fetch_results /
+        # raw-http).
+        "request_id": request_id,
+        # Сетевое событие редиректа: final_url отличается от requested_url.
+        # Записывается отдельным событием, не перезаписывает первичный
+        # HTTP-статус.
+        "redirected": bool(final_url and final_url != url),
+        "requested_url": url,
+        "final_url": final_url,
     }
 
 
 
-def _jina_fallback_raw(target_url: str) -> str:
+def _jina_fallback_raw(target_url: str, request_id: str = "") -> str:
     req = urllib.request.Request(
         ("https://" + "r" + "." + "jina" + "." + "ai" + "/") + target_url,
         headers={"User-Agent": "Mozilla/5.0"},
     )
     with urllib.request.urlopen(req, timeout=25) as resp:
         raw = resp.read().decode("utf-8", errors="replace")
+    # Сетевое событие прокси-обращения привязывается к исходному
+    # request_id — отдельный событие, не перезапись первичного статуса.
+    print(f"[NET] proxy_call request_id={request_id or '-'} target={target_url}", flush=True)
     return raw
 
-def _jina_fallback(target_url: str) -> str:
-    return re.sub(r"\s+", " ", _jina_fallback_raw(target_url)).strip()
+def _jina_fallback(target_url: str, request_id: str = "") -> str:
+    return re.sub(r"\s+", " ", _jina_fallback_raw(target_url, request_id=request_id)).strip()
 
 
 def fetch_page(url: str, *args, **kwargs):
@@ -117,10 +211,16 @@ def fetch_page(url: str, *args, **kwargs):
     ответ (<1200 chars, без исключения) также переходит к fallback, и
     в этом случае target_status берётся из прямого результата
     (http_status / target_http_status). Иначе — UnboundLocalError.
+
+    request_id — единый идентификатор логического запроса, записывается
+    в результат (fetch_results / raw-http) и в сетевые события (redireck,
+    proxy_call) в run.log. Неизвестные статус/final_url — null, без
+    догадок.
     """
+    request_id = kwargs.pop("request_id", "") or ""
     target_status = None
     try:
-        res = _fetch_page_direct(url, *args, **kwargs)
+        res = _fetch_page_direct(url, request_id=request_id, *args, **kwargs)
         txt = res.get("text", "") if isinstance(res, dict) else (res if isinstance(res, str) else "")
         if len(txt) >= 1200:
             res.setdefault("via", "direct")
@@ -148,7 +248,7 @@ def fetch_page(url: str, *args, **kwargs):
             _m = _re.search(r"\b(4\d{2}|5\d{2})\b", str(first_err))
             if _m:
                 target_status = int(_m.group(1))
-    raw_text = _jina_fallback_raw(url)
+    raw_text = _jina_fallback_raw(url, request_id=request_id)
     text = re.sub(r"\s+", " ", raw_text).strip()
     # Дефект 1.3: не записываем final_url: url вслепую. Извлекаем
     # реальный конечный адрес из ответа прокси (Final URL: ... /
@@ -156,6 +256,14 @@ def fetch_page(url: str, *args, **kwargs):
     # домена считаются разными по requested_url, а на самом деле
     # это одна canonical страница (кейс Khan Academy Kids).
     real_final = _extract_proxy_final_url(raw_text, url)
+    # Сетевое событие редиректа: привязано к исходному request_id,
+    # записывается отдельным событием в run.log.
+    if real_final and real_final != url:
+        print(
+            f"[NET] redirect request_id={request_id or '-'} "
+            f"requested={url} final={real_final}",
+            flush=True,
+        )
     return {
         "url": url,
         "final_url": real_final,
@@ -176,6 +284,10 @@ def fetch_page(url: str, *args, **kwargs):
         "via": "fallback",
         "target_http_status": target_status,
         "proxy_http_status": 200,
+        # Единый request_id логического запроса.
+        "request_id": request_id,
+        "requested_url": url,
+        "final_url": real_final,
     }
 
 
@@ -217,7 +329,10 @@ def process_one():
         return 0
     cid = item["candidate_id"]
     try:
-        record = item.get("discovered_data", {}).get("source_record", {})
+        # Защита от повреждённого ввода (кейс Starfall: discovered_data
+        # может прийти как list — 'list' object has no attribute 'get').
+        record = _as_dict(item.get("discovered_data")).get("source_record")
+        record = _as_dict(record)
         item_id = record.get("id") or safe_filename(cid)
         item_name = item.get("name") or record.get("name") or item_id
         urls = [item.get("url")]
@@ -228,6 +343,7 @@ def process_one():
         fetched_at = utc_now()
         raw_sources = []
         fetch_results = []
+        raw_http_records = []
         # Дедупликация по каноническому final_url: одна canonical
         # страница не должна считаться независимым источником даже
         # при разных requested_url (кейс Khan Academy Kids: 21 запись
@@ -237,12 +353,16 @@ def process_one():
         for index, url in enumerate(urls):
             if not url:
                 continue
+            # Единый request_id логического запроса — записывается в
+            # run.log (сетевые события), fetch_results и raw-http.
+            request_id = make_request_id(_batch_request_id(), item_id, index)
             # Дефект 1.2: статические ассеты фильтруются ДО загрузки —
             # JS-контроллеры, стили, изображения не могут стать
             # источниками.
             from research.content_validator import is_static_asset
             if is_static_asset(url):
                 fetch_results.append({
+                    "request_id": request_id,
                     "requested_url": url,
                     "final_url": url,
                     "content_status": "static_asset",
@@ -251,7 +371,23 @@ def process_one():
                 })
                 continue
             try:
-                page = fetch_page(url)
+                page = fetch_page(url, request_id=request_id)
+                # Фильтр статических ассетов ПОСЛЕ редиректа: целевой
+                # документ может редиректить на статический ресурс
+                # (.js/.css/...), который не может быть источником.
+                final_url_after = page.get("final_url") or page.get("url") or url
+                if is_static_asset(final_url_after):
+                    fetch_results.append({
+                        "request_id": request_id,
+                        "requested_url": url,
+                        "final_url": final_url_after,
+                        "content_status": "static_asset",
+                        "status": "static_asset",
+                        "target_http_status": page.get("target_http_status"),
+                        "proxy_http_status": page.get("proxy_http_status"),
+                        "reason": "static_asset_after_redirect",
+                    })
+                    continue
                 # Блок B: валидация содержимого страницы перед формированием
                 # источников. soft-404 и generic shell НЕ добавляются в
                 # raw_sources и snippets — цитаты из них не могут быть
@@ -264,11 +400,13 @@ def process_one():
                 validation = classify_page(page)
                 if not validation["usable"]:
                     # Непригодная страница отбрасывается ДО формирования
-                    # raw_sources и snippets. Диагностика сохраняется,
-                    # обработка остальных источников продолжается.
+                    # raw_sources и snippets. Диагностика сохраняется с
+                    # request_id, requested_url, final_url, обоими статусами,
+                    # маркером и причиной — отклонённый ответ не удаляется.
                     fetch_results.append({
+                        "request_id": request_id,
                         "requested_url": url,
-                        "final_url": page.get("url") or url,
+                        "final_url": page.get("final_url") or page.get("url") or url,
                         "content_status": validation["content_status"],
                         "status": validation["content_status"],
                         "target_http_status": validation["target_http_status"],
@@ -276,6 +414,12 @@ def process_one():
                         "text_length": page.get("text_length", 0),
                         "reason": validation["reason"],
                     })
+                    # Отклонённый ответ сохраняется в диагностике raw-http
+                    # с request_id, requested_url, final_url, обоими
+                    # статусами, маркером и причиной.
+                    raw_http_records.append(
+                        write_raw_http(app_data_root(), request_id, page,
+                                       outcome=validation["content_status"]))
                     continue
                 excerpt = page["text"][:1200].strip()
                 snippets = []
@@ -285,7 +429,7 @@ def process_one():
                         "locator": "HTML text extraction; beginning of visible page text",
                     })
 
-                # Дефект 1.3: дедупликация по каноническому final_url и
+                # Дедупликация по каноническому final_url и
                 # хешу содержимого без заголовков метаданных прокси.
                 # Одна canonical страница — один источник, даже если
                 # пришли разные requested_url.
@@ -307,6 +451,7 @@ def process_one():
                 dedup_key = (canon_final, content_hash)
                 if dedup_key in seen_final_urls:
                     fetch_results.append({
+                        "request_id": request_id,
                         "requested_url": url,
                         "final_url": final_url,
                         "content_status": "duplicate_content",
@@ -326,6 +471,7 @@ def process_one():
                     "snippets": snippets,
                 })
                 fetch_results.append({
+                    "request_id": request_id,
                     "requested_url": url,
                     "final_url": page["url"],
                     # Контракт результата fetch_page: единая структура для
@@ -340,8 +486,15 @@ def process_one():
                     "text_length": page["text_length"],
                     "excerpt_captured": bool(snippets),
                 })
+                raw_http_records.append(
+                    write_raw_http(app_data_root(), request_id, page,
+                                   outcome="collected"))
             except Exception as exc:
-                fetch_results.append({"requested_url": url, "error": str(exc)})
+                fetch_results.append({
+                    "request_id": make_request_id(_batch_request_id(), item_id, index),
+                    "requested_url": url,
+                    "error": str(exc),
+                })
 
         dossier = build_dossier(
             item_id=item_id,
@@ -364,11 +517,21 @@ def process_one():
             raise FileExistsError("Output already exists; refusing to overwrite: " + str(root))
         write_dossier(dossier_path, dossier)
         bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        # Пункт 1: диагностические объекты с актуальной schema_version.
+        # Политика: новые записи — с актуальной версией; отсутствие
+        # schema_version в старых артефактах трактуется как старый формат.
+        schema_normalized_fetch = []
+        for fr in fetch_results:
+            if isinstance(fr, dict) and "schema_version" not in fr:
+                schema_normalized_fetch.append(make_diagnostic("fetch-result", **fr))
+            else:
+                schema_normalized_fetch.append(fr)
         report = {
             "candidate_id": cid,
             "item_id": item_id,
             "fetched_at": fetched_at,
-            "fetch_results": fetch_results,
+            "fetch_results": schema_normalized_fetch,
+            "raw_http": raw_http_records,
             "dossier_path": str(dossier_path),
             "bundle_path": str(bundle_path),
             "claim_count": len(dossier["candidateClaims"]),

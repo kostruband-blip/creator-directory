@@ -148,6 +148,139 @@ def parse_json_diagnosed(raw_text: str) -> dict:
                 "recovered": bool(mutations), "fence_stripped": fence_stripped,
                 "mutations": mutations}
 
+
+# Блок 2: допустимые категории и статусы claims для структурной валидации.
+# Категории совпадают с ALLOWED_CATEGORIES конвейера
+# (research/gemini_pipeline.py). Статусы claims в ответе модели не
+# формируются (внутренний статус dossier — pending).
+VALID_CLAIM_CATEGORIES = frozenset({
+    "capability", "limit", "pricing", "audience", "alternative", "caveat",
+})
+VALID_CLAIM_STATUSES = frozenset({
+    "supported", "unsupported", "partially_supported", "contradicted",
+    "unverified", "unclear", "pending",
+})
+
+# Обязательные секции JSON-ответа модели (корень).
+REQUIRED_ROOT_SECTIONS = ("claims",)
+# Обязательные поля claim.
+REQUIRED_CLAIM_FIELDS = ("statement", "category", "source_url", "quote")
+
+
+def validate_response_structure(data) -> list:
+    """Блок 2: явный структурный валидатор JSON-ответа модели.
+
+    Проверяет все уровни: корень (обязательные секции), элементы
+    массивов claims (тип, обязательные поля claim), вложенные
+    metadata/source/evidence, допустимые категории/статусы.
+
+    Возвращает список диагностических записей (schema_version +
+    path + reason). Пустой список = структура валидна. Не мутируёт
+    входные данные.
+    """
+    from scripts.schema_version import make_diagnostic
+
+    errors = []
+
+    def add(path, reason, **extra):
+        errors.append(make_diagnostic("structure-error", path=path,
+                                      reason=reason, **extra))
+
+    if not isinstance(data, dict):
+        add("$", "root_not_object", actual_type=type(data).__name__)
+        return errors
+
+    for section in REQUIRED_ROOT_SECTIONS:
+        if section not in data:
+            add("$", "missing_required_section", section=section)
+
+    claims = data.get("claims")
+    if "claims" in data and not isinstance(claims, list):
+        add("$.claims", "claims_not_list",
+            actual_type=type(claims).__name__)
+    elif isinstance(claims, list):
+        for i, claim in enumerate(claims):
+            _validate_claim(claim, f"$.claims[{i}]", errors)
+    return errors
+
+
+def _validate_claim(claim, path: str, errors: list) -> None:
+    """Валидация одного claim: тип, обязательные поля, категории/статусы,
+    вложенные metadata/source/evidence."""
+    from scripts.schema_version import make_diagnostic
+
+    def add(p, reason, **extra):
+        errors.append(make_diagnostic("structure-error", path=p,
+                                      reason=reason, **extra))
+
+    if not isinstance(claim, dict):
+        add(path, "claim_not_object", actual_type=type(claim).__name__)
+        return
+
+    for field in REQUIRED_CLAIM_FIELDS:
+        if field not in claim:
+            add(f"{path}.{field}", "missing_required_field", field=field)
+
+    category = claim.get("category")
+    if category is not None and category not in VALID_CLAIM_CATEGORIES:
+        add(f"{path}.category", "invalid_category", category=category)
+
+    status = claim.get("status")
+    if status is not None and status not in VALID_CLAIM_STATUSES:
+        add(f"{path}.status", "invalid_status", status=status)
+
+    metadata = claim.get("metadata")
+    if "metadata" in claim and metadata is not None and not isinstance(metadata, dict):
+        add(f"{path}.metadata", "metadata_not_object",
+            actual_type=type(metadata).__name__)
+
+    source = claim.get("source")
+    if "source" in claim and source is not None and not isinstance(source, dict):
+        add(f"{path}.source", "source_not_object",
+            actual_type=type(source).__name__)
+
+    evidence = claim.get("evidence")
+    if "evidence" in claim and evidence is not None:
+        if not isinstance(evidence, list):
+            add(f"{path}.evidence", "evidence_not_list",
+                actual_type=type(evidence).__name__)
+        else:
+            for j, ev in enumerate(evidence):
+                _validate_evidence(ev, f"{path}.evidence[{j}]", errors)
+
+
+def _validate_evidence(ev, path: str, errors: list) -> None:
+    from scripts.schema_version import make_diagnostic
+
+    if not isinstance(ev, dict):
+        errors.append(make_diagnostic("structure-error", path=path,
+                                      reason="evidence_not_object",
+                                      actual_type=type(ev).__name__))
+        return
+    for field in ("source_url", "quote"):
+        if field not in ev:
+            errors.append(make_diagnostic("structure-error", path=path,
+                                          reason="missing_required_field",
+                                          field=field))
+
+
+def parse_json_diagnosed_strict(raw_text: str) -> dict:
+    """Блок 2: parse_json_diagnosed + явная структурная валидация.
+
+    Добавляет ключи: structure_errors (список диагностических записей
+    с schema_version). Пустой список = структура валидна. Если
+    structure_errors не пусто, data всё равно возвращается (для
+    диагностики), но caller должен изоляцию сбоя, не возвращать
+    пустой результат.
+    """
+    diag = parse_json_diagnosed(raw_text)
+    data = diag.get("data")
+    if isinstance(data, (dict, list)):
+        diag["structure_errors"] = validate_response_structure(data)
+    else:
+        diag["structure_errors"] = []
+    return diag
+
 def probe_candidate_url(url: str, min_chars: int = 1200, timeout: int = 12) -> tuple[bool, str]:
     if not re.match(r"^https?://", (url or "").strip(), re.I):
         return (False, "invalid_scheme")
