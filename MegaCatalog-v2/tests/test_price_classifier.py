@@ -919,5 +919,154 @@ class AuditDefect2RoleBasedClassificationTests(unittest.TestCase):
                              f"pinned slug {slug} must stay free")
 
 
+class AuditSupplementTariffNameGapTests(unittest.TestCase):
+    """Дополнение к разделу 4 (аудитор SHA 20b45ca): распознавание роли
+    регулярной подписки/членства с названием продукта/тарифа/аудитории
+    между термином тарифа и признаком стоимости в пределах одного
+    простого предложения.
+
+    Проверяется, что оба реальных класса утверждений проходят
+    semantic_verifier(statement, quote) как entailed и дают paid, и что
+    проверка отрицаний и платных доп. функций не ослаблена.
+    """
+
+    # Класс A: подписка с названием продукта между существительным и
+    # глаголом стоимости (кейс Reading Eggs из аудита 20b45ca).
+    def test_subscription_with_product_name_between_noun_and_cost_verb(self):
+        facts = [claim(
+            "f1",
+            "Стандартная подписка Reading Eggs стоит 9,99 фунтов в месяц",
+            excerpt="A standard Reading Eggs subscription costs £9.99 per month",
+        )]
+        self.assertEqual(
+            semantic_verifier(facts[0]["statement"], facts[0]["excerpt"]),
+            "entailed",
+        )
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Класс A (EN): название продукта между subscription и costs.
+    def test_subscription_en_product_name_between_terms(self):
+        facts = [claim(
+            "f1",
+            "The Pro plan subscription costs $19.99 per month",
+            excerpt="The Pro plan subscription costs $19.99 per month",
+        )]
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Класс B: школьное/домашнее/годовое членство с суммой доступа
+    # (кейс Mystery Science из аудита 20b45ca).
+    def test_membership_with_access_amount_paid(self):
+        facts = [claim(
+            "f1",
+            "Школьное членство стоит 2199 долларов в год",
+            excerpt="School membership costs $2199 per year",
+        )]
+        self.assertEqual(
+            semantic_verifier(facts[0]["statement"], facts[0]["excerpt"]),
+            "entailed",
+        )
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Класс B (EN): годовое членство.
+    def test_annual_membership_en_paid(self):
+        facts = [claim(
+            "f1",
+            "Annual membership is £59.00 per year",
+            excerpt="Annual membership is £59.00 per year",
+        )]
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Пожертвования не подтверждают цену тарифа/членства самого продукта.
+    def test_donations_do_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Пожертвования от 25 до 500 долларов принимаются",
+            excerpt="Donations from $25 to $500 are accepted",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+        self.assertEqual(classify_price(facts), "unknown")
+
+    # Доставка не подтверждает цену тарифа/членства самого продукта.
+    def test_shipping_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Бесплатная доставка при подписке",
+            excerpt="Free shipping is included with the subscription",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+
+    # Скидки не подтверждают цену тарифа/членства самого продукта.
+    def test_discount_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Скидка 20% на подписку",
+            excerpt="20% discount on the subscription",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+
+    # Пробный период не подтверждает цену регулярной подписки.
+    def test_trial_period_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Пробный период подписки длится 30 дней",
+            excerpt="The subscription trial lasts 30 days",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+
+    # Пробная подписка (trial subscription) не подтверждает регулярную
+    # цену подписки — роль тарифа не срабатывает.
+    def test_trial_subscription_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Trial subscription costs $5 for the first month",
+            excerpt="Trial subscription costs $5 for the first month",
+        )]
+        tier = classify_price(facts)
+        # Роль product_subscription не сработала — без подтверждённой
+        # цены регулярной подписки итог не paid.
+        self.assertNotEqual(tier, "paid")
+
+    # Простое упоминание подписки без цены — не paid.
+    def test_bare_subscription_mention_not_paid(self):
+        facts = [claim(
+            "f1",
+            "Продукт предлагает подписку",
+            excerpt="The product offers a subscription",
+        )]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    # Проверка отрицания не ослаблена: отрицание бесплатности продукта
+    # по-прежнему даёт paid.
+    def test_negation_check_not_weakened(self):
+        facts = [claim(
+            "f1",
+            "The program isn't a free program.",
+            excerpt="The program isn't a free program.",
+        )]
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Проверка платных доп. функций не ослаблена: платные функции без
+    # бесплатного тарифа и без цены продукта — не paid.
+    def test_paid_features_alone_not_paid(self):
+        facts = [claim(
+            "f1",
+            "Платные дополнительные функции доступны",
+            excerpt="Paid additional features are available",
+        )]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    # Бесплатный тариф самого продукта + цена подписки с названием
+    # между термином и глаголом → freemium (роль тарифа работает в
+    # сочетании с free).
+    def test_free_tier_with_named_subscription_price_freemium(self):
+        facts = [
+            claim("f1", "Основной тариф продукта бесплатный",
+                  excerpt="The basic plan of the product is free"),
+            claim("f2", "Подписка Pro стоит 9,99 долларов в месяц",
+                  excerpt="The Pro subscription costs $9.99 per month"),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+
 if __name__ == "__main__":
     unittest.main()

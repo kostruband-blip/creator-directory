@@ -272,18 +272,103 @@ _SCHOLARSHIP_PATTERNS = (
     re.compile(r"финансовая\s+помощ", re.I),
 )
 
-# Роль product_subscription: подтверждённая цена подписки на сам
-# продукт (в любой валюте) — это платный продукт.
+# Роль product_subscription: подтверждённая цена подписки либо членства
+# на сам продукт (в любой валюте) — это платный продукт.
+# Разрешено название продукта/тарифа/аудитории между термином тарифа
+# (subscription / membership / подписка / членство) и глаголом/признаком
+# стоимости (is / costs / prices / at / стоит / составляет / приходитится +
+# сумма с валютой) в пределах одного простого предложения — без привязки
+# к конкретным брендам. Не срабатывает на пожертвования, доставку, скидки
+# и пробный период (последние отсеиваются отдельной проверкой контекста).
 _PRODUCT_SUBSCRIPTION_PATTERNS = (
-    re.compile(r"\bsubscription\s+(?:is|costs?|prices?|at)\s*[$€£]", re.I),
-    re.compile(r"\bsubscription\s+(?:is|costs?|prices?)\s*\d", re.I),
+    re.compile(r"\bsubscription\s+(?:is|costs?|prices?|at)\s*[$€£\d]", re.I),
     re.compile(r"\bsubscription\s+price\b", re.I),
     re.compile(r"\b(?:monthly|yearly|annual)\s+subscription\s+(?:is|costs?)", re.I),
-    re.compile(r"подписка\s+(?:стоит|costs|prices?)", re.I),
-    re.compile(r"подписка\s+(?:приходится|приходит)\s+[€£$]", re.I),
+    re.compile(r"\bmembership\s+(?:is|costs?|prices?|at)\s*[$€£\d]", re.I),
+    re.compile(r"\bmembership\s+(?:fee|price)\b", re.I),
+    re.compile(r"подписка\s+(?:стоит|составляет|приходится|приходит|costs|prices?)\s*[$€£\d]", re.I),
     re.compile(r"цена\s+подписки", re.I),
     re.compile(r"подписку\s+стоит", re.I),
+    re.compile(r"членство\s+(?:стоит|составляет|приходится|приходит|costs|prices?)\s*[$€£\d]", re.I),
+    re.compile(r"цена\s+членства", re.I),
 )
+
+# --- Распознавание роли тарифа/членства с названием между термином и
+# признаком стоимости (дополнение к разделу 4, подтверждено аудитом
+# SHA 20b45ca: Reading Eggs «подписка Reading Eggs стоит 9,99 фунтов» и
+# Mystery Science «школьное членство стоит 2199 долларов» не ловились
+# шаблоном, потому что название стояло между существительным и глаголом).
+# Стем «членств» покрывает все падежи (членство/членства/членствам);
+# стем «подписк» — подписка/подписки/подписку.
+_TARIFF_TERM_RE = re.compile(r"\b(?:subscription|membership)\b|подписк|членств", re.I)
+_COST_MARKER_RE = re.compile(
+    r"\b(?:is|costs?|prices?|runs?|at)\b|стоит|составляет|приходится|приходит",
+    re.I,
+)
+_AMOUNT_RE = re.compile(r"[$€£]|\d", re.I)
+
+# Прямая форма цены тарифа: «цена подписки/членства — сумма»,
+# «subscription/membership price — $X».
+_PRICE_OF_TARIFF_RE = re.compile(
+    r"\b(?:subscription|membership)\s+(?:price|fee)\b"
+    r"|\bprice\s+of\s+(?:the\s+)?(?:subscription|membership)\b"
+    r"|цена\s+(?:подписки|членства)",
+    re.I,
+)
+
+# Слова в окне между термином тарифа и признаком стоимости, которые делают
+# окно непродуктовым: пожертвования, доставка, скидки, пробный период.
+_NON_PRODUCT_WINDOW_RE = re.compile(
+    r"\b(?:trial|пробн|shipping|доставк|пожертвован|donat|скидк|discount|"
+    r"grant|стипенди|refund|возврат)",
+    re.I,
+)
+# Пробный период ДО термина тарифа (trial subscription / пробная подписка).
+_TRIAL_PREFIX_RE = re.compile(r"\btrial\b|пробн", re.I)
+
+
+def product_tariff_price_match(text: str) -> bool:
+    """Роль подтверждённой цены тарифа/членства самого продукта.
+
+    Термин тарифа (subscription / membership / подписка / членство) и
+    признак стоимости (is / costs / prices / at / стоит / составляет +
+    сумма с валютой) могут отделяться названием продукта, тарифа или
+    аудитории в пределах одного простого предложения (без привязки к
+    конкретным брендам). Не срабатывает, когда окно содержит пожертвования,
+    доставку, скидки или пробный период — такие формулировки не подтверждают
+    цену самого продукта.
+    """
+    if not text:
+        return False
+    # Прямая форма «цена подписки/членства — сумма».
+    for m in _PRICE_OF_TARIFF_RE.finditer(text):
+        sent = text[m.end():]
+        for i, ch in enumerate(sent):
+            if ch in ".!?\n":
+                sent = sent[:i]
+                break
+        if _AMOUNT_RE.search(sent[:40]):
+            return True
+    for m in _TARIFF_TERM_RE.finditer(text):
+        # Пробный период перед термином тарифа — не регулярная подписка.
+        prefix = text[max(0, m.start() - 40):m.start()]
+        if _TRIAL_PREFIX_RE.search(prefix):
+            continue
+        # Окно после термина: до конца предложения, максимум 60 символов.
+        start = m.end()
+        sent_end = len(text)
+        for i, ch in enumerate(text[start:], start):
+            if ch in ".!?\n":
+                sent_end = i
+                break
+        window = text[start:min(sent_end, start + 60)]
+        if _NON_PRODUCT_WINDOW_RE.search(window):
+            continue
+        # Признак стоимости + сумма в окне.
+        for cm in _COST_MARKER_RE.finditer(window):
+            if _AMOUNT_RE.search(window[cm.end():]):
+                return True
+    return False
 
 # Роль product_one_time: подтверждённая разовая цена самого продукта.
 # Требует контекста продукта: общая формулировка «the price is $10»
@@ -578,7 +663,10 @@ def _classify_claim(fact: dict) -> dict:
         signals["shipping"] = True
     if _has_any(_SCHOLARSHIP_PATTERNS, text):
         signals["scholarship_or_grant"] = True
-    if _has_any(_PRODUCT_SUBSCRIPTION_PATTERNS, text):
+    # Роль тарифа/членства: цена самого продукта с разрешением названия
+    # между термином тарифа и признаком стоимости (без срабатывания на
+    # пожертвования, доставку, скидки, пробный период).
+    if product_tariff_price_match(text):
         signals["product_subscription"] = True
     if _has_any(_PRODUCT_ONE_TIME_PATTERNS, text):
         signals["product_one_time"] = True
