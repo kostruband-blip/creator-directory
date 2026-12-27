@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
-import { SLOP_WORDS, checkEditorialLimits } from "./editorial-lint.mjs";
+import { SLOP_WORDS, checkEditorialLimits, applyClaimVerification } from "./editorial-lint.mjs";
 import { splitSupportedClaims } from "./claim-gate.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
@@ -80,6 +80,11 @@ for (const slug of slugs) {
   const sem = fs.existsSync(semPath)
     ? JSON.parse(fs.readFileSync(semPath, "utf8"))
     : { assessments: {} };
+  // Блок A: нормализация Evidence records в claim-поля перед
+  // Claim Gate и Editorial Lint (порядок: Evidence normalization →
+  // Claim Gate → Editorial Lint). Поля задаются из агрегированной
+  // проверки claim_verification (semantic-assessments.json).
+  bundle.claims = applyClaimVerification(bundle.claims, sem.claim_verification || {});
   entries.push({ slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason });
 }
 

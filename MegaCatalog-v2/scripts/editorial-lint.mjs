@@ -449,6 +449,38 @@ function _validationPassed(value) {
 }
 
 /**
+ * Блок A: аддаптер между результатами проверки Evidence и редакционным
+ * контролем. Claims в production pipeline не носят quote_validation /
+ * semantic_verification — эти результаты живут в Evidence records
+ * (semantic-assessments.json: claim_verification, агрегированные из
+ * evidence_verification). Адаптер назначает эти поля claims перед
+ * editorial-lint в однозначном формате; отсутствие записи для claim —
+ * not_checked (недостаток доказательств, не успешная проверка).
+ */
+export function applyClaimVerification(claims, claimVerification = {}) {
+  return (claims || []).map((c) => {
+    if (!c || !c.id) return c;
+    // Явно заданные поля на claim (ручные/старые данные) остаются.
+    if (c.quote_validation !== undefined && c.semantic_verification !== undefined) {
+      return c;
+    }
+    const v = claimVerification[c.id];
+    if (!v || typeof v !== "object") {
+      return {
+        ...c,
+        quote_validation: "not_checked",
+        semantic_verification: "not_checked",
+      };
+    }
+    return {
+      ...c,
+      quote_validation: v.quote_validation || "not_checked",
+      semantic_verification: v.semantic_verification || "not_checked",
+    };
+  });
+}
+
+/**
  * Статус claim приемлем для использования как подтверждение published
  * assertion: строго допустимый статус, прошедшие проверки, без конфликтов.
  * Unknown/отсутствующий статус или проверка — недостаток доказательств.

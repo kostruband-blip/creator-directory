@@ -23,12 +23,13 @@ from research.semantic_verifier import _coverage_diagnostics
 from scripts.pipeline_guards import validate_alternative_identity
 
 
-def _raw_source(url, publisher="Vendor", src_type="official", published_at=None, snippets=None, excerpt="Fixture excerpt text"):
+def _raw_source(url, publisher="Vendor", src_type="official", published_at=None, snippets=None, excerpt="Fixture excerpt text", full_text=None):
     return {
         "url": url, "type": src_type, "publisher": publisher,
         "publishedAt": published_at,
         "context": "Fixture source",
         "snippets": snippets or [{"excerpt": excerpt, "locator": "text"}],
+        "full_text": full_text,
     }
 
 
@@ -39,12 +40,13 @@ def _candidate_claim(category, statement, ev_id):
     }
 
 
-def _ev_id(url, locator, excerpt):
+def _ev_id(url, locator, excerpt, full_text=None):
     import hashlib
-    from research.research_engine import canonicalize_url
+    from research.research_engine import canonicalize_url, _source_version_id
     canon = canonicalize_url(url)
     src_id = "src-" + hashlib.sha256(canon.encode()).hexdigest()[:12]
-    return "ev-" + hashlib.sha256(f"{src_id}|{locator}|{excerpt}".encode()).hexdigest()[:12]
+    svid = _source_version_id(url, full_text) if full_text else ""
+    return "ev-" + hashlib.sha256(f"{src_id}|{svid}|{locator}|{excerpt}".encode()).hexdigest()[:12]
 
 
 def test_sago_404_fallback_rejected_end_to_end():
@@ -76,18 +78,23 @@ def test_sago_404_fallback_rejected_end_to_end():
 
 def test_night_zookeeper_duplicate_and_age_conflicts():
     """Night Zookeeper: дубли страниц + разные возрастные диапазоны."""
-    ev_a = _ev_id("https://a.example/about", "text", "Designed for ages 6-12 years")
-    ev_b = _ev_id("https://b.example/review", "text", "Target audience is ages 5-12+ years")
+    text_a = "Night Zookeeper is designed for ages 6-12 years with lessons and rewards."
+    text_b = "Target audience is ages 5-12+ years according to the review."
+    ev_a = _ev_id("https://a.example/about", "text", "Designed for ages 6-12 years", text_a)
+    ev_b = _ev_id("https://b.example/review", "text", "Target audience is ages 5-12+ years", text_b)
     # дубликат содержимого: тот же excerpt на другом URL
-    ev_dup = _ev_id("https://c.example/mirror", "text", "Designed for ages 6-12 years")
+    ev_dup = _ev_id("https://c.example/mirror", "text", "Designed for ages 6-12 years", text_a)
     dossier = build_dossier(
         item_id="night-zookeeper", item_name="Night Zookeeper", item_kind="ai_service",
         raw_sources=[
-            _raw_source("https://a.example/about", excerpt="Designed for ages 6-12 years"),
+            _raw_source("https://a.example/about", excerpt="Designed for ages 6-12 years",
+                        full_text=text_a),
             _raw_source("https://b.example/review", src_type="independent",
-                        excerpt="Target audience is ages 5-12+ years"),
+                        excerpt="Target audience is ages 5-12+ years",
+                        full_text=text_b),
             _raw_source("https://c.example/mirror", src_type="independent",
-                        excerpt="Designed for ages 6-12 years"),
+                        excerpt="Designed for ages 6-12 years",
+                        full_text=text_a),
         ],
         candidate_claims=[
             _candidate_claim("audience", "Designed for ages 6-12 years", ev_a),

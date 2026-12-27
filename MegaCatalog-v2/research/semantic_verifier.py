@@ -160,7 +160,7 @@ def _read_existing(run_dir: Path) -> dict:
     }
 
 
-def _save(out_path: Path, model, counts, assessments, diagnostics=None, coverage=None, evidence_records=None):
+def _save(out_path: Path, model, counts, assessments, diagnostics=None, coverage=None, evidence_records=None, claim_verification=None):
     out_path.write_text(
         json.dumps(
             {
@@ -174,6 +174,9 @@ def _save(out_path: Path, model, counts, assessments, diagnostics=None, coverage
                 "coverage": coverage or {},
                 # Блок D: независимая проверка каждого доказательства.
                 "evidence_verification": evidence_records or [],
+                # Блок A: агрегированная проверка Claim по Evidence records
+                # (адаптер между Evidence и editorial-lint).
+                "claim_verification": claim_verification or {},
             },
             ensure_ascii=False,
             indent=2,
@@ -269,6 +272,175 @@ def _claim_exact_quote_verified(c: dict) -> bool:
     return False
 
 
+# --- Блок A: нормализация Evidence records в агрегированную проверку Claim --
+# Адаптер между результатами проверки Eviddence (quote_validation /
+# semantic_verification на записях доказательств) и редакционным
+# контролем: claims не носят этих полей в production pipeline, они
+# живут в Evidence records. Правила агрегирования (ТЗ A.4):Claim
+# подтверждён только если ВСЕ его Evidence records прошли цитату
+# (passed) и семантика entailed; любое failed/not_checked/
+# contradicted/insufficient/неизвестное значение — безопасный отказ
+# от подтверждения. Противоречивые вердикты не сводятся к первой
+# или последней записи.
+_QUOTE_OK_STATES = ("passed", "failed", "not_checked")
+_SEMANTIC_OK_STATES = ("entailed", "contradicted", "insufficient", "not_checked")
+
+
+def normalize_claim_verification(evidence_records: list[dict]) -> dict[str, dict]:
+    """Агрегированная проверка Claim по Evidence records (Блок A).
+
+    Возвращает claim_id -> {quote_validation, semantic_verification,
+    evidence_count, confirmed, rejection_reason}. Записи без claim_id
+    не привязываются к Claim (игнорируются). Неизвестные значения
+    статусов трактуются как недостаточность подтверждения.
+    """
+    by_claim: dict[str, list[dict]] = {}
+    for rec in evidence_records or []:
+        if not isinstance(rec, dict):
+            continue
+        cid = rec.get("claim_id")
+        if not cid:
+            continue  # A12: без claim_id — не может быть привязана
+        by_claim.setdefault(str(cid), []).append(rec)
+    out: dict[str, dict] = {}
+    for cid, recs in by_claim.items():
+        q_states = [str(r.get("quote_validation") or "") for r in recs]
+        s_states = [str(r.get("semantic_verification") or "") for r in recs]
+        # Цитата: любой failed → failed; любой не-passed (включая
+        # неизвестное) → not_checked; все passed → passed.
+        if any(s == "failed" for s in q_states):
+            q = "failed"
+        elif all(s == "passed" for s in q_states):
+            q = "passed"
+        else:
+            q = "not_checked"
+        # Семантика: любой contradicted → contradicted; любой
+        # insufficient → insufficient; любой не-entailed (включая
+        # неизвестное) → not_checked; все entailed → entailed.
+        if any(x == "contradicted" for x in s_states):
+            s = "contradicted"
+        elif any(x == "insufficient" for x in s_states):
+            s = "insufficient"
+        elif all(x == "entailed" for x in s_states):
+            s = "entailed"
+        else:
+            s = "not_checked"
+        confirmed = q == "passed" and s == "entailed"
+        reason = None
+        if not confirmed:
+            if q == "failed":
+                reason = "quote_validation_failed"
+            elif q == "not_checked":
+                reason = "quote_not_checked"
+            elif s == "contradicted":
+                reason = "semantic_contradicted"
+            elif s == "insufficient":
+                reason = "semantic_insufficient"
+            else:
+                reason = "semantic_not_checked"
+        out[cid] = {
+            "quote_validation": q,
+            "semantic_verification": s,
+            "evidence_count": len(recs),
+            "confirmed": confirmed,
+            "rejection_reason": reason,
+        }
+    return out
+
+
+def claim_verification_for_claims(claims: list[dict],
+                                 evidence_records: list[dict]) -> dict[str, dict]:
+    """Нормализация для всех claims: без Evidence records → insufficient."""
+    norm = normalize_claim_verification(evidence_records)
+    out = dict(norm)
+    for c in claims or []:
+        cid = c.get("id")
+        if cid and str(cid) not in out:
+            out[str(cid)] = {
+                "quote_validation": "not_checked",
+                "semantic_verification": "not_checked",
+                "evidence_count": 0,
+                "confirmed": False,
+                "rejection_reason": "no_evidence_records",
+            }
+    return out
+
+
+# --- Блок B: восстановление текста источника по sourceVersionId --
+def _resolve_source_version_text(versions: list[dict],
+                                source_version_id: str):
+    """Разрешить полный текст версии по sourceVersionId.
+
+    Возвращает (full_text, status, reason, version). status:
+    "ok" — версия найдена, текст доступен и хеш совпадает; иначе
+    "not_checked" с причиной: source_version_id_missing /
+    source_version_not_found / source_version_full_text_missing /
+    source_version_integrity_error:duplicate_version_id /
+    source_version_hash_mismatch. Отсутствующую версию НЕ подменяет
+    текущим full_text источника и НЕ выбирает последнюю автоматически.
+    """
+    if not source_version_id:
+        return "", "not_checked", "source_version_id_missing", None
+    matches = [
+        v for v in versions or []
+        if isinstance(v, dict) and v.get("source_version_id") == source_version_id
+    ]
+    if not matches:
+        return "", "not_checked", "source_version_not_found", None
+    if len(matches) > 1:
+        # Ошибка целостности: дублирующийся ID — не выбирать произвольно.
+        return "", "not_checked",             "source_version_integrity_error:duplicate_version_id", None
+    v = matches[0]
+    text = str(v.get("full_text") or "")
+    if not text:
+        return "", "not_checked", "source_version_full_text_missing", v
+    stored = str(v.get("content_hash") or "")
+    if stored:
+        # Блок B.5.4: хеш версии должен соответствовать её тексту.
+        from research.research_engine import _content_sha256
+        if stored != _content_sha256(text):
+            return "", "not_checked", "source_version_hash_mismatch", v
+    return text, "ok", None, v
+
+
+def _span_source_version_id(claim: dict, span, src_id: str,
+                            ev_by_id: dict) -> str:
+    """Определить sourceVersionId для evidence-span (Блок B).
+
+    Приоритет: явное поле span.source_version_id → связь span с
+    Evidence record по sourceId + совпадению цитаты с excerpt.
+    Нет однозначной связи — пустой ID (проверка not_checked, без
+    угадывания версии).
+    """
+    if isinstance(span, dict) and span.get("source_version_id"):
+        return str(span.get("source_version_id"))
+    if isinstance(span, dict):
+        quote = str(span.get("quote") or span.get("normalized_quote")
+                    or span.get("original_quote") or "")
+    else:
+        quote = str(span or "")
+    q_norm = _normalize_quote_text(quote)
+    if not q_norm or not src_id:
+        return ""
+    matched: set[str] = set()
+    for eid in claim.get("evidenceIds") or []:
+        ev = ev_by_id.get(eid)
+        if not isinstance(ev, dict):
+            continue
+        if ev.get("sourceId") != src_id:
+            continue
+        e_norm = _normalize_quote_text(str(ev.get("excerpt") or ""))
+        if not e_norm:
+            continue
+        if q_norm in e_norm or e_norm in q_norm:
+            svid = ev.get("sourceVersionId")
+            if svid:
+                matched.add(str(svid))
+    if len(matched) == 1:
+        return next(iter(matched))
+    return ""
+
+
 def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
     """Блок D: независимая проверка каждого доказательства.
 
@@ -292,6 +464,8 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
     claims = bundle.get("claims") or []
     evidence = bundle.get("evidence") or []
     sources = bundle.get("sources") or []
+    # Индекс Evidence records по id (Блок B: связь span → версия).
+    ev_by_id = {e.get("id"): e for e in evidence if isinstance(e, dict) and e.get("id")}
     # Полный доступный текст источника теперь хешируется на уровне
     # source record (content_hash в dossier.sources, ТЗ блока C).
     # Совокупность excerpt НЕ используется как хеш источника: одна
@@ -301,6 +475,8 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
     content_hash_by_source: dict[str, str] = {}
     content_hash_status_by_source: dict[str, str] = {}
     content_hash_version_by_source: dict[str, str] = {}
+    # Блок B: индекс версий источника по source_version_id.
+    versions_by_source: dict[str, list[dict]] = {}
     for s in sources:
         sid = s.get("id")
         if sid:
@@ -311,6 +487,7 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
             content_hash_version_by_source[sid] = str(
                 s.get("content_hash_version") or "v1"
             )
+            versions_by_source[sid] = list(s.get("versions") or [])
             if ch and status == "verified":
                 text_by_source[sid] = str(s.get("full_text") or "")
     # sourceId по URL
@@ -360,34 +537,77 @@ def _verify_evidence_records(bundle: dict, assessments: dict) -> list[dict]:
                 continue
             quote_hash = hashlib.sha256(_normalize_quote_text(quote).encode("utf-8")).hexdigest()
             src_id = src_id_by_url.get(source_url) or ""
-            source_text = text_by_source.get(src_id, "")
-            quote_validation = _validate_quote(quote, source_text)
-            # content_hash — хеш содержимого ИСТОЧНИКА (полный доступный
-            # текст), а не цитаты: дедупликация по источникам, не по цитатам.
-            content_hash = source_content.get(src_id) or ""
-            content_hash_status = content_hash_status_by_source.get(src_id, "unknown")
+            # Блок B: восстановление текста по sourceVersionId. Не используем
+            # актуальный full_text источника, если версия указывает на другую.
+            versions = versions_by_source.get(src_id, [])
+            svid = _span_source_version_id(c, sp, src_id, ev_by_id)
+            version_text, v_status, v_reason, version = _resolve_source_version_text(
+                versions, svid)
+            version_resolution = "legacy_full_text"
+            if versions or svid:
+                # Источник с версиейми (production pipeline) — строго по
+                # sourceVersionId. Исключение: источник без versions[]
+                # (legacy single-version record) — текущий full_text.
+                if v_status == "ok":
+                    source_text = version_text
+                    quote_validation = _validate_quote(quote, source_text)
+                    content_hash = str(version.get("content_hash") or "") or source_content.get(src_id, "")
+                    content_hash_status = str(version.get("content_hash_status") or "verified")
+                    content_hash_version = str(version.get("content_hash_version") or "v1")
+                    version_resolution = "source_version_id"
+                    rejection_reason = None
+                    if quote_validation == "failed":
+                        rejection_reason = "quote_not_found_in_source"
+                    elif sem_status in ("contradicted", "insufficient"):
+                        rejection_reason = f"semantic_{sem_status}"
+                else:
+                    # Безопасный отказ: версия не найдена / ID отсутствует /
+                    # хеш не совпадает — не подменяем текущим текстом.
+                    source_text = ""
+                    quote_validation = "not_checked"
+                    content_hash = content_hash_by_source.get(src_id, "")
+                    content_hash_status = content_hash_status_by_source.get(src_id, "unknown")
+                    content_hash_version = content_hash_version_by_source.get(src_id, "v1")
+                    version_resolution = f"not_checked:{v_reason}"
+                    rejection_reason = v_reason
+            elif src_id and text_by_source.get(src_id):
+                # Legacy: источник без versions[] — один текущий текст.
+                source_text = text_by_source.get(src_id, "")
+                quote_validation = _validate_quote(quote, source_text)
+                content_hash = source_content.get(src_id) or ""
+                content_hash_status = content_hash_status_by_source.get(src_id, "unknown")
+                content_hash_version = content_hash_version_by_source.get(src_id, "v1")
+                rejection_reason = None
+                if quote_validation == "failed":
+                    rejection_reason = "quote_not_found_in_source"
+                elif quote_validation == "not_checked":
+                    rejection_reason = "source_text_unavailable"
+                elif sem_status in ("contradicted", "insufficient"):
+                    rejection_reason = f"semantic_{sem_status}"
+            else:
+                source_text = ""
+                quote_validation = "not_checked"
+                content_hash = source_content.get(src_id) or ""
+                content_hash_status = content_hash_status_by_source.get(src_id, "unknown")
+                content_hash_version = content_hash_version_by_source.get(src_id, "v1")
+                rejection_reason = "source_text_unavailable"
             if content_hash and content_counts.get(content_hash, 0) > 1:
                 independence = "duplicate_content"
             elif source_text:
                 independence = "unique"
             else:
                 independence = "unknown"
-            rejection_reason = None
-            if quote_validation == "failed":
-                rejection_reason = "quote_not_found_in_source"
-            elif quote_validation == "not_checked":
-                rejection_reason = "source_text_unavailable"
-            elif sem_status in ("contradicted", "insufficient"):
-                rejection_reason = f"semantic_{sem_status}"
             records.append({
                 "claim_id": cid,
                 "source_id": src_id or source_url,
                 "quote": quote,
                 "quote_validation": quote_validation,
                 "semantic_verification": sem_status,
+                "source_version_id": svid or "",
+                "version_resolution": version_resolution,
                 "content_hash": content_hash,
                 "content_hash_status": content_hash_status,
-                "content_hash_version": content_hash_version_by_source.get(src_id, "v1"),
+                "content_hash_version": content_hash_version,
                 "quote_hash": quote_hash,
                 "source_urls": sorted(set(urls_by_content.get(content_hash, [])) - {""}) or ([source_url] if source_url else []),
                 "source_independence": independence,
@@ -432,15 +652,16 @@ def _coverage_diagnostics(bundle: dict, assessments: dict, diagnostics: dict) ->
         rejected_pages = 0
         successful_pages = len(usable_urls)
 
-    # Уникальное содержимое: хеш evidence-excerptов по URL.
-    content_by_url: dict[str, list[str]] = {}
-    for ev in evidence:
-        u = ev.get("sourceId")
-        content_by_url.setdefault(u, []).append(_norm_text(ev.get("excerpt") or ""))
+    # Уникальное содержимое: проверенные content_hash источников с
+    # валидным полным текстом (ТЗ §3). Не используем объединённые
+    # excerpt: одинаковые excerpt не доказывают одинаковое содержимое,
+    # разные excerpt не доказывают разные страницы. Разделяем
+    # уникальные URL и уникальное содержимое (хеш).
     content_hashes = {
-        _content_fingerprint(" ".join(parts))
-        for parts in content_by_url.values()
-        if any(parts)
+        str(s.get("content_hash"))
+        for s in sources
+        if s.get("content_hash") and s.get("content_hash_status") == "verified"
+        and s.get("full_text")
     }
 
     sections: dict[str, dict] = {}
@@ -618,7 +839,9 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
         # и проверку доказательств.
         coverage = _coverage_diagnostics(bundle, assessments, diagnostics)
         evidence_records = _verify_evidence_records(bundle, assessments)
-        _save(out_path, model_used, counts, assessments, diagnostics, coverage, evidence_records)
+        claim_verification = claim_verification_for_claims(claims, evidence_records)
+        _save(out_path, model_used, counts, assessments, diagnostics, coverage,
+              evidence_records, claim_verification)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): all claims already assessed "
             f"({len(assessments)}) coverage_state={coverage['state']} -> {out_path.name}",
@@ -691,7 +914,9 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # Блок D: диагностика покрытия (ТЗ §6.3) и проверка доказательств.
     coverage = _coverage_diagnostics(bundle, assessments, diagnostics)
     evidence_records = _verify_evidence_records(bundle, assessments)
-    _save(out_path, model_used, counts, assessments, diagnostics, coverage, evidence_records)
+    claim_verification = claim_verification_for_claims(claims, evidence_records)
+    _save(out_path, model_used, counts, assessments, diagnostics, coverage,
+          evidence_records, claim_verification)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
         f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "

@@ -57,13 +57,27 @@ def test_low_coverage_single_usable_source():
     assert cov["state"] == "sources_fetched_low_info"
 
 
+def _src_record(url, sid, full_text):
+    """Реальная source record: полный текст + проверенный content_hash."""
+    from research.research_engine import _content_sha256
+    return {
+        "id": sid, "url": url, "full_text": full_text,
+        "content_hash": _content_sha256(full_text),
+        "content_hash_status": "verified", "content_hash_version": "v1",
+    }
+
+
 def test_duplicate_pages_same_content_one_unique():
-    # 10 разных URL с одинаковым содержимым → 1 уникальный хеш содержимого
+    # 10 разных URL с одинаковым полным содержимым → 1 уникальный хеш
+    # содержимого (ТЗ §3: хеш источника, не объединённый excerpt).
     claims = [_claim("c1", "capability", "Some feature works", ["https://a.example/1"])]
     evidence = [
         {"id": "ev-1", "sourceId": "src-1", "excerpt": "Same page content about the product"},
     ]
-    sources = [{"url": f"https://a.example/{i}", "id": f"src-{i}"} for i in range(10)]
+    same_text = "Same page content about the product with full details."
+    sources = [
+        _src_record(f"https://a.example/{i}", f"src-{i}", same_text) for i in range(10)
+    ]
     cov = _coverage_diagnostics(
         _bundle(claims, sources, evidence), {}, {}
     )
@@ -81,10 +95,65 @@ def test_different_content_multiple_hashes():
         {"id": "ev-1", "sourceId": "src-1", "excerpt": "Content about feature A"},
         {"id": "ev-2", "sourceId": "src-2", "excerpt": "Content about feature B"},
     ]
-    sources = [{"url": "https://a.example/1", "id": "src-1"},
-               {"url": "https://b.example/2", "id": "src-2"}]
+    sources = [
+        _src_record("https://a.example/1", "src-1", "Content about feature A full page."),
+        _src_record("https://b.example/2", "src-2", "Content about feature B full page."),
+    ]
     cov = _coverage_diagnostics(_bundle(claims, sources, evidence), {}, {})
     assert cov["usable_unique_content_hashes"] == 2
+
+
+def test_same_excerpt_different_full_text_different_hashes():
+    # Одинаковые excerpt, но разные полные тексты → разные хеши
+    # (excerpt не доказывает одинаковое содержимое, §3).
+    claims = [
+        _claim("c1", "pricing", "pricing", ["https://a.example/1"]),
+        _claim("c2", "pricing", "pricing", ["https://b.example/2"]),
+    ]
+    evidence = [
+        {"id": "ev-1", "sourceId": "src-1", "excerpt": "$7.99 per month"},
+        {"id": "ev-2", "sourceId": "src-2", "excerpt": "$7.99 per month"},
+    ]
+    sources = [
+        _src_record("https://a.example/1", "src-1",
+                    "Official pricing: $7.99 per month for the full plan."),
+        _src_record("https://b.example/2", "src-2",
+                    "Review article: the product costs $7.99 per month with ads."),
+    ]
+    cov = _coverage_diagnostics(_bundle(claims, sources, evidence), {}, {})
+    assert cov["usable_unique_content_hashes"] == 2, \
+        "одинаковые excerpt на разном полном содержимом — разные хеши"
+
+
+def test_different_excerpt_same_full_text_one_hash():
+    # Разные excerpt, но одинаковые полные тексты → 1 хеш
+    # (разные excerpt не доказывают разные страницы, §3).
+    claims = [
+        _claim("c1", "pricing", "pricing", ["https://a.example/1"]),
+        _claim("c2", "pricing", "pricing", ["https://b.example/2"]),
+    ]
+    evidence = [
+        {"id": "ev-1", "sourceId": "src-1", "excerpt": "pricing"},
+        {"id": "ev-2", "sourceId": "src-2", "excerpt": "features"},
+    ]
+    same = "Official page about the product with pricing and features."
+    sources = [
+        _src_record("https://a.example/1", "src-1", same),
+        _src_record("https://b.example/2", "src-2", same),
+    ]
+    cov = _coverage_diagnostics(_bundle(claims, sources, evidence), {}, {})
+    assert cov["usable_unique_content_hashes"] == 1, \
+        "разные excerpt на одинаковом полном содержимом — один хеш"
+
+
+def test_unverified_source_not_counted_in_content_hashes():
+    # Источник без проверенного full_text не учитывается в хешах (§3).
+    claims = [_claim("c1", "capability", "x", ["https://a.example/1"])]
+    evidence = [{"id": "ev-1", "sourceId": "src-1", "excerpt": "text"}]
+    sources = [{"url": "https://a.example/1", "id": "src-1",
+                "content_hash": None, "content_hash_status": "unknown"}]
+    cov = _coverage_diagnostics(_bundle(claims, sources, evidence), {}, {})
+    assert cov["usable_unique_content_hashes"] == 0
 
 
 def test_exact_quote_requires_match_type():
@@ -392,6 +461,9 @@ if __name__ == "__main__":
         test_low_coverage_single_usable_source,
         test_duplicate_pages_same_content_one_unique,
         test_different_content_multiple_hashes,
+        test_same_excerpt_different_full_text_different_hashes,
+        test_different_excerpt_same_full_text_one_hash,
+        test_unverified_source_not_counted_in_content_hashes,
         test_exact_quote_requires_match_type,
         test_section_counts_strict_exact_quote,
         test_section_insufficient_no_evidence,
