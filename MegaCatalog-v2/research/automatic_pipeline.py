@@ -184,7 +184,7 @@ def discover(source_path, candidate_id):
     print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
 
 
-def process_one():
+def process_one(enable_discovery=False):
     queue = CandidateQueue()
     item = queue.claim_next()
     if item is None:
@@ -203,6 +203,56 @@ def process_one():
         fetched_at = utc_now()
         raw_sources = []
         fetch_results = []
+        discovery_report = None
+        # Discovery (Sitemap + Internal Links + Official Resources) —
+        # расширенное обнаружение URL. Открыт по флагу, чтобы не
+        # изменить устройство базового цикла; discovery-URL проходят
+        # через тот же fetch → classify_page → raw_sources контур,
+        # т.е. они становятся Evidence только после проверки
+        # содержимого. Наличие URL в Sitemap само по себе не является
+        # Evidence.
+        if enable_discovery:
+            from discovery.discovery_engine import DiscoveryEngine
+            base_url = urls[0] if urls and urls[0] else None
+            if base_url:
+                try:
+                    engine = DiscoveryEngine(
+                        base_url, fetch_page, max_pages=30,
+                    )
+                    discover_report = engine.run()
+                    discovery_report = {
+                        "sitemaps_found": discover_report.sitemaps_found,
+                        "sitemaps_processed": discover_report.sitemaps_processed,
+                        "urls_from_sitemap": discover_report.urls_from_sitemap,
+                        "urls_from_internal_links": discover_report.urls_from_internal_links,
+                        "urls_from_official_resources": discover_report.urls_from_official_resources,
+                        "unique_urls": discover_report.unique_urls,
+                        "duplicates": discover_report.duplicates,
+                        "pages_checked": discover_report.pages_checked,
+                        "pages_success": discover_report.pages_success,
+                        "sources": len(engine.sources),
+                        "errors": discover_report.errors,
+                    }
+                    # discovered URL, не попавшие в базовый цикл
+                    seen_urls = set()
+                    for u in urls:
+                        if u:
+                            from discovery.url_inventory import normalize_url
+                            seen_urls.add(normalize_url(u)[0])
+                    for source in engine.sources:
+                        norm = normalize_url(source.url)[0]
+                        if norm in seen_urls or not source.usable:
+                            continue
+                        seen_urls.add(norm)
+                        urls.append(source.url)
+                except Exception as discovery_exc:
+                    # Discovery-ошибка не прерывает базовую цепочку:
+                    # диагностика сохраняется, базовые URL обработаны.
+                    discovery_report = {
+                        "enabled": True,
+                        "error": str(discovery_exc),
+                    }
+
         for index, url in enumerate(urls):
             if not url:
                 continue
@@ -295,6 +345,7 @@ def process_one():
             "item_id": item_id,
             "fetched_at": fetched_at,
             "fetch_results": fetch_results,
+            "discovery": discovery_report,
             "dossier_path": str(dossier_path),
             "bundle_path": str(bundle_path),
             "claim_count": len(dossier["candidateClaims"]),
@@ -323,7 +374,9 @@ def main():
     discover_parser = sub.add_parser("discover", help="Read one record from the legacy source and enqueue it")
     discover_parser.add_argument("--source", required=True)
     discover_parser.add_argument("--id", required=True)
-    sub.add_parser("process-one", help="Fetch queued candidate sources and create a pending Stage 4 dossier")
+    process_parser = sub.add_parser("process-one", help="Fetch queued candidate sources and create a pending Stage 4 dossier")
+    process_parser.add_argument("--discovery", action="store_true",
+                                help="Enable Sitemap/Internal-Link/Official-Resource Discovery")
     sub.add_parser("stats", help="Show local candidate queue statistics")
     args = parser.parse_args()
 
@@ -331,7 +384,7 @@ def main():
         discover(args.source, args.id)
         return 0
     if args.command == "process-one":
-        return process_one()
+        return process_one(enable_discovery=getattr(args, "discovery", False))
     if args.command == "stats":
         print(json.dumps(CandidateQueue().stats(), ensure_ascii=False, indent=2))
         return 0
