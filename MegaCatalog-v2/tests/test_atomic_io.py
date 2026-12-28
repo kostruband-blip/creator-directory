@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from scripts.atomic_io import (
+    DurabilityError,
     ArtifactConflictError,
     atomic_create,
     atomic_replace,
@@ -175,6 +176,38 @@ class AtomicReplaceTests(unittest.TestCase):
             self.assertFalse(ok)
         finally:
             ai._fsync_dir = orig
+
+    def test_append_jsonl_strict_raises_on_fsync_failure(self):
+        import scripts.atomic_io as ai
+        from scripts.atomic_io import append_jsonl_line
+        orig = ai._fsync_dir
+        ai._fsync_dir = lambda path: False
+        try:
+            p = self.dir / "m.jsonl"
+            with self.assertRaises(DurabilityError):
+                append_jsonl_line(p, {"a": 1}, strict=True)
+        finally:
+            ai._fsync_dir = orig
+
+    def test_append_jsonl_weak_returns_false_no_raise(self):
+        import scripts.atomic_io as ai
+        from scripts.atomic_io import append_jsonl_line
+        orig = ai._fsync_dir
+        ai._fsync_dir = lambda path: False
+        try:
+            p = self.dir / "m.jsonl"
+            ok = append_jsonl_line(p, {"a": 1}, strict=False)
+            self.assertFalse(ok)
+            # строка записана, но durability не подтверждена
+            self.assertTrue(p.exists())
+        finally:
+            ai._fsync_dir = orig
+
+    def test_append_jsonl_strict_ok(self):
+        from scripts.atomic_io import append_jsonl_line
+        p = self.dir / "m.jsonl"
+        ok = append_jsonl_line(p, {"a": 1}, strict=True)
+        self.assertTrue(ok)
 
     def test_atomic_create_fsyncs_dir(self):
         if os.name == "nt":

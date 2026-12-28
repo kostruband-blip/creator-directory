@@ -134,6 +134,10 @@ def load_run_dirs(root: Path) -> list[tuple[str, Path]]:
     return runs
 
 
+def _sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def _load_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -202,12 +206,20 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
                         + " (both versions preserved, excluded from claim "
                         + "confirmation)")
         sm_status = "ERROR"
+    # Диагностический реестр: URL -> список версий (sha256 + длина).
+    # Полный реестр сохраняется в артефакт для диагностики после replay.
+    page_registry_diag = {
+        url: [{"sha256": _sha256(r["text"]), "len": len(r["text"])}
+             for r in recs]
+        for url, recs in page_registry.items()
+    }
     stages.append(_stage(
         "source-materials", "replay: source-materials.json reader",
         inputs={"run_dir": str(run_dir)},
         outputs={"pages": len(pages_by_url),
                  "url_conflicts": len(page_conflicts),
-                 "registry_urls": len(page_registry)},
+                 "registry_urls": len(page_registry),
+                 "registry": page_registry_diag},
         status=sm_status,
         notes=sm_notes))
 

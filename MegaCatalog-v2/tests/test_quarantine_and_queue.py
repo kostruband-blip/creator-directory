@@ -113,6 +113,38 @@ class QuarantineTests(unittest.TestCase):
         self.assertEqual(stats["total"], 0)
 
 
+class DurabilityContractTests(unittest.TestCase):
+    """AUD-06: явный Windows-контракт durability."""
+
+    def test_strict_rejects_windows_at_construction(self):
+        import tempfile, unittest.mock as mock
+        from discovery.candidate_queue import CandidateQueue
+        from scripts.atomic_io import DurabilityError
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch("discovery.candidate_queue._SUPPORTS_DIR_FSYNC", False):
+                with self.assertRaises(DurabilityError):
+                    CandidateQueue(path=f"{d}/q.json",
+                                   require_dir_fsync=True)
+
+    def test_weak_mode_allows_windows(self):
+        import tempfile, unittest.mock as mock
+        from discovery.candidate_queue import CandidateQueue
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch("discovery.candidate_queue._SUPPORTS_DIR_FSYNC", False):
+                q = CandidateQueue(path=f"{d}/q.json",
+                                   require_dir_fsync=False)
+                self.assertFalse(q.require_dir_fsync)
+
+    def test_strict_posix_ok(self):
+        import tempfile, os
+        from discovery.candidate_queue import CandidateQueue
+        if os.name == "nt":
+            self.skipTest("POSIX path")
+        with tempfile.TemporaryDirectory() as d:
+            q = CandidateQueue(path=f"{d}/q.json", require_dir_fsync=True)
+            self.assertTrue(q.require_dir_fsync)
+
+
 class Aud01RegressionTests(unittest.TestCase):
     """AUD-01: регрессии дефектов восстановления карантина."""
 

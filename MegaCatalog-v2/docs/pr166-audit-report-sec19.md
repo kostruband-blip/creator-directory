@@ -29,7 +29,7 @@
 - `scripts/compare_test_failures.py` — AUD-10 сравнение с baseline.
 
 **Тесты (новые/обновлённые):**
-- `test_atomic_io.py` (13), `test_quarantine_and_queue.py` (8), `test_schema_version_and_structure.py` (+9/+3 AUD-09), `test_quote_matching_and_urls.py` (13), `test_independence_semantic.py` (23), `test_compare_test_failures.py` (23: +returncode guard, venv/deps, pip_install_args, интеграционная установка).
+- `test_atomic_io.py` (13), `test_quarantine_and_queue.py` (8), `test_schema_version_and_structure.py` (+9/+3 AUD-09), `test_quote_matching_and_urls.py` (13), `test_independence_semantic.py` (23), `test_compare_test_failures.py` (26: +returncode guard, venv/deps, pip_install_args, интеграционная установка).
 - `test_research_engine.py` (UseCaseSemanticWorkflowTests → новый контракт verifier-double), `test_fix_evidence_01.py` (e13 → exact_fold).
 
 ## 3. Реализация по AUD
@@ -40,16 +40,16 @@
 | **AUD-02** | ✅ ЗАВЕРШЕНО | `validate_structure_result` — единственный структурный вход; `.errors`; evidence-spans validated (source_url/original_quote). All callers проходят через gate. |
 | **AUD-03** | ✅ ЗАВЕРШЕНО | `ambiguous_quote`/`offsets_verified`; occurrences считаются в **том же представлении**, по которому вычислены offsets; fuzzy ≠ доказательство (`all()`). |
 | **AUD-04** | ✅ ЗАВЕРШЕНО | `NetworkBlocked`-адаптер на каждой сетевой точке: `_collect_pages → _fetch_with_fallback → fetch_page` + `_fetch_page_direct`/`_jina_fallback_raw`; self-check блокирует сетевой вызов. |
-| **AUD-05** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `_build_canonical_page_index`: коллизии → оба URL сохранены, `conflict=True`; ключ **не используется** для подтверждения claim; строгий канонический ключ, без fallback на raw-строку. **replay: `source-materials` — реестр страниц** сохраняет ВСЕ версии для одного URL; конфликт (разное содержимое) → ERROR, **обе версии доступны для диагностики**, конфликтующий URL исключается из подтверждения claims (matching + canonical index). |
-| **AUD-06** | ✅ ЗАВЕРШЕНО (по 2-му аудиту уточнено) | `make_request_id(...)`; `atomic_create` — байт-сравнение + `os.link`; append-only JSONL с flock/fsync; неполная последняя строка = восстановление. **`atomic_replace`/`atomic_create` фиксируют результат `_fsync_dir`** (`False` при недоступности). **Доведено до consumers:** `CandidateQueue._write` и quarantine-запись проверяют результат и вызывают `DurabilityError` при неподтверждённой durability. Тесты на принудительный отказ `_fsync_dir`. |
+| **AUD-05** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `_build_canonical_page_index`: коллизии → оба URL сохранены, `conflict=True`; ключ **не используется** для подтверждения claim; строгий канонический ключ, без fallback на raw-строку. **replay: `source-materials` — реестр страниц** сохраняет ВСЕ версии для одного URL; конфликт → ERROR; **полный реестр (URL → список версий с sha256/len) сохраняется в диагностический артефакт stage**, конфликтующий URL исключается из подтверждения claims. |
+| **AUD-06** | ✅ ЗАВЕРШЕНО (по 2-му аудиту уточнено) | `make_request_id(...)`; `atomic_create` — байт-сравнение + `os.link`; append-only JSONL с flock/fsync; неполная последняя строка = восстановление. **`atomic_replace`/`atomic_create` фиксируют результат `_fsync_dir`** (`False` при недоступности). **Доведено до consumers:** `CandidateQueue._write` и quarantine-запись проверяют результат. **Windows-контракт:** `CandidateQueue(require_dir_fsync=True)` явно отказывается на Windows при construction (fsync каталога не поддерживается); `require_dir_fsync=False` — documented weak-режим. **`append_jsonl_line`** фиксирует результат `_fsync_dir` (strict → `DurabilityError`, weak → `False`). Тесты на принудительный отказ `_fsync_dir` + Windows-контракт. |
 | **AUD-07** | ✅ ЗАВЕРШЕНО | `_independence_confirmed` — отрицания/чужой контекст → не подтверждено; без однозначного отношения → `ownership_unverified`; accepted-альтернативы сохраняют URL/цитату/evidence. **Усилено:** `_brand_ownership_confirmed` требует ЯВНОго ownership-отношения (product of/by/owned by/бренд …), упоминание brand/company без утверждения принадлежности не подтверждает. |
 | **AUD-08** | ✅ ЗАВЕРШЕНО | `_semantic_supports_step`: компоненты → доказательство на проверенном `source_url` → production verifier → replay из сохранённых ответов; inconclusive/contradicted/no_response → не supported. |
 | **AUD-09** | ✅ ЗАВЕРШЕНО | `validate_artifact_version` в реальных readers: dossier, evidence-store (semantic_verifier, editorial_writer, use_case_agent), approved-dataset (build-full-cards, publish-run-report), run-manifest (status.json). `UNKNOWN_ARTIFACT_TYPE`. |
-| **AUD-10** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `compare_test_failures.py`: **возвращает returncode в _classify** — ненулевой returncode без распознанных FAIL-строк → `INCONCLUSIVE` (не ложный PASS); **изолированные Python-окружения** (venv per worktree, корректный путь `bin`/`Scripts\python.exe`); **Python-зависимости устанавливаются из реального manifest** — разделение: requirements → `pip install -r`, pyproject → `pip install -e`; фиксируются фактические версии (pip freeze hash) или `stdlib-only`; если зависимость установить нельзя — INFRA_ERROR; **полные результаты baseline/head** (log, failures с module::class::test, returncode, versions, env, hash) сохраняются; negative-тест `test_nonzero_returncode_without_failures_is_inconclusive`. |
+| **AUD-10** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `compare_test_failures.py`: **возвращает returncode в _classify** — ненулевой returncode без распознанных FAIL-строк → `INCONCLUSIVE` (не ложный PASS); **изолированные Python-окружения** (venv per worktree, корректный путь `bin`/`Scripts\python.exe`); **Python-зависимости устанавливаются из реального manifest** — **requirements-семейство** (glob `requirements*.txt`, приоритет requirements.txt); разделение: requirements → `pip install -r`, pyproject → `pip install -e`; фиксируются фактические версии (pip freeze hash) или `stdlib-only`; **неудачный `pip freeze` → INFRA_ERROR** (не условный хеш); если зависимость установить нельзя — INFRA_ERROR; **полные результаты baseline/head** (log, failures с module::class::test, returncode, versions, env, hash) сохраняются; negative-тест `test_nonzero_returncode_without_failures_is_inconclusive`. |
 
 ## 4. Тесты
 
-- **Python:** 476 tests, **1 failure** = предопределённый baseline-failure `test_r415_item_identity_and_unique_canonical_source_urls`.
+- **Python:** 485 tests, **1 failure** = предопределённый baseline-failure `test_r415_item_identity_and_unique_canonical_source_urls`.
 - **compileall:** PASS.
 - **Node:** 147 tests, 8 failures — все baseline-failures (stage14/build/R7-08).
 - Сравнение с baseline (`/tmp/mc-baseline.txt`):
@@ -99,10 +99,15 @@
 3. **baseline-failure** `test_r415_item_identity_and_unique_canonical_source_urls` — предопределённый, не регрессия (соответствует baseline).
 4. **AUD-08 replay-ограничение** — независимая семантическая оценка сохранённого verdict не доказана (требует live платных вызовов, запрещено). Связь step→claim→quote→URL исправлена.
 
+**Решены по пятому аудиту (round 5):**
+- **AUD-06 (Windows-контракт):** `CandidateQueue(require_dir_fsync=True)` явно отказывается при construction на Windows (fsync каталога не поддерживается); `require_dir_fsync=False` — documented weak-режим. `append_jsonl_line` фиксирует `_fsync_dir` (strict → `DurabilityError`, weak → `False`).
+- **AUD-10 (pip freeze):** неудачный `pip freeze` → `INFRA_ERROR` (не условный хеш). Dependency-детектор — requirements-семейство (glob `requirements*.txt`, приоритет requirements.txt).
+- **AUD-05 (diagnostics):** полный реестр страниц (URL → список версий с sha256/len) сохраняется в диагностический артефакт stage replay.
+
 **Решены по третьему аудиту (round 3):**
 - **AUD-05 (replay):** реестр страниц сохраняет ВСЕ версии для одного URL; конфликт — обе записи доступны для диагностики; конфликтующий URL исключается из подтверждения claims (matching + canonical index).
 - **AUD-06 (consumers):** `CandidateQueue._write` и quarantine-запись проверяют результат `atomic_replace`/`atomic_create`; при неподтверждённой durability → `DurabilityError`. `atomic_create` фиксирует `_fsync_dir`-результат. Тесты на принудительный отказ `_fsync_dir`.
-- **AUD-10 (deps isolation):** изолированные Python-окружения + установка зависимостей из реального manifest (requirements/pyproject), фиксация версий (pip freeze hash) или `stdlib-only`; корректный кроссплатформенный путь к interpreter; INFRA_ERROR при невозможности установки.
+- **AUD-10 (deps isolation):** изолированные Python-окружения + установка зависимостей из реального manifest (requirements-семейство / pyproject), фиксация версий (pip freeze hash, failure → INFRA_ERROR) или `stdlib-only`; корректный кроссплатформенный путь к interpreter; INFRA_ERROR при невозможности установки.
 - **§19-2 документ:** заголовок и таблицы приведены к фактическому head.
 
 **Решены по второму аудиту (round 2):**
@@ -122,12 +127,12 @@
 | **AUD-02** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | evidence-spans validated (source_url/original_quote) | `validate_structure_result` единственный вход, все callers через gate | claims stage contract |
 | **AUD-03** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | ambiguous_quote/offsets_verified, fuzzy≠доказательство | offsets в одном представлении | evidence-matching stage |
 | **AUD-04** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | NetworkBlocked-тесты (adapter + socket) | multi-layer блок на каждой сетевой точке | `network_calls_total=0`, self-check PASS |
-| **AUD-05** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | canonical key tests, no raw-fallback + реестр URL-конфликтов | canonical page index, collisions → conflict | source-materials registry: обе версии сохранены, conflict-URL исключён из claims |
-| **AUD-06** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** (доведён до consumers) | AtomicReplaceTests (10) + fsync_dir-отказные тесты | atomic_io + CandidateQueue._write/quarantine → DurabilityError при неподтверждённой durability | — |
+| **AUD-05** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | canonical key tests, no raw-fallback + реестр URL-конфликтов | canonical page index, collisions → conflict | source-materials registry: обе версии + sha256 сохраняются в diagnostics, conflict-URL исключён |
+| **AUD-06** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** (Windows-контракт + до consumers) | AtomicReplaceTests + fsync_dir-отказ + Windows-контракт + append_jsonl | atomic_io + CandidateQueue strict/weak → DurabilityError; append_jsonl_line strict/weak | — |
 | **AUD-07** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | ownership regression (brand-mention ≠ confirmation) | явное ownership-отношение | use-case-research stage |
 | **AUD-08** | ⚠️ **Связь исправлена, независимая семантика не доказана** | claim_id_not_bound, verifier-double contract | claim→source_url→excerpt связь | semantic-verification PASS = согласованность stored-verdict, **не** независимая оценка |
 | **AUD-09** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 47 unit-тестов, bool-safe version | legacy-адаптеры на реальных evidence-store (abcmouse/minecraft ok=True errors=0) | claims stage PASS |
-| **AUD-10** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 23 unit-тестов (+returncode guard, venv/deps, pip_install_args, интеграционная установка) | изолированные venv + установка deps из manifest + full results | реальный прогон: BASELINE_FAILURE, REGRESSION=none, deps stdlib-only фиксировано |
+| **AUD-10** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 26 unit-тестов (+returncode guard, venv/deps-glob, pip_install_args, pip-freeze→INFRA_ERROR, интеграционная установка) | изолированные venv + requirements-glob + установка deps + full results | реальный прогон: BASELINE_FAILURE, REGRESSION=none, deps stdlib-only фиксировано |
 | **Replay (P1-3)** | ⚠️ **ЧЕСТНО ОГРАНИЧЕН** | status-разделение, multi-layer isolation, negative-тест | deterministic replay + stored-verdict consistency; ложные PASS устранены | raw-http NOT_REPLAYABLE, approved-dataset MISSING — **полный HTTP→карточка путь не доказан** |
 
 **Разделение статусов §19-2:**

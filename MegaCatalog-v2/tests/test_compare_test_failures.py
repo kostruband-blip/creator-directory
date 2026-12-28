@@ -203,6 +203,47 @@ class PythonEnvTests(unittest.TestCase):
         from pathlib import Path
         self.assertIsNone(_pip_install_args("unknown", Path("/x"), Path("/y")))
 
+    def test_deps_manifest_requirements_family(self):
+        # requirements-семейство: requirements-prod.txt тоже обнаруживается.
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            mc = Path(d)
+            (mc / "requirements-prod.txt").write_text("x\n")
+            path, kind = _python_deps_manifest(mc)
+            self.assertEqual(path, mc / "requirements-prod.txt")
+            self.assertEqual(kind, "requirements")
+
+    def test_deps_manifest_prioritizes_requirements_txt(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            mc = Path(d)
+            (mc / "requirements-prod.txt").write_text("x\n")
+            (mc / "requirements.txt").write_text("y\n")
+            path, kind = _python_deps_manifest(mc)
+            self.assertEqual(path, mc / "requirements.txt")
+
+    def test_pip_freeze_failure_is_infra_error(self):
+        # AUD-10: неудачный pip freeze → INFRA_ERROR, не условный хеш.
+        import tempfile, os, unittest.mock as mock
+        if os.name == "nt":
+            self.skipTest("POSIX-venv path")
+        with tempfile.TemporaryDirectory() as d:
+            wt = Path(d) / "wt"
+            mc = wt / "MegaCatalog-v2"
+            mc.mkdir(parents=True)
+            (mc / "requirements.txt").write_text("wheel\n")
+            with mock.patch("scripts.compare_test_failures._run_python") as m:
+                # первый вызов (pip install) успешен, второй (freeze) падает
+                def fake(py, args, cwd, timeout=600):
+                    if "freeze" in args:
+                        return type("R", (), {"returncode": 1, "stderr": "boom"})()
+                    return type("R", (), {"returncode": 0, "stdout": "",
+                                          "stderr": ""})()
+                m.side_effect = fake
+                env = _create_python_env(wt)
+                self.assertEqual(env["status"], "INFRA_ERROR")
+                self.assertIn("pip freeze failed", env["reason"])
+
     def test_deps_manifest_pyproject(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:

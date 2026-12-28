@@ -11,15 +11,20 @@ from urllib.parse import urlsplit, urlunsplit
 from contextlib import contextmanager
 
 try:
-    from scripts.atomic_io import atomic_create, atomic_replace, ArtifactConflictError
+    from scripts.atomic_io import (atomic_create, atomic_replace,
+                     ArtifactConflictError, DurabilityError)
 except ImportError:  # прямые запуски из discovery/
     import sys as _sys
     _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from scripts.atomic_io import atomic_create, atomic_replace, ArtifactConflictError
+    from scripts.atomic_io import (atomic_create, atomic_replace,
+                                   ArtifactConflictError, DurabilityError)
 
 
-class DurabilityError(RuntimeError):
-    """Запись не подтверждена durability (fsync каталога не выполнен)."""
+# DurabilityError импортируется из scripts.atomic_io (один источник).
+
+# AUD-06: явная поддержка fsync каталога (POSIX). На Windows не
+# поддерживается — зафиксировано в флаге, не через os.name в pathlib.
+_SUPPORTS_DIR_FSYNC = os.name != "nt"
 
 
 class QuarantineConflictError(RuntimeError):
@@ -96,10 +101,29 @@ def _original_index(items: list, item) -> int | None:
 
 
 class CandidateQueue:
-    def __init__(self, path=None):
+    def __init__(self, path=None, *, require_dir_fsync: bool = True):
+        """Инициализация очереди с явной политикой durability (AUD-06).
+
+        - require_dir_fsync=True (по умолчанию): crash-durability требует
+          fsync каталога. На Windows (os.name == "nt") fsync каталога
+          не предоставляется — при construction выдаётся понятная ошибка,
+          если строгая политика не отключена явно.
+        - require_dir_fsync=False: weak-режим с документированной
+          более слабой гарантией durability (без fsync каталога). Это
+          не скрытая ошибка — режим явно зафиксирован.
+        """
         self.path = Path(path) if path else default_path()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.lock_path = self.path.with_suffix(self.path.suffix + ".lock")
+        self.require_dir_fsync = require_dir_fsync
+        if require_dir_fsync and not _SUPPORTS_DIR_FSYNC:
+            # fsync каталога на Windows не поддерживается — явный отказ
+            # при запуске, не скрытое неподтверждение на каждой записи.
+            raise DurabilityError(
+                "CandidateQueue: строгая crash-durability требует fsync "
+                "каталога, который не поддерживается на Windows. "
+                "Используйте require_dir_fsync=False для documented "
+                "weak-режима либо запуск на POSIX.")
 
     @contextmanager
     def _lock(self):
@@ -143,9 +167,10 @@ class CandidateQueue:
         data_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         ok = atomic_replace(self.path, data_bytes)
         # AUD-06: если fsync каталога не подтверждён (atomic_replace
-        # вернул False), durability не гарантирована — нельзя считать
-        # запись успешной. Используем исключение, не прячем результат.
-        if not ok:
+        # вернул False), durability не гарантирована. При строгой
+        # политике — исключение; в weak-режиме — явное неподтверждение,
+        # не прячем результат.
+        if not ok and self.require_dir_fsync:
             raise DurabilityError(
                 f"atomic_replace: fsync каталога не выполнен для {self.path}"
                 " — запись не crash-durable")
@@ -278,9 +303,9 @@ class CandidateQueue:
                     ok = atomic_create(qpath, data_bytes)
                 except ArtifactConflictError as exc:
                     raise QuarantineConflictError(qid, qpath) from exc
-                if not ok:
+                if not ok and self.require_dir_fsync:
                     # AUD-06: подтверждение каталога не выполнено —
-                    # карантин не crash-durable.
+                    # карантин не crash-durable (при строгой политике).
                     raise DurabilityError(
                         f"atomic_create: fsync каталога не выполнен для {qpath}")
             # 4. удаление из активной очереди — ключевой шаг идемпотентности.

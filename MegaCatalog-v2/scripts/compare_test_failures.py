@@ -128,12 +128,15 @@ def _python_deps_manifest(mc: Path) -> tuple[Path, str]:
     Возвращает (path, kind). При отсутствии external-зависимостей
     (stdlib-only проект) — (None, "none").
     """
-    for name, kind in (("requirements.txt", "requirements"),
-                       ("requirements-dev.txt", "requirements-dev"),
-                       ("pyproject.toml", "pyproject")):
-        f = mc / name
-        if f.exists():
-            return f, kind
+    # requirements-семейство: любой requirements*.txt (requirements.txt,
+    # requirements-dev.txt, requirements-prod.txt, …). Приоритет —
+    # requirements.txt, затем остальные по имени.
+    reqs = sorted(mc.glob("requirements*.txt"),
+                  key=lambda p: (p.name != "requirements.txt", p.name))
+    if reqs:
+        return reqs[0], "requirements"
+    if (mc / "pyproject.toml").exists():
+        return mc / "pyproject.toml", "pyproject"
     return None, "none"
 
 
@@ -190,14 +193,17 @@ def _create_python_env(wt: Path) -> dict:
             return {"status": "INFRA_ERROR",
                     "reason": f"pip install failed: {inst.stderr[-200:]}"}
         # Фиксация фактических версий установленных пакетов.
+        # AUD-10: неудачный pip freeze — не «условный хеш», а INFRA_ERROR:
+        # фиксация версий является обязательным условием достоверного
+        # сравнения.
         pip_freeze = _run_python(
             str(py), ["-m", "pip", "freeze"], cwd=str(mc))
-        if pip_freeze.returncode == 0:
-            deps_installed = [ln.strip() for ln in
-                              pip_freeze.stdout.splitlines() if ln.strip()]
-            deps_hash = _sha256_obj(deps_installed)
-        else:
-            deps_hash = "freeze-failed"
+        if pip_freeze.returncode != 0:
+            return {"status": "INFRA_ERROR",
+                    "reason": f"pip freeze failed: {pip_freeze.stderr[-200:]}"}
+        deps_installed = [ln.strip() for ln in
+                          pip_freeze.stdout.splitlines() if ln.strip()]
+        deps_hash = _sha256_obj(deps_installed)
     vinfo = _run_python(str(py), ["--version"], cwd=str(mc))
     return {"status": "OK", "python": str(py),
             "version": vinfo.stdout.strip() or "UNAVAILABLE",

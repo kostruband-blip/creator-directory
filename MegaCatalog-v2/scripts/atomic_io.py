@@ -27,6 +27,10 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
+
+class DurabilityError(RuntimeError):
+    """Запись не подтверждена durability (fsync каталога не выполнен)."""
+
 try:  # fcntl — Unix-механизм; не импортируем безусловно (Windows).
     import fcntl as _fcntl
 except ImportError:  # Windows
@@ -164,11 +168,19 @@ def atomic_create(path: Path, data: bytes) -> bool:
             os.unlink(tmp)
 
 
-def append_jsonl_line(path: Path, record: dict) -> None:
+def append_jsonl_line(path: Path, record: dict, *,
+                      strict: bool = False) -> bool:
     """Append-only запись одной строки JSONL с flock + flush + fsync.
 
     Не перезаписывает существующие строки; конкурентная запись
     блокируется flock (адаптер).
+
+    АUD-06: результат fsync каталога фиксируется, не игнорируется.
+    Возвращает True, если выполнены оба подтверждения (файл + каталог).
+    Если fsync каталога не выполнен:
+      - strict=True → raise DurabilityError;
+      - strict=False (манифест-диагностика, weak-режим) → False,
+        durability слабее (без подтверждения каталога), не скрыто.
     """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -178,7 +190,11 @@ def append_jsonl_line(path: Path, record: dict) -> None:
             f.write(line)
             f.flush()
             os.fsync(f.fileno())
-    _fsync_dir(path.parent)
+    ok = _fsync_dir(path.parent)
+    if not ok and strict:
+        raise DurabilityError(
+            f"append_jsonl_line: fsync каталога не выполнен для {path}")
+    return ok
 
 
 def read_jsonl_manifest(path: Path) -> tuple[list, str]:
