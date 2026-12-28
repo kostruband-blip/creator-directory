@@ -1,4 +1,4 @@
-"""AUD-10: тесты сравнения прогона тестов с baseline."""
+"""AUD-10: тесты симметричного baseline/head comparator."""
 
 import sys
 import unittest
@@ -7,20 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.compare_test_failures import (
-    classify, parse_baseline, _norm_node_name, STATUSES,
+    _classify, _norm_node_name, DEFAULT_BASELINE_SHA,
 )
-
-
-BASELINE = """BASELINE 2026-12-28T08:01:08Z branch fix/megacatalog-v2-pipeline-hardening HEAD 5de4e3e
-compileall: PASS (exit 0)
-python unittest: 356 tests, 1 failure
-  FAIL: test_r415_item_identity_and_unique_canonical_source_urls (test_research_engine.py:280)
-node: 147 tests, 139 pass, 8 fail:
-  8 buildAndWriteStaticSite writes deterministic bundle and refuses non-empty outDir
-  121 buildStaticSiteFromExportDir verifies export directory before building site
-  125 R7-08 (R7-02): enforces all Claim reference integrity and malformed element checks
-  133-137 stage14-site-generator: 5 tests (locales/slug/sitemap/origin/utf8)
-"""
 
 
 class NormNodeNameTests(unittest.TestCase):
@@ -40,71 +28,61 @@ class NormNodeNameTests(unittest.TestCase):
             "R7-08 (R7-02): enforces ...")
 
 
-class ParseBaselineTests(unittest.TestCase):
-    def test_python_failures(self):
-        b = parse_baseline(BASELINE)
-        self.assertIn("test_r415_item_identity_and_unique_canonical_source_urls",
-                      b["python"])
-
-    def test_node_failures(self):
-        b = parse_baseline(BASELINE)
-        self.assertIn(
-            "buildAndWriteStaticSite writes deterministic bundle and "
-            "refuses non-empty outDir", b["node"])
-        self.assertTrue(any("stage14-site-generator: 5 tests" in n
-                            for n in b["node"]))
-
-
 class ClassifyTests(unittest.TestCase):
-    def _base(self):
-        return parse_baseline(BASELINE)
+    """Симметричная классификация suite."""
 
-    def test_all_pass(self):
-        b = self._base()
-        cur = {"status": "PASS", "tests": 430, "failures": []}
-        r = classify("python", b, cur, ran=True)
-        self.assertEqual(r["status"], "FIXED")
-        self.assertEqual(len(r["fixed_failures"]), 1)
+    def _base(self, failures=(), returncode_ok=True, tests=10):
+        return {"failures": list(failures), "returncode_ok": returncode_ok,
+                "tests_detected": tests}
 
-    def test_baseline_failure_present(self):
-        b = self._base()
-        cur = {"status": "RUN", "tests": 431,
-               "failures": ["test_r415_item_identity_and_unique_canonical_source_urls"]}
-        r = classify("python", b, cur, ran=True)
+    def test_pass(self):
+        r = _classify("python", self._base(), self._base())
+        self.assertEqual(r["status"], "PASS")
+
+    def test_regression(self):
+        b = self._base(failures=["test_a"])
+        h = self._base(failures=["test_a", "test_new"])
+        r = _classify("python", b, h)
+        self.assertEqual(r["status"], "REGRESSION")
+        self.assertIn("test_new", r["new_failures"])
+
+    def test_baseline_failure(self):
+        b = self._base(failures=["test_a"])
+        h = self._base(failures=["test_a"])
+        r = _classify("python", b, h)
         self.assertEqual(r["status"], "BASELINE_FAILURE")
 
-    def test_new_failure(self):
-        b = self._base()
-        cur = {"status": "RUN", "tests": 431,
-               "failures": ["test_new_failure_xyz"]}
-        r = classify("python", b, cur, ran=True)
-        self.assertEqual(r["status"], "NEW_FAILURE")
+    def test_fixed(self):
+        b = self._base(failures=["test_a"])
+        h = self._base(failures=[])
+        r = _classify("python", b, h)
+        self.assertEqual(r["status"], "FIXED")
 
     def test_infra_error(self):
         b = self._base()
-        cur = {"status": "INFRA_ERROR", "reason": "npm ci failed",
-               "tests": 0, "failures": []}
-        r = classify("node", b, cur, ran=True)
+        h = {"status": "INFRA_ERROR", "reason": "npm ci failed"}
+        r = _classify("node", b, h)
         self.assertEqual(r["status"], "INFRA_ERROR")
 
-    def test_not_run(self):
-        b = self._base()
-        r = classify("node", b, {}, ran=False)
-        self.assertEqual(r["status"], "NOT_RUN")
+    def test_inconclusive_zero_tests(self):
+        # 0 обнаруженных тестов — не PASS.
+        b = self._base(tests=0)
+        h = self._base(tests=0)
+        r = _classify("python", b, h)
+        self.assertEqual(r["status"], "INCONCLUSIVE")
 
-    def test_stage14_aggregation_match(self):
-        b = self._base()
-        cur = {"status": "RUN", "tests": 147,
-               "failures": ["stage14-site-generator: deterministic locales"]}
-        r = classify("node", b, cur, ran=True)
+    def test_returncode_nonzero_with_failures_is_baseline_failure(self):
+        # returncode != 0 при наличии failure — suite пробежала (не сбой).
+        b = self._base(failures=["test_a"], returncode_ok=False)
+        h = self._base(failures=["test_a"], returncode_ok=False)
+        r = _classify("python", b, h)
         self.assertEqual(r["status"], "BASELINE_FAILURE")
 
 
-class StatusesTests(unittest.TestCase):
-    def test_all_statuses_present(self):
-        expected = {"PASS", "BASELINE_FAILURE", "NEW_FAILURE", "FIXED",
-                    "INFRA_ERROR", "NOT_RUN"}
-        self.assertEqual(set(STATUSES), expected)
+class BaselineShaTests(unittest.TestCase):
+    def test_default_sha_constant(self):
+        self.assertEqual(DEFAULT_BASELINE_SHA,
+                         "7b98569ff71e1c95a0618db6b436a3137619d1e0")
 
 
 if __name__ == "__main__":

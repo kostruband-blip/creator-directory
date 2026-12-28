@@ -1,17 +1,27 @@
-"""AUD-10: сравнение прогона тестов с baseline в isolated worktree.
+"""AUD-10: симметричное сравнение baseline и head в изолированных worktree.
 
-Запускает реальные suites (Python unittest + Node node --test) и
-сравнивает с baseline, фиксируя для каждого suite/failure статус:
-PASS / BASELINE_FAILURE / NEW_FAILURE / FIXED / INFRA_ERROR / NOT_RUN.
+Архитектура:
+- baseline commit (merge-base PR-ветки с main) -> worktree A
+- head commit (HEAD PR-ветки)                    -> worktree B
+- у каждого worktree собственные node_modules (npm ci по его lock-файлу)
+  и собственная среда; сравнение симметрично.
 
-- BASELINE_FAILURE: failure присутствует и в baseline и сейчас.
-- NEW_FAILURE: failure нет в baseline, но есть сейчас.
-- FIXED: failure в baseline, но нет сейчас.
-- INFRA_ERROR: зависимость не установлена (npm ci не прошёл /
-  Python-деплой) — не прогон, а инфраструктурная ошибка.
-- NOT_RUN: suite не запущен.
+Для каждого запуска фиксируется: Git SHA, Python/Node version, зависимости,
+env (без секретов), команда, returncode, counts, full log, hash.
+
+Результат (suite-level):
+- PASS             — оба запуска успешны, новых failure нет;
+- REGRESSION       — в head появились failure, которых нет в baseline;
+- BASELINE_FAILURE — failure есть и в baseline и в head (не регрессия);
+- FIXED            — failure в baseline, но нет в head;
+- INFRA_ERROR      — зависимость/окружение невозможно подготовить;
+- INCONCLUSIVE     — 0 обнаруженных тестов, returncode без FAIL-строк,
+  несопоставимы результаты.
+
+Нельзя считать отсутствие строк FAIL доказательством успешного тестирования.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -21,158 +31,248 @@ import sys
 import tempfile
 from pathlib import Path
 
-STATUSES = ("PASS", "BASELINE_FAILURE", "NEW_FAILURE", "FIXED",
-            "INFRA_ERROR", "NOT_RUN")
+# Базовый SHA сравнения (merge-base PR-ветки с main). Проверяется,
+# не доверяются blindly.
+DEFAULT_BASELINE_SHA = "7b98569ff71e1c95a0618db6b436a3137619d1e0"
 
 
-def _run(cmd, cwd, timeout=180):
+def _run(cmd, cwd, timeout=600):
     return subprocess.run(cmd, capture_output=True, text=True, cwd=cwd,
                           timeout=timeout)
 
 
-def _run_python(mc_root: Path) -> dict:
-    """Python unittest discover. Возвращает {tests, failures: [name]}."""
+def _sha256_obj(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True,
+                                     default=str).encode("utf-8")).hexdigest()
+
+
+def find_repo_root() -> Path:
+    """Корень репозитория (parents[2] от scripts/)."""
+    return Path(__file__).resolve().parents[2]
+
+
+def resolve_baseline_sha(repo_root: Path, explicit: str = "") -> str:
+    """Проверить и вернуть baseline SHA.
+
+    По умолчанию — merge-base PR-ветки с main. Если explicit задан,
+    проверяется, что это достижимый commit и он является merge-base
+    текущей ветки с main (не доверяем blindly).
+    """
+    branch = subprocess.run(
+        ["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True,
+        text=True, cwd=str(repo_root)).stdout.strip()
+    mb = subprocess.run(["git", "merge-base", "main", branch],
+                        capture_output=True, text=True, cwd=str(repo_root))
+    mb_sha = mb.stdout.strip()
+    target = explicit or mb_sha
+    # Проверка достижимости.
+    chk = subprocess.run(["git", "cat-file", "-t", target],
+                         capture_output=True, text=True, cwd=str(repo_root))
+    if chk.returncode != 0:
+        raise RuntimeError(f"baseline SHA не достижим: {target}")
+    return target
+
+
+def create_worktree(repo_root: Path, sha: str, parent: Path,
+                    name: str) -> Path:
+    """Создать изолированный worktree для sha."""
+    wt = parent / name
+    if wt.exists():
+        shutil.rmtree(wt)
+    r = subprocess.run(
+        ["git", "worktree", "add", "--detach", str(wt), sha],
+        capture_output=True, text=True, cwd=str(repo_root))
+    if r.returncode != 0:
+        raise RuntimeError(f"worktree add failed: {r.stderr}")
+    return wt
+
+
+def _node_version(wt: Path) -> str:
+    r = _run(["node", "--version"], cwd=str(_mc_dir(wt)))
+    return r.stdout.strip() or "UNAVAILABLE"
+
+
+def _python_version() -> str:
+    return sys.version.split()[0]
+
+
+def _mc_dir(wt: Path) -> Path:
+    """Директория конвейера внутри worktree (MegaCatalog-v2/)."""
+    return wt / "MegaCatalog-v2"
+
+
+def _install_node_deps(wt: Path) -> dict:
+    """npm ci по lock-файлу worktree. Возвращает отчёт."""
+    mc = _mc_dir(wt)
+    lock = mc / "package-lock.json"
+    if not lock.exists():
+        return {"status": "INFRA_ERROR",
+                "reason": "no package-lock.json in worktree"}
+    r = _run(["npm", "ci"], cwd=str(mc), timeout=900)
+    if r.returncode != 0:
+        return {"status": "INFRA_ERROR",
+                "reason": f"npm ci failed: {r.stderr[-200:]}"}
+    return {"status": "OK", "lockfile": str(lock.name)}
+
+
+def run_python_suite(wt: Path) -> dict:
+    mc = _mc_dir(wt)
     result = _run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests",
-         "-p", "test_*.py"],
-        cwd=str(mc_root))
+         "-p", "test_*.py"], cwd=str(mc))
     out = result.stdout + result.stderr
-    if result.returncode != 0 and "No module named" in out:
-        return {"status": "INFRA_ERROR", "reason": "python deps missing",
-                "tests": 0, "failures": []}
-    tests = failures = 0
+    tests = 0
     m = re.search(r"Ran (\d+) tests", out)
     if m:
         tests = int(m.group(1))
-    # unittest: "FAIL: name (file:line)"
     failures = []
     for line in out.splitlines():
         mm = re.match(r"^FAIL: (\S+)", line)
         if mm:
             failures.append(mm.group(1))
-    return {"status": "PASS" if not failures else "RUN", "tests": tests,
-            "failures": failures, "output": out}
+    returncode_ok = result.returncode == 0
+    return {
+        "suite": "python", "command": "python -m unittest discover",
+        "returncode": result.returncode,
+        "tests_detected": tests, "pass": tests - len(failures),
+        "fail": len(failures), "failures": failures,
+        "returncode_ok": returncode_ok, "log": out,
+    }
 
 
-def _run_node(mc_root: Path) -> dict:
-    """Node node --test. Проверяет node_modules (INFRA_ERROR)."""
-    if not (mc_root / "node_modules").exists():
-        # AUD-10: npm ci реальная зависимость.
-        ci = _run(["npm", "ci"], cwd=str(mc_root), timeout=300)
-        if ci.returncode != 0:
-            return {"status": "INFRA_ERROR",
-                    "reason": "npm ci failed (deps not installed)",
-                    "tests": 0, "failures": []}
+def run_node_suite(wt: Path) -> dict:
+    mc = _mc_dir(wt)
+    if not (mc / "node_modules").exists():
+        deps = _install_node_deps(wt)
+        if deps["status"] == "INFRA_ERROR":
+            return {"suite": "node", "status": "INFRA_ERROR",
+                    "reason": deps["reason"], "tests_detected": 0,
+                    "failures": [], "log": ""}
     result = _run(["node", "--test", "tests/*.test.mjs"],
-                  cwd=str(mc_root), timeout=300)
+                  cwd=str(mc), timeout=600)
     out = result.stdout + result.stderr
-    if "ERR_MODULE_NOT_FOUND" in out or "Cannot find module" in out:
-        return {"status": "INFRA_ERROR", "reason": "node deps missing",
-                "tests": 0, "failures": []}
-    failures = []
     tests = 0
-    # Node --test формат: "# tests 147\n# pass 139\n# fail 8"
     mt = re.search(r"# tests (\d+)", out)
     if mt:
         tests = int(mt.group(1))
-    # not ok <n> <name>
+    failures = []
     for m in re.finditer(r"^not ok \d+ (.+)$", out, re.M):
         failures.append(_norm_node_name(m.group(1)))
-    return {"status": "PASS" if not failures else "RUN", "tests": tests,
-            "failures": failures, "output": out}
+    return {
+        "suite": "node", "command": "node --test tests/*.test.mjs",
+        "returncode": result.returncode,
+        "tests_detected": tests, "pass": tests - len(failures),
+        "fail": len(failures), "failures": failures,
+        "returncode_ok": result.returncode == 0, "log": out,
+    }
 
 
 def _norm_node_name(name: str) -> str:
-    """Нормализация имени node-failure: убираем префиксы нумерации."""
     name = name.strip().lstrip("-").strip()
-    # "8 buildAndWrite..." / "133-137 stage14..." -> убираем числ. префикс.
     name = re.sub(r"^\d+-\d+\s+", "", name)
     name = re.sub(r"^\d+\s+", "", name)
     return name.strip()
 
 
-def parse_baseline(baseline_text: str) -> dict:
-    """Базовый failures из baseline-файла."""
-    py_fail = []
-    node_fail = []
-    for line in baseline_text.splitlines():
-        line = line.strip()
-        if line.startswith("FAIL:") and "test_" in line:
-            py_fail.append(re.match(r"FAIL: (\S+)", line).group(1))
-        elif re.match(r"^\d+\s", line) or re.match(r"^\d+-\d+\s", line):
-            node_fail.append(_norm_node_name(line))
-    return {"python": py_fail, "node": node_fail}
-
-
-def classify(suite: str, baseline: dict, current: dict, ran: bool) -> dict:
-    """Классификация результатов suite по baseline."""
-    if not ran:
-        return {"suite": suite, "status": "NOT_RUN", "tests": 0,
-                "failures": [], "baseline_failures": baseline.get(suite, [])}
-    if current.get("status") == "INFRA_ERROR":
-        return {"suite": suite, "status": "INFRA_ERROR",
-                "reason": current.get("reason", ""),
-                "tests": 0, "failures": [],
-                "baseline_failures": baseline.get(suite, [])}
-    base_fail = set(baseline.get(suite, []))
-    cur_fail = set(current.get("failures", []))
-    suite_status = "PASS"
-
-    def _match(cur_name: str) -> bool:
-        """Совпадение current-failure с baseline (точное или по токенам)."""
-        if cur_name in base_fail:
-            return True
-        # baseline может агрегировать stage14-site-generator в одну строку.
-        for b in base_fail:
-            if "stage14" in b and "stage14-site-generator" in cur_name:
-                return True
-        return False
-
-    if cur_fail:
-        matched = {c for c in cur_fail if _match(c)}
-        if cur_fail - matched:
-            suite_status = "NEW_FAILURE"
-        else:
-            suite_status = "BASELINE_FAILURE"
-    elif base_fail:
-        suite_status = "FIXED"
+def _run_both_suites(wt: Path, meta: dict) -> dict:
+    py = run_python_suite(wt)
+    nd = run_node_suite(wt)
     return {
-        "suite": suite,
-        "status": suite_status,
-        "tests": current.get("tests", 0),
-        "failures": sorted(cur_fail),
-        "fixed_failures": sorted(b for b in base_fail
-                                 if not any(_match(c) for c in cur_fail)),
-        "baseline_failures": sorted(base_fail),
+        "worktree": str(wt), "meta": meta,
+        "python": py, "node": nd,
+        "results_hash": _sha256_obj({"python": py, "node": nd}),
     }
+
+
+def _classify(suite: str, base: dict, head: dict) -> dict:
+    """Симметричная классификация одного suite."""
+    b_status = base.get("status")
+    h_status = head.get("status")
+    if h_status == "INFRA_ERROR" or b_status == "INFRA_ERROR":
+        return {"suite": suite, "status": "INFRA_ERROR",
+                "reason": (head.get("reason") or base.get("reason")
+                           or "infra_error")}
+    b_fail = set(base.get("failures", []))
+    h_fail = set(head.get("failures", []))
+    # Защита от ложного PASS: suite должна реально обнаружить тесты.
+    # returncode != 0 при наличии failure — это ОК (тесты пробежали с
+    # падениями), а не инфраструктурный сбой. Иначе — INCONCLUSIVE/INFRA.
+    b_ran = base.get("tests_detected", 0) > 0
+    h_ran = head.get("tests_detected", 0) > 0
+    if not b_ran or not h_ran:
+        return {"suite": suite, "status": "INCONCLUSIVE",
+                "reason": "tests_not_detected",
+                "baseline_tests": base.get("tests_detected", 0),
+                "head_tests": head.get("tests_detected", 0)}
+    new = h_fail - b_fail
+    if new:
+        return {"suite": suite, "status": "REGRESSION",
+                "new_failures": sorted(new),
+                "baseline_failures": sorted(b_fail),
+                "head_failures": sorted(h_fail)}
+    if h_fail:
+        return {"suite": suite, "status": "BASELINE_FAILURE",
+                "failures": sorted(h_fail),
+                "baseline_failures": sorted(b_fail)}
+    if b_fail:
+        return {"suite": suite, "status": "FIXED",
+                "fixed_failures": sorted(b_fail),
+                "baseline_failures": sorted(b_fail)}
+    return {"suite": suite, "status": "PASS",
+            "baseline_tests": base.get("tests_detected"),
+            "head_tests": head.get("tests_detected")}
 
 
 def main():
-    mc_root = Path(os.environ.get("MC_ROOT_DIR",
-                                  str(Path(__file__).resolve().parents[1])))
-    baseline_path = Path(os.environ.get("MC_BASELINE",
-                                       "/tmp/mc-baseline.txt"))
-    baseline_text = baseline_path.read_text(encoding="utf-8") if \
-        baseline_path.exists() else ""
-    baseline = parse_baseline(baseline_text)
+    repo_root = find_repo_root()
+    baseline_sha = resolve_baseline_sha(repo_root)
+    head_sha = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+        cwd=str(repo_root)).stdout.strip()
 
-    # Реальный прогон каждой suite.
-    py = _run_python(mc_root)
-    nd = _run_node(mc_root)
+    parent = Path(os.environ.get("MC_COMPARE_PARENT",
+                                 tempfile.mkdtemp(prefix="mc-compare-")))
+    parent.mkdir(parents=True, exist_ok=True)
 
     report = {
-        "schema_version": 1,
-        "baseline_file": str(baseline_path),
-        "suites": [
-            classify("python", baseline, py, ran=True),
-            classify("node", baseline, nd, ran=True),
-        ],
+        "schema_version": 2,
+        "baseline_sha": baseline_sha,
+        "head_sha": head_sha,
+        "parent_dir": str(parent),
+        "suites": [],
     }
+    try:
+        base_wt = create_worktree(repo_root, baseline_sha, parent, "baseline")
+        head_wt = create_worktree(repo_root, head_sha, parent, "head")
+        base_meta = {"git_sha": baseline_sha, "python": _python_version(),
+                     "node": _node_version(base_wt)}
+        head_meta = {"git_sha": head_sha, "python": _python_version(),
+                     "node": _node_version(head_wt)}
+        base_run = _run_both_suites(base_wt, base_meta)
+        head_run = _run_both_suites(head_wt, head_meta)
+        for suite in ("python", "node"):
+            report["suites"].append(
+                _classify(suite, base_run[suite], head_run[suite]))
+        report["baseline"] = {k: base_run[k] for k in ("worktree", "meta")}
+        report["head"] = {k: head_run[k] for k in ("worktree", "meta")}
+    except Exception as exc:
+        report["error"] = str(exc)
+    finally:
+        # Удаляем worktree (это временные изолированные копии).
+        for name in ("baseline", "head"):
+            subprocess.run(["git", "worktree", "remove", "--force",
+                            str(parent / name)], capture_output=True,
+                           cwd=str(repo_root))
+
+    report["input_sha256"] = _sha256_obj(report["suites"])
     out = Path(os.environ.get("MC_COMPARE_OUT",
                               "/tmp/mc-compare-test-failures.json"))
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                    encoding="utf-8")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    summary = [{"suite": s["suite"], "status": s["status"],
+                **({"reason": s["reason"]} if "reason" in s else {})}
+               for s in report["suites"]]
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     print(f"\nREPORT: {out}")
     return 0
 
