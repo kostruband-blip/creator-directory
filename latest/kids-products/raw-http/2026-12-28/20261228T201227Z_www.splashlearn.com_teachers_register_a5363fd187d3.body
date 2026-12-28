@@ -1,0 +1,2178 @@
+<!DOCTYPE HTML><!--[if lt IE 7 ]> <html class="ie6 js-old-browser-html"> <![endif]--><!--[if IE 7 ]>    <html class="ie7 js-old-browser-html"> <![endif]--><!--[if IE 8 ]>    <html class="ie8 js-old-browser-html"> <![endif]--><!--[if IE 9 ]>    <html class="ie9"> <![endif]--><!--[if (gt IE 9)|!(IE)]><!--> <html class="no-js responsv"> <!--<![endif]--><head><script>function setCookie(name, value, maxAge) {
+  document.cookie = name + "=" + value + "; max-age=" + maxAge + "; path=/";
+}
+
+function getCookie(name) {
+  var matches = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"));
+  return matches ? decodeURIComponent(matches[1]) : undefined;
+};
+
+function deleteCookie(name) {
+  document.cookie = name + "=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT";
+}
+
+function setTurnstileABTestInWindow() {
+  window.turnstile_service_enabled = 'false' === 'true' ? true : false;
+  if (!window.turnstile_service_enabled) {
+    return;
+  }    
+  var turnstileFeaturesApplied = {"parent_and_teacher_signup":false,"klass_code_login":false}
+  if (turnstileFeaturesApplied && Object.keys(turnstileFeaturesApplied).length > 0) {
+    window.turnstile_enabled_features = turnstileFeaturesApplied;
+    setCookie('turnstile_enabled_features', JSON.stringify(window.turnstile_enabled_features));
+  } else {
+    var turnstileFeaturesFromCookie = getCookie("turnstile_enabled_features");
+    if (turnstileFeaturesFromCookie) {
+      window.turnstile_enabled_features = JSON.parse(turnstileFeaturesFromCookie);
+    }
+  } 
+}
+setTurnstileABTestInWindow();</script><script>window.SLUIComponentLoader = window.SLUIComponentLoader || (function () {
+  var pending = {};
+
+  // `component` is the full contract URL/path, so the message text is unique per
+  // component and Sentry groups each component's failures separately.
+  function report(component, message, detail) {
+    try {
+      var fullMessage = "[UIComponentFlow][" + component + "] " + message;
+      console.error(fullMessage, detail || "");
+      // SentryModule buffers until sentryIntegration is up, so this is safe
+      // even when the unit that failed IS sentryIntegration.
+      if (window.SentryModule && window.SentryModule.captureMessage) {
+        window.SentryModule.captureMessage(fullMessage, { component: String(component), detail: String(detail) });
+      }
+    } catch (e) {}
+  }
+
+  // Capture phase: resource errors do not bubble. A 404 on a hashed chunk
+  // BEHIND the contract file rejects the module's top-level await and never
+  // fires the script tag's onerror, so this listener is the only way to see it.
+  window.addEventListener("error", function (event) {
+    var src = event && event.target && event.target.src;
+    if (src && src.indexOf("/ui-components/") !== -1) {
+      report(src, "resource error behind contract file", src);
+    }
+  }, true);
+
+  function modulesSupported() {
+    return typeof HTMLScriptElement !== "undefined" && "noModule" in HTMLScriptElement.prototype;
+  }
+
+  // Loads a contract file, once per URL, via dynamic import(). The contract
+  // file has a top-level await, so the import() promise (which settles only
+  // once that await resolves or rejects) IS the readiness signal — unlike a
+  // <script type="module"> element's load event, which fires once the module
+  // has executed even if its top-level await rejected, import() correctly
+  // rejects on both network and evaluation failures. Callers still verify
+  // their own global.
+  function load(url) {
+    if (pending[url]) { return pending[url]; }
+
+    if (!modulesSupported()) {
+      report(url, "ES modules unsupported, contract file not loaded", url);
+      pending[url] = Promise.reject(new Error("modules unsupported"));
+      return pending[url];
+    }
+
+    pending[url] = import(url).catch(function (error) {
+      report(url, "contract file failed to load", error && error.message);
+      throw error;
+    });
+
+    return pending[url];
+  }
+
+  return { load: load };
+})();
+
+if (!window.sentryInitialized) {
+  window.sentryInitialized = true;
+
+  function SentryManager() {
+    this.isSentryLoaded = false;
+    this.bufferedSentryEvents = [];
+  }
+
+  SentryManager.prototype.captureException = function(error, additionalData = {}) {
+    if (this.isSentryLoaded && window.WebCoreUi && WebCoreUi.sentryIntegration) {
+      const sentryIntegration = WebCoreUi.sentryIntegration.getSentryInstance();
+      sentryIntegration.captureException(error, additionalData);
+    } else {
+      this.bufferedSentryEvents.push({ type: 'exception', error: error, additionalData: additionalData });
+      console.log("Buffered exception:", { error, additionalData });
+    }
+  };
+
+  SentryManager.prototype.captureMessage = function(message, additionalData = {}) {
+    if (this.isSentryLoaded && window.WebCoreUi && WebCoreUi.sentryIntegration) {
+      const sentryIntegration = WebCoreUi.sentryIntegration.getSentryInstance();
+      sentryIntegration.captureMessage(message);
+    } else {
+      this.bufferedSentryEvents.push({ type: 'message', message: message, additionalData: additionalData });
+      console.log("Buffered message:", { message, additionalData });
+    }
+  };
+
+  SentryManager.prototype.flushBufferedEvents = function() {
+    const sentryIntegration = WebCoreUi.sentryIntegration.getSentryInstance();
+    console.log("Flush Buffered Sentry Events");
+    this.bufferedSentryEvents.forEach(function(event) {
+      if (event.type === 'exception') {
+        sentryIntegration.captureException(event.error, event.additionalData);
+      } else if (event.type === 'message') {
+        sentryIntegration.captureMessage(event.message, event.additionalData);
+      }
+    });
+    this.bufferedSentryEvents = [];
+  };
+
+  SentryManager.prototype.initializeSentry = function() {
+    this.isSentryLoaded = true;
+    this.flushBufferedEvents();
+  };
+
+  window.SentryModule = new SentryManager();
+
+  // Load Sentry from the contract file. Its top-level await means the loader's
+  // promise is the readiness signal; the WebCoreUi check guards a contract
+  // file that loaded without exposing the unit.
+  window.SLUIComponentLoader.load("/ui-components/web-core-ui/sentryIntegration.js")
+    .then(function() {
+      if (window.WebCoreUi && WebCoreUi.sentryIntegration) {
+        window.SentryModule.initializeSentry();
+      } else {
+        console.error("[UIComponentFlow] sentryIntegration contract file loaded but WebCoreUi.sentryIntegration is missing");
+      }
+    })
+    .catch(function() { /* already reported by the loader */ });
+} else {
+  console.log("Sentry is already initialized.");
+}</script><script>(function() {
+  if (window.__SL_CMP_SCRIPT__) {
+    console.warn("__SL_CMP_SCRIPT__ is true, not injecting cmp script again");
+    return;
+  }
+  window.__SL_CMP_SCRIPT__ = true;
+
+  var runtimeConfigs = {
+    setup_banner_configuration: !!(window.CookieConsent && window.CookieConsent.isBannerConfigured && window.CookieConsent.isBannerConfigured()),
+    cmp_loaded: !!(window.CookieConsent && window.CookieConsent.isBannerConfigured && window.CookieConsent.isBannerConfigured()),
+    context_dto: (window.CookieConsent && window.CookieConsent.getContextDto && window.CookieConsent.getContextDto()) || {"new_consent_flow":true,"consent_categories":null,"current_guest_present":true,"current_user_present":false,"guest_analytics_id":"01367B43F69A435390C497515AE52D21","user_analytics_id":null,"current_user_parent":false,"current_user_teacher":false,"current_user_student":false,"is_europe_ip":true,"action":"new","controller":"teacher_registrations","request_path":"/teachers/register","enzuzo_script_url":"https://app.enzuzo.com/scripts/cookiebar/83b0cac8-d9fa-11ee-9653-dfe547f07409","cookies_info_setting_path":"/cookies_info_setting","student_subdomain_enabled":null,"enable_advanced_consent_config":true,"is_bot_request":false}
+  }
+
+  var CONSTANTS = {
+    FUNCTIONALITY_STORAGE: "functionality_storage",
+    ANALYTICS_STORAGE: "analytics_storage",
+    PERSONALIZATION_STORAGE: "personalization_storage",
+    AD_STORAGE: "ad_storage",
+    AD_USER_DATA: "ad_user_data",
+    SECURITY_STORAGE: "security_storage",
+    AD_PERSONALIZATION: "ad_personalization",
+
+    GRANTED: "granted",
+    DENIED: "denied",
+
+    FUNCTIONAL: "functional",
+    ANALYTICS: "analytics",
+    MARKETING: "marketing",
+    PREFERENCES: "preferences",
+
+    IMPLICIT: "implicit",
+    EXPLICIT: "explicit",
+    OPT_OUT: "optout",
+    OPT_IN: "optin",
+
+    FUNCTIONAL_COOKIE: "cookies-functional",
+    ANALYTICS_COOKIE: "cookies-analytics",
+    MARKETING_COOKIE: "cookies-marketing",
+    PREFERENCES_COOKIE: "cookies-preferences",
+    HIDE_GPC_BANNER_COOKIE: "cookies-hide-banner",
+    CONSENT_TYPE_COOKIE: "consent-type",
+
+    POST_CONSENT_DELAY_MS: 1000,
+    COOKIE_EXPIRY: 31536000,
+    INIT_TIME_WINDOW_MS: 5000, 
+    TUTOR_PORTAL_TOKEN: "tutor_portal_token",
+
+    SWITCH_ROLE_API_PATH: '/web_api/v1/redirects/switch_role',
+    ROOT_PATH: '/'
+  }
+
+  var consentMapping = {
+    functional : CONSTANTS.FUNCTIONALITY_STORAGE,
+    analytics: CONSTANTS.ANALYTICS_STORAGE,
+    marketing: CONSTANTS.AD_STORAGE,
+    preferences: CONSTANTS.PERSONALIZATION_STORAGE,
+  }
+
+  function isCMPLoaded() {
+    // this is set to true when enzuzo script onload completes
+    return runtimeConfigs.cmp_loaded;
+  }
+
+  function isBannerConfigured() {
+    return runtimeConfigs.setup_banner_configuration;
+  }
+
+  function getContextDto() {
+    return runtimeConfigs.context_dto;
+  }
+
+  function logException(e, errMetaData = {}) {
+    if (!SentryModule) {
+      console.warn("SentryModule does not exist. Error Exception will not be reported to Sentry.", e, errMetaData);
+      return;
+    }
+    var contextDto = getContextDto();
+    var defaultTags = {
+        newConsentFlow: contextDto.new_consent_flow,
+        guestAnalyticsId: contextDto.guest_analytics_id,
+        userAnalyticsId: contextDto.user_analytics_id
+    };
+    var defaultExtra = {
+        newConsentFlow: contextDto.new_consent_flow,
+        consentCategories: contextDto.consent_categories,
+        enzuzoCookiesPresent: isEnzuzoCookiesPresent(),
+        browserCookies: getCookiesForLogging(),
+        currentUserPresent: contextDto.current_user_present,
+        studentSubdomainEnabled: contextDto.student_subdomain_enabled
+    };
+
+    if (window.enzuzoGtmConsentObj) {
+        defaultExtra.enzuzoGtmConsentObj = window.enzuzoGtmConsentObj;
+    }
+
+    if (localStorage && (typeof localStorage.getItem === 'function')) {
+        defaultExtra.isTutorPortalTeacher = isTutorPortalTeacher();
+    }
+
+    var finalTags = Object.assign({}, defaultTags, errMetaData.tags || {});
+    var finalExtra = Object.assign({}, defaultExtra, errMetaData.extra || {});
+
+    SentryModule.captureException(e, {
+        level: errMetaData.level || "error",
+        tags: finalTags,
+        extra: finalExtra
+    });
+  }
+
+  function setCookie(name, value, maxAge) {
+    document.cookie = name + "=" + value + "; max-age=" + maxAge + "; path=/";
+  }
+
+  function getCookie(name) {
+    var matches = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"));
+    return matches ? decodeURIComponent(matches[1]) : undefined;
+  };
+
+  function getUrlParameter(name) {
+    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+    var results = regex.exec(location.search);
+    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+  }
+
+  function syncConsentState(data) {
+    function apiRequest(url, body){
+      var requestConfig = {
+        method: 'post',
+        body: JSON.stringify(body),
+        headers: {
+          "Content-type": "application/json; charset=UTF-8",
+          "X-Requested-With": "XMLHttpRequest"
+        }
+      }
+      return fetch(url,requestConfig)
+    }
+    return apiRequest('/cookies-consent', data);
+  }
+
+  // returns a promise, handle response and errors at callsite.
+  function switchRole(role, redirectPath, redirectParams = {}) {
+    return fetch(CONSTANTS.SWITCH_ROLE_API_PATH, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify({
+        role: role,
+        redirect_path: redirectPath,
+        redirect_params: redirectParams
+      })
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+      return response.json();
+    });
+  }
+
+  function isEuropeIp() {
+    return getContextDto().is_europe_ip;
+  }
+
+  function setOptInConsentInCookies() {
+    setCookie(CONSTANTS.FUNCTIONAL_COOKIE, "false", CONSTANTS.COOKIE_EXPIRY);
+    setCookie(CONSTANTS.MARKETING_COOKIE, "false", CONSTANTS.COOKIE_EXPIRY);
+    setCookie(CONSTANTS.PREFERENCES_COOKIE, "false", CONSTANTS.COOKIE_EXPIRY);
+    setCookie(CONSTANTS.ANALYTICS_COOKIE, "false", CONSTANTS.COOKIE_EXPIRY);
+  }
+
+  function setOptOutConsentInCookies() {
+    setCookie(CONSTANTS.FUNCTIONAL_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+    setCookie(CONSTANTS.MARKETING_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+    setCookie(CONSTANTS.PREFERENCES_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+    setCookie(CONSTANTS.ANALYTICS_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+  }
+
+  function buildImplicitConsentFromIp() {
+    var consentData = {}
+    consentData.type = CONSTANTS.IMPLICIT;
+    if (!isEuropeIp()) {
+      consentData.functional = true;
+      consentData.analytics = true;
+      consentData.marketing = true;
+      consentData.preferences = true;
+    } else {
+      consentData.functional = false;
+      consentData.analytics = false;
+      consentData.marketing = false;
+      consentData.preferences = false;
+    }
+    return consentData;
+  }
+
+  function isEnzuzoCookiesPresent() {
+    var functionalCookie = getCookie(CONSTANTS.FUNCTIONAL_COOKIE);
+    var analyticsCookie = getCookie(CONSTANTS.ANALYTICS_COOKIE);
+    var marketingCookie = getCookie(CONSTANTS.MARKETING_COOKIE);
+    var preferencesCookie = getCookie(CONSTANTS.PREFERENCES_COOKIE);
+
+    return (
+        functionalCookie !== undefined && functionalCookie !== "" &&
+        analyticsCookie !== undefined && analyticsCookie !== "" &&
+        marketingCookie !== undefined && marketingCookie !== "" &&
+        preferencesCookie !== undefined && preferencesCookie !== ""
+    );
+  }
+
+  function isTutorPortalTeacher() {
+    if (!localStorage || (typeof localStorage.getItem !== 'function')) {
+      logException(new Error("localStorage not available or invalid in client, when isTutorPortalTeacher fn invoked"));
+      return false;
+    }
+    var tutorPortalToken = localStorage.getItem(CONSTANTS.TUTOR_PORTAL_TOKEN);
+    if (tutorPortalToken){
+      return true;
+    }
+    return false;
+  }
+
+  function getCookiesForLogging() {
+    return {
+        [CONSTANTS.FUNCTIONAL_COOKIE]: getCookie(CONSTANTS.FUNCTIONAL_COOKIE),
+        [CONSTANTS.ANALYTICS_COOKIE]: getCookie(CONSTANTS.ANALYTICS_COOKIE),
+        [CONSTANTS.MARKETING_COOKIE]: getCookie(CONSTANTS.MARKETING_COOKIE),
+        [CONSTANTS.PREFERENCES_COOKIE]: getCookie(CONSTANTS.PREFERENCES_COOKIE),
+        [CONSTANTS.CONSENT_TYPE_COOKIE]: getCookie(CONSTANTS.CONSENT_TYPE_COOKIE)
+    };
+  }
+
+  function setupTrackers(contextDto) {
+    if (window.SLBrowserTrackers) {
+      if(window.SLBrowserTrackers.gtm && !window.SLBrowserTrackers.gtmInjected) {
+        if (!contextDto.is_europe_ip || isConsentGranted(CONSTANTS.ANALYTICS)) {
+          window.SLBrowserTrackers.gtmInjected = true;
+          window.SLBrowserTrackers.gtm();
+        }
+      }
+      if (isConsentGranted(CONSTANTS.ANALYTICS) && window.SLBrowserTrackers.mixpanel && !window.SLBrowserTrackers.mixpanelInjected) {
+        window.SLBrowserTrackers.mixpanelInjected = true;
+        window.SLBrowserTrackers.mixpanel();
+      }
+      if (isConsentGranted(CONSTANTS.ANALYTICS) && window.SLBrowserTrackers.ga && !window.SLBrowserTrackers.gaInjected) {
+        window.SLBrowserTrackers.gaInjected = true;
+        window.SLBrowserTrackers.ga();
+      }
+    }
+  }
+
+  function isConsentGranted(consentName) {
+    return window.enzuzoGtmConsentObj[consentMapping[consentName]] === "granted";
+  }
+
+  function buildConsentObject(){
+    var consentObject = {}
+    Object.keys(consentMapping).map(function(name){
+      consentObject[name] = isConsentGranted(name);
+    })
+    return consentObject;
+  }
+
+  function verifyEnzuzoConsentData(contextDto) {
+    try {
+        var validValues = [CONSTANTS.GRANTED, CONSTANTS.DENIED];
+        var consentKeys = [
+            CONSTANTS.FUNCTIONALITY_STORAGE,
+            CONSTANTS.ANALYTICS_STORAGE,
+            CONSTANTS.PERSONALIZATION_STORAGE,
+            CONSTANTS.AD_STORAGE,
+            CONSTANTS.AD_USER_DATA,
+            CONSTANTS.SECURITY_STORAGE,
+            CONSTANTS.AD_PERSONALIZATION
+        ];
+
+        function isConsentDataValid() {
+          for (var i = 0; i < consentKeys.length; i++) {
+              var key = consentKeys[i];
+              if (!window.enzuzoGtmConsentObj || 
+                  validValues.indexOf(window.enzuzoGtmConsentObj[key]) === -1) {
+                  return false; 
+              }
+          }
+          return true; 
+        }
+
+        if (!isConsentDataValid()) {
+            logException(new Error("Invalid Enzuzo consent data"), {
+                extra: {
+                    errorInfo: "Error occurred while verifying Enzuzo consent data in window",
+                }
+            });
+        }
+    } catch (e) {
+        logException(e, {
+            extra: { 
+                errorInfo: "An unexpected error occurred in verifyEnzuzoConsentData",
+            }
+        });
+    }
+  }
+
+  var syncGuestConsents = function (contextDto) {
+    var consentData = {
+        functional: false,
+        analytics: false,
+        preferences: false,
+        marketing: false,
+        type: null
+    };
+
+    var setConsentFromEnzuzo = function (consentData) {
+        var consentObject = buildConsentObject();
+        Object.keys(consentObject).forEach(function(consentName) {
+          consentData[consentName] = consentObject[consentName];
+        })
+        consentData.type = CONSTANTS.IMPLICIT;
+    };
+
+    var setConsentFromCookies = function (consentData) {
+        consentData.functional = getCookie(CONSTANTS.FUNCTIONAL_COOKIE) === "true";
+        consentData.analytics = getCookie(CONSTANTS.ANALYTICS_COOKIE) === "true";
+        consentData.preferences = getCookie(CONSTANTS.PREFERENCES_COOKIE) === "true";
+        consentData.marketing = getCookie(CONSTANTS.MARKETING_COOKIE) === "true";
+        consentData.type = getCookie(CONSTANTS.CONSENT_TYPE_COOKIE);
+    };
+
+    var shouldSyncConsent = function (contextDto, consentData) {
+        return !contextDto.consent_categories || 
+            (consentData.functional !== contextDto.consent_categories.functional ||
+            consentData.marketing !== contextDto.consent_categories.marketing ||
+            consentData.preferences !== contextDto.consent_categories.preferences ||
+            consentData.analytics !== contextDto.consent_categories.analytics ||
+            consentData.type !== contextDto.consent_categories.type);
+    };
+
+    var handleSyncError = function (e, consentData) {
+        logException(e, {
+            extra: {
+                errorInfo: "Error occurred in /cookies-consent API in function - syncGuestConsents",
+                consentData: consentData
+            }
+        });
+    };
+
+    var syncConsent = function () {
+        try {
+            if (!contextDto.current_user_present && !isTutorPortalTeacher()) {
+                if (!isEnzuzoCookiesPresent()) {
+                    setConsentFromEnzuzo(consentData);
+                } else {
+                    if(navigator.globalPrivacyControl) {
+                      // temp hack to pass consent-type explicit remove this if we disable GPC in Enzuzo dashboard in future.
+                        setCookie(CONSTANTS.CONSENT_TYPE_COOKIE, CONSTANTS.EXPLICIT, CONSTANTS.COOKIE_EXPIRY);
+                    }
+                    setConsentFromCookies(consentData);
+                }
+
+                // Sync if consent data differs from contextDto
+                if (shouldSyncConsent(contextDto, consentData)) {
+                    syncConsentState(consentData).catch(function (e) {
+                        handleSyncError(e, consentData);
+                    });
+                }
+            }
+        } catch (e) {
+            handleSyncError(e, consentData);
+            throw e; 
+        }
+    };
+
+    syncConsent(); 
+  };
+
+  function syncConsentsToGTM() {
+    window.splashLearnGtmConsentObj = JSON.parse(JSON.stringify(window.enzuzoGtmConsentObj));
+    window.splashLearnGtmConsentObj[CONSTANTS.AD_PERSONALIZATION] = CONSTANTS.DENIED;
+  }
+
+  function setupCMSPagesTrackers() {
+    if (window.CMSPagesTrackers && window.CMSPagesTrackers.setupGTM) {
+      window.CMSPagesTrackers.setupGTM();
+    }
+    if (isConsentGranted(CONSTANTS.ANALYTICS) && window.CMSPagesTrackers && window.CMSPagesTrackers.setupGA) {
+      window.CMSPagesTrackers.setupGA();
+    }
+  }
+
+  function applyCustomStylesAfterLoad(contextDto) { 
+    var urlExceptions = ["/terms-of-use", "/privacy", "/cookies_info_setting", "/cookie-preferences"];
+
+    // check if banner is in opt-in mode and enzuzo cookies are not present in browser to block the website
+    if (!urlExceptions.includes(window.location.pathname) && 
+        !isEnzuzoCookiesPresent() && 
+        window.enzuzoGtmConsentObj &&
+        !isConsentGranted(CONSTANTS.ANALYTICS) && 
+        !isConsentGranted(CONSTANTS.MARKETING) && 
+        !isConsentGranted(CONSTANTS.PREFERENCES)) {
+
+      var style = document.createElement('style');
+      style.innerHTML = `
+          .cmp-overlay.cmp-no-scroll {
+              overflow: hidden !important;
+              height: 100vh !important;
+          }
+          .cmp-no-scroll { overflow-y: hidden !important; }
+          .cmp-overlay {
+              position: relative;
+              height: 100%;
+              overflow: scroll !important;
+          }
+          body {
+              --cmp-overlay-z-index: 2147483600;
+          }
+          .cmp-overlay:before {
+              content: "";
+              display: inline;
+              position: fixed;
+              top: 0;
+              left: 0;
+              height: 100%;
+              width: 100%;
+              z-index: var(--cmp-overlay-z-index);
+              background-color: rgba(0, 0, 0, 0.5);
+          }
+      `;
+      if (document.body) {
+        document.head.appendChild(style);
+        document.body.classList.add('cmp-overlay', 'cmp-no-scroll');
+      } else {
+        logException(new Error("document.body is not built yet, not applying overlay"), {
+          extra: {
+            errorInfo: "Error occured while applying styles using function - applyCustomStylesAfterLoad"
+          }
+        });
+      }
+    }
+  }
+
+  function removeCustomStyles() {
+    // Remove the classes from the body
+    document.body.classList.remove('cmp-overlay', 'cmp-no-scroll');
+  }
+
+  function initialiseConsentBanner(contextDto) {
+    var scriptElement = document.createElement('script');
+    scriptElement.src = contextDto.enzuzo_script_url;
+    scriptElement.setAttribute('auto-blocking', 'allow');
+    scriptElement.async = true;
+    scriptElement.onerror = function(e) {
+      logException(new Error("onerror callback fired when downloading Enzuzo script in browser"), {
+          extra: {
+            errorInfo: "Error occured initialiseConsentBanner",
+            scriptUrl: contextDto.enzuzo_script_url,
+            errorMsg: e.message,
+            errorStack: e.stack
+          }
+      });
+      console.error("onerror fired during Enzuzo script download", e)
+    }
+    scriptElement.onload = function() {
+      setTimeout(function() {
+        if (!isCMPLoaded()) {
+          logException(new Error("[Enzuzo] init callback didn't execute within Time Window."), {
+            extra: {
+              errorInfo: "Error occured in initialiseConsentBanner function",
+              scriptUrl: contextDto.enzuzo_script_url
+            }
+          });
+        }
+      }, CONSTANTS.INIT_TIME_WINDOW_MS); 
+    }
+    document.head.appendChild(scriptElement);
+  } 
+
+  function updateEnzuzoCookiesIfUser(contextDto) {
+     if (contextDto.current_user_present) {
+        /* force update enzuzo cookies if we know user is authenticated. This will also ensure that loggedin users don't see banner, 
+          even if they didn't give explicit consent as a guest and right away signed up as a user.
+        */
+        setCookie(CONSTANTS.HIDE_GPC_BANNER_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+        if (contextDto.consent_categories) {
+          setCookie(CONSTANTS.FUNCTIONAL_COOKIE , "true", CONSTANTS.COOKIE_EXPIRY);
+          setCookie(CONSTANTS.CONSENT_TYPE_COOKIE, contextDto.consent_categories.type, CONSTANTS.COOKIE_EXPIRY);
+          if (contextDto.consent_categories.marketing === true) {
+            setCookie(CONSTANTS.MARKETING_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+          } else {
+            setCookie(CONSTANTS.MARKETING_COOKIE, "false", CONSTANTS.COOKIE_EXPIRY);
+          }
+          if (contextDto.consent_categories.preferences === true) {
+            setCookie(CONSTANTS.PREFERENCES_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+          } else {
+            setCookie(CONSTANTS.PREFERENCES_COOKIE, "false", CONSTANTS.COOKIE_EXPIRY);
+          }
+          if (contextDto.consent_categories.analytics === true) {
+            setCookie(CONSTANTS.ANALYTICS_COOKIE, "true", CONSTANTS.COOKIE_EXPIRY);
+          } else {
+            setCookie(CONSTANTS.ANALYTICS_COOKIE, "false", CONSTANTS.COOKIE_EXPIRY);
+          }
+        } else {
+          // rare case: consent categories should be available for authenticated users always
+          console.error("User consent categories not present");
+          if (!isEuropeIp()) {
+            setOptOutConsentInCookies();
+          } else {
+            setOptInConsentInCookies();
+          }
+          logException(new Error("Consent categories not found for a user"), {
+            level: "warning"
+          })
+        }
+      } else if (isTutorPortalTeacher()) {
+        if (isEnzuzoCookiesPresent()) return;
+        if (!isEuropeIp()) {
+          setOptOutConsentInCookies();
+        } else {
+          setOptInConsentInCookies();
+        }
+        setCookie(CONSTANTS.CONSENT_TYPE_COOKIE, CONSTANTS.IMPLICIT, CONSTANTS.COOKIE_EXPIRY);
+        var consentData = buildImplicitConsentFromIp();
+        syncConsentState(consentData).catch(function (e) {
+          logException(e, {
+            extra: {
+              errorInfo: "Error occurred in /cookies-consent API in function - updateEnzuzoCookiesIfUser",
+              consentData
+            }
+          })
+        });
+      } 
+  }
+
+  function initCMPScript(contextDto) {
+    if (document.readyState === "loading") {
+      // If DOM is still loading, wait for DOMContentLoaded
+      document.addEventListener("DOMContentLoaded", function () {
+        initialiseConsentBanner(contextDto);
+      });
+    } else {
+      // If DOM is already loaded, execute immediately
+      initialiseConsentBanner(contextDto);
+    }
+  }
+
+  function setupCustomTrackers() {
+    if (window.SLBrowserTrackers && window.SLBrowserTrackers.initialiseCustomTrackers && !window.SLBrowserTrackers.customTrackersInjected) {
+        window.SLBrowserTrackers.customTrackersInjected = true;
+        window.SLBrowserTrackers.initialiseCustomTrackers()
+      }
+  }
+
+  function addOnLoadListenerCallback(contextDto) {
+    window.addEventListener('load', function () {
+      try {
+        if (window.SLBrowserTrackers && window.SLBrowserTrackers.initialiseCustomTrackers && !window.SLBrowserTrackers.customTrackersInjected) {
+          window.SLBrowserTrackers.customTrackersInjected = true;
+          window.SLBrowserTrackers.initialiseCustomTrackers()
+        } 
+      } catch (e) {
+        logException(e, {
+          extra: {
+            errorInfo: "Error occured when window.onload fired to initialiseCustomTrackers",
+          }
+        })
+      }
+    }, false);
+  }
+
+  function setEnzuzoConfig(contextDto) {
+    window.__enzuzo = window.__enzuzo || {};
+    window.__enzuzoConfig = window.__enzuzoConfig || {}; 
+    window.enzuzoGtmConsent = () => {
+      // overriding and disabling enzuzoGtmConsent function and we will pass on consents to GTM manually using enzuzoGtmConsentObj 
+    };
+    window.enzuzoGtmTemplateVersion = 2;
+
+    function redirectIfCookiesInfoSetting() {
+      // on cookies_info_setting path redirect to prev page so that user does not have to click browser back button after giving consent
+      // and we redirect them to prev page promptly. 
+      // We are doing this to ensure cached pages are not served to user on pressing back button and we serve the prev page from server with updated consent. 
+      if (window.location.pathname === contextDto.cookies_info_setting_path && !contextDto.current_user_teacher) {
+        // can skip redirection for teacher dashboard for now since page is served from server if back button is clicked.
+        var prevUrl=document.referrer;
+        if (contextDto.student_subdomain_enabled && contextDto.current_user_parent) {
+          switchRole("student", CONSTANTS.ROOT_PATH)
+          .then(data => {
+            if (data && data.redirect_url) {
+              // [AI GENERATED CODE] Destroy current session and set pending source before role-switch navigation
+              if (typeof window.MUS !== 'undefined') {
+                window.MUS.destroySession('role_switch');
+                window.MUS.setPendingSource('parent_to_student');
+              }
+              window.location.href = data.redirect_url;
+            } else {
+              window.location.href = CONSTANTS.ROOT_PATH;
+            }
+          })
+          .catch(error => {
+            console.error('Switch role API call failed:', error);
+            logException(error, {
+              extra: {
+                errorInfo: "Error occurred in switchRole API call in redirectIfCookiesInfoSetting",
+              }
+            });
+            window.location.href = CONSTANTS.ROOT_PATH;
+          });
+          return;
+        }
+        if(contextDto.current_user_parent || prevUrl == ""|| !prevUrl.includes(window.location.origin)){
+          window.location.href = CONSTANTS.ROOT_PATH;
+        } else{
+          window.location.href =  document.referrer;
+        }
+      } else {
+        location.reload();
+      }
+    }
+
+    function interactionCallback(c) {
+      if (navigator.globalPrivacyControl) {
+        // remove this code block if we disable GPC in Enzuzo dashboard in future.
+        removeCustomStyles();
+        console.warn("GPC signal detected, while executing callbacks", navigator.globalPrivacyControl);
+        return;
+      }
+      var consentData = {
+        functional: c.functional,
+        analytics: c.analytics,
+        marketing: c.marketing,
+        preferences: c.preferences,
+        type: CONSTANTS.EXPLICIT
+      }
+      removeCustomStyles();
+      setCookie(CONSTANTS.CONSENT_TYPE_COOKIE, CONSTANTS.EXPLICIT, CONSTANTS.COOKIE_EXPIRY);
+      syncConsentState(consentData)
+      .then(function(data) {
+        setTimeout(() => {
+          redirectIfCookiesInfoSetting();
+        }, CONSTANTS.POST_CONSENT_DELAY_MS);
+      })
+      .catch(function(e) {
+        console.error("Consent State sync failure", e)
+        logException(e, {
+          extra: {
+            errorInfo: "Error occured in /cookies-consent api inside Enzuzo Callback",
+            consentData
+          }
+        }) 
+        setTimeout(() => {
+          redirectIfCookiesInfoSetting();
+        }, CONSTANTS.POST_CONSENT_DELAY_MS);
+      })
+    }
+
+    function initCallback(c) {
+      try {
+        console.log("consent received", navigator.globalPrivacyControl);
+        verifyEnzuzoConsentData(contextDto);
+        applyCustomStylesAfterLoad(contextDto);
+        syncGuestConsents(contextDto);
+        syncConsentsToGTM();
+        setupTrackers(contextDto);
+        setupCMSPagesTrackers();
+      } catch(e) {
+        logException(e, {
+          extra: {
+            errorInfo: "Error occured in initCallback",
+          }
+        }) 
+      } finally {
+        runtimeConfigs.cmp_loaded = true;
+      }
+    }
+
+    // consent callbacks
+    function acceptAllCallback(c) {
+        console.log("acceptAll:", navigator.globalPrivacyControl);
+        interactionCallback(c);
+    }
+
+    function declineCallback(c) {
+        console.log("decline:", navigator.globalPrivacyControl);
+        interactionCallback(c);
+    }
+
+    function acceptSelectedCallback(c) {
+        console.log("acceptSelected:", navigator.globalPrivacyControl);
+        interactionCallback(c);
+    }
+
+    window.__enzuzoConfig.callbacks = {
+      init: (c) => {
+        initCallback(c)
+      },
+      acceptAll: (c) => {
+        acceptAllCallback(c)
+      },
+      acceptSelected: (c) => {
+        acceptSelectedCallback(c)
+      },
+      decline: (c) => {
+        declineCallback(c)
+      },
+    };
+
+    // [AI GENERATED CODE] Feature flag for advanced consent configuration
+    if (contextDto.enable_advanced_consent_config) {
+      // NEW: Advanced regional consent configuration with CA student opt-out
+      window.__enzuzoConfig = window.__enzuzoConfig || {};
+
+      window.__enzuzoConfig.groups = window.__enzuzoConfig.groups || [];
+      window.__enzuzoConfig.groups.push({
+        regions: [{ worldwide: true }],
+        mode: 'optout',
+        appearance: {
+          banner: {
+            buttons: {
+              first: null
+            }
+          }
+        }
+      });
+
+      //  EU regions with opt-in mode and default buttons
+      window.__enzuzoConfig.groups.push({
+       regions: [{ area: 'EU' }],
+       mode: 'optin'
+      });
+
+      // UK with opt-in mode and default buttons
+      window.__enzuzoConfig.groups.push({
+       regions: [{ country: 'GB' }],
+       mode: 'optin'
+      });
+
+      // [AI GENERATED CODE]
+      // Single configuration for all student route patterns
+      // If only 'pathname' is specified, checks pathname only
+      // If 'hash' is also specified, checks both pathname and hash
+      var studentRoutePatterns = [
+        { pathname: '/student' },
+        { pathname: '/students' },
+        { pathname: '/students/signin' },
+        { pathname: '/students/sign_in' },
+        { pathname: '/students/login' },
+        { pathname: '/klass/student_roster' },
+        { pathname: '/signin', hash: '#/student' },  // Hash-based route
+        { pathname: '/signin', hash: '#/student-qrcode' },  // QR code flow
+        { pathname: '/signin', hash: '#/student-klasscode' }  // Klass code flow
+        // Easy to add more: { pathname: '/login', hash: '#/students' }
+      ];
+
+      // Check if current URL matches any student route pattern
+      var isStudentUrl = false;
+      for (var i = 0; i < studentRoutePatterns.length; i++) {
+        var pattern = studentRoutePatterns[i];
+        var pathnameMatches = (window.location.pathname === pattern.pathname);
+
+        if (pattern.hash) {
+          // Check both pathname and hash
+          if (pathnameMatches && window.location.hash && window.location.hash.indexOf(pattern.hash) === 0) {
+            isStudentUrl = true;
+            break;
+          }
+        } else {
+          // Check pathname only
+          if (pathnameMatches) {
+            isStudentUrl = true;
+            break;
+          }
+        }
+      }
+
+      // [AI GENERATED CODE]
+      // Single configuration for all opt-out triggers
+      // Use ['*'] for presence-only checks, or specify values for value-based checks
+      var optOutTriggerParams = {
+        'ca_opt_out': ['*'],        // Any value triggers opt-out
+        'force_opt_out': ['*'],     // Any value triggers opt-out
+        'adCampaign': ['*'],        // Any value triggers opt-out
+        'utm_medium': ['cpc', 'social_paid']  // Only these values trigger opt-out
+        // Can easily add more params and values in future:
+        // 'gclid': ['*'],  // Google Click ID indicates paid Google ads
+        // 'fbclid': ['*']  // Facebook Click ID indicates paid Facebook ads
+      };
+
+      // Check if any param matches opt-out criteria
+      function shouldTriggerOptOut() {
+        for (var param in optOutTriggerParams) {
+          if (optOutTriggerParams.hasOwnProperty(param)) {
+            var paramValue = getUrlParameter(param);
+            var acceptedValues = optOutTriggerParams[param];
+
+            for (var i = 0; i < acceptedValues.length; i++) {
+              if (acceptedValues[i] === '*' && paramValue !== '') {
+                return true; // Wildcard: any non-empty value matches
+              }
+              if (paramValue === acceptedValues[i]) {
+                return true;
+              }
+            }
+          }
+        }
+        return false;
+      }
+
+      var hasOptOutTrigger = shouldTriggerOptOut();
+
+      // Check URL parameter or cookie to force California opt-out mode
+      var forceCaliforniaOptOut = hasOptOutTrigger || getCookie('ca_opt_out_mode') || isStudentUrl;
+
+      // Set cookie if any trigger condition is present to maintain consistency across pages
+      if (hasOptOutTrigger) {
+        setCookie('ca_opt_out_mode', 'true', CONSTANTS.COOKIE_EXPIRY);
+      }
+
+      // Fixed type mismatch: forceCaliforniaOptOut can be boolean true or string 'true'
+      if (forceCaliforniaOptOut) {
+        // California opt-out mode with hidden first button
+        window.__enzuzoConfig.groups.push({
+          regions: [{ country: 'US', state: 'CA' }],
+          mode: 'optout',
+          appearance: {
+            banner: {
+              buttons: {
+                first: null
+              }
+            }
+          }
+        });
+      } else {
+        // Default California opt-in mode with hidden decline button
+        window.__enzuzoConfig.groups.push({
+          regions: [{ country: 'US', state: 'CA' }],
+          mode: 'optin',
+          appearance: {
+            banner: {
+              buttons: {
+                first: null
+              }
+            }
+          }
+        });
+      }
+    } else {
+      // OLD: Simple hideButtons logic for hiding decline button in opt-out banner
+      window.__enzuzo.hideButtons = window.__enzuzo.hideButtons || {};
+      window.__enzuzo.hideButtons = {
+        accept: [],
+        decline: [CONSTANTS.OPT_OUT],
+      };
+    }
+
+  }
+
+  function setCMPABTestSegment(contextDto) {
+    window.new_consent_flow = contextDto.new_consent_flow;
+    window.should_use_enzuzo = contextDto.new_consent_flow;
+  }
+
+  function configureConsentBanner() {
+    if(isBannerConfigured()) {
+      console.warn("Consent Banner already configured");
+      return;
+    }
+    runtimeConfigs.setup_banner_configuration = true
+
+    var contextDto = getContextDto();
+    console.warn("context_dto", contextDto);
+    addOnLoadListenerCallback(contextDto);
+    setCMPABTestSegment(contextDto);
+    updateEnzuzoCookiesIfUser(contextDto);
+    setEnzuzoConfig(contextDto);
+    initCMPScript(contextDto);
+  }
+
+  window.CookieConsent = window.CookieConsent || {}
+  window.CookieConsent =  {
+    isBannerConfigured: isBannerConfigured,
+    isCMPLoaded: isCMPLoaded,
+    getContextDto: getContextDto,
+    logException: logException,
+    configureConsentBanner: configureConsentBanner
+  }
+})();</script><script>try {
+  window.CookieConsent.configureConsentBanner();
+} catch (e) {
+  window.CookieConsent.logException(e, {
+    extra: {
+      errorInfo: "Error occured in configureConsentBanner",
+    }
+  })
+}</script>  <link rel="stylesheet" href="https://use.typekit.net/edk0gem.css">
+<script src="https://accounts.google.com/gsi/client" type="text/javascript"></script><title>Register for SplashLearn Classroom Edition™</title><meta content="width=device-width, initial-scale=1, minimum-scale=1,maximum-scale=1, user-scalable=no" id="" name="viewport" /><meta content="https://www.facebook.com/splashlearnofficial" property="article:publisher" />  <script src="https://cdn.splashmath.com/assets/utils/web-util-122a9856ddb865eb3443fb01a089ce1eac96636e0dcb278b1da3ebf6f4ccb1ac.js"></script>
+
+
+
+
+
+
+
+
+  <script type="text/javascript">
+    var show_banner = (isMobileDevice() && isIOSorMacDevice()) || isIpadDevice();
+    var  hide_in_korea_page = document.URL.includes('signin/mathmaster_korea');
+    if(hide_in_korea_page){
+        show_banner = !hide_in_korea_page
+    }
+    show_banner && addMetaTag( "apple-itunes-app", "app-id=672658828, affiliate-data='at=10lbPy', app-argument=myURL");
+  </script>
+
+
+<meta name="google" content="notranslate" />
+
+
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@splashmath">
+	<meta name="twitter:title" content="SplashLearn - Fun Math Practice Games for Kindergarten to 5th Grade" />
+	<meta name="twitter:description" content="SplashLearn is an award winning math learning program used by more than 40 Million kids for fun math practice. It includes unlimited math lessons on number counting, addition, subtraction etc.">
+	<meta name="twitter:image:src" content="https://cdn.splashmath.com/assets/twitter-card-images/fb-twitter-logo-23b853957c5d504ade572d1537826c9fadfa2af73002d4db3302666295d6a4c6.jpg?">
+	<meta name="twitter:app:name:ipad" content="SplashLearn - Grades 1 to 5 App">
+	<meta name="twitter:app:url:ipad" content="smunol://">
+	<meta name="twitter:app:id:ipad" content="id672658828">
+	<meta property="twitter:account_id" content="4503599627598101" />
+<script src="https://cdn.splashmath.com/assets/loggedout-b4a2512eb09899c42dc702c89b7916a362a9f7f33d812d63e5d06528c8ae7f87.js" data-turbolinks-track="{}"></script><script src="https://cdn.splashmath.com/assets/site_wide_common-48648a96bd2e18985fd4b00897c37c295a4fc17b0e331ac8f772ea6d5007598c.js" data-turbolinks-track="{}"></script><link rel="stylesheet" media="screen" href="https://cdn.splashmath.com/assets/loggedout-e0568a47f8a393982f1c98c50eb34c78638f3bdf7524e2d5c40c69b767e95275.css" debug="false" />
+<!--[if lte IE 9]>
+<link rel="stylesheet" media="screen" href="https://cdn.splashmath.com/assets/loggedout_split2-3ddc17ea5ddf7d806358b52c2a981d2671575ee13ebc664008c1d8a54d90c234.css" debug="false" />
+<link rel="stylesheet" media="screen" href="https://cdn.splashmath.com/assets/loggedout_split3-ebf70d8d7e3f2f683337abead3800282c81644a36e0893d82cc0c87b6e81c01f.css" debug="false" />
+<link rel="stylesheet" media="screen" href="https://cdn.splashmath.com/assets/loggedout_split4-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css" debug="false" />
+<![endif]--><link href='https://fonts.googleapis.com/css?family=Signika:400,300,600,700|Roboto+Condensed:300,400|Open+Sans:300,400,600,700,800|Montserrat:400,700|Khula:400,300,600,700|Work+Sans:300,400,500,600|Quicksand:300,400,500,700|Roboto:300,400,500|Roboto+Mono:700|Overlock:400,700,900&display=swap' rel='stylesheet' type='text/css'>
+<script>
+window.onerror = null
+</script>
+
+<script>
+  window.SLBrowserTrackers = window.SLBrowserTrackers || {}
+  window.SLBrowserTrackers.mixpanel = function() {
+    var scriptElement = document.createElement("script");
+    scriptElement.type = "text/javascript";
+    var mixpanelSrc = 'https://cdn.mxpnl.com/libs/mixpanel-2.2.min.js';
+    scriptElement.textContent = `
+    (function(e,b){if(!b.__SV){var a,f,i,g;window.mixpanel=b;a=e.createElement("script");a.type="text/javascript";a.async=!0;a.src=\'` + mixpanelSrc + `\';f=e.getElementsByTagName("script")[0];f.parentNode.insertBefore(a,f);b._i=[];b.init=function(a,e,d){function f(b,h){var a=h.split(".");2==a.length&&(b=b[a[0]],h=a[1]);b[h]=function(){b.push([h].concat(Array.prototype.slice.call(arguments,0)))}}var c=b;"undefined"!==
+    typeof d?c=b[d]=[]:d="mixpanel";c.people=c.people||[];c.toString=function(b){var a="mixpanel";"mixpanel"!==d&&(a+="."+d);b||(a+=" (stub)");return a};c.people.toString=function(){return c.toString(1)+".people (stub)"};i="disable track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config people.set people.set_once people.increment people.append people.track_charge people.clear_charges people.delete_user".split(" ");for(g=0;g<i.length;g++)f(c,i[g]);
+        b._i.push([a,e,d])};b.__SV=1.2}})(document,window.mixpanel||[]);
+    
+    window.globalTrackers = window.globalTrackers || new Set();
+    window.globalTrackers.add('mixpanel');
+    `;
+    document.head.appendChild(scriptElement);
+  } 
+</script>
+<script>window.globalTrackers = window.globalTrackers || new Set();
+
+// set to window object any properties which are different in each view's context where this
+// slim file is rendered.
+try {
+    window.trackerProperties = window.trackerProperties || {}
+    window.trackerProperties = {"passwordType":null,"subdomain":"www","createdAt":"2026-12-28T20:12:27Z","userType":"guest","guestId":"45C82AD7E404426A81C0B06360658B34","analyticsId":"01367B43F69A435390C497515AE52D21","clientId":"220F0B4F0ACB46DA8F8B0F533AE58606","firstTimeVisitForAnalyticsEvent":true,"is_europe_ip":true,"user_session_id":"17F47D8B91BD40C09F8DFE4DC59DC4CE","metaSessionId":null,"utmProperties":"{}","existingClientId":"","set_user_type_for_google_analytics":true,"set_product_type_for_google_analytics":true,"set_product_subscription_for_google_analytics":true,"musAbTestSegment":null};
+    window.trackerProperties.userId = "45c82ad7-e404-426a-81c0-b06360658b34";
+    // [AI GENERATED CODE] Feature flag for MUS revamp — set from constants.yml, controls window.MUS and AnalyticsSessionManager init.
+    window.trackerProperties.musEnabled = true;
+    // [AI GENERATED CODE] MUS sample rate 0.0–1.0 from constants.yml — passed to web-core-ui for deterministic sampling.
+    window.trackerProperties.musSampleRate = 1.0;
+
+    let analytics_event = {"name":"Signup Screen","properties":{"Screen Type":"Page","From Page":null,"For Account Type":"Teacher"}};
+    if(analytics_event && analytics_event !== '') {
+        window.trackerProperties.analyticsEvent = analytics_event
+    }
+
+    if(false) {
+        let superProps = null;
+        if(superProps) {
+            window.trackerProperties.superProperties = superProps;
+        }
+    }
+}
+catch (err) {
+    console.error(err);
+}   
+
+// Functions ending with 'core' are defined on window object by web-core-ui after the script is rendered.
+// Creating these window functions using inline JS, to make sure they are available at all times
+// Internally, they call the web-core-ui function if available, else store events on window.
+window.trackServerEventToFacebook = () => {}
+window.trackEventOnFacebook = () => {}
+window.trackAnalyticsEvent = (eventName, props, sendGa, callbackMethod) => {
+     if(eventName == "Playable Started" || eventName == "Playable Completed"){
+        var widget = typeof(SPWidget) != "undefined" ? SPWidget : window.top.SPWidget;
+        if(widget && widget.getMemoryInfo){
+            props = Object.assign(props, widget.getMemoryInfo());
+        }
+    }
+    try {
+        if (typeof window.trackAnalyticsEventCore === "undefined") {
+            bufferTrackAnalyticsEvents(eventName, props, sendGa, callbackMethod);
+        } else {
+            window.trackAnalyticsEventCore(eventName, props, sendGa, callbackMethod);
+        }
+    }
+    catch(e) {
+        console.error(e);
+    }
+};
+window.trackPageLoadEvents = () => {
+    try {
+        if (typeof window.trackPageLoadEventsCore === "undefined") {
+            window.bufferedEvents = window.bufferedEvents || [];
+            window.bufferedEvents.pageLoadEvents = window.bufferedEvents.pageLoadEvents || [];
+            window.bufferedEvents.pageLoadEvents.push('pageLoad');
+            console.log("Buffered pageLoadEvents: " + JSON.stringify(window.bufferedEvents.pageLoadEvents));
+        } else {
+            window.trackPageLoadEventsCore();
+        }
+    }
+    catch(e) {
+        console.error(e);
+    }
+};
+window.trackToGtm = (dataLayer, eventName, category, properties) => {
+    try {
+        if (typeof window.trackToGtmCore === "undefined") {
+            window.bufferedEvents = window.bufferedEvents || [];
+            window.bufferedEvents.gtmEvents = window.bufferedEvents.gtmEvents || [];
+            window.bufferedEvents.gtmEvents.push({dataLayer, eventName, category, properties});
+            // Commented out log intentionally due to error in JSON.stringify
+            // console.log("Buffered gtmEvents: " + JSON.stringify(window.bufferedEvents.gtmEvents));
+        } else {
+            window.trackToGtmCore(dataLayer, eventName, category, properties);
+        }
+    }
+    catch(e) {
+        console.error(e);
+    }
+};
+window.trackEventOnGA = (a,b,c,d,e) => {
+    console.warn("trackEventOnGA: This method is now deprecated.")
+};
+window.trackPageViewOnGa = (a,b) => {
+    console.warn("trackPageViewOnGa: This method is now deprecated.")
+};
+window.trackTransactionEventToGtm = (a) => {
+    try {
+        if (typeof window.trackTransactionEventToGtmCore === "undefined") {
+            window.bufferedEvents = window.bufferedEvents || [];
+            window.bufferedEvents.gtmTransactionEvents = window.bufferedEvents.gtmTransactionEvents || [];
+            window.bufferedEvents.gtmTransactionEvents.push({a});
+            console.log("Buffered gtmTransactionEvents: " + JSON.stringify(window.bufferedEvents.gtmTransactionEvents));
+        } else {
+            window.trackTransactionEventToGtmCore(a);
+        }
+    }
+    catch(e) {
+        console.error(e);
+    }
+}
+window.trackEventsForGuests = (eventName, props, meta) => {
+    try {
+        if (typeof window.trackEventsForGuestsCore === "undefined") {
+            bufferTrackGuestEvents(eventName, props, meta)
+        } else {
+            window.trackEventsForGuestsCore(eventName, props, meta);
+        }
+    }
+    catch(e) {
+        console.error(e);
+    }
+};
+
+// [AI GENERATED CODE]
+// window.MUS — Meta User Session namespace.
+// Only set up when musEnabled feature flag is true. When disabled, window.MUS is not defined
+// and all call sites no-op via their existing `typeof window.MUS !== 'undefined'` guards.
+if (window.trackerProperties && window.trackerProperties.musEnabled) {
+    window.bufferedSessionOperations = window.bufferedSessionOperations || [];
+
+    // [AI GENERATED CODE]
+    // Cap the buffer at 20 operations. pauseSession/resumeSession fire on every tab-visibility
+    // change, so if web-core-ui never loads the array would grow without bound. Beyond 20
+    // operations the module has clearly not loaded — silently drop further entries.
+    var MUS_BUFFER_MAX = 100;
+    function pushSessionOp(op) {
+        if (window.bufferedSessionOperations.length < MUS_BUFFER_MAX) {
+            window.bufferedSessionOperations.push(op);
+        }
+    }
+
+    window.MUS = {
+        createSession: function(source, metadata) {
+            try {
+                if (typeof window.AnalyticsSessionManager === 'undefined') {
+                    pushSessionOp({ method: 'createSession', args: [source, metadata], bufferedAt: Date.now() });
+                } else {
+                    window.AnalyticsSessionManager.createSession(source, metadata);
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        },
+
+        destroySession: function(reason) {
+            try {
+                if (typeof window.AnalyticsSessionManager === 'undefined') {
+                    pushSessionOp({ method: 'destroySession', args: [reason], bufferedAt: Date.now() });
+                } else {
+                    window.AnalyticsSessionManager.destroySession(reason);
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        },
+
+        pauseSession: function() {
+            try {
+                if (typeof window.AnalyticsSessionManager === 'undefined') {
+                    pushSessionOp({ method: 'pauseSession', args: [], bufferedAt: Date.now() });
+                } else {
+                    window.AnalyticsSessionManager.pauseSession();
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        },
+
+        resumeSession: function() {
+            try {
+                if (typeof window.AnalyticsSessionManager === 'undefined') {
+                    pushSessionOp({ method: 'resumeSession', args: [], bufferedAt: Date.now() });
+                } else {
+                    window.AnalyticsSessionManager.resumeSession();
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        },
+
+        // [AI GENERATED CODE]
+        // Sets a pending creation source before a redirect or OAuth flow.
+        // Uses a short-lived cookie scoped to the parent domain so it survives cross-subdomain redirects.
+        // Cannot buffer (redirect happens immediately after) — must write directly to persistent storage.
+        // createSession() reads and clears this automatically.
+        setPendingSource: function(source) {
+            try {
+                if (typeof window.AnalyticsSessionManager === 'undefined') {
+                    // [AI GENERATED CODE] Fallback: write mus_pending_ctx cookie directly when
+                    // AnalyticsSessionManager is not yet loaded. Matches the JSON format
+                    // { source, metadata: { sourceUrl } } expected by createSession().
+                    // Mirrors the priority check in AnalyticsSessionManager.setPendingSource:
+                    // switch_student/switch_student_roster takes priority over role-switch sources.
+                    var parts = window.location.hostname.split('.');
+                    var domain = parts.length > 1 ? '.' + parts.slice(-2).join('.') : window.location.hostname;
+                    var existingMatch = document.cookie.match('(?:^|;)\\s*mus_pending_ctx=([^;]*)');
+                    if (existingMatch) {
+                        try {
+                            var existing = JSON.parse(decodeURIComponent(existingMatch[1]));
+                            if ((existing.source === 'switch_student' || existing.source === 'switch_student_roster') &&
+                                (source === 'parent_to_student' || source === 'student_to_parent')) {
+                                return;
+                            }
+                        } catch(_e) {}
+                    }
+                    var ctx = JSON.stringify({ source: source, metadata: { sourceUrl: window.location.href } });
+                    document.cookie = 'mus_pending_ctx=' + encodeURIComponent(ctx) + '; max-age=300; path=/; domain=' + domain;
+                } else {
+                    window.AnalyticsSessionManager.setPendingSource(source);
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        },
+
+    };
+
+}
+
+// Hotjar is deprecated and not used in Splashlearn
+// Keep this code here that any client code does not break
+// in case they are using hotjarIdentify or hotjarSendEvent methods
+window.SLHotjar = window.SLHotjar || {};
+window.SLHotjar.identify = () => {};
+window.SLHotjar.sendEvent = () => {};
+
+function bufferTrackGuestEvents(eventName, props, meta) {
+    const bufferTime = new Date();
+    const bufferReason = window.trackerModulesBufferReason;
+    window.bufferedEvents = window.bufferedEvents || [];
+    window.bufferedEvents.guestEvents = window.bufferedEvents.guestEvents || [];
+    window.bufferedEvents.guestEvents.push({eventName, props, meta, bufferTime, bufferReason});
+    console.log("Buffered trackEventsForGuests: " + JSON.stringify(window.bufferedEvents.guestEvents));
+}
+
+function bufferTrackAnalyticsEvents(eventName, props, sendGa, callbackMethod) {
+    const bufferTime = new Date();
+    const bufferReason = window.trackerModulesBufferReason;
+    window.bufferedEvents = window.bufferedEvents || [];
+    window.bufferedEvents.analyticsEvent = window.bufferedEvents.analyticsEvent || [];
+    window.bufferedEvents.analyticsEvent.push({eventName, props, sendGa, callbackMethod, bufferTime, bufferReason});
+    console.log("Buffered analyticsEvent: " + JSON.stringify(window.bufferedEvents.analyticsEvent));
+}
+
+window.trackerModulesBufferReason = "TrackerModulesNotInitialized"; // this is the default reason, can be overridden by web-core-ui
+
+function initialiseCustomTrackers() {
+
+    function customTrackersInitialize(trackers) {
+        const source = "Web/FE";
+        const config = {"apiThrottler":{"shouldSetWindowVar":true,"url":"https://www.splashlearn.com/DataDumpService/api/v1/datadump"},"thirdPartyTrackers":{"analyticsServiceBaseUrl":"//apig.splashlearn.com/analytics-service","mixpanelToken":"adda5f9b826b0035419cef2d53d055fc","gaAccount":"UA-22896793-2","gtmTrackingId":"GTM-TZ8KPCX","gtmEuropeTrackingId":"GTM-TZ8KPCX"}};
+
+        console.log("customTrackersInitialize called for " + trackers + " from " + source);
+        console.debug("Custom trackers config -- ", config);
+
+        WebCoreUi.customTrackers.initializeCustomTrackers(trackers, config)
+            .then(() =>
+                console.log("InitializeCustomTrackers success for " + trackers + " from " + source)
+            )
+            .catch((e) => {
+                console.log(e);
+            });
+        window.globalTrackers = new Set();    
+    };
+
+    // [AI GENERATED CODE] PF-2516, PF-2595: load customTrackers from its env-free
+    // contract file. The loader dedupes per URL, so a re-render of this script in
+    // the same page (e.g. /custom_tracking_methods) only re-initializes trackers.
+    
+    window.SLUIComponentLoader.load("/ui-components/web-core-ui/customTrackers.js")
+        .then(function() {
+            if (window.WebCoreUi && WebCoreUi.customTrackers) {
+                if (window.globalTrackers) {
+                    customTrackersInitialize([...window.globalTrackers]);
+                }
+            } else {
+                console.error("[UIComponentFlow] customTrackers contract file loaded but WebCoreUi.customTrackers is missing");
+            }
+        })
+        .catch(function() { /* already reported by the loader */ });
+};
+
+if (window.CookieConsent && window.CookieConsent.isCMPLoaded && window.CookieConsent.isCMPLoaded()) {
+    initialiseCustomTrackers();
+} else {
+    window.SLBrowserTrackers = window.SLBrowserTrackers || {}
+    window.SLBrowserTrackers.initialiseCustomTrackers = initialiseCustomTrackers;
+}</script><script>if( "" == "" || "" == "false" ) {
+    // non re-load case i.e. normal tracker modules initialization
+}
+else {
+    // re-load case. done to re-initialize tracker modules and it's properties on FE
+    console.log("tracker modules reload!");
+    window.trackerModulesAutoReload = true;
+    window.trackerModulesReloadMaxBackOff = 4;
+}</script>
+<script>
+
+(function() {
+  window.sendEventViaAvoWrapper = (methodName, params, environment, source) => {
+    var throwErrors = params ? params['throwErrors'] : false;
+    console.log("AvoJs: Sending event via avoWrapper", methodName, params, environment, source);
+    try {
+        if (typeof window.sendEventViaAvoWrapperCore === "undefined") {
+            console.warn("AvoJs: sendEventViaAvoWrapperCore is not defined, buffering event", methodName, params, environment, source);
+            window.avoBufferedEvents = window.avoBufferedEvents || [];
+            window.avoBufferedEvents.push({methodName, params, environment, source});
+            console.log("Buffered avo events: " + JSON.stringify(window.avoBufferedEvents));
+        } else {
+            window.sendEventViaAvoWrapperCore(methodName, params, environment, source);
+        }
+    }
+    catch(e) {
+        console.error(e);
+        if(throwErrors) {
+          throw e;
+        }
+    }
+  }
+
+  // Deduped inside the loader, so no script-id check is needed here.
+  window.SLUIComponentLoader.load("/ui-components/avo-js/avo.js")
+    .then(function() {
+      if (typeof window.sendEventViaAvoWrapperCore === "undefined") {
+        console.error("AvoJs: contract file loaded but sendEventViaAvoWrapperCore is missing");
+      }
+    })
+    .catch(function() { /* already reported by the loader */ });
+})();</script>
+<script>
+    window.globalTrackers = window.globalTrackers || new Set();
+    window.globalTrackers.add('slEventTrackers');   
+</script>
+<script>if( "" == "" || "" == "false" ) {
+    // non re-load case i.e. normal tracker modules initialization
+}
+else {
+    // re-load case. done to re-initialize tracker modules and it's properties on FE
+    console.log("tracker modules reload!");
+    window.trackerModulesAutoReload = true;
+    window.trackerModulesReloadMaxBackOff = 4;
+}</script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+</script>
+  <script>
+      window.SLBrowserTrackers = window.SLBrowserTrackers || {}
+      window.SLBrowserTrackers.gtm = function() {
+          var scriptElement = document.createElement("script");
+          scriptElement.type = "text/javascript";
+          var gtmTrackingId = 'GTM-TZ8KPCX';
+          scriptElement.textContent = `
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer', \'` + gtmTrackingId + `\');
+          `;
+          document.head.appendChild(scriptElement);  
+      }
+  </script>
+<script>if( "" == "" || "" == "false" ) {
+    // non re-load case i.e. normal tracker modules initialization
+}
+else {
+    // re-load case. done to re-initialize tracker modules and it's properties on FE
+    console.log("tracker modules reload!");
+    window.trackerModulesAutoReload = true;
+    window.trackerModulesReloadMaxBackOff = 4;
+}</script>
+<link rel="canonical" href="https://www.splashlearn.com/teachers/register"/>
+<link href="https://www.splashlearn.com/teachers/register" hreflang="x-default" rel="alternate" /><link href="https://au.splashlearn.com/teachers/register" hreflang="en-au" rel="alternate" /><link href="https://uk.splashlearn.com/teachers/register" hreflang="en-gb" rel="alternate" /><link href="https://play.splashlearn.com/teachers/register" hreflang="" rel="alternate" />
+			<script>
+				window.SLBrowserTrackers = window.SLBrowserTrackers || {};
+				window.SLBrowserTrackers.ga = function() {
+					var scriptElement = document.createElement("script");
+					scriptElement.type = "text/javascript";
+					var gaSrc = 'https://www.google-analytics.com/analytics.js';
+					var googleOptimiseCode = "GTM-5XW87CJ";
+					var includeGoogleOptimizeScript = "false";
+					scriptElement.textContent = `
+					if (\"` + includeGoogleOptimizeScript + `\" === "true") {
+						(function(a,s,y,n,c,h,i,d,e){s.className+=' '+y;h.start=1*new Date;
+							h.end=i=function(){s.className=s.className.replace(RegExp(' ?'+y),'')};
+							(a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
+						})(window,document.documentElement,'async-hide','dataLayer',4000,
+							{\"` + googleOptimiseCode + `\":true});
+						}
+								
+						(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+									(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+									m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+								})(window,document,'script',\'` + gaSrc + `\','ga');
+			
+								window.globalTrackers = window.globalTrackers || new Set();
+								window.globalTrackers.add('ga');
+					`;
+					document.head.appendChild(scriptElement);
+				}
+			</script>
+  <script>if( "" == "" || "" == "false" ) {
+    // non re-load case i.e. normal tracker modules initialization
+}
+else {
+    // re-load case. done to re-initialize tracker modules and it's properties on FE
+    console.log("tracker modules reload!");
+    window.trackerModulesAutoReload = true;
+    window.trackerModulesReloadMaxBackOff = 4;
+}</script>
+  
+	<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="X6Y2pIXmTVOL2sa4Y5450eCZDkih5ASVVIycMyRBQXtRJCcwOe6Uq71n6bv2yLArKPkG8F0w21oPktqlx3E65w==" /><link href="https://kidsafe.com" rel="preconnect" /><link href="https://kidsafe.com" rel="dns-prefetch" /><link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" /><script>if (window.location != window.top.location) {
+  $('<div class="ajax_spinner">').appendTo('body').css('background-color', 'white').show()
+  setTimeout(function() { window.top.location = window.location; }, 0)
+}</script><script>$(document).ready(function(){
+  if (document.documentMode === 10){
+    document.documentElement.className += ' ie10';
+  }
+  if (document.documentMode === 11){
+    document.documentElement.className += ' ie11';
+  }
+});</script></head><body class=" loginBgColor handling-noty-error">  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TZ8KPCX" height="0" width="0" style="display:none;visibility:hidden">
+    </iframe>
+  </noscript>
+<div class="js-holder" id="holder"><div class="header not-fixed" id="header"><div class="container"><a class="logo pull-left" href="/"><img src="https://cdn.splashmath.com/assets/header/logo-a26c535e83d56f82115a35713fd8c41179a928c83b9cef3bac76e9dc28c27c02.png" alt="Logo" /></a><div class="right main-nav js-main-nav clearfix"><button class="btn-navbar js-btn-navbar collapsed" data-target=".nav-collapse" data-toggle="collapse" type="button"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button><ul class="hNav pull-right nav-collapse collapse login-wrapper js-nav-collapse"><li class="nav-menu-item js-logout nodisplay"><a class="button button-dark-grey flat hButton g_id_signout" rel="nofollow" data-method="delete" href="/signout">Logout</a></li><li class="nav-menu-item js-login"><a class="button button-dark-grey flat hButton" data-toggle="modal" href="/signin">Login</a></li></ul></div></div></div><div class="flash-container"></div><div class="content    js-dob-handler js-dob-handler-flag" data-dob-day="05" data-dob-month="05" data-dob-year="1905" id="content">
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "SplashLearn",
+        "url": "https://www.splashlearn.com",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://cdn.splashmath.com/logo/splashlearn_logo_withbrandmark.jpg",
+            "width": 600,
+            "height": 60
+        },
+        "contactPoint": [{
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "telephone": "+91 124 452 5054",
+            "areaServed": "Global",
+            "availableLanguage": ["English"]
+        }, {
+            "@type": "ContactPoint",
+            "contactType": "technical support",
+            "email": "support@splashlearn.com",
+            "areaServed": "Global",
+            "availableLanguage": ["English"]
+        }],
+        "sameAs": [
+            "https://www.facebook.com/splashlearnofficial/",
+            "https://www.twitter.com/splashlearn",
+            "https://www.linkedin.com/company/studypad/",
+            "https://www.instagram.com/splashlearn/",
+            "https://www.youtube.com/c/Splashlearn"
+        ]
+    }
+</script>
+<script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://www.splashlearn.com",
+      "name": "SplashLearn",
+      "description": "SplashLearn offers a variety of interactive math and reading games, engaging worksheets, and teacher-friendly lesson plans, making it a go-to resource for kids, teachers, and parents, perfect for making learning fun and teaching effective!"
+  }
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Teachers, Sign Up for Free | SplashLearn",
+  "description": "Teachers can sign up to join SplashLearn for free! Explore educational resources in math and ELA designed to make learning engaging for your students.",
+  "url": "https://www.splashlearn.com/teachers/register"
+}
+</script><script>window.is_europe_teacher = true; 
+window.teacher_email = "";
+window.is_uk_user = false;</script><div id="teacher-signup-container-wrap"><script src="https://cdn.splashmath.com/school_ui/assets/runtime-4cd62f7c1e07c90f68e9.js"></script><script src="https://cdn.splashmath.com/school_ui/assets/vendors-8acfaf8b5a6e2bdd546f.js"></script><script src="https://cdn.splashmath.com/school_ui/assets/commons-6991f168f17aedb3a334.js"></script><link rel="stylesheet" media="all" href="https://cdn.splashmath.com/school_ui/assets/teacherSignup-4091f855becf612cf07d.css" /><script src="https://cdn.splashmath.com/school_ui/assets/teacherSignup-5ac2ad4c55b4075b6061.js"></script></div><div class="hide" id="referrer-url"></div><script>$(function(){
+  var error;
+  if(document.cookie.indexOf("age_popup_error=") != -1){
+    error = getCookie("age_popup_error")
+    if(error.length > 0){
+      error = error.replace(/\+/g, ' ');
+      showFlashMessage(error, 'error', 10000);
+      //$('.js-user-creation-global-error').show().text(error);
+    }
+    //deleting cookie specifically(specially for IE)
+    document.cookie = "age_popup_error=;max-age=0;path=/;expires=Fri Jun 01 1970 05:30:00 GMT+0530 (India Standard Time);"
+  }
+
+  if(document.cookie.indexOf("oauth_signup_error=") != -1){
+    error = getCookie("oauth_signup_error")
+    if(error.length > 0){
+      showFlashMessage(error.replace(/\+/g, ' '), 'error', 10000);
+    }
+    //deleting cookie specifically(specially for IE)
+    document.cookie = "oauth_signup_error=;max-age=0;path=/;expires=Fri Jun 01 1970 05:30:00 GMT+0530 (India Standard Time);"
+  }
+
+  var cancelSignup;
+  if(document.cookie.indexOf("click_go_back") != -1){
+    cancelSignup = getCookie("click_go_back")
+    if(cancelSignup.length > 0){
+      showFlashMessage('Could not create your account due to lack of permissions. Please try again.', 'error');
+      trackEventOnGA('errors', 'cancelled age popup', '');
+    }
+    document.cookie = "click_go_back=;max-age=0;path=/;expires=Fri Jun 01 1970 05:30:00 GMT+0530 (India Standard Time);"
+  }
+});
+$(function(){
+  setupFormValidations('#teacher_registration_main_form', true);
+  setDOBvalues();
+});
+
+function checkForSignUpErrorPass(){
+  var error_span = $('#user_password').parent().children().eq(1);
+}
+$(document).on("focusout","#user_password",function(){
+    setTimeout(checkForSignUpErrorPass,1000);
+});
+
+function checkForSignUpErrorEmail(){
+  var error_span = $('#user_email').parent().children().eq(1);
+}
+$(document).on("focusout","#user_email",function(){
+    setTimeout(checkForSignUpErrorEmail,1000);
+});
+
+function checkForSignUpErrorDob(){
+  var error_span = $('#user_dob_year').parent().children().eq(1);
+}
+$(document).on("focusout","#user_dob_year",function(){
+    setTimeout(checkForSignUpErrorDob,1000);
+});
+
+$('#teacher_registration_main_form').on('submit', function (event) {
+
+  if (document.getElementsByClassName("js-zip-code-input-field").length == 0 && $('#user_institution_attributes_name_usa').attr('data-instituteInTheList') == "false" && $('#user_institution_attributes_name_usa').val() != "") {
+    $('.js-zip-code-input-field').remove();
+    var tempMarkup = '<div class="inp-wrap isRequired js-zip-code-input-field"><input type="text" name="user[institution_attributes][zip]" id="user_institution_attributes_zip" autocomplete="off" class="js-watermark text-field inp inp-brand required error form-validation-error" placeholder="Zip*"></div>';
+    $('.js-zip-field-activate').append(tempMarkup);
+    setTimeout(function (){
+      document.getElementById("user_institution_attributes_zip").focus();
+    }, 50);
+    return false;
+  }
+  if ($('#cities-name-with-suggestions').attr('data-cityInTheList') == 'false' && $('#user_institution_attributes_name_usa').attr('data-instituteInTheList') == "true") {
+    return false;
+  }
+  if (document.getElementsByClassName("js-zip-code-input-field").length == 0 && $('#user_institution_attributes_name').attr('data-instituteInTheList') == "false" && $('#user_institution_attributes_name').val() != "") {
+    $('.js-zip-code-input-field').remove();
+    var tempMarkup = '<div class="inp-wrap isRequired js-zip-code-input-field"><input type="text" name="user[institution_attributes][zip]" id="user_institution_attributes_zip" autocomplete="off" class="js-watermark text-field inp inp-brand required error form-validation-error" placeholder="Zip*"></div>';
+    $('.js-zip-field-activate').append(tempMarkup);
+    setTimeout(function (){
+      document.getElementById("user_institution_attributes_zip").focus();
+    }, 50);
+    return false;
+  }
+  if ($('#cities-name-with-suggestions').attr('data-cityInTheList') == 'false' && $('#user_institution_attributes_name').attr('data-instituteInTheList') == "true") {
+    return false;
+  }
+  $form = $('#teacher_registration_main_form');
+  var result = true;
+  $form
+    .find('input,select,textarea')
+    .not('.tt-hint')
+    .each(function(){
+      var el = $(this);
+      result = validateField(el) && result;
+    });result;
+    if(result){
+      trackEventOnGA('Initiated Sign up with','email','teacher');
+      // $('.ajax_spinner').show();
+    }
+});</script></div><div id="spinner" class="spinner-id">
+      <div class="bubblingG">
+      <span id="bubblingG_1">
+      </span>
+      <span id="bubblingG_2">
+      </span>
+      <span id="bubblingG_3">
+      </span>
+      </div>
+      </div><div class="footer-wrapper"><div id="footer-container" class="container-fluid p-md-2 pr-md-4 pl-md-4 pt-4"><div class="footer-content-wrap  row mb-md-1"><div class="col-1"></div><div class="col-12 col-sm-2 col-md-2 mb-1 pb-2  footer-column"><div class="row pt-2 pt-md-0 footer-topic-title"><div class="col font-fam">Explore Games</div></div><a href="/math-games-for-preschoolers"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Preschool Math Games</div></div></a><a href="/math-games-for-kindergarteners"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade K Math Games</div></div></a><a href="/math-games-for-1st-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 1 Math Games</div></div></a><a href="/math-games-for-2nd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 2 Math Games</div></div></a><a href="/math-games-for-3rd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 3 Math Games</div></div></a><a href="/math-games-for-4th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 4 Math Games</div></div></a><a href="/math-games-for-5th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 5 Math Games</div></div></a><a href="/ela-games-for-preschoolers"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Preschool English Games</div></div></a><a href="/ela-games-for-kindergarteners"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade K English Games</div></div></a><a href="/ela-games-for-1st-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 1 English Games</div></div></a><a href="/ela-games-for-2nd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 2 English Games</div></div></a><a href="/ela-games-for-3rd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 3 English Games</div></div></a><a href="/ela-games-for-4th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 4 English Games</div></div></a><a href="/ela-games-for-5th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 5 English Games</div></div></a></div><div class="col-12 col-sm-2 col-md-2 mb-1 pb-2  footer-column"><div class="row pt-2 pt-md-0 footer-topic-title"><div class="col font-fam">Explore Worksheets</div></div><a href="/math-worksheets-for-preschoolers"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Preschool Math Worksheets</div></div></a><a href="/math-worksheets-for-kindergarteners"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade K Math Worksheets</div></div></a><a href="/math-worksheets-for-1st-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 1 Math Worksheets</div></div></a><a href="/math-worksheets-for-2nd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 2 Math Worksheets</div></div></a><a href="/math-worksheets-for-3rd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 3 Math Worksheets</div></div></a><a href="/math-worksheets-for-4th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 4 Math Worksheets</div></div></a><a href="/math-worksheets-for-5th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 5 Math Worksheets</div></div></a><a href="/ela-worksheets-for-preschoolers"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Preschool English Worksheets</div></div></a><a href="/ela-worksheets-for-kindergarteners"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade K English Worksheets</div></div></a><a href="/ela-worksheets-for-1st-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 1 English Worksheets</div></div></a><a href="/ela-worksheets-for-2nd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 2 English Worksheets</div></div></a><a href="/ela-worksheets-for-3rd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 3 English Worksheets</div></div></a><a href="/ela-worksheets-for-4th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 4 English Worksheets</div></div></a><a href="/ela-worksheets-for-5th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 5 English Worksheets</div></div></a></div><div class="col-12 col-sm-2 col-md-2 mb-1 pb-2  footer-column"><div class="row pt-2 pt-md-0 footer-topic-title"><div class="col font-fam">Explore Lesson Plans</div></div><a href="/math-lesson-plans-for-kindergarteners"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade K Math Lesson Plans</div></div></a><a href="/math-lesson-plans-for-1st-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 1 Math Lesson Plans</div></div></a><a href="/math-lesson-plans-for-2nd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 2 Math Lesson Plans</div></div></a><a href="/math-lesson-plans-for-3rd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 3 Math Lesson Plans</div></div></a><a href="/math-lesson-plans-for-4th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 4 Math Lesson Plans</div></div></a><a href="/math-lesson-plans-for-5th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 5 Math Lesson Plans</div></div></a><a href="/ela-lesson-plans-for-kindergarteners"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade K English Lesson Plans</div></div></a><a href="/ela-lesson-plans-for-1st-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 1 English Lesson Plans</div></div></a><a href="/ela-lesson-plans-for-2nd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 2 English Lesson Plans</div></div></a><a href="/ela-lesson-plans-for-3rd-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 3 English Lesson Plans</div></div></a><a href="/ela-lesson-plans-for-4th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 4 English Lesson Plans</div></div></a><a href="/ela-lesson-plans-for-5th-graders"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Grade 5 English Lesson Plans</div></div></a></div><div class="col-12 col-sm-2 col-md-2 mb-1 pb-2  footer-column"><div class="row pt-2 pt-md-0 footer-topic-title"><div class="col font-fam">SplashLearn Content</div></div><a href="/features/parents"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">For Parents</div></div></a><a href="/features/teachers"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">For Classrooms</div></div></a><a href="https://www.splashlearn.com/homeschool-program"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">For HomeSchoolers</div></div></a><a href="https://www.splashlearn.com/blog/"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Blog</div></div></a><a href="https://www.splashlearn.com/about"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">About Us</div></div></a><a href="https://www.splashlearn.com/careers/"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Careers</div></div></a><a href="https://www.splashlearn.com/success-stories"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Success Stories</div></div></a></div><div class="col-12 col-sm-2 col-md-2 mb-1 pb-2  footer-column"><div class="row pt-2 pt-md-0 footer-topic-title"><div class="col font-fam">Help & Support</div></div><a href="https://support.splashlearn.com/hc/en-us/categories/12271293255570-I-am-a-Parent"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Parents</div></div></a><a href="https://support.splashlearn.com/hc/en-us/categories/12271297576722-I-am-a-Teacher"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Teachers</div></div></a><a href="https://www.splashlearn.com/apps"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Download SplashLearn</div></div></a><a href="https://www.splashlearn.com/about/contact-us"><div class="row pb-1 pt-md-2 pb-md-2 font-footer-card-sublinks"><div class="col-12">Contact Us</div></div></a></div><div class="col-1"></div></div><div class="terms-kidsafe-wrapper"><div class="col-1"></div><div style = "width: 100%"><div class="row ml-2 font-footer-card-sublinks tnc-link" style=""><div id="terms" class="col pl-md-2 pt-1" style= "padding-top: 0.25rem!important; flex: 1 0 0%; margin-top: 20px;"><a href="/terms-of-use" class="mr-1 font-footer-card-sublinks" style="display: inline;font-style: normal;font-size: 18px;font-weight: 700;">Terms of Use </a><div style="border-left: 2px solid white;height: 20px;display: inline"></div><a href="/privacy" class="font-footer-card-sublinks" style="padding-left: 5px;font-style: normal;font-size: 18px;font-weight: 700;">Privacy Policy </a><div style="border-left: 2px solid white;height: 20px;display: inline"></div><a href="/cookies_info_setting" class="font-footer-card-sublinks" style="padding-left: 5px;font-style: normal;font-size: 18px;font-weight: 700;">Cookie Policy and Preference Center</a></div></div><div class="row mt-2 shrink-center studypad-inc-wrap"><div class="col-12 col-md-6 ml-md-2 pl-1 studypad-inc" style="color: white;font-size: 14px">StudyPad &amp; SplashLearn are registered Trademarks of StudyPad, Inc.</div></div></div><div id="kid-safe-icon-col"><div id="ksp-seals"></div></div><div class="col-1"></div></div></div><style type="text/css">#footer-container{
+    color: #fff;
+    background-color: #0c1444;
+    height: 700px;
+}
+@media only screen and (max-width: 1388px) {
+  #footer-container {
+    height: 900px;
+  }
+}
+
+@media only screen and (max-width: 930px) {
+  #footer-container {
+    height: 1100px;
+  }
+}
+
+@media only screen and (max-width: 589px){
+  #footer-container {
+    height: 1200px;
+  }
+}
+
+@media only screen and (max-width: 575px){
+  #footer-container {
+    height: 1700px;
+  }
+}
+
+@media only screen and (max-width: 463px) {
+  #footer-container {
+    height: 1700px;
+  }
+}
+@media (min-width: 768px){
+  #footer-container {
+      padding: 0.5rem!important;
+  }
+}
+
+.footer-content-wrap {
+  padding-right: 40px;
+  padding-top: 1.5rem!important;
+  margin-top: 1.5rem!important;
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@media only screen and (max-width: 575px){
+  .footer-content-wrap{
+    text-align: center;
+  }
+}
+
+@media only screen and (max-width: 952px){
+  .footer-content-wrap{
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 768px){
+  .mb-md-1 {
+      margin-bottom: 0.25rem!important;
+  }
+}
+
+.col-1{
+  flex: 0 0 auto;
+  width: 8.33333333%;
+}
+
+#footer-container .footer-column {
+  border-bottom: 1px solid #fff;
+}
+
+.pb-2 {
+  padding-bottom: 0.5rem!important;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem!important;
+}
+
+.col-12 {
+  padding-right: 0.75rem;
+  width: 100%;
+}
+@media only screen and (min-width: 576px){
+  .col-sm-2 {
+      flex: 0 0 auto;
+      width: 16.66666667%;
+  }
+}
+
+@media only screen and (min-width: 768px){
+  .col-md-2 {
+      flex: 0 0 auto;
+      width: 15.66666667%;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1200px){
+  .col-md-2 {
+      width: 15.66666667%;
+  }
+}
+@media only screen and (min-width: 576px) and (max-width: 968px){
+  .col-sm-2 {
+      width: 12.66666667% !important;
+      padding-right: 0.75rem;
+      padding-left: 0.75rem;
+  }
+}
+
+.pt-2 {
+  padding-top: 0.5rem!important;
+}
+
+@media (min-width: 768px){
+  .pt-md-0 {
+      padding-top: 0!important;
+  }
+}
+.col {
+  flex: 1 0 0%;
+}
+.font-fam {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#footer-container a {
+  color: #fff;
+  text-decoration: none;
+
+
+}
+#footer-container a:hover {
+    text-decoration: underline;
+}
+.terms-kidsafe-wrapper {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 40px;
+}
+@media only screen and (max-width: 575px){
+  .terms-kidsafe-wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    padding-right: 0;
+  }
+}
+
+.font-footer-card-sublinks {
+    color: #b2b1c7;
+    font-family: graphie;
+    font-style: normal;
+    font-weight: 50;
+    font-size: 14px;
+    letter-spacing: .02em;
+}
+.pb-1 {
+    padding-bottom: 0.2rem!important;
+}
+
+@media (min-width: 768px){
+  .pb-md-2 {
+      padding-bottom: 0.2rem!important;
+  }
+}
+
+@media (min-width: 768px){
+  .pt-md-2 {
+      padding-top: 0.2rem!important;
+  }
+}
+@media (min-width: 768px){
+  .left-space-col {
+      flex: 0 0 auto;
+      width: 8.33333333%;
+  }
+}
+.studypad-inc{
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* [AI GENERATED CODE] KidSafe seal container - flex: auto + min-width allows two ~200x100px badges side by side */
+#kid-safe-icon-col{
+  flex: 0 0 auto;
+  max-width: none;
+  min-width: fit-content;
+  position: relative;
+  margin-right: 10px;
+}
+#kid-safe-icon-col #ksp-seals object {
+  width: 180px;
+}
+@media only screen and (max-width:2000px){
+  #footer-container #kid-safe-icon-col{
+     margin-right: 20px;
+  }
+}
+@media only screen and (max-width:1800px){
+  #footer-container #kid-safe-icon-col{
+     margin-right: 10px;
+  }
+}
+@media only screen and (max-width:1600px){
+  #footer-container #kid-safe-icon-col{
+     margin-right: 0;
+  }
+}
+@media only screen and (max-width:1388px){
+  #footer-container #kid-safe-icon-col{
+     margin-right: -16px;
+  }
+}
+@media only screen and (max-width:1200px){
+  #footer-container #kid-safe-icon-col{
+     margin-right: -24px;
+  }
+}
+@media only screen and (max-width:1255px){
+  #kid-safe-icon-col #ksp-seals {
+    position: unset;
+    width: fit-content;
+    height: 64px;
+  }
+  #kid-safe-icon-col #ksp-seals object {
+    width: 150px;
+  }
+}
+@media only screen and (max-width: 575px){
+  #footer-container #kid-safe-icon-col{
+     margin: auto;
+  }
+  #kid-safe-icon-col #ksp-seals {
+    position: unset;
+    height: 70px;
+  }
+  #kid-safe-icon-col #ksp-seals object {
+    width: 120px;
+  }
+}
+
+
+@media only screen and (max-width:1255px){
+
+  #footer-container .footer-column {
+    border-bottom: 1px solid #fff;
+  }
+}
+
+@media only screen and (max-width: 575px){
+  #footer-container .footer-column{
+     border-bottom: 0px;
+  }
+}</style><div class="modal hide fade signup-modal js-login-modal js-account-type-screen modal-fullscreen" data-backdrop="static" data-keyboard="false" id="login-modal"><div class="flip-container js-flip-container-login"><div class="flipper"><div class="flip-front"><div class="modal-title-wrap"><a class="poupback js-popupback" aria-hidden="true" href="javascript:void(0);"></a><div class="modal-title"><a class="logo" data-track="true" data-source="Signin Popup" data-clicked="SplashMath logo" href="/"><img alt="Logo" src="https://cdn.splashmath.com/assets/home/v5/logo-a26c535e83d56f82115a35713fd8c41179a928c83b9cef3bac76e9dc28c27c02.png" /></a></div><a class="cross" data-dismiss="modal" aria-hidden="true" data-track="true" data-source="Signin Popup" data-clicked="Cross button signin popup" href="javascript:void(0);"></a></div><div class="modal-body signin-popup js-signup-popup"><h1 class="student-login-title">Log In as</h1><ul class="clearfix"><li><a class="js-open-form" data-logintype="class" data-clickedon="Classroom" data-clicked="Class icon" data-track="true" data-intentfor="signin" data-source="Signin Popup" href="javascript:void(0);"><img alt="Classroom" src="https://cdn.splashmath.com/assets/header/students-5e08516dcbfd88f233c309e7c15fccf476aeb4336a0cefca5fb20e02560d02f9.png" /><p>Student</p></a></li><li><a class="js-open-form js-skipping-student-teacherparent-check" data-logintype="parent" data-clickedon="Teacher and Parent" data-clicked="Teacher and Parent icon" data-track="true" data-intentfor="signin" data-source="Signin Popup" href="javascript:void(0);"><img alt="Home" src="https://cdn.splashmath.com/assets/header/teacher-and-parents-86e754535eb4d810a88263a69b88562a60ea717d0ae50ce761c077b3a6926dd4.png" /><p>Teacher/Parent</p></a></li></ul></div><script>var checkUser = false;
+if(hide_in_korea_page || checkUser){
+   $('.js-signup-popup').hide();
+  setTimeout(function(){
+      $('.js-skipping-student-teacherparent-check').trigger('click');
+    },
+    1000
+  );
+}</script></div><div class="flip-back"></div></div></div><script>// TODO Cleanup this mess
+$(function(){
+
+  $('#login-modal').on('show.bs.modal', function (e) {
+    $('.js-popupback').trigger('click');
+    $('.js-school-help-text').hide();
+  });
+  $('.js-flip-container-login').on('click', '.js-school-help-icon', function(){
+    $('.js-school-help-text, .js-school-help-backdrop').show();
+
+  });
+
+  $('body').on('click', '.js-school-help-backdrop, .modal-backdrop', function(){
+    $('.js-school-help-text, .js-school-help-backdrop').hide();
+  });
+
+  window.loginForm.init({
+    logoUrl: '<img src="https://cdn.splashmath.com/assets/home/v5/logo-a26c535e83d56f82115a35713fd8c41179a928c83b9cef3bac76e9dc28c27c02.png" alt="Logo" />',
+    hideClose: true,
+    studentClasscodeSigninPage: false,
+    isMobile: false,
+    popupPage: false,
+    urlMap: {
+      userLogin: "/users/sign_in.json",
+      schoolLogin: '/web_api/school/v1/signin.json',
+      forgetPassword: "/forgot_password",
+      schoolCodeHelp: "https://splashmath.freshdesk.com/solution/articles/8000063397-how-to-get-my-school-code"
+    },
+    oauthContent: {
+      parent: "<a class=\"google new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Google\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/google_oauth2?source=web&amp;type=parent\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Google Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Google\" data-networkname=\"Google\" href=\"/users/auth/google_oauth2?source=web&amp;type=parent\"><span><img src=\"https://cdn.splashmath.com/assets/auth-buttons/btn_google-05bf59a4daa4ee03fae435acddf4024f04b12e6808609a03f96447da205be2a2.png\" alt=\"Btn google\" /><strong>Google<\/strong><\/span><\/a><a class=\"facebook new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Facebook\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/facebook?source=web&amp;type=parent\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Facebook Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Facebook\" data-networkname=\"Facebook\" href=\"/users/auth/facebook?source=web&amp;type=parent\"><span><img src=\"https://cdn.splashmath.com/assets/auth-buttons/btn_facebook-ecb7f3c5216f5047b9e356125e4b990c056c19765f61d7621c2b4f8120b52527.png\" alt=\"Btn facebook\" /><strong>Facebook<\/strong><\/span><\/a><a class=\"apple new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Apple\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/apple?source=web&amp;type=parent\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Apple Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Apple\" data-networkname=\"Apple\" href=\"#\"><div class=\"apple_btn_container\"><\/div><\/a><script>var redirectPost = function(url, params){\n    var form = \'\';\n    $.each( params, function( key, value ) {\n        value = value.split(\'\"\').join(\'\\\"\')\n        form += \'<input type=\"hidden\" name=\"\'+key+\'\" value=\"\'+value+\'\">\';\n    });\n    $(\'<form action=\"\' + url + \'\" method=\"POST\">\' + form + \'<\/form>\').appendTo($(document.body)).submit();\n}\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n  setTimeout(function(){\n    var time_zone = jstz.determine().name();\n    var elements = $(\'.new-social-signin-button\');\n    if(typeof landing_page_url_key === \"undefined\"){\n    var landing_page_url_key = sessionStorage.getItem(\"landing_page_url\") || \'NA\';\n    document.cookie = \"landing_page_url=\"+landing_page_url_key;\n    }\n    elements.each(function (index) {\n      elements[index].href = elements[index].href + \"&time_zone=\" + time_zone+ \"&landing_page_url=\" + landing_page_url_key;\n    });\n  },1000);\n});\n$(\'.apple\').hide();\nsetTimeout(function(){\n  var redirect_url = document.location.protocol+\"//\"+document.location.hostname+\"/users/auth/apple/callback\";\n  AppleID.auth.init({\n      clientId : \"com.splashlearn.apple.signin.webclient\",\n      scope : \'email\',\n      redirectURI : redirect_url,\n      state : \'123\',\n      usePopup : true\n  });\n  $(\'.apple\').show();\n  var ua = window.navigator && window.navigator.userAgent;\n  if (ua) {\n    var isIE = /MSIE|Trident/.test(ua);\n    if (isIE) {\n      $(\'.apple\').hide();\n    }\n  }\n  $(\".apple\").attr(\"onclick\", \"signInWithApple(event)\")\n},3000)\n\n$(\'.clever.new-social-signin-button\').on(\'click\', function() {\n  document.cookie = \"teacher_social_signup_clicked=\" + $(this).attr(\'data-networkname\').toLowerCase() + \"; max-age=3600; path=/;\"; // 1h = 3600sec\n});\n\nfunction signInWithApple(event) {\n  event.stopPropagation();\n  event.preventDefault();\n  AppleID.auth.signIn().then(function(response){\n      var requestData = response.authorization;\n      requestData[\'type\'] = \'parent\';\n      requestData[\'source\'] = \"web\";\n      requestData[\'is_mobile_client\'] = \"\";\n      redirectPost(\'/users/auth/apple/callback\', requestData)\n    });\n    return false;\n}<\/script>",
+      home: "<a class=\"google new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Google\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/google_oauth2?source=web&amp;type=parent\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Google Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Google\" data-networkname=\"Google\" href=\"/users/auth/google_oauth2?source=web&amp;type=parent\"><span><img src=\"https://cdn.splashmath.com/assets/auth-buttons/btn_google-05bf59a4daa4ee03fae435acddf4024f04b12e6808609a03f96447da205be2a2.png\" alt=\"Btn google\" /><strong>Google<\/strong><\/span><\/a><a class=\"facebook new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Facebook\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/facebook?source=web&amp;type=parent\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Facebook Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Facebook\" data-networkname=\"Facebook\" href=\"/users/auth/facebook?source=web&amp;type=parent\"><span><img src=\"https://cdn.splashmath.com/assets/auth-buttons/btn_facebook-ecb7f3c5216f5047b9e356125e4b990c056c19765f61d7621c2b4f8120b52527.png\" alt=\"Btn facebook\" /><strong>Facebook<\/strong><\/span><\/a><a class=\"apple new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Apple\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/apple?source=web&amp;type=parent\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Apple Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Apple\" data-networkname=\"Apple\" href=\"#\"><div class=\"apple_btn_container\"><\/div><\/a><script>var redirectPost = function(url, params){\n    var form = \'\';\n    $.each( params, function( key, value ) {\n        value = value.split(\'\"\').join(\'\\\"\')\n        form += \'<input type=\"hidden\" name=\"\'+key+\'\" value=\"\'+value+\'\">\';\n    });\n    $(\'<form action=\"\' + url + \'\" method=\"POST\">\' + form + \'<\/form>\').appendTo($(document.body)).submit();\n}\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n  setTimeout(function(){\n    var time_zone = jstz.determine().name();\n    var elements = $(\'.new-social-signin-button\');\n    if(typeof landing_page_url_key === \"undefined\"){\n    var landing_page_url_key = sessionStorage.getItem(\"landing_page_url\") || \'NA\';\n    document.cookie = \"landing_page_url=\"+landing_page_url_key;\n    }\n    elements.each(function (index) {\n      elements[index].href = elements[index].href + \"&time_zone=\" + time_zone+ \"&landing_page_url=\" + landing_page_url_key;\n    });\n  },1000);\n});\n$(\'.apple\').hide();\nsetTimeout(function(){\n  var redirect_url = document.location.protocol+\"//\"+document.location.hostname+\"/users/auth/apple/callback\";\n  AppleID.auth.init({\n      clientId : \"com.splashlearn.apple.signin.webclient\",\n      scope : \'email\',\n      redirectURI : redirect_url,\n      state : \'123\',\n      usePopup : true\n  });\n  $(\'.apple\').show();\n  var ua = window.navigator && window.navigator.userAgent;\n  if (ua) {\n    var isIE = /MSIE|Trident/.test(ua);\n    if (isIE) {\n      $(\'.apple\').hide();\n    }\n  }\n  $(\".apple\").attr(\"onclick\", \"signInWithApple(event)\")\n},3000)\n\n$(\'.clever.new-social-signin-button\').on(\'click\', function() {\n  document.cookie = \"teacher_social_signup_clicked=\" + $(this).attr(\'data-networkname\').toLowerCase() + \"; max-age=3600; path=/;\"; // 1h = 3600sec\n});\n\nfunction signInWithApple(event) {\n  event.stopPropagation();\n  event.preventDefault();\n  AppleID.auth.signIn().then(function(response){\n      var requestData = response.authorization;\n      requestData[\'type\'] = \'parent\';\n      requestData[\'source\'] = \"web\";\n      requestData[\'is_mobile_client\'] = \"\";\n      redirectPost(\'/users/auth/apple/callback\', requestData)\n    });\n    return false;\n}<\/script>",
+      teacher: "<a class=\"google new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Google\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/google_oauth2?source=web&amp;type=teacher\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Google Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Google\" data-networkname=\"Google\" href=\"/users/auth/google_oauth2?source=web&amp;type=teacher\"><span><img src=\"https://cdn.splashmath.com/assets/auth-buttons/btn_google-05bf59a4daa4ee03fae435acddf4024f04b12e6808609a03f96447da205be2a2.png\" alt=\"Btn google\" /><strong>Google<\/strong><\/span><\/a><a class=\"clever new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Clever\" data-clicked=\"Signup Popup\" data-onclick-url=\"https://clever.com/oauth/authorize?response_type=code&amp;redirect_uri=https://www.splashlearn.com/users/auth/clever&amp;client_id=5f1af460a51560d91249\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Clever Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Clever\" data-networkname=\"Clever\" href=\"https://clever.com/oauth/authorize?response_type=code&amp;redirect_uri=https://www.splashlearn.com/users/auth/clever&amp;client_id=5f1af460a51560d91249\"><span><img src=\"https://cdn.splashmath.com/assets/auth-buttons/btn_clever-9fd6019782b01db3593cb9412b399eff2c89728fc78bc5dd58dd9ae0431a130e.png\" alt=\"Btn clever\" /><strong>Clever<\/strong><\/span><\/a><a class=\"facebook new-social-signin-button   do-not-bind-in-popup-utils\" title=\"Sign in with Facebook\" data-clicked=\"Signup Popup\" data-onclick-url=\"/users/auth/facebook?source=web&amp;type=teacher\" data-frompage=\"Signup Screen\" data-popupsignupdesign=\"\" data-clickedon=\"Facebook Signup\" data-screentype=\"Page\" data-directform=\"false\" data-linktext=\"Signin with Facebook\" data-networkname=\"Facebook\" href=\"/users/auth/facebook?source=web&amp;type=teacher\"><span><img src=\"https://cdn.splashmath.com/assets/auth-buttons/btn_facebook-ecb7f3c5216f5047b9e356125e4b990c056c19765f61d7621c2b4f8120b52527.png\" alt=\"Btn facebook\" /><strong>Facebook<\/strong><\/span><\/a><script>var redirectPost = function(url, params){\n    var form = \'\';\n    $.each( params, function( key, value ) {\n        value = value.split(\'\"\').join(\'\\\"\')\n        form += \'<input type=\"hidden\" name=\"\'+key+\'\" value=\"\'+value+\'\">\';\n    });\n    $(\'<form action=\"\' + url + \'\" method=\"POST\">\' + form + \'<\/form>\').appendTo($(document.body)).submit();\n}\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n  setTimeout(function(){\n    var time_zone = jstz.determine().name();\n    var elements = $(\'.new-social-signin-button\');\n    if(typeof landing_page_url_key === \"undefined\"){\n    var landing_page_url_key = sessionStorage.getItem(\"landing_page_url\") || \'NA\';\n    document.cookie = \"landing_page_url=\"+landing_page_url_key;\n    }\n    elements.each(function (index) {\n      elements[index].href = elements[index].href + \"&time_zone=\" + time_zone+ \"&landing_page_url=\" + landing_page_url_key;\n    });\n  },1000);\n});\n$(\'.apple\').hide();\nsetTimeout(function(){\n  var redirect_url = document.location.protocol+\"//\"+document.location.hostname+\"/users/auth/apple/callback\";\n  AppleID.auth.init({\n      clientId : \"com.splashlearn.apple.signin.webclient\",\n      scope : \'email\',\n      redirectURI : redirect_url,\n      state : \'123\',\n      usePopup : true\n  });\n  $(\'.apple\').show();\n  var ua = window.navigator && window.navigator.userAgent;\n  if (ua) {\n    var isIE = /MSIE|Trident/.test(ua);\n    if (isIE) {\n      $(\'.apple\').hide();\n    }\n  }\n  $(\".apple\").attr(\"onclick\", \"signInWithApple(event)\")\n},3000)\n\n$(\'.clever.new-social-signin-button\').on(\'click\', function() {\n  document.cookie = \"teacher_social_signup_clicked=\" + $(this).attr(\'data-networkname\').toLowerCase() + \"; max-age=3600; path=/;\"; // 1h = 3600sec\n});\n\nfunction signInWithApple(event) {\n  event.stopPropagation();\n  event.preventDefault();\n  AppleID.auth.signIn().then(function(response){\n      var requestData = response.authorization;\n      requestData[\'type\'] = \'parent\';\n      requestData[\'source\'] = \"web\";\n      requestData[\'is_mobile_client\'] = \"\";\n      redirectPost(\'/users/auth/apple/callback\', requestData)\n    });\n    return false;\n}<\/script>"
+    }
+  });
+});</script><div class="ajax_spinner"></div></div><div aria-hidden="false" class="modal hide fade signup-modal vcenter-signup-modal js-signup-modal js-account-type-screen-for-signup js-sign-up-policy-handle-modal" data-backdrop="static" data-keyboard="false" id="signup-modal"><div class="flip-container js-flip-container-signup"><div class="flipper"><div class="flip-front" style="height: auto; min-height: 290px;"><div class="modal-title-wrap"><p class="modal-title">I want to use SplashLearn as a...</p><a class="cross" data-dismiss="modal" aria-hidden="true" href="javascript:void(0);"></a></div><div class="modal-body signup-popup js-signup-popup"><ul class="clearfix"><li><a data-logintype="teacher" data-clickedon="Teacher" data-clicked="Account Type Popup" data-track="true" data-intentfor="signup" data-frompage="Signup Popup in Place" href="/teachers/register"><img alt="Teacher" src="https://cdn.splashmath.com/assets/header/teacher-527a09a5221386569f051e6465b6248fe1a1d5931db31cc633046cf2bcae2d1d.png" /><p>Teacher</p></a></li><li><a data-logintype="parent" data-clickedon="Parent" data-clicked="Account Type Popup" data-track="true" data-intentfor="signup" data-frompage="Signup Popup in Place" href="/parents/register"><img alt="Parent" src="https://cdn.splashmath.com/assets/header/parent-ebbdb103ea889171c5d23aa1a15da55beacf0f398aaae0e363e5d1c1f3d574e6.png" /><p>Parent</p></a></li></ul><a class="login-lnk js-login-lnk" data-toggle="modal" data-dismiss="modal" data-logintype="login" data-clickedon="Login" data-clicked="Account Type Popup" data-track="true" data-intentfor="login" data-frompage="Signup Popup in Place" href="/signin">Already Signed up?</a></div></div></div></div></div><div class="modal hide fade" id="signup-modal"><div class="signupVendor">
+  <div class="modal-title-wrap text-center">
+     <p class="modal-title">Sign Up for SplashLearn</p>
+  </div>
+  <div class="modal-body text-center">
+    <div class="usr-optn">
+      <a href="/parents/register" class="usr-optn-img">
+        <img alt="Parent" src="https://cdn.splashmath.com/assets/avatars/parent-d460de12e44487c9f4798236a25fc83cf4f63cf7db4f567bd1718442050b844a.png" />
+      </a>
+      <a class="button button-red set-timezone" href="/parents/register">For Parents</a>
+    </div>
+    <div class ="or vertical">
+      <p class="or-txt">or </p>
+    </div>
+    <div class="usr-optn">
+      <a href="/teachers/register" class="usr-optn-img">
+        <img alt="Teacher" src="https://cdn.splashmath.com/assets/avatars/teacher-cd012e1ac776c5161b3cb011e8a6376cf239e910f410b152dba72a498dbad843.png" />
+      </a>
+      <a class="button button-red set-timezone" href="/teachers/register">For Teachers</a>
+    </div>
+  </div>
+</div>
+</div><script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" type="text/javascript"></script>
+<script>
+
+(function() {
+  window.sendEventViaAvoWrapper = (methodName, params, environment, source) => {
+    var throwErrors = params ? params['throwErrors'] : false;
+    console.log("AvoJs: Sending event via avoWrapper", methodName, params, environment, source);
+    try {
+        if (typeof window.sendEventViaAvoWrapperCore === "undefined") {
+            console.warn("AvoJs: sendEventViaAvoWrapperCore is not defined, buffering event", methodName, params, environment, source);
+            window.avoBufferedEvents = window.avoBufferedEvents || [];
+            window.avoBufferedEvents.push({methodName, params, environment, source});
+            console.log("Buffered avo events: " + JSON.stringify(window.avoBufferedEvents));
+        } else {
+            window.sendEventViaAvoWrapperCore(methodName, params, environment, source);
+        }
+    }
+    catch(e) {
+        console.error(e);
+        if(throwErrors) {
+          throw e;
+        }
+    }
+  }
+
+  // Deduped inside the loader, so no script-id check is needed here.
+  window.SLUIComponentLoader.load("/ui-components/avo-js/avo.js")
+    .then(function() {
+      if (typeof window.sendEventViaAvoWrapperCore === "undefined") {
+        console.error("AvoJs: contract file loaded but sendEventViaAvoWrapperCore is missing");
+      }
+    })
+    .catch(function() { /* already reported by the loader */ });
+})();</script>
+<script>
+    window.globalTrackers = window.globalTrackers || new Set();
+    window.globalTrackers.add('slEventTrackers');   
+</script>
+<script>if( "" == "" || "" == "false" ) {
+    // non re-load case i.e. normal tracker modules initialization
+}
+else {
+    // re-load case. done to re-initialize tracker modules and it's properties on FE
+    console.log("tracker modules reload!");
+    window.trackerModulesAutoReload = true;
+    window.trackerModulesReloadMaxBackOff = 4;
+}</script>
+
+	</div></div>
+<script>
+
+(function() {
+  window.sendEventViaAvoWrapper = (methodName, params, environment, source) => {
+    var throwErrors = params ? params['throwErrors'] : false;
+    console.log("AvoJs: Sending event via avoWrapper", methodName, params, environment, source);
+    try {
+        if (typeof window.sendEventViaAvoWrapperCore === "undefined") {
+            console.warn("AvoJs: sendEventViaAvoWrapperCore is not defined, buffering event", methodName, params, environment, source);
+            window.avoBufferedEvents = window.avoBufferedEvents || [];
+            window.avoBufferedEvents.push({methodName, params, environment, source});
+            console.log("Buffered avo events: " + JSON.stringify(window.avoBufferedEvents));
+        } else {
+            window.sendEventViaAvoWrapperCore(methodName, params, environment, source);
+        }
+    }
+    catch(e) {
+        console.error(e);
+        if(throwErrors) {
+          throw e;
+        }
+    }
+  }
+
+  // Deduped inside the loader, so no script-id check is needed here.
+  window.SLUIComponentLoader.load("/ui-components/avo-js/avo.js")
+    .then(function() {
+      if (typeof window.sendEventViaAvoWrapperCore === "undefined") {
+        console.error("AvoJs: contract file loaded but sendEventViaAvoWrapperCore is missing");
+      }
+    })
+    .catch(function() { /* already reported by the loader */ });
+})();</script>
+<script>
+    window.globalTrackers = window.globalTrackers || new Set();
+    window.globalTrackers.add('slEventTrackers');   
+</script>
+<script>if( "" == "" || "" == "false" ) {
+    // non re-load case i.e. normal tracker modules initialization
+}
+else {
+    // re-load case. done to re-initialize tracker modules and it's properties on FE
+    console.log("tracker modules reload!");
+    window.trackerModulesAutoReload = true;
+    window.trackerModulesReloadMaxBackOff = 4;
+}</script>
+
+	<script async="" data-product="okHgakwZiV7ujcdz8unVrzpsyOGLhyPpuQCgB36R" id="ksp-seals-script" src="https://kidsafe.com/js/seals/seals.js"></script><script>// contains id and path key: value pairs
+var preloadFilePaths = {
+  'link-preload-web' : ['link', "https://cdn.splashmath.com/assets/worksheets/common/web/css/sky-theme/preload_web-927f3cf45f9e651c4552.css"]
+};
+
+$(function() {
+  window.addEventListener('load', loadPreloadStylesheets);
+
+  function loadPreloadStylesheets() {
+    setTimeout(function() {
+      var h = document.getElementsByTagName('head')[0];
+      var b = document.getElementsByTagName('body')[0];
+
+      for(var link in preloadFilePaths) {
+        if(preloadFilePaths.hasOwnProperty(link)) {
+          var nodeData = preloadFilePaths[link];
+          var l = document.createElement(nodeData[0]);
+          l.id = link;
+
+          switch(nodeData[0]) {
+            case 'link':
+              l.rel = 'stylesheet'; l.type='text/css';
+              l.href = nodeData[1];
+              h.appendChild(l);
+            break;
+            case 'script':
+              l.type='text/javascript';
+              l.src = nodeData[1];
+              b.appendChild(l);
+            break;
+          }
+        }
+      }
+    }, 1000);
+  }
+});</script></body><style type="text/css">@media only screen and (max-width: 1280px){.header-wrapper-v2-tweb{display:block}.header-wrapper-v2{display:none}}@media only screen and (min-width: 1280px){.header-wrapper-v2-tweb{display:none}.header-wrapper-v2{display:block}}</style><script src="https://cdn.splashmath.com/assets/age_gate_validation-bfe189cead735849ea0a1486d02640a20c395db05ca41b6bd79db538c6d75a7b.js"></script><div class="modal fade hide age-gate-popup-modal" data-backdrop="static" id="age-gate-popup"><div class="popup-box"><div class="modal-title-wrap"><p class="modal-title">Parents, we need your age to give you an age-appropriate experience</p><a class="cross" data-dismiss="modal" aria-hidden="true" href="javascript:void(0);"></a></div><div class="modal-body"><div class="inp-wrap isRequired age-gate-inp"><input class="inp inp-brand age-gate-field js-age-gate-field" max="9999" placeholder="Enter year of birth" type="number" value="" /></div><div class="inp-wrap update-button-wrap refer-continue-cta"><submit class="button rounded-button-light-orange submit-age" onclick="ageGateValidation()">Continue</submit></div></div></div><div class="hide error">Sorry, we could not process your request.</div></div><script>$(function(){
+  $('#age-gate-popup').on('shown', function(){
+    setTimeout(function(){
+      $('.js-age-gate-field').trigger('focus');       
+    },300);
+  })
+})
+window.redirectionCallbackAfterAgeGate = function (yearOfBirth, errorCallback) {
+  if (window.ageGateRedirectFrom == "splash_learn_popup") {
+    if (window.splashLearnPopupGmail) {
+      $.ajax({
+        method: 'get',
+        url: "/age_gate_redirect?redir_url=https%3A%2F%2Fmail.google.com%2Fmail%2Fu%2F0%2F%3Fview%3Dcm%26fs%3D1%26to%3Dhelp%40splashlearn.com%26tf%3D1&year_of_birth=".concat(yearOfBirth.toString()),
+        error: errorCallback
+      });
+    }
+    else {
+      $.ajax({
+        method: 'get',
+        url: "/age_gate_redirect?no_loader=true&amp;redir_url=mailto%3Ahelp%40splashlearn.com&year_of_birth=".concat(yearOfBirth.toString()),
+        error: errorCallback
+      });
+    }
+  }
+  if (window.ageGateRedirectFrom == "footer_help"){
+    $.ajax({
+      method: 'get',
+      url: "/age_gate_redirect?redir_url=https%3A%2F%2Fsupport.splashmath.com&year_of_birth=".concat(yearOfBirth.toString()),
+      error: errorCallback
+    });
+  }
+}</script></html>

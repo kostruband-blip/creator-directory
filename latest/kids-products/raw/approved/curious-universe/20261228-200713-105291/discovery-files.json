@@ -1,0 +1,308 @@
+[
+  {
+    "url": "https://www.curiousuniverse.co.uk/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "b017eeff9c52c2427a91ecf99ceb4f2c2e5bf0571cb0b23aebeff656df48e969",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/robots.txt",
+        "elapsed_ms": 89,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "fbad7560b5321036fc34f673f26a93363c0a93d5ddd345740a071e2eb8e2a72c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/b017eeff9c52c2427a91ecf99ceb4f2c2e5bf0571cb0b23aebeff656df48e969-4c6a6e72adf3a153-0.body",
+      "bytes": 3759,
+      "save_error": null
+    },
+    "status": "robots_parsed"
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e7eb49a7a02022ff25c04f9be707849799bcc9fb98f8fc83d3fc0642edb43cb3",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap.xml",
+        "elapsed_ms": 108,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "74c067b4adc3c20ecac1ec644adce1347b66bee6011da23e4015afd08523a7ed",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/e7eb49a7a02022ff25c04f9be707849799bcc9fb98f8fc83d3fc0642edb43cb3-ae9c2f5898f4d5b0-0.body",
+      "bytes": 1022,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.curiousuniverse.co.uk/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 6
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "2842f9c0f47586e7beec8d9c70f0b5ee7f8b3378df6618ac2cdb1dbb3a2e0bf1",
+    "run_id": "20261228-200713-105291",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "body_truncated": false,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap_index.xml",
+        "received_at": "2026-12-28T20:07:13Z",
+        "elapsed_ms": 106,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/2842f9c0f47586e7beec8d9c70f0b5ee7f8b3378df6618ac2cdb1dbb3a2e0bf1-90c2a7fea8931adf-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.curiousuniverse.co.uk",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "11da8667d7c3ea16e4474802d99de9faaa6f8c1217374b08a8eb6b7c6f42d798",
+    "run_id": "20261228-200713-105291",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "body_truncated": false,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap-index.xml",
+        "received_at": "2026-12-28T20:07:13Z",
+        "elapsed_ms": 91,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/11da8667d7c3ea16e4474802d99de9faaa6f8c1217374b08a8eb6b7c6f42d798-575e01c819f57bdc-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.curiousuniverse.co.uk",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap_agentic_discovery.xml",
+    "resource_kind": "sitemap",
+    "request_id": "8c4267bb618d8245e915cafed5303322248bb882f0bbcd609df090d1540a1fc2",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/sitemap_agentic_discovery.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap_agentic_discovery.xml",
+        "elapsed_ms": 87,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "cc8e7387e9b309b84b52c0adefe8bfa5d6f996bb85f69501d3929950b597790d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/8c4267bb618d8245e915cafed5303322248bb882f0bbcd609df090d1540a1fc2-0391129d13d51b3c-0.body",
+      "bytes": 222,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap_products_1.xml?from=7416525324470&to=15663691039097",
+    "resource_kind": "sitemap",
+    "request_id": "d69ad3d569dcb08c013321a53e428735dd68992c90c0809e00ee7ba5a8d265f2",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/sitemap_products_1.xml?from=7416525324470&to=15663691039097",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap_products_1.xml?from=7416525324470&to=15663691039097",
+        "elapsed_ms": 487,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "24ea60e64c18e14a21e5239439b609424d8da3147cdd43fef6eea7791405b5d3",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/d69ad3d569dcb08c013321a53e428735dd68992c90c0809e00ee7ba5a8d265f2-cbf0aaa453c3c3dc-0.body",
+      "bytes": 152848,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 316
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap_pages_1.xml?from=90233045174&to=723207946617",
+    "resource_kind": "sitemap",
+    "request_id": "a0132da938592a1b206fb8bb872a8319aa736cc6b78a4e8d14eb9f9e00d420cd",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/sitemap_pages_1.xml?from=90233045174&to=723207946617",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap_pages_1.xml?from=90233045174&to=723207946617",
+        "elapsed_ms": 159,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c2e374afb975a90e80a069a0231817102b220af4689d67fdd39a6369ccf16f55",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/a0132da938592a1b206fb8bb872a8319aa736cc6b78a4e8d14eb9f9e00d420cd-00205b87dd45f259-0.body",
+      "bytes": 24030,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 133
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap_collections_1.xml?from=291821158582&to=716803932537",
+    "resource_kind": "sitemap",
+    "request_id": "4a2dd8eaa8ddd55f81203d1f27f909f24143301cbd39ec808ae751a56402a99b",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/sitemap_collections_1.xml?from=291821158582&to=716803932537",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap_collections_1.xml?from=291821158582&to=716803932537",
+        "elapsed_ms": 116,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "87edff6bed2ffb7ff9b140b10d53b217b559bc30643afac22b08758511ec6434",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/4a2dd8eaa8ddd55f81203d1f27f909f24143301cbd39ec808ae751a56402a99b-751c6f36d6274a24-0.body",
+      "bytes": 48824,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 213
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap_blogs_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "fe1beebdb2efd544d3822da6220b1b8a1df0de9ecbce6fd85ed3366d89bcbc55",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/sitemap_blogs_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap_blogs_1.xml",
+        "elapsed_ms": 81,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "2e46b23866b46065e657006b523271a0b42a212297433f940b033172e2d9c6ea",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/fe1beebdb2efd544d3822da6220b1b8a1df0de9ecbce6fd85ed3366d89bcbc55-221e6024ac5856e7-0.body",
+      "bytes": 1008,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 5
+  },
+  {
+    "url": "https://www.curiousuniverse.co.uk/sitemap_articles_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6eadbc05bea8e10cace1d40ed9ad8d1b30f7623a4b0a98584a823ac3cc2ad838",
+    "run_id": "20261228-200713-105291",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.curiousuniverse.co.uk/sitemap_articles_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.curiousuniverse.co.uk/sitemap_articles_1.xml",
+        "elapsed_ms": 96,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "50c9e46737c2e7c447c1f0f5c18e770cf2271354f210f4dd49430b93532b6757",
+      "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/6eadbc05bea8e10cace1d40ed9ad8d1b30f7623a4b0a98584a823ac3cc2ad838-86ab17ab43e7f49c-0.body",
+      "bytes": 8342,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.curiousuniverse.co.uk/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 16
+  }
+]

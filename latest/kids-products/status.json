@@ -1,24 +1,66 @@
 {
   "schema_version": 1,
-  "request_id": "2026-12-28-kids-6-check-09",
-  "updated_at": "2026-12-28T19:40:40Z",
+  "request_id": "2026-12-28-kids-6-check-10",
+  "updated_at": "2026-12-28T20:15:46Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "EDppoS1Aea6Ahe7fkMgnBjesKMEJ",
-  "deployment_url": "https://megacatalog-kids-products-pq7oa0hou-kostruband-blip.vercel.app",
+  "deployment_id": "DaqaSEFYaa9fNDoqQEyZ1Zzj1DuM",
+  "deployment_url": "https://megacatalog-kids-products-u37s2lf8v-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
   "approved_count": 0,
   "approved_slugs": [],
-  "auto_approved_count": 0,
-  "auto_approved_slugs": [],
-  "historical_auto_candidate_count": 30,
-  "awaiting_human_review_count": 0,
+  "auto_approved_count": 1,
+  "auto_approved_slugs": [
+    "curious-universe"
+  ],
+  "historical_auto_candidate_count": 31,
+  "awaiting_human_review_count": 1,
   "published_count": 0,
   "approval_criterion": "current-version Publication Gate APPROVE including Human Review and verified sources",
   "deployment_means_publication_approval": false,
-  "last_rejected": [],
+  "last_rejected": [
+    {
+      "slug": "bark-jr",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: limit, pricing",
+        "Required section lacks current supported coverage: limit",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
+      "slug": "brainpop-jr",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
+    },
+    {
+      "slug": "panda-tree",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
+    },
+    {
+      "slug": "sago-mini-world",
+      "stage": "collect",
+      "error": "'exact_fold'",
+      "reasons": []
+    },
+    {
+      "slug": "splashlearn",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: pricing",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
+    }
+  ],
   "legacy_missing_count": 0,
   "legacy_attempted_count": 0
 }

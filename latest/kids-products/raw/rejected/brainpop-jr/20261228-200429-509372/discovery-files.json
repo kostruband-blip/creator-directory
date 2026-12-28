@@ -1,0 +1,102 @@
+[
+  {
+    "url": "https://jr.brainpop.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "73e9dd52ff57fc9b63540dfdc84710b7c333edc62959da6f89b182617d5dca65",
+    "run_id": "20261228-200429-509372",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://jr.brainpop.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://jr.brainpop.com/robots.txt",
+        "elapsed_ms": 331,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8d4afc2103c10b74e257d9e0c0104177bbce170772714b8a85c0b2ff188d1c55",
+      "body_file": "/var/lib/megacatalog-kids-products/research/brainpop-jr/gemini-runs/20261228-200429-509372/raw-http/73e9dd52ff57fc9b63540dfdc84710b7c333edc62959da6f89b182617d5dca65-b3b538ef9ccaed62-0.body",
+      "bytes": 402,
+      "save_error": null
+    },
+    "status": "robots_parsed"
+  },
+  {
+    "url": "https://jr.brainpop.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "079e5291f4888ebf6d08807a778f309e8e1a8a4f630214e3e021e49df1292c2a",
+    "run_id": "20261228-200429-509372",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://jr.brainpop.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://jr.brainpop.com/sitemap.xml",
+        "elapsed_ms": 498,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "94df858644aefe56798df03a5d515292c4b561a4bf6ce40f97257ff7edb00e28",
+      "body_file": "/var/lib/megacatalog-kids-products/research/brainpop-jr/gemini-runs/20261228-200429-509372/raw-http/079e5291f4888ebf6d08807a778f309e8e1a8a4f630214e3e021e49df1292c2a-56c1983a48605cea-0.body",
+      "bytes": 46439,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://jr.brainpop.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 415
+  },
+  {
+    "url": "https://jr.brainpop.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://jr.brainpop.com"
+  },
+  {
+    "url": "https://jr.brainpop.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://jr.brainpop.com"
+  },
+  {
+    "url": "http://jr.brainpop.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "76d8f7761e1e371882ad6fd4521edba2f3326202af55c33c6a3c11a9db86516d",
+    "run_id": "20261228-200429-509372",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://jr.brainpop.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "http://jr.brainpop.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://jr.brainpop.com/robots.txt",
+        "elapsed_ms": 133,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8d4afc2103c10b74e257d9e0c0104177bbce170772714b8a85c0b2ff188d1c55",
+      "body_file": "/var/lib/megacatalog-kids-products/research/brainpop-jr/gemini-runs/20261228-200429-509372/raw-http/76d8f7761e1e371882ad6fd4521edba2f3326202af55c33c6a3c11a9db86516d-143a5b1368fff9b8-1.body",
+      "bytes": 402,
+      "save_error": null
+    },
+    "status": "robots_parsed"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родитель хочет оградить ребенка от лишних цифровых отвлекающих факторов и нежелательного контента, купив отдельное устройство для связи с базовым набором функций без браузеров и соцсетей.\",\n      \"target_user\": \"Родитель ребенка возраста примерно 5–13 лет\",\n      \"workflow\": [\n        \"Откройте каталог продуктов и выберите умные часы или специализированный телефон для ребенка.\",\n        \"Оформите покупку устройства и выберите подходящий сервисный план для активации.\"\n      ],\n      \"expected_output\": \"Ребенок получает устройство для связи (звонки, текст и GPS) без доступа к браузеру, соцсетям и играм, а у родителя появляется возможность отслеживать локацию.\",\n      \"required_features\": [\n        \"GPS location tracking\",\n        \"Calls and texts\"\n      ],\n      \"limitations\": [\n        \"В предоставленных источниках нет подробного описания шагов первоначальной настройки конкретно для Bark Jr, так как на страницах представлена общая информация по часам и телефонам Bark.\"\n      ],\n      \"missing_evidence\": [\n        \"Страницы с детальной пошаговой инструкцией настройки приложения Bark Jr для младших детей.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.bark.us/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"The Bark Watch A smartwatch for kids with calls, texts, and GPS location tracking. No browser, no social media, no games.\",\n          \"supports\": \"Подтверждает наличие устройства с базовыми функциями связи и отсутствием соцсетей и браузера.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Bark App\",\n      \"note\": \"Если у ребенка уже есть смартфон или планшет (iOS/Android), вместо покупного отдельного гаджета можно установить родительский контроль и мониторинг на имеющееся у вас устройство.\",\n      \"exact_quote\": \"Add Bark’s parental controls to devices you already own. One subscription, unlimited devices.\",\n      \"source_url\": \"https://www.bark.us/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3vmzA7Lnds8GwulSgR7X3Ud5yXsGKnR0GZIVke3ZyjHTgUL+Qc7UhkJj+kJjm6kV22xUdGPuM38QvozqsISU1SWhkg+JM7gfFxhgWB6CSM7FFLP/04AS38WreKR6uSsYymfmo1XHi5pcnFMwYuG2+lerU1BajYxeWez1Cxf6mA5Z1R5pUX/yAet0Ty6TXkIZULw9XTD5hUiATuXQA=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15641,
+    "candidatesTokenCount": 532,
+    "totalTokenCount": 16173,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15641
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "18Iya77JB4faxs0PyJPd-AE"
+}

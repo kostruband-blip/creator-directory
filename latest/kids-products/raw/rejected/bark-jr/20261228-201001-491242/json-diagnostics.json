@@ -1,0 +1,58 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "bark-jr",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/capability.attempt-0.txt",
+      "response_hash": "14013f6ee241b176cb18533b3c39690a5d45fdc3946f647913b3fcfe4c1a1d58",
+      "received_at": "2026-12-28T20:11:06Z",
+      "bytes": 1265,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "bark-jr",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/pricing.attempt-0.txt",
+      "response_hash": "f9515961dcde3667e89736651f7b36c2eb060f2e75c49c156859f1bf84f71d62",
+      "received_at": "2026-12-28T20:11:29Z",
+      "bytes": 5672,
+      "parse_status": "failed",
+      "parse_error": "Expecting ':' delimiter: line 1 column 4484 (char 4483)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "bark-jr",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/pricing.attempt-1.txt",
+      "response_hash": "abc35160234c77503fa73c2ef1b6197d553ff1010296a61300840d98f178193a",
+      "received_at": "2026-12-28T20:12:22Z",
+      "bytes": 1111,
+      "parse_status": "failed",
+      "parse_error": "Expecting value: line 1 column 1112 (char 1111)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": []
+    }
+  ],
+  "sections_failed": {
+    "pricing": "All carousel cells failed",
+    "limit": "All carousel cells failed",
+    "audience": "All carousel cells failed",
+    "caveat": "All carousel cells failed",
+    "alternative": "All carousel cells failed"
+  }
+}

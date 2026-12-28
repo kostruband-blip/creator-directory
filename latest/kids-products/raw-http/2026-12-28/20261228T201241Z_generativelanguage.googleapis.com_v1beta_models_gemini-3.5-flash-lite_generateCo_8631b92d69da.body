@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родителю нужно занять трехлетнего ребенка полезной учебой, но малыш быстро устает и капризничает при попытках позаниматься.\",\n      \"target_user\": \"Родитель дошкольника\",\n      \"workflow\": [\n        \"Перейти на страницу с материалами для дошкольников и выбрать подходящий раздел с рабочими листами.\",\n        \"Скачать красочные и игровые материалы для предварительного просмотра или печати, которые удерживают внимание детей.\",\n        \"Использовать интерактивные игры и задания на платформе, чтобы обучение ощущалось как игра.\"\n      ],\n      \"expected_output\": \"Ребенок увлеченно занимается ранним развитием, а родитель получает готовые развивающие материалы.\",\n      \"required_features\": [\n        \"Worksheets\",\n        \"Games\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.splashlearn.com/worksheets-for-preschoolers\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Can't keep your little one still during practice? No problem! Our colorful Pre-K worksheets will keep them busy with playful learning!\",\n          \"supports\": \"Помогает занять непоседливого ребенка через красочные материалы для обучения в форме игры\"\n        },\n        {\n          \"source_url\": \"https://www.splashlearn.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Learning so good, it feels like play! Explore hundreds of fun games that teach!\",\n          \"supports\": \"Обучение в форме игры помогает удерживать внимание детей\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Учителю начальных классов требуются готовые учебные планы и инструменты для проведения уроков математики и чтения без траты времени на самостоятельную разработку.\",\n      \"target_user\": \"Учитель\",\n      \"workflow\": [\n        \"Зайти на сайт и открыть раздел с готовыми планами уроков для учителей.\",\n        \"Выбрать бесплатные планы уроков с включенными заданиями и оценками для классов с K по 5.\",\n        \"Использовать интерактивные инструменты для преподавания на уроках.\"\n      ],\n      \"expected_output\": \"Учитель получает готовые планы уроков и инструменты, экономящие время на подготовку.\",\n      \"required_features\": [\n        \"Lesson Plans\",\n        \"Classroom Tools\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.splashlearn.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Ready-to-go lessons = More time for teaching! Free K to Grade 5 plans with activities & assessments, all at your fingertips.\",\n          \"supports\": \"Предоставление готовых планов уроков с заданиями и тестами для учителей\"\n        },\n        {\n          \"source_url\": \"https://www.splashlearn.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Interactive PreK to Grade 5 teaching tools to bring lessons to life. Use for free\",\n          \"supports\": \"Интерактивные инструменты для оживления уроков в классе\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Домашнее обучение (Homeschool Program)\",\n      \"note\": \"Программа для организации полноценного домашнего обучения детей с использованием готовых материалов платформы.\",\n      \"exact_quote\": \"Homeschool Program\",\n      \"source_url\": \"https://www.splashlearn.com/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3uTtyMC1DeyTQaUS1pabx2lqR5DPI/SMb6PmSfNuL82JcPs3OHQNqYQCYtTwvNkRbdzGrDLDRbl1r2ZLFIH09x2towYMAPz4QADc6+uz00prXy2b5gad+Jm24MHihe5RW6up9po3ezjcKNoGlU/fYlpbnutr9I6slo2yVpnYENm76trtXCY+o4daFljebPLNF97Opwr4yGDn2FhYn8="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 21740,
+    "candidatesTokenCount": 909,
+    "totalTokenCount": 22649,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 21740
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "ssIya_iTMN29vdIPuPKzkA4"
+}

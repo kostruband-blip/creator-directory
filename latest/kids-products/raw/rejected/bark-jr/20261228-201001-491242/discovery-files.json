@@ -1,0 +1,969 @@
+[
+  {
+    "url": "https://www.bark.us/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "9cd7983cad82161c1405147fdc602f99743d25de9f73c6886400bba9e86fd355",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/robots.txt",
+        "elapsed_ms": 304,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "781e17b8f86f4e276411bf428d519ba8e9cb9bb32e6c35e2d065629b55aeb96b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/9cd7983cad82161c1405147fdc602f99743d25de9f73c6886400bba9e86fd355-40b6cf36890ffef5-0.body",
+      "bytes": 829,
+      "save_error": null
+    },
+    "status": "robots_parsed"
+  },
+  {
+    "url": "https://www.bark.us/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ae7aa6ca9bd610c25a134615b9a209da2077f741b57a6a42958d18e6f742c91a",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/sitemap_index.xml",
+        "elapsed_ms": 954,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "9b2adcf1e25ff734f817c4923795062a2668f5e613f11229f207fa6eff3d3041",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/ae7aa6ca9bd610c25a134615b9a209da2077f741b57a6a42958d18e6f742c91a-ef0534a9ca6bcfa4-0.body",
+      "bytes": 3762,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 28
+  },
+  {
+    "url": "https://www.bark.us/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "78bde2aeeb6a8f356f9b77f83198fbe7a341dfe028f2aa58099cff3da38d432f",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.bark.us/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/sitemap_index.xml",
+        "elapsed_ms": 1565,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "9b2adcf1e25ff734f817c4923795062a2668f5e613f11229f207fa6eff3d3041",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/78bde2aeeb6a8f356f9b77f83198fbe7a341dfe028f2aa58099cff3da38d432f-c6be5f12ecc5fb76-1.body",
+      "bytes": 3762,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 28
+  },
+  {
+    "url": "https://www.bark.us/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6d3b4d5d5d18dcbfe32e70f8a5ca62e7963732d3fef33a3d4cc218fd5c64db80",
+    "run_id": "20261228-201001-491242",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.bark.us/sitemap-index.xml",
+        "received_at": "2026-12-28T20:10:05Z",
+        "elapsed_ms": 1306,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e2c66856bf8a3182d6635001fa1ba09a4eb8540f69574ca3a02e5ba683e763c9",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/6d3b4d5d5d18dcbfe32e70f8a5ca62e7963732d3fef33a3d4cc218fd5c64db80-bd0f0fd8056e7e58-0.body",
+      "bytes": 121711,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.bark.us",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.bark.us/post-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c34a1be03db783fdc3ef84a726e080bf96bb7c809e0c5f4e251068ac381048b9",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/post-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/post-sitemap.xml",
+        "elapsed_ms": 2160,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "99807fc4857b5a2d5832f1849565b67fa0c5101fb731eb1b88fa477b38737592",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/c34a1be03db783fdc3ef84a726e080bf96bb7c809e0c5f4e251068ac381048b9-5ac17b91ef20ff28-0.body",
+      "bytes": 352407,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 828
+  },
+  {
+    "url": "https://www.bark.us/page-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7dfc21d86909fd2f58f76dcfb7431ebfe36a42a70d67be8ff41948902d2cebed",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/page-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/page-sitemap.xml",
+        "elapsed_ms": 3243,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7f7b1a4ce64fef84b4ae2360f085af08277fd5b813f0cf1a2de85c40242032e9",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/7dfc21d86909fd2f58f76dcfb7431ebfe36a42a70d67be8ff41948902d2cebed-946f30e32519aa1f-0.body",
+      "bytes": 267020,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 411
+  },
+  {
+    "url": "https://www.bark.us/page-sitemap2.xml",
+    "resource_kind": "sitemap",
+    "request_id": "b1a3bd68f28267bf2c06bdac4da2587dded039857f5dc9dc49fe7d9bca63658a",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/page-sitemap2.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/page-sitemap2.xml",
+        "elapsed_ms": 1778,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d04436d80dce3e4fcfb3623319926995550b92aae04ead6f20d2ad4a09be02d6",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/b1a3bd68f28267bf2c06bdac4da2587dded039857f5dc9dc49fe7d9bca63658a-b818f5618d926aba-0.body",
+      "bytes": 234541,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 56
+  },
+  {
+    "url": "https://www.bark.us/qa-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0b9c6baeeb40bc7d82986df4a636991f070da1c489a598d002a80ff4916c579e",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/qa-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/qa-sitemap.xml",
+        "elapsed_ms": 735,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "fa78eb874c0fb4b9286a9b92bdd51a5722d3faa4c4e92d4fd72a379fb201f7fa",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/0b9c6baeeb40bc7d82986df4a636991f070da1c489a598d002a80ff4916c579e-4f7a857075e1dcfe-0.body",
+      "bytes": 2415,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 14
+  },
+  {
+    "url": "https://www.bark.us/app-overview-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "de406782413aefea89f8120769c95258da614e6459772bcb0e82de1f963ac17c",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/app-overview-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/app-overview-sitemap.xml",
+        "elapsed_ms": 1033,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ad79353d80e79d2a50a1552d266326f135b7bf49313f8c3a6e95b2821c1c9e94",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/de406782413aefea89f8120769c95258da614e6459772bcb0e82de1f963ac17c-e07775bec06c3b0d-0.body",
+      "bytes": 39076,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 315
+  },
+  {
+    "url": "https://www.bark.us/monitored-devices-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "647e88075469f0322eb692bbb5f69b969456425696779b5908cb5ffa27a866c0",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/monitored-devices-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/monitored-devices-sitemap.xml",
+        "elapsed_ms": 655,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "46e9dd9abf6665c92c6b60555e8e34fba3c771642f57148b8437eee1e0042b50",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/647e88075469f0322eb692bbb5f69b969456425696779b5908cb5ffa27a866c0-90f171bcf19eef0a-0.body",
+      "bytes": 1388,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 7
+  },
+  {
+    "url": "https://www.bark.us/bcp-resources-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "9fa0fdcb62c3d5bbd26f0306ac6475b6ac9710fad6aa1215cdf1363557d06ec4",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/bcp-resources-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/bcp-resources-sitemap.xml",
+        "elapsed_ms": 706,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b5524e9ffbdc84f0081768efc9abd75dea49a910c29c5324ba770fc45f832f6b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/9fa0fdcb62c3d5bbd26f0306ac6475b6ac9710fad6aa1215cdf1363557d06ec4-b5eaf07caef58588-0.body",
+      "bytes": 15819,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 90
+  },
+  {
+    "url": "https://www.bark.us/tech-guide-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0413f98a3509758cfe6ee5ca75295e5efb4562ed328c71b825f0656813dad458",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/tech-guide-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/tech-guide-sitemap.xml",
+        "elapsed_ms": 801,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0e2255c03d9d2e84635b0e178b6fd5bc1d75e2621c3b4f390053cb27269e2c90",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/0413f98a3509758cfe6ee5ca75295e5efb4562ed328c71b825f0656813dad458-085d51d9f2841085-0.body",
+      "bytes": 37091,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 134
+  },
+  {
+    "url": "https://www.bark.us/slang-word-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "673b6f23e92a895d73d6ab9d98895ca2ae834ed74403d022bd2618799429ba0a",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/slang-word-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/slang-word-sitemap.xml",
+        "elapsed_ms": 866,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e414a78df88bff325b593f0f130d982783d5a4eb97027f87238010a227674914",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/673b6f23e92a895d73d6ab9d98895ca2ae834ed74403d022bd2618799429ba0a-ccc61d385f4a99d9-0.body",
+      "bytes": 34854,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 145
+  },
+  {
+    "url": "https://www.bark.us/app-review-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0d8bacf1c267eda59dcb09fbf3af819a35fc9d78150164fe9c5a089a59b0cf7a",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/app-review-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/app-review-sitemap.xml",
+        "elapsed_ms": 909,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "10be0538b8629a894dcce87415808fb61b272e9f1e0865a21dadd54e437d7ab1",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/0d8bacf1c267eda59dcb09fbf3af819a35fc9d78150164fe9c5a089a59b0cf7a-98ea88ee55e6a11e-0.body",
+      "bytes": 30534,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 115
+  },
+  {
+    "url": "https://www.bark.us/content-review-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6f0fed3fb25dbbec4eb7490d2a9e34d4c7e6a47cefaffb000a81c81592390c6e",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/content-review-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/content-review-sitemap.xml",
+        "elapsed_ms": 1048,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "36a5190240a8b8a87b867b6236366cbd93a60c4cda9c926055ff5072fd2c0bcb",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/6f0fed3fb25dbbec4eb7490d2a9e34d4c7e6a47cefaffb000a81c81592390c6e-e3854e52719760a8-0.body",
+      "bytes": 58765,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 203
+  },
+  {
+    "url": "https://www.bark.us/quiz-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "584a7417bdb969234965c95c41b5e43c97172ebb276b2f3b3aedd0c808cff5e4",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/quiz-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/quiz-sitemap.xml",
+        "elapsed_ms": 646,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "db8e1e60312a9c27b942ecc30f9706a57166ab88b9fa73ae98b1b2e866a7ddad",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/584a7417bdb969234965c95c41b5e43c97172ebb276b2f3b3aedd0c808cff5e4-6f9d88e83a62425a-0.body",
+      "bytes": 726,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 2
+  },
+  {
+    "url": "https://www.bark.us/product-update-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "514b4fa30992fd31e0fb5551005e824037803325f1fa123dc30b4c2623d47131",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/product-update-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/product-update-sitemap.xml",
+        "elapsed_ms": 770,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "18d6b6d9f1c561bad7e665c0e831097d01cec6939ac5f21a7eb6d4e0a5e33d95",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/514b4fa30992fd31e0fb5551005e824037803325f1fa123dc30b4c2623d47131-1b6e329dfa726cbd-0.body",
+      "bytes": 21984,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 77
+  },
+  {
+    "url": "https://www.bark.us/in-the-news-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ebd9c55537a951b827ed9fd76a757d98b51fde031e8c4a6386e22f490fe9575b",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/in-the-news-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/in-the-news-sitemap.xml",
+        "elapsed_ms": 587,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "1896077fe05f92d4486f80835d82e8e61541a6299e189e4ef6ec98e7a4c339ee",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/ebd9c55537a951b827ed9fd76a757d98b51fde031e8c4a6386e22f490fe9575b-55981e5816410f80-0.body",
+      "bytes": 2134,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 6
+  },
+  {
+    "url": "https://www.bark.us/podcast-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "350dabc609c87835a7f951ec61fde11848376622db8f09eb5de619834ec50405",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/podcast-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/podcast-sitemap.xml",
+        "elapsed_ms": 653,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ed77b121ca4cfa29d3b849671ea7e0426fe90ace9968757127b0c248c0cd7ab3",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/350dabc609c87835a7f951ec61fde11848376622db8f09eb5de619834ec50405-fda8aa81e2b9c377-0.body",
+      "bytes": 8780,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 68
+  },
+  {
+    "url": "https://www.bark.us/category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0636603d9953b878ef0faee79a256a6e17f10b64c0caa73abc909c9fd12dcb43",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/category-sitemap.xml",
+        "elapsed_ms": 660,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "6a90e05603614b9df609141a8b5df97a1ed65c4f1130c77d90b9daf92eebbfa4",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/0636603d9953b878ef0faee79a256a6e17f10b64c0caa73abc909c9fd12dcb43-b772e9f216fb77da-0.body",
+      "bytes": 4395,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 31
+  },
+  {
+    "url": "https://www.bark.us/qa_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "06a4f4ad0f937ab48eed7d6581da4c9ba022db4517ff63550f135434094594c2",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/qa_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/qa_category-sitemap.xml",
+        "elapsed_ms": 593,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c585d291f1dc800f646719c4510ae56f0a0df1007a8b6ace0b59441a44fc7c20",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/06a4f4ad0f937ab48eed7d6581da4c9ba022db4517ff63550f135434094594c2-91c46a5f81d12f81-0.body",
+      "bytes": 874,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 3
+  },
+  {
+    "url": "https://www.bark.us/bark_review_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f533b13cec67e3ea19eed879781bd11b1a005fcdaa5dbacacd8d8b41d5043f58",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/bark_review_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/bark_review_category-sitemap.xml",
+        "elapsed_ms": 1076,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "33630260b13b900e534656b82e128c3b656bee63b3cf3bd002b62e2f52dd7196",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/f533b13cec67e3ea19eed879781bd11b1a005fcdaa5dbacacd8d8b41d5043f58-ff34a7a5f01523cf-0.body",
+      "bytes": 1143,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 5
+  },
+  {
+    "url": "https://www.bark.us/app_overview_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1c8c9c9d09e687e37c44da67b561c8b910dc25558209567d23f287a8f4e82390",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/app_overview_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/app_overview_category-sitemap.xml",
+        "elapsed_ms": 618,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b3386db0ccc1df172aeb76b5302c4e0b29c36392e3b99059d78b558029327e65",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/1c8c9c9d09e687e37c44da67b561c8b910dc25558209567d23f287a8f4e82390-1ba7a2ff77ac9421-0.body",
+      "bytes": 5790,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 41
+  },
+  {
+    "url": "https://www.bark.us/bcpr_content_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "27d8663763b3d7e0db618950fafc0dd6f4036dfc27368fc08629a68681755f5d",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/bcpr_content_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/bcpr_content_category-sitemap.xml",
+        "elapsed_ms": 522,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "fb4ceec84f00564419cc921c12fd996e52fe8716ca707e97f829280b6c270db2",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/27d8663763b3d7e0db618950fafc0dd6f4036dfc27368fc08629a68681755f5d-cc277084b2d1b18d-0.body",
+      "bytes": 1417,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 7
+  },
+  {
+    "url": "https://www.bark.us/bcpr_topic_tag-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e33877cd0727f69e90dcdf78fb28e0956c926a0fbe88ad8398c3e437159a4f55",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/bcpr_topic_tag-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/bcpr_topic_tag-sitemap.xml",
+        "elapsed_ms": 569,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c1dcabc8f163779200580fb12cc5595a8dd57c38525e84f436ee4c0137d26404",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/e33877cd0727f69e90dcdf78fb28e0956c926a0fbe88ad8398c3e437159a4f55-149da988887e1d92-0.body",
+      "bytes": 886,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 3
+  },
+  {
+    "url": "https://www.bark.us/tech_guide_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "4d7494b36dabe7dd579f19f784b4dd2757d236bea8e8bd72c7fca178fddb4541",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/tech_guide_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/tech_guide_category-sitemap.xml",
+        "elapsed_ms": 602,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "2d9ecbf2210d2308d16099e27569b21e3b3d54e94ed3746751945666b7c5b281",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/4d7494b36dabe7dd579f19f784b4dd2757d236bea8e8bd72c7fca178fddb4541-7835c2e201e1ccdd-0.body",
+      "bytes": 1141,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 5
+  },
+  {
+    "url": "https://www.bark.us/tech_guide_tag-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "422e87424df8972d254ed7e538eff90e653e005cb68aa5119766884e24374458",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/tech_guide_tag-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/tech_guide_tag-sitemap.xml",
+        "elapsed_ms": 581,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8cdf6c955f6187e46c111289f0c4ac139ff1a453196938e7d042f7b97d55161f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/422e87424df8972d254ed7e538eff90e653e005cb68aa5119766884e24374458-6b0ef7feec9499b0-0.body",
+      "bytes": 3242,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 23
+  },
+  {
+    "url": "https://www.bark.us/app_review_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "afc768ca1b862aa4111c3cb4d49006cff6b83f86766e503fb1d04c8c155aa736",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/app_review_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/app_review_category-sitemap.xml",
+        "elapsed_ms": 575,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0038838ae26ca966521bee915f3d4881c466dab1cf2b7d6b0a61bd7821875a2d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/afc768ca1b862aa4111c3cb4d49006cff6b83f86766e503fb1d04c8c155aa736-3b4a93eafbc5e231-0.body",
+      "bytes": 1496,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 8
+  },
+  {
+    "url": "https://www.bark.us/app_review_tag-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "41f5f1511af530eab7017d355656aee9dc27f8f7e0db176e27059ee92058f183",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/app_review_tag-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/app_review_tag-sitemap.xml",
+        "elapsed_ms": 563,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5bc0973655844298f8885a7a99c056e348b35ead7c7ce07be5cf473f5259988d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/41f5f1511af530eab7017d355656aee9dc27f8f7e0db176e27059ee92058f183-278702b3a87f6873-0.body",
+      "bytes": 2953,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 20
+  },
+  {
+    "url": "https://www.bark.us/content_review_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a00f33d178aa6417ab929e81d70284afff3f48c06b5e3ebcd64647de3c9e7e5d",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/content_review_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/content_review_category-sitemap.xml",
+        "elapsed_ms": 571,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "06b19d4b327a13b6c72e36e2b22ccf29682b629adbce56e09cb2a8370d95b5f7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/a00f33d178aa6417ab929e81d70284afff3f48c06b5e3ebcd64647de3c9e7e5d-3b5598763a89a374-0.body",
+      "bytes": 1784,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 10
+  },
+  {
+    "url": "https://www.bark.us/product_update_category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "efed39870132c241bc6630685484bf90d78ab21f720ea541bff92c5ad6c62d2e",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/product_update_category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/product_update_category-sitemap.xml",
+        "elapsed_ms": 564,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4e66ab2a2300b09499fe0322ec50aaf659d553945ee12d1f06a7a849b3e70394",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/efed39870132c241bc6630685484bf90d78ab21f720ea541bff92c5ad6c62d2e-173a6d3f9ffe2900-0.body",
+      "bytes": 894,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 3
+  },
+  {
+    "url": "https://www.bark.us/author-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "08504ef3e85cab167137bb1019af1c70a688366a6b3577172aabec6eacece0cd",
+    "run_id": "20261228-201001-491242",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.bark.us/author-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.bark.us/author-sitemap.xml",
+        "elapsed_ms": 559,
+        "outcome": "received"
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7938dea1ca7f11d7071d9914c6919ddfb5a93a9f1ca8a7b226a1e17b4c392657",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bark-jr/gemini-runs/20261228-201001-491242/raw-http/08504ef3e85cab167137bb1019af1c70a688366a6b3577172aabec6eacece0cd-3ebd5790031c6816-0.body",
+      "bytes": 739,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.bark.us/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 2
+  }
+]
