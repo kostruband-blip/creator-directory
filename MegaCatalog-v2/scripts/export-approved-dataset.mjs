@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { computeExportedContentHash } from "./verify-publication-chain.mjs";
 import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
 
@@ -70,17 +71,29 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
           materialFragments: evMap.get(id)?.material_fragments ?? [] })) };
     });
 
-  items.push({
+  const itemPayload = {
     slug: rep.slug,
     name: rep.itemName,
     runId: rep.runId,
     cardVersionId: versionId,
+    category: rawCategory ?? null,
+    kind: rep.cardVersion?.kind ?? null,
+    summary: rep.cardVersion?.summary ?? null,
     evaluatedAt: rep.evaluatedAt,
     editorial: rep.editorial,
-    publicationStatus: publication,
+    publicationStatus: {
+      ...publication,
+      cardVersion: rep.cardVersion ? { ...rep.cardVersion } : null,
+    },
     facts,
     sources: bundle.sources.map((s) => ({ type: s.type, publisher: s.publisher, url: s.url })),
-  });
+  };
+  const contentHash = computeExportedContentHash(itemPayload);
+  itemPayload.contentHash = contentHash;
+  if (itemPayload.publicationStatus.cardVersion) {
+    itemPayload.publicationStatus.cardVersion.contentHash = contentHash;
+  }
+  items.push(itemPayload);
 }
 
 const _cacheFile = path.join(outDir, ".export-cache.json");

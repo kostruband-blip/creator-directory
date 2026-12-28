@@ -227,7 +227,9 @@ class RequestIdTests(unittest.TestCase):
                 "URL Source: https://example.com\nFinal URL: https://example.com/x\nMarkdown Content:\n"
                 + "x" * 2000)
             res = fetch_page("https://example.com", request_id="req-42")
-            self.assertEqual(res["request_id"], "req-42")
+            self.assertNotEqual(res["request_id"], "req-42")
+            self.assertEqual(res["parent_request_id"], "req-42")
+            self.assertEqual(res["root_request_id"], "req-42")
             self.assertEqual(res["requested_url"], "https://example.com")
             self.assertEqual(res["final_url"], "https://example.com/x")
             self.assertEqual(res["via"], "fallback")

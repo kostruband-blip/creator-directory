@@ -727,6 +727,8 @@ PROVENANCE_FIELDS = (
     "source_sitemap_url",
     "source_origin",
     "request_id",
+    "parent_request_id",
+    "root_request_id",
     "run_id",
     "final_url",
     "target_http_status",
@@ -758,6 +760,8 @@ def _build_provenance(page: dict, source_type: str | None) -> dict:
         "source_sitemap_url": page.get("source_sitemap_url"),
         "source_origin": page.get("source_origin"),
         "request_id": page.get("request_id"),
+        "parent_request_id": page.get("parent_request_id"),
+        "root_request_id": page.get("root_request_id") or page.get("parent_request_id") or page.get("request_id"),
         "run_id": page.get("run_id"),
         "final_url": page.get("final_url"),
         "target_http_status": page.get("target_http_status"),
@@ -1385,7 +1389,7 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         page["body_sha256"] = archive.get("sha256")
         page["material_id"] = hashlib.sha256((run_id+":"+rid+":"+str(archive.get("sha256"))).encode()).hexdigest()
         report = {**base, **{k:page.get(k) for k in (
-            "request_id","final_url","target_http_status","proxy_http_status","content_status",
+            "request_id","parent_request_id","root_request_id","final_url","target_http_status","proxy_http_status","content_status",
             "usable","reason","attempts","fallback_reason","content_type","text_length","raw_http","material_id")}}
         report["url"] = page.get("url") or url
         report["status"] = "fetched" if page["usable"] else page["content_status"]
@@ -1442,7 +1446,7 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         else:
             seen.add(digest);kept.append(page)
     def material(page):
-        fields=("request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
+        fields=("request_id","parent_request_id","root_request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
                 "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
                 "url_id","discovery_method","discovery_sources","source_sitemap_url","source_origin")
         src_type = _classify_source_type(page.get("url") or page["requested_url"], item.get("url"))

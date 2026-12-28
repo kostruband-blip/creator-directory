@@ -1,10 +1,61 @@
 // End-to-end verifier for the publication chain on an actually written exported JSON.
 // Verifies: source-materials -> claims -> fact-check -> card composition ->
-// SEO Review -> Quality Gate -> Human Review -> Publication Gate -> export.
+// SEO Review -> Quality Gate -> Human Review -> Publication Gate -> export,
+// including canonical SHA-256 content hash & field-by-field comparison against
+// the approved version (editorial, facts, summary, claimIds, category, kind).
 // Does NOT modify src/lib/ or weaken any gate.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+
+function canonicalize(value) {
+  if (Array.isArray(value)) return value.map(canonicalize);
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const key of Object.keys(value).sort()) {
+      if (value[key] !== undefined) out[key] = canonicalize(value[key]);
+    }
+    return out;
+  }
+  return value;
+}
+
+export function normalizeExportedContent(item) {
+  const facts = Array.isArray(item?.facts)
+    ? item.facts
+        .map((f) => ({
+          id: f?.id ?? null,
+          category: f?.category ?? null,
+          statement: f?.statement ?? null,
+          quote: f?.quote ?? f?.excerpt ?? null,
+          sourceUrl: f?.sourceUrl ?? f?.url ?? null,
+        }))
+        .sort((a, b) => String(a.id ?? "").localeCompare(String(b.id ?? "")))
+    : [];
+  const cardVersion = item?.publicationStatus?.cardVersion || null;
+  const claimIds = Array.isArray(cardVersion?.claimIds)
+    ? [...cardVersion.claimIds].sort()
+    : facts.map((f) => f.id).filter(Boolean).sort();
+  return {
+    cardVersionId: item?.cardVersionId ?? item?.publicationStatus?.cardVersionId ?? null,
+    summary: item?.summary ?? cardVersion?.summary ?? null,
+    claimIds,
+    editorial: item?.editorial ?? null,
+    facts,
+    category: item?.category ?? cardVersion?.category ?? null,
+    kind: item?.kind ?? cardVersion?.kind ?? null,
+  };
+}
+
+export function computeExportedContentHash(item) {
+  const payload = canonicalize(normalizeExportedContent(item));
+  return crypto.createHash("sha256").update(JSON.stringify(payload), "utf8").digest("hex");
+}
+
+function sameJson(a, b) {
+  return JSON.stringify(canonicalize(a)) === JSON.stringify(canonicalize(b));
+}
 
 export function verifyExportedPublicationChain(exportJsonPath, { profileTabs = null } = {}) {
   const absPath = path.resolve(exportJsonPath);
@@ -66,14 +117,68 @@ export function verifyExportedPublicationChain(exportJsonPath, { profileTabs = n
       expectedApproved += 1;
     }
 
-    // 4. REVISE / REJECT must preserve previousPublishedVersionId.
+    // 4. Content integrity: compare exported fields & SHA-256 hash against approved version.
+    const cv = ps.cardVersion || null;
+    const expectedHash =
+      item.approvedContentHash ??
+      ps.approvedContentHash ??
+      gate.approvedContentHash ??
+      cv?.contentHash ??
+      item.contentHash ??
+      null;
+    const actualHash = computeExportedContentHash(item);
+    if (expectedHash && expectedHash !== actualHash) {
+      errors.push(`${slug}: content_hash_mismatch (expected=${expectedHash}, actual=${actualHash})`);
+    }
+    if (cv) {
+      // Compare editorial when stored on approved version.
+      if (cv.editorial !== undefined && !sameJson(item.editorial ?? null, cv.editorial ?? null)) {
+        errors.push(`${slug}: content_mismatch:editorial differs from approved version`);
+      }
+      // Compare summary when exported explicitly.
+      if (item.summary !== undefined && cv.summary !== undefined && item.summary !== cv.summary) {
+        errors.push(`${slug}: content_mismatch:summary differs from approved version`);
+      }
+      // Compare category & kind when present on approved version.
+      if (cv.category !== undefined && item.category !== undefined && item.category !== cv.category) {
+        errors.push(`${slug}: content_mismatch:category (${item.category}) != approved (${cv.category})`);
+      }
+      if (cv.kind !== undefined && item.kind !== undefined && item.kind !== cv.kind) {
+        errors.push(`${slug}: content_mismatch:kind (${item.kind}) != approved (${cv.kind})`);
+      }
+      // Compare facts against approved claimIds and approved facts snapshot.
+      if (Array.isArray(cv.claimIds) && Array.isArray(item.facts)) {
+        const approvedIds = [...cv.claimIds].sort();
+        const exportedIds = item.facts.map((f) => f?.id).filter(Boolean).sort();
+        if (!sameJson(exportedIds, approvedIds)) {
+          errors.push(`${slug}: content_mismatch:facts claimIds (${exportedIds.join(",")}) != approved (${approvedIds.join(",")})`);
+        }
+      }
+      if (Array.isArray(cv.facts) && Array.isArray(item.facts)) {
+        const normApprovedFacts = cv.facts
+          .map((f) => ({
+            id: f?.id ?? null,
+            category: f?.category ?? null,
+            statement: f?.statement ?? null,
+            quote: f?.quote ?? f?.excerpt ?? null,
+            sourceUrl: f?.sourceUrl ?? f?.url ?? null,
+          }))
+          .sort((a, b) => String(a.id ?? "").localeCompare(String(b.id ?? "")));
+        const normExportedFacts = normalizeExportedContent(item).facts;
+        if (!sameJson(normExportedFacts, normApprovedFacts)) {
+          errors.push(`${slug}: content_mismatch:facts content differs from approved version`);
+        }
+      }
+    }
+
+    // 5. REVISE / REJECT must preserve previousPublishedVersionId.
     if (latestHuman && (latestHuman.decision === "REVISE" || latestHuman.decision === "REJECT")) {
       if (ps.nextPublishedVersionId !== ps.previousPublishedVersionId) {
         errors.push(`${slug}: ${latestHuman.decision} did not preserve previousPublishedVersionId (${ps.previousPublishedVersionId} -> ${ps.nextPublishedVersionId})`);
       }
     }
 
-    // 5. Track published items strictly by previousPublishedVersionId == cardVersionId.
+    // 6. Track published items strictly by previousPublishedVersionId == cardVersionId.
     if (ps.published === true) {
       if (ps.previousPublishedVersionId !== cardVersionId) {
         errors.push(`${slug}: published=true but previousPublishedVersionId (${ps.previousPublishedVersionId}) != cardVersionId (${cardVersionId})`);
@@ -82,7 +187,7 @@ export function verifyExportedPublicationChain(exportJsonPath, { profileTabs = n
       }
     }
 
-    // 6. Active profile category check when supplied.
+    // 7. Active profile category check when supplied.
     if (allowedTabs && item.category !== undefined && item.category !== null) {
       if (!allowedTabs.has(String(item.category).toLowerCase())) {
         errors.push(`${slug}: category '${item.category}' not allowed by active profile`);
@@ -90,7 +195,7 @@ export function verifyExportedPublicationChain(exportJsonPath, { profileTabs = n
     }
   }
 
-  // 7. approvedCount MUST NOT count auto-approved cards as approved/published.
+  // 8. approvedCount MUST NOT count auto-approved cards as approved/published.
   if (typeof dataset.approvedCount === "number" && dataset.approvedCount !== expectedApproved) {
     errors.push(`dataset.approvedCount (${dataset.approvedCount}) != verified approved count (${expectedApproved})`);
   }

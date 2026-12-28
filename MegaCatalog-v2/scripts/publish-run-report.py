@@ -274,7 +274,7 @@ if _http_src and _http_src.exists():
     # Non-destructive audit of daily index.jsonl (historical lines never rewritten).
     _idx_path = _http_src / "index.jsonl"
     if _idx_path.is_file():
-        _total = _full_sha = _has_rid = _has_run = _has_hdr = 0
+        _total = _full_sha = _has_rid = _has_run = _has_hdr = _has_lineage = 0
         for _ln in _idx_path.read_text(encoding="utf-8", errors="replace").splitlines():
             if not _ln.strip():
                 continue
@@ -291,6 +291,8 @@ if _http_src and _http_src.exists():
                 _has_run += 1
             if isinstance(_row.get("headers"), dict):
                 _has_hdr += 1
+            if "parent_request_id" in _row and _row.get("root_request_id"):
+                _has_lineage = _has_lineage + 1
         _raw_manifest["daily_http_index_audit"] = {
             "file": str(_http_dst.relative_to(run_dir) / "index.jsonl").replace("\\", "/"),
             "total_lines": _total,
@@ -298,7 +300,8 @@ if _http_src and _http_src.exists():
             "has_request_id": _has_rid,
             "has_run_id": _has_run,
             "has_filtered_headers": _has_hdr,
-            "compliant": _total > 0 and _full_sha == _total and _has_rid == _total and _has_run == _total and _has_hdr == _total,
+            "has_request_lineage": _has_lineage,
+            "compliant": _total > 0 and _full_sha == _total and _has_rid == _total and _has_run == _total and _has_hdr == _total and _has_lineage == _total,
         }
 
 (run_dir / "raw-manifest.json").write_text(

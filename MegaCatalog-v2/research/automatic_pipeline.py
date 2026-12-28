@@ -89,12 +89,29 @@ def filtered_headers(headers) -> dict:
             and not forbidden_val.search(str(v))}
 
 
+def _default_daily_http_dir(ts: str | None = None) -> Path:
+    """Resolve daily raw-http archive directory without relying on optional env.
+
+    Uses MC_RAW_HTTP_DAILY_DIR when explicitly configured; otherwise writes to
+    the standard production layout: <mc_data()>/raw-http/<YYYY-MM-DD>.
+    """
+    env_dir = (os.environ.get("MC_RAW_HTTP_DAILY_DIR") or "").strip()
+    if env_dir:
+        return Path(env_dir)
+    date_str = str(ts or utc_now())[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_str):
+        date_str = utc_now()[:10]
+    from scripts.paths_cfg import mc_data
+    return mc_data() / "raw-http" / date_str
+
+
 def append_daily_http_index(daily_dir: Path, record: dict) -> dict:
     """Append a single full-audit record to raw-http/<YYYY-MM-DD>/index.jsonl.
 
     Never rewrites historical lines. Guarantees full 64-char sha256, request_id,
-    run_id, target_http_status, proxy_http_status, content_status, and filtered
-    headers (without Set-Cookie, Cookie, Authorization, or tokens).
+    parent_request_id, root_request_id, run_id, target_http_status,
+    proxy_http_status, content_status, and filtered headers (without
+    Set-Cookie, Cookie, Authorization, or tokens).
     """
     from scripts.atomic_io import append_jsonl_line
     daily_path = Path(daily_dir)
@@ -106,6 +123,7 @@ def append_daily_http_index(daily_dir: Path, record: dict) -> dict:
         "ts": record.get("received_at") or record.get("ts") or utc_now(),
         "request_id": record.get("request_id"),
         "parent_request_id": record.get("parent_request_id"),
+        "root_request_id": record.get("root_request_id") or record.get("parent_request_id") or record.get("request_id"),
         "attempt_request_id": record.get("attempt_request_id") or record.get("request_id"),
         "run_id": record.get("run_id"),
         "requested_url": record.get("requested_url") or record.get("url"),
@@ -168,10 +186,14 @@ def _write_raw_http(root: Path, request_id: str, page: dict,
         if not atomic_create(path, body):
             raise DurabilityError("raw-http body directory fsync failed")
         headers = filtered_headers(attempt.get("response_headers") or attempt.get("headers"))
-        record = make_diagnostic("raw-http", request_id=request_id, run_id=run_id,
-            attempt_id=f"{request_id}:{index}", attempt_index=index,
-            attempt_request_id=attempt.get("attempt_request_id") or f"{request_id}:attempt:{index}",
-            parent_request_id=attempt.get("parent_request_id"),
+        attempt_rid = attempt.get("request_id") or attempt.get("attempt_request_id") or request_id
+        parent_rid = attempt.get("parent_request_id")
+        root_rid = attempt.get("root_request_id") or parent_rid or request_id
+        record = make_diagnostic("raw-http", request_id=attempt_rid, run_id=run_id,
+            attempt_id=f"{root_rid}:{index}", attempt_index=index,
+            attempt_request_id=attempt_rid,
+            parent_request_id=parent_rid,
+            root_request_id=root_rid,
             url=page.get("requested_url") or page.get("url", ""),
             requested_url=page.get("requested_url") or page.get("url", ""),
             final_url=attempt.get("final_url"), via=attempt.get("via", page.get("via")),
@@ -194,10 +216,13 @@ def _write_raw_http(root: Path, request_id: str, page: dict,
             reason=page.get("reason"))
         for filename in ("index.jsonl", "raw-http-manifest.jsonl"):
             append_jsonl_line(http_dir / filename, record, strict=True)
-        # Optional full-schema daily index (never rewrites historical lines).
-        daily_dir = os.environ.get("MC_RAW_HTTP_DAILY_DIR")
-        if daily_dir:
-            append_daily_http_index(Path(daily_dir), record)
+        # Mandatory full-schema daily index in standard production path
+        # (<MC_RAW_HTTP_DAILY_DIR> or <mc_data()>/raw-http/<YYYY-MM-DD>/index.jsonl).
+        # Errors MUST propagate as archive save failures (never silently skipped).
+        daily_dir = _default_daily_http_dir(record.get("received_at"))
+        append_daily_http_index(daily_dir, record)
+        record["daily_index_path"] = str((daily_dir / "index.jsonl").resolve())
+        record["daily_index_saved"] = True
         records.append(record)
     return {**records[-1], "attempt_records": records}
 
@@ -206,13 +231,16 @@ def write_raw_http(root: Path, request_id: str, page: dict,
                    outcome: str, run_id: str = "") -> dict:
     try:
         return _write_raw_http(root, request_id, page, outcome, run_id)
-    except OSError:
+    except (OSError, ValueError) as exc:
         return make_diagnostic("raw-http", request_id=request_id,
+            root_request_id=request_id,
+            parent_request_id=page.get("parent_request_id"),
             run_id=run_id or os.environ.get("MC_RUN_ID") or None,
             url=page.get("requested_url") or page.get("url", ""),
             requested_url=page.get("requested_url") or page.get("url", ""),
             final_url=page.get("final_url"), outcome=outcome,
-            save_error="filesystem_error")
+            daily_index_saved=False,
+            save_error="filesystem_error" if isinstance(exc, OSError) else f"archive_write_error:{type(exc).__name__}")
 
 
 class TextExtractor(HTMLParser):
@@ -371,16 +399,16 @@ def fetch_page(url: str, *args, **kwargs):
             result = {"text": str(result), "http_status": 200}
         target_status = result.get("target_http_status", result.get("http_status"))
         result.update(via="direct", requested_url=url, request_id=request_id,
+                      root_request_id=request_id, parent_request_id=None,
                       target_http_status=target_status, proxy_http_status=None)
         result["elapsed_ms"] = round((time.monotonic() - started) * 1000)
         result["outcome"] = "received"
-        result["attempt_request_id"] = f"{request_id}:target:0"
-        result["parent_request_id"] = None
+        result["attempt_request_id"] = request_id
         redirects = result.pop("_redirect_pages", [])
         attempt_pages.extend(redirects)
         attempts.extend({k:r.get(k) for k in ("via","http_status","final_url","outcome")} for r in redirects)
         attempt_pages.append(dict(result))
-        attempts.append({k: result.get(k) for k in ("via", "http_status", "final_url", "elapsed_ms", "outcome", "attempt_request_id", "parent_request_id")})
+        attempts.append({k: result.get(k) for k in ("via", "http_status", "final_url", "elapsed_ms", "outcome", "request_id", "root_request_id", "attempt_request_id", "parent_request_id")})
         from research.content_validator import detect_empty_content
         empty_check = detect_empty_content(result)
         if direct_only or (len(result.get("text", "")) >= 1200 and not empty_check["is_empty"]):
@@ -402,7 +430,8 @@ def fetch_page(url: str, *args, **kwargs):
         attempts.extend({k:r.get(k) for k in ("via","http_status","final_url","outcome")} for r in redirects)
         error_headers = filtered_headers(getattr(error,"headers",None))
         attempt_pages.append({**response_page,"via": "direct", "http_status": target_status,
-            "attempt_request_id": f"{request_id}:target:0", "parent_request_id": None,
+            "request_id": request_id, "root_request_id": request_id,
+            "attempt_request_id": request_id, "parent_request_id": None,
             "raw_bytes": response_page.get("raw_bytes",body),
             "body_truncated":response_page.get("body_truncated",len(body)>MAX_BYTES),
             "response_headers":response_page.get("response_headers",error_headers),
@@ -435,6 +464,7 @@ def fetch_page(url: str, *args, **kwargs):
                 pass
         response_page = getattr(error,"response_page",{})
         attempt_pages.append({**response_page,"via":"fallback",
+            "request_id": fallback_attempt_rid, "root_request_id": request_id,
             "attempt_request_id": fallback_attempt_rid, "parent_request_id": request_id,
             "raw_bytes":response_page.get("raw_bytes",body), "http_status":proxy_status,
             "body_truncated":response_page.get("body_truncated",len(body)>MAX_BYTES),
@@ -446,15 +476,19 @@ def fetch_page(url: str, *args, **kwargs):
         failed.code = target_status
         failed.target_http_status = target_status
         failed.proxy_http_status = proxy_status
-        failed.request_id = request_id
-        failed.page = {"request_id":request_id,"requested_url":url,"final_url":None,
+        failed.request_id = fallback_attempt_rid
+        failed.parent_request_id = request_id
+        failed.root_request_id = request_id
+        failed.page = {"request_id":fallback_attempt_rid,"parent_request_id":request_id,"root_request_id":request_id,
+            "requested_url":url,"final_url":None,
             "target_http_status":target_status,"proxy_http_status":proxy_status,
             "attempts":attempts,"_attempt_pages":attempt_pages}
         raise failed from error
     # Plain strings remain supported for existing fetch adapters; the real
     # transport returns HTTPText with bytes/status/headers from urllib.
     proxy_status = getattr(raw, "http_status", 200)
-    result = {"url":url, "requested_url":url, "request_id":request_id,
+    result = {"url":url, "requested_url":url, "request_id":fallback_attempt_rid,
+        "root_request_id": request_id,
         "attempt_request_id": fallback_attempt_rid, "parent_request_id": request_id,
         "final_url":_extract_proxy_final_url(raw, None),
         "http_status":proxy_status, "status":proxy_status,
@@ -468,7 +502,7 @@ def fetch_page(url: str, *args, **kwargs):
     if hasattr(raw, "raw_bytes"):
         result["raw_bytes"] = raw.raw_bytes
     attempt_pages.append(dict(result))
-    attempts.append({k:result.get(k) for k in ("via","http_status","final_url","elapsed_ms","outcome","attempt_request_id","parent_request_id")})
+    attempts.append({k:result.get(k) for k in ("via","http_status","final_url","elapsed_ms","outcome","request_id","root_request_id","attempt_request_id","parent_request_id")})
     result.update(attempts=attempts, _attempt_pages=attempt_pages)
     return result
 

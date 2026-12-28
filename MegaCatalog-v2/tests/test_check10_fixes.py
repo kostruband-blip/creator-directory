@@ -255,7 +255,7 @@ class DailyIndexEmptyContentRobotsTests(unittest.TestCase):
         self.assertEqual(cls["content_status"], EMPTY_CONTENT)
         self.assertIn("empty_content_signals", cls)
 
-    def test_fetch_page_fallback_has_distinct_attempt_id_and_parent_request_id(self):
+    def test_fetch_page_fallback_has_distinct_request_id_and_parent_request_id(self):
         def fake_direct(url, request_id="", **kwargs):
             return {
                 "url": url, "requested_url": url, "final_url": url,
@@ -277,12 +277,68 @@ class DailyIndexEmptyContentRobotsTests(unittest.TestCase):
              mock.patch.object(ap, "_jina_fallback_raw", side_effect=fake_fb):
             pg = ap.fetch_page("https://jr.brainpop.com/", request_id="parent-rid-1")
         self.assertEqual(pg["via"], "fallback")
-        self.assertEqual(pg["request_id"], "parent-rid-1")
+        # Each HTTP attempt MUST carry its own unique request_id linked via parent_request_id / root_request_id.
+        self.assertNotEqual(pg["request_id"], "parent-rid-1")
         self.assertEqual(pg["parent_request_id"], "parent-rid-1")
-        self.assertNotEqual(pg["attempt_request_id"], "parent-rid-1")
+        self.assertEqual(pg["root_request_id"], "parent-rid-1")
+        self.assertEqual(pg["attempt_request_id"], pg["request_id"])
         self.assertEqual(len(pg["_attempt_pages"]), 2)
-        self.assertEqual(pg["_attempt_pages"][0]["via"], "direct")
-        self.assertEqual(pg["_attempt_pages"][1]["via"], "fallback")
+        direct_attempt, fb_attempt = pg["_attempt_pages"]
+        self.assertEqual(direct_attempt["via"], "direct")
+        self.assertEqual(direct_attempt["request_id"], "parent-rid-1")
+        self.assertIsNone(direct_attempt["parent_request_id"])
+        self.assertEqual(fb_attempt["via"], "fallback")
+        self.assertNotEqual(fb_attempt["request_id"], direct_attempt["request_id"])
+        self.assertEqual(fb_attempt["parent_request_id"], direct_attempt["request_id"])
+        self.assertEqual(fb_attempt["root_request_id"], "parent-rid-1")
+
+    def test_daily_http_index_written_without_optional_env_and_failure_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old_data = os.environ.get("MC_DATA")
+            old_daily = os.environ.pop("MC_RAW_HTTP_DAILY_DIR", None)
+            os.environ["MC_DATA"] = tmp
+            try:
+                page = {
+                    "requested_url": "https://example.org/",
+                    "final_url": "https://example.org/",
+                    "via": "direct",
+                    "http_status": 200,
+                    "target_http_status": 200,
+                    "proxy_http_status": None,
+                    "content_status": "valid_content",
+                    "raw_bytes": b"<html><body>ok</body></html>",
+                    "response_headers": {"Content-Type": "text/html", "Set-Cookie": "sid=secret"},
+                    "received_at": "2026-12-28T12:00:00Z",
+                }
+                rec = ap._write_raw_http(Path(tmp) / "run", "req-default-1", page, "received", "run-1")
+                self.assertTrue(rec["daily_index_saved"])
+                daily_idx = Path(tmp) / "raw-http" / "2026-12-28" / "index.jsonl"
+                self.assertTrue(daily_idx.is_file())
+                lines = [json.loads(l) for l in daily_idx.read_text(encoding="utf-8").splitlines() if l.strip()]
+                self.assertEqual(len(lines), 1)
+                self.assertEqual(len(lines[0]["sha256"]), 64)
+                self.assertEqual(lines[0]["headers"], {"Content-Type": "text/html"})
+                self.assertEqual(lines[0]["request_id"], "req-default-1")
+                self.assertEqual(lines[0]["root_request_id"], "req-default-1")
+
+                # When daily index directory cannot be created (path is a regular file), error MUST NOT be silently ignored.
+                blocker = Path(tmp) / "blocker-file"
+                blocker.write_text("not a dir", encoding="utf-8")
+                os.environ["MC_RAW_HTTP_DAILY_DIR"] = str(blocker)
+                with self.assertRaises(OSError):
+                    ap._write_raw_http(Path(tmp) / "run2", "req-fail-1", page, "received", "run-2")
+                res_err = ap.write_raw_http(Path(tmp) / "run3", "req-fail-2", page, "received", "run-3")
+                self.assertFalse(res_err["daily_index_saved"])
+                self.assertEqual(res_err.get("save_error"), "filesystem_error")
+            finally:
+                if old_data is not None:
+                    os.environ["MC_DATA"] = old_data
+                else:
+                    os.environ.pop("MC_DATA", None)
+                if old_daily is not None:
+                    os.environ["MC_RAW_HTTP_DAILY_DIR"] = old_daily
+                else:
+                    os.environ.pop("MC_RAW_HTTP_DAILY_DIR", None)
 
     def test_unwrap_proxy_prefix_prevents_double_wrapping(self):
         self.assertEqual(
@@ -359,6 +415,189 @@ class CuriousUniverseClassificationTests(unittest.TestCase):
         )
         self.assertEqual(res["product_type"], "unknown")
         self.assertTrue(res["conflict"])
+
+    def test_curious_universe_end_to_end_real_materials_to_final_card(self):
+        """Full chain on the 20 REAL Curious Universe materials from b51bca7b:
+        source-materials -> claims -> intermediate report/dossier -> export JSON -> build-full-cards.py -> HTML card.
+        """
+        import subprocess
+        import sys
+        cu_dir = REPO / "tests" / "data" / "check10" / "curious-universe"
+        materials = json.loads((cu_dir / "source-materials.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(materials), 20)
+        pages = [{**m, "usable": True, "content_status": "valid_content"} for m in materials]
+        home = materials[0]
+        kit = materials[1]
+        kit_quote = "Zap! Extra Paint Your Own Galaxy Rocks"
+        giveaway_quote = "Get first dibs on exclusive offers, free giveaways and more!"
+        delivery_quote = "Free UK Mainland Delivery On all orders over £20"
+        shipping_quote = "benefit from exclusive special offers, free express shipping and more!"
+        self.assertIn(kit_quote, kit["text"])
+        self.assertIn("free giveaways", home["text"].lower())
+        self.assertIn("Free UK Mainland Delivery On all orders over £20", home["text"])
+        self.assertIn(shipping_quote, home["text"])
+
+        def fake_ask_pass(p_mat, p_cat, p_foc, name, item_id="", raw_dir=None):
+            if p_cat == "capability":
+                return ({
+                    "claims": [{
+                        "category": "capability",
+                        "statement": "Curious Universe sells physical craft kits such as Zap! Extra Paint Your Own Galaxy Rocks.",
+                        "source_url": kit["url"],
+                        "quote": kit_quote,
+                        "volatile": False,
+                    }]
+                }, {"model": "mock"})
+            if p_cat == "pricing":
+                return ({
+                    "claims": [
+                        {
+                            "category": "pricing",
+                            "statement": "Newsletter signup mentions free giveaways.",
+                            "source_url": home["url"],
+                            "quote": giveaway_quote,
+                            "volatile": False,
+                        },
+                        {
+                            "category": "pricing",
+                            "statement": "Free UK Mainland Delivery applies on orders over £20.",
+                            "source_url": home["url"],
+                            "quote": delivery_quote,
+                            "volatile": False,
+                        },
+                        {
+                            "category": "pricing",
+                            "statement": "Curious Club mentions free express shipping.",
+                            "source_url": home["url"],
+                            "quote": shipping_quote,
+                            "volatile": False,
+                        },
+                    ]
+                }, {"model": "mock"})
+            return ({"claims": []}, {"model": "mock"})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            env_patch = {"MC_DATA": tmp, "MC_PROFILE": "kids-products", "MC_EXPORTS_DIR": str(tmp_path / "exports")}
+            with mock.patch.dict(os.environ, env_patch, clear=False):
+                q_path = tmp_path / "discovery" / "queue.json"
+                q = CandidateQueue(q_path)
+                q.enqueue(
+                    url="https://www.curiousuniverse.co.uk/",
+                    name="Curious Universe",
+                    origin="test",
+                    discovered_data={"source_record": {"id": "curious-universe", "name": "Curious Universe"}},
+                )
+                with mock.patch.object(gp, "CandidateQueue", return_value=q), \
+                     mock.patch.object(gp, "_collect_run_pages", return_value=(pages, materials, [], [])), \
+                     mock.patch.object(gp, "_ask_pass", side_effect=fake_ask_pass):
+                    rc = gp.process_one()
+                self.assertEqual(rc, 0)
+
+                run_dir = next((tmp_path / "research" / "curious-universe" / "gemini-runs").iterdir())
+                report_text = (run_dir / "report.json").read_text(encoding="utf-8")
+                dossier_text = (run_dir / "stage4-dossier.json").read_text(encoding="utf-8")
+                dossier = json.loads(dossier_text)
+
+                # Intermediate artifacts: physical goods -> kind="tool" (!= "ai_service"), no "Shorts и нарезка".
+                self.assertEqual(dossier["item"]["kind"], "tool")
+                self.assertNotEqual(dossier["item"]["kind"], "ai_service")
+                self.assertNotIn("Shorts и нарезка", report_text)
+                self.assertNotIn("Shorts и нарезка", dossier_text)
+
+                # Build intermediate export JSON using verified dossier facts.
+                facts = []
+                ev_by_id = {e["id"]: e for e in dossier["evidence"]}
+                src_by_id = {s["id"]: s for s in dossier["sources"]}
+                for clm in dossier["candidateClaims"]:
+                    ev = ev_by_id.get((clm.get("evidenceIds") or [""])[0], {})
+                    src = src_by_id.get(ev.get("sourceId"), {})
+                    facts.append({
+                        "id": clm["id"],
+                        "category": clm["category"],
+                        "statement": clm["statement"],
+                        "quote": ev.get("excerpt", ""),
+                        "excerpt": ev.get("excerpt", ""),
+                        "url": src.get("url", ""),
+                        "sourceUrl": src.get("url", ""),
+                        "evidenceClass": "fact",
+                        "semantic_verdict": "entailed",
+                    })
+                self.assertGreaterEqual(len(facts), 1)
+                pipeline_res = classify_product_pipeline(
+                    {"slug": "curious-universe", "name": "Curious Universe", "kind": dossier["item"]["kind"]},
+                    facts,
+                    profile_tabs=KIDS_PROFILE["storefront"]["tabs"],
+                    category="toys",
+                )
+                self.assertEqual(pipeline_res["product_type"], "physical_product")
+                self.assertEqual(pipeline_res["kind"], "tool")
+                self.assertEqual(pipeline_res["price"], "unknown")
+                self.assertTrue(pipeline_res["category_check"]["valid"])
+
+                exports_dir = tmp_path / "exports"
+                exports_dir.mkdir(parents=True, exist_ok=True)
+                export_item = {
+                    "slug": "curious-universe",
+                    "name": "Curious Universe",
+                    "kind": dossier["item"]["kind"],
+                    "category": "toys",
+                    "runId": run_dir.name,
+                    "evaluatedAt": "2026-12-28T20:07:13Z",
+                    "editorial": {
+                        "lead": "Creative craft kits and activity kits for kids including paint your own galaxy rocks.",
+                    },
+                    "facts": facts,
+                    "sources": [{"type": s["type"], "publisher": s["publisher"], "url": s["url"]} for s in dossier["sources"]],
+                }
+                export_text = json.dumps({"approvedCount": 0, "items": [export_item]}, ensure_ascii=False, indent=2)
+                self.assertNotIn("Shorts и нарезка", export_text)
+                (exports_dir / "auto-approved-dataset.json").write_text(export_text, encoding="utf-8")
+
+                # Execute REAL scripts/build-full-cards.py under MC_PROFILE=kids-products.
+                run_env = {
+                    **os.environ,
+                    "MC_ROOT": str(REPO),
+                    "MC_DATA": tmp,
+                    "MC_PROFILE": "kids-products",
+                    "MC_EXPORTS_DIR": str(exports_dir),
+                    "MC_SITE_ORIGIN": "https://example.org",
+                    "PYTHONPATH": str(REPO),
+                }
+                proc = subprocess.run(
+                    [sys.executable, str(REPO / "scripts" / "build-full-cards.py")],
+                    cwd=str(REPO),
+                    env=run_env,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                self.assertEqual(proc.returncode, 0, f"build-full-cards failed: {proc.stderr}\n{proc.stdout}")
+
+                card_paths = [
+                    exports_dir / "site-live" / "ru" / "items" / "curious-universe" / "index.html",
+                    exports_dir / "site-live" / "uk" / "items" / "curious-universe" / "index.html",
+                    exports_dir / "site-live" / "en" / "items" / "curious-universe" / "index.html",
+                ]
+                index_paths = [
+                    exports_dir / "site-live" / "index.html",
+                    exports_dir / "site-live" / "ru" / "index.html",
+                    exports_dir / "site-live" / "uk" / "index.html",
+                    exports_dir / "site-live" / "en" / "index.html",
+                ]
+                for cp in card_paths:
+                    self.assertTrue(cp.is_file(), f"missing card html: {cp}")
+                    html = cp.read_text(encoding="utf-8")
+                    self.assertNotIn("Shorts и нарезка", html, f"'Shorts и нарезка' leaked into {cp}")
+                    self.assertNotIn('data-cat="shorts"', html, f"shorts category leaked into {cp}")
+                    self.assertIn("Curious Universe", html)
+                    self.assertNotIn("Бесплатно", html)
+                for ip in index_paths:
+                    self.assertTrue(ip.is_file(), f"missing index html: {ip}")
+                    html = ip.read_text(encoding="utf-8")
+                    self.assertNotIn("Shorts и нарезка", html, f"'Shorts и нарезка' leaked into {ip}")
+                    self.assertNotIn('data-cat="shorts"', html, f"shorts category leaked into {ip}")
+                self.assertIn('data-cat="toys"', (exports_dir / "site-live" / "ru" / "index.html").read_text(encoding="utf-8"))
 
 
 class AlternativeEvidenceSchemaTests(unittest.TestCase):
