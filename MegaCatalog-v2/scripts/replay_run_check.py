@@ -91,6 +91,15 @@ def install_network_block(fetcher: NetworkBlocked) -> NetworkBlocked:
         url, request_id)
     ap._jina_fallback_raw = lambda url, request_id="": fetcher.fallback(
         url, request_id)
+    # Process-level: блок socket для любого сетевого вызова в процессе.
+    import socket as _socket
+    _real_socket = _socket.socket
+
+    def _blocked_socket(*args, **kwargs):
+        fetcher.network_calls += 1
+        raise ReplayNetworkError("network call blocked at socket level")
+    _socket.socket = _blocked_socket
+    fetcher._real_socket = _real_socket
     return fetcher
 
 
@@ -200,26 +209,33 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
         inputs={"dossier": dossier_ok, "evidence-store": bundle_ok},
         outputs={}, status=gate_status))
 
-    # --- Stage: claims (структурная валидация production-функцией) ---
+    # --- Stage: claims (структурная валидация evidence-store-контракта) ---
+    # evidence-store использует собственный формат (evidenceIds);
+    # model-response validator — другой контракт. Разделяем: валидируем
+    # evidence-store через validate_artifact (contract), model-claim для
+    # matching重构ируем отдельно ниже.
     claims = (bundle or {}).get("claims") or [] if isinstance(bundle, dict) else []
-    bad_claims = 0
-    struct_errors_count = 0
-    for c in claims:
-        errs = validate_structure_result(
-            {"claims": [c]} if isinstance(c, dict) else {"claims": []}).errors
-        struct_errors_count += len(errs)
-        if errs:
-            bad_claims += 1
-    claims_status = "PASS" if not bad_claims else "ERROR"
+    es_errors = []
+    es_status_str = "MISSING"
+    if isinstance(bundle, dict):
+        try:
+            from scripts.schema_version import validate_artifact, ArtifactSchemaError
+            res = validate_artifact(bundle, "evidence-store")
+            es_status_str = res.status
+            es_errors = res.errors
+        except ArtifactSchemaError as exc:
+            es_errors = exc.errors
+            es_status_str = "ERROR"
+    claims_status = "PASS" if not es_errors else "ERROR"
     stages.append(_stage(
-        "claims", "scripts.pipeline_guards.validate_structure_result",
-        inputs={"claims_count": len(claims)},
-        outputs={"struct_errors": struct_errors_count},
-        accepted=len(claims) - bad_claims, rejected=bad_claims,
-        status=claims_status,
-        notes=["claims evidence-store — денормализованная форма "
-               "(evidenceIds); model-response validator требует "
-               "source_url/quote — реальный finding структуры"]))
+        "claims", "scripts.schema_version.validate_artifact(evidence-store)",
+        inputs={"claims_count": len(claims), "es_status": es_status_str},
+        outputs={"struct_errors": len(es_errors)},
+        accepted=len(claims) - (1 if es_errors else 0),
+        rejected=1 if es_errors else 0, status=claims_status,
+        notes=["evidence-store contract: " + es_status_str,
+               "model-claim reconstruction for matching — separate"]
+        + (["structural errors: " + str(len(es_errors))] if es_errors else [])))
 
     # --- Stage: evidence matching (реальная production-функция) ---
     matched = unmatched = 0
@@ -274,7 +290,14 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
                 "verified": ok, "match_type": mtype,
                 "ambiguous": [s.get("ambiguous_quote") for s in srecs],
             })
-    match_status = "PASS" if pages_by_url else "MISSING"
+    if not pages_by_url:
+        match_status = "MISSING"
+    elif matched > 0 and unmatched == 0:
+        match_status = "PASS"
+    elif matched == 0 and unmatched > 0:
+        match_status = "FAIL"
+    else:
+        match_status = "PARTIAL"
     amb = sum(1 for d in match_detail
               if any(x for x in (d.get("ambiguous") or []) if x))
     match_notes = [f"ambiguous spans: {amb}"] if match_detail else []
@@ -312,7 +335,9 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
         inputs={"assessments": len(as_map)},
         outputs={"consistent": consistent, "mismatched": mismatched},
         accepted=consistent, rejected=mismatched, status=sem_status,
-        notes=["replay использует только сохранённые ответы verifier"]))
+        notes=["deterministic replay: production _assess_one на сохранённых "
+               "входах; это согласованность сохранённого вердикта, не "
+               "независимая проверка правильности вердикта"]))
 
     # --- Stage: use-case research (validate_use_case + saved verifier) ---
     use_cases = _load_json(run_dir / "use-cases.json")
@@ -419,12 +444,14 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
         outputs={}, status="NOT_REPLAYABLE",
         notes=["зависит от отсутствующего approved dataset"]))
 
-    # --- NetworkBlocked self-check ---
+    # --- NetworkBlocked self-check (многоуровневая защита) ---
     stages.append(_stage(
-        "network-isolation", "NetworkBlocked adapter",
+        "network-isolation",
+        "NetworkBlocked (adapter + socket-block + counters)",
         inputs={"fetcher": "NetworkBlocked"},
         outputs={"network_calls": fetcher.network_calls},
-        status="PASS" if fetcher.network_calls == 0 else "ERROR"))
+        status="PASS" if fetcher.network_calls == 0 else "ERROR",
+        notes=["adapter на fetch_page/direct/fallback + socket-level блок"]))
 
 
 def main():
@@ -447,17 +474,27 @@ def main():
     except OSError:
         report["commit_sha"] = None
 
-    # Прогон NetworkBlocked-самопроверки: попытка сетевого вызова.
+    # Прогон NetworkBlocked-самопроверки (многоуровневая защита):
+    # 1) попытка сетевого вызова через production fetch_with_fallback;
+    # 2) отрицательный тест — прямой socket-вызов должен блокироваться.
     before = fetcher.network_calls
     blocked_ok = False
+    socket_blocked = False
     try:
         import research.gemini_pipeline as gp
         gp._fetch_with_fallback("https://blocked.example")
         blocked_ok = False  # не заблокировано — вернулось значение
     except Exception:
-        # Любой сетевой вызов заблокирован (ReplayNetworkError или
-        # обёрнутое RuntimeError с target_http_status).
         blocked_ok = fetcher.network_calls > before
+    # Отрицательный тест: прямой socket.socket(...) должен блокироваться.
+    try:
+        import socket as _sock
+        _sock.socket(_sock.AF_INET, _sock.SOCK_STREAM)
+        socket_blocked = False
+    except ReplayNetworkError:
+        socket_blocked = True
+    except Exception:
+        socket_blocked = False
     # Счётчик сетевых вызовов: isolated в реальных replay-стажах
     # (self-check выше — отдельная самопроверка).
     fetcher.network_calls = 0
@@ -471,6 +508,7 @@ def main():
                                  "duration_s": round(time.monotonic() - t0, 3)})
 
     report["network_isolation_self_check"] = blocked_ok
+    report["network_socket_blocked"] = socket_blocked
     report["network_calls_total"] = fetcher.network_calls
     report["input_sha256_run"] = sha256_obj(report["stages"])
 
@@ -488,6 +526,7 @@ def main():
     print(json.dumps({
         "commit_sha": report["commit_sha"],
         "network_isolation_self_check": blocked_ok,
+        "network_socket_blocked": socket_blocked,
         "network_calls_total": fetcher.network_calls,
         "input_sha256": report["input_sha256_run"][:16],
         "stages": summary,
