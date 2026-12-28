@@ -5,7 +5,8 @@
 - NetworkBlocked-адаптер на уровне фактических сетевых вызовов
   (_fetch_page_direct / _jina_fallback_raw через fetch_page);
 - claims → evidence matching (_match_claim_spans / _match_span);
-- semantic verification (production _assess_one + сохранённые ответы);
+- semantic verification (AUD-08: независимая перепроверка без stored
+  verdict + отдельное сравнение с сохранёнными вердиктами);
 - use-case research (validate_use_case + сохранённые ответы verifier);
 - price classification (detect_price / classify_price);
 - schema gates (validate_artifact_version).
@@ -33,8 +34,11 @@ from research.gemini_pipeline import (
     _match_span,
 )
 from research.research_engine import canonicalize_url
-from research.semantic_verifier import _assess_one
 from research.use_case_agent import validate_use_case
+from scripts.independent_semantic_recheck import (
+    independent_pass,
+    compare_with_stored,
+)
 from scripts.price_classifier import detect_price, classify_price
 
 
@@ -124,11 +128,21 @@ def _fingerprint_stages(stages: list) -> dict:
 
 
 def find_artifacts_root() -> Path:
-    """Локализация артефактов kids-6-check-06."""
+    """Локализация артефактов kids-6-check-06.
+
+    Порядок: 1) MC_REPLAY_ARTIFACTS; 2) Regression Corpus V1
+    (tests/regression_corpus — постоянный датчик реальных данных,
+    верифицируется verify_corpus.py); 3) legacy kids-6-raw.tar.gz в корне
+    репозитория; 4) legacy /tmp/kids6-replay.
+    """
     env = os.environ.get("MC_REPLAY_ARTIFACTS")
     if env and Path(env).exists():
         return Path(env)
     repo_root = Path(__file__).resolve().parents[2]
+    corpus_raw = (repo_root / "tests" / "regression_corpus" / "raw"
+                  / "20261224-155238Z")
+    if corpus_raw.exists():
+        return corpus_raw
     tar = repo_root / "kids-6-raw.tar.gz"
     if tar.exists():
         out = Path("/tmp/kids6-replay")
@@ -394,45 +408,59 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
         accepted=matched, rejected=unmatched, status=match_status,
         notes=match_notes))
 
-    # --- Stage: semantic verification (production _assess_one + saved) ---
+    # --- Stage: semantic verification (AUD-08: независимая перепроверка) ---
+    # Порядок фиксирует независимость: НЕЗАВИСИМЫЙ проход выполняется
+    # первым и НЕ читает semantic-assessments.json (stored verdict не
+    # является основанием). Сравнение с сохранёнными вердиктами —
+    # отдельный шаг после пересчёта.
+    indep = independent_pass(bundle or {}, sm or [])
     assessments = _load_json(run_dir / "semantic-assessments.json") or {}
     as_map = assessments.get("assessments") or {}
-    ev_map = {e["id"]: e.get("excerpt", "")
-              for e in ((bundle or {}).get("evidence") or [])
-              if isinstance(e, dict) and e.get("id")}
-    consistent = mismatched = 0
-    claims_missing_assessment = 0
-    for c in claims:
-        if not isinstance(c, dict):
-            continue
-        cid = c.get("id")
-        rec = as_map.get(cid)
-        if not rec:
-            # ПРОПУСК assessment для claim — не игнорируется, считается
-            # несоглашенностью (не проверен). Не уменьшает mismatched
-            # молча.
-            claims_missing_assessment += 1
-            mismatched += 1
-            continue
-        derived = _assess_one(c, rec, ev_map)  # production-функция
-        if derived.get("verdict") == rec.get("verdict"):
-            consistent += 1
-        else:
-            mismatched += 1
-    total_checked = consistent + mismatched
-    sem_status = "PASS" if (as_map and total_checked > 0 and not mismatched
-                            and claims_missing_assessment == 0) else (
-        "MISSING" if not as_map else "ERROR")
+    cmp_result = compare_with_stored(indep, as_map)
+    indep_summary = indep["summary"]
+    cmp_counts = cmp_result["counts"]
+    # Claim без сохранённого вердикта — не проверен при сравнении
+    # (не уменьшает contradictions молча).
+    claims_missing_assessment = cmp_counts.get("no_stored_verdict", 0)
+    contradicted = (indep_summary["structural_defects"]
+                    + cmp_counts.get("contradicted_by_structure", 0)
+                    + cmp_counts.get("invalid_stored_verdict", 0))
+    downgrade_required = cmp_counts.get(
+        "downgrade_required_missing_numbers", 0)
+    if not as_map:
+        sem_status = "MISSING"
+    elif contradicted:
+        sem_status = "ERROR"
+    elif claims_missing_assessment:
+        sem_status = "PARTIAL"
+    else:
+        sem_status = "PASS"
     stages.append(_stage(
         "semantic-verification",
-        "research.semantic_verifier._assess_one (saved responses)",
-        inputs={"assessments": len(as_map)},
-        outputs={"consistent": consistent, "mismatched": mismatched,
+        "scripts.independent_semantic_recheck.independent_pass "
+        "+ compare_with_stored",
+        inputs={"claims": indep_summary["claims_total"],
+                "pages": len(sm or []),
+                "assessments_saved": len(as_map)},
+        outputs={"independent_ok": indep_summary["ok"],
+                 "numbers_missing": indep_summary[
+                     "numbers_missing_from_excerpt"],
+                 "structural_defects": indep_summary["structural_defects"],
+                 "consistent_deterministic": cmp_counts.get(
+                     "consistent_deterministic", 0),
+                 "downgrade_required": downgrade_required,
+                 "not_recomputable_free": cmp_counts.get(
+                     "not_recomputable_free", 0),
                  "claims_missing_assessment": claims_missing_assessment},
-        accepted=consistent, rejected=mismatched, status=sem_status,
-        notes=["deterministic replay: production _assess_one на сохранённых "
-               "входах; это согласованность сохранённого вердикта, не "
-               "независимая проверка правильности вердикта"]))
+        accepted=indep_summary["ok"], rejected=contradicted,
+        status=sem_status,
+        notes=["AUD-08: независимый проход (присутствие цитаты в странице, "
+               "числовая согласованность, целостность связей "
+               "evidence→source→page) выполняется БЕЗ сохранённого verdict; "
+               "сравнение с stored — отдельный шаг",
+               "граница честности: model-semantic суждение не пересчитывается "
+               "(платная модель в production, не имитируется); не_воспроизво"
+               "димые бесплатно stored-вердикты учитываются отдельно"]))
 
     # --- Stage: use-case research (validate_use_case + saved verifier) ---
     use_cases = _load_json(run_dir / "use-cases.json")
