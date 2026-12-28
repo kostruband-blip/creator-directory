@@ -75,14 +75,25 @@ def _batch_request_id() -> str:
 
 
 def write_raw_http(root: Path, request_id: str, page: dict,
-                   outcome: str) -> dict:
+                   outcome: str, run_id: str = "") -> dict:
     """Запись сырого HTTP-ответа в raw-http с единым request_id.
 
     request_id записывается в имя файла и в manifest — один и тот же
     идентификатор логического запроса во всех трёх местах
     (run.log, fetch_results, raw-http). Неизвестные статус/final_url —
      null, без догадок.
+
+    Block B (приёмка PR #166): manifest-запись привязывает артефакт к
+    запуску и к содержимому body:
+    - `url` — канонический URL запроса (обязательное поле схемы
+      raw-http-manifest; дублирует requested_url для валидатора);
+    - `sha256` — SHA-256 полного body (bytes), контроль целостности при
+      повторном чтении (replay проверяет body_file против sha256);
+    - `run_id` — идентификатор запуска (параметр, иначе env MC_RUN_ID);
+    - `response_headers` — необходимые заголовки ответа, если fetch их
+      сохранил (page["response_headers"]).
     """
+    _run_id = (run_id or os.environ.get("MC_RUN_ID") or "").strip()
     try:
         from scripts.atomic_io import (atomic_create, append_jsonl_line,
                           DurabilityError)
@@ -100,15 +111,21 @@ def write_raw_http(root: Path, request_id: str, page: dict,
         if not ok:
             raise DurabilityError(
                 f"raw-http body: fsync каталога не выполнен для {path}")
+        requested_url = page.get("requested_url") or page.get("url", "")
         record = make_diagnostic("raw-http",
             request_id=request_id,
-            requested_url=page.get("requested_url") or page.get("url", ""),
+            # Схема raw-http-manifest требует строковое `url`.
+            url=requested_url,
+            requested_url=requested_url,
             final_url=page.get("final_url") or None,
             target_http_status=page.get("target_http_status"),
             proxy_http_status=page.get("proxy_http_status"),
             via=page.get("via"),
             outcome=outcome,
             bytes=len(body_bytes),
+            sha256=hashlib.sha256(body_bytes).hexdigest(),
+            run_id=_run_id or None,
+            response_headers=page.get("response_headers"),
             body_file=str(path),
         )
         # AUD-06: manifest — append-only JSONL с flock + fsync (не
@@ -121,13 +138,19 @@ def write_raw_http(root: Path, request_id: str, page: dict,
         append_jsonl_line(manifest_path, record, strict=True)
         return record
     except OSError:
+        requested_url_err = page.get("requested_url") or page.get("url", "")
         return make_diagnostic("raw-http",
             request_id=request_id,
-            requested_url=page.get("requested_url") or page.get("url", ""),
+            # Схема raw-http-manifest требует строковое `url` (в т.ч. в
+            # error-записи — для валидации и корреляции).
+            url=requested_url_err,
+            requested_url=requested_url_err,
             final_url=page.get("final_url") or None,
             target_http_status=page.get("target_http_status"),
             proxy_http_status=page.get("proxy_http_status"),
             outcome=outcome,
+            run_id=_run_id or None,
+            response_headers=page.get("response_headers"),
             save_error="filesystem_error",
         )
 
@@ -176,6 +199,15 @@ def _fetch_page_direct(url, request_id: str = ""):
             raise ValueError("Page exceeds collection limit: " + url)
         charset = response.headers.get_content_charset() or "utf-8"
         body = data.decode(charset, errors="replace")
+        # Block B (приёмка PR #166): необходимые response headers
+        # сохраняются для raw-http артефакта (воспроизводимость и
+        # диагностика). Ограниченный набор — без cookies/authorization.
+        response_headers = {
+            h: response.headers.get(h)
+            for h in ("Content-Type", "Content-Length", "Content-Encoding",
+                      "Content-Language", "Last-Modified", "ETag", "Date")
+            if response.headers.get(h) is not None
+        }
     if content_type == "text/plain":
         text = re.sub(r"\s+", " ", body).strip()
     else:
@@ -198,6 +230,8 @@ def _fetch_page_direct(url, request_id: str = ""):
         "redirected": bool(final_url and final_url != url),
         "requested_url": url,
         "final_url": final_url,
+        # Block B: необходимые response headers для raw-http артефакта.
+        "response_headers": response_headers,
     }
 
 

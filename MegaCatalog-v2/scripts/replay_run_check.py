@@ -263,13 +263,57 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
     conflicting_urls = set(page_conflicts)
 
     # --- Stage: raw HTTP (исходные байты ответа) ---
-    # Raw bodies не сохранились в kids-6-check-06 — NOT_REPLAYABLE.
-    raw_status = "NOT_REPLAYABLE"
-    raw_notes = ["raw HTTP bodies отсутствуют в сохранённых артефактах"]
+    # Data-driven: если raw-http артефакты есть — верифицируются manifest
+    # (JSONL status) и sha256 каждого body; если нет (kids-6-check-06
+    # предшествует write_raw_http) — NOT_REPLAYABLE с точной причиной.
+    raw_dir = run_dir / "raw-http"
+    manifest_path = raw_dir / "raw-http-manifest.jsonl"
+    records, body_ok, body_bad, body_missing = [], 0, 0, 0
+    if manifest_path.exists():
+        records, m_status = read_jsonl_manifest(manifest_path)
+        for rec in records:
+            bf, digest = rec.get("body_file"), rec.get("sha256")
+            if not bf or not digest or not Path(bf).exists():
+                body_missing += 1
+            elif sha256_file(Path(bf)) == digest:
+                body_ok += 1
+            else:
+                body_bad += 1
+        raw_status = ("PASS" if (m_status == "ok" and records
+                                 and body_bad == 0 and body_missing == 0)
+                      else "PARTIAL")
+        raw_notes = [
+            f"manifest status={m_status}, records={len(records)}",
+            f"bodies: sha256_verified={body_ok} mismatch={body_bad} "
+            f"missing={body_missing}",
+        ]
+        raw_inputs = {"manifest": "raw-http-manifest.jsonl"}
+        raw_outputs = {"records": len(records),
+                       "bodies_verified_sha256": body_ok,
+                       "bodies_mismatch": body_bad,
+                       "bodies_missing": body_missing}
+    else:
+        raw_status = "NOT_REPLAYABLE"
+        raw_notes = [
+            "raw HTTP bodies отсутствуют в сохранённых артефактах "
+            "(kids-6-check-06 предшествует write_raw_http): недоступны "
+            "body, response headers, HTTP status — replay от HTTP-уровня "
+            "невозможен",
+            "доступно: source-materials.json — извлечённый текст страниц "
+            "(продукт acquisition); replay выполняется от него",
+            "механизм write_raw_http (full body + sha256 + run_id + "
+            "response_headers, атомарная запись, append-only JSONL "
+            "manifest) покрыт behavior-тестами "
+            "tests/test_raw_http_replayability.py",
+            "kids-6-check-06 НЕ объявляется воспроизводимым от "
+            "HTTP-уровня",
+        ]
+        raw_inputs = {"manifest": "raw-http-manifest (absent)"}
+        raw_outputs = {}
     stages.append(_stage(
         "raw-http", "automatic_pipeline.write_raw_http",
-        inputs={"manifest": "raw-http-manifest (absent)"},
-        outputs={}, status=raw_status, notes=raw_notes))
+        inputs=raw_inputs,
+        outputs=raw_outputs, status=raw_status, notes=raw_notes))
 
     # --- Stage: dossier + evidence-store (schema gate) ---
     dossier = _load_json(run_dir / "stage4-dossier.json")
