@@ -1,0 +1,102 @@
+{
+  "slug": "abcmouse",
+  "itemName": "ABCmouse",
+  "runId": "20261224-152002-285012",
+  "evaluatedAt": "2026-12-24T15:29:54Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 16,
+  "rejectedCount": 2,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "ABCmouse — это онлайн-платформа для занятий с детьми от двух до восьми лет. Ей уже доверяют миллионы семей по всему миру.",
+    "pros": [
+      "Учебные планы по чтению и математике созданы преподавателями с учетом индивидуальных особенностей.",
+      "Кроме основных предметов, дети могут заниматься естественными науками, программированием, музыкой и искусством.",
+      "За успехи ребенок получает билеты, которые можно тратить на виртуальные локации вроде Pet Town и аквариума."
+    ],
+    "tradeoffs": [
+      "Подписка позволяет завести только до трех детских профилей, поэтому для четверых детей стандартного доступа уже не хватит.",
+      "Если отключить передачу персональных данных рекламным партнерам, перестанут приходить специальные скидки и предложения.",
+      "При смене браузера или устройства система забудет ваш отказ от передачи данных, и эту процедуру на сайте придется повторять заново."
+    ],
+    "verdict": "Сервис подойдет родителям, которые хотят заниматься с детьми от двух до восьми лет по готовым программам. Если у вас больше трех детей, стоит заранее продумать, как распределить профили.",
+    "faq": [
+      {
+        "q": "На какой возраст рассчитан сервис и сколько профилей можно сделать?",
+        "a": "Платформа создана для детей от двух до восьми лет, а одна подписка позволяет настроить до трех детских профилей."
+      },
+      {
+        "q": "Что будет, если отказаться от передачи персональных данных рекламным партнерам?",
+        "a": "Вы больше не сможете получать специальные скидки и предложения от сервиса."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (5) на 2026-12-24.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-bd05a56a1152",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Премиум-подписка предоставляет неограниченный доступ к полной библиотеке, содержащей более 13 000 учебных материалов.",
+      "reason": "missing_numbers_in_excerpt:000,13"
+    },
+    {
+      "id": "clm-31ed7bed7b24",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Стоимость подписки ABCmouse составляет 14.99 долларов США в месяц до момента ее отмены.",
+      "reason": "Утверждение добавляет конкретную денежную сумму, которая отсутствует в самом отрывке (в правилах указано считать добавление суммы причиной для inconclusive)."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-abcmouse-1",
+    "itemId": "abcmouse",
+    "version": 1,
+    "locale": "ru",
+    "summary": "ABCmouse: draft v1 (16 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-08dd9358dc89",
+      "clm-68ea91895ce7",
+      "clm-c6fa1e37ded2",
+      "clm-9dd6c3d221d3",
+      "clm-4dd76b3865e2",
+      "clm-25c0a207c222",
+      "clm-366dffced6a9",
+      "clm-12be8fcde2e1",
+      "clm-c337ccca15b5",
+      "clm-dacda1cb45a8",
+      "clm-35ec06a54f04",
+      "clm-cfa802137fd6",
+      "clm-25f902d3b4bc",
+      "clm-4d0fd06af7ab",
+      "clm-e60ea70feeca",
+      "clm-9371bd05e8b3"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-24T15:29:54Z"
+  }
+}
