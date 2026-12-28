@@ -59,6 +59,11 @@ _SOFT_404_TITLE_PATTERNS = (
     re.compile(r"target url returned error 404", re.I),
     re.compile(r"\berror\s+404\b", re.I),
     re.compile(r"title:\s*404", re.I),
+    # ТЗ: явные маркеры страницы ошибки в строке Title:.
+    re.compile(r"title:\s*not found\b", re.I),
+    re.compile(r"title:\s*file not found\b", re.I),
+    re.compile(r"the page you have requested is no longer available", re.I),
+    re.compile(r"warning:\s*target url returned error 404", re.I),
 )
 
 # Признаки soft-404 в ТЕЛЕ. Применяются ТОЛЬКО на коротких страницах
@@ -75,6 +80,10 @@ _SOFT_404_BODY_PATTERNS = (
     re.compile(r"target url returned error 404", re.I),
     re.compile(r"\berror\s+404\b", re.I),
     re.compile(r"title:\s*404", re.I),
+    re.compile(r"title:\s*not found\b", re.I),
+    re.compile(r"title:\s*file not found\b", re.I),
+    re.compile(r"the page you have requested is no longer available", re.I),
+    re.compile(r"warning:\s*target url returned error 404", re.I),
 )
 
 # Признаки generic shell: текст состоит из навигации/cookie/footer.

@@ -457,7 +457,7 @@ class ETests(unittest.TestCase):
         quote2 = 'KiwiCo "Koala Crate" - monthly fun.'
         res2 = _match_span(quote2, page2)
         self.assertIsNotNone(res2)
-        self.assertEqual(res2["mode"], "exact")  # fold-exact
+        self.assertEqual(res2["mode"], "exact_fold")  # fold-exact (AUD-03)
         s2, e2 = res2["start_offset"], res2["end_offset"]
         self.assertLess(s2, e2)
         self.assertEqual(_fold(page2[s2:e2]), _fold(quote2))
@@ -941,13 +941,15 @@ class STests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             run_dir = Path(td)
             bundle = {
+                "sources": [{"id": "s1", "url": "https://example.com"}],
                 "claims": [
                     {"id": "c1", "category": "pricing", "statement": "Цена есть",
                      "evidenceIds": ["e1"]},
                     {"id": "c2", "category": "capability", "statement": "Функция есть",
                      "evidenceIds": ["e1"]},
                 ],
-                "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+                "evidence": [{"id": "e1", "sourceId": "s1",
+                              "excerpt": "The price is $39.95 per month"}],
             }
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
@@ -968,11 +970,13 @@ class STests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             run_dir = Path(td)
             bundle = {
+                "sources": [{"id": "s1", "url": "https://example.com"}],
                 "claims": [
                     {"id": "c1", "category": "pricing", "statement": "Цена есть",
                      "evidenceIds": ["e1"]},
                 ],
-                "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+                "evidence": [{"id": "e1", "sourceId": "s1",
+                              "excerpt": "The price is $39.95 per month"}],
             }
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
@@ -996,11 +1000,13 @@ class STests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             run_dir = Path(td)
             bundle = {
+                "sources": [{"id": "s1", "url": "https://example.com"}],
                 "claims": [
                     {"id": "c1", "category": "pricing", "statement": "Цена есть",
                      "evidenceIds": ["e1"]},
                 ],
-                "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+                "evidence": [{"id": "e1", "sourceId": "s1",
+                              "excerpt": "The price is $39.95 per month"}],
             }
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"

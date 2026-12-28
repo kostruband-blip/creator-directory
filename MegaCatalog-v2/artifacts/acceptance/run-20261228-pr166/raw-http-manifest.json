@@ -1,0 +1,29 @@
+{
+  "code_head_sha": "67cd2e3cfcac4deddaf29abe8f2f173e23b906fe",
+  "status": "NOT_REPLAYABLE_FROM_HTTP_LEVEL",
+  "reason": "kids-6-check-06 предшествует write_raw_http: в корпусе нет response bodies/headers/статусов",
+  "available": {
+    "source_materials": "извлечённый текст страниц (продукт acquisition) — replay выполняется от него",
+    "pages_count": {
+      "https://www.abcmouse.com": 3401,
+      "https://www.abcmouse.com/about": 10476,
+      "https://www.ageoflearning.com/": 6624,
+      "https://www.abcmouse.com/faq": 2546,
+      "https://www.abcmouse.com/getting-started": 10542
+    }
+  },
+  "machinery": {
+    "write_raw_http_contract": "full body + sha256 + run_id + response_headers + url (schema) + атомарная запись + append-only JSONL manifest",
+    "tests": "tests/test_raw_http_replayability.py (13 tests PASS)",
+    "windows_contract": "M-2: fsync каталога недоступен на Windows → DurabilityError; body не сохраняется (документировано, не ослаблено)"
+  },
+  "live_acquisition": {
+    "possible_in_this_env": false,
+    "reason": "TLS к content-сайтам заблокирован окружением (allowlist): handshake EOF; pypi/github доступен",
+    "noted": "прогон с сохранением bodies требует среды без блокировки; kids-6 НЕ объявляется воспроизводимым"
+  },
+  "replay_honesty": {
+    "raw_http_stage_status": "NOT_REPLAYABLE",
+    "network_calls_in_replay": 0
+  }
+}

@@ -26,6 +26,7 @@ from scripts.price_classifier import (
     PRICE_CLASSES,
     classify_price,
     detect_price,
+    product_tariff_price_match,
     semantic_verifier,
 )
 
@@ -917,6 +918,247 @@ class AuditDefect2RoleBasedClassificationTests(unittest.TestCase):
             raw = {"name": slug, "slug": slug}
             self.assertEqual(detect_price(raw, facts), "free",
                              f"pinned slug {slug} must stay free")
+
+
+class AuditSupplementTariffNameGapTests(unittest.TestCase):
+    """Дополнение к разделу 4 (аудитор SHA 20b45ca): распознавание роли
+    регулярной подписки/членства с названием продукта/тарифа/аудитории
+    между термином тарифа и признаком стоимости в пределах одного
+    простого предложения.
+
+    Проверяется, что оба реальных класса утверждений проходят
+    semantic_verifier(statement, quote) как entailed и дают paid, и что
+    проверка отрицаний и платных доп. функций не ослаблена.
+    """
+
+    # Класс A: подписка с названием продукта между существительным и
+    # глаголом стоимости (кейс Reading Eggs из аудита 20b45ca).
+    def test_subscription_with_product_name_between_noun_and_cost_verb(self):
+        facts = [claim(
+            "f1",
+            "Стандартная подписка Reading Eggs стоит 9,99 фунтов в месяц",
+            excerpt="A standard Reading Eggs subscription costs £9.99 per month",
+        )]
+        self.assertEqual(
+            semantic_verifier(facts[0]["statement"], facts[0]["excerpt"]),
+            "entailed",
+        )
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Класс A (EN): название продукта между subscription и costs.
+    def test_subscription_en_product_name_between_terms(self):
+        facts = [claim(
+            "f1",
+            "The Pro plan subscription costs $19.99 per month",
+            excerpt="The Pro plan subscription costs $19.99 per month",
+        )]
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Класс B: школьное/домашнее/годовое членство с суммой доступа
+    # (кейс Mystery Science из аудита 20b45ca).
+    def test_membership_with_access_amount_paid(self):
+        facts = [claim(
+            "f1",
+            "Школьное членство стоит 2199 долларов в год",
+            excerpt="School membership costs $2199 per year",
+        )]
+        self.assertEqual(
+            semantic_verifier(facts[0]["statement"], facts[0]["excerpt"]),
+            "entailed",
+        )
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Класс B (EN): годовое членство.
+    def test_annual_membership_en_paid(self):
+        facts = [claim(
+            "f1",
+            "Annual membership is £59.00 per year",
+            excerpt="Annual membership is £59.00 per year",
+        )]
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Пожертвования не подтверждают цену тарифа/членства самого продукта.
+    def test_donations_do_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Пожертвования от 25 до 500 долларов принимаются",
+            excerpt="Donations from $25 to $500 are accepted",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+        self.assertEqual(classify_price(facts), "unknown")
+
+    # Доставка не подтверждает цену тарифа/членства самого продукта.
+    def test_shipping_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Бесплатная доставка при подписке",
+            excerpt="Free shipping is included with the subscription",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+
+    # Скидки не подтверждают цену тарифа/членства самого продукта.
+    def test_discount_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Скидка 20% на подписку",
+            excerpt="20% discount on the subscription",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+
+    # Пробный период не подтверждает цену регулярной подписки.
+    def test_trial_period_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Пробный период подписки длится 30 дней",
+            excerpt="The subscription trial lasts 30 days",
+        )]
+        self.assertNotEqual(classify_price(facts), "paid")
+
+    # Пробная подписка (trial subscription) не подтверждает регулярную
+    # цену подписки — роль тарифа не срабатывает.
+    def test_trial_subscription_does_not_fire_tariff_role(self):
+        facts = [claim(
+            "f1",
+            "Trial subscription costs $5 for the first month",
+            excerpt="Trial subscription costs $5 for the first month",
+        )]
+        tier = classify_price(facts)
+        # Роль product_subscription не сработала — без подтверждённой
+        # цены регулярной подписки итог не paid.
+        self.assertNotEqual(tier, "paid")
+
+    # Простое упоминание подписки без цены — не paid.
+    def test_bare_subscription_mention_not_paid(self):
+        facts = [claim(
+            "f1",
+            "Продукт предлагает подписку",
+            excerpt="The product offers a subscription",
+        )]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    # Проверка отрицания не ослаблена: отрицание бесплатности продукта
+    # по-прежнему даёт paid.
+    def test_negation_check_not_weakened(self):
+        facts = [claim(
+            "f1",
+            "The program isn't a free program.",
+            excerpt="The program isn't a free program.",
+        )]
+        self.assertEqual(classify_price(facts), "paid")
+
+    # Проверка платных доп. функций не ослаблена: платные функции без
+    # бесплатного тарифа и без цены продукта — не paid.
+    def test_paid_features_alone_not_paid(self):
+        facts = [claim(
+            "f1",
+            "Платные дополнительные функции доступны",
+            excerpt="Paid additional features are available",
+        )]
+        self.assertEqual(classify_price(facts), "unknown")
+
+    # Бесплатный тариф самого продукта + цена подписки с названием
+    # между термином и глаголом → freemium (роль тарифа работает в
+    # сочетании с free).
+    def test_free_tier_with_named_subscription_price_freemium(self):
+        facts = [
+            claim("f1", "Основной тариф продукта бесплатный",
+                  excerpt="The basic plan of the product is free"),
+            claim("f2", "Подписка Pro стоит 9,99 долларов в месяц",
+                  excerpt="The Pro subscription costs $9.99 per month"),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+
+class AuditSupplementTariffBoundaryTests(unittest.TestCase):
+    """Границы предложений и исключающие конструкции (дополнение к
+    разделу 4, аудит SHA 20b45ca): окно между термином тарифа и
+    признаком стоимости корректно обрабатывает десятичные значения,
+    аббревиатуры и пунктуацию, не объединяя разные предложения, и не
+     fires на смешанные конструкции со пробным периодом/доставкой/
+     скидками в области между термином и ценой.
+    """
+
+    # Десятичная точка не разрывает окно: $9.99 — одна сумма.
+    def test_decimal_point_not_sentence_boundary(self):
+        self.assertTrue(product_tariff_price_match(
+            "the subscription costs $9.99 per month"))
+        self.assertTrue(product_tariff_price_match(
+            "the subscription is £9.99"))
+        self.assertTrue(product_tariff_price_match(
+            "subscription costs 9.99 dollars"))
+
+    # Цена в первом предложении; второе предложение не влияет.
+    def test_price_in_first_sentence_second_unaffected(self):
+        self.assertTrue(product_tariff_price_match(
+            "the subscription costs $9.99. free shipping is included."))
+
+    # Стоимость во втором предложении — окно не объединяется.
+    def test_cost_in_second_sentence_not_merged(self):
+        self.assertFalse(product_tariff_price_match(
+            "the subscription is available. it costs $9.99."))
+
+    # Аббревиатура с точкой не разрывает окно.
+    def test_abbreviation_not_sentence_boundary(self):
+        self.assertTrue(product_tariff_price_match(
+            "the subscription, e.g. the pro plan, costs $9.99"))
+        self.assertTrue(product_tariff_price_match(
+            "the subscription, i.e. the pro plan, costs $9.99"))
+        self.assertTrue(product_tariff_price_match(
+            "the u.s. edition subscription costs $9.99"))
+
+    # Запятая и сложное название в пределах одного предложения.
+    def test_comma_and_long_name_within_sentence(self):
+        self.assertTrue(product_tariff_price_match(
+            "the subscription, which costs $9.99, is popular"))
+        self.assertTrue(product_tariff_price_match(
+            "the enterprise plan for the global education subscription "
+            "offering costs $1999 per year"))
+        self.assertTrue(product_tariff_price_match(
+            "the subscription of the international edition for the global "
+            "school district program costs $2999 per year"))
+
+    # Смешанное предложение: цена подписки + упоминание доставки ПОСЛЕ
+    # цены — цена тарифа подтверждена.
+    def test_subscription_price_with_shipping_after_price(self):
+        self.assertTrue(product_tariff_price_match(
+            "the subscription costs $9.99, and free shipping is included"))
+
+    # Доставка в области между термином и ценой — не подтверждение цены
+    # тарифа.
+    def test_shipping_in_gap_not_confirmed(self):
+        self.assertFalse(product_tariff_price_match(
+            "the subscription with free shipping costs $9.99"))
+
+    # Доставка ДО термина тарифа — цена подписки подтверждена.
+    def test_shipping_before_term_price_confirmed(self):
+        self.assertTrue(product_tariff_price_match(
+            "free shipping for the subscription costs $9.99"))
+
+    # Пробный период в области между термином и ценой — не подтверждение
+    # регулярной цены.
+    def test_trial_in_gap_not_confirmed(self):
+        self.assertFalse(product_tariff_price_match(
+            "paid subscription is required, and a free trial is available"))
+
+    # Пробная подписка — не регулярная цена.
+    def test_trial_subscription_not_confirmed(self):
+        self.assertFalse(product_tariff_price_match(
+            "trial subscription costs $5 for the first month"))
+
+    # Скидка в области между термином и ценой — не подтверждение цены.
+    def test_discount_in_gap_not_confirmed(self):
+        self.assertFalse(product_tariff_price_match(
+            "subscription with a 20% discount costs $9.99"))
+
+    # Пожертвования ПОСЛЕ приведённой цены подписки — цена подтверждена.
+    def test_donations_after_price_still_confirmed(self):
+        self.assertTrue(product_tariff_price_match(
+            "donations fund the subscription, which costs $9.99"))
+
+    # Подписка без суммы — не подтверждение цены.
+    def test_subscription_without_amount_not_confirmed(self):
+        self.assertFalse(product_tariff_price_match(
+            "the subscription is free"))
 
 
 if __name__ == "__main__":

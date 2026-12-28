@@ -1,0 +1,82 @@
+{
+  "code_head_sha": "67cd2e3cfcac4deddaf29abe8f2f173e23b906fe",
+  "chain_spec": "исходная страница (source-materials) → извлечённый текст → evidence excerpt → claim → dossier (publishable=false) → Quality/SEO Gate (QUARANTINED) → карточка НЕ строится (gate enforced)",
+  "gate_enforced_no_bypass": true,
+  "example_chains": [
+    {
+      "claim_id": "clm-08dd9358dc89",
+      "category": "capability",
+      "statement": "ABCmouse предлагает онлайн-обучение для детей в возрасте от 2 до 8 лет.",
+      "evidence_id": "ev-eea388985681",
+      "excerpt": "ABCmouse: Online Learning for Ages 2-8",
+      "source_id": "src-4495df83b700",
+      "source_url": "https://www.abcmouse.com/",
+      "page_present_in_source_materials": false,
+      "stored_verdict": "consistent_deterministic",
+      "independent_status": "ok",
+      "missing_numbers": [],
+      "dossier_path": "stage4-dossier.json (publishable=false)",
+      "final_gate": {
+        "draft_report_status": "QUARANTINED",
+        "publishable": false,
+        "reasons": [
+          "Required sections lacking supported Claim coverage: pricing"
+        ]
+      },
+      "card_built": false,
+      "card_reason": "Publication Gate: AUTO_APPROVED required; item QUARANTINED (gate enforced, no bypass)"
+    },
+    {
+      "claim_id": "clm-68ea91895ce7",
+      "category": "capability",
+      "statement": "Платформа предлагает индивидуальные учебные планы по чтению и математике, разработанные преподавателями.",
+      "evidence_id": "ev-bb4791809200",
+      "excerpt": "Custom Learning Paths in Reading and Math Educator-designed paths in Reading and Math make learning feel like an adventure, with purposeful guidance t",
+      "source_id": "src-4495df83b700",
+      "source_url": "https://www.abcmouse.com/",
+      "page_present_in_source_materials": false,
+      "stored_verdict": "consistent_deterministic",
+      "independent_status": "ok",
+      "missing_numbers": [],
+      "dossier_path": "stage4-dossier.json (publishable=false)",
+      "final_gate": {
+        "draft_report_status": "QUARANTINED",
+        "publishable": false,
+        "reasons": [
+          "Required sections lacking supported Claim coverage: pricing"
+        ]
+      },
+      "card_built": false,
+      "card_reason": "Publication Gate: AUTO_APPROVED required; item QUARANTINED (gate enforced, no bypass)"
+    },
+    {
+      "claim_id": "clm-c6fa1e37ded2",
+      "category": "capability",
+      "statement": "Платформа включает различные локации для исследования, такие как Pet Town, Bot Beats, Animal Safari и Hamster Habitat.",
+      "evidence_id": "ev-b2b105cfab8e",
+      "excerpt": "From Pet Town and Bot Beats to the Animal Safari and Hamster Habitat, every tap invites discovery and growth-because playing is learning.",
+      "source_id": "src-4495df83b700",
+      "source_url": "https://www.abcmouse.com/",
+      "page_present_in_source_materials": false,
+      "stored_verdict": "consistent_deterministic",
+      "independent_status": "ok",
+      "missing_numbers": [],
+      "dossier_path": "stage4-dossier.json (publishable=false)",
+      "final_gate": {
+        "draft_report_status": "QUARANTINED",
+        "publishable": false,
+        "reasons": [
+          "Required sections lacking supported Claim coverage: pricing"
+        ]
+      },
+      "card_built": false,
+      "card_reason": "Publication Gate: AUTO_APPROVED required; item QUARANTINED (gate enforced, no bypass)"
+    }
+  ],
+  "counts": {
+    "abcmouse_claims": 18,
+    "draft_status": "QUARANTINED",
+    "supported": 16,
+    "rejected": 2
+  }
+}
