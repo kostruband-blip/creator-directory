@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { computeExportedContentHash, verifyExportedPublicationChain } from "../scripts/verify-publication-chain.mjs";
 import { publicationCounts, publicationStatus } from "../scripts/publication-status.mjs";
 
@@ -199,6 +200,73 @@ test("CHECK-10 Item 6: detects tampered editorial or facts even when cardVersion
     assert.equal(tfRes.ok, false);
     assert.ok(tfRes.errors.some((e) => e.includes("content_hash_mismatch")));
     assert.ok(tfRes.errors.some((e) => e.includes("content_mismatch:facts")));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("CHECK-10 exporter fail-closed: classifier crash, invalid JSON, or ok=false quarantine item without legacy fallback", () => {
+  const repoRoot = path.resolve(import.meta.dirname, "..");
+  const cuFixture = path.join(repoRoot, "tests", "data", "check10", "curious-universe");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check10-failclosed-"));
+  const runId = "20261228-200713-105291";
+  const runDir = path.join(dir, "research", "curious-universe", "gemini-runs", runId);
+  const exportsDir = path.join(dir, "exports");
+  fs.mkdirSync(runDir, { recursive: true });
+  fs.mkdirSync(exportsDir, { recursive: true });
+  for (const fname of fs.readdirSync(cuFixture)) {
+    fs.copyFileSync(path.join(cuFixture, fname), path.join(runDir, fname));
+  }
+  try {
+    // Helper creating a stub python executable that succeeds for source_materials or fails for classifier.
+    const makeStubPython = (name, mode) => {
+      const scriptPath = path.join(dir, name);
+      const code = [
+        "#!/usr/bin/env python3",
+        "import json, sys",
+        "args = sys.argv[1:]",
+        "if len(args) >= 2 and args[0] == '-m' and args[1] == 'research.source_materials':",
+        "    print(json.dumps({'trusted_claim_ids': []}))",
+        "    sys.exit(0)",
+        mode === "crash"
+          ? "sys.stderr.write('simulated classifier crash\\n'); sys.exit(2)"
+          : mode === "bad_json"
+          ? "print('NOT_VALID_JSON')"
+          : "print(json.dumps({'ok': False, 'product_type': 'physical_product', 'kind': 'tool', 'price': 'unknown', 'category': '', 'category_check': {'valid': False, 'reason': 'category_not_in_active_profile:'}}))",
+      ].join("\n");
+      fs.writeFileSync(scriptPath, code, { encoding: "utf8", mode: 0o755 });
+      return scriptPath;
+    };
+
+    const cases = [
+      { name: "crash", stub: makeStubPython("py-crash.py", "crash"), expect: "classifier_execution_failed" },
+      { name: "bad_json", stub: makeStubPython("py-badjson.py", "bad_json"), expect: "classifier_invalid_json" },
+      { name: "not_ok", stub: makeStubPython("py-notok.py", "not_ok"), expect: "category_not_in_active_profile:" },
+    ];
+
+    for (const tc of cases) {
+      const proc = spawnSync("node", [path.join(repoRoot, "scripts", "export-approved-dataset.mjs")], {
+        cwd: repoRoot,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          MC_ROOT: repoRoot,
+          MC_DATA: dir,
+          MC_PROFILE: "kids-products",
+          MC_EXPORTS_DIR: exportsDir,
+          MC_PYTHON: tc.stub,
+        },
+      });
+      assert.equal(proc.status, 0, `${tc.name}: exporter exited ${proc.status}: ${proc.stderr}`);
+      const dataset = JSON.parse(fs.readFileSync(path.join(exportsDir, "auto-approved-dataset.json"), "utf8"));
+      assert.equal(dataset.items.length, 0, `${tc.name}: item leaked into export instead of quarantine`);
+      assert.equal(dataset.quarantined.length, 1, `${tc.name}: expected exactly 1 quarantined item`);
+      assert.equal(dataset.quarantined[0].slug, "curious-universe");
+      assert.ok(
+        dataset.quarantined[0].reasons.some((r) => String(r).includes(tc.expect)),
+        `${tc.name}: expected reason containing '${tc.expect}', got ${JSON.stringify(dataset.quarantined[0].reasons)}`,
+      );
+    }
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

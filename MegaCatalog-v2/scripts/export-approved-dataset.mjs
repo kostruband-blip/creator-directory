@@ -21,12 +21,49 @@ function runProductClassifier(raw, facts, profileTabs, category) {
     encoding: "utf8",
     env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
   });
-  if (proc.status !== 0) return null;
-  try {
-    return JSON.parse((proc.stdout || "").trim().split("\n").at(-1) || "{}");
-  } catch {
-    return null;
+  if (proc.error) {
+    return {
+      ok: false,
+      error: "classifier_execution_failed",
+      detail: proc.error.message || String(proc.error),
+    };
   }
+  if (proc.status !== 0) {
+    return {
+      ok: false,
+      error: "classifier_execution_failed",
+      status: proc.status,
+      detail: String(proc.stderr || proc.stdout || "").trim().slice(0, 300),
+    };
+  }
+  let parsed;
+  try {
+    const lastLine = (proc.stdout || "").trim().split("\n").at(-1) || "";
+    if (!lastLine) {
+      return { ok: false, error: "classifier_invalid_json", detail: "empty_stdout" };
+    }
+    parsed = JSON.parse(lastLine);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "classifier_invalid_json",
+      detail: err?.message || String(err),
+    };
+  }
+  if (
+    !parsed ||
+    typeof parsed !== "object" ||
+    typeof parsed.ok !== "boolean" ||
+    typeof parsed.kind !== "string" ||
+    !parsed.kind ||
+    typeof parsed.product_type !== "string" ||
+    typeof parsed.price !== "string" ||
+    !parsed.category_check ||
+    typeof parsed.category_check !== "object"
+  ) {
+    return { ok: false, error: "classifier_invalid_output" };
+  }
+  return parsed;
 }
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
@@ -94,6 +131,8 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     });
 
   // Run ordered 6-stage product classification (product_type -> kind -> price -> profile category -> check).
+  // Fail-closed: if classifier fails to execute, emits invalid JSON/output, or returns ok !== true,
+  // quarantine the item with diagnostic reasons. Never fall back to legacy kind/category values.
   const dossierPath = path.join(runDir, "stage4-dossier.json");
   const dossier = fs.existsSync(dossierPath) ? JSON.parse(fs.readFileSync(dossierPath, "utf8")) : {};
   const classification = runProductClassifier(
@@ -102,22 +141,34 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     profileTabs,
     rawCategory,
   );
-  if (classification && profileTabs && profileTabs.length > 0 && !classification.category_check?.valid) {
-    quarantined.push({ slug: rep.slug, reasons: [classification.category_check?.reason || `category_not_in_active_profile:${classification.category}`] });
+  if (!classification || classification.ok !== true) {
+    const reasons = [];
+    if (classification?.error) {
+      reasons.push(classification.detail ? `${classification.error}:${classification.detail}` : classification.error);
+    } else if (classification?.category_check && classification.category_check.valid === false) {
+      reasons.push(classification.category_check.reason || `category_not_in_active_profile:${classification.category ?? ""}`);
+    } else if (classification?.product_type === "physical_product" && classification?.kind === "ai_service") {
+      reasons.push("physical_product_cannot_be_ai_service");
+    } else {
+      reasons.push("classifier_failed_or_not_ok");
+    }
+    quarantined.push({ slug: rep.slug, reasons });
     continue;
   }
-  const resolvedKind = classification?.kind ?? rep.cardVersion?.kind ?? dossier.item?.kind ?? null;
-  const resolvedCategory = classification?.category || rawCategory || null;
+  if (profileTabs && profileTabs.length > 0 && classification.category_check.valid !== true) {
+    quarantined.push({ slug: rep.slug, reasons: [classification.category_check.reason || `category_not_in_active_profile:${classification.category ?? ""}`] });
+    continue;
+  }
 
   const itemPayload = {
     slug: rep.slug,
     name: rep.itemName,
     runId: rep.runId,
     cardVersionId: versionId,
-    product_type: classification?.product_type ?? null,
-    price: classification?.price ?? null,
-    category: resolvedCategory,
-    kind: resolvedKind,
+    product_type: classification.product_type,
+    price: classification.price,
+    category: classification.category,
+    kind: classification.kind,
     summary: rep.cardVersion?.summary ?? null,
     evaluatedAt: rep.evaluatedAt,
     editorial: rep.editorial,
