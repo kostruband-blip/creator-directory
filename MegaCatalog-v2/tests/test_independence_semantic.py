@@ -32,53 +32,53 @@ class SemanticSupportTests(unittest.TestCase):
     def test_no_verifier_not_supported(self):
         ok, reason = _semantic_supports_step(
             "Создает подписи к видео", "Создает подписи к видео.",
-            "https://x", verifier=None)
+            "https://x", claim_id="c1", verifier=None)
         self.assertFalse(ok)
         self.assertEqual(reason, "verifier_not_available")
 
     def test_missing_action_or_object_not_supported(self):
         # Непустой шаг, но компоненты неполны — не supported.
         ok, reason = _semantic_supports_step(
-            "Запустить", "Запустить.", "https://x",
-            verifier=lambda s, q, u: "entailed")
+            "Запустить", "Запустить.", "https://x", claim_id="c1",
+            verifier=lambda s, q, u, claim_id=None: "entailed")
         self.assertFalse(ok)
         self.assertEqual(reason, "action_or_object_not_identified")
 
     def test_entailed_confirms_only_with_verifier(self):
-        verifier = lambda s, q, u: "entailed"
+        verifier = lambda s, q, u, claim_id=None: "entailed"
         ok, reason = _semantic_supports_step(
             "Создает подписи к видео", "Создает подписи к видео.",
-            "https://x", verifier=verifier)
+            "https://x", claim_id="c1", verifier=verifier)
         self.assertTrue(ok)
         self.assertEqual(reason, "semantic_supported")
 
     def test_inconclusive_not_supported(self):
-        verifier = lambda s, q, u: "inconclusive"
+        verifier = lambda s, q, u, claim_id=None: "inconclusive"
         ok, reason = _semantic_supports_step(
             "Создает подписи к видео", "Создает подписи к видео.",
-            "https://x", verifier=verifier)
+            "https://x", claim_id="c1", verifier=verifier)
         self.assertFalse(ok)
         self.assertIn("verifier_", reason)
 
     def test_contradicted_not_supported(self):
-        verifier = lambda s, q, u: "contradicted"
+        verifier = lambda s, q, u, claim_id=None: "contradicted"
         ok, _ = _semantic_supports_step(
             "Создает подписи к видео", "Создает подписи к видео.",
-            "https://x", verifier=verifier)
+            "https://x", claim_id="c1", verifier=verifier)
         self.assertFalse(ok)
 
     def test_no_response_not_supported(self):
-        verifier = lambda s, q, u: None
+        verifier = lambda s, q, u, claim_id=None: None
         ok, reason = _semantic_supports_step(
             "Создает подписи к видео", "Создает подписи к видео.",
-            "https://x", verifier=verifier)
+            "https://x", claim_id="c1", verifier=verifier)
         self.assertFalse(ok)
         self.assertEqual(reason, "verifier_no_response")
 
     def test_missing_source_binding_not_supported(self):
         ok, reason = _semantic_supports_step(
             "Создает подписи к видео", "Создает подписи к видео.",
-            "", verifier=lambda s, q, u: "entailed")
+            "", claim_id="c1", verifier=lambda s, q, u, claim_id=None: "entailed")
         self.assertFalse(ok)
         self.assertEqual(reason, "quote_source_not_bound")
 
@@ -172,7 +172,8 @@ class ValidateUseCaseSemanticTests(unittest.TestCase):
         return {"problem": "p", "workflow": workflow,
                 "evidence": [{"source_url": "https://x",
                               "exact_quote": "Создает подписи к видео.",
-                              "supports": "Создает подписи к видео"}]}
+                              "supports": "Создает подписи к видео",
+                              "claim_id": "c1"}]}
 
     def _index(self):
         return {"https://x/": {"url": "https://x",
@@ -185,7 +186,7 @@ class ValidateUseCaseSemanticTests(unittest.TestCase):
         status, miss = validate_use_case(
             uc, ["создает подписи к видео"],
             canonical_index=self._index(),
-            verifier=lambda s, q, u: "entailed")
+            verifier=lambda s, q, u, claim_id=None: "entailed")
         self.assertNotEqual(status, "supported")
 
     def test_lexical_overlap_alone_not_supported(self):
@@ -194,7 +195,7 @@ class ValidateUseCaseSemanticTests(unittest.TestCase):
         status, _ = validate_use_case(
             uc, ["создает подписи к видео"],
             canonical_index=self._index(),
-            verifier=lambda s, q, u: "inconclusive")
+            verifier=lambda s, q, u, claim_id=None: "inconclusive")
         self.assertNotEqual(status, "supported")
 
     def test_verifier_entailed_supported(self):
@@ -202,7 +203,7 @@ class ValidateUseCaseSemanticTests(unittest.TestCase):
         status, _ = validate_use_case(
             uc, ["создает подписи к видео"],
             canonical_index=self._index(),
-            verifier=lambda s, q, u: "entailed")
+            verifier=lambda s, q, u, claim_id=None: "entailed")
         self.assertEqual(status, "supported")
 
     def test_invalid_source_url_insufficient(self):
@@ -212,7 +213,7 @@ class ValidateUseCaseSemanticTests(unittest.TestCase):
                             "supports": "x"}]}
         index = self._index()
         status, _ = validate_use_case(uc, [], canonical_index=index,
-                                     verifier=lambda s, q, u: "entailed")
+                                     verifier=lambda s, q, u, claim_id=None: "entailed")
         self.assertEqual(status, "insufficient")
 
 

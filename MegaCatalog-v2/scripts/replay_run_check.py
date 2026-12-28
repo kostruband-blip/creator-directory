@@ -32,6 +32,7 @@ from research.gemini_pipeline import (
     _match_claim_spans,
     _match_span,
 )
+from research.research_engine import canonicalize_url
 from research.semantic_verifier import _assess_one
 from research.use_case_agent import validate_use_case
 from scripts.price_classifier import detect_price, classify_price
@@ -319,16 +320,46 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
     if isinstance(use_cases, dict):
         canonical_index = _build_canonical_page_index(
             {url: p["text"] for url, p in pages_by_url.items()})
-        claims_by_statement = {}
+        # AUD-08: индекс claim -> {source_url, excerpt} по evidenceIds.
+        claims_by_id = {}
         for c in claims:
-            if isinstance(c, dict) and c.get("statement"):
-                claims_by_statement[str(c["statement"]).strip().lower()] = c.get("id")
+            if not isinstance(c, dict) or not c.get("id"):
+                continue
+            spans = []
+            for eid in (c.get("evidenceIds") or []):
+                ev = ev_by_id.get(eid)
+                if not isinstance(ev, dict):
+                    continue
+                src = src_by_id.get(ev.get("sourceId"))
+                su = (src or {}).get("url") if isinstance(src, dict) else ""
+                spans.append({"source_url": su, "excerpt": ev.get("excerpt", "")})
+            claims_by_id[c.get("id")] = {
+                "source_url": spans[0].get("source_url", "") if spans else "",
+                "excerpt": spans[0].get("excerpt", "") if spans else "",
+            }
 
-        def _verifier(statement, excerpt, source_url):
-            cid = claims_by_statement.get(str(statement).strip().lower())
-            if not cid:
+        def _verifier(statement, excerpt, source_url, claim_id=None):
+            """AUD-08: проверка связи step -> claim -> quote -> url.
+
+            Не возвращает вердикт чужого claim по совпадению текста шага.
+            Требует явной claim_id; проверяет, что claim принадлежит
+            source_url и что excerpt — доказательство этого claim.
+            """
+            if not claim_id:
+                # Без явной привязки — не подтвердить связь.
                 return None
-            v = (as_map.get(cid) or {}).get("verdict")
+            claim = claims_by_id.get(claim_id)
+            if not claim:
+                return None
+            # Привязка claim -> source_url (каноническое представление).
+            claim_su = claim.get("source_url") or ""
+            if claim_su and source_url and canonicalize_url(claim_su) != canonicalize_url(source_url):
+                return None
+            # Excerpt должен быть доказательством claim (excerpt evidence).
+            claim_ex = claim.get("quote") or claim.get("excerpt") or ""
+            if excerpt and claim_ex and excerpt.strip().lower() != claim_ex.strip().lower():
+                return None
+            v = (as_map.get(claim_id) or {}).get("verdict")
             return v if v in ("entailed", "inconclusive", "contradicted") else None
 
         page_texts = [p["text"].lower() for p in pages_by_url.values()]

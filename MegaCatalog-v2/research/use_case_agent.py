@@ -130,7 +130,8 @@ def _split_step_components(step: str) -> tuple[str, str, str]:
 
 
 def _semantic_supports_step(step: str, quote: str, source_url: str,
-                            verifier=None) -> tuple[bool, str]:
+                            verifier=None, claim_id: str | None = None
+                            ) -> tuple[bool, str]:
     """AUD-08: семантическая поддержка шага цитатой через production
     semantic verifier. Возвращает (подтверждён, причина).
 
@@ -140,6 +141,13 @@ def _semantic_supports_step(step: str, quote: str, source_url: str,
        не подстрока, не proximity.
     4. inconclusive / отсутствующий ответ / невозможность проверить —
        не supported.
+
+    IMPORTANT (AUD-08 audit): claim_id — явная привязка шага к конкретному
+    claim. Если claim_id не задан, verifier НЕ может реиспользовать вердикт
+    чужого claim для этого шага: шаг остаётся неподтверждённым
+    (verifier_requires_claim_binding). Прямая привязка предотвращает
+    повторное использование положительного вердикта для другого
+    доказательного контекста.
     """
     if not _WS(step) or not _WS(quote):
         return False, "missing_step_or_quote"
@@ -148,11 +156,19 @@ def _semantic_supports_step(step: str, quote: str, source_url: str,
         return False, "action_or_object_not_identified"
     if not _WS(source_url):
         return False, "quote_source_not_bound"
+    if claim_id is None:
+        # AUD-08: без явной привязки claim_id вердикт чужого claim не
+        # может подтвердить этот шаг — не supported.
+        return False, "claim_id_not_bound"
     if verifier is None:
         # Production-verifier не предоставлен — не выдавать supported.
         return False, "verifier_not_available"
     try:
-        verdict = verifier(step, quote, source_url)
+        verdict = verifier(step, quote, source_url, claim_id=claim_id)
+    except TypeError:
+        # Verifier без аргумента claim_id (старый контракт) —
+        # не позволяем ему подтвердить связь без привязки.
+        return False, "verifier_requires_claim_binding"
     except Exception:
         return False, "verifier_failed"
     if verdict == "entailed":
@@ -359,8 +375,11 @@ def validate_use_case(uc: dict, page_texts: list[str], *,
             continue
         quote = _WS(ev.get("exact_quote"))
         su = _WS(ev.get("source_url"))
+        # AUD-08: явная привязка step -> claim (claim_id). Без неё вердикт
+        # чужого claim не может подтвердить этот шаг.
+        claim_id = _WS(ev.get("claim_id")) or None
         semantic_ok, sem_reason = _semantic_supports_step(
-            step, quote, su, verifier)
+            step, quote, su, verifier, claim_id=claim_id)
         step_toks = _significant_tokens(step)
         lexical = len(step_toks & ev_toks) / len(step_toks or {"x"})
         if semantic_ok:
