@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.compare_test_failures import (
     _classify, _norm_node_name, _venv_python, _python_deps_manifest,
-    DEFAULT_BASELINE_SHA,
+    _pip_install_args, _create_python_env, DEFAULT_BASELINE_SHA,
 )
 
 
@@ -133,6 +133,75 @@ class PythonEnvTests(unittest.TestCase):
             path, kind = _python_deps_manifest(mc)
             self.assertEqual(path, mc / "requirements.txt")
             self.assertEqual(kind, "requirements")
+
+    def test_pip_install_args_requirements(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            mc = Path(d)
+            req = mc / "requirements.txt"
+            req.write_text("requests\n")
+            args = _pip_install_args("requirements", req, mc)
+            self.assertIsNotNone(args)
+            self.assertIn("-r", args)
+            self.assertIn(str(req), args)
+
+    def test_pip_install_args_pyproject(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            mc = Path(d)
+            pp = mc / "pyproject.toml"
+            pp.write_text("[project]\n")
+            args = _pip_install_args("pyproject", pp, mc)
+            self.assertIsNotNone(args)
+            # pyproject → проектная установка (-e mc), не -r
+            self.assertNotIn("-r", args)
+            self.assertIn("-e", args)
+            self.assertIn(str(mc), args)
+
+    def test_create_python_env_installs_requirements(self):
+        # Интеграционный: реально создаёт venv и устанавливает зависимость
+        # из requirements.txt в изолированном окружении (AUD-10).
+        import tempfile, os
+        if os.name == "nt":
+            self.skipTest("POSIX-venv path")
+        with tempfile.TemporaryDirectory() as d:
+            wt = Path(d) / "wt"
+            mc = wt / "MegaCatalog-v2"
+            mc.mkdir(parents=True)
+            (mc / "requirements.txt").write_text("wheel\n")
+            env = _create_python_env(wt)
+            try:
+                self.assertEqual(env["status"], "OK")
+                self.assertEqual(env["deps_kind"], "requirements")
+                self.assertNotEqual(env["deps_hash"], "stdlib-only")
+                self.assertTrue(env["python"].startswith(str(mc)))
+            finally:
+                import shutil
+                shutil.rmtree(wt, ignore_errors=True)
+
+    def test_create_python_env_stdlib_only(self):
+        # stdlib-only worktree — без requirements/pyproject.
+        import tempfile, os
+        if os.name == "nt":
+            self.skipTest("POSIX-venv path")
+        with tempfile.TemporaryDirectory() as d:
+            wt = Path(d) / "wt"
+            mc = wt / "MegaCatalog-v2"
+            mc.mkdir(parents=True)
+            env = _create_python_env(wt)
+            try:
+                self.assertEqual(env["status"], "OK")
+                self.assertEqual(env["deps_kind"], "none")
+                self.assertEqual(env["deps_hash"], "stdlib-only")
+            finally:
+                import shutil
+                shutil.rmtree(wt, ignore_errors=True)
+
+    def test_pip_install_args_unsupported(self):
+        from pathlib import Path
+        self.assertIsNone(_pip_install_args("unknown", Path("/x"), Path("/y")))
 
     def test_deps_manifest_pyproject(self):
         import tempfile

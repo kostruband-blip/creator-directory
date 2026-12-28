@@ -137,6 +137,21 @@ def _python_deps_manifest(mc: Path) -> tuple[Path, str]:
     return None, "none"
 
 
+def _pip_install_args(dep_kind: str, dep_manifest: Path, mc: Path) -> list | None:
+    """Аргументы pip install для типа Python-manifest (AUD-10).
+
+    Разделяем обработчики:
+    - requirements*.txt → pip install -r <requirements.txt>
+    - pyproject.toml     → pip install -e <mc> (проектная установка, не -r)
+    Неподдерживаемый тип → None (вызовет INFRA_ERROR).
+    """
+    if dep_kind.startswith("requirements"):
+        return ["-m", "pip", "install", "--no-input", "-r", str(dep_manifest)]
+    if dep_kind == "pyproject":
+        return ["-m", "pip", "install", "--no-input", "-e", str(mc)]
+    return None
+
+
 def _create_python_env(wt: Path) -> dict:
     """Создать изолированное Python-окружение для worktree (AUD-10).
 
@@ -166,9 +181,11 @@ def _create_python_env(wt: Path) -> dict:
         deps_hash = "stdlib-only"
     else:
         # Устанавливаем зависимости из реального manifest worktree.
-        inst = _run_python(
-            str(py), ["-m", "pip", "install", "--no-input",
-                      "-r", str(dep_manifest)], cwd=str(mc), timeout=900)
+        pip_args = _pip_install_args(dep_kind, dep_manifest, mc)
+        if pip_args is None:
+            return {"status": "INFRA_ERROR",
+                    "reason": f"unsupported deps manifest kind: {dep_kind}"}
+        inst = _run_python(str(py), pip_args, cwd=str(mc), timeout=900)
         if inst.returncode != 0:
             return {"status": "INFRA_ERROR",
                     "reason": f"pip install failed: {inst.stderr[-200:]}"}
