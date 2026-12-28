@@ -30,6 +30,26 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const supportedIds = new Set(rep.cardVersion?.claimIds
     ?? Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
   const publication = reviewSavedPublication(runDir);
+  // Enforce version ID consistency across draft-report -> Publication Gate -> export.
+  const versionId = rep.cardVersion?.id ?? null;
+  if (versionId && publication.cardVersionId && publication.cardVersionId !== versionId) {
+    quarantined.push({ slug: rep.slug, reasons: [`version_id_mismatch:${versionId}!=${publication.cardVersionId}`] });
+    continue;
+  }
+  // Check active profile category constraint on intermediate exported data when configured.
+  const activeProfile = process.env.MC_PROFILE || "";
+  const rawCategory = rep.category ?? rep.cardVersion?.category ?? null;
+  if (activeProfile && rawCategory) {
+    const profPath = path.resolve(import.meta.dirname, "..", "profiles", `${activeProfile}.json`);
+    if (fs.existsSync(profPath)) {
+      const prof = JSON.parse(fs.readFileSync(profPath, "utf8").replace(/^\uFEFF/, ""));
+      const allowedTabs = new Set((prof.storefront?.tabs || []).map((t) => String(t.key || "").toLowerCase()).filter(Boolean));
+      if (allowedTabs.size > 0 && !allowedTabs.has(String(rawCategory).toLowerCase())) {
+        quarantined.push({ slug: rep.slug, reasons: [`category_not_in_active_profile:${rawCategory}`] });
+        continue;
+      }
+    }
+  }
   const revalidatedIds = new Set((publication.checkedClaims || []).filter(x => x.claim.status === "supported").map(x => x.claim.id));
   const facts = [...supportedIds]
     .map((id) => claimMap.get(id))
@@ -54,6 +74,7 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     slug: rep.slug,
     name: rep.itemName,
     runId: rep.runId,
+    cardVersionId: versionId,
     evaluatedAt: rep.evaluatedAt,
     editorial: rep.editorial,
     publicationStatus: publication,

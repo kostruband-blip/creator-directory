@@ -477,7 +477,7 @@ def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
                 and 0 <= _s <= _e <= len(_pg_text)
                 and _normalize_ws(_pg_text[_s:_e]) == _normalize_ws(_txt)
             )
-        elif _mode in ("exact_fold", "exact"):
+        elif _mode == "exact_fold":
             _slice_ok = (
                 isinstance(_s, int) and isinstance(_e, int)
                 and 0 <= _s <= _e <= len(_pg_text)
@@ -695,7 +695,86 @@ _STAGE1_JSON_DIAG: list[dict] = []
 _STAGE1_SECTION_FAILURES: dict[str, str] = {}
 # FIX-EVIDENCE-01 (Блок B): типы совпадений цитат (только результат
 # сопоставления, ни один сам по себе не переводит Claim в supported).
-_MATCH_TYPES = ("exact", "normalized_exact", "multi_span", "fuzzy", "not_found")
+# CHECK-10: exact_fold формируется в _match_span() и учитывается здесь
+# (без повышения в _is_evidence_match — не становится доказательством).
+_MATCH_TYPES = ("exact", "normalized_exact", "exact_fold", "multi_span", "fuzzy", "not_found")
+
+
+def _require_match_type(match_type, counter: dict, *,
+                        producer: str = "research.gemini_pipeline._match_claim_spans",
+                        consumer: str = "research.gemini_pipeline.process_one") -> str:
+    """Validate mandatory match_type before updating counters.
+
+    Controlled diagnostic error with producer/consumer on missing or unknown
+    values; never coerces a missing key to False, '', or None.
+    """
+    if not isinstance(match_type, str) or not match_type:
+        raise ValueError(
+            f"Missing required match_type (producer={producer}, consumer={consumer}, got={match_type!r})"
+        )
+    if match_type not in counter:
+        raise ValueError(
+            f"Unknown match_type {match_type!r} (producer={producer}, consumer={consumer}, allowed={sorted(counter)})"
+        )
+    return match_type
+
+
+PROVENANCE_FIELDS = (
+    "url_id",
+    "source_type",
+    "discovery_method",
+    "discovery_sources",
+    "source_sitemap_url",
+    "source_origin",
+    "request_id",
+    "run_id",
+    "final_url",
+    "target_http_status",
+    "proxy_http_status",
+    "content_status",
+)
+
+
+def _build_provenance(page: dict, source_type: str | None) -> dict:
+    """Build unified provenance object while preserving flat legacy fields.
+
+    Uses None (JSON null) strictly for fields that are inapplicable or whose
+    stage has not run yet.
+    """
+    sources = page.get("discovery_sources")
+    if sources is None and page.get("discovery_method") is not None:
+        sources = [{
+            "discovery_method": page.get("discovery_method"),
+            "discovery_source_url": page.get("source_origin"),
+            "source_sitemap_url": page.get("source_sitemap_url"),
+            "discovered_at": page.get("received_at"),
+            "discovery_seq": None,
+        }]
+    return {
+        "url_id": page.get("url_id"),
+        "source_type": source_type,
+        "discovery_method": page.get("discovery_method"),
+        "discovery_sources": sources if sources is not None else [],
+        "source_sitemap_url": page.get("source_sitemap_url"),
+        "source_origin": page.get("source_origin"),
+        "request_id": page.get("request_id"),
+        "run_id": page.get("run_id"),
+        "final_url": page.get("final_url"),
+        "target_http_status": page.get("target_http_status"),
+        "proxy_http_status": page.get("proxy_http_status"),
+        "content_status": page.get("content_status"),
+    }
+
+
+def audit_provenance_fields(record: dict, required_fields=PROVENANCE_FIELDS) -> dict:
+    """Distinguish explicit null (inapplicable/pending) from MISSING (absent key)."""
+    out = {}
+    for field in required_fields:
+        if field not in record:
+            out[field] = "MISSING"
+        else:
+            out[field] = record[field]
+    return out
 
 import html as _mc_html
 from datetime import datetime as _mc_dt, timezone as _mc_tz
@@ -1217,17 +1296,22 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
     discovery = None
     if enabled:
         discovery = Discovery(root, run_id, item["url"], _active_profile())
+        # Do NOT enqueue profile_path blindly before discovery.discover().
         for position, candidate in enumerate(urls):
             method = "initial_url" if position == 0 else (
                 "input_url" if candidate in [record.get("tg"), *(record.get("extra_urls") or [])]
                 or urlparse(candidate).hostname != urlparse(item["url"]).hostname else "profile_path")
-            if method == "profile_path" and not discovery_config["profile_paths"]:
+            if method == "profile_path":
                 continue
             if method == "input_url" and not discovery_config["input_urls"]:
                 continue
             discovery.add(candidate, method, item["url"])
         try:
             discovery.discover()
+            discovery.apply_profile_path_fallback(
+                _active_profile().get("url_suffixes") or [],
+                item["url"],
+            )
         except Exception:
             discovery.finish("discovery_aborted_fail_closed")
             raise
@@ -1305,6 +1389,10 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             "usable","reason","attempts","fallback_reason","content_type","text_length","raw_http","material_id")}}
         report["url"] = page.get("url") or url
         report["status"] = "fetched" if page["usable"] else page["content_status"]
+        report["provenance"] = _build_provenance(
+            page,
+            _classify_source_type(page.get("url") or url, item.get("url")),
+        )
         results.append(report)
         page["_report"] = report
         if discovery:
@@ -1312,8 +1400,10 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             if index == 0 and page["usable"]:
                 final = page.get("final_url") or url
                 if urlparse(final).path.endswith("/") and urlparse(final).path != "/":
-                    for suffix in (_active_profile().get("url_suffixes") or []):
-                        discovery.add(final.rstrip("/")+suffix,"profile_path",final)
+                    discovery.apply_profile_path_fallback(
+                        _active_profile().get("url_suffixes") or [],
+                        final,
+                    )
         # Each record is preserved even if a later URL conflicts with it.
         if page["usable"]:
             canonical, digest = _gemini_dedup_key(page, url)
@@ -1354,10 +1444,15 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
     def material(page):
         fields=("request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
                 "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
-                "url_id","discovery_method","source_sitemap_url","source_origin")
-        return {"url":page.get("url") or page["requested_url"],"text":page.get("text", ""),
-                "source_type":_classify_source_type(page.get("url") or page["requested_url"],item.get("url")),
-                **{k:page.get(k) for k in fields}}
+                "url_id","discovery_method","discovery_sources","source_sitemap_url","source_origin")
+        src_type = _classify_source_type(page.get("url") or page["requested_url"], item.get("url"))
+        return {
+            "url": page.get("url") or page["requested_url"],
+            "text": page.get("text", ""),
+            "source_type": src_type,
+            **{k: page.get(k) for k in fields},
+            "provenance": _build_provenance(page, src_type),
+        }
     materials = [material(p) for p in kept]
     diagnostics = [material(p) for p in rejected]
     for filename,data in (("source-materials.json",materials),("rejected-source-materials.json",diagnostics)):
@@ -1589,7 +1684,8 @@ def process_one():
                 })
                 continue
             claim_match_type, span_records = matched
-            quote_match_types[claim_match_type] += 1
+            _validated_mt = _require_match_type(claim_match_type, quote_match_types)
+            quote_match_types[_validated_mt] += 1
             if not _is_evidence_match(claim_match_type):
                 # BLOCKER-01: fuzzy — только диагностический сигнал, не
                 # доказательство. Не принимается в accepted, не попадает в
@@ -1618,11 +1714,16 @@ def process_one():
                 from research.use_case_agent import classify_alternative
                 # Model supplies a candidate name, never an ownership verdict.
                 candidate_name = claim.get("alternative_name") or claim.get("name") or ""
+                source_checked_at = {
+                    p["url"]: p.get("fetched_at") or p.get("received_at")
+                    for p in pages if p.get("fetched_at") or p.get("received_at")
+                }
                 decision = classify_alternative(
                     {"name":candidate_name, "exact_quote":quote, "source_url":url},
                     item_name, item_name,
                     {p["url"]:p["text"] for p in pages},
-                    official_sources={m["url"] for m in material if m["source_type"] in {"official","docs","pricing"}})
+                    official_sources={m["url"] for m in material if m["source_type"] in {"official","docs","pricing"}},
+                    source_checked_at=source_checked_at)
                 alternative_diagnostics.append(decision)
                 if decision["decision"] != "accepted":
                     _STAGE1_DROPPED.append({"category":category, "statement":statement, **decision})
@@ -1677,6 +1778,16 @@ def process_one():
             })
 
         raw_sources = _build_raw_sources(pages, snippets_by_url, snippet_contexts, item)
+
+        # Stage 1->2: resolve actual product_type -> contract-valid item_kind
+        # so physical products (e.g. Curious Universe) are never labeled 'ai_service'.
+        from scripts.price_classifier import classify_product_type, resolve_item_kind
+        product_type_info = classify_product_type(
+            {"name": item_name, "kind": item_kind},
+            accepted,
+        )
+        if product_type_info["product_type"] in {"physical_product", "digital_app"}:
+            item_kind = resolve_item_kind(product_type_info["product_type"], {"kind": item_kind})
 
         fetched_at = utc_now()
         review_after = (

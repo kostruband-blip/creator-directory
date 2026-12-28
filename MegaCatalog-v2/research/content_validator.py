@@ -229,13 +229,73 @@ def extract_http_status(error) -> int | None:
 
 def proxy_error_404(page: dict) -> bool:
     """Only reader metadata/system preamble, never an arbitrary article mention."""
-    if page.get("proxy_http_status") is None and page.get("via") != "fallback":
-        return False
     raw = str(page.get("raw_text") or page.get("text") or "")
+    has_warning_preamble = bool(re.match(
+        r"\s*Warning:[ \t]*Target URL returned error 404(?::[ \t]*Not Found)?(?![0-9])",
+        raw, re.I,
+    ))
+    if page.get("proxy_http_status") is None and page.get("via") != "fallback" and not has_warning_preamble:
+        return False
     pattern = r"(?:Warning:[ \t]*)?Target URL returned error 404(?::[ \t]*Not Found)?(?![0-9])"
     if "Markdown Content:" in raw:
         return bool(re.search(r"^" + pattern, raw.split("Markdown Content:", 1)[0], re.I | re.M))
     return bool(re.match(r"\s*" + pattern, raw, re.I))
+
+
+_JS_SHELL_MARKERS = (
+    re.compile(r"\bloading\s*(?:\.\.\.|…)", re.I),
+    re.compile(r"\benable\s+javascript\b|\bplease\s+enable\s+js\b", re.I),
+    re.compile(r"\bjavascript\s+is\s+required\b", re.I),
+    re.compile(r"id\s*=\s*[\"'](?:root|app|__next)[\"']", re.I),
+    re.compile(r"__next_data__|data-reactroot", re.I),
+)
+
+
+def detect_empty_content(page: dict) -> dict:
+    """Multi-signal empty_content detector (case: BrainPOP Jr SPA shell).
+
+    Combines byte length, HTML structure, substantive text length, JS-only
+    shell markers, metadata presence, and extraction result.
+    """
+    raw_bytes = page.get("raw_bytes")
+    html = str(page.get("html") or "")
+    text = _norm_text(str(page.get("text") or ""))
+    byte_len = len(raw_bytes) if isinstance(raw_bytes, (bytes, bytearray)) else len(html.encode("utf-8", errors="ignore"))
+    script_count = len(re.findall(r"<script\b", html, re.I))
+    noscript_count = len(re.findall(r"<noscript\b", html, re.I))
+    title = extract_title(html)
+    meta_desc = ""
+    m_desc = re.search(
+        r'<meta[^>]+(?:name=["\']description["\']|property=["\']og:description["\'])[^>]+content=["\']([^"\']*)["\']',
+        html, re.I,
+    )
+    if m_desc:
+        meta_desc = _norm_text(m_desc.group(1))
+    js_markers = [p.pattern for p in _JS_SHELL_MARKERS if p.search(text) or p.search(html)]
+    html_heavy_empty_text = byte_len >= 10_000 and len(text) < MIN_USABLE_TEXT and script_count >= 1
+    is_js_only_shell = bool(js_markers) and len(text) < MIN_USABLE_TEXT
+    is_empty = (not text) or (len(text) < MIN_USABLE_TEXT) or html_heavy_empty_text
+    if not text:
+        reason = "empty_page_text"
+    elif html_heavy_empty_text or is_js_only_shell:
+        reason = f"js_only_shell_text_too_short_{len(text)}"
+    elif len(text) < MIN_USABLE_TEXT:
+        reason = f"text_too_short_{len(text)}"
+    else:
+        reason = None
+    return {
+        "is_empty": is_empty,
+        "reason": reason,
+        "byte_length": byte_len,
+        "text_length": len(text),
+        "script_count": script_count,
+        "noscript_count": noscript_count,
+        "has_title": bool(title),
+        "has_meta_description": bool(meta_desc),
+        "js_shell_markers_count": len(js_markers),
+        "js_only_shell": is_js_only_shell,
+        "html_heavy_empty_text": html_heavy_empty_text,
+    }
 
 
 def classify_page(page: dict) -> dict:
@@ -315,14 +375,16 @@ def classify_page(page: dict) -> dict:
             "reason": f"target_http_{target_status}",
         }
 
-    # 2. Пустое содержимое.
+    # 2. Пустое содержимое (многосигнальная оценка: длина, HTML, текст, JS-оболочка, метаданные).
+    empty_signals = detect_empty_content(page)
     if not text:
         return {
             "content_status": EMPTY_CONTENT,
             "target_http_status": target_status,
             "proxy_http_status": proxy_status,
             "usable": False,
-            "reason": "empty_page_text",
+            "reason": empty_signals["reason"] or "empty_page_text",
+            "empty_content_signals": empty_signals,
         }
 
     # 3. Soft-404: заголовок/доминирующий error-шаблон (контекстный).
@@ -345,14 +407,15 @@ def classify_page(page: dict) -> dict:
             "reason": "generic_shell_no_substantive_text",
         }
 
-    # 5. Короткий текст — не пригоден.
+    # 5. Короткий текст / JS-only оболочка — не пригоден.
     if len(text) < MIN_USABLE_TEXT:
         return {
             "content_status": EMPTY_CONTENT,
             "target_http_status": target_status,
             "proxy_http_status": proxy_status,
             "usable": False,
-            "reason": f"text_too_short_{len(text)}",
+            "reason": empty_signals["reason"] or f"text_too_short_{len(text)}",
+            "empty_content_signals": empty_signals,
         }
 
     # 6. Успешный ответ целевого URL (или прокси, если цель упала, но
