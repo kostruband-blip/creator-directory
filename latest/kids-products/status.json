@@ -1,28 +1,42 @@
 {
   "schema_version": 1,
-  "request_id": "2026-12-28-kids-6-check-10",
-  "updated_at": "2026-12-28T20:15:46Z",
+  "request_id": "2026-12-28-kids-6-check-11",
+  "updated_at": "2026-12-28T21:49:45Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "DaqaSEFYaa9fNDoqQEyZ1Zzj1DuM",
-  "deployment_url": "https://megacatalog-kids-products-u37s2lf8v-kostruband-blip.vercel.app",
+  "deployment_id": "FsiXoAPr79A5JtSckj9FavEaBUSM",
+  "deployment_url": "https://megacatalog-kids-products-lccho88hd-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
   "approved_count": 0,
   "approved_slugs": [],
-  "auto_approved_count": 1,
+  "auto_approved_count": 3,
   "auto_approved_slugs": [
-    "curious-universe"
+    "busy-bees",
+    "curious-universe",
+    "starfall"
   ],
-  "historical_auto_candidate_count": 31,
-  "awaiting_human_review_count": 1,
+  "historical_auto_candidate_count": 33,
+  "awaiting_human_review_count": 3,
   "published_count": 0,
   "approval_criterion": "current-version Publication Gate APPROVE including Human Review and verified sources",
   "deployment_means_publication_approval": false,
   "last_rejected": [
     {
-      "slug": "bark-jr",
+      "slug": "apple-screen-time",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: capability, pricing",
+        "Required section lacks current supported coverage: capability",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE",
+        "insufficient_faq_for_indexability"
+      ]
+    },
+    {
+      "slug": "bosch-kids",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
@@ -33,25 +47,20 @@
       ]
     },
     {
-      "slug": "brainpop-jr",
-      "stage": "collect",
-      "error": "No source pages could be collected",
-      "reasons": []
+      "slug": "kaspersky-safe-kids",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: capability, limit, pricing",
+        "Required section lacks current supported coverage: capability",
+        "Required section lacks current supported coverage: limit",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE",
+        "insufficient_faq_for_indexability"
+      ]
     },
     {
-      "slug": "panda-tree",
-      "stage": "collect",
-      "error": "No source pages could be collected",
-      "reasons": []
-    },
-    {
-      "slug": "sago-mini-world",
-      "stage": "collect",
-      "error": "'exact_fold'",
-      "reasons": []
-    },
-    {
-      "slug": "splashlearn",
+      "slug": "safetrust-kids",
       "stage": "quality_gate",
       "error": null,
       "reasons": [

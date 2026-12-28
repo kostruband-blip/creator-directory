@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Пользователь хочет найти информацию о компании, её истории или продуктах на официальном глобальном сайте Bosch.\",\n      \"target_user\": \"Посетитель сайта Bosch Global\",\n      \"workflow\": [\n        \"Зайти на главную страницу Bosch Global.\",\n        \"Перейти к разделам навигации, таким как продукты, история компании или ответы на часто задаваемые вопросы (FAQ).\"\n      ],\n      \"expected_output\": \"Получение актуальной информации о компании, ее истории, бизнесе и продуктах.\",\n      \"required_features\": [],\n      \"limitations\": [],\n      \"missing_evidence\": [\n        \"На загруженных страницах нет специфических сценариев или товаров для детей (bosch-kids), представлены общие корпоративные разделы Bosch.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.bosch.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Invented for life | Bosch Global\",\n          \"supports\": \"Главная страница глобального сайта Bosch\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Официальный FAQ Bosch\",\n      \"note\": \"Раздел с частыми вопросами и ответами о компании, истории и структуре бизнеса.\",\n      \"exact_quote\": \"Curious about Bosch? Find clear answers to common questions about the company, its history, innovations, sustainability, and career opportunities at Bosch.\",\n      \"source_url\": \"https://www.bosch.com/faq/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vbz5JjEIfbP4nG9Lljo8hFD+0GwH0kYJgRLzCv3sKQSOlGD1Z3BA8FM03SwmN/VFOI2y5o6nB1RZZpNntdth1lfbgr0iNkEmJS0yIAYelSI/9YO9AiBk4GdTdkZFUphhXXtlNyjJiabG1Q7LGf3Iq9rorvcHFnqx9jyGh/q72Wur5cg6E1HHsrfIWp4SRhHyvg1Dinc0+aTo1suB4="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 21406,
+    "candidatesTokenCount": 387,
+    "totalTokenCount": 21793,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 21406
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "_tcya5XjJLmdkdUP78jFUA"
+}

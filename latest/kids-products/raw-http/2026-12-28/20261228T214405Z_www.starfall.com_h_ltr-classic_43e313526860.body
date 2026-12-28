@@ -1,0 +1,794 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="index, nofollow"/>
+  <title>Learn to Read with Phonics - Starfall</title>
+  <meta name="description"
+        content="Starfall's movies, games, and ebooks create an environment where children have fun as they learn to read. We use a proven sequential phonics method.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/gi/_css/level-a-index.css" rel="stylesheet" type="text/css">
+  <link href="/gi/_css/content-15.css" rel="stylesheet" type="text/css">
+  <link href="_css/ltr.css" rel="stylesheet" type="text/css">
+  <style>
+      .titlebarimg {
+          display: block;
+      }
+
+      .text1 {
+          font: 18px Arial, sans-serif;
+          line-height: 130%;
+          font-weight: bold;
+      }
+
+      skip2 {
+          position: absolute;
+          top: 5px;
+          left: 200px;
+          font-size: .75em;
+          margin: auto;
+          width: 23%;
+          padding: 5px;
+          background-color: #7cceff;
+      }
+
+      .skip2 li {
+          position: absolute;
+          z-index: 1;
+          margin: auto;
+          width: auto;
+      }
+
+      .skip2 a {
+          position: absolute;
+          left: -9999px;
+          background-color: white;
+          text-align: center;
+          border: 2px solid green;
+          border-radius: 12px;
+          padding: 5px;
+      }
+
+      .skip2 a:active, .skip2 a:focus {
+          position: absolute;
+          left: 100px;
+          padding: .1em .2em .2em .2em;
+          z-index: 10;
+      }
+
+      .textbottom {
+          font: 14px Arial, sans-serif;
+          color: #bbfb3b;
+          max-width: 475px;
+          padding: 0px 10px 0px 10px;
+      }
+
+      .textbottom a {
+          color: #ffffff;
+          font-weight: bold;
+      }
+
+      @media (max-width: 755px) {
+          .title-inner {
+              flex-direction: column;
+              height: 91px;
+          }
+
+          .title-block > div {
+              height: 91px;
+          }
+
+          .ltr-main-block {
+              padding-left: 0px;
+          }
+
+          .left-arrow-img {
+              display: none;
+          }
+      }
+
+      #seasonal,
+      .ltr-bottom-block {
+          background-color: #1D4B11;
+      }
+
+      .ltr-left-block {
+          background-color: #1D4B11;
+          border-left: 2px solid #1D4B11;
+          border-top: 2px solid #1D4B11;
+          overflow: hidden;
+      }
+
+      .a1 {
+          background-color: #FFA8AA;
+      }
+
+      .a4 {
+          background-color: #E5AEF9;
+      }
+
+      .a4b {
+          background-color: #E6C5FB;
+      }
+
+      .a5 {
+          background-color: #FFA96B;
+      }
+
+      .bignumber,
+      .bignumber1 {
+          color: #770b09;
+      }
+
+      .maw a:hover {
+          color: #000000;
+      }
+
+      .ltr-main-block-inner {
+          background: #1d4b10;
+          overflow: hidden;
+      }
+
+      p.books,
+      p.h-34,
+      .seasonal p,
+      h1 {
+          margin-bottom: 0px !important;
+      }
+
+      .books {
+          white-space: wrap;
+      }
+      
+      .title-block .col-1 {
+          display: flex;
+      }
+      
+      .title-block > div,
+      .col-2 .title-inner,
+      .title-block .col-3 .title-inner {
+          height: unset;
+          display: flex;
+      }
+      
+      .title-block-header {
+          width: calc(100% - 2px);
+      }
+      
+      .title-block .col-1 .title-inner {
+          height: unset;
+          min-height: 54px;
+      }
+
+      .title-block .title-inner div {
+          min-height: 38px;
+          height: unset;
+      }
+
+      .title-block .title-inner div:not(.digraphs) a:not(:has(img)) {
+          margin-right: 12px;
+      }
+      
+      .second-col {
+        width: 613px;    
+      }
+      
+      .bignumber1,
+      .bignumber {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+      }
+      
+      .tbheader {
+          width: 100%; text-align:center; padding: 8px 0 10px;
+      }
+
+      .third-col {
+          width: 21px;
+          background: #F90;
+          height: 100%;
+          position: absolute;
+          right: -21px;
+          top: 0;
+      }
+
+      .digraphs {
+          background-repeat: no-repeat;
+      }
+
+      @media (max-width: 991px) {
+          .title-block, .title-block-header {
+              display: inline-flex;
+              width: 100%;
+          }
+
+          .second-col {
+              max-width: 832px;
+              width: 100%;
+          }
+          
+          .tbheader {
+              width: 100%;
+          }
+          
+          .third-col {
+              display: none;
+          }
+
+          .ltr-left-block {
+              width: calc(100% - 4px);
+          }
+      }
+      
+      @media (max-width: 660px) {
+          .second-col .title-inner .books a {
+              flex-direction: column;
+          }
+
+          .a1b.title-inner {
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+          }
+      }
+
+
+      @media (max-width: 640px) {
+          .first-col {
+              display: none;
+          }
+      }
+
+      @media (max-width: 480px) {
+          .ltr-main-block {
+              max-width: 95%;
+          }
+
+          .titlebar img {
+              max-width: 78%;
+          }
+      }
+      
+      .textbottom a:focus {
+          outline: 3px solid #fff;
+      }
+
+      h2, h3 {
+          padding: 0px;
+          margin: 0px;
+          font-size: unset;
+      }
+  </style>
+</head>
+<body class="fall">
+<noscript>
+  <style>
+      h3 {
+          text-align: center;
+      }
+
+      div {
+          background-color: white;
+      }
+  </style>
+  <div>
+    <img src="/h/_images/index/scriptt-disabled-ltr-classic.gif" aria-hidden="true" alt="" style="display:none;"/>
+    <h3>Starfall requires JavaScript for educational activities.<br>
+      To continue please enable JavaScript in your browser.</h3>
+    <h3>Starfall has no advertising and protects privacy.</h3>
+    <h3><a href="/"> Back to home page</a></h3>
+  </div>
+</noscript>
+<header>
+<div class="skip2">
+  <a class="text1" href="/h/ltr-books-acv/" tabindex="1">Accessible Version</a>
+</div>
+<div id="navigation">
+  <div id="triangle-topleft" class="triangle-main"></div>
+  <a href="https://www.starfall.com/h/index.php?mg=m" aria-label="Back"><img src="/gi/back.png" alt="" id="back"></a>
+</div>
+</header>
+<main class="ltr-main-block">
+  <div class="left-arrow-img"><img src="/ni/a/start.gif" border="0" aria-hidden="true" alt="Start"></div>
+  <div class="ltr-main-block-inner">
+    <div class="ltr-left-block">
+      <div class="titlebar tbheader">
+        <h1 style="line-height: 0px !important;padding: 0px;margin: 0px;"><img src="/ni/a/learntoread.png" alt="Learn to Read">
+        </h1>
+      </div>
+
+      <div class="second-col">
+        <div>
+          <div class="title-block-header">
+            <h2 style="position: absolute;left: -10000px;top: auto;width: 1px;height: 1px;overflow: hidden;">Games, Books, and Movies</h2>
+            <div style="width:60px;background-color:#F90;"></div>
+            <div class="columnheadline titlebar col-1" style="background:url('/ni/a/headg.gif')" aria-hidden="true">Game</div>
+            <div class="columnheadline titlebar col-2" style="background:url('/ni/a/headbook.gif')" aria-hidden="true">Book</div>
+            <div class="columnheadline titlebar col-3" style="background:url('/ni/a/headmovie.gif')" aria-hidden="true">Movies</div>
+          </div>
+
+          <div class="title-block" style="margin-top: -3px;">
+            <h3 aria-label="Level 1" class="bignumber1">1</h3>
+            <div class="col-1">
+              <div class="a1 title-inner">
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="a n game"
+                                                                                                  href="/h/ltr-sv-a/maw-an/?sn=ltr-classic">an</a>
+                </div>
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="a t game"
+                                                                                                  href="/h/ltr-sv-a/maw-at/?sn=ltr-classic">at</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a1b title-inner">
+                <p class="books"><a aria-label="Zac the Rat book"
+                                    href="/h/ltr-sv-a/zac-the-rat/?sn=ltr-classic"><img src="/ni/a/sa.gif" alt="">Zac
+                    the Rat</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner"><a href="/h/ltr-sv/vfs224709072/?sn=ltr-classic"
+                                                 aria-label="How the Alphabet Got Its Order movie" class="mam"><img
+                    src="/ni/a/tkt.gif" alt="How the Alphabet Got Its Order" width="53" height="25" border="0"><br>
+                  Alphabet</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 2" class="bignumber">2</h3>
+            <div class="col-1">
+              <div class="a2 title-inner">
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="e n game"
+                                                                                                  href="/h/ltr-sv-e/maw-en/?sn=ltr-classic">en</a>
+                </div>
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="e t game"
+                                                                                                  href="/h/ltr-sv-e/maw-et/?sn=ltr-classic">et</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a2b title-inner">
+                <p class="books"><a aria-label="Peg the Hen book" href="/h/ltr-sv-e/peg-the-hen/?sn=ltr-classic"><img
+                      src="/ni/a/se.gif" alt="">Peg the Hen</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <a href="/h/ltr-sv/vfs224994965/?sn=ltr-classic"
+                   aria-label="Left to Right (How We Read and Write) movie" class="mam"><img src="/ni/a/tkt.gif"
+                                                                                             alt="Left to Right (How We Read and Write)"
+                                                                                             width=53 height=25
+                                                                                             border="0"><br>
+                  Left to Right</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 3" class="bignumber">3</h3>
+            <div class="col-1">
+              <div class="a3 title-inner">
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="i g game"
+                                                                                                  href="/h/ltr-sv-i/maw-ig/?sn=ltr-classic">ig</a>
+                </div>
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="i p game"
+                                                                                                  href="/h/ltr-sv-i/maw-ip/?sn=ltr-classic">ip</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a3b title-inner">
+                <p class="books"><a aria-label="The Big Hit book" href="/h/ltr-sv-i/the-big-hit/?sn=ltr-classic"><img
+                      src="/ni/a/si.gif" alt="">The Big Hit</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <a href="/h/ltr-sv/vfs230155966/?sn=ltr-classic" aria-label="The Vowels Save the Day movie" class="mam"><img
+                    src="/ni/a/tkt.gif" alt="The Vowels Save the Day" width="53" height="25" border="0"><br>
+                  Vowels</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 4" class="bignumber">4</h3>
+            <div class="col-1">
+              <div class="a4 title-inner">
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="o t game"
+                                                                                                  href="/h/ltr-sv-o/maw-ot/?sn=ltr-classic">ot</a>
+                </div>
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="o g game"
+                                                                                                  href="/h/ltr-sv-o/maw-og/?sn=ltr-classic">og</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a4b title-inner">
+                <p class="books"><a aria-label="Mox's Shop book" href="/h/ltr-sv-o/moxs-shop/?sn=ltr-classic"><img
+                      src="/ni/a/so.gif" alt="">Mox's Shop</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <div class="digraphs"><a aria-label="s h activity" href="/h/ltr-sv-o/sh-skill/?sn=ltr-classic">sh</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 5" class="bignumber">5</h3>
+            <div class="col-1">
+              <div class="a5 title-inner">
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="u g game"
+                                                                                                  href="/h/ltr-sv-u/maw-ug/?sn=ltr-classic">ug</a>
+                </div>
+                <div style="width:76px;" class="maw"><a aria-label="Short Vowel game"
+                                                        href="/h/ltr-sv-u/match-sv/?sn=ltr-classic" class="mam"><img
+                      src="/ni/a/mam.gif" width="76" alt="" height="27" border="0"><br>
+                    Short Vowel</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a5b title-inner">
+                <p class="books"><a aria-label="Gus the Duck book" href="/h/ltr-sv-u/gus-the-duck/?sn=ltr-classic"><img
+                      src="/ni/a/su.gif" alt="">Gus the Duck</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <a href="/h/ltr-lv/vfs225329052/?sn=ltr-classic" aria-label="The Amazing Silent-E movie"
+                   class="mam"><img src="/ni/a/tkt.gif" alt="The Amazing Silent-E" width="53" height="25"
+                                    border="0"><br>
+                  Silent E</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 6" class="bignumber">6</h3>
+            <div class="col-1">
+              <div class="a1 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make a Word, then add the Silent E game"
+                                                        href="/h/ltr-lv-a/maw-a-e/?sn=ltr-classic"><img
+                      src="/ni/a/silent-e.svg" alt="Make a Word, then add the Silent E" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Picture Find: Long-A Words game"
+                                                        href="/h/ltr-lv-a/picture-hunt-la/?sn=ltr-classic"
+                                                        class="mam"><img src="/ni/a/pixfind.gif"
+                                                                         alt="Picture Find: Long-A Words" width="72"
+                                                                         height="30" border="0"><br>
+                    Long-A</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a1b title-inner">
+                <p class="books"><a aria-label="Jake's Tale book" href="/h/ltr-lv-a/jakes-tale/?sn=ltr-classic"><img
+                      src="/ni/a/la.gif" alt="">Jake's Tale</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <div class="digraphs"><a aria-label="w h activity" href="/h/ltr-lv-a/wh-skill/?sn=ltr-classic">wh</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 7" class="bignumber">7</h3>
+            <div class="col-1">
+              <div class="a2 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word, Double-E game"
+                                                        href="/h/ltr-lv-e/maw-ee/?sn=ltr-classic"><img
+                      src="/ni/a/maw-le.svg" alt="Make-a-Word, Double-E" width="70" border="0"></a></div>
+                <div style="width:70px; background:url('/ni/a/maw.gif') no-repeat" class="maw"><a aria-label="i n k game"
+                                                                                                  href="/h/ltr-lv-e/maw-ink/?sn=ltr-classic">ink</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a2b title-inner">
+                <p class="books"><a aria-label="Pete's Sheep book" href="/h/ltr-lv-e/petes-sheep/?sn=ltr-classic"><img
+                      src="/ni/a/le.gif" alt="">Pete's Sheep</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <div class="digraphs"><a aria-label="t h activity" href="/h/ltr-lv-e/th-skill/?sn=ltr-classic">th</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 8" class="bignumber">8</h3>
+            <div class="col-1">
+              <div class="a3 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word, Long-I game"
+                                                        href="/h/ltr-lv-i/maw-i-e/?sn=ltr-classic"><img
+                      src="/ni/a/maw-li.svg" alt="Make-a-Word, Long-I" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Matching: Sight Words game"
+                                                        href="/h/ltr-lv-i/match-sw/?sn=ltr-classic" class="mam"><img
+                      src="/ni/a/mam.gif" alt="Matching: Sight Words game" width="76" height="27" border="0"><br>
+                    Sight Words</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a3b title-inner">
+                <p class="books"><a aria-label="Sky Ride book" href="/h/ltr-lv-i/sky-ride/?sn=ltr-classic"><img
+                      src="/ni/a/li.gif" alt="">Sky Ride</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <div class="digraphs"><a aria-label="c h activity" href="/h/ltr-lv-i/ch-skill/?sn=ltr-classic">ch</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 9" class="bignumber">9</h3>
+            <div class="col-1">
+              <div class="a4 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word, Long-O game"
+                                                        href="/h/ltr-lv-o/maw-o-e/?sn=ltr-classic"><img
+                      src="/ni/a/maw-lo.svg" alt="Make-a-Word, Long-O" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Picture Find: Long-O Words game"
+                                                        href="/h/ltr-lv-o/picture-hunt-lo/?sn=ltr-classic"
+                                                        class="mam"><img src="/ni/a/pixfind.gif"
+                                                                         alt="Picture Find: Long-O Words" width="72"
+                                                                         height="30" border="0"><br>
+                    Long-O</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a4b title-inner">
+                <p class="books"><a aria-label="Robot and Mr. Mole book"
+                                    href="/h/ltr-lv-o/robot-mr-mole/?sn=ltr-classic"><img src="/ni/a/lo.gif" alt="">Robot
+                    and Mr. Mole</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <a aria-label="Chunking That Word movie" href="/h/ltr-pc-acv/vfs224374986?sn=ltr-classic" class="mam"><img
+                    src="/ni/a/vid.gif" alt="Chunk That Word" width="51" height="28" border="0"><br>
+                  Chunking</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 10" class="bignumber">10</h3>
+            <div class="col-1">
+              <div class="a5 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word, Long-U game"
+                                                        href="/h/ltr-lv-u/maw-u-e/?sn=ltr-classic"><img
+                      src="/ni/a/maw-lu.svg" alt="Make-a-Word, Long-U" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Make-a-Match: Long Vowel Review game"
+                                                        href="/h/ltr-lv-u/match-lv/?sn=ltr-classic" class="mam"><img
+                      src="/ni/a/mam.gif" alt="Make-a-Match: Long Vowel Review" width="76" height="27" border="0"><br>
+                    Long Vowel</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a5b title-inner">
+                <p class="books"><a aria-label="Dune Buggy book" href="/h/ltr-lv-u/dune-buggy/?sn=ltr-classic"><img
+                      src="/ni/a/lu.gif" alt="">Dune Buggy</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <a aria-label="The Lonely Vowel at the End of a Word movie"
+                   href="/h/ltr-lv/vfs224387967/?sn=ltr-classic" class="mam"><img src="/ni/a/vid.gif"
+                                                                                  alt="The Lonely Vowel at the End of a Word"
+                                                                                  width=51 height=28 border="0"><br>
+                  Lonely Vowel</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 11" class="bignumber">11</h3>
+            <div class="col-1">
+              <div class="a1 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word with Vowel Teams game"
+                                                        href="/h/ltr-pc-vt/maw-vt/?sn=ltr-classic"><img
+                      src="/ni/a/maw-tv.svg" alt="Make-a-Word with Vowel Teams game" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Word Sort: Vowel Teams game"
+                                                        href="/h/ltr-pc-vt/sort-vowelteam/?sn=ltr-classic"
+                                                        class="mam"><img src="/ni/a/sort.gif"
+                                                                         alt="Word Sort: Vowel Teams game"
+                                                                         width="70" height="30" border="0"><br>
+                    Vowel Teams</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a1b title-inner">
+                <p class="books"><a aria-label="Soap Boat book" href="/h/ltr-pc-vt/soap-boat/?sn=ltr-classic"><img
+                      src="/ni/a/tv.gif" alt="">Soap Boat</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <a aria-label="When Vowel Teams Go Walking movie" href="/h/ltr-pc-acv/vfs230155132?sn=ltr-classic"
+                   class="mam"><img src="/ni/a/vid.gif" alt="When Vowel Teams Go Walking" width="51" height="28"
+                                    border="0"><br>
+                  Vowel&nbsp;Teams</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 12" class="bignumber">12</h3>
+            <div class="col-1">
+              <div class="a2 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word with Control a r game"
+                                                        href="/h/ltr-pc-ar/maw-ar/?sn=ltr-classic"><img
+                      src="/ni/a/maw-ar.svg" alt="Make-a-Word with Control a r game" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw">&nbsp;</div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a2b title-inner">
+                <p class="books"><a aria-label="Car Race book" href="/h/ltr-pc-ar/car-race/?sn=ltr-classic"><img
+                      src="/ni/a/ar.gif" alt="">Car Race</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                &nbsp;
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 13" class="bignumber">13</h3>
+            <div class="col-1">
+              <div class="a3 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word with Control o r game"
+                                                        href="/h/ltr-pc-or/maw-or/?sn=ltr-classic"><img
+                      src="/ni/a/maw-or.svg" alt="Make-a-Word with Control o r game" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Picture Find: R-Controlled O game"
+                                                        href="/h/ltr-pc-or/picture-hunt-or/?sn=ltr-classic" class="mam"><img
+                      src="/ni/a/pixfind.gif" alt="Picture Find: R-Controlled O game" width="72" height="30" border="0"><br>
+                    R-Control O</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a3b title-inner">
+                <p class="books"><a aria-label="My Horse Glory book" href="/h/ltr-pc-or/my-horse-glory/?sn=ltr-classic"><img
+                      src="/ni/a/or.gif" alt="">My Horse Glory</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                &nbsp;
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 14" class="bignumber">14</h3>
+            <div class="col-1">
+              <div class="a4 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Make-a-Word with Control r game"
+                                                        href="/h/ltr-pc-er-ir-ur/maw-er-ir-ur/?sn=ltr-classic"><img
+                      src="/ni/a/maw-r.svg" alt="Make-a-Word with Control r game" width="70" border="0"></a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Word Sort: R-Controlled game"
+                                                        href="/h/ltr-pc-er-ir-ur/sort-er-ir-ur/?sn=ltr-classic"
+                                                        class="mam"><img src="/ni/a/sort.gif"
+                                                                         alt="Word Sort: R-Controlled game"
+                                                                         width="70" height="30" border="0"><br>
+                    R-Controlled</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a4b title-inner">
+                <p class="books"><a aria-label="Surfer Girl book" href="/h/ltr-pc-er-ir-ur/surfer-girl/?sn=ltr-classic"><img
+                      src="/ni/a/cr.gif" alt="">Surfer Girl</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                &nbsp;
+              </div>
+            </div>
+          </div>
+
+          <div class="title-block">
+            <h3 aria-label="Level 15" class="bignumber">15</h3>
+            <div class="col-1">
+              <div class="a5 title-inner">
+                <div style="width:70px;" class="maw"><a aria-label="Y as Long E game"
+                                                        href="/h/ltr-pc-y/picture-hunt-y/?sn=ltr-classic"
+                                                        class="mam"><img src="/ni/a/pixfind.gif"
+                                                                         alt="" width="72"
+                                                                         height="30" border="0"><br>
+                    Y as Long E</a></div>
+                <div style="width:76px;" class="maw"><a aria-label="Make-a-Match: More Vowels Review game"
+                                                        href="/h/ltr-pc-y/match-mv/?sn=ltr-classic" class="mam"><img
+                      src="/ni/a/mam.gif" alt="Make-a-Match: More Vowels Review" width="76" height="27" border="0"><br>
+                    More Vowels</a></div>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="a5b title-inner">
+                <p class="books"><a aria-label="My Family book" href="/h/ltr-pc-y/my-family/?sn=ltr-classic"><img
+                      src="/ni/a/yv.gif" alt="">My Family</a></p>
+              </div>
+            </div>
+            <div class="col-3">
+              <div class="skills title-inner">
+                <a aria-label="Y Can Be a Vowel movie" href="/h/ltr-sv/vfs224388487/?sn=ltr-classic" class="mam"><img
+                    src="/ni/a/vid.gif" alt="Y Can Be a Vowel" width="51" height="28" border="0"><br>
+                  Y as a Vowel</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="third-col">&nbsp;</div>
+      </div>
+    </div>
+    <div class="ltr-right-block">
+      <div id="seasonal">
+        <h2 style="position: absolute;left: -10000px;top: auto;width: 1px;height: 1px;overflow: hidden;">Seasonal Activities</h2>
+        
+        <p>
+            <a href="/h/holiday/calendar/?sn=ltr-classic" aria-label="Let's Make a Calendar">
+            <img src="/h/_images/ltr/classic/h-calendar.gif" alt=""><br>Calendar</a>
+        </p>
+        
+        <p><a href="/h/holiday/valentine/?sn=ltr-classic" aria-label="Make a Valentine">
+            <img src="/h/_images/ltr/classic/h-valentine-15.gif" alt=""><br>Valentine</a>
+        </p>
+        
+        <p><a href="/h/holiday/hundredthday/?sn=ltr-classic" aria-label="Hundredth Day of School"><img src="/h/_images/ltr/classic/h-hundredth.gif"
+                                                                  alt=""><br>100th Day!</a></p>
+        <p><a href="/h/holiday/clover/?sn=ltr-classic" aria-label="Find a Four Leaf Clover"><img src="/h/_images/ltr/classic/h-clover.gif"
+                                                            alt=""><br>Clover</a></p>
+        <p><a href="/h/holiday/earthday/?sn=ltr-classic" aria-label="Every Day is Earth Day!"><img src="/h/_images/ltr/classic/h-earth.gif"
+                                                              alt=""><br>Earth Day</a></p>
+        <p><a href="/h/holiday/spring-wordhunt/?sn=ltr-classic" aria-label="Go on a Word Hunt"><img src="/h/_images/ltr/classic/h-spring.gif"
+                                                                     alt=""><br>Word Hunt</a></p>
+        <p><a href="/h/holiday/gardenshop/?sn=ltr-classic" aria-label="Plant a Flower"><img src="/h/_images/ltr/classic/h-garden.gif"
+                                                                alt=""><br>Flower</a></p>
+        <p><a href="/h/holiday/grandparents/?sn=ltr-classic" aria-label="Grandparents Day, Let's write a letter!"><img src="/h/_images/ltr/classic/h-gparentsday.gif"
+                                                                  alt=""><br>Grandparent</a>
+        </p>
+        <p><a href="/h/holiday/pumpkin/?sn=ltr-classic" aria-label="Pumpkin Patch"><img src="/h/_images/ltr/classic/h-pumpkin.gif"
+                                                             alt=""><br>Pumpkin</a></p>
+        <p><a href="/h/holiday/turkey/?sn=ltr-classic" aria-label="Silly Turkey"><img src="/h/_images/ltr/classic/h-turkey.gif"
+                                                            alt=""><br>Turkey</a></p>
+        <p><a href="/h/holiday/gingerbread/?sn=ltr-classic" aria-label="Make a Gingerbread Boy or Girl"><img src="/h/_images/ltr/classic/h-gingerbread.gif"
+                                                                 alt=""><br>Gingerbread</a>
+        </p>
+        <p><a href="/h/holiday/snowman/?sn=ltr-classic" aria-label="Make a Snowman"><img src="/h/_images/ltr/classic/h-snowman.gif"
+                                                             alt=""><br>Snowman</a></p>
+        <p><a href="/h/holiday/groundhog/?sn=ltr-classic" aria-label="Groundhog's Day"><img src="/h/_images/ltr/classic/h-groundhog.gif"
+                                                               alt=""><br>Groundhog</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ltr-bottom-block">
+    <div class="textbottom">Please see Starfall's how-to-teach-reading page, <a
+        href="https://teach.starfall.com/lv/resources/information/how-to-read">Learn to Read with Phonics, Fluency, and
+        Comprehension</a>, and print the <a href="https://teach.starfall.com/lv/resources/information/phonics">Free
+        Phonics Printouts</a> for children. Starfall™ books, games, movies, and songs follow a research-based method of
+      systematic phonics starting with consonant-vowel-consonant (CVC) words. Emergent readers gain confidence as they
+      progress to long vowels and other letter-sound relationships such as digraphs. <br/><br/>Brought to you by Zac the Rat™, Peg the Hen™, and Gus the Duck™.
+      <br />StarfallⓇ Where Children Have Fun Learning to ReadⓇ
+    </div>
+  </div>
+</main>
+<div class="logoInfoShare"><img src="/gi/starfall-2017.png" alt="Starfall" id="logo"/></div>
+<img src="/h/_images/index/scriptt-all-ltr-classic.gif" aria-hidden="true" alt="" style="display:none;"/>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"use_cases\":[{\"use_case_id\":\"uc-1\",\"problem\":\"Родитель хочет защитить своих детей в интернете, но в загруженных материалах нет подробного описания интерфейса и шагов настройки приложения Kaspersky Safe Kids.\",\"target_user\":\"Родитель\",\"workflow\":[\"Открыть главную страницу продукта или партнерский ресурс с информацией о тарифах (например, Kaspersky Standard, Plus или Premium), где упоминается Kaspersky Safe Kids.\",\"Ознакомиться с базовыми упоминаниями продукта в составе пакетов (например, получение Kaspersky Safe Kids в качестве бонуса на 1 год).\",\"Зафиксировать отсутствие подробного интерфейсного руководства по настройке родительского контроля на конкретных устройствах.\"],\"expected_output\":\"Понимание того, что Kaspersky Safe Kids входит в состав комплексных планов защиты, однако для детального workflow настройки требуются дополнительные документы.\",\"required_features\":[],\"limitations\":[\"В предоставленных страницах содержатся лишь общие упоминания Kaspersky Safe Kids в рамках тарифных планов и промо-предложений, без детального описания пошаговых сценариев использования.\"\"Отсутствуют спецификации конфигурации ограничений по времени или фильтрации контента.\"],\"missing_evidence\":[\"Не хватает официальной документации или руководства пользователя Kaspersky Safe Kids с детальным описанием шагов настройки на стороне родителя и ребенка.\"],\"evidence\":[{\"source_url\":\"https://usa.kaspersky.com/?ignoreredirects=true\",\"source_type\":\"official\",\"exact_quote\":\"Kaspersky Safe Kids 1 YEAR FREE\",\"supports\":\"Упоминание наличия Kaspersky Safe Kids в предложениях продуктов.\"}]}],\"alternatives\":[{\"name\":\"Комплексные тарифы Kaspersky Standard, Plus, Premium\",\"note\":\"Включают антивирусные функции и различные уровни защиты, включая предложение Kaspersky Safe Kids.\",\"exact_quote\":\"Kaspersky Safe Kids 1 YEAR FREE\",\"source_url\":\"https://usa.kaspersky.com/?ignoreredirects=true\"}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vlkp07e1KJ3D+Tuc7Mumhs8MbU+nTEdgqXBy1QVwtd7vE+TpyRr80SJOA89oEN/mPkEIX93NHcUA67JLY0G2Z57NbAujQb0L5tP+003ldd4o8wg5Pff8uirhislEaPhxwP6XFvGjqRZR6gJqMOQ6FmP3fkdSgIWdWLeP1ShJaUlK5QQPxySvRaFE0BhKB6wtZcwQ/sOnJfcbS4pTc="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 26796,
+    "candidatesTokenCount": 416,
+    "totalTokenCount": 27212,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26796
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Gdgya6OvIsj728oPuPr2mAQ"
+}

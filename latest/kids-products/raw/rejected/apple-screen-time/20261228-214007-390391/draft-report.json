@@ -1,0 +1,80 @@
+{
+  "slug": "apple-screen-time",
+  "itemName": "Apple Screen Time",
+  "runId": "20261228-214007-390391",
+  "evaluatedAt": "2026-12-28T21:44:15Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "publishable": false,
+  "supportedCount": 1,
+  "rejectedCount": 1,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": false,
+  "indexabilityIssues": [
+    "insufficient_faq_for_indexability"
+  ],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Это встроенный инструмент для настройки экранного времени на устройствах Apple, который помогает родителям следить за активностью детей. Функция полезна тем, кто хочет контролировать использование гаджетов в семье.",
+    "pros": [
+      "Помогает следить за экранным временем ребёнка"
+    ],
+    "tradeoffs": [
+      "Некоторые функции Apple Intelligence, которые работают через серверные модели, имеют ежедневные лимиты использования, поэтому иногда доступ к ним может временно ограничиваться."
+    ],
+    "verdict": "Инструмент подойдёт семьям, использующим технику Apple и желающим управлять цифровыми привычками детей. Тем, кто активно задействует облачные функции искусственного интеллекта, стоит учитывать существующие лимиты.",
+    "faq": [
+      {
+        "q": "А как быть с новыми функциями умного помощника?",
+        "a": "Определённые функции Apple Intelligence, которые опираются на серверные модели, ограничены ежедневными лимитами использования."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (20) на 2026-12-28.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-adb5215fde09",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Функция Siri AI доступa в бета-версии для пользователей младше 13 лет в ограниченном режиме.",
+      "reason": "В утверждении добавлено упоминание бета-версии, которого нет в отрывке."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-apple-screen-time-1",
+    "itemId": "apple-screen-time",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Apple Screen Time: draft v1 (1 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-9bda757458e0"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-28T21:44:15Z"
+  }
+}

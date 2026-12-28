@@ -1,0 +1,169 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет узнать подробности гарантии или получить помощь по обслуживанию устройств в службе поддержки Apple",
+      "target_user": "владелец устройств Apple",
+      "workflow": [
+        "Перейти на официальный сайт поддержки Apple",
+        "Войти с помощью своего учетной записи Apple Account или обратиться к разделам справки и обслуживания"
+      ],
+      "expected_output": "получение информации о гарантии, статусе ремонта или связи со службой поддержки",
+      "required_features": [],
+      "limitations": [
+        "на загруженных страницах нет детальной информации непосредственно о функции Screen Time (Экранное время), представлены общие разделы поддержки и ремонта устройств"
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.40)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://support.apple.com/",
+          "source_type": "official",
+          "exact_quote": "Official Apple Support Apple Store Mac iPad iPhone Watch Vision AirPods Home Entertainment Accessories Support 0 + Apple Support Need help? Start here.",
+          "supports": "информация о стартовой странице службы поддержки Apple",
+          "request_id": "d164e8d0d1c6440f9f05cd5747cd8cc8",
+          "run_id": "20261228-214007-390391",
+          "material_id": "8dc178aeb72de346ad09a369d37cbe3fb09c7c743e4d95c4616e1f8e1fe10b3f",
+          "body_sha256": "914d986cd6ec39f7a198a1fe5234d73142eec0609935a19e46c776f977cf8ffa",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "d164e8d0d1c6440f9f05cd5747cd8cc8",
+            "run_id": "20261228-214007-390391",
+            "attempt_id": "d164e8d0d1c6440f9f05cd5747cd8cc8:0",
+            "attempt_index": 0,
+            "attempt_request_id": "d164e8d0d1c6440f9f05cd5747cd8cc8",
+            "parent_request_id": null,
+            "root_request_id": "d164e8d0d1c6440f9f05cd5747cd8cc8",
+            "url": "https://support.apple.com/",
+            "requested_url": "https://support.apple.com/",
+            "final_url": "https://support.apple.com/",
+            "via": "direct",
+            "transport_url": "https://support.apple.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Thu, 17 Dec 2026 03:17:03 GMT",
+              "ETag": "\"1f9e6-662cbd34a29c0\"",
+              "Date": "Mon, 28 Dec 2026 21:43:57 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Thu, 17 Dec 2026 03:17:03 GMT",
+              "ETag": "\"1f9e6-662cbd34a29c0\"",
+              "Date": "Mon, 28 Dec 2026 21:43:57 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 129510,
+            "sha256": "914d986cd6ec39f7a198a1fe5234d73142eec0609935a19e46c776f977cf8ffa",
+            "body_file": "/var/lib/megacatalog-kids-products/research/apple-screen-time/gemini-runs/20261228-214007-390391/raw-http/d164e8d0d1c6440f9f05cd5747cd8cc8-f984341897cb229e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-28T21:43:57Z",
+            "elapsed_ms": 28,
+            "error": null,
+            "outcome": "received",
+            "url_id": null,
+            "discovery_method": null,
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok",
+            "daily_index_path": "/var/lib/megacatalog-kids-products/raw-http/2026-12-28/index.jsonl",
+            "daily_index_saved": true,
+            "attempt_records": [
+              {
+                "schema_version": 1,
+                "kind": "raw-http",
+                "request_id": "d164e8d0d1c6440f9f05cd5747cd8cc8",
+                "run_id": "20261228-214007-390391",
+                "attempt_id": "d164e8d0d1c6440f9f05cd5747cd8cc8:0",
+                "attempt_index": 0,
+                "attempt_request_id": "d164e8d0d1c6440f9f05cd5747cd8cc8",
+                "parent_request_id": null,
+                "root_request_id": "d164e8d0d1c6440f9f05cd5747cd8cc8",
+                "url": "https://support.apple.com/",
+                "requested_url": "https://support.apple.com/",
+                "final_url": "https://support.apple.com/",
+                "via": "direct",
+                "transport_url": "https://support.apple.com/",
+                "fallback_reason": null,
+                "http_status": 200,
+                "target_http_status": 200,
+                "proxy_http_status": null,
+                "content_type": "text/html",
+                "charset": "utf-8",
+                "headers": {
+                  "Content-Type": "text/html; charset=UTF-8",
+                  "Last-Modified": "Thu, 17 Dec 2026 03:17:03 GMT",
+                  "ETag": "\"1f9e6-662cbd34a29c0\"",
+                  "Date": "Mon, 28 Dec 2026 21:43:57 GMT"
+                },
+                "response_headers": {
+                  "Content-Type": "text/html; charset=UTF-8",
+                  "Last-Modified": "Thu, 17 Dec 2026 03:17:03 GMT",
+                  "ETag": "\"1f9e6-662cbd34a29c0\"",
+                  "Date": "Mon, 28 Dec 2026 21:43:57 GMT"
+                },
+                "body_truncated": false,
+                "bytes": 129510,
+                "sha256": "914d986cd6ec39f7a198a1fe5234d73142eec0609935a19e46c776f977cf8ffa",
+                "body_file": "/var/lib/megacatalog-kids-products/research/apple-screen-time/gemini-runs/20261228-214007-390391/raw-http/d164e8d0d1c6440f9f05cd5747cd8cc8-f984341897cb229e-0.body",
+                "body_representation": "response_bytes",
+                "received_at": "2026-12-28T21:43:57Z",
+                "elapsed_ms": 28,
+                "error": null,
+                "outcome": "received",
+                "url_id": null,
+                "discovery_method": null,
+                "source_sitemap_url": null,
+                "content_status": "valid_content",
+                "usable": true,
+                "reason": "ok",
+                "daily_index_path": "/var/lib/megacatalog-kids-products/raw-http/2026-12-28/index.jsonl",
+                "daily_index_saved": true
+              }
+            ]
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Служба поддержки Apple и руководство пользователя",
+        "candidate_name": "Служба поддержки Apple и руководство пользователя",
+        "candidate_url": null,
+        "source_url": "https://support.apple.com/tv",
+        "checked_at": "2026-12-28T21:44:02Z",
+        "quote": "Browse the Apple TV User Guide",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

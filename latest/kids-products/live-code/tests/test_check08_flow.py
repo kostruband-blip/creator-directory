@@ -98,8 +98,11 @@ class FlowTests(unittest.TestCase):
             records = [json.loads(line) for line in (root/"raw-http/index.jsonl").read_text().splitlines()]
             self.assertEqual(len(records),2)
             self.assertEqual([r["http_status"] for r in records],[404,200])
+            self.assertNotEqual(records[0]["request_id"],records[1]["request_id"])
+            self.assertEqual(records[1]["parent_request_id"],records[0]["request_id"])
+            self.assertEqual(records[1]["request_id"],result["request_id"])
             for record in records:
-                self.assertEqual(record["request_id"],result["request_id"])
+                self.assertEqual(record["root_request_id"],records[0]["request_id"])
                 self.assertEqual(record["run_id"],root.name)
                 data=Path(record["body_file"]).read_bytes()
                 self.assertRegex(record["sha256"],r"^[0-9a-f]{64}$")

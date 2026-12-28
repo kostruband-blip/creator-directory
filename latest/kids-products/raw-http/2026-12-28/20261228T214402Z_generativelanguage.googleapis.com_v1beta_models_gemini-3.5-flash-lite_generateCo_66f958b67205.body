@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"use_cases\":[{\"use_case_id\":\"uc-1\",\"problem\":\"Пользователь хочет узнать подробности гарантии или получить помощь по обслуживанию устройств в службе поддержки Apple\",\"target_user\":\"владелец устройств Apple\",\"workflow\":[\"Перейти на официальный сайт поддержки Apple\",\"Войти с помощью своего учетной записи Apple Account или обратиться к разделам справки и обслуживания\"],\"expected_output\":\"получение информации о гарантии, статусе ремонта или связи со службой поддержки\",\"required_features\":[],\"limitations\":[\"на загруженных страницах нет детальной информации непосредственно о функции Screen Time (Экранное время), представлены общие разделы поддержки и ремонта устройств\"],\"missing_evidence\":[\"страницы официальной документации по настройке Screen Time и родительскому контролю\"],\"evidence\":[{\"source_url\":\"https://support.apple.com/\",\"source_type\":\"official\",\"exact_quote\":\"Official Apple Support Apple Store Mac iPad iPhone Watch Vision AirPods Home Entertainment Accessories Support 0 + Apple Support Need help? Start here.\",\"supports\":\"информация о стартовой странице службы поддержки Apple\"}]}],\"alternatives\":[{\"name\":\"Служба поддержки Apple и руководство пользователя\",\"note\":\"Поскольку страницы по Screen Time отсутствуют в источниках, для настройки экранного времени рекомендуется обратиться к соответствующим официальным руководствам Apple\",\"exact_quote\":\"Browse the Apple TV User Guide\",\"source_url\":\"https://support.apple.com/tv\"}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3s97wxXlGA4OOJ8Cj22HC5TK2CWYHiYIIDku00GMmdw22FWjY8VjFzuGZEuaw0eWfixb4bcUCjZqgDsgGBC/tw+IcZFNrRVyZRsxImvQOn03n7ejHUnWBRrqjIuyn3joesrWtr/VIfx7nMCE8WsxR9OHXtq34Xw8P5s7PgNwhll+9cvdhcUzYzQfzOVwtJFu/jbL3isRWUj6sl5QYo="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 14299,
+    "candidatesTokenCount": 298,
+    "totalTokenCount": 14597,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14299
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "INgya7WUIqqgkdUP9PmBsQ4"
+}

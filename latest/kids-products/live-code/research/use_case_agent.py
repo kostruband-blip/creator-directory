@@ -259,45 +259,124 @@ def _relationship_evidence(name: str, item_name: str, source_map: dict) -> dict 
                     owner = re.sub(r"[^\w]","",match.group(1).lower())
                     found.append((owner,url,sentence.strip(),hashlib.sha256(str(text).encode()).hexdigest()))
         owners[product]=found
-    def decision(reason, entries):
-        return {"reason":reason,"relationship":reason,"verification_status":"verified",
-                "relationship_evidence":[{"source_url":u,"quote":q,"source_text_sha256":h} for _,u,q,h in entries]}
+    def decision(reason, entries, established_entity=None):
+        return {
+            "reason": reason,
+            "relationship": reason,
+            "relationship_type": reason,
+            "diagnostic_basis": reason,
+            "established_entity": established_entity,
+            "verification_status": "verified",
+            "relationship_evidence": [
+                {"source_url": u, "quote": q, "source_text_sha256": h}
+                for _, u, q, h in entries
+            ],
+        }
     for owner,url,quote,digest in owners.get(name,[]):
         if owner==re.sub(r"[^\w]","",item_name.lower()):
-            return decision("same_company_product",[(owner,url,quote,digest)])
+            return decision("same_company_product",[(owner,url,quote,digest)],established_entity=owner or item_name)
         for target in owners.get(item_name,[]):
-            if owner and owner==target[0]:return decision("same_company_product",[(owner,url,quote,digest),target])
+            if owner and owner==target[0]:
+                return decision("same_company_product",[(owner,url,quote,digest),target],established_entity=owner)
     for url,text in source_map.items():
         for sentence in re.split(r"[.\n;]+",str(text)):
             if _NEGATION.search(sentence):continue
             for relation, pattern in (
+                ("same_brand_product",bound(name)+r"\s+is\s+(?:a |an )?(?:product|line|app|sub[- ]brand)\s+(?:under|within|in)\s+the\s+"+bound(item_name)+r"\s+brand"),
                 ("own_feature",bound(name)+r"\s+is\s+(?:a |an )?(?:built-in )?feature of\s+"+bound(item_name)),
                 ("white_label",bound(name)+r"\s+is\s+(?:a |an )?white[- ]label (?:product|solution|offering) (?:of|for)\s+"+bound(item_name)),
                 ("partner_program",bound(name)+r"\s+is\s+(?:part of |a product in )?"+bound(item_name)+r"(?:'s)?\s+(?:partner|reseller) (?:program|offering)")):
                 if re.search(pattern,sentence,re.I):
-                    return decision(relation,[("",url,sentence.strip(),hashlib.sha256(str(text).encode()).hexdigest())])
+                    return decision(relation,[("",url,sentence.strip(),hashlib.sha256(str(text).encode()).hexdigest())],established_entity=item_name)
     return None
 
 
 def classify_alternative(alt: dict, item_name: str, brand: str,
-                         source_map: dict, *, official_sources=None) -> dict:
+                         source_map: dict, *, official_sources=None,
+                         source_checked_at: dict | None = None,
+                         checked_at: str | None = None,
+                         final_decision_override: str | None = None) -> dict:
+    """Evidence-based alternative candidate verification.
+
+    No hardcoded brand ownership lists (no Piknik / Sago Mini / Toca Boca /
+    Originator hardcoding). Shared integrations, subscriptions, or partnerships
+    alone never emit same_company_product. `independence_unverified` means
+    only insufficient evidence — neither independence nor ownership.
+    `final_decision` is stored separately from `diagnostic_basis`.
+    """
+    from datetime import datetime, timezone
     name,quote,su=(_WS(alt.get(k)) for k in ("name","exact_quote","source_url"))
-    base={"candidate_name":name or None,"candidate_url":alt.get("url"),
-          "source_url":su or None,"quote":quote or None}
+    actual_checked_at = (
+        (source_checked_at or {}).get(su)
+        or checked_at
+        or alt.get("checked_at")
+        or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    )
+    base={
+        "candidate_name": name or None,
+        "candidate_url": alt.get("url"),
+        "source_url": su or None,
+        "checked_at": actual_checked_at if su else None,
+        "quote": quote or None,
+        "established_entity": None,
+        "relationship_type": None,
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+    }
     official = source_map if official_sources is None else {u:t for u,t in source_map.items() if u in official_sources}
     relation = _relationship_evidence(name,item_name,official) if name else None
     if relation:
-        return {**base,"decision":"rejected",**relation,"evidence_kind":"official_relationship_statement"}
+        rel_src = (relation.get("relationship_evidence") or [{}])[0].get("source_url") or su or None
+        rel_checked = (source_checked_at or {}).get(rel_src) or actual_checked_at
+        final_dec = final_decision_override if final_decision_override in {"include", "exclude", "pending_review"} else "exclude"
+        return {
+            **base,
+            **relation,
+            "source_url": rel_src,
+            "checked_at": rel_checked,
+            "decision": "rejected" if final_dec != "include" else "accepted",
+            "final_decision": final_dec,
+            "evidence_kind": "official_relationship_statement",
+        }
     if not name or not quote or len(quote)<10 or su not in source_map or quote.lower() not in source_map[su].lower():
         reason="ownership_unverified" if name and _same_brand_or_company(name,brand) else "not_comparable"
-        return {**base,"decision":"rejected","reason":reason,"verification_status":"unverified"}
-    # A similar name, integration or common partner alone is not ownership.
+        final_dec = final_decision_override if final_decision_override in {"include", "exclude", "pending_review"} else "exclude"
+        return {
+            **base,
+            "decision": "rejected",
+            "final_decision": final_dec,
+            "reason": reason,
+            "relationship_type": "unverified",
+            "diagnostic_basis": "independence_unverified",
+            "verification_status": "unverified",
+        }
+    # A similar name, integration, subscription, or common partner alone is not ownership.
     confirmed,kind=_independence_confirmed(name,quote,"",su,source_map[su])
     if not confirmed:
-        return {**base,"decision":"rejected","reason":"independence_unverified",
-                "evidence_kind":kind,"verification_status":"unverified"}
-    return {**base,"decision":"accepted","evidence_kind":kind,
-            "accept_reason":"independence_statement_bound_to_candidate","verification_status":"verified"}
+        final_dec = final_decision_override if final_decision_override in {"include", "exclude", "pending_review"} else "pending_review"
+        return {
+            **base,
+            "decision": "rejected",
+            "final_decision": final_dec,
+            "reason": "independence_unverified",
+            "relationship_type": "unverified",
+            "diagnostic_basis": "independence_unverified",
+            "evidence_kind": kind,
+            "verification_status": "unverified",
+        }
+    final_dec = final_decision_override if final_decision_override in {"include", "exclude", "pending_review"} else "include"
+    return {
+        **base,
+        "decision": "accepted" if final_dec == "include" else "rejected",
+        "final_decision": final_dec,
+        "relationship_type": "independent",
+        "diagnostic_basis": "independence_unverified" if final_dec == "pending_review" else "independent_verified",
+        "established_entity": name,
+        "relationship_evidence": [{"source_url": su, "quote": quote}],
+        "evidence_kind": kind,
+        "accept_reason": "independence_statement_bound_to_candidate",
+        "verification_status": "verified",
+    }
 
 
 def validate_use_case(uc: dict, page_texts: list[str], *,

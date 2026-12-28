@@ -1,0 +1,22 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "counts": {
+    "inconclusive": 2,
+    "entailed": 1
+  },
+  "assessments": {
+    "clm-c35173f8854d": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке указано 'Kaspersky Safe Kids 1 YEAR FREE', но нет упоминания плана Kaspersky Standard."
+    },
+    "clm-68b70111f860": {
+      "verdict": "inconclusive",
+      "reason": "Отрывок говорит о 30-дневной пробной версии, а не о гарантии возврата денег."
+    },
+    "clm-69ef1a481bc5": {
+      "verdict": "entailed",
+      "reason": "Отрывок из отзыва подтверждает использование на семейных устройствах, включая подростков."
+    }
+  },
+  "diagnostics": {}
+}
