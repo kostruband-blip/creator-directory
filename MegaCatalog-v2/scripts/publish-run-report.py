@@ -53,6 +53,9 @@ def copy_latest_run(slug: str, runs_root: pathlib.Path, bucket: str):
 
 ds_p = MC_EXPORTS_DIR / "auto-approved-dataset.json"
 ds = json.loads(ds_p.read_text(encoding="utf-8")) if ds_p.exists() else {}
+# AUD-09: schema gate на approved-dataset до использования.
+from scripts.schema_version import validate_artifact_version as _validate_ds2
+_validate_ds2(ds, "approved-dataset")
 items = ds if isinstance(ds, list) else (ds.get("items") or [])
 approved_slugs = [x.get("slug") for x in items if isinstance(x, dict) and x.get("slug")]
 
@@ -109,7 +112,10 @@ if _ds_status_p.exists():
     except Exception:
         _deploy_status = {}
 
+from scripts.schema_version import CURRENT_SCHEMA_VERSION
+
 status = {
+    "schema_version": CURRENT_SCHEMA_VERSION,  # AUD-09: run-manifest
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "catalog": MC_CATALOG or "main",

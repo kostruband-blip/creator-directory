@@ -70,3 +70,78 @@ def normalize_schema_version(obj) -> tuple:
 def is_unknown_future(obj) -> bool:
     """Признак неизвестной будущей версии схемы (явный отказ)."""
     return normalize_schema_version(obj)[1] == SCHEMA_STATUS_UNKNOWN_FUTURE
+
+
+# ---------------------------------------------------------------------------
+# AUD-09: version gate для production readers артефактов.
+
+# Поддерживаемые типы артефактов и их актуальные версии. Форматы —
+# фактические production-форматы (dossier — схема "stage4-dossier-v1",
+# evidence-store/approved-dataset/run-manifest — текущий формат без
+# явного version-поля = legacy-совместимый).
+UNKNOWN_ARTIFACT_TYPE = "unknown_artifact_type"
+
+SUPPORTED_ARTIFACT_TYPES = frozenset({
+    "dossier", "evidence-store", "run-manifest", "raw-http-manifest",
+    "approved-dataset",
+})
+
+# Версия dossier по фактическому формату (research_engine.py:268).
+DOSSIER_SCHEMA_VERSION = "stage4-dossier-v1"
+
+
+class ArtifactVersionError(ValueError):
+    """Артефакт с неизвестным типом или неизвестной будущей версией."""
+
+    def __init__(self, message: str, artifact_type: str = "",
+                 version=None):
+        self.artifact_type = artifact_type
+        self.version = version
+        super().__init__(message)
+
+
+def _read_dossier_version(obj) -> str | None:
+    if isinstance(obj, dict):
+        v = obj.get("schemaVersion")
+        return v if isinstance(v, str) and v else None
+    return None
+
+
+def validate_artifact_version(obj, artifact_type: str):
+    """AUD-09: проверка версии артефакта в production reader.
+
+    Возвращает статус: "current" / "legacy" / "unknown_future".
+    Неизвестный тип — UNKNOWN_ARTIFACT_TYPE (ArtifactVersionError).
+    Неизвестная будущая версия — явная ошибка. Отсутствующая версия —
+    legacy (совместимость старого формата, не коррупция).
+
+    dossier: schemaVersion == "stage4-dossier-v1"; другое значение —
+    ошибка (некорректная/будущая схема).
+    evidence-store / run-manifest / approved-dataset: schema_version
+    (int) по политике normalize_schema_version; отсутствие — legacy.
+    raw-http-manifest: запись (dict) с schema_version (int).
+    """
+    if artifact_type not in SUPPORTED_ARTIFACT_TYPES:
+        raise ArtifactVersionError(
+            f"unknown artifact type: {artifact_type!r}",
+            artifact_type=artifact_type)
+    if artifact_type == "dossier":
+        v = _read_dossier_version(obj)
+        if v is None:
+            return SCHEMA_STATUS_LEGACY
+        if v == DOSSIER_SCHEMA_VERSION:
+            return SCHEMA_STATUS_CURRENT
+        raise ArtifactVersionError(
+            f"unsupported dossier schemaVersion: {v!r}",
+            artifact_type=artifact_type, version=v)
+    # Int-версия по общей политике (absence — legacy, не ошибка).
+    version = read_schema_version(obj)
+    if version is None:
+        return SCHEMA_STATUS_LEGACY
+    if version == CURRENT_SCHEMA_VERSION:
+        return SCHEMA_STATUS_CURRENT
+    if version > CURRENT_SCHEMA_VERSION:
+        raise ArtifactVersionError(
+            f"unknown future schema_version {version} for "
+            f"{artifact_type}", artifact_type=artifact_type, version=version)
+    return SCHEMA_STATUS_LEGACY

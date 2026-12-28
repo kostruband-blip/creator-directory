@@ -409,6 +409,9 @@ def run_for_slug(slug: str) -> dict:
         return {"slug": slug, "status": "no_bundle"}
     run_dir = runs[-1]
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
+    # AUD-09: schema gate до использования содержимого.
+    from scripts.schema_version import validate_artifact_version
+    validate_artifact_version(bundle, "evidence-store")
     item_name = bundle.get("itemName") or slug
     base_url = next(
         (s.get("url") for s in (bundle.get("sources") or []) if s.get("type") == "official" and s.get("url")),

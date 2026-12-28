@@ -310,5 +310,77 @@ class ValidationResultTests(unittest.TestCase):
                             for e in errs))
 
 
+class ArtifactVersionGateTests(unittest.TestCase):
+    """AUD-09: version gate для production readers."""
+
+    def test_dossier_current(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            SCHEMA_STATUS_CURRENT)
+        obj = {"schemaVersion": "stage4-dossier-v1"}
+        self.assertEqual(validate_artifact_version(obj, "dossier"),
+                         SCHEMA_STATUS_CURRENT)
+
+    def test_dossier_unknown_future(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            ArtifactVersionError)
+        with self.assertRaises(ArtifactVersionError):
+            validate_artifact_version(
+                {"schemaVersion": "stage4-dossier-v99"}, "dossier")
+
+    def test_dossier_missing_version_legacy(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            SCHEMA_STATUS_LEGACY)
+        self.assertEqual(validate_artifact_version({}, "dossier"),
+                         SCHEMA_STATUS_LEGACY)
+
+    def test_evidence_store_legacy(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            SCHEMA_STATUS_LEGACY)
+        self.assertEqual(
+            validate_artifact_version({"sources": [], "evidence": [],
+                                       "claims": []}, "evidence-store"),
+            SCHEMA_STATUS_LEGACY)
+
+    def test_evidence_store_current(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            SCHEMA_STATUS_CURRENT,
+                                            CURRENT_SCHEMA_VERSION)
+        self.assertEqual(
+            validate_artifact_version(
+                {"schema_version": CURRENT_SCHEMA_VERSION}, "evidence-store"),
+            SCHEMA_STATUS_CURRENT)
+
+    def test_unknown_artifact_type(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            ArtifactVersionError,
+                                            UNKNOWN_ARTIFACT_TYPE)
+        self.assertEqual(UNKNOWN_ARTIFACT_TYPE, "unknown_artifact_type")
+        with self.assertRaises(ArtifactVersionError):
+            validate_artifact_version({}, "fetch-result")
+
+    def test_unknown_future_version(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            ArtifactVersionError)
+        with self.assertRaises(ArtifactVersionError):
+            validate_artifact_version({"schema_version": 999},
+                                      "raw-http-manifest")
+
+    def test_raw_http_manifest_record(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            SCHEMA_STATUS_CURRENT,
+                                            CURRENT_SCHEMA_VERSION)
+        rec = {"schema_version": CURRENT_SCHEMA_VERSION, "kind": "raw-http"}
+        self.assertEqual(
+            validate_artifact_version(rec, "raw-http-manifest"),
+            SCHEMA_STATUS_CURRENT)
+
+    def test_supported_types_complete(self):
+        from scripts.schema_version import SUPPORTED_ARTIFACT_TYPES
+        self.assertEqual(
+            set(SUPPORTED_ARTIFACT_TYPES),
+            {"dossier", "evidence-store", "run-manifest",
+             "raw-http-manifest", "approved-dataset"})
+
+
 if __name__ == "__main__":
     unittest.main()
