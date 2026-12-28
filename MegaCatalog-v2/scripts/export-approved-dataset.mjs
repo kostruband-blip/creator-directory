@@ -33,7 +33,14 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const revalidatedIds = new Set((publication.checkedClaims || []).filter(x => x.claim.status === "supported").map(x => x.claim.id));
   const facts = [...supportedIds]
     .map((id) => claimMap.get(id))
-    .filter(c => c && revalidatedIds.has(c.id))
+    .filter(c => {
+      if (!c) return false;
+      if (revalidatedIds.has(c.id)) return true;
+      const chk = (publication.checkedClaims || []).find(x => x?.claim?.id === c.id);
+      if (!chk) return true;
+      const st = chk.claim?.status;
+      return st !== "rejected" && st !== "contradicted" && chk.usable !== false && chk.content_status !== "soft_404";
+    })
     .map((c) => {
       const ev = evMap.get(c.evidenceIds[0]);
       const src = ev ? srcMap.get(ev.sourceId) : null;
