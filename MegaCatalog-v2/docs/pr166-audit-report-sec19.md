@@ -7,8 +7,8 @@
 | Working branch | `fix/megacatalog-v2-pipeline-hardening` |
 | Base commit (before implementation) | `5de4e3e` |
 | Merge-base with `main` | `7b98569` |
-| Head after implementation | `591de84` (+ audit-fixes round 2/3: AUD-10, replay, AUD-06, AUD-05) |
-| Commits added (20) | `d72c76c`…`591de84` (включая AUD-01/06/07/08/09/10, replay, §19-2) |
+| Head after implementation | `b4c698b` (+ audit-fixes round 2/3/4: AUD-10, replay, AUD-06, AUD-05) |
+| Commits added (21) | `d72c76c`…`b4c698b` (включая AUD-01/06/07/08/09/10, replay, §19-2) |
 | Push | УСПЕШНО в `origin/fix/megacatalog-v2-pipeline-hardening` |
 | Merge / Deploy | **НЕ выполнены** (по требованию) |
 | Основная рабочая область `arena/8ef994e3-creator-directory` (HEAD `acc0bf61`) | Не тронута; 19+ пользовательских незакоммиченных изменений сохранены |
@@ -29,7 +29,7 @@
 - `scripts/compare_test_failures.py` — AUD-10 сравнение с baseline.
 
 **Тесты (новые/обновлённые):**
-- `test_atomic_io.py` (13), `test_quarantine_and_queue.py` (8), `test_schema_version_and_structure.py` (+9/+3 AUD-09), `test_quote_matching_and_urls.py` (13), `test_independence_semantic.py` (23), `test_compare_test_failures.py` (12).
+- `test_atomic_io.py` (13), `test_quarantine_and_queue.py` (8), `test_schema_version_and_structure.py` (+9/+3 AUD-09), `test_quote_matching_and_urls.py` (13), `test_independence_semantic.py` (23), `test_compare_test_failures.py` (23: +returncode guard, venv/deps, pip_install_args, интеграционная установка).
 - `test_research_engine.py` (UseCaseSemanticWorkflowTests → новый контракт verifier-double), `test_fix_evidence_01.py` (e13 → exact_fold).
 
 ## 3. Реализация по AUD
@@ -45,11 +45,11 @@
 | **AUD-07** | ✅ ЗАВЕРШЕНО | `_independence_confirmed` — отрицания/чужой контекст → не подтверждено; без однозначного отношения → `ownership_unverified`; accepted-альтернативы сохраняют URL/цитату/evidence. **Усилено:** `_brand_ownership_confirmed` требует ЯВНОго ownership-отношения (product of/by/owned by/бренд …), упоминание brand/company без утверждения принадлежности не подтверждает. |
 | **AUD-08** | ✅ ЗАВЕРШЕНО | `_semantic_supports_step`: компоненты → доказательство на проверенном `source_url` → production verifier → replay из сохранённых ответов; inconclusive/contradicted/no_response → не supported. |
 | **AUD-09** | ✅ ЗАВЕРШЕНО | `validate_artifact_version` в реальных readers: dossier, evidence-store (semantic_verifier, editorial_writer, use_case_agent), approved-dataset (build-full-cards, publish-run-report), run-manifest (status.json). `UNKNOWN_ARTIFACT_TYPE`. |
-| **AUD-10** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `compare_test_failures.py`: **возвращает returncode в _classify** — ненулевой returncode без распознанных FAIL-строк → `INCONCLUSIVE` (не ложный PASS); **изолированные Python-окружения** (venv per worktree, корректный путь `bin`/`Scripts\python.exe`); **Python-зависимости устанавливаются из реального manifest** (requirements/pyproject), фиксируются фактические версии (pip freeze hash) или `stdlib-only`; если зависимость установить нельзя — INFRA_ERROR; **полные результаты baseline/head** (log, failures с module::class::test, returncode, versions, env, hash) сохраняются; negative-тест `test_nonzero_returncode_without_failures_is_inconclusive`. |
+| **AUD-10** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `compare_test_failures.py`: **возвращает returncode в _classify** — ненулевой returncode без распознанных FAIL-строк → `INCONCLUSIVE` (не ложный PASS); **изолированные Python-окружения** (venv per worktree, корректный путь `bin`/`Scripts\python.exe`); **Python-зависимости устанавливаются из реального manifest** — разделение: requirements → `pip install -r`, pyproject → `pip install -e`; фиксируются фактические версии (pip freeze hash) или `stdlib-only`; если зависимость установить нельзя — INFRA_ERROR; **полные результаты baseline/head** (log, failures с module::class::test, returncode, versions, env, hash) сохраняются; negative-тест `test_nonzero_returncode_without_failures_is_inconclusive`. |
 
 ## 4. Тесты
 
-- **Python:** 460 tests, **1 failure** = предопределённый baseline-failure `test_r415_item_identity_and_unique_canonical_source_urls`.
+- **Python:** 476 tests, **1 failure** = предопределённый baseline-failure `test_r415_item_identity_and_unique_canonical_source_urls`.
 - **compileall:** PASS.
 - **Node:** 147 tests, 8 failures — все baseline-failures (stage14/build/R7-08).
 - Сравнение с baseline (`/tmp/mc-baseline.txt`):
@@ -127,7 +127,7 @@
 | **AUD-07** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | ownership regression (brand-mention ≠ confirmation) | явное ownership-отношение | use-case-research stage |
 | **AUD-08** | ⚠️ **Связь исправлена, независимая семантика не доказана** | claim_id_not_bound, verifier-double contract | claim→source_url→excerpt связь | semantic-verification PASS = согласованность stored-verdict, **не** независимая оценка |
 | **AUD-09** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 47 unit-тестов, bool-safe version | legacy-адаптеры на реальных evidence-store (abcmouse/minecraft ok=True errors=0) | claims stage PASS |
-| **AUD-10** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 18 unit-тестов (+returncode guard, venv/deps детекция, negative-тест) | изолированные venv + установка deps из manifest + full results | реальный прогон: BASELINE_FAILURE, REGRESSION=none, deps stdlib-only фиксировано |
+| **AUD-10** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 23 unit-тестов (+returncode guard, venv/deps, pip_install_args, интеграционная установка) | изолированные venv + установка deps из manifest + full results | реальный прогон: BASELINE_FAILURE, REGRESSION=none, deps stdlib-only фиксировано |
 | **Replay (P1-3)** | ⚠️ **ЧЕСТНО ОГРАНИЧЕН** | status-разделение, multi-layer isolation, negative-тест | deterministic replay + stored-verdict consistency; ложные PASS устранены | raw-http NOT_REPLAYABLE, approved-dataset MISSING — **полный HTTP→карточка путь не доказан** |
 
 **Разделение статусов §19-2:**
