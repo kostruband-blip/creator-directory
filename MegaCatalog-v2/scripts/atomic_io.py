@@ -104,6 +104,10 @@ def atomic_replace(path: Path, data: bytes) -> bool:
     """Атомарно заменить/создать файл (crash-durable на POSIX).
 
     write -> fsync(file) -> os.replace -> fsync(parent dir).
+    Возвращает True только если выполнены оба подтверждения: fsync файла
+    и fsync каталога. Если fsync каталога не выполнен (например, не
+    поддерживается или OSError) — возвращает False: durability не
+    гарантирована, caller должен об этом знать (AUD-06).
     """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -114,11 +118,13 @@ def atomic_replace(path: Path, data: bytes) -> bool:
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
+        # AUD-06: результат fsync каталога фиксируется, не игнорируется.
+        # Если подтверждение каталога не выполнено — False (durability
+        # не гарантирована), caller может реагировать.
+        return _fsync_dir(path.parent)
     finally:
         if os.path.exists(tmp):
             os.unlink(tmp)
-    _fsync_dir(path.parent)
-    return True
 
 
 def atomic_create(path: Path, data: bytes) -> bool:

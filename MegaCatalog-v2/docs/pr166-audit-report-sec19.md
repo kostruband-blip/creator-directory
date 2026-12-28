@@ -7,8 +7,8 @@
 | Working branch | `fix/megacatalog-v2-pipeline-hardening` |
 | Base commit (before implementation) | `5de4e3e` |
 | Merge-base with `main` | `7b98569` |
-| Head after implementation | `8480c37` |
-| Commits added (6) | `d72c76c`, `58f7f6d`, `fd98bdb`, `27acf4d`, `701fd2c`, `8480c37` |
+| Head after implementation | `67c666b` (+ audit-fixes: AUD-10, replay, AUD-06) |
+| Commits added (14) | `d72c76c`…`67c666b` (включая AUD-01/06/07/08/09/10, replay, §19-2) |
 | Push | УСПЕШНО в `origin/fix/megacatalog-v2-pipeline-hardening` |
 | Merge / Deploy | **НЕ выполнены** (по требованию) |
 | Основная рабочая область `arena/8ef994e3-creator-directory` (HEAD `acc0bf61`) | Не тронута; 19+ пользовательских незакоммиченных изменений сохранены |
@@ -40,12 +40,12 @@
 | **AUD-02** | ✅ ЗАВЕРШЕНО | `validate_structure_result` — единственный структурный вход; `.errors`; evidence-spans validated (source_url/original_quote). All callers проходят через gate. |
 | **AUD-03** | ✅ ЗАВЕРШЕНО | `ambiguous_quote`/`offsets_verified`; occurrences считаются в **том же представлении**, по которому вычислены offsets; fuzzy ≠ доказательство (`all()`). |
 | **AUD-04** | ✅ ЗАВЕРШЕНО | `NetworkBlocked`-адаптер на каждой сетевой точке: `_collect_pages → _fetch_with_fallback → fetch_page` + `_fetch_page_direct`/`_jina_fallback_raw`; self-check блокирует сетевой вызов. |
-| **AUD-05** | ✅ ЗАВЕРШЕНО | `_build_canonical_page_index`: коллизии → оба URL сохранены, `conflict=True`; ключ **не используется** для подтверждения claim; `_resolve_source_text` строгий канонический ключ, **без** fallback на raw-строку. |
-| **AUD-06** | ✅ ЗАВЕРШЕНО | `make_request_id(batch_id, candidate_key, slug, index)`; `atomic_create` — байт-сравнение + `os.link`; append-only JSONL с flock/fsync; неполная последняя строка = восстановление. |
+| **AUD-05** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `_build_canonical_page_index`: коллизии → оба URL сохранены, `conflict=True`; ключ **не используется** для подтверждения claim; строгий канонический ключ, без fallback на raw-строку. **replay: `source-materials` detect URL-конфликты** (одинаковый URL, разное содержимое → ERROR, не молча перезапись). |
+| **AUD-06** | ✅ ЗАВЕРШЕНО (по 2-му аудиту уточнено) | `make_request_id(...)`; `atomic_create` — байт-сравнение + `os.link`; append-only JSONL с flock/fsync; неполная последняя строка = восстановление. **`atomic_replace` фиксирует результат `_fsync_dir`** — `False`, если fsync каталога не выполнен (durability не гарантирована, caller знает). |
 | **AUD-07** | ✅ ЗАВЕРШЕНО | `_independence_confirmed` — отрицания/чужой контекст → не подтверждено; без однозначного отношения → `ownership_unverified`; accepted-альтернативы сохраняют URL/цитату/evidence. **Усилено:** `_brand_ownership_confirmed` требует ЯВНОго ownership-отношения (product of/by/owned by/бренд …), упоминание brand/company без утверждения принадлежности не подтверждает. |
 | **AUD-08** | ✅ ЗАВЕРШЕНО | `_semantic_supports_step`: компоненты → доказательство на проверенном `source_url` → production verifier → replay из сохранённых ответов; inconclusive/contradicted/no_response → не supported. |
 | **AUD-09** | ✅ ЗАВЕРШЕНО | `validate_artifact_version` в реальных readers: dossier, evidence-store (semantic_verifier, editorial_writer, use_case_agent), approved-dataset (build-full-cards, publish-run-report), run-manifest (status.json). `UNKNOWN_ARTIFACT_TYPE`. |
-| **AUD-10** | ✅ ЗАВЕРШЕНО | `compare_test_failures.py`: статусы `PASS`/`BASELINE_FAILURE`/`NEW_FAILURE`/`FIXED`/`INFRA_ERROR`/`NOT_RUN`; реальный прогон каждого suite; baseline без зависимостей → `INFRA_ERROR`. |
+| **AUD-10** | ✅ ЗАВЕРШЕНО (по 2-му аудиту усилено) | `compare_test_failures.py`: **возвращает returncode в _classify** — ненулевой returncode без распознанных FAIL-строк → `INCONCLUSIVE` (не ложный PASS); **изолированные Python-окружения** (venv per worktree); **полные результаты baseline/head** (log, failures с module::class::test, returncode, versions, env, hash) сохраняются в JSON; negative-тест `test_nonzero_returncode_without_failures_is_inconclusive`. |
 
 ## 4. Тесты
 
@@ -70,8 +70,13 @@
 | pbs-kids-games | 1 | 1 |
 | qustodio | 18 | 18 |
 
-- **Network-isolation:** PASS — многоуровневая защита (adapter на fetch_page/direct/fallback + socket-level блок + счётчики + отрицательный socket-тест). `network_isolation_self_check=True`, `network_socket_blocked=True`, `network_calls_total=0`.
-- `claims` (evidence-store): **PASS** — через `scripts.schema_version.validate_artifact` (artifact contract), а не model-response validator; дефект AUD-09 исправлен.
+- **Network-isolation:** PASS — многоуровневая защита (adapter на fetch_page/direct/fallback + socket-level блок + счётчики + **отрицательный socket-тест** `network_socket_blocked=True`). `network_isolation_self_check=True`, `network_calls_total=0`.
+- `claims` (evidence-store): **PASS** — через `scripts.schema_version.validate_artifact` (artifact contract); отсутствующий/некорректный evidence-store → **MISSING/ERROR**, не ложный PASS (P1-3).
+- **Replay-статус честно ограничен (P1-3, по 2-му аудиту):**
+  - `source-materials`: URL-конфликты (одинаковый URL, разное содержимое) → **ERROR**, не молча перезапись (AUD-05);
+  - `use-case-research`: **PASS только при supported>0 и без insufficient**; все insufficient/partial → ERROR/PARTIAL, не ложный PASS (P1-3);
+  - `semantic-verification`: claim без assessment → `claims_missing_assessment` (не молча игнорируется);
+  - **AUD-08 ограничение:** replay проверяет связь step→claim→quote→URL и согласованность сохранённого вердикта; **независимая семантическая оценка и проверка правильности исходного verdict не выполнены** (требует live платных Gemini-вызовов, запрещено).
 - **Статус replay честно разделён** (P1-3):
   - artifact integrity / deterministic replay / stored-verdict consistency — **PASS** на сохранённых артефактах;
   - `raw-http`: **NOT_REPLAYABLE** (raw bodies отсутствуют в kids-6-check-06; fetch-этап не воспроизводится без сохранённых байтов).
@@ -89,10 +94,17 @@
 
 ## 7. Неразрешённые проблемы
 
-1. **`raw-http` NOT_REPLAYABLE** — raw HTTP bodies не сохранились в kids-6-check-06; fetch-этап не воспроизводится без сохранённых исходных байтов.
+1. **`raw-http` NOT_REPLAYABLE** — raw HTTP bodies не сохранились в kids-6-check-06; fetch-этап не воспроизводится без сохранённых исходных байтов. **Это ограничение: полный путь от исходного HTTP до итоговой карточки НЕ доказан.**
 2. **`approved-dataset` MISSING** — артефакт approved-dataset не сохранён в kids-6-check-06; build-full-cards не воспроизводится.
 3. **baseline-failure** `test_r415_item_identity_and_unique_canonical_source_urls` — предопределённый, не регрессия (соответствует baseline).
-4. **`claims` ERROR решён** (AUD-09): evidence-store-claims валидируют через artifact contract; deterministic replay и stored-verdict consistency — PASS на реальных артефактах.
+4. **AUD-08 replay-ограничение** — независимая семантическая оценка сохранённого verdict не доказана (требует live платных вызовов, запрещено). Связь step→claim→quote→URL исправлена.
+
+**Решены по второму аудиту (round 2):**
+- **AUD-10**: returncode в `_classify` (ненулевой без FAIL → INCONCLUSIVE), изолированные Python-окружения (venv per worktree), полные результаты baseline/head в JSON, full failure-идентификация (module::class::test), negative-тест.
+- **Replay false-PASS (P1-3)**: claims (отсутствующий bundle → MISSING/ERROR), semantic (claim без assessment ≠ игнорируется), use-case (PASS только при supported>0 и без insufficient).
+- **AUD-06**: `atomic_replace` фиксирует результат `_fsync_dir` (False при недоступности fsync каталога).
+- **AUD-05 replay**: URL-конфликты в source-materials → ERROR, не молча перезапись.
+- **§19-2 документ**: заголовок и таблицы приведены к фактическому head `67c666b`.
 
 ## 8. §19-2 — Финальный вердикт с разделением статусов
 
@@ -104,16 +116,17 @@
 | **AUD-02** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | evidence-spans validated (source_url/original_quote) | `validate_structure_result` единственный вход, все callers через gate | claims stage contract |
 | **AUD-03** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | ambiguous_quote/offsets_verified, fuzzy≠доказательство | offsets в одном представлении | evidence-matching stage |
 | **AUD-04** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | NetworkBlocked-тесты (adapter + socket) | multi-layer блок на каждой сетевой точке | `network_calls_total=0`, self-check PASS |
-| **AUD-05** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | canonical key tests, no raw-fallback | canonical page index, collisions → conflict | source-materials/evidence stage |
-| **AUD-06** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | AtomicReplaceTests (7), flock/fsync/os.link, идемпотентность request_id | atomic_io.py на реальных artifacts | — |
+| **AUD-05** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | canonical key tests, no raw-fallback + URL-conflict в replay | canonical page index, collisions → conflict | source-materials detects URL-conflicts → ERROR |
+| **AUD-06** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** (уточнён) | AtomicReplaceTests (7) + fsync_dir-результат | atomic_io.py; atomic_replace → False при недоступности fsync каталога | — |
 | **AUD-07** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | ownership regression (brand-mention ≠ confirmation) | явное ownership-отношение | use-case-research stage |
-| **AUD-08** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | claim_id_not_bound, verifier-double contract | claim→source_url→excerpt связь | semantic-verification PASS (stored-verdict) |
+| **AUD-08** | ⚠️ **Связь исправлена, независимая семантика не доказана** | claim_id_not_bound, verifier-double contract | claim→source_url→excerpt связь | semantic-verification PASS = согласованность stored-verdict, **не** независимая оценка |
 | **AUD-09** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 47 unit-тестов, bool-safe version | legacy-адаптеры на реальных evidence-store (abcmouse/minecraft ok=True errors=0) | claims stage PASS |
-| **AUD-10** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 11 unit-тестов comparator | симметричный two-worktree comparator | реальный прогон: BASELINE_FAILURE, REGRESSION=none |
-| **Replay (P1-3)** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** (честно) | status-разделение, multi-layer isolation | deterministic replay + stored-verdict consistency | raw-http NOT_REPLAYABLE, approved-dataset MISSING — честно |
+| **AUD-10** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 13 unit-тестов (+returncode guard, negative-тест) | изолированные venv + full results | реальный прогон: BASELINE_FAILURE, REGRESSION=none |
+| **Replay (P1-3)** | ⚠️ **ЧЕСТНО ОГРАНИЧЕН** | status-разделение, multi-layer isolation, negative-тест | deterministic replay + stored-verdict consistency; ложные PASS устранены | raw-http NOT_REPLAYABLE, approved-dataset MISSING — **полный HTTP→карточка путь не доказан** |
 
 **Разделение статусов §19-2:**
-- **Исправлено и доказано:** AUD-01–AUD-10, Replay (P1-3) — 11/11 дефектов, все три подтверждения.
+- **Исправлено и доказано:** AUD-01–AUD-07, AUD-09, AUD-10 — механизмы исправлены и подтверждены.
+- **Исправлено, но не доказано полностью:** AUD-08 (связь доказательств исправлена, независимая семантическая оценка сохранённого verdict не выполнена — требует live платных вызовов, запрещено); Replay (P1-3) ложные PASS устранены, но сквозной путь raw-http→карточка не доказан (артефакты отсутствуют).
 - **Исправлено, но не проверено:** — (replay independent verification ограничена by сохранением платных Gemini-вызовов, что запрещено).
 - **Не воспроизводится:** — (raw-http NOT_REPLAYABLE — отсутствие сохранённых байтов, не ошибка механизма).
 - **Осталось неисправленным:** — (нет).

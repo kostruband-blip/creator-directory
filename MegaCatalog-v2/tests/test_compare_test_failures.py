@@ -31,9 +31,14 @@ class NormNodeNameTests(unittest.TestCase):
 class ClassifyTests(unittest.TestCase):
     """Симметричная классификация suite."""
 
-    def _base(self, failures=(), returncode_ok=True, tests=10):
+    def _base(self, failures=(), returncode_ok=None, tests=10):
+        # returncode должен соответствовать наличию failure: есть failure
+        # → ненулевой returncode (suite пробежала с падениями).
+        if returncode_ok is None:
+            returncode_ok = not failures
         return {"failures": list(failures), "returncode_ok": returncode_ok,
-                "tests_detected": tests}
+                "tests_detected": tests,
+                "returncode": 0 if returncode_ok else 1}
 
     def test_pass(self):
         r = _classify("python", self._base(), self._base())
@@ -77,6 +82,22 @@ class ClassifyTests(unittest.TestCase):
         h = self._base(failures=["test_a"], returncode_ok=False)
         r = _classify("python", b, h)
         self.assertEqual(r["status"], "BASELINE_FAILURE")
+
+    def test_nonzero_returncode_without_failures_is_inconclusive(self):
+        # Ненулевой returncode, но нет распознанных FAIL-строк → не PASS.
+        b = self._base(returncode_ok=False, tests=10)
+        h = self._base(returncode_ok=False, tests=10)
+        r = _classify("python", b, h)
+        self.assertEqual(r["status"], "INCONCLUSIVE")
+        self.assertIn("nonzero_returncode_without_failures", r["reason"])
+
+    def test_zero_returncode_with_failures_is_inconclusive(self):
+        # Нулевой returncode, но failure распознаны — несогласованность.
+        b = self._base(failures=["test_a"], returncode_ok=True)
+        h = self._base(failures=["test_a"], returncode_ok=True)
+        r = _classify("python", b, h)
+        self.assertEqual(r["status"], "INCONCLUSIVE")
+        self.assertIn("zero_returncode_with_failures", r["reason"])
 
 
 class BaselineShaTests(unittest.TestCase):

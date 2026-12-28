@@ -115,24 +115,63 @@ def _install_node_deps(wt: Path) -> dict:
     return {"status": "OK", "lockfile": str(lock.name)}
 
 
+def _create_python_env(wt: Path) -> dict:
+    """Создать изолированное Python-окружение для worktree (AUD-10).
+
+    У каждого worktree должно быть своя среда — сравнение зависимостей
+    симметрично. Используется venv внутри worktree (со собственным
+    site-packages). Возвращает отчёт с путём к python и env-hash.
+    """
+    mc = _mc_dir(wt)
+    venv_dir = mc / ".compare-venv"
+    r = _run([sys.executable, "-m", "venv", str(venv_dir)],
+             cwd=str(mc), timeout=300)
+    if r.returncode != 0:
+        return {"status": "INFRA_ERROR",
+                "reason": f"venv create failed: {r.stderr[-200:]}"}
+    py = venv_dir / "bin" / "python"
+    if not py.exists():
+        return {"status": "INFRA_ERROR", "reason": "venv python not found"}
+    vinfo = _run([str(py), "--version"], cwd=str(mc))
+    return {"status": "OK", "python": str(py),
+            "version": vinfo.stdout.strip() or "UNAVAILABLE"}
+
+
+def _run_python(py: str, args, cwd, timeout=600):
+    return _run([py, *args], cwd=cwd, timeout=timeout)
+
+
 def run_python_suite(wt: Path) -> dict:
     mc = _mc_dir(wt)
-    result = _run(
-        [sys.executable, "-m", "unittest", "discover", "-s", "tests",
-         "-p", "test_*.py"], cwd=str(mc))
+    env = _create_python_env(wt)
+    if env["status"] == "INFRA_ERROR":
+        return {"suite": "python", "status": "INFRA_ERROR",
+                "reason": env["reason"], "tests_detected": 0,
+                "failures": [], "log": ""}
+    py = env["python"]
+    result = _run_python(
+        py, ["-m", "unittest", "discover", "-s", "tests",
+             "-p", "test_*.py"], cwd=str(mc))
     out = result.stdout + result.stderr
     tests = 0
     m = re.search(r"Ran (\d+) tests", out)
     if m:
         tests = int(m.group(1))
+    # Полная идентификация failure: модуль + класс + тест.
+    # unittest формат: "FAIL: test_name (module.Class)".
     failures = []
     for line in out.splitlines():
-        mm = re.match(r"^FAIL: (\S+)", line)
+        mm = re.match(r"^(?:FAIL|ERROR): (\S+)\s*\((\S+)\)\s*$", line)
         if mm:
-            failures.append(mm.group(1))
+            failures.append(f"{mm.group(2)}::{mm.group(1)}")
+        else:
+            mm2 = re.match(r"^(?:FAIL|ERROR): (\S+)", line)
+            if mm2:
+                failures.append(mm2.group(1))
     returncode_ok = result.returncode == 0
     return {
         "suite": "python", "command": "python -m unittest discover",
+        "python_env": {k: v for k, v in env.items() if k != "status"},
         "returncode": result.returncode,
         "tests_detected": tests, "pass": tests - len(failures),
         "fail": len(failures), "failures": failures,
@@ -184,8 +223,20 @@ def _run_both_suites(wt: Path, meta: dict) -> dict:
     }
 
 
+def _suite_ran(d: dict) -> bool:
+    """Suite реально пробежала и даёт достоверный результат?"""
+    return (d.get("tests_detected", 0) > 0
+            and "status" not in d)
+
+
 def _classify(suite: str, base: dict, head: dict) -> dict:
-    """Симметричная классификация одного suite."""
+    """Симметричная классификация одного suite.
+
+    returncode — обязательный вход: ненулевой returncode без распознанных
+    ошибок (пустое множество failure) НЕ эквивалентен PASS — это
+    INCONCLUSIVE (не удалось интерпретировать результат). Пустой result
+    (0 тестов) тоже не PASS.
+    """
     b_status = base.get("status")
     h_status = head.get("status")
     if h_status == "INFRA_ERROR" or b_status == "INFRA_ERROR":
@@ -195,15 +246,26 @@ def _classify(suite: str, base: dict, head: dict) -> dict:
     b_fail = set(base.get("failures", []))
     h_fail = set(head.get("failures", []))
     # Защита от ложного PASS: suite должна реально обнаружить тесты.
-    # returncode != 0 при наличии failure — это ОК (тесты пробежали с
-    # падениями), а не инфраструктурный сбой. Иначе — INCONCLUSIVE/INFRA.
-    b_ran = base.get("tests_detected", 0) > 0
-    h_ran = head.get("tests_detected", 0) > 0
+    b_ran = _suite_ran(base)
+    h_ran = _suite_ran(head)
     if not b_ran or not h_ran:
         return {"suite": suite, "status": "INCONCLUSIVE",
                 "reason": "tests_not_detected",
                 "baseline_tests": base.get("tests_detected", 0),
                 "head_tests": head.get("tests_detected", 0)}
+    # returncode-согласованность. returncode != 0 должен соответствовать
+    # непустому множеству failure. Несоответствие → INCONCLUSIVE (не PASS).
+    for label, d in (("baseline", base), ("head", head)):
+        rc = d.get("returncode")
+        if rc is not None and not d.get("returncode_ok", rc == 0) and not d.get("failures", []):
+            return {"suite": suite, "status": "INCONCLUSIVE",
+                    "reason": f"nonzero_returncode_without_failures:{label}",
+                    "returncode": rc}
+        if rc == 0 and d.get("failures"):
+            return {"suite": suite, "status": "INCONCLUSIVE",
+                    "reason": f"zero_returncode_with_failures:{label}",
+                    "returncode": rc,
+                    "failures": sorted(d.get("failures", []))}
     new = h_fail - b_fail
     if new:
         return {"suite": suite, "status": "REGRESSION",
@@ -253,8 +315,10 @@ def main():
         for suite in ("python", "node"):
             report["suites"].append(
                 _classify(suite, base_run[suite], head_run[suite]))
-        report["baseline"] = {k: base_run[k] for k in ("worktree", "meta")}
-        report["head"] = {k: head_run[k] for k in ("worktree", "meta")}
+        # Полные результаты baseline/head (log, failures, returncode,
+        # versions, env, hash) — не только worktree/meta.
+        report["baseline"] = base_run
+        report["head"] = head_run
     except Exception as exc:
         report["error"] = str(exc)
     finally:

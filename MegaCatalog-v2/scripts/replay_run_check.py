@@ -167,18 +167,35 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
     # --- Stage: source materials (фактические сохранённые страницы) ---
     sm = _load_json(run_dir / "source-materials.json")
     pages_by_url = {}
+    page_conflicts = []
     if isinstance(sm, list):
         for p in sm:
             if isinstance(p, dict) and p.get("url") and p.get("text"):
-                pages_by_url[p["url"]] = {"url": p["url"], "text": p["text"],
-                                          "type": p.get("source_type")}
+                if p["url"] in pages_by_url:
+                    # AUD-05: одинаковый URL с разным содержимым — конфликт,
+                    # не молча перезапись. Конфликт фиксируется, обе записи
+                    # сохраняются (conflict=True), replay не скрывает его.
+                    prev = pages_by_url[p["url"]]
+                    if prev.get("text") != p["text"]:
+                        page_conflicts.append(p["url"])
+                    pages_by_url[p["url"]] = {"url": p["url"], "text": p["text"],
+                                              "type": p.get("source_type"),
+                                              "conflict": True}
+                else:
+                    pages_by_url[p["url"]] = {"url": p["url"], "text": p["text"],
+                                              "type": p.get("source_type")}
     sm_status = "PASS" if pages_by_url else "MISSING"
+    sm_notes = ["источник текстов страниц — сохранённые source-materials"]
+    if page_conflicts:
+        sm_notes.append("URL conflicts: " + str(len(page_conflicts)))
+        sm_status = "ERROR"
     stages.append(_stage(
         "source-materials", "replay: source-materials.json reader",
         inputs={"run_dir": str(run_dir)},
-        outputs={"pages": len(pages_by_url)},
+        outputs={"pages": len(pages_by_url),
+                 "url_conflicts": len(page_conflicts)},
         status=sm_status,
-        notes=["источник текстов страниц — сохранённые source-materials"]))
+        notes=sm_notes))
 
     # --- Stage: raw HTTP (исходные байты ответа) ---
     # Raw bodies не сохранились в kids-6-check-06 — NOT_REPLAYABLE.
@@ -226,7 +243,17 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
         except ArtifactSchemaError as exc:
             es_errors = exc.errors
             es_status_str = "ERROR"
-    claims_status = "PASS" if not es_errors else "ERROR"
+    # Защита от ложного PASS (P1-3): отсутствующий/некорректный
+    # evidence-store НЕ может получить PASS. э_errors пуст только при
+    # реально валидном bundle; bundle absent/не dict → MISSING/ERROR.
+    if not isinstance(bundle, dict) or not bundle:
+        claims_status = "MISSING"
+    elif es_errors:
+        claims_status = "ERROR"
+    elif not claims:
+        claims_status = "ERROR"
+    else:
+        claims_status = "PASS"
     stages.append(_stage(
         "claims", "scripts.schema_version.validate_artifact(evidence-store)",
         inputs={"claims_count": len(claims), "es_status": es_status_str},
@@ -315,25 +342,34 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
               for e in ((bundle or {}).get("evidence") or [])
               if isinstance(e, dict) and e.get("id")}
     consistent = mismatched = 0
+    claims_missing_assessment = 0
     for c in claims:
         if not isinstance(c, dict):
             continue
         cid = c.get("id")
         rec = as_map.get(cid)
         if not rec:
+            # ПРОПУСК assessment для claim — не игнорируется, считается
+            # несоглашенностью (не проверен). Не уменьшает mismatched
+            # молча.
+            claims_missing_assessment += 1
+            mismatched += 1
             continue
         derived = _assess_one(c, rec, ev_map)  # production-функция
         if derived.get("verdict") == rec.get("verdict"):
             consistent += 1
         else:
             mismatched += 1
-    sem_status = "PASS" if (as_map and not mismatched) else (
+    total_checked = consistent + mismatched
+    sem_status = "PASS" if (as_map and total_checked > 0 and not mismatched
+                            and claims_missing_assessment == 0) else (
         "MISSING" if not as_map else "ERROR")
     stages.append(_stage(
         "semantic-verification",
         "research.semantic_verifier._assess_one (saved responses)",
         inputs={"assessments": len(as_map)},
-        outputs={"consistent": consistent, "mismatched": mismatched},
+        outputs={"consistent": consistent, "mismatched": mismatched,
+                 "claims_missing_assessment": claims_missing_assessment},
         accepted=consistent, rejected=mismatched, status=sem_status,
         notes=["deterministic replay: production _assess_one на сохранённых "
                "входах; это согласованность сохранённого вердикта, не "
@@ -400,7 +436,17 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
                 uc_partial += 1
             else:
                 uc_insufficient += 1
-    uc_status = "PASS" if use_cases else "MISSING"
+    # PASS только если хотя бы один сценарий supported и нет
+    # insufficient (недостаточные сценарии не дают PASS).
+    uc_total = uc_supported + uc_partial + uc_insufficient
+    if not use_cases:
+        uc_status = "MISSING"
+    elif uc_supported == 0:
+        uc_status = "ERROR"
+    elif uc_insufficient > 0:
+        uc_status = "PARTIAL"
+    else:
+        uc_status = "PASS"
     stages.append(_stage(
         "use-case-research", "research.use_case_agent.validate_use_case",
         inputs={"use_cases": bool(use_cases)},
