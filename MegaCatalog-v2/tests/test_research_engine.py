@@ -282,12 +282,23 @@ class ResearchEngineReworkTests(unittest.TestCase):
 
 
 class UseCaseSemanticWorkflowTests(unittest.TestCase):
-    """validate_use_case must judge workflow steps by meaningful token coverage,
-    not a loose substring of a random token (doc §'no scenario without evidence')."""
+    """validate_use_case judges workflow steps via production semantic
+    verifier (AUD-08): лексическое покрытие — не доказательство."""
 
     def _ev(self, supports: str, quote: str) -> dict:
         return {"source_url": "https://vendor.org/guides", "source_type": "docs",
                 "exact_quote": quote, "supports": supports}
+
+    @staticmethod
+    def _verifier_double(statement: str, excerpt: str, url: str) -> str:
+        """Stand-in production verifier: entailed только если значимые
+        токены statement покрыты excerpt (тестовая double-модель)."""
+        toks = {t for t in __import__("re").findall(
+            r"[a-z0-9а-яё]{4,}", statement.lower())}
+        ex = excerpt.lower()
+        if not toks:
+            return "inconclusive"
+        return "entailed" if all(t in ex for t in toks) else "inconclusive"
 
     def test_strongly_grounded_workflow_is_supported(self) -> None:
         from research.use_case_agent import validate_use_case
@@ -304,7 +315,8 @@ class UseCaseSemanticWorkflowTests(unittest.TestCase):
                 self._ev("шаг запуска", "запустите обработку видео"),
             ],
         }
-        status, missing = validate_use_case(uc, pages)
+        status, missing = validate_use_case(
+            uc, pages, verifier=self._verifier_double)
         self.assertEqual(status, "supported")
         self.assertEqual(missing, [])
 
@@ -319,9 +331,13 @@ class UseCaseSemanticWorkflowTests(unittest.TestCase):
             ],
             "evidence": [self._ev("шаг подключения", "Подключите проект и выберите шаблон")],
         }
-        status, missing = validate_use_case(uc, pages)
+        status, missing = validate_use_case(
+            uc, pages, verifier=self._verifier_double)
         self.assertEqual(status, "partial")
-        self.assertTrue(missing and missing[0].startswith("partial_workflow_1_of_2"))
+        self.assertTrue(
+            any(m.startswith("partial_workflow_1_of_2") for m in missing))
+        self.assertTrue(any(m.startswith("step_not_supported")
+                            for m in missing))
 
     def test_missing_problem_is_insufficient(self) -> None:
         from research.use_case_agent import validate_use_case
