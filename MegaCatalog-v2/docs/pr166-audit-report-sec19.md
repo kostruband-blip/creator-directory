@@ -7,8 +7,8 @@
 | Working branch | `fix/megacatalog-v2-pipeline-hardening` |
 | Base commit (before implementation) | `5de4e3e` |
 | Merge-base with `main` | `7b98569` |
-| Head after implementation | `b4c698b` (implementation; round 2/3/4 audit-fixes: AUD-10, replay, AUD-06, AUD-05) |
-| Commits added | `d72c76c`…`b4c698b` (implementation) + doc-sync commits | (включая AUD-01/06/07/08/09/10, replay, §19-2) |
+| Head after implementation | `c665cc9f` (implementation incl. round 2/3/5 audit-fixes: AUD-10, replay, AUD-06, AUD-05) |
+| Commits added | `d72c76c`…`c665cc9f` (implementation) + doc-sync commits | (включая AUD-01/06/07/08/09/10, replay, §19-2) |
 | Push | УСПЕШНО в `origin/fix/megacatalog-v2-pipeline-hardening` |
 | Merge / Deploy | **НЕ выполнены** (по требованию) |
 | Основная рабочая область `arena/8ef994e3-creator-directory` (HEAD `acc0bf61`) | Не тронута; 19+ пользовательских незакоммиченных изменений сохранены |
