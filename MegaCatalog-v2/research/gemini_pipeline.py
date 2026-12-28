@@ -273,7 +273,7 @@ def _match_span(quote: str, page_text: str):
     if idx >= 0:
         s, e = _map_span_offsets(ft_map, idx, len(fq), len(page_text))
         return {
-            "mode": "exact",
+            "mode": "exact_fold",
             "matched": ft[idx: idx + len(fq)],
             "start_offset": s,
             "end_offset": e,
@@ -338,6 +338,68 @@ def _is_evidence_match(claim_match_type: str) -> bool:
     не используется для публикации Claim. not_found — не сопоставлено.
     """
     return claim_match_type in ("exact", "normalized_exact", "multi_span")
+
+
+def _count_occurrences_for_mode(page_text: str, quote: str, mode: str) -> int:
+    """Число совпадений в ОДНОМ представлении, по которому вычислены
+    offsets (AUD-03). exact → raw; normalized_exact → ws-нормированный;
+    exact_fold → folded; fuzzy → raw (диагностический сигнал)."""
+    if mode == "normalized_exact":
+        nt, _ = _ws_norm_with_map(page_text)
+        return nt.count(_normalize_ws(quote))
+    if mode == "exact_fold":
+        ft, _ = _fold_with_map(page_text)
+        return ft.count(_fold_text(quote))
+    return page_text.count(quote)
+
+
+def _build_canonical_page_index(page_texts: dict) -> dict:
+    """AUD-05: канонический индекс страниц с detection коллизий.
+
+    Ключ — canonical URL (production canonicalize_url). Если два
+    исходных URL канонизируются в один ключ — конфликт: сохраняются
+    ОБА исходных URL, прежний текст не перезаписывается.
+    """
+    idx = {}
+    for url, text in page_texts.items():
+        try:
+            key = canonicalize_url(url)
+        except Exception:
+            continue
+        if key in idx:
+            entry = idx[key]
+            seen = list(entry.get("conflicts") or [])
+            if entry["url"] not in seen:
+                seen.append(entry["url"])
+            if url not in seen:
+                seen.append(url)
+            entry["conflicts"] = seen
+            entry["conflict"] = True
+            continue  # прежний текст сохраняется
+        idx[key] = {"url": url, "text": text, "conflict": False,
+                    "conflicts": []}
+    return idx
+
+
+def _resolve_source_text(canonical_index: dict, source_url):
+    """AUD-05: разрешение source_url только по каноническому представлению.
+
+    Возвращает (text|None, status): ok / invalid_source_url /
+    source_not_found / source_url_conflict. Невалидный URL — никакого
+    fallback на raw-строку; конфликт — не используется для подтверждения.
+    """
+    if not isinstance(source_url, str) or not source_url.strip():
+        return None, "invalid_source_url"
+    try:
+        key = canonicalize_url(source_url)
+    except Exception:
+        return None, "invalid_source_url"
+    entry = canonical_index.get(key)
+    if entry is None:
+        return None, "source_not_found"
+    if entry.get("conflict"):
+        return None, "source_url_conflict"
+    return entry["text"], "ok"
 
 
 def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
@@ -425,10 +487,11 @@ def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
             _slice_ok = isinstance(_s, int) and isinstance(_e, int)
         if not _slice_ok:
             return None
-        # Блок 3: фиксация неоднозначности — несколько одинаковых цитат
-        # на одной странице. Записывается маркер, конкретное вхождение
-        # зафиксировано offsets.
-        _occ_count = _pg_text.count(_txt)
+        # Блок 3 (AUD-03): фиксация неоднозначности — несколько одинаковых
+        # цитат на одной странице. Считаем в том же представлении, по
+        # которому вычислены offsets. Записывается маркер, конкретное
+        # вхождение зафиксировано offsets.
+        _occ_count = _count_occurrences_for_mode(_pg_text, _txt, _m["mode"])
         _ambiguous = _occ_count > 1
         span_records.append({
             "original_quote": _txt,
@@ -1427,6 +1490,9 @@ def process_one():
         ai_result = {"claims": combined_claims}
 
         pages_by_url = {page["url"]: page for page in pages}
+        # AUD-05: канонический индекс страниц с detection коллизий.
+        canonical_index = _build_canonical_page_index(
+            {u: p["text"] for u, p in pages_by_url.items()})
         folded_pages = {u: _fold_text(p["text"]) for u, p in pages_by_url.items()}
         # FIX-EVIDENCE-01 (Блок B): ws-нормированные страницы — для
         # normalized_exact-фрагментов (контекст и сравнение по пробелам).
@@ -1446,6 +1512,7 @@ def process_one():
             "quote_or_statement_too_short": 0, "quote_not_in_page": 0,
             "quote_fuzzy_not_evidence": 0,
             "duplicate_quote": 0,
+            "invalid_source_url": 0, "source_url_conflict": 0,
         }
 
         for claim in ai_result["claims"]:
@@ -1462,6 +1529,28 @@ def process_one():
             if category not in ALLOWED_CATEGORIES:
                 dropped_reasons["bad_category"] += 1
                 _STAGE1_DROPPED.append({"reason": "bad_category", "category": category, "url": url, "statement": claim.get("statement")})
+                continue
+            # AUD-05: разрешение source_url через канонический индекс —
+            # невалидный URL не получает fallback на raw-строку, а
+            # конфликт канонизации не подтверждает claim.
+            _resolved_text, _resolve_status = _resolve_source_text(
+                canonical_index, url)
+            if _resolve_status in ("invalid_source_url",
+                                   "source_url_conflict"):
+                dropped_reasons[_resolve_status] += 1
+                _conflicts = []
+                if _resolve_status == "source_url_conflict":
+                    try:
+                        _ckey = canonicalize_url(url)
+                        _conflicts = canonical_index.get(_ckey, {}).get(
+                            "conflicts", [])
+                    except Exception:
+                        pass
+                _STAGE1_DROPPED.append({
+                    "reason": _resolve_status, "category": category,
+                    "url": url, "statement": claim.get("statement"),
+                    "conflicts": _conflicts,
+                })
                 continue
             if url not in pages_by_url:
                 dropped_reasons["url_not_fetched"] += 1
@@ -1591,6 +1680,10 @@ def process_one():
                 "matched_quote": primary_matched,
                 "match_type": claim_match_type,
                 "evidence_spans": span_records,
+                # AUD-03: aggregate-маркер неоднозначности передаётся в
+                # итоговую claim-структуру (всё evidence_spans тоже).
+                "ambiguous_quote": any(
+                    r.get("ambiguous_quote") for r in span_records),
                 "volatile": bool(
                     claim.get("volatile", category in {"pricing", "limit"})
                 )

@@ -457,7 +457,7 @@ class ETests(unittest.TestCase):
         quote2 = 'KiwiCo "Koala Crate" - monthly fun.'
         res2 = _match_span(quote2, page2)
         self.assertIsNotNone(res2)
-        self.assertEqual(res2["mode"], "exact")  # fold-exact
+        self.assertEqual(res2["mode"], "exact_fold")  # fold-exact (AUD-03)
         s2, e2 = res2["start_offset"], res2["end_offset"]
         self.assertLess(s2, e2)
         self.assertEqual(_fold(page2[s2:e2]), _fold(quote2))

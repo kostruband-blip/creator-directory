@@ -354,17 +354,30 @@ def _validate_evidence_spans(spans, path: str, errors: list) -> None:
                                           reason="evidence_span_not_object",
                                           actual_type=type(span).__name__))
             continue
-        for field in ("source_url", "original_quote"):
-            if field not in span:
-                errors.append(make_diagnostic("structure-error", path=sp,
-                                              reason="missing_required_field",
-                                              field=field))
-            elif not isinstance(span[field], str) or not span[field].strip():
-                errors.append(make_diagnostic(
-                    "structure-error", path=f"{sp}.{field}",
-                    reason="invalid_field_type", field=field,
-                    expected="non-empty str",
-                    actual_type=type(span[field]).__name__))
+        # source_url обязательна; текст фрагмента — original_quote
+        # (итоговый формат) или quote/text (вход model-JSON).
+        if "source_url" not in span:
+            errors.append(make_diagnostic("structure-error", path=sp,
+                                          reason="missing_required_field",
+                                          field="source_url"))
+        elif not isinstance(span["source_url"], str) or not span["source_url"].strip():
+            errors.append(make_diagnostic(
+                "structure-error", path=f"{sp}.source_url",
+                reason="invalid_field_type", field="source_url",
+                expected="non-empty str",
+                actual_type=type(span["source_url"]).__name__))
+        quote_val = span.get("original_quote", span.get("quote", span.get("text")))
+        if quote_val is None:
+            errors.append(make_diagnostic(
+                "structure-error", path=sp,
+                reason="missing_required_field",
+                field="original_quote"))
+        elif not isinstance(quote_val, str) or not quote_val.strip():
+            errors.append(make_diagnostic(
+                "structure-error", path=f"{sp}.original_quote",
+                reason="invalid_field_type", field="original_quote",
+                expected="non-empty str",
+                actual_type=type(quote_val).__name__))
 
 
 def parse_json_diagnosed_strict(raw_text: str) -> dict:
