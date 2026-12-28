@@ -311,12 +311,12 @@ class ValidationResultTests(unittest.TestCase):
 
 
 class ArtifactVersionGateTests(unittest.TestCase):
-    """AUD-09: version gate для production readers."""
+    """AUD-09: строгий version gate + структурный контракт."""
 
     def test_dossier_current(self):
         from scripts.schema_version import (validate_artifact_version,
                                             SCHEMA_STATUS_CURRENT)
-        obj = {"schemaVersion": "stage4-dossier-v1"}
+        obj = {"schemaVersion": "stage4-dossier-v1", "item": {"name": "x"}}
         self.assertEqual(validate_artifact_version(obj, "dossier"),
                          SCHEMA_STATUS_CURRENT)
 
@@ -325,12 +325,19 @@ class ArtifactVersionGateTests(unittest.TestCase):
                                             ArtifactVersionError)
         with self.assertRaises(ArtifactVersionError):
             validate_artifact_version(
-                {"schemaVersion": "stage4-dossier-v99"}, "dossier")
+                {"schemaVersion": "stage4-dossier-v99", "item": {}},
+                "dossier")
 
-    def test_dossier_missing_version_legacy(self):
+    def test_dossier_missing_version_legacy_requires_structure(self):
         from scripts.schema_version import (validate_artifact_version,
-                                            SCHEMA_STATUS_LEGACY)
-        self.assertEqual(validate_artifact_version({}, "dossier"),
+                                            SCHEMA_STATUS_LEGACY,
+                                            ArtifactSchemaError)
+        # Пустой dict без schemaVersion — НЕ автоматически legacy.
+        with self.assertRaises(ArtifactSchemaError):
+            validate_artifact_version({}, "dossier")
+        # Valid dossier без version → legacy через адаптер.
+        obj = {"item": {"name": "x"}, "candidateClaims": []}
+        self.assertEqual(validate_artifact_version(obj, "dossier"),
                          SCHEMA_STATUS_LEGACY)
 
     def test_evidence_store_legacy(self):
@@ -345,9 +352,10 @@ class ArtifactVersionGateTests(unittest.TestCase):
         from scripts.schema_version import (validate_artifact_version,
                                             SCHEMA_STATUS_CURRENT,
                                             CURRENT_SCHEMA_VERSION)
+        obj = {"schema_version": CURRENT_SCHEMA_VERSION,
+               "sources": [], "evidence": [], "claims": []}
         self.assertEqual(
-            validate_artifact_version(
-                {"schema_version": CURRENT_SCHEMA_VERSION}, "evidence-store"),
+            validate_artifact_version(obj, "evidence-store"),
             SCHEMA_STATUS_CURRENT)
 
     def test_unknown_artifact_type(self):
@@ -362,17 +370,66 @@ class ArtifactVersionGateTests(unittest.TestCase):
         from scripts.schema_version import (validate_artifact_version,
                                             ArtifactVersionError)
         with self.assertRaises(ArtifactVersionError):
-            validate_artifact_version({"schema_version": 999},
-                                      "raw-http-manifest")
+            validate_artifact_version(
+                {"schema_version": 999, "request_id": "r", "url": "u"},
+                "raw-http-manifest")
 
     def test_raw_http_manifest_record(self):
         from scripts.schema_version import (validate_artifact_version,
                                             SCHEMA_STATUS_CURRENT,
                                             CURRENT_SCHEMA_VERSION)
-        rec = {"schema_version": CURRENT_SCHEMA_VERSION, "kind": "raw-http"}
+        rec = {"schema_version": CURRENT_SCHEMA_VERSION, "request_id": "r",
+               "url": "https://x"}
         self.assertEqual(
             validate_artifact_version(rec, "raw-http-manifest"),
             SCHEMA_STATUS_CURRENT)
+
+    def test_bool_version_rejected(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            ArtifactSchemaError)
+        # bool — подкласс int, но НЕ числовая версия.
+        with self.assertRaises(ArtifactSchemaError):
+            validate_artifact_version(
+                {"schema_version": True, "sources": [], "evidence": [],
+                 "claims": []}, "evidence-store")
+
+    def test_arbitrary_json_without_version_rejected(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            ArtifactSchemaError)
+        # Произвольный JSON без version не проходит gate.
+        with self.assertRaises(ArtifactSchemaError):
+            validate_artifact_version({"foo": "bar"}, "evidence-store")
+
+    def test_evidence_store_ref_integrity(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            ArtifactSchemaError)
+        # evidenceIds ссылается на несуществующий evidence — ошибка.
+        bad = {"sources": [{"id": "s1", "url": "u"}],
+               "evidence": [{"id": "e1", "sourceId": "s1"}],
+               "claims": [{"id": "c1", "statement": "s",
+                           "evidenceIds": ["missing"]}]}
+        with self.assertRaises(ArtifactSchemaError):
+            validate_artifact_version(bad, "evidence-store")
+
+    def test_evidence_store_duplicate_ids(self):
+        from scripts.schema_version import (validate_artifact_version,
+                                            ArtifactSchemaError)
+        bad = {"sources": [{"id": "s1", "url": "u"},
+                           {"id": "s1", "url": "u2"}],
+               "evidence": [], "claims": []}
+        with self.assertRaises(ArtifactSchemaError):
+            validate_artifact_version(bad, "evidence-store")
+
+    def test_legacy_adapter_returns_normalized_copy(self):
+        from scripts.schema_version import (validate_artifact,
+                                            SCHEMA_STATUS_LEGACY)
+        obj = {"sources": [], "evidence": [], "claims": []}
+        res = validate_artifact(obj, "evidence-store")
+        self.assertEqual(res.status, SCHEMA_STATUS_LEGACY)
+        self.assertTrue(res.ok)
+        # Исходный не мутируётся; normalized — копия.
+        self.assertIsNotNone(res.normalized)
+        self.assertEqual(res.normalized, obj)
 
     def test_supported_types_complete(self):
         from scripts.schema_version import SUPPORTED_ARTIFACT_TYPES
