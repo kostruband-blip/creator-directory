@@ -103,6 +103,26 @@ def install_network_block(fetcher: NetworkBlocked) -> NetworkBlocked:
     return fetcher
 
 
+def _fingerprint_stages(stages: list) -> dict:
+    """Deterministic fingerprint stages data (M-1).
+
+    Разделение: идентичность входных данных зависит от содержимого
+    входов и результатов stage, НЕ от timing-метрик. `duration_s`
+    остаётся в отчёте (отдельная метрика запуска), но исключается из
+    fingerprint, чтобы одинаковые входы давали одинаковый SHA-256.
+    """
+    clean = []
+    for item in stages:
+        item_clean = {k: v for k, v in item.items() if k != "duration_s"}
+        if "stages" in item_clean:
+            item_clean["stages"] = [
+                {k: v for k, v in st.items() if k != "duration_s"}
+                for st in item_clean["stages"]
+            ]
+        clean.append(item_clean)
+    return {"stages": clean}
+
+
 def find_artifacts_root() -> Path:
     """Локализация артефактов kids-6-check-06."""
     env = os.environ.get("MC_REPLAY_ARTIFACTS")
@@ -598,7 +618,9 @@ def main():
     report["network_isolation_self_check"] = blocked_ok
     report["network_socket_blocked"] = socket_blocked
     report["network_calls_total"] = fetcher.network_calls
-    report["input_sha256_run"] = sha256_obj(report["stages"])
+    # M-1: fingerprint без timing-метрик (duration_s) — детерминирован.
+    report["input_sha256_run"] = sha256_obj(_fingerprint_stages(
+        report["stages"]))
 
     out = Path(os.environ.get("MC_REPLAY_OUT", "/tmp/kids6-replay/replay-full.json"))
     out.parent.mkdir(parents=True, exist_ok=True)

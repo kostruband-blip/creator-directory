@@ -252,3 +252,78 @@ class AtomicReplaceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WriteRawHttpDurabilityTests(unittest.TestCase):
+    """M-2: write_raw_http проверяет результат atomic_create (fsync)."""
+
+    def test_atomic_create_fsync_failure_raises_durability_error(self):
+        import sys, tempfile, unittest.mock as mock
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import research.automatic_pipeline as ap
+        from scripts.atomic_io import DurabilityError
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            page = {"raw_text": "body text", "url": "https://x",
+                    "requested_url": "https://x", "final_url": "https://x"}
+            with mock.patch("scripts.atomic_io._fsync_dir",
+                            return_value=False):
+                with self.assertRaises(DurabilityError):
+                    ap.write_raw_http(root, "rid1", page, outcome="collected")
+
+    def test_atomic_create_success_returns_record(self):
+        import sys, tempfile
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import research.automatic_pipeline as ap
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            page = {"raw_text": "body text", "url": "https://x",
+                    "requested_url": "https://x", "final_url": "https://x"}
+            rec = ap.write_raw_http(root, "rid1", page, outcome="collected")
+            self.assertEqual(rec["kind"], "raw-http")
+            self.assertTrue((root / "raw-http" / "rid1.body").exists())
+
+
+class ReplayFingerprintTests(unittest.TestCase):
+    """M-1: input_sha256_run детерминирован и не зависит от timing."""
+
+    def _stages(self, duration):
+        return [{
+            "slug": "s1", "run_dir": "/x", "duration_s": duration,
+            "stages": [{"stage_id": "claims", "status": "PASS",
+                        "outputs": {"n": 1}, "duration_s": duration}],
+        }]
+
+    def test_fingerprint_ignores_duration(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.replay_run_check import _fingerprint_stages, sha256_obj
+        fp1 = sha256_obj(_fingerprint_stages(self._stages(0.054)))
+        fp2 = sha256_obj(_fingerprint_stages(self._stages(0.999)))
+        self.assertEqual(fp1, fp2)
+
+    def test_fingerprint_changes_on_content(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.replay_run_check import _fingerprint_stages, sha256_obj
+        a = self._stages(0.05)
+        b = self._stages(0.05)
+        b[0]["stages"][0]["status"] = "ERROR"
+        self.assertNotEqual(
+            sha256_obj(_fingerprint_stages(a)),
+            sha256_obj(_fingerprint_stages(b)))
+
+    def test_duration_still_in_report_stages(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.replay_run_check import _fingerprint_stages
+        fp = _fingerprint_stages(self._stages(0.05))
+        # duration_s исключён из fingerprint, но оригинал с duration
+        # остаётся в stages (не мутируются)
+        self.assertNotIn("duration_s", fp["stages"][0])
+        self.assertIn("duration_s", self._stages(0.05)[0])

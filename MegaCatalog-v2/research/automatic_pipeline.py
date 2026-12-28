@@ -84,7 +84,8 @@ def write_raw_http(root: Path, request_id: str, page: dict,
      null, без догадок.
     """
     try:
-        from scripts.atomic_io import atomic_create, append_jsonl_line
+        from scripts.atomic_io import (atomic_create, append_jsonl_line,
+                          DurabilityError)
         http_dir = root / "raw-http"
         http_dir.mkdir(parents=True, exist_ok=True)
         safe_rid = safe_filename(request_id or "req")
@@ -92,7 +93,13 @@ def write_raw_http(root: Path, request_id: str, page: dict,
         body_bytes = (body or "").encode("utf-8")
         # AUD-06: body — атомарное создание, bytes-сравнение, без перезаписи.
         path = http_dir / f"{safe_rid}.body"
-        atomic_create(path, body_bytes)
+        # M-2: результат atomic_create (fsync каталога) проверяется.
+        # Если подтверждение каталога не выполнено — DurabilityError
+        # (не успешный статус с неподтверждённым артефактом).
+        ok = atomic_create(path, body_bytes)
+        if not ok:
+            raise DurabilityError(
+                f"raw-http body: fsync каталога не выполнен для {path}")
         record = make_diagnostic("raw-http",
             request_id=request_id,
             requested_url=page.get("requested_url") or page.get("url", ""),
@@ -107,7 +114,11 @@ def write_raw_http(root: Path, request_id: str, page: dict,
         # AUD-06: manifest — append-only JSONL с flock + fsync (не
         # read-all-write-all JSON, не атомарная перезапись всего файла).
         manifest_path = http_dir / "raw-http-manifest.jsonl"
-        append_jsonl_line(manifest_path, record)
+        # AUD-06: manifest — append-only JSONL с flock + fsync.
+        # Результат fsync каталога фиксируется (weak-режим для
+        # диагностического манифеста: непрерывная запись, но
+        # неподтверждённая durability фиксируется в record).
+        append_jsonl_line(manifest_path, record, strict=True)
         return record
     except OSError:
         return make_diagnostic("raw-http",
