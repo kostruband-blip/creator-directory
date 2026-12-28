@@ -5,17 +5,17 @@ def _slugify_name(name: str, fallback: str = '') -> str:
     return s or fallback
 
 """Persistent local candidate queue; discovery is not verification."""
-import hashlib, json, os, tempfile, time, re
+import hashlib, json, os, time, re
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from contextlib import contextmanager
 
 try:
-    from scripts.atomic_io import atomic_create, ArtifactConflictError
+    from scripts.atomic_io import atomic_create, atomic_replace, ArtifactConflictError
 except ImportError:  # прямые запуски из discovery/
     import sys as _sys
     _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from scripts.atomic_io import atomic_create, ArtifactConflictError
+    from scripts.atomic_io import atomic_create, atomic_replace, ArtifactConflictError
 
 
 class QuarantineConflictError(RuntimeError):
@@ -25,6 +25,18 @@ class QuarantineConflictError(RuntimeError):
         self.qid = qid
         self.path = Path(path)
         super().__init__(f"quarantine conflict for {qid}: {self.path}")
+
+
+class QuarantineIntegrityError(RuntimeError):
+    """Повреждённая/некорректная quarantine-запись — восстановление отменено.
+
+    Кандидат не удаляется из активной очереди, чтобы не потерять данные.
+    """
+
+    def __init__(self, path, reason: str):
+        self.path = Path(path)
+        self.reason = reason
+        super().__init__(f"quarantine integrity error at {self.path}: {reason}")
 
 STATUSES = {"queued", "processing", "dossier_created", "blocked", "failed", "needs_review"}
 
@@ -122,14 +134,10 @@ class CandidateQueue:
         return data
 
     def _write(self, data):
-        fd, name = tempfile.mkstemp(prefix=self.path.name + ".", suffix=".tmp", dir=str(self.path.parent))
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
-            os.replace(name, self.path)
-        finally:
-            if os.path.exists(name):
-                os.unlink(name)
+        # AUD-06: crash-durable запись очереди через atomic_replace
+        # (write -> fsync(file) -> os.replace -> fsync(dir)).
+        data_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        atomic_replace(self.path, data_bytes)
 
     def enqueue(self, *, url, name, origin, discovered_data=None):
         canonical = canonicalize_url(url)
@@ -162,6 +170,8 @@ class CandidateQueue:
 
     def claim_next(self):
         with self._lock():
+            # AUD-01: восстановление карантина до выбора кандидата.
+            self._reconcile_quarantine_locked()
             data = self._read()
             for item in data["items"]:
                 if item.get("status") == "queued":
@@ -236,47 +246,108 @@ class CandidateQueue:
             # 3. quarantine — durable; конфликт содержимого — явная ошибка.
             # Идентичность — по исходной записи (item), а не по метаданным
             # quarantine (reason/detected_at меняются между запусками).
+            existing = None
             if qpath.exists():
                 try:
                     existing = json.loads(qpath.read_text(encoding="utf-8"))
                 except (json.JSONDecodeError, OSError):
                     existing = None
                 if (isinstance(existing, dict)
-                        and _items_identical(existing.get("item"), item)):
-                    # Идентичная запись — идемпотентный успех, без дубликата.
-                    return existing
-                raise QuarantineConflictError(qid, qpath)
-            try:
-                atomic_create(qpath, data_bytes)
-            except ArtifactConflictError as exc:
-                raise QuarantineConflictError(qid, qpath) from exc
-            # 4. удаление из активной очереди.
+                        and not _items_identical(existing.get("item"), item)):
+                    raise QuarantineConflictError(qid, qpath)
+            # IMPORTANT (AUD-01): наличие quarantine-файла НЕ означает, что
+            # операция завершена. Завершение подтверждается только после
+            # того, как кандидат исключён из активной очереди. Поэтому
+            # даже при идентичном qid мы ПРОДОЛЖАЕМ: исключаем из очереди.
+            # atomic_create — только если карантин-файла ещё нет (record
+            # содержит reason/detected_at, меняющиеся между вызовами, поэтому
+            # повторное создание идентичного item совпадет по bytes).
+            if existing is None:
+                try:
+                    atomic_create(qpath, data_bytes)
+                except ArtifactConflictError as exc:
+                    raise QuarantineConflictError(qid, qpath) from exc
+            # 4. удаление из активной очереди — ключевой шаг идемпотентности.
             data["items"] = [
                 x for x in original_items
                 if not _is_same_item(x, item)
             ]
             self._write(data)
-        return record
+        return existing if isinstance(existing, dict) else record
+
+    def _load_quarantine_record(self, path: Path) -> dict:
+        """Загрузить quarantine-запись с проверкой целостности.
+
+        Повреждённый/некорректный карантин-файл — явная ошибка
+        (QuarantineIntegrityError), candidate не удаляется из очереди.
+        """
+        try:
+            rec = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError) as exc:
+            raise QuarantineIntegrityError(path, str(exc)) from exc
+        if not isinstance(rec, dict):
+            raise QuarantineIntegrityError(path, "quarantine record not object")
+        if not isinstance(rec.get("quarantine_id"), str) or not rec["quarantine_id"]:
+            raise QuarantineIntegrityError(path, "missing quarantine_id")
+        if not isinstance(rec.get("item"), dict):
+            raise QuarantineIntegrityError(path, "missing item")
+        return rec
+
+    def _reconcile_quarantine_locked(self) -> int:
+        """Восстановить согласованность при УЖЕ удерживаемой блокировке.
+
+        Проверяет целостность каждой quarantine-записи, её идентификатор
+        и соответствие кандидату в очереди. Повреждённая запись —
+        ошибка восстановления, кандидат не удаляется.
+
+        Возвращает количество карантин-записей, прошедших проверку
+        целостности (идемпотентно — даже если кандидат уже исключён).
+        """
+        qroot = self.quarantine_dir()
+        data = self._read()
+        items = list(data["items"])
+        removed_ids = set()
+        checked = 0
+        for qpath in sorted(qroot.glob("*.json")):
+            rec = self._load_quarantine_record(qpath)  # damaged -> error
+            checked += 1
+            rec_cid = rec.get("candidate_id")
+            if not isinstance(rec_cid, str):
+                continue
+            # Найти совпадающий кандидат в очереди и убрать его.
+            for i, x in enumerate(items):
+                if not isinstance(x, dict):
+                    continue
+                x_cid = x.get("candidate_id")
+                if x_cid != rec_cid:
+                    continue
+                if not _items_identical(rec.get("item"), x):
+                    raise QuarantineIntegrityError(
+                        qpath, "quarantine item differs from queue item")
+                del items[i]
+                removed_ids.add(rec_cid)
+                break
+        if removed_ids:
+            data["items"] = items
+            self._write(data)
+        return checked
 
     def reconcile_quarantine(self) -> int:
         """Восстановить согласованность quarantine и активной очереди.
 
-        Убрать из активной очереди все записи, уже выведенные в quarantine
-        (по candidate_id). Идемпотентна; не удаляет несвязанные записи.
-        Запись не может одновременно находиться в активной очереди и
-        считаться выведенной в quarantine.
+        Получает блокировку самостоятельно (не взаимную с уже
+        удерживаемой). Идемпотентна; проверяет целостность карантинных
+        записей. Повреждённый карантин — QuarantineIntegrityError,
+        кандидат не удаляется.
         """
-        qroot = self.quarantine_dir()
-        qids = {p.stem for p in qroot.glob("*.json")}
         with self._lock():
-            data = self._read()
-            data["items"] = [
-                x for x in data["items"]
-                if not (
-                    isinstance(x, dict)
-                    and isinstance(x.get("candidate_id"), str)
-                    and x["candidate_id"] in qids
-                )
-            ]
-            self._write(data)
-        return len(qids)
+            return self._reconcile_quarantine_locked()
+
+    def bootstrap(self) -> int:
+        """Bootstrap: восстановление до разрешения обработки очереди.
+
+        Вызывает восстановительную синхронизацию карантина до любого
+        использования очереди.
+        """
+        with self._lock():
+            return self._reconcile_quarantine_locked()

@@ -1,17 +1,36 @@
 """Atomic file primitives для конвейера MegaCatalog-v2 (AUD-06).
 
+- atomic_replace: атомарная замена существующего/нового файла
+  (write -> fsync(file) -> os.replace -> fsync(parent dir)).
 - atomic_create: атомарное создание без перезаписи; существующий файл
-  сравнивается БАЙТОВО (не разобранными JSON-объектами).
-- append_jsonl_line / read_jsonl_manifest: append-only JSONL-manifest с
-  блокировкой, flush/fsync и корректной классификацией повреждений.
+  сравнивается БАЙТОВО (не разобранными JSON-объектами); после link
+  выполняется fsync родительской директории.
+- flock: кроссплатформенный адаптер (fcntl на POSIX, явно ограниченная
+  гарантия на Windows — exclusive-mode + документация, не предположение
+  о полноценном межпроцессном flock).
+- append_jsonl_line / read_jsonl_manifest: append-only JSONL-manifest
+  с блокировкой, flush/fsync и корректной классификацией повреждений.
+
+Гарантии:
+- Атомарная видимость: конкурентный процесс видит либо старый, либо
+  новый файл целиком (os.replace/os.link).
+- Crash-durability (POSIX): файл и родительская директория fsync'ятся,
+  чтобы результат survived после сбоя питания. На платформах без
+  поддержки fsync-директории (Windows, FAT) гарантия явно ограничена —
+  метод _fsync_dir возвращает False, и это фиксируется, не скрывается.
 """
 from __future__ import annotations
 
-import fcntl
 import json
 import os
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
+
+try:  # fcntl — Unix-механизм; не импортируем безусловно (Windows).
+    import fcntl as _fcntl
+except ImportError:  # Windows
+    _fcntl = None
 
 
 class ArtifactConflictError(RuntimeError):
@@ -22,14 +41,95 @@ class ArtifactConflictError(RuntimeError):
         super().__init__(f"artifact exists with different content: {self.path}")
 
 
+# ---------------------------------------------------------------------------
+# flock-адаптер (кроссплатформенный, явные границы гарантий)
+
+@contextmanager
+def file_lock(fileobj):
+    """Межпроцессная блокировка файла.
+
+    POSIX (fcntl.flock): полноценная exclusive блокировка.
+    Windows: msvcrt.locking — сегментная блокировка; это не эквивалент
+    flock, поэтому гарантия ограничена (предотвращает простой поток, не
+    является дубликатом fs-fsync гарантии). Платформа фиксируется.
+    """
+    if _fcntl is not None and os.name != "nt":
+        _fcntl.flock(fileobj.fileno(), _fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            _fcntl.flock(fileobj.fileno(), _fcntl.LOCK_UN)
+    else:
+        # Windows — явно ограниченная гарантия, документированная.
+        import msvcrt
+        fileobj.seek(0)
+        if fileobj.read(1) == b"":
+            fileobj.seek(0)
+            fileobj.write(b"0")
+            fileobj.flush()
+        fileobj.seek(0)
+        msvcrt.locking(fileobj.fileno(), msvcrt.LK_LOCK, 1)
+        try:
+            yield
+        finally:
+            try:
+                fileobj.seek(0)
+                msvcrt.locking(fileobj.fileno(), msvcrt.LK_UNLCK, 1)
+            except OSError:
+                pass
+
+
+def _fsync_dir(path: Path) -> bool:
+    """fsync родительской директории (POSIX). Возвращает True если
+    подтверждение выполнено, False — если не поддерживается."""
+    if os.name == "nt":
+        return False  # Windows: fsync каталога не предоставляется
+    try:
+        fd = os.open(str(path), os.O_RDONLY)
+    except OSError:
+        return False
+    try:
+        os.fsync(fd)
+        return True
+    except OSError:
+        return False
+    finally:
+        os.close(fd)
+
+
+# ---------------------------------------------------------------------------
+# Атомарная запись
+
+def atomic_replace(path: Path, data: bytes) -> bool:
+    """Атомарно заменить/создать файл (crash-durable на POSIX).
+
+    write -> fsync(file) -> os.replace -> fsync(parent dir).
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+    _fsync_dir(path.parent)
+    return True
+
+
 def atomic_create(path: Path, data: bytes) -> bool:
     """Атомарно создать файл, если он отсутствует или имеет идентичные байты.
 
     - временный файл создаётся в той же директории (тот же filesystem);
-    - flush + fsync;
+    - flush + fsync(file);
     - os.link — атомарное создание без перезаписи;
     - существующий файл сравнивается по BYTES: идентичное содержимое —
-      идемпотентный успех, отличающееся — ArtifactConflictError.
+      идемпотентный успех, отличающееся — ArtifactConflictError;
+    - после link — fsync родительской директории (POSIX).
 
     Возвращает True при создании или идентичном повторном создании.
     """
@@ -37,6 +137,7 @@ def atomic_create(path: Path, data: bytes) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         if path.read_bytes() == data:
+            _fsync_dir(path.parent)
             return True
         raise ArtifactConflictError(path)
     fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
@@ -46,9 +147,11 @@ def atomic_create(path: Path, data: bytes) -> bool:
             f.flush()
             os.fsync(f.fileno())
         os.link(tmp, path)
+        _fsync_dir(path.parent)
         return True
     except FileExistsError:
         if path.read_bytes() == data:
+            _fsync_dir(path.parent)
             return True
         raise ArtifactConflictError(path)
     finally:
@@ -60,19 +163,17 @@ def append_jsonl_line(path: Path, record: dict) -> None:
     """Append-only запись одной строки JSONL с flock + flush + fsync.
 
     Не перезаписывает существующие строки; конкурентная запись
-    блокируется flock.
+    блокируется flock (адаптер).
     """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     line = json.dumps(record, ensure_ascii=False) + "\n"
     with open(path, "a", encoding="utf-8") as f:
-        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
-        try:
+        with file_lock(f):
             f.write(line)
             f.flush()
             os.fsync(f.fileno())
-        finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+    _fsync_dir(path.parent)
 
 
 def read_jsonl_manifest(path: Path) -> tuple[list, str]:
@@ -95,7 +196,6 @@ def read_jsonl_manifest(path: Path) -> tuple[list, str]:
     raw = path.read_text(encoding="utf-8")
     if not raw.strip():
         return [], "empty"
-    # Старый формат — JSON-массив (обратная совместимость).
     try:
         data = json.loads(raw)
         if isinstance(data, list):
@@ -113,9 +213,6 @@ def read_jsonl_manifest(path: Path) -> tuple[list, str]:
             is_last = i == len(lines) - 1
             has_nl = line.endswith("\n")
             if is_last and not has_nl:
-                # Незавершённая (оборванная) последняя запись — restore.
                 return records, "truncated_tail"
-            # Полностью записанная, но невалидная последняя строка или
-            # повреждённая промежуточная строка — явная коррупция.
             return records, "manifest_corrupted"
     return records, "ok"
