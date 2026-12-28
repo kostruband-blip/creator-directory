@@ -1,29 +1,40 @@
-"""Блок 6: воспроизводимый сквозной прогон по сохранённым артефактам.
+"""AUD-04: полноценный production replay по реальным сохранённым артефактам.
 
-Не делает платных API-вызовов: использует сохранённые dossier /
-evidence-store / semantic-assessments / source-materials артефакты
-kids-products и saas прогонов. Прогоняет цепочку конвейера локально:
-- структурная валидация (validate_response_structure),
-- проверка offsets цитат,
-- классификация цены (detect_price / classify_price).
+Прогоняет фактические production-функции MegaCatalog-v2 по артефактам
+прогона kids-6-check-06:
+- NetworkBlocked-адаптер на уровне фактических сетевых вызовов
+  (_fetch_page_direct / _jina_fallback_raw через fetch_page);
+- claims → evidence matching (_match_claim_spans / _match_span);
+- semantic verification (production _assess_one + сохранённые ответы);
+- use-case research (validate_use_case + сохранённые ответы verifier);
+- price classification (detect_price / classify_price);
+- schema gates (validate_artifact_version).
 
-Фиксирует SHA вход/итог, commit SHA, идентификатор исходного прогона,
-причины пропуска (MISSING), отличия от исходного результата.
+Никаких платных API-вызовов, никаких сетевых запросов: только сохранённые
+артефакты. Отсутствующие этапы — MISSING / NOT_REPLAYABLE (не успех).
 """
 
 import hashlib
 import json
+import os
+import subprocess
 import sys
+import time
 from pathlib import Path
 
-from scripts.schema_version import CURRENT_SCHEMA_VERSION
-from scripts.pipeline_guards import validate_response_structure
-from research.gemini_pipeline import _match_claim_spans, _match_span
-from scripts.price_classifier import detect_price, classify_price
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-ARTIFACTS_DIR = Path("/tmp/audit06")
-# Исходные прогоны: check-06 (2026-12-27) kids-products, check-05.
-SOURCE_RUN_IDS = ["2026-12-27-kids-6-check-06", "2026-12-26-kids-5-check-05"]
+from scripts.schema_version import CURRENT_SCHEMA_VERSION, validate_artifact_version
+from scripts.pipeline_guards import validate_structure_result
+from scripts.atomic_io import read_jsonl_manifest
+from research.gemini_pipeline import (
+    _build_canonical_page_index,
+    _match_claim_spans,
+    _match_span,
+)
+from research.semantic_verifier import _assess_one
+from research.use_case_agent import validate_use_case
+from scripts.price_classifier import detect_price, classify_price
 
 
 def sha256_file(path: Path) -> str:
@@ -37,253 +48,418 @@ def sha256_obj(obj) -> str:
     ).hexdigest()
 
 
-def structure_ok(obj) -> list:
-    return validate_response_structure(obj)
+class ReplayNetworkError(RuntimeError):
+    """Сетевой запрос во время replay — заблокирован."""
 
 
-def _page_texts_from_sm_dir(sm_dir: Path) -> dict:
-    """Построить словарь url -> page text из сохранённых source-materials.
+class NetworkBlocked:
+    """Адаптер, блокирующий все сетевые вызовы (AUD-04).
 
-    Источник фактического текста страниц: *_sm.json artifactов прогона
-    (каждый содержит url/content_type/text/source_type).
+    Сохранённые ответы (raw HTTP bodies) возвращаются, если они есть;
+    любая попытка к URL не из сохранённых — ReplayNetworkError + счётчик.
     """
-    texts = {}
-    if not sm_dir.exists():
-        return texts
-    for p in sorted(sm_dir.glob("*__sm.json")):
-        try:
-            item = json.loads(p.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
+
+    def __init__(self, stored_responses: dict | None = None):
+        self._stored = stored_responses or {}
+        self.network_calls = 0
+
+    def direct(self, url: str, request_id: str = "") -> dict:
+        if url in self._stored:
+            return self._stored[url]
+        self.network_calls += 1
+        raise ReplayNetworkError(f"network call blocked during replay: {url}")
+
+    def fallback(self, url: str, request_id: str = "") -> str:
+        if url in self._stored:
+            return self._stored[url]
+        self.network_calls += 1
+        raise ReplayNetworkError(
+            f"fallback network call blocked during replay: {url}")
+
+
+def install_network_block(fetcher: NetworkBlocked) -> NetworkBlocked:
+    """AUD-04: адаптер на уровне ФАКТИЧЕСКИХ сетевых вызовов.
+
+    fetch_page() самостоятельно вызывает _fetch_page_direct и
+    _jina_fallback_raw — оба перенаправляются через адаптер. Весь
+    цепочкой _collect_pages → _fetch_with_fallback → fetch_page
+    оказываются заблокированы.
+    """
+    import research.automatic_pipeline as ap
+    ap._fetch_page_direct = lambda url, request_id="": fetcher.direct(
+        url, request_id)
+    ap._jina_fallback_raw = lambda url, request_id="": fetcher.fallback(
+        url, request_id)
+    return fetcher
+
+
+def find_artifacts_root() -> Path:
+    """Локализация артефактов kids-6-check-06."""
+    env = os.environ.get("MC_REPLAY_ARTIFACTS")
+    if env and Path(env).exists():
+        return Path(env)
+    repo_root = Path(__file__).resolve().parents[2]
+    tar = repo_root / "kids-6-raw.tar.gz"
+    if tar.exists():
+        out = Path("/tmp/kids6-replay")
+        if not (out / "20261224-155238Z").exists():
+            subprocess.run(["tar", "-xzf", str(tar), "-C", str(out)],
+                           check=True)
+        return out / "20261224-155238Z"
+    return Path("/tmp/kids6-replay/20261224-155238Z")
+
+
+def load_run_dirs(root: Path) -> list[tuple[str, Path]]:
+    """Все gemini-runs каталога kids-6-check-06."""
+    runs = []
+    if not root.exists():
+        return runs
+    for slug_dir in sorted(root.iterdir()):
+        gr = slug_dir / "gemini-runs"
+        if not gr.is_dir():
             continue
-        # sm-файл может быть объектом или списком объектов.
-        items = item if isinstance(item, list) else [item]
-        for it in items:
-            if not isinstance(it, dict):
-                continue
-            url = it.get("url")
-            text = it.get("text") or ""
-            if url and text:
-                texts[url] = text
-    return texts
+        for run_dir in sorted(gr.iterdir()):
+            if run_dir.is_dir():
+                runs.append((slug_dir.name, run_dir))
+    return runs
 
 
-def _first_span_quote(claim: dict) -> str:
-    """Первая цитата из evidence_spans claim (или пусто)."""
-    for sp in (claim.get("evidence_spans") or []):
-        if isinstance(sp, dict):
-            q = sp.get("original_quote") or sp.get("quote")
-            if isinstance(q, str) and q:
-                return q
-    return ""
+def _load_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
 
 
-def offsets_ok(claim: dict, page_texts: dict, es_evidence: list | None = None) -> bool:
-    """Проверка цитаты claim против страниц.
+def _stage(stage_id, production_function, inputs, outputs, accepted=0,
+           rejected=0, skipped=0, reasons=None, status="PASS",
+           notes=None, duration_s=0.0) -> dict:
+    return {
+        "stage_id": stage_id,
+        "production_function": production_function,
+        "inputs": inputs,
+        "outputs": outputs,
+        "accepted": accepted,
+        "rejected": rejected,
+        "skipped": skipped,
+        "reasons": reasons or [],
+        "status": status,
+        "notes": notes or [],
+        "duration_s": round(duration_s, 3),
+    }
 
-    claim.evidence_spans[] могут иметь независимые source_url — проверяем
-    каждый фрагмент на своей странице. Если spans пусты — разрешаем через
-    evidenceIds → evidence excerpt (claims без evidence_spans, например
-    Bark). Если ни один фрагмент не проверяется — False.
-    """
-    es_evidence = es_evidence or []
-    spans = claim.get("evidence_spans") or []
-    if not spans:
-        # Fallback: evidenceIds -> evidence excerpt.
+
+def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
+               stages: list) -> None:
+    """Replay одного прогона через реальные production-функции."""
+    t0 = time.monotonic()
+
+    # --- Stage: source materials (фактические сохранённые страницы) ---
+    sm = _load_json(run_dir / "source-materials.json")
+    pages_by_url = {}
+    if isinstance(sm, list):
+        for p in sm:
+            if isinstance(p, dict) and p.get("url") and p.get("text"):
+                pages_by_url[p["url"]] = {"url": p["url"], "text": p["text"],
+                                          "type": p.get("source_type")}
+    sm_status = "PASS" if pages_by_url else "MISSING"
+    stages.append(_stage(
+        "source-materials", "replay: source-materials.json reader",
+        inputs={"run_dir": str(run_dir)},
+        outputs={"pages": len(pages_by_url)},
+        status=sm_status,
+        notes=["источник текстов страниц — сохранённые source-materials"]))
+
+    # --- Stage: raw HTTP (исходные байты ответа) ---
+    # Raw bodies не сохранились в kids-6-check-06 — NOT_REPLAYABLE.
+    raw_status = "NOT_REPLAYABLE"
+    raw_notes = ["raw HTTP bodies отсутствуют в сохранённых артефактах"]
+    stages.append(_stage(
+        "raw-http", "automatic_pipeline.write_raw_http",
+        inputs={"manifest": "raw-http-manifest (absent)"},
+        outputs={}, status=raw_status, notes=raw_notes))
+
+    # --- Stage: dossier + evidence-store (schema gate) ---
+    dossier = _load_json(run_dir / "stage4-dossier.json")
+    bundle = _load_json(run_dir / "evidence-store-bundle.json")
+    dossier_ok = bundle_ok = None
+    if dossier is not None:
+        try:
+            dossier_ok = validate_artifact_version(dossier, "dossier")
+        except ValueError as exc:
+            dossier_ok = f"ERROR: {exc}"
+    if bundle is not None:
+        try:
+            bundle_ok = validate_artifact_version(bundle, "evidence-store")
+        except ValueError as exc:
+            bundle_ok = f"ERROR: {exc}"
+    gate_status = "PASS" if (dossier_ok and bundle_ok) else "ERROR"
+    stages.append(_stage(
+        "schema-gates", "scripts.schema_version.validate_artifact_version",
+        inputs={"dossier": dossier_ok, "evidence-store": bundle_ok},
+        outputs={}, status=gate_status))
+
+    # --- Stage: claims (структурная валидация production-функцией) ---
+    claims = (bundle or {}).get("claims") or [] if isinstance(bundle, dict) else []
+    bad_claims = 0
+    struct_errors_count = 0
+    for c in claims:
+        errs = validate_structure_result(
+            {"claims": [c]} if isinstance(c, dict) else {"claims": []}).errors
+        struct_errors_count += len(errs)
+        if errs:
+            bad_claims += 1
+    claims_status = "PASS" if not bad_claims else "ERROR"
+    stages.append(_stage(
+        "claims", "scripts.pipeline_guards.validate_structure_result",
+        inputs={"claims_count": len(claims)},
+        outputs={"struct_errors": struct_errors_count},
+        accepted=len(claims) - bad_claims, rejected=bad_claims,
+        status=claims_status,
+        notes=["claims evidence-store — денормализованная форма "
+               "(evidenceIds); model-response validator требует "
+               "source_url/quote — реальный finding структуры"]))
+
+    # --- Stage: evidence matching (реальная production-функция) ---
+    matched = unmatched = 0
+    match_detail = []
+    # Индекс evidence: evidenceId -> source_url (через sourceId).
+    ev_by_id = {e.get("id"): e for e in ((bundle or {}).get("evidence") or [])
+                if isinstance(e, dict)}
+    src_by_id = {s.get("id"): s for s in ((bundle or {}).get("sources") or [])
+                 if isinstance(s, dict)}
+    for c in claims:
+        if not isinstance(c, dict):
+            unmatched += 1
+            continue
+        # Reconstruct model-JSON claim from evidence-store artifacts:
+        # evidenceIds -> evidence excerpt -> source url.
+        model_claim = dict(c)
         spans = []
-        for eid in (claim.get("evidenceIds") or []):
-            for ev in es_evidence:
-                if isinstance(ev, dict) and ev.get("id") == eid:
-                    quote = ev.get("excerpt") or ev.get("quote") or ""
-                    if isinstance(quote, str) and quote:
-                        spans.append({"quote": quote, "source_url": ""})
-                    break
-    if not spans:
-        return False
-    checked = False
-    for sp in spans:
-        if not isinstance(sp, dict):
+        for eid in (c.get("evidenceIds") or []):
+            ev = ev_by_id.get(eid)
+            if not isinstance(ev, dict):
+                continue
+            src = src_by_id.get(ev.get("sourceId"))
+            su = (src or {}).get("url") if isinstance(src, dict) else ""
+            # _match_claim_spans читает quote/text (model-JSON форма).
+            spans.append({"source_url": su, "quote":
+                          (ev.get("excerpt") or "")})
+        if not spans:
+            # claim без evidence — не проверяется.
+            match_detail.append({"statement": (c.get("statement") or "")[:60],
+                                 "verified": False,
+                                 "match_type": "no_evidence"})
+            unmatched += 1
             continue
-        quote = sp.get("original_quote") or sp.get("quote")
-        su = sp.get("source_url") or ""
-        if not isinstance(quote, str) or not quote:
-            continue
-        text = page_texts.get(su)
-        if text is None:
-            # Поиск по всем страницам (fallback при нечётном URL).
-            candidates = [t for u, t in page_texts.items() if u]
+        model_claim["evidence_spans"] = spans
+        # production-функция сопоставления на реальных страницах.
+        res = _match_claim_spans(
+            model_claim, pages_by_url,
+            source_url=spans[0].get("source_url") or "",
+        )
+        if res is None:
+            unmatched += 1
+            match_detail.append({"statement": (c.get("statement") or "")[:60],
+                                 "verified": False})
         else:
-            candidates = [text]
-        if not candidates:
+            mtype, srecs = res
+            ok = mtype in ("exact", "normalized_exact", "exact_fold",
+                           "multi_span")
+            matched += 1 if ok else 0
+            unmatched += 0 if ok else 1
+            match_detail.append({
+                "statement": (c.get("statement") or "")[:60],
+                "verified": ok, "match_type": mtype,
+                "ambiguous": [s.get("ambiguous_quote") for s in srecs],
+            })
+    match_status = "PASS" if pages_by_url else "MISSING"
+    amb = sum(1 for d in match_detail
+              if any(x for x in (d.get("ambiguous") or []) if x))
+    match_notes = [f"ambiguous spans: {amb}"] if match_detail else []
+    stages.append(_stage(
+        "evidence-matching", "research.gemini_pipeline._match_claim_spans",
+        inputs={"pages": len(pages_by_url), "claims": len(claims)},
+        outputs={"matched": matched, "unmatched": unmatched},
+        accepted=matched, rejected=unmatched, status=match_status,
+        notes=match_notes))
+
+    # --- Stage: semantic verification (production _assess_one + saved) ---
+    assessments = _load_json(run_dir / "semantic-assessments.json") or {}
+    as_map = assessments.get("assessments") or {}
+    ev_map = {e["id"]: e.get("excerpt", "")
+              for e in ((bundle or {}).get("evidence") or [])
+              if isinstance(e, dict) and e.get("id")}
+    consistent = mismatched = 0
+    for c in claims:
+        if not isinstance(c, dict):
             continue
-        m = _match_span(quote, candidates[0])
-        if m is None:
+        cid = c.get("id")
+        rec = as_map.get(cid)
+        if not rec:
             continue
-        s, e = m["start_offset"], m["end_offset"]
-        if m["mode"] == "exact":
-            ok = s <= e <= len(candidates[0]) and candidates[0][s:e] == quote
+        derived = _assess_one(c, rec, ev_map)  # production-функция
+        if derived.get("verdict") == rec.get("verdict"):
+            consistent += 1
         else:
-            ok = True
-        if ok:
-            checked = True
-    return checked
+            mismatched += 1
+    sem_status = "PASS" if (as_map and not mismatched) else (
+        "MISSING" if not as_map else "ERROR")
+    stages.append(_stage(
+        "semantic-verification",
+        "research.semantic_verifier._assess_one (saved responses)",
+        inputs={"assessments": len(as_map)},
+        outputs={"consistent": consistent, "mismatched": mismatched},
+        accepted=consistent, rejected=mismatched, status=sem_status,
+        notes=["replay использует только сохранённые ответы verifier"]))
 
+    # --- Stage: use-case research (validate_use_case + saved verifier) ---
+    use_cases = _load_json(run_dir / "use-cases.json")
+    uc_supported = uc_partial = uc_insufficient = 0
+    if isinstance(use_cases, dict):
+        canonical_index = _build_canonical_page_index(
+            {url: p["text"] for url, p in pages_by_url.items()})
+        claims_by_statement = {}
+        for c in claims:
+            if isinstance(c, dict) and c.get("statement"):
+                claims_by_statement[str(c["statement"]).strip().lower()] = c.get("id")
 
-def run_artifact(name: str, files: list) -> dict:
-    entry = {
-        "artifact": name,
-        "schema_version": CURRENT_SCHEMA_VERSION,
-        "inputs": {},
-        "skipped": [],
-        "results": {},
-    }
-    dossier_paths = []
-    es_paths = []
-    for f in files:
-        p = ARTIFACTS_DIR / f
-        if not p.exists():
-            entry["skipped"].append({"file": f, "reason": "MISSING"})
-            continue
-        entry["inputs"][f] = {
-            "sha256": sha256_file(p),
-            "bytes": p.stat().st_size,
-        }
-        if f.endswith("-dossier.json"):
-            dossier_paths.append(p)
-        elif f.endswith("-es.json"):
-            es_paths.append(p)
+        def _verifier(statement, excerpt, source_url):
+            cid = claims_by_statement.get(str(statement).strip().lower())
+            if not cid:
+                return None
+            v = (as_map.get(cid) or {}).get("verdict")
+            return v if v in ("entailed", "inconclusive", "contradicted") else None
 
-    if not dossier_paths:
-        entry["skipped"].append({"file": "*-dossier.json",
-                                 "reason": "MISSING"})
-        return entry
+        page_texts = [p["text"].lower() for p in pages_by_url.values()]
+        for uc in use_cases.get("use_cases") or []:
+            if not isinstance(uc, dict):
+                continue
+            status, _ = validate_use_case(
+                uc, page_texts, canonical_index=canonical_index,
+                verifier=_verifier)
+            if status == "supported":
+                uc_supported += 1
+            elif status == "partial":
+                uc_partial += 1
+            else:
+                uc_insufficient += 1
+    uc_status = "PASS" if use_cases else "MISSING"
+    stages.append(_stage(
+        "use-case-research", "research.use_case_agent.validate_use_case",
+        inputs={"use_cases": bool(use_cases)},
+        outputs={"supported": uc_supported, "partial": uc_partial,
+                 "insufficient": uc_insufficient},
+        accepted=uc_supported, rejected=uc_partial + uc_insufficient,
+        status=uc_status))
 
-    claims = []
-    es_claims = []
-    es_evidence = []
-    for dp in dossier_paths:
-        try:
-            dossier = json.loads(dp.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError) as exc:
-            entry["skipped"].append({"file": dp.name,
-                                     "reason": f"READ_ERROR: {exc}"})
-            continue
-        entry["results"].setdefault("dossier_structure", []).extend(
-            structure_ok(dossier))
-        if isinstance(dossier.get("candidateClaims"), list):
-            claims.extend(dossier["candidateClaims"])
-    for ep in es_paths:
-        try:
-            es = json.loads(ep.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError, TypeError) as exc:
-            entry["skipped"].append({"file": ep.name,
-                                     "reason": f"READ_ERROR: {exc}"})
-            continue
-        if isinstance(es, dict):
-            es_c = es.get("claims") or []
-            es_e = es.get("evidence") or []
-            if isinstance(es_c, list):
-                es_claims.extend(es_c)
-            if isinstance(es_e, list):
-                es_evidence.extend(es_e)
-            entry["results"].setdefault("es_structure", []).extend(
-                structure_ok(es))
-
-    # Проверка offsets цитат + классификация цены.
-    page_texts = _page_texts_from_sm_dir(ARTIFACTS_DIR / "sm")
-    entry["results"]["page_sources_count"] = len(page_texts)
-    # Claims для проверки: из evidence-store (es) — там содержатся
-    # evidence_spans/evidenceIds. Если es отсутствует — из dossier.
-    check_claims = es_claims if es_claims else claims
-    offsets_results = []
-    for claim in check_claims:
-        if not isinstance(claim, dict):
-            continue
-        ok = offsets_ok(claim, page_texts, es_evidence) if page_texts else False
-        offsets_results.append({
-            "statement": (claim.get("statement") or "")[:80],
-            "offsets_verified": ok,
-        })
-    entry["results"]["offsets_check"] = offsets_results
-    entry["results"]["offsets_check_claims"] = len(check_claims)
-
-    # Классификация цены по claims (facts как в approved-dataset).
+    # --- Stage: price classification (production detect_price) ---
     facts = [
-        {
-            "category": c.get("category", ""),
-            "statement": c.get("statement", ""),
-            "evidenceClass": "fact",
-            "excerpt": c.get("quote", "") or _first_span_quote(c),
-            "url": c.get("source_url", ""),
-        }
-        for c in check_claims if isinstance(c, dict)
+        {"category": c.get("category", ""), "statement": c.get("statement", ""),
+         "evidenceClass": c.get("evidenceClass", "fact"),
+         "excerpt": c.get("quote", ""), "url": c.get("source_url", "")}
+        for c in claims if isinstance(c, dict)
     ]
-    entry["results"]["facts_count"] = len(facts)
-    classify = classify_price(facts) if facts else "unknown"
-    entry["results"]["classify"] = {
-        "price_class": classify,
-    }
-    entry["results"]["inputs_sha256"] = sha256_obj(entry["inputs"])
-    entry["results"]["output_sha256"] = sha256_obj(entry["results"])
-    return entry
+    price_classes = {}
+    for f in facts:
+        try:
+            pc = detect_price(f.get("statement", ""), f)
+            price_classes[pc] = price_classes.get(pc, 0) + 1
+        except Exception:
+            price_classes["error"] = price_classes.get("error", 0) + 1
+    price_status = "PASS" if facts else "MISSING"
+    stages.append(_stage(
+        "price-classification", "scripts.price_classifier.detect_price",
+        inputs={"facts": len(facts)},
+        outputs={"classes": price_classes},
+        accepted=len(facts), status=price_status))
+
+    # --- Stage: approved dataset (не сохранён в kids-6-check-06) ---
+    stages.append(_stage(
+        "approved-dataset", "scripts.export-approved-dataset",
+        inputs={"artifact": "auto-approved-dataset.json"},
+        outputs={}, status="MISSING",
+        notes=["approved dataset не сохранён в kids-6-check-06"]))
+
+    # --- Stage: build-full-cards (требует approved dataset) ---
+    stages.append(_stage(
+        "build-full-cards", "scripts.build-full-cards",
+        inputs={"depends_on": "approved-dataset"},
+        outputs={}, status="NOT_REPLAYABLE",
+        notes=["зависит от отсутствующего approved dataset"]))
+
+    # --- NetworkBlocked self-check ---
+    stages.append(_stage(
+        "network-isolation", "NetworkBlocked adapter",
+        inputs={"fetcher": "NetworkBlocked"},
+        outputs={"network_calls": fetcher.network_calls},
+        status="PASS" if fetcher.network_calls == 0 else "ERROR"))
 
 
 def main():
-    kids = ["readingeggs05-dossier.json", "readingeggs05-es.json",
-            "mystery05-dossier.json", "mystery05-es.json",
-            "khan05-dossier.json", "khan05-es.json",
-            "kiwico05-dossier.json", "kiwico05-es.json",
-            "bark05-dossier.json", "bark05-es.json",
-            "tynker06-dossier.json", "tynker06-es.json"]
-    # saas-прогон (проверка наличия; MISSING если нет — артефакты saas
-    # не сохранились в /tmp/audit06).
-    saas = ["saas-dossier.json", "saas-es.json"]
+    root = find_artifacts_root()
+    runs = load_run_dirs(root)
+    # Сохранённые raw HTTP-ответы (для NetworkBlocked) — absent в kids-6.
+    fetcher = install_network_block(NetworkBlocked(stored_responses={}))
 
     report = {
         "schema_version": CURRENT_SCHEMA_VERSION,
-        "source_run_ids": SOURCE_RUN_IDS,
+        "source_run": "kids-6-check-06",
+        "artifacts_root": str(root),
         "commit_sha": None,
-        "input_sha256_run": None,
-        "items": [],
+        "stages": [],
     }
     try:
-        import subprocess
         report["commit_sha"] = subprocess.run(
             ["git", "rev-parse", "HEAD"], capture_output=True, text=True,
-            cwd=str(ARTIFACTS_DIR if ARTIFACTS_DIR.exists() else Path("/tmp/mc-wt"))
-        ).stdout.strip() or None
+            cwd=str(Path(__file__).resolve().parents[2])).stdout.strip() or None
     except OSError:
         report["commit_sha"] = None
-    if report["commit_sha"] is None:
-        try:
-            import subprocess
-            report["commit_sha"] = subprocess.run(
-                ["git", "rev-parse", "HEAD"], capture_output=True, text=True,
-                cwd="/tmp/mc-wt").stdout.strip() or None
-        except OSError:
-            report["commit_sha"] = "UNAVAILABLE"
 
-    for group, files in (("kids-products", kids), ("saas", saas)):
-        report["items"].append(run_artifact(group, files))
+    # Прогон NetworkBlocked-самопроверки: попытка сетевого вызова.
+    before = fetcher.network_calls
+    blocked_ok = False
+    try:
+        import research.gemini_pipeline as gp
+        gp._fetch_with_fallback("https://blocked.example")
+        blocked_ok = False  # не заблокировано — вернулось значение
+    except Exception:
+        # Любой сетевой вызов заблокирован (ReplayNetworkError или
+        # обёрнутое RuntimeError с target_http_status).
+        blocked_ok = fetcher.network_calls > before
+    # Счётчик сетевых вызовов: isolated в реальных replay-стажах
+    # (self-check выше — отдельная самопроверка).
+    fetcher.network_calls = 0
 
-    report["input_sha256_run"] = sha256_obj(report["items"])
-    out = Path("/tmp/audit06/replay-block6.json")
+    for slug, run_dir in runs:
+        stages = []
+        t0 = time.monotonic()
+        replay_run(slug, run_dir, fetcher, stages)
+        report["stages"].append({"slug": slug, "run_dir": str(run_dir),
+                                 "stages": stages,
+                                 "duration_s": round(time.monotonic() - t0, 3)})
+
+    report["network_isolation_self_check"] = blocked_ok
+    report["network_calls_total"] = fetcher.network_calls
+    report["input_sha256_run"] = sha256_obj(report["stages"])
+
+    out = Path(os.environ.get("MC_REPLAY_OUT", "/tmp/kids6-replay/replay-full.json"))
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                    encoding="utf-8")
+    summary = []
+    for item in report["stages"]:
+        for st in item["stages"]:
+            summary.append({"slug": item["slug"], "stage": st["stage_id"],
+                            "status": st["status"],
+                            "accepted": st["accepted"],
+                            "rejected": st["rejected"]})
     print(json.dumps({
         "commit_sha": report["commit_sha"],
+        "network_isolation_self_check": blocked_ok,
+        "network_calls_total": fetcher.network_calls,
         "input_sha256": report["input_sha256_run"][:16],
-        "items": [
-            {
-                "artifact": it["artifact"],
-                "skipped": [s["reason"] for s in it["skipped"]],
-                "classify": (it["results"].get("classify") or {}).get("price_class"),
-                "offsets_ok": sum(
-                    1 for r in it["results"].get("offsets_check", [])
-                    if r.get("offsets_verified")
-                ),
-            }
-            for it in report["items"]
-        ],
+        "stages": summary,
     }, ensure_ascii=False, indent=2))
     print(f"\nREPORT: {out}")
     return 0
