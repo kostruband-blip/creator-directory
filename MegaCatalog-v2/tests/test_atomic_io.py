@@ -136,6 +136,46 @@ class AtomicReplaceTests(unittest.TestCase):
             self.skipTest("POSIX-specific")
         self.assertTrue(_fsync_dir(self.dir))
 
+    def test_atomic_replace_returns_false_when_fsync_dir_fails(self):
+        # AUD-06: atomic_replace должен возвращать False, если fsync
+        # каталога не выполнен — durability не гарантирована.
+        import scripts.atomic_io as ai
+        orig = ai._fsync_dir
+        ai._fsync_dir = lambda path: False
+        try:
+            p = self.dir / "a.json"
+            ok = atomic_replace(p, b'{"v":1}')
+            self.assertFalse(ok)
+            # Файл всё равно записан (атомарная видимость), но не
+            # crash-durable.
+            self.assertEqual(p.read_bytes(), b'{"v":1}')
+        finally:
+            ai._fsync_dir = orig
+
+    def test_atomic_create_returns_false_when_fsync_dir_fails(self):
+        import scripts.atomic_io as ai
+        orig = ai._fsync_dir
+        ai._fsync_dir = lambda path: False
+        try:
+            p = self.dir / "new.json"
+            ok = atomic_create(p, b'{"v":1}')
+            self.assertFalse(ok)
+            self.assertEqual(p.read_bytes(), b'{"v":1}')
+        finally:
+            ai._fsync_dir = orig
+
+    def test_atomic_create_idempotent_false_when_fsync_dir_fails(self):
+        import scripts.atomic_io as ai
+        orig = ai._fsync_dir
+        p = self.dir / "q.json"
+        atomic_replace(p, b'{"v":1}')  # normal write
+        ai._fsync_dir = lambda path: False
+        try:
+            ok = atomic_create(p, b'{"v":1}')  # identical bytes
+            self.assertFalse(ok)
+        finally:
+            ai._fsync_dir = orig
+
     def test_atomic_create_fsyncs_dir(self):
         if os.name == "nt":
             self.skipTest("POSIX-specific")

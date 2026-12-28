@@ -7,7 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.compare_test_failures import (
-    _classify, _norm_node_name, DEFAULT_BASELINE_SHA,
+    _classify, _norm_node_name, _venv_python, _python_deps_manifest,
+    DEFAULT_BASELINE_SHA,
 )
 
 
@@ -98,6 +99,49 @@ class ClassifyTests(unittest.TestCase):
         r = _classify("python", b, h)
         self.assertEqual(r["status"], "INCONCLUSIVE")
         self.assertIn("zero_returncode_with_failures", r["reason"])
+
+
+class PythonEnvTests(unittest.TestCase):
+    """AUD-10: изолированные Python-окружения и детекция зависимостей."""
+
+    def test_venv_python_posix(self):
+        import os
+        if os.name != "nt":
+            py = _venv_python(Path("/tmp/venv"))
+            self.assertEqual(py, Path("/tmp/venv/bin/python"))
+
+    def test_venv_python_windows(self):
+        import unittest.mock as mock
+        # Path объект создаём до mock — на POSIX WindowsPath невозможен.
+        vdir = Path("/tmp/venv")
+        with mock.patch("scripts.compare_test_failures.os.name", "nt"):
+            py_win = _venv_python(vdir)
+        self.assertEqual(py_win, Path("/tmp/venv/Scripts/python.exe"))
+
+    def test_deps_manifest_none(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path, kind = _python_deps_manifest(Path(d))
+            self.assertIsNone(path)
+            self.assertEqual(kind, "none")
+
+    def test_deps_manifest_requirements(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            mc = Path(d)
+            (mc / "requirements.txt").write_text("requests\n")
+            path, kind = _python_deps_manifest(mc)
+            self.assertEqual(path, mc / "requirements.txt")
+            self.assertEqual(kind, "requirements")
+
+    def test_deps_manifest_pyproject(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            mc = Path(d)
+            (mc / "pyproject.toml").write_text("[project]\n")
+            path, kind = _python_deps_manifest(mc)
+            self.assertEqual(path, mc / "pyproject.toml")
+            self.assertEqual(kind, "pyproject")
 
 
 class BaselineShaTests(unittest.TestCase):

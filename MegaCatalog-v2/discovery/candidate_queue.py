@@ -18,6 +18,10 @@ except ImportError:  # прямые запуски из discovery/
     from scripts.atomic_io import atomic_create, atomic_replace, ArtifactConflictError
 
 
+class DurabilityError(RuntimeError):
+    """Запись не подтверждена durability (fsync каталога не выполнен)."""
+
+
 class QuarantineConflictError(RuntimeError):
     """quarantine-файл с тем же ID, но другим содержимым — без перезаписи."""
 
@@ -137,7 +141,14 @@ class CandidateQueue:
         # AUD-06: crash-durable запись очереди через atomic_replace
         # (write -> fsync(file) -> os.replace -> fsync(dir)).
         data_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-        atomic_replace(self.path, data_bytes)
+        ok = atomic_replace(self.path, data_bytes)
+        # AUD-06: если fsync каталога не подтверждён (atomic_replace
+        # вернул False), durability не гарантирована — нельзя считать
+        # запись успешной. Используем исключение, не прячем результат.
+        if not ok:
+            raise DurabilityError(
+                f"atomic_replace: fsync каталога не выполнен для {self.path}"
+                " — запись не crash-durable")
 
     def enqueue(self, *, url, name, origin, discovered_data=None):
         canonical = canonicalize_url(url)
@@ -264,9 +275,14 @@ class CandidateQueue:
             # повторное создание идентичного item совпадет по bytes).
             if existing is None:
                 try:
-                    atomic_create(qpath, data_bytes)
+                    ok = atomic_create(qpath, data_bytes)
                 except ArtifactConflictError as exc:
                     raise QuarantineConflictError(qid, qpath) from exc
+                if not ok:
+                    # AUD-06: подтверждение каталога не выполнено —
+                    # карантин не crash-durable.
+                    raise DurabilityError(
+                        f"atomic_create: fsync каталога не выполнен для {qpath}")
             # 4. удаление из активной очереди — ключевой шаг идемпотентности.
             data["items"] = [
                 x for x in original_items

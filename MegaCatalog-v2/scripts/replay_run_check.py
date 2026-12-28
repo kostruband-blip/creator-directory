@@ -166,36 +166,55 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
 
     # --- Stage: source materials (фактические сохранённые страницы) ---
     sm = _load_json(run_dir / "source-materials.json")
+    # Rеестр страниц: URL -> список ALL записей. При конфликте (одинаковый
+    # URL, разное содержимое) ОБЕ версии сохраняются для диагностики.
+    # pages_by_url — индекс для production-функций: конфликтующий URL
+    # исключается из подтверждения claims (не выбирается одна версия).
+    page_registry = {}
     pages_by_url = {}
     page_conflicts = []
     if isinstance(sm, list):
         for p in sm:
             if isinstance(p, dict) and p.get("url") and p.get("text"):
-                if p["url"] in pages_by_url:
-                    # AUD-05: одинаковый URL с разным содержимым — конфликт,
-                    # не молча перезапись. Конфликт фиксируется, обе записи
-                    # сохраняются (conflict=True), replay не скрывает его.
-                    prev = pages_by_url[p["url"]]
-                    if prev.get("text") != p["text"]:
-                        page_conflicts.append(p["url"])
-                    pages_by_url[p["url"]] = {"url": p["url"], "text": p["text"],
-                                              "type": p.get("source_type"),
-                                              "conflict": True}
-                else:
-                    pages_by_url[p["url"]] = {"url": p["url"], "text": p["text"],
-                                              "type": p.get("source_type")}
+                page_registry.setdefault(p["url"], []).append(
+                    {"url": p["url"], "text": p["text"],
+                     "type": p.get("source_type")})
+    for url, recs in page_registry.items():
+        # Разделяем идентичные и отличные версии.
+        texts = {r["text"] for r in recs}
+        if len(texts) > 1:
+            page_conflicts.append(url)
+            # Конфликт: ни одна версия не эксклюзивно подтверждает claim.
+            # Запись с conflict=True остаётся в pages_by_url для проверки,
+            # но canonical-индекс ниже её исключает.
+            pages_by_url[url] = {"url": url, "text": recs[-1]["text"],
+                                 "type": recs[-1].get("type"),
+                                 "conflict": True,
+                                 "versions": len(recs)}
+        else:
+            pages_by_url[url] = {"url": url, "text": recs[0]["text"],
+                                 "type": recs[0].get("type")}
     sm_status = "PASS" if pages_by_url else "MISSING"
-    sm_notes = ["источник текстов страниц — сохранённые source-materials"]
+    sm_notes = ["источник текстов страниц — сохранённые source-materials",
+                "registry preserves all versions per URL"]
     if page_conflicts:
-        sm_notes.append("URL conflicts: " + str(len(page_conflicts)))
+        sm_notes.append("URL conflicts: " + str(len(page_conflicts))
+                        + " (both versions preserved, excluded from claim "
+                        + "confirmation)")
         sm_status = "ERROR"
     stages.append(_stage(
         "source-materials", "replay: source-materials.json reader",
         inputs={"run_dir": str(run_dir)},
         outputs={"pages": len(pages_by_url),
-                 "url_conflicts": len(page_conflicts)},
+                 "url_conflicts": len(page_conflicts),
+                 "registry_urls": len(page_registry)},
         status=sm_status,
         notes=sm_notes))
+
+    # AUD-05: конфликтующие URL (разное содержимое при одном URL) не
+    # подтверждают claims; определены здесь для использования в
+    # evidence-matching и use-case-research.
+    conflicting_urls = set(page_conflicts)
 
     # --- Stage: raw HTTP (исходные байты ответа) ---
     # Raw bodies не сохранились в kids-6-check-06 — NOT_REPLAYABLE.
@@ -298,9 +317,17 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
             continue
         model_claim["evidence_spans"] = spans
         # production-функция сопоставления на реальных страницах.
+        # Конфликтный URL не подтверждает claim (AUD-05).
+        su = spans[0].get("source_url") or ""
+        if su in conflicting_urls:
+            unmatched += 1
+            match_detail.append({"statement": (c.get("statement") or "")[:60],
+                                 "verified": False,
+                                 "match_type": "conflicted_url"})
+            continue
         res = _match_claim_spans(
             model_claim, pages_by_url,
-            source_url=spans[0].get("source_url") or "",
+            source_url=su,
         )
         if res is None:
             unmatched += 1
@@ -378,9 +405,11 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
     # --- Stage: use-case research (validate_use_case + saved verifier) ---
     use_cases = _load_json(run_dir / "use-cases.json")
     uc_supported = uc_partial = uc_insufficient = 0
+    # AUD-05: конфликтующие URL исключаются из подтверждения claims.
+    pages_clean = {url: p["text"] for url, p in pages_by_url.items()
+                   if url not in conflicting_urls}
     if isinstance(use_cases, dict):
-        canonical_index = _build_canonical_page_index(
-            {url: p["text"] for url, p in pages_by_url.items()})
+        canonical_index = _build_canonical_page_index(pages_clean)
         # AUD-08: индекс claim -> {source_url, excerpt} по evidenceIds.
         claims_by_id = {}
         for c in claims:
@@ -423,7 +452,8 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
             v = (as_map.get(claim_id) or {}).get("verdict")
             return v if v in ("entailed", "inconclusive", "contradicted") else None
 
-        page_texts = [p["text"].lower() for p in pages_by_url.values()]
+        page_texts = [p["text"].lower() for url, p in pages_by_url.items()
+                      if url not in conflicting_urls]
         for uc in use_cases.get("use_cases") or []:
             if not isinstance(uc, dict):
                 continue

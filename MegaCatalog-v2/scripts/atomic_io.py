@@ -143,8 +143,8 @@ def atomic_create(path: Path, data: bytes) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         if path.read_bytes() == data:
-            _fsync_dir(path.parent)
-            return True
+            # AUD-06: подтверждение каталога — результат фиксируется.
+            return _fsync_dir(path.parent)
         raise ArtifactConflictError(path)
     fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
     try:
@@ -153,12 +153,11 @@ def atomic_create(path: Path, data: bytes) -> bool:
             f.flush()
             os.fsync(f.fileno())
         os.link(tmp, path)
-        _fsync_dir(path.parent)
-        return True
+        # AUD-06: подтверждение каталога фиксируется.
+        return _fsync_dir(path.parent)
     except FileExistsError:
         if path.read_bytes() == data:
-            _fsync_dir(path.parent)
-            return True
+            return _fsync_dir(path.parent)
         raise ArtifactConflictError(path)
     finally:
         if os.path.exists(tmp):

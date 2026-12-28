@@ -115,12 +115,37 @@ def _install_node_deps(wt: Path) -> dict:
     return {"status": "OK", "lockfile": str(lock.name)}
 
 
+def _venv_python(venv_dir: Path) -> Path:
+    """Корректный путь к интерпретатору venv для любой платформы."""
+    if os.name == "nt":
+        return venv_dir / "Scripts" / "python.exe"
+    return venv_dir / "bin" / "python"
+
+
+def _python_deps_manifest(mc: Path) -> tuple[Path, str]:
+    """Найти файл declaration Python-зависимостей worktree.
+
+    Возвращает (path, kind). При отсутствии external-зависимостей
+    (stdlib-only проект) — (None, "none").
+    """
+    for name, kind in (("requirements.txt", "requirements"),
+                       ("requirements-dev.txt", "requirements-dev"),
+                       ("pyproject.toml", "pyproject")):
+        f = mc / name
+        if f.exists():
+            return f, kind
+    return None, "none"
+
+
 def _create_python_env(wt: Path) -> dict:
     """Создать изолированное Python-окружение для worktree (AUD-10).
 
-    У каждого worktree должно быть своя среда — сравнение зависимостей
-    симметрично. Используется venv внутри worktree (со собственным
-    site-packages). Возвращает отчёт с путём к python и env-hash.
+    У каждого worktree своя среда — сравнение зависимостей симметрично.
+    venv внутри worktree (собственный site-packages). Python-зависимости
+    устанавливаются из реального lock/manifest worktree (requirements
+    или pyproject); если зависимость установить невозможно — INFRA_ERROR.
+    Возвращает отчёт: путь к python, version, декларативный manifest и
+    hash установленных пакетов.
     """
     mc = _mc_dir(wt)
     venv_dir = mc / ".compare-venv"
@@ -129,12 +154,40 @@ def _create_python_env(wt: Path) -> dict:
     if r.returncode != 0:
         return {"status": "INFRA_ERROR",
                 "reason": f"venv create failed: {r.stderr[-200:]}"}
-    py = venv_dir / "bin" / "python"
+    py = _venv_python(venv_dir)
     if not py.exists():
         return {"status": "INFRA_ERROR", "reason": "venv python not found"}
-    vinfo = _run([str(py), "--version"], cwd=str(mc))
+    dep_manifest, dep_kind = _python_deps_manifest(mc)
+    deps_installed = []
+    deps_hash = None
+    if dep_kind == "none":
+        # stdlib-only проект: external-зависимости не нужны. Это
+        # воспроизводимое состояние — фиксируем его явно.
+        deps_hash = "stdlib-only"
+    else:
+        # Устанавливаем зависимости из реального manifest worktree.
+        inst = _run_python(
+            str(py), ["-m", "pip", "install", "--no-input",
+                      "-r", str(dep_manifest)], cwd=str(mc), timeout=900)
+        if inst.returncode != 0:
+            return {"status": "INFRA_ERROR",
+                    "reason": f"pip install failed: {inst.stderr[-200:]}"}
+        # Фиксация фактических версий установленных пакетов.
+        pip_freeze = _run_python(
+            str(py), ["-m", "pip", "freeze"], cwd=str(mc))
+        if pip_freeze.returncode == 0:
+            deps_installed = [ln.strip() for ln in
+                              pip_freeze.stdout.splitlines() if ln.strip()]
+            deps_hash = _sha256_obj(deps_installed)
+        else:
+            deps_hash = "freeze-failed"
+    vinfo = _run_python(str(py), ["--version"], cwd=str(mc))
     return {"status": "OK", "python": str(py),
-            "version": vinfo.stdout.strip() or "UNAVAILABLE"}
+            "version": vinfo.stdout.strip() or "UNAVAILABLE",
+            "deps_kind": dep_kind,
+            "deps_manifest": str(dep_manifest) if dep_manifest else None,
+            "deps_hash": deps_hash,
+            "deps": deps_installed}
 
 
 def _run_python(py: str, args, cwd, timeout=600):
@@ -171,7 +224,7 @@ def run_python_suite(wt: Path) -> dict:
     returncode_ok = result.returncode == 0
     return {
         "suite": "python", "command": "python -m unittest discover",
-        "python_env": {k: v for k, v in env.items() if k != "status"},
+        "python_env": env,
         "returncode": result.returncode,
         "tests_detected": tests, "pass": tests - len(failures),
         "fail": len(failures), "failures": failures,
