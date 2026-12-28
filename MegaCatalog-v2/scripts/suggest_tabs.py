@@ -55,7 +55,8 @@ def main():
         return 0
 
     state = _load_json(STATE_P, {})
-    last_count = int(state.get("approved_count") or 0)
+    # Old approved_count was a local cursor, never Publication Gate approval.
+    last_count = int(state.get("automatic_candidate_cursor", state.get("approved_count", 0)) or 0)
     total = len(items)
     new_count = total - last_count
     if new_count < MIN_NEW_CARDS:
@@ -79,7 +80,7 @@ def main():
 
     existing_keys = {str(t.get("key") or "").strip() for t in _profile_tabs() if t.get("key")}
     prompt = (
-        "These are newly approved cards in a kids and family catalog. "
+        "These are automatically screened candidate cards, not publication approvals. "
         "Suggest NEW storefront tabs (grouping sections) that would help readers "
         "navigate these cards. Consider the slug, title and lead of each card. "
         "Existing tabs already in use: " + json.dumps(sorted(existing_keys), ensure_ascii=False) + ". "
@@ -121,7 +122,8 @@ def main():
     out_p = OUT_DIR / "tab-suggestions.json"
     out_p.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    state["approved_count"] = total
+    state.pop("approved_count", None)
+    state["automatic_candidate_cursor"] = total
     state["last_run_at"] = draft["generated_at"]
     STATE_P.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"TAB_SUGGEST_OK: new={new_count} tabs={len(tabs)} -> {out_p}")

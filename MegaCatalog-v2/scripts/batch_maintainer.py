@@ -24,38 +24,9 @@ def save_json(path: Path, payload) -> None:
 
 
 def fill_alternatives(items: list[dict]) -> int:
-    by_group: dict[str, list[dict]] = {}
-    for card in items:
-        group = str(card.get("category") or card.get("profile") or "default").lower()
-        by_group.setdefault(group, []).append(card)
-
-    updated = 0
-    for group, cards in by_group.items():
-        if len(cards) < 2:
-            continue
-        for card in cards:
-            if card.get("alternativesLocked"):
-                continue
-            facts = card.setdefault("facts", [])
-            if any(f.get("category") == "alternative" for f in facts):
-                continue
-            peers = [c for c in cards if c.get("slug") != card.get("slug")][:3]
-            if not peers:
-                continue
-            names = [str(p.get("name") or p.get("slug")) for p in peers]
-            urls = [
-                (p.get("sources") or [{}])[0].get("url", "")
-                for p in peers
-            ]
-            facts.append({
-                "id": f"auto-alt-{card.get('slug')}",
-                "category": "alternative",
-                "statement": f"Catalog neighbors in {group}: {', '.join(names)}.",
-                "quote": ", ".join(names),
-                "sourceUrl": next((u for u in urls if u), ""),
-            })
-            updated += 1
-    return updated
+    # No evidence is available here. Catalog proximity is not proof of
+    # independence; alternatives must come from the shared research classifier.
+    return 0
 
 
 def build_summary(exp: dict, alt_added: int) -> dict:
@@ -70,12 +41,19 @@ def build_summary(exp: dict, alt_added: int) -> dict:
         sum(len(c.get("facts") or []) for c in items) / max(len(items), 1),
         1,
     )
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from research.publication_reporting import publication_summary
+    counts = publication_summary(items)
     return {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "approvedCount": len(items),
+        "approvedCount": counts["approved_count"],
+        "autoApprovedCount": counts["auto_approved_count"],
+        "publishedCount": counts["published_count"],
         "quarantinedCount": len(quarantined),
         "alternativesAdded": alt_added,
-        "avgFactsPerApproved": avg_facts,
+        "avgFactsPerAutomaticCandidate": avg_facts,
+        "avgFactsPerApproved": round(sum(len(c.get("facts") or []) for c in items
+            if c.get("slug") in counts["approved_slugs"]) / max(counts["approved_count"], 1), 1),
         "topQuarantineReasons": sorted(
             reason_counts.items(), key=lambda kv: kv[1], reverse=True
         )[:5],
@@ -145,7 +123,7 @@ def main() -> None:
     recs = ask_gemini_recommendations(summary)
     report = (
         f"MegaCatalog-v2 batch report\n"
-        f"Approved: {summary['approvedCount']} | Quarantined: {summary['quarantinedCount']}\n"
+        f"Publication approved: {summary['approvedCount']} | Auto-approved: {summary['autoApprovedCount']} | Quarantined: {summary['quarantinedCount']}\n"
         f"Alternatives added: {alt_added} | Avg facts: {summary['avgFactsPerApproved']}\n"
         f"Top quarantine reasons: {summary['topQuarantineReasons']}\n\n"
         f"AI recommendations:\n{recs}"

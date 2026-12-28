@@ -117,6 +117,7 @@ if _ds_status_p.exists():
         _deploy_status = {}
 
 from scripts.schema_version import CURRENT_SCHEMA_VERSION
+from research.publication_reporting import publication_summary
 
 status = {
     "schema_version": CURRENT_SCHEMA_VERSION,  # AUD-09: run-manifest
@@ -129,8 +130,7 @@ status = {
     "deployment_url": _deploy_status.get("deployment_url"),
     "production_verified": _deploy_status.get("production_verified"),
     "deployment_error": _deploy_status.get("deployment_error"),
-    "approved_count": len(approved_slugs),
-    "approved_slugs": approved_slugs,
+    **publication_summary(items),
     "last_rejected": rejected_report,
     "legacy_missing_count": len(lt.get("missing") or []),
     "legacy_attempted_count": len(lt.get("attempted") or []),
