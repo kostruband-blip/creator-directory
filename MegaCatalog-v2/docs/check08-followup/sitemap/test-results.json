@@ -1,0 +1,79 @@
+[
+  {
+    "command": [
+      "python3",
+      "-u",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "exit_code": 1,
+    "log": "python-regression.log",
+    "environment": "normal profile defaults; legacy CHECK08 fixtures explicitly opt out; enabled discovery tested separately"
+  },
+  {
+    "command": [
+      "bash",
+      "-c",
+      "node --test tests/*.test.mjs"
+    ],
+    "exit_code": 1,
+    "log": "node-regression.log",
+    "environment": "normal profile defaults; legacy CHECK08 fixtures explicitly opt out; enabled discovery tested separately"
+  },
+  {
+    "command": [
+      "python3",
+      "-u",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_check08_flow.py"
+    ],
+    "exit_code": 0,
+    "log": "check08.log",
+    "environment": "normal profile defaults; legacy CHECK08 fixtures explicitly opt out; enabled discovery tested separately"
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/publication-status.test.mjs"
+    ],
+    "exit_code": 0,
+    "log": "publication.log",
+    "environment": "normal profile defaults; legacy CHECK08 fixtures explicitly opt out; enabled discovery tested separately"
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/faq-sanitize.test.mjs",
+      "tests/draft-faq-journal.test.mjs"
+    ],
+    "exit_code": 0,
+    "log": "faq.log",
+    "environment": "normal profile defaults; legacy CHECK08 fixtures explicitly opt out; enabled discovery tested separately"
+  },
+  {
+    "command": [
+      "python3",
+      "-u",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_sitemap_discovery.py"
+    ],
+    "exit_code": 0,
+    "log": "unit-integration.log",
+    "environment": "normal profile defaults; legacy CHECK08 fixtures explicitly opt out; enabled discovery tested separately"
+  }
+]

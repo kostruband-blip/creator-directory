@@ -1,0 +1,51 @@
+{
+  "branch": "arena/8ef994e3-creator-directory",
+  "HEAD": "acc0bf61a930addbf7caa88f0224a075c8875123",
+  "origin_main": "ceb7d93b50ed26887e40c045f6df0e4abb6578c4",
+  "index_unchanged": true,
+  "modified_existing_files": [
+    "MegaCatalog-v2/research/automatic_pipeline.py",
+    "MegaCatalog-v2/research/content_validator.py",
+    "MegaCatalog-v2/research/editorial_writer.py",
+    "MegaCatalog-v2/research/gemini_pipeline.py",
+    "MegaCatalog-v2/research/semantic_verifier.py",
+    "MegaCatalog-v2/research/use_case_agent.py",
+    "MegaCatalog-v2/tests/test_fix_evidence_01.py",
+    "MegaCatalog-v2/tests/test_sections_and_report.py",
+    "MegaCatalog-v2/tests/test_source_validation.py",
+    "MegaCatalog-v2/tests/test_automatic_pipeline_fetch.py"
+  ],
+  "missing_starting_files": [],
+  "all_changes_inside_allowed_directory": true,
+  "protected_files_unchanged": true,
+  "protected_files_checked": 36,
+  "profile_files_unchanged": true,
+  "faq_sha256": {
+    "MegaCatalog-v2/scripts/faq-sanitize.mjs": "2413b96bee90e06b21419a496827fcffccdb90dea5946a155ddf0f2287707495",
+    "MegaCatalog-v2/scripts/run-draft-pipeline.mjs": "4e3729d6ae8245a1b520e0c67aaa5d079b5bc0b61439f03c4de3bacc19f1ae99",
+    "MegaCatalog-v2/tests/faq-sanitize.test.mjs": "047b8b192856246a46f07037cedc405100c715010d1e4b6e8ff03e11dbaac94a",
+    "MegaCatalog-v2/tests/draft-faq-journal.test.mjs": "0df74eae4961b24e79d58d41fce5ed13b0408d1aab827d1b6b00ec851d41bd5d"
+  },
+  "python_failure_names_match_baseline": true,
+  "python_failures": [
+    "test_r415_item_identity_and_unique_canonical_source_urls (test_research_engine.ResearchEngineReworkTests.test_r415_item_identity_and_unique_canonical_source_urls)"
+  ],
+  "node_failure_names_match_baseline": true,
+  "node_failures": [
+    "buildAndWriteStaticSite writes deterministic bundle and refuses non-empty outDir",
+    "buildStaticSiteFromExportDir verifies export directory before building site",
+    "R7-08 (R7-02): enforces all Claim reference integrity and malformed element checks",
+    "stage14-site-generator: deterministic locales, slug filter, sitemap and manifest",
+    "stage14-site-generator: rejects non-https origin",
+    "stage14-site-generator: adaptDatasetToSiteItems filters unpublished, synthetic and bad slugs",
+    "stage14-site-generator: renders escaped item title and localized summary in memory",
+    "stage14-site-generator: buildInMemoryArtifactBundle returns validated UTF-8 sorted Map"
+  ],
+  "new_code_and_tests": [
+    "MegaCatalog-v2/research/source_materials.py",
+    "MegaCatalog-v2/tests/test_check08_flow.py"
+  ],
+  "live_six_cards": "BLOCKED / NOT RUN",
+  "publication_reporting_contradiction": "OPEN / unchanged",
+  "changed_python_whitespace_issues": []
+}

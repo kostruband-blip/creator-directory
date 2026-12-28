@@ -506,6 +506,7 @@ def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
             # ISSUE-07: provenance разрешаемой страницы фрагмента.
             "source_url": _key,
             "final_url": _pg.get("url") or _key,
+            **{k:_pg[k] for k in ("url_id","request_id","run_id","material_id","body_sha256","raw_http","discovery_method","source_sitemap_url") if k in _pg},
         })
     for _i, _r in enumerate(span_records):
         _r.setdefault("span_id", f"span-{_i}")
@@ -559,63 +560,9 @@ def _classify_source_type(source_url: str, candidate_url: str) -> str:
     return "official"
 
 def _fetch_with_fallback(url: str) -> dict:
-    """Получение страницы с fallback и разграничением HTTP-статусов.
+    """Compatibility entry point: automatic_pipeline owns the single fallback."""
+    return fetch_page(url)
 
-    Блок B (audit): fallback выполняется для ЛЮБОЙ ошибки HTTP-целевого URL
-    (403/404/429/500/...), а не только для 403. HTTP-статус целевого URL
-    (target_http_status) сохраняется из исходной ошибки независимо от
-    того, удачен ли fallback. Прокси-статус (proxy_http_status) разграничен
-    (200 от r.jina.ai при успешном fallback). При полном сбое (fallback
-    тоже упал) поднимается исключение с сохранённым target_http_status,
-    чтобы classify_fetch_failure не терял HTTP-код.
-    """
-    from research.content_validator import extract_http_status
-    import time as _t
-    t0 = _t.monotonic()
-    print(f"[{_t.strftime('%H:%M:%S')}] FETCH start: {url}", flush=True)
-    target_status = None
-    first_err = None
-    try:
-        pg = fetch_page(url)
-        print(f"[{_t.strftime('%H:%M:%S')}] FETCH ok ({round(_t.monotonic() - t0, 1)}s, {len(pg.get('text', ''))} chars): {url}", flush=True)
-        text_len = len(str(pg.get("text", "")).strip())
-        if text_len >= 1200:
-            return pg
-        # Короткий прямой ответ — цель, возможно, вернула error-страницу.
-        # Сохраняем target-статус из уже полученного результата.
-        target_status = pg.get("target_http_status")
-        if isinstance(target_status, int):
-            first_err = ValueError(f"Page too short ({text_len} chars)")
-            first_err.code = target_status
-        else:
-            first_err = ValueError(f"Page too short ({text_len} chars)")
-    except Exception as first_err_orig:
-        first_err = first_err_orig
-        target_status = extract_http_status(first_err)
-        print(f"[{_t.strftime('%H:%M:%S')}] FETCH err ({round(_t.monotonic() - t0, 1)}s): {url} -> {first_err} (target_http={target_status})", flush=True)
-
-    # Fallback для любой ошибки (HTTP-ошибка целевого URL или короткий
-    # прямой ответ). Прокси — r.jina.ai.
-    t1 = _t.monotonic()
-    reader = "https://" + ".".join(("r", "jina", "ai")) + "/" + url
-    print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK start: {url}", flush=True)
-    try:
-        rpg = dict(fetch_page(reader))
-    except Exception as fallback_err:
-        # Полный сбой: поднимаем исключение с сохранённым HTTP-статусом
-        # целевого URL, чтобы код не терялся в classify_fetch_failure.
-        msg = f"{first_err}; fallback failed: {fallback_err}"
-        err = RuntimeError(msg)
-        err.code = target_status
-        err.target_http_status = target_status
-        raise err from fallback_err
-    rpg["url"] = url
-    # Блок B: статус целевого URL (из исходной ошибки/прямого ответа) и
-    # прокси (200 от r.jina.ai) разграничиваются.
-    rpg["target_http_status"] = target_status
-    rpg["proxy_http_status"] = 200
-    print(f"[{_t.strftime('%H:%M:%S')}] FALLBACK ok ({round(_t.monotonic() - t1, 1)}s, {len(rpg.get('text', ''))} chars): {url}", flush=True)
-    return rpg
 
 def _active_profile() -> dict:
     prof_id = os.environ.get("MC_PROFILE", "saas").strip() or "saas"
@@ -945,6 +892,7 @@ def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
         "Write statement in Russian (1-2 calm sentences stating ONLY what is directly supported by quote, "
         "keeping all numbers, conditions, and examples; no marketing hype or first-person testing). "
         "Extract EVERY distinct verifiable fact with NO upper limit (one atomic fact per item). Take quote as 1-3 exact continuous sentences copied verbatim from a single paragraph. "
+        "For alternative claims include alternative_name: the exact candidate product name; do not infer independence from a directory listing. "
         "If a fact needs several non-contiguous fragments, split them into independent evidence_spans "
         "(1-4 fragments, each 1-3 exact sentences copied verbatim). Each fragment carries its own "
         "source_url — fragments may come from DIFFERENT sources when the fact is confirmed by several "
@@ -1162,6 +1110,17 @@ def _enrich_bundle_provenance(bundle: dict, accepted: list) -> dict:
                          str(bc.get("statement") or "").strip().lower()))
         if ac and isinstance(ac.get("evidence_spans"), list) and ac["evidence_spans"]:
             bc["evidence_spans"] = ac["evidence_spans"]
+    sources = {s["id"]: s.get("url") for s in bundle.get("sources", [])}
+    spans = [span for c in accepted for span in (c.get("evidence_spans") or [])]
+    for evidence in bundle.get("evidence", []):
+        matches = [span for span in spans
+                   if canonicalize_url(span.get("source_url") or "") == sources.get(evidence.get("sourceId"))
+                   and span.get("normalized_quote") == evidence.get("excerpt")]
+        if matches:
+            evidence["material_fragments"] = [
+                {k:span.get(k) for k in ("request_id","run_id","material_id","body_sha256","url_id","discovery_method","source_sitemap_url",
+                  "raw_http","source_url","start_offset","end_offset","normalized_quote","match_type")}
+                for span in matches]
     return bundle
 
 
@@ -1243,6 +1202,174 @@ def _gemini_dedup_key(page: dict, url: str) -> tuple:
     return canon_final, content_hash
 
 
+def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
+    """Existing production fetch/material stage, separated for transport integration tests.
+
+    No old source-materials are read. Every attempt is archived before extraction;
+    all conflicting versions remain diagnostic and cannot enter the model prompt.
+    """
+    from research.automatic_pipeline import write_raw_http, make_request_id
+    from research.content_validator import classify_page, classify_fetch_failure, is_static_asset
+    urls = _collect_candidate_urls(item, record)
+    from research.sitemap_discovery import Discovery, settings
+    discovery_config = settings(_active_profile())
+    enabled = os.environ.get("MC_SITEMAP_DISCOVERY", str(int(discovery_config["enabled"]))) == "1"
+    discovery = None
+    if enabled:
+        discovery = Discovery(root, run_id, item["url"], _active_profile())
+        for position, candidate in enumerate(urls):
+            method = "initial_url" if position == 0 else (
+                "input_url" if candidate in [record.get("tg"), *(record.get("extra_urls") or [])]
+                or urlparse(candidate).hostname != urlparse(item["url"]).hostname else "profile_path")
+            if method == "profile_path" and not discovery_config["profile_paths"]:
+                continue
+            if method == "input_url" and not discovery_config["input_urls"]:
+                continue
+            discovery.add(candidate, method, item["url"])
+        try:
+            discovery.discover()
+        except Exception:
+            discovery.finish("discovery_aborted_fail_closed")
+            raise
+    pages, results, rejected = [], [], []
+    versions = {}
+    attempted = set()
+    index = -1
+    stop_reason = "candidates_exhausted"
+    budget = (discovery_config["base_fetch_budget"] + discovery_config["additional_fetch_budget"]) if discovery else MAX_TOTAL_FETCH
+    while True:
+        index += 1
+        if index >= budget:
+            stop_reason = "fetch_budget_exhausted_coverage_may_be_incomplete"
+            break
+        url = discovery.next_url(attempted, index >= discovery_config["base_fetch_budget"]) if discovery else (urls[index] if index < len(urls) else None)
+        if not url:
+            if discovery and discovery.stop_reason:
+                stop_reason = discovery.stop_reason
+            break
+        attempted.add(url)
+        candidate_key = item.get("candidate_id", "candidate")
+        if discovery:
+            candidate_key = str(candidate_key)+":"+hashlib.sha256(url.encode()).hexdigest()
+        rid = make_request_id(run_id, candidate_key, record.get("id", "item"), index)
+        base = {"run_id":run_id,"request_id":rid,"url":url,"requested_url":url,
+                "final_url":None,"target_http_status":None,"proxy_http_status":None,
+                "usable":False}
+        if discovery:
+            base.update(discovery.metadata(url))
+            if not discovery.allowed(url):
+                discovery.update(url, fetch_status="robots_blocked_or_unknown", exclusion_reason="robots_blocked_or_unknown")
+                results.append({**base,"status":"robots_blocked_or_unknown","content_status":"not_fetched","reason":"robots_blocked_or_unknown"})
+                # A denied URL does not consume the HTML request budget.
+                index -= 1
+                continue
+        if is_static_asset(url):
+            results.append({**base,"status":"static_asset","content_status":"static_asset","reason":"static_asset_filtered_before_fetch"})
+            if discovery:
+                discovery.update(url,fetch_status="excluded",exclusion_reason="static_asset")
+                index -= 1
+            continue
+        try:
+            if discovery:
+                page = fetch_page(url, request_id=rid, network_policy=discovery.policy, direct_only=True,
+                                  timeout_seconds=discovery_config["request_timeout_seconds"])
+            else:
+                page = _fetch_with_fallback(url)
+        except Exception as error:
+            info = classify_fetch_failure(error)
+            failed_page = getattr(error,"page",{})
+            rid = getattr(error,"request_id",rid)
+            archive = write_raw_http(root,rid,{**base,**failed_page,**info},"fetch_failed",run_id)
+            results.append({**base,**info,"request_id":rid,"status":"failed","raw_http":archive})
+            if discovery:
+                discovery.update(url,fetch_status="fetch_failed",exclusion_reason=info.get("reason", "fetch_failed"))
+            continue
+        rid = page.get("request_id") or rid
+        page.update(request_id=rid, run_id=run_id, requested_url=url)
+        if discovery:
+            page.update(discovery.metadata(url))
+        validation = classify_page(page)
+        if is_static_asset(page.get("final_url") or ""):
+            validation.update(usable=False, content_status="static_asset",reason="static_asset_after_redirect")
+        page.update(validation)
+        archive = write_raw_http(root, rid, page, validation["content_status"], run_id)
+        raw_ref = {k:archive.get(k) for k in ("request_id","run_id","attempt_id","sha256","bytes","body_file","body_representation")}
+        raw_ref["index_file"] = str((root/"raw-http/index.jsonl").resolve())
+        if archive.get("save_error"):
+            page.update(usable=False,content_status="fetch_failed",reason="raw_archive_unavailable")
+        page["raw_http"] = raw_ref
+        page["body_sha256"] = archive.get("sha256")
+        page["material_id"] = hashlib.sha256((run_id+":"+rid+":"+str(archive.get("sha256"))).encode()).hexdigest()
+        report = {**base, **{k:page.get(k) for k in (
+            "request_id","final_url","target_http_status","proxy_http_status","content_status",
+            "usable","reason","attempts","fallback_reason","content_type","text_length","raw_http","material_id")}}
+        report["url"] = page.get("url") or url
+        report["status"] = "fetched" if page["usable"] else page["content_status"]
+        results.append(report)
+        page["_report"] = report
+        if discovery:
+            discovery.observe(url, page)
+            if index == 0 and page["usable"]:
+                final = page.get("final_url") or url
+                if urlparse(final).path.endswith("/") and urlparse(final).path != "/":
+                    for suffix in (_active_profile().get("url_suffixes") or []):
+                        discovery.add(final.rstrip("/")+suffix,"profile_path",final)
+        # Each record is preserved even if a later URL conflicts with it.
+        if page["usable"]:
+            canonical, digest = _gemini_dedup_key(page, url)
+            versions.setdefault(canonical, []).append((digest,page))
+            if discovery and page.get("discovery_canonical"):
+                # Canonical declarations are diagnostic hints, not evidence merges.
+                # Conflicting texts sharing one official canonical fail closed.
+                versions.setdefault("declared:"+page["discovery_canonical"], []).append((digest,page))
+            pages.append(page)
+            if not discovery and index == 0:
+                final = page.get("final_url") or page.get("url") or url
+                parsed = urlparse(final)
+                if parsed.path.endswith("/") and parsed.path != "/":
+                    for suffix in (_active_profile().get("url_suffixes") or []):
+                        candidate = final.rstrip("/")+suffix
+                        if candidate not in urls:urls.append(candidate)
+                for candidate in _extract_discoverable_links(page.get("html") or "",final,MAX_AUTO_DISCOVERED_URLS):
+                    if candidate not in urls:urls.append(candidate)
+        else:
+            rejected.append(page)
+    for entries in versions.values():
+        if len({digest for digest,_ in entries}) > 1:
+            for _,page in entries:
+                page.update(usable=False,content_status="source_conflict",reason="conflicting_canonical_url_versions")
+                page["_report"].update(usable=False,content_status="source_conflict",status="source_conflict",reason=page["reason"])
+    kept, seen = [], set()
+    for page in pages:
+        if not page["usable"]:
+            rejected.append(page)
+            continue
+        digest = hashlib.sha256(re.sub(r"\s+"," ",re.sub(r"https?://\S+"," ",page["text"])).strip().encode()).hexdigest()
+        if digest in seen:
+            page.update(usable=False,content_status="duplicate_content",reason="identical_text_as_earlier_page")
+            page["_report"].update(usable=False,content_status="duplicate_content",status="duplicate_text",reason=page["reason"])
+            rejected.append(page)
+        else:
+            seen.add(digest);kept.append(page)
+    def material(page):
+        fields=("request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
+                "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
+                "url_id","discovery_method","source_sitemap_url","source_origin")
+        return {"url":page.get("url") or page["requested_url"],"text":page.get("text", ""),
+                "source_type":_classify_source_type(page.get("url") or page["requested_url"],item.get("url")),
+                **{k:page.get(k) for k in fields}}
+    materials = [material(p) for p in kept]
+    diagnostics = [material(p) for p in rejected]
+    for filename,data in (("source-materials.json",materials),("rejected-source-materials.json",diagnostics)):
+        (root/filename).write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if discovery:
+        for page in pages:
+            if not page.get("usable"):
+                discovery.update(page["requested_url"],fetch_status=page["content_status"],exclusion_reason=page.get("reason"))
+        discovery.finish(stop_reason)
+    return kept, materials, results, diagnostics
+
+
 def process_one():
     queue = CandidateQueue()
     item = queue.claim_next()
@@ -1267,179 +1394,28 @@ def process_one():
 
         urls = _collect_candidate_urls(item, record)
 
-        pages = []
-        fetch_results = []
-        seen_text_hashes = set()
-        seen_urls = set()
-        seen_final_urls = set()  # dedup по каноническому final_url (Дефект 1.3)
-        duplicate_text_count = 0
-        soft_404_count = 0
-        shell_count = 0
-
-        base_url = urls[0] if urls else ""
-
-        for url in urls:
-            if not url:
-                continue
-            # Дефект 1.2: статические ассеты фильтруются ДО загрузки —
-            # JS-контроллеры, стили, изображения не становятся
-            # источниками и не записываются в source-materials.json.
-            from research.content_validator import is_static_asset
-            if is_static_asset(url):
-                fetch_results.append({
-                    "url": url,
-                    "requested_url": url,
-                    "content_status": "static_asset",
-                    "status": "static_asset",
-                    "reason": "static_asset_filtered_before_fetch",
-                })
-                continue
-            try:
-                page = _fetch_with_fallback(url)
-                # base-URL может редиректить на префикс языка (qustodio.com →
-                # /en/): после первого fetch'а учитываем финальную структуру
-                # пути и добавляем suffix'ы под префиксом, чтобы реально
-                # читать /en/pricing/, /en/faq/ и т.д. (раньше все suffix'ы
-                # попадали в страницу-заглушку на корне домена).
-                if url == base_url:
-                    final_url = str(page.get("url") or "").strip()
-                    fp = urlparse(final_url)
-                    fpath = (fp.path or "").strip()
-                    if (fp.scheme in {"http", "https"} and fp.netloc
-                            and fpath and fpath != "/" and fpath.endswith("/")):
-                        _prof = _active_profile()
-                        _origin = f"{fp.scheme}://{fp.netloc}"
-                        for _suf in (_prof.get("url_suffixes") or []):
-                            _cand = _origin + fpath.rstrip("/") + str(_suf)
-                            if _cand not in urls:
-                                urls.append(_cand)
-                    # Fix #4: автообнаружение ссылок с главной страницы.
-                    # Найденная ссылка — кандидат для fetch, не доказательство
-                    # доступности; claim строится только из успешно fetched
-                    # и проверенной подстроки страницы.
-                    html_body = page.get("html") or page.get("raw_html") or ""
-                    if html_body:
-                        for _cand in _extract_discoverable_links(
-                            html_body, final_url or url, MAX_AUTO_DISCOVERED_URLS
-                        ):
-                            if _cand not in urls:
-                                urls.append(_cand)
-                    if len(urls) > MAX_TOTAL_FETCH:
-                        urls = urls[:MAX_TOTAL_FETCH]
-                if not page["text"].strip():
-                    raise RuntimeError("No readable page text")
-                # Блок B: валидация содержимого страницы. soft-404 и
-                # generic shell НЕ добавляются в pages — цитаты из них
-                # не могут быть доказательствами. Статусы разграничены:
-                # HTTP-статус целевого URL и прокси записываются независимо.
-                from research.content_validator import classify_page
-                validation = classify_page(page)
-                if not validation["usable"]:
-                    if validation["content_status"] == "soft_404":
-                        soft_404_count += 1
-                    elif validation["content_status"] == "generic_shell":
-                        shell_count += 1
-                    fetch_results.append({
-                        "url": page.get("url") or url,
-                        "requested_url": url,
-                        "content_status": validation["content_status"],
-                        "target_http_status": validation["target_http_status"],
-                        "proxy_http_status": validation["proxy_http_status"],
-                        "text_length": page.get("text_length", 0),
-                        "status": validation["content_status"],
-                        "reason": validation["reason"],
-                    })
-                    continue
-                # Дедупликация по нормализованному тексту: страницы-заглушки
-                # (SPA-shell / языковой редирект) могут отличаться только
-                # вставленным URL в теле на 2–16 байт, поэтому точный SHA их
-                # не схлопывал. Нормализация (URL и пробелы убраны) объединяет
-                # такие shell'ы в одну страницу и правильный контент остаётся.
-                norm_text = re.sub(r"https?://\S+", " ", page["text"])
-                norm_text = re.sub(r"\s+", " ", norm_text).strip()
-                text_hash = hashlib.sha256(norm_text.encode("utf-8")).hexdigest()
-                if text_hash in seen_text_hashes:
-                    # SPA/JS-rendered (или fetcher вернул одинаковый shell для разных
-                    # страниц): цитата из этой страницы не будет совпадать с реальным
-                    # контентом, поэтому не строим claim из неё. Отмечаем явно, чтобы
-                    # причина отсева была видна, а не приводила к 0 claim silently.
-                    duplicate_text_count += 1
-                    fetch_results.append({
-                        "url": page["url"],
-                        "requested_url": url,
-                        "content_status": "duplicate_content",
-                        "target_http_status": validation.get("target_http_status"),
-                        "proxy_http_status": validation.get("proxy_http_status"),
-                        "text_length": page["text_length"],
-                        "status": "duplicate_text",
-                        "reason": "identical_text_as_earlier_page"
-                    })
-                    continue
-                seen_text_hashes.add(text_hash)
-                # Блок B/Дефект 1.3: дубли URL — одна и та же
-                # каноническая final_URL уже обработана. Не считаются
-                # независимым источником. Дедупликация по каноническому
-                # final_url и хешу содержимого БЕЗ заголовков метаданных
-                # прокси (URL Source: / Final URL:) — чтобы одна
-                # canonical страница (кейс Khan Academy Kids) не
-                # считалась 21 независимым источником.
-                canon_final, content_hash = _gemini_dedup_key(page, url)
-                dedup_key = (canon_final, content_hash)
-                if canon_final in seen_urls or dedup_key in seen_final_urls:
-                    duplicate_text_count += 1
-                    fetch_results.append({
-                        "url": page["url"],
-                        "requested_url": url,
-                        "content_status": "duplicate_content",
-                        "target_http_status": validation.get("target_http_status"),
-                        "proxy_http_status": validation.get("proxy_http_status"),
-                        "text_length": page["text_length"],
-                        "status": "duplicate_url",
-                        "reason": "duplicate_canonical_final_url"
-                    })
-                    continue
-                seen_urls.add(canon_final)
-                seen_final_urls.add(dedup_key)
-                pages.append(page)
-                fetch_results.append({
-                    "url": page["url"],
-                    "requested_url": url,
-                    "content_status": "valid_content",
-                    "target_http_status": validation.get("target_http_status"),
-                    "proxy_http_status": validation.get("proxy_http_status"),
-                    "text_length": page["text_length"],
-                    "status": "fetched"
-                })
-            except Exception as exc:
-                from research.content_validator import classify_fetch_failure
-                # Передаём объект исключения, чтобы сохранить HTTP-код
-                # целевого URL (classify_fetch_failure извлекает .code).
-                _fail_info = classify_fetch_failure(exc)
-                fetch_results.append({
-                    "url": url,
-                    "requested_url": url,
-                    "content_status": _fail_info["content_status"],
-                    "target_http_status": _fail_info["target_http_status"],
-                    "proxy_http_status": _fail_info["proxy_http_status"],
-                    "status": "failed",
-                    "error": str(exc)[:500]
-                })
-
+        root = (app_data_root() / safe_filename(item_id) / "gemini-runs"
+                / datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+        root.mkdir(parents=True, exist_ok=False)
+        run_id = root.name
+        pages, material, fetch_results, fetch_diagnostics = _collect_run_pages(
+            item, record, root, run_id)
+        soft_404_count = sum(r.get("content_status") == "soft_404" for r in fetch_results)
+        shell_count = sum(r.get("content_status") == "generic_shell" for r in fetch_results)
+        duplicate_text_count = sum(r.get("content_status") == "duplicate_content" for r in fetch_results)
+        not_fetched_count = sum(r.get("content_status") in {"not_fetched", "static_asset"} and not r.get("raw_http") for r in fetch_results)
         if not pages:
+            # Persist diagnostics even when no model/claim extraction is possible.
+            (root / "report.json").write_text(json.dumps({
+                "run_id":run_id, "fetch_results":fetch_results,
+                "fetch_summary": {"total_requests":len(fetch_results), "not_fetched_candidates":not_fetched_count,
+                    "attempted_page_urls":len(fetch_results)-not_fetched_count, "soft_404":soft_404_count,
+                    "fetched":0,"failed":sum(r.get("status")=="failed" for r in fetch_results),
+                    "generic_shell":shell_count,"duplicate_text":duplicate_text_count},
+                "claims_accepted_after_exact_quote_check":0,
+                "status":"no_usable_sources"},ensure_ascii=False,indent=2)+"\n")
             raise RuntimeError("No source pages could be collected")
 
-        material = [
-            {
-                "url": page["url"],
-                "content_type": page.get("content_type", "text/html"),
-                "text": page["text"]
-            }
-            for page in pages
-        ]
-
-        base_url = next((str(p.get("url")) for p in pages if p.get("url") and not any(d in str(p.get("url")).lower() for d in ("trustpilot.", "t.me/", "telegram.me/", "reddit.com", "discord."))), str(item.get("url") or ""))
-        for m in material:
-            m["source_type"] = _classify_source_type(m["url"], base_url)
         pass_specs = [
             ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
@@ -1456,13 +1432,6 @@ def process_one():
         # FIX-EVIDENCE-01 (Блок A): run dir создаётся до секций, чтобы сырые
         # ответы модели сохранялись ДО JSON-декодирования и были привязаны
         # к карточке, секции и попытке.
-        root = (
-            app_data_root()
-            / safe_filename(item_id)
-            / "gemini-runs"
-            / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        )
-        root.mkdir(parents=True, exist_ok=False)
 
         for p_cat, p_types, p_foc in pass_specs:
             p_mat = [m for m in material if m["source_type"] in p_types]
@@ -1502,6 +1471,7 @@ def process_one():
         # не для доказательности — доказательная часть — цитата-anchor).
         snippet_contexts = {page["url"]: {} for page in pages}
         accepted = []
+        alternative_diagnostics = []
         quote_match_exact = 0
         quote_match_fuzzy = 0
         # FIX-EVIDENCE-01 (Блок B/E): счётчики по типам совпадений цитат.
@@ -1644,6 +1614,20 @@ def process_one():
             if set(folded_quotes) <= existing_folded:
                 dropped_reasons["duplicate_quote"] += 1
                 continue
+            if category == "alternative":
+                from research.use_case_agent import classify_alternative
+                # Model supplies a candidate name, never an ownership verdict.
+                candidate_name = claim.get("alternative_name") or claim.get("name") or ""
+                decision = classify_alternative(
+                    {"name":candidate_name, "exact_quote":quote, "source_url":url},
+                    item_name, item_name,
+                    {p["url"]:p["text"] for p in pages},
+                    official_sources={m["url"] for m in material if m["source_type"] in {"official","docs","pricing"}})
+                alternative_diagnostics.append(decision)
+                if decision["decision"] != "accepted":
+                    _STAGE1_DROPPED.append({"category":category, "statement":statement, **decision})
+                    dropped_reasons[decision["reason"]] = dropped_reasons.get(decision["reason"],0)+1
+                    continue
             for _r in span_records:
                 _su = _r.get("source_url") or url
                 if _fold_text(_r["normalized_quote"]) not in [
@@ -1666,6 +1650,9 @@ def process_one():
                 _pg_obj.get("html") or _pg_obj.get("raw_html") or _pg_obj.get("raw_text") or _pg_obj["text"],
                 primary_matched,
             )
+            for span in span_records:
+                pg = pages_by_url[span.get("source_url") or url]
+                span.update({k:pg.get(k) for k in ("request_id","run_id","material_id","body_sha256","raw_http","url_id","discovery_method","source_sitemap_url")})
             accepted.append({
                 "category": category,
                 "statement": statement,
@@ -1792,16 +1779,23 @@ def process_one():
             encoding="utf-8"
         )
 
+        from research.sitemap_discovery import record_claim_coverage
+        record_claim_coverage(root, accepted, dossier["candidateClaims"])
         claims = dossier["candidateClaims"]
         report = {
             "candidate_id": cid,
             "item_id": item_id,
             "item_name": item_name,
             "fetched_at": fetched_at,
+            "run_id": run_id,
             "fetch_results": fetch_results,
+            "source_diagnostics": fetch_diagnostics,
+            "alternative_diagnostics": alternative_diagnostics,
             # Блок B/F: сводка по статусам получения.
             "fetch_summary": {
                 "total_requests": len(fetch_results),
+                "not_fetched_candidates": not_fetched_count,
+                "attempted_page_urls": len(fetch_results)-not_fetched_count,
                 "fetched": sum(1 for r in fetch_results if r.get("status") == "fetched"),
                 "failed": sum(1 for r in fetch_results if r.get("status") == "failed"),
                 "duplicate_text": duplicate_text_count,

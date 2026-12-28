@@ -101,5 +101,7 @@ if __name__ == "__main__":
     from scripts.schema_version import validate_artifact_version as _avv
     _avv(bundle, "evidence-store")
     sem = json.loads((run_dir / "semantic-assessments.json").read_text(encoding="utf-8"))
-    sup = [c for c in bundle["claims"] if sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
+    from research.source_materials import trusted_claim_ids
+    trusted, _ = trusted_claim_ids(bundle, run_dir)
+    sup = [c for c in bundle["claims"] if c["id"] in trusted and sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
     write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date)

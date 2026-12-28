@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { reviewSavedPublication } from "./review-saved-publication.mjs";
+import { publicationCounts } from "./publication-status.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const MC_EXPORTS_DIR = process.env.MC_EXPORTS_DIR || path.join(process.env.MC_ROOT || "/opt/megacatalog", "data", "exports");
@@ -25,14 +27,20 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const evMap = new Map(bundle.evidence.map((e) => [e.id, e]));
   const srcMap = new Map(bundle.sources.map((s) => [s.id, s]));
   const claimMap = new Map(bundle.claims.map((c) => [c.id, c]));
-  const supportedIds = new Set(Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
+  const supportedIds = new Set(rep.cardVersion?.claimIds
+    ?? Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
+  const publication = reviewSavedPublication(runDir);
+  const revalidatedIds = new Set((publication.checkedClaims || []).filter(x => x.claim.status === "supported").map(x => x.claim.id));
   const facts = [...supportedIds]
     .map((id) => claimMap.get(id))
-    .filter(Boolean)
+    .filter(c => c && revalidatedIds.has(c.id))
     .map((c) => {
       const ev = evMap.get(c.evidenceIds[0]);
       const src = ev ? srcMap.get(ev.sourceId) : null;
-      return { id: c.id, category: c.category, statement: c.statement, evidenceClass: c.evidenceClass || "", excerpt: ev?.excerpt || "", url: src?.url || "" };
+      return { id: c.id, category: c.category, statement: c.statement, evidenceClass: c.evidenceClass || "",
+        excerpt: ev?.excerpt || "", url: src?.url || "", quote: ev?.excerpt || "", sourceUrl: src?.url || "",
+        evidence: c.evidenceIds.map(id => ({ id, sourceId: evMap.get(id)?.sourceId,
+          materialFragments: evMap.get(id)?.material_fragments ?? [] })) };
     });
 
   items.push({
@@ -41,6 +49,7 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     runId: rep.runId,
     evaluatedAt: rep.evaluatedAt,
     editorial: rep.editorial,
+    publicationStatus: publication,
     facts,
     sources: bundle.sources.map((s) => ({ type: s.type, publisher: s.publisher, url: s.url })),
   });
@@ -64,55 +73,7 @@ for (const _it of items) {
 fs.writeFileSync(_cacheFile, JSON.stringify(_nextCache, null, 2) + "\n", "utf8");
 console.log(`EXPORT_CACHE: cached=${_cachedCount} new_or_updated=${_freshCount}`);
 const outPath = path.join(outDir, "auto-approved-dataset.json");
-fs.writeFileSync(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), approvedCount: items.length, quarantinedCount: quarantined.length, items, quarantined }, null, 2), "utf8");
-console.log(`EXPORT_OK: approved=${items.length} quarantined=${quarantined.length} -> ${outPath}`);
-;(() => {
-  const outFile = outPath;
-  if (!fs.existsSync(outFile)) return;
-  const payload = JSON.parse(fs.readFileSync(outFile, "utf8"));
-  const list = Array.isArray(payload)
-    ? payload
-    : (payload && (payload.items || payload.cards || payload.approved)) || [];
-  let changed = false;
-  for (const card of list) {
-    if (!card || !card.slug || !card.runId) continue;
-    if (_prevCache[card.slug] && _prevCache[card.slug] === card.runId && Array.isArray(card.facts) && card.facts.length > 0) continue;
-    const base = path.join(
-      MC_DATA_DIR,
-      "research",
-      card.slug,
-      "gemini-runs",
-      card.runId,
-    );
-    const bPath = path.join(base, "evidence-store-bundle.json");
-    const sPath = path.join(base, "semantic-assessments.json");
-    if (!fs.existsSync(bPath) || !fs.existsSync(sPath)) continue;
-    const bundle = JSON.parse(fs.readFileSync(bPath, "utf8"));
-    const semRaw = JSON.parse(fs.readFileSync(sPath, "utf8"));
-    const assess = semRaw.assessments || semRaw;
-    const evMap = new Map((bundle.evidence || []).map((e) => [e.id, e]));
-    const srcMap = new Map((bundle.sources || []).map((s) => [s.id, s.url || ""]));
-    const out = [];
-    for (const c of bundle.claims || []) {
-      const a = assess[c.id];
-      const v = a && (a.verdict || a.status);
-      if (v !== "entailed") continue;
-      const ev = evMap.get((c.evidenceIds || [])[0]) || {};
-      out.push({
-        id: c.id,
-        category: c.category,
-        statement: c.statement,
-        evidenceClass: c.evidenceClass || "",
-        quote: ev.excerpt || "",
-        sourceUrl: srcMap.get(ev.sourceId) || "",
-      });
-    }
-    if (out.length > 0) {
-      card.facts = out;
-      changed = true;
-    }
-  }
-  if (changed) {
-    fs.writeFileSync(outFile, JSON.stringify(payload, null, 2) + "\n", "utf8");
-  }
-})();
+fs.writeFileSync(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), ...publicationCounts(items), datasetStage: "automatic_review_candidates_not_publication_release", quarantinedCount: quarantined.length, items, quarantined }, null, 2), "utf8");
+console.log(`EXPORT_OK: auto_approved=${items.length} publication_approved=${publicationCounts(items).approvedCount} quarantined=${quarantined.length} -> ${outPath}`);
+// Do not repopulate facts from cached entailed assessments here. Every fact
+// above has passed current-run source/quote revalidation through the adapter.

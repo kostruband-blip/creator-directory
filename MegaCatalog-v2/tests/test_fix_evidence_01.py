@@ -882,6 +882,23 @@ class DTests(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class STests(unittest.TestCase):
+    @staticmethod
+    def _source_archive(run_dir, bundle):
+        # CHECK-08: existing verifier tests need actual verified provenance,
+        # not a mock that bypasses the new source-validation gate.
+        from research.automatic_pipeline import write_raw_http
+        url = bundle["sources"][0]["url"]
+        text = " ".join(e["excerpt"] for e in bundle["evidence"]) + " Documented source content." * 12
+        page = {"url":url,"requested_url":url,"final_url":url,"via":"direct",
+                "raw_bytes":text.encode(),"text":text,"content_type":"text/plain",
+                "http_status":200,"target_http_status":200,"proxy_http_status":None,
+                "response_headers":{"Content-Type":"text/plain"}}
+        raw = write_raw_http(run_dir,"verifier-fixture",page,"collected",run_dir.name)
+        material = {"url":url,"requested_url":url,"final_url":url,"text":text,
+                    "request_id":"verifier-fixture","run_id":run_dir.name,"usable":True,
+                    "raw_http":{"attempt_id":raw["attempt_id"]}}
+        (run_dir/"source-materials.json").write_text(json.dumps([material]))
+
 
     def test_s01_row_for_single_excerpt_backward_compatible(self):
         """S01: один excerpt — обратная совместимость."""
@@ -951,6 +968,7 @@ class STests(unittest.TestCase):
                 "evidence": [{"id": "e1", "sourceId": "s1",
                               "excerpt": "The price is $39.95 per month"}],
             }
+            self._source_archive(run_dir,bundle)
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
             )
@@ -978,6 +996,7 @@ class STests(unittest.TestCase):
                 "evidence": [{"id": "e1", "sourceId": "s1",
                               "excerpt": "The price is $39.95 per month"}],
             }
+            self._source_archive(run_dir,bundle)
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
             )
@@ -1008,6 +1027,7 @@ class STests(unittest.TestCase):
                 "evidence": [{"id": "e1", "sourceId": "s1",
                               "excerpt": "The price is $39.95 per month"}],
             }
+            self._source_archive(run_dir,bundle)
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
             )

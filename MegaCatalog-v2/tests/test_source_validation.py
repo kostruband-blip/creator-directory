@@ -69,7 +69,7 @@ class ClassifyPageTests(unittest.TestCase):
 
     def test_http_error(self):
         res = classify_page(page(LONG_TEXT, target=404))
-        self.assertEqual(res["content_status"], HTTP_ERROR)
+        self.assertEqual(res["content_status"], SOFT_404)
         self.assertFalse(res["usable"])
 
     def test_http_error_500(self):
@@ -114,7 +114,7 @@ class ClassifyPageTests(unittest.TestCase):
         # Успешный ответ прокси (200) при ошибке целевого URL (404) —
         # статусы разграничены, содержимое проверяется.
         res = classify_page(page("Page not found", target=404, proxy=200))
-        self.assertEqual(res["content_status"], HTTP_ERROR)
+        self.assertEqual(res["content_status"], SOFT_404)
         self.assertFalse(res["usable"])
         self.assertEqual(res["target_http_status"], 404)
         self.assertEqual(res["proxy_http_status"], 200)
@@ -177,7 +177,8 @@ class FetchFailureTests(unittest.TestCase):
         err = RuntimeError("boom")
         err.code = 500
         self.assertEqual(extract_http_status(err), 500)
-        self.assertEqual(extract_http_status("HTTP 503 Service Unavailable"), 503)
+        self.assertIsNone(extract_http_status("HTTP 503 Service Unavailable"))
+        self.assertIsNone(extract_http_status("timeout after 404 seconds"))
         self.assertIsNone(extract_http_status("Connection refused"))
 
 
@@ -228,6 +229,8 @@ class FetchPipelineIntegrationTests(unittest.TestCase):
     def setUp(self):
         import research.gemini_pipeline as gp
         self.gp = gp
+        import research.automatic_pipeline as ap
+        self.ap = ap
 
     def _make_http_error(self, code):
         err = RuntimeError(f"HTTP Error {code}: boom")
@@ -262,9 +265,7 @@ class FetchPipelineIntegrationTests(unittest.TestCase):
 
     def test_fallback_on_403(self):
         # Прямой ответ 403 → fallback, target_http_status=403, proxy=200.
-        with mock.patch.object(self.gp, "fetch_page", side_effect=[
-                self._make_http_error(403),
-                self._fallback_page(self.LONG_FALLBACK)]):
+        with mock.patch.object(self.ap, "_fetch_page_direct", side_effect=self._make_http_error(403)), mock.patch.object(self.ap, "_jina_fallback_raw", return_value="URL Source: https://target.example\nMarkdown Content:\n"+self.LONG_FALLBACK):
             pg = self.gp._fetch_with_fallback("https://target.example")
         self.assertEqual(pg["target_http_status"], 403)
         self.assertEqual(pg["proxy_http_status"], 200)
@@ -272,33 +273,25 @@ class FetchPipelineIntegrationTests(unittest.TestCase):
 
     def test_fallback_on_404(self):
         # Прямой ответ 404 → fallback, HTTP-код сохраняется.
-        with mock.patch.object(self.gp, "fetch_page", side_effect=[
-                self._make_http_error(404),
-                self._fallback_page(self.LONG_FALLBACK)]):
+        with mock.patch.object(self.ap, "_fetch_page_direct", side_effect=self._make_http_error(404)), mock.patch.object(self.ap, "_jina_fallback_raw", return_value="URL Source: https://target.example\nMarkdown Content:\n"+self.LONG_FALLBACK):
             pg = self.gp._fetch_with_fallback("https://target.example")
         self.assertEqual(pg["target_http_status"], 404)
         self.assertEqual(pg["proxy_http_status"], 200)
 
     def test_fallback_on_429(self):
-        with mock.patch.object(self.gp, "fetch_page", side_effect=[
-                self._make_http_error(429),
-                self._fallback_page(self.LONG_FALLBACK)]):
+        with mock.patch.object(self.ap, "_fetch_page_direct", side_effect=self._make_http_error(429)), mock.patch.object(self.ap, "_jina_fallback_raw", return_value="URL Source: https://target.example\nMarkdown Content:\n"+self.LONG_FALLBACK):
             pg = self.gp._fetch_with_fallback("https://target.example")
         self.assertEqual(pg["target_http_status"], 429)
         self.assertEqual(pg["proxy_http_status"], 200)
 
     def test_fallback_on_500(self):
-        with mock.patch.object(self.gp, "fetch_page", side_effect=[
-                self._make_http_error(500),
-                self._fallback_page(self.LONG_FALLBACK)]):
+        with mock.patch.object(self.ap, "_fetch_page_direct", side_effect=self._make_http_error(500)), mock.patch.object(self.ap, "_jina_fallback_raw", return_value="URL Source: https://target.example\nMarkdown Content:\n"+self.LONG_FALLBACK):
             pg = self.gp._fetch_with_fallback("https://target.example")
         self.assertEqual(pg["target_http_status"], 500)
         self.assertEqual(pg["proxy_http_status"], 200)
 
     def test_fallback_on_503(self):
-        with mock.patch.object(self.gp, "fetch_page", side_effect=[
-                self._make_http_error(503),
-                self._fallback_page(self.LONG_FALLBACK)]):
+        with mock.patch.object(self.ap, "_fetch_page_direct", side_effect=self._make_http_error(503)), mock.patch.object(self.ap, "_jina_fallback_raw", return_value="URL Source: https://target.example\nMarkdown Content:\n"+self.LONG_FALLBACK):
             pg = self.gp._fetch_with_fallback("https://target.example")
         self.assertEqual(pg["target_http_status"], 503)
         self.assertEqual(pg["proxy_http_status"], 200)
@@ -315,17 +308,14 @@ class FetchPipelineIntegrationTests(unittest.TestCase):
     def test_short_direct_triggers_fallback(self):
         # Короткий прямой ответ → fallback, target-статус сохраняется.
         short = self._direct_page("Короткий.", target=200)
-        with mock.patch.object(self.gp, "fetch_page", side_effect=[
-                short, self._fallback_page(self.LONG_FALLBACK)]):
+        with mock.patch.object(self.ap, "_fetch_page_direct", return_value=short), mock.patch.object(self.ap, "_jina_fallback_raw", return_value="URL Source: https://target.example\nMarkdown Content:\n"+self.LONG_FALLBACK):
             pg = self.gp._fetch_with_fallback("https://target.example")
         self.assertEqual(pg["target_http_status"], 200)
         self.assertEqual(pg["proxy_http_status"], 200)
 
     def test_fallback_failure_raises_with_code(self):
         # И прямая, и fallback упали — исключение сохраняет HTTP-код.
-        with mock.patch.object(self.gp, "fetch_page", side_effect=[
-                self._make_http_error(404),
-                RuntimeError("proxy down")]):
+        with mock.patch.object(self.ap, "_fetch_page_direct", side_effect=self._make_http_error(404)), mock.patch.object(self.ap, "_jina_fallback_raw", side_effect=RuntimeError("proxy down")):
             with self.assertRaises(RuntimeError) as cm:
                 self.gp._fetch_with_fallback("https://target.example")
         self.assertEqual(cm.exception.code, 404)
