@@ -1,0 +1,833 @@
+{
+  "code_head_sha": "67cd2e3cfcac4deddaf29abe8f2f173e23b906fe",
+  "network_isolation": {
+    "network_calls_total": 0,
+    "self_check": true,
+    "socket_blocked": true
+  },
+  "fingerprint_sha256": "8a927515ac21b1e4661551149b73296381adff52af85647c0b19cd0dfdf21a87",
+  "slugs": {
+    "abcmouse": [
+      {
+        "stage_id": "source-materials",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "pages": 5,
+          "url_conflicts": 0,
+          "registry_urls": 5,
+          "registry": {
+            "https://www.abcmouse.com": [
+              {
+                "sha256": "d78d278e70db81935c0e00f4b0c41c9f973e033010168b4f58cae42d430ef854",
+                "len": 3401
+              }
+            ],
+            "https://www.abcmouse.com/about": [
+              {
+                "sha256": "3c92d5bc370a4665a5ecfaf5cd994fff4186f8e8f810203a4a969c5a7d711efc",
+                "len": 10476
+              }
+            ],
+            "https://www.ageoflearning.com/": [
+              {
+                "sha256": "bba0f117da883fa41940f7c9b73ab513df4032b257bf569f72324bcb400c7c3a",
+                "len": 6624
+              }
+            ],
+            "https://www.abcmouse.com/faq": [
+              {
+                "sha256": "f93d9b1b7c68fdad0696722708a01dee7087dad7a131ca7ecc7ea2824e4ae280",
+                "len": 2546
+              }
+            ],
+            "https://www.abcmouse.com/getting-started": [
+              {
+                "sha256": "70c6a4fe4bce1ccca8e8148d9a80f9e4a1a74138e9871d5dfa95575b9bbd5d2e",
+                "len": 10542
+              }
+            ]
+          }
+        }
+      },
+      {
+        "stage_id": "raw-http",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "schema-gates",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "claims",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "struct_errors": 0
+        }
+      },
+      {
+        "stage_id": "evidence-matching",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "matched": 18,
+          "unmatched": 0
+        }
+      },
+      {
+        "stage_id": "semantic-verification",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "independent_ok": 18,
+          "numbers_missing": 0,
+          "structural_defects": 0,
+          "consistent_deterministic": 18,
+          "downgrade_required": 0,
+          "not_recomputable_free": 0,
+          "claims_missing_assessment": 0
+        }
+      },
+      {
+        "stage_id": "use-case-research",
+        "status": "ERROR",
+        "accepted": 0,
+        "rejected": 1,
+        "outputs": {
+          "supported": 0,
+          "partial": 1,
+          "insufficient": 0
+        }
+      },
+      {
+        "stage_id": "price-classification",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "classes": {
+            "unknown": 18
+          }
+        }
+      },
+      {
+        "stage_id": "approved-dataset",
+        "status": "MISSING",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "build-full-cards",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "network-isolation",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "network_calls": 0
+        }
+      }
+    ],
+    "duolingo-abc": [
+      {
+        "stage_id": "source-materials",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "pages": 3,
+          "url_conflicts": 0,
+          "registry_urls": 3,
+          "registry": {
+            "https://www.duolingo.com/abc": [
+              {
+                "sha256": "e16b52c1e261d56c4826320105034831c0c35b736202ea4faeeec72f3dedb80a",
+                "len": 3761
+              }
+            ],
+            "https://www.duolingo.com/about": [
+              {
+                "sha256": "df6be6235578a3ff7f7ada0d9ffb3e59842372e99b0ad7d59166f865ba25fe2d",
+                "len": 1922
+              }
+            ],
+            "https://www.duolingo.com/help": [
+              {
+                "sha256": "a95f1c53435252ca552be2ac961ba9f43d0d93ad458f6c25a2a99818baa15657",
+                "len": 2549
+              }
+            ]
+          }
+        }
+      },
+      {
+        "stage_id": "raw-http",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "schema-gates",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "claims",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "struct_errors": 0
+        }
+      },
+      {
+        "stage_id": "evidence-matching",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "matched": 18,
+          "unmatched": 0
+        }
+      },
+      {
+        "stage_id": "semantic-verification",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "independent_ok": 18,
+          "numbers_missing": 0,
+          "structural_defects": 0,
+          "consistent_deterministic": 18,
+          "downgrade_required": 0,
+          "not_recomputable_free": 0,
+          "claims_missing_assessment": 0
+        }
+      },
+      {
+        "stage_id": "use-case-research",
+        "status": "ERROR",
+        "accepted": 0,
+        "rejected": 1,
+        "outputs": {
+          "supported": 0,
+          "partial": 1,
+          "insufficient": 0
+        }
+      },
+      {
+        "stage_id": "price-classification",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "classes": {
+            "unknown": 18
+          }
+        }
+      },
+      {
+        "stage_id": "approved-dataset",
+        "status": "MISSING",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "build-full-cards",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "network-isolation",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "network_calls": 0
+        }
+      }
+    ],
+    "little-passports": [
+      {
+        "stage_id": "source-materials",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "pages": 4,
+          "url_conflicts": 0,
+          "registry_urls": 4,
+          "registry": {
+            "https://www.littlepassports.com": [
+              {
+                "sha256": "2d85c731b86c0ed3abee648666aabef48d12dfe85e32b8a6bf2c603998ff333a",
+                "len": 18077
+              }
+            ],
+            "https://www.littlepassports.com/about": [
+              {
+                "sha256": "380d0f8c355e65defdca4999cf7e5f83b8a3e89969b07b73e0444cdf7e173e62",
+                "len": 10764
+              }
+            ],
+            "https://www.littlepassports.com/about-us": [
+              {
+                "sha256": "c33307b1d24181927699552ae517eab44aa1c5b7a374ea05b99a1c67c0c790d1",
+                "len": 2783
+              }
+            ],
+            "https://www.littlepassports.com/catalog": [
+              {
+                "sha256": "4dc7fa8d3f4f81753adfaad6487dfc351b08fe02c4413687abbc567930fd0a58",
+                "len": 18128
+              }
+            ]
+          }
+        }
+      },
+      {
+        "stage_id": "raw-http",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "schema-gates",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "claims",
+        "status": "PASS",
+        "accepted": 32,
+        "rejected": 0,
+        "outputs": {
+          "struct_errors": 0
+        }
+      },
+      {
+        "stage_id": "evidence-matching",
+        "status": "PASS",
+        "accepted": 32,
+        "rejected": 0,
+        "outputs": {
+          "matched": 32,
+          "unmatched": 0
+        }
+      },
+      {
+        "stage_id": "semantic-verification",
+        "status": "PASS",
+        "accepted": 22,
+        "rejected": 0,
+        "outputs": {
+          "independent_ok": 22,
+          "numbers_missing": 10,
+          "structural_defects": 0,
+          "consistent_deterministic": 32,
+          "downgrade_required": 0,
+          "not_recomputable_free": 0,
+          "claims_missing_assessment": 0
+        }
+      },
+      {
+        "stage_id": "use-case-research",
+        "status": "ERROR",
+        "accepted": 0,
+        "rejected": 2,
+        "outputs": {
+          "supported": 0,
+          "partial": 2,
+          "insufficient": 0
+        }
+      },
+      {
+        "stage_id": "price-classification",
+        "status": "PASS",
+        "accepted": 32,
+        "rejected": 0,
+        "outputs": {
+          "classes": {
+            "unknown": 32
+          }
+        }
+      },
+      {
+        "stage_id": "approved-dataset",
+        "status": "MISSING",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "build-full-cards",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "network-isolation",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "network_calls": 0
+        }
+      }
+    ],
+    "minecraft": [
+      {
+        "stage_id": "source-materials",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "pages": 7,
+          "url_conflicts": 0,
+          "registry_urls": 7,
+          "registry": {
+            "https://www.minecraft.net/en-us": [
+              {
+                "sha256": "4a5857da60cbe5cfbc46026c2c600668387111c87f6dc01587dbc8d157b1b39c",
+                "len": 12000
+              }
+            ],
+            "https://www.minecraft.net/about": [
+              {
+                "sha256": "937b16af258979d8eb7a34fe57d146814f5e7a9997e68e973f64e379de6700a8",
+                "len": 23494
+              }
+            ],
+            "https://www.minecraft.net/about-us": [
+              {
+                "sha256": "4e5f84dd0be85b02ea6ecc753389d88d4257c3146ace5f56a0dafa07ca73a177",
+                "len": 23500
+              }
+            ],
+            "https://www.minecraft.net/en-us/marketplace": [
+              {
+                "sha256": "d322835faff756e401d03553cd1f148e4b814b8412b71ecadb84286ae9028087",
+                "len": 11209
+              }
+            ],
+            "https://www.minecraft.net/collections": [
+              {
+                "sha256": "bbb378f6f73c588c8060251e416c7ec546207076cfa7822eed18d0028f5d14eb",
+                "len": 23506
+              }
+            ],
+            "https://www.minecraft.net/help": [
+              {
+                "sha256": "b2875cc4ddcfda13b5a62936f788a1f92417ae26da7d5acb0eae2ce934e64a32",
+                "len": 9135
+              }
+            ],
+            "https://www.minecraft.net/getting-started": [
+              {
+                "sha256": "10671d9a9e006d2addf6e0f9001ba766d28bbe774abbb8f16221914786c927d5",
+                "len": 23468
+              }
+            ]
+          }
+        }
+      },
+      {
+        "stage_id": "raw-http",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "schema-gates",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "claims",
+        "status": "PASS",
+        "accepted": 15,
+        "rejected": 0,
+        "outputs": {
+          "struct_errors": 0
+        }
+      },
+      {
+        "stage_id": "evidence-matching",
+        "status": "PASS",
+        "accepted": 15,
+        "rejected": 0,
+        "outputs": {
+          "matched": 15,
+          "unmatched": 0
+        }
+      },
+      {
+        "stage_id": "semantic-verification",
+        "status": "PASS",
+        "accepted": 15,
+        "rejected": 0,
+        "outputs": {
+          "independent_ok": 15,
+          "numbers_missing": 0,
+          "structural_defects": 0,
+          "consistent_deterministic": 15,
+          "downgrade_required": 0,
+          "not_recomputable_free": 0,
+          "claims_missing_assessment": 0
+        }
+      },
+      {
+        "stage_id": "use-case-research",
+        "status": "ERROR",
+        "accepted": 0,
+        "rejected": 1,
+        "outputs": {
+          "supported": 0,
+          "partial": 1,
+          "insufficient": 0
+        }
+      },
+      {
+        "stage_id": "price-classification",
+        "status": "PASS",
+        "accepted": 15,
+        "rejected": 0,
+        "outputs": {
+          "classes": {
+            "unknown": 15
+          }
+        }
+      },
+      {
+        "stage_id": "approved-dataset",
+        "status": "MISSING",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "build-full-cards",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "network-isolation",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "network_calls": 0
+        }
+      }
+    ],
+    "pbs-kids-games": [
+      {
+        "stage_id": "source-materials",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "pages": 2,
+          "url_conflicts": 0,
+          "registry_urls": 2,
+          "registry": {
+            "https://pbskids.org": [
+              {
+                "sha256": "52e4ac4ac2c7b1afa19b486ae05e9eb8c87d4c543415973334e95895e90b93a1",
+                "len": 22257
+              }
+            ],
+            "https://help.pbs.org/support/solutions/12000004780": [
+              {
+                "sha256": "fa412e0864c813b71230111a6b6a51b8148856486f5996603f7ca17be7f5596f",
+                "len": 2672
+              }
+            ]
+          }
+        }
+      },
+      {
+        "stage_id": "raw-http",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "schema-gates",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "claims",
+        "status": "PASS",
+        "accepted": 1,
+        "rejected": 0,
+        "outputs": {
+          "struct_errors": 0
+        }
+      },
+      {
+        "stage_id": "evidence-matching",
+        "status": "PASS",
+        "accepted": 1,
+        "rejected": 0,
+        "outputs": {
+          "matched": 1,
+          "unmatched": 0
+        }
+      },
+      {
+        "stage_id": "semantic-verification",
+        "status": "PASS",
+        "accepted": 1,
+        "rejected": 0,
+        "outputs": {
+          "independent_ok": 1,
+          "numbers_missing": 0,
+          "structural_defects": 0,
+          "consistent_deterministic": 1,
+          "downgrade_required": 0,
+          "not_recomputable_free": 0,
+          "claims_missing_assessment": 0
+        }
+      },
+      {
+        "stage_id": "use-case-research",
+        "status": "ERROR",
+        "accepted": 0,
+        "rejected": 2,
+        "outputs": {
+          "supported": 0,
+          "partial": 0,
+          "insufficient": 2
+        }
+      },
+      {
+        "stage_id": "price-classification",
+        "status": "PASS",
+        "accepted": 1,
+        "rejected": 0,
+        "outputs": {
+          "classes": {
+            "unknown": 1
+          }
+        }
+      },
+      {
+        "stage_id": "approved-dataset",
+        "status": "MISSING",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "build-full-cards",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "network-isolation",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "network_calls": 0
+        }
+      }
+    ],
+    "qustodio": [
+      {
+        "stage_id": "source-materials",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "pages": 8,
+          "url_conflicts": 0,
+          "registry_urls": 8,
+          "registry": {
+            "https://www.qustodio.com/en/": [
+              {
+                "sha256": "9e9f4038dcf44f81f9bbb2373403b76403715299bd63ebd719e271eee8ed8bb2",
+                "len": 9913
+              }
+            ],
+            "https://www.qustodio.com/about": [
+              {
+                "sha256": "f7b4afeaf8a787ef6b99dc7d21dfadf0de487a28afdcef03ad8348e09c57d973",
+                "len": 57811
+              }
+            ],
+            "https://www.qustodio.com/en/about-us/": [
+              {
+                "sha256": "5024fd80d0adf35b2a6d1111acbf6604dcfc9235257758efaae870d5eeb7e823",
+                "len": 6164
+              }
+            ],
+            "https://www.qustodio.com/categories": [
+              {
+                "sha256": "0ddf96030842746f6a8e7edec1ab8b9fca5fbdf3b07d75613d849c15c418ce8f",
+                "len": 3857
+              }
+            ],
+            "https://www.qustodio.com/help": [
+              {
+                "sha256": "587776d8d0d4e514ac6c1372083364196069102a6cda98c069bb8b3cf96f8f34",
+                "len": 2384
+              }
+            ],
+            "https://www.qustodio.com/en/about": [
+              {
+                "sha256": "94056392241ee53bd0689fd16bdf998154fefa59c2dbcf1c4adc3b11a9768e6d",
+                "len": 57768
+              }
+            ],
+            "https://www.qustodio.com/en/delivery": [
+              {
+                "sha256": "83908eee6ff95e3f9397788954d3b1f0851cba8eb7c89d3e020c0a627d7d4089",
+                "len": 3801
+              }
+            ],
+            "https://www.qustodio.com/en/help": [
+              {
+                "sha256": "a409beaeaaff0e97653344b9687b49311b6e20e8f853ac5d0256dc379f72a9a6",
+                "len": 2732
+              }
+            ]
+          }
+        }
+      },
+      {
+        "stage_id": "raw-http",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "schema-gates",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "claims",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "struct_errors": 0
+        }
+      },
+      {
+        "stage_id": "evidence-matching",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "matched": 18,
+          "unmatched": 0
+        }
+      },
+      {
+        "stage_id": "semantic-verification",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "independent_ok": 18,
+          "numbers_missing": 0,
+          "structural_defects": 0,
+          "consistent_deterministic": 18,
+          "downgrade_required": 0,
+          "not_recomputable_free": 0,
+          "claims_missing_assessment": 0
+        }
+      },
+      {
+        "stage_id": "use-case-research",
+        "status": "ERROR",
+        "accepted": 0,
+        "rejected": 2,
+        "outputs": {
+          "supported": 0,
+          "partial": 2,
+          "insufficient": 0
+        }
+      },
+      {
+        "stage_id": "price-classification",
+        "status": "PASS",
+        "accepted": 18,
+        "rejected": 0,
+        "outputs": {
+          "classes": {
+            "unknown": 18
+          }
+        }
+      },
+      {
+        "stage_id": "approved-dataset",
+        "status": "MISSING",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "build-full-cards",
+        "status": "NOT_REPLAYABLE",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {}
+      },
+      {
+        "stage_id": "network-isolation",
+        "status": "PASS",
+        "accepted": 0,
+        "rejected": 0,
+        "outputs": {
+          "network_calls": 0
+        }
+      }
+    ]
+  }
+}

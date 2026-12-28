@@ -1,0 +1,43 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители и дети хотят изучать математику увлекательно через игры",
+      "target_user": "Дети, родители, учителя и школы",
+      "workflow": [
+        "Посетите сайт Kahoot!",
+        "Найдите информацию о DragonBox как создателях образовательных математических приложений",
+        "Скачайте приложения DragonBox"
+      ],
+      "expected_output": "Доступ к обучающим математическим приложениям DragonBox для детей, родителей и школ",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.67)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot.com/breaking-news/",
+          "source_type": "official",
+          "exact_quote": "Nordic-based DragonBox is an award-winning game studio that’s on a mission to empower children to explore and make learning math awesome. It’s the company behind the award-winning DragonBox series of educational math apps that are immensely popular among children, parents, teachers and schools, with millions of users around the world.",
+          "supports": "Подтверждает, что DragonBox создает популярные образовательные математические приложения для детей, родителей, учителей и школ."
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

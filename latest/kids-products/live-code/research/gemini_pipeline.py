@@ -273,7 +273,7 @@ def _match_span(quote: str, page_text: str):
     if idx >= 0:
         s, e = _map_span_offsets(ft_map, idx, len(fq), len(page_text))
         return {
-            "mode": "exact",
+            "mode": "exact_fold",
             "matched": ft[idx: idx + len(fq)],
             "start_offset": s,
             "end_offset": e,
@@ -340,6 +340,68 @@ def _is_evidence_match(claim_match_type: str) -> bool:
     return claim_match_type in ("exact", "normalized_exact", "multi_span")
 
 
+def _count_occurrences_for_mode(page_text: str, quote: str, mode: str) -> int:
+    """Число совпадений в ОДНОМ представлении, по которому вычислены
+    offsets (AUD-03). exact → raw; normalized_exact → ws-нормированный;
+    exact_fold → folded; fuzzy → raw (диагностический сигнал)."""
+    if mode == "normalized_exact":
+        nt, _ = _ws_norm_with_map(page_text)
+        return nt.count(_normalize_ws(quote))
+    if mode == "exact_fold":
+        ft, _ = _fold_with_map(page_text)
+        return ft.count(_fold_text(quote))
+    return page_text.count(quote)
+
+
+def _build_canonical_page_index(page_texts: dict) -> dict:
+    """AUD-05: канонический индекс страниц с detection коллизий.
+
+    Ключ — canonical URL (production canonicalize_url). Если два
+    исходных URL канонизируются в один ключ — конфликт: сохраняются
+    ОБА исходных URL, прежний текст не перезаписывается.
+    """
+    idx = {}
+    for url, text in page_texts.items():
+        try:
+            key = canonicalize_url(url)
+        except Exception:
+            continue
+        if key in idx:
+            entry = idx[key]
+            seen = list(entry.get("conflicts") or [])
+            if entry["url"] not in seen:
+                seen.append(entry["url"])
+            if url not in seen:
+                seen.append(url)
+            entry["conflicts"] = seen
+            entry["conflict"] = True
+            continue  # прежний текст сохраняется
+        idx[key] = {"url": url, "text": text, "conflict": False,
+                    "conflicts": []}
+    return idx
+
+
+def _resolve_source_text(canonical_index: dict, source_url):
+    """AUD-05: разрешение source_url только по каноническому представлению.
+
+    Возвращает (text|None, status): ok / invalid_source_url /
+    source_not_found / source_url_conflict. Невалидный URL — никакого
+    fallback на raw-строку; конфликт — не используется для подтверждения.
+    """
+    if not isinstance(source_url, str) or not source_url.strip():
+        return None, "invalid_source_url"
+    try:
+        key = canonicalize_url(source_url)
+    except Exception:
+        return None, "invalid_source_url"
+    entry = canonical_index.get(key)
+    if entry is None:
+        return None, "source_not_found"
+    if entry.get("conflict"):
+        return None, "source_url_conflict"
+    return entry["text"], "ok"
+
+
 def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
                        final_url: str = "", raw_response_id: str = "",
                        section: str = ""):
@@ -390,16 +452,57 @@ def _match_claim_spans(claim: dict, pages, *, source_url: str = "",
         if _resolved is None:
             return None
         _key, _pg = _resolved
-        _m = _match_span(_txt, _pg["text"])
+        _pg_text = _pg["text"]
+        _m = _match_span(_txt, _pg_text)
         if _m is None:
             return None
+        # Блок 3: явная проверка обратного отображения — original_quote
+        # должна совпадать с исходным текстом по [start_offset, end_offset)
+        # в Unicode-индексах. Для exact проверка строгая; для
+        # normalized_exact/fold проверка в соответствующем нормализованном
+        # пространстве (offsets отображаются обратно в исходную страницу,
+        # но срез равен нормализованной цитате). Если отображение
+        # нечётко — фрагмент отклоняется, не записывается как доказательство.
+        _s, _e = _m["start_offset"], _m["end_offset"]
+        _mode = _m["mode"]
+        if _mode == "exact":
+            _slice_ok = (
+                isinstance(_s, int) and isinstance(_e, int)
+                and 0 <= _s <= _e <= len(_pg_text)
+                and _pg_text[_s:_e] == _txt
+            )
+        elif _mode == "normalized_exact":
+            _slice_ok = (
+                isinstance(_s, int) and isinstance(_e, int)
+                and 0 <= _s <= _e <= len(_pg_text)
+                and _normalize_ws(_pg_text[_s:_e]) == _normalize_ws(_txt)
+            )
+        elif _mode in ("exact_fold", "exact"):
+            _slice_ok = (
+                isinstance(_s, int) and isinstance(_e, int)
+                and 0 <= _s <= _e <= len(_pg_text)
+                and _fold_text(_pg_text[_s:_e]) == _fold_text(_txt)
+            )
+        else:  # fuzzy — диагностический сигнал, срез не обязателен.
+            _slice_ok = isinstance(_s, int) and isinstance(_e, int)
+        if not _slice_ok:
+            return None
+        # Блок 3 (AUD-03): фиксация неоднозначности — несколько одинаковых
+        # цитат на одной странице. Считаем в том же представлении, по
+        # которому вычислены offsets. Записывается маркер, конкретное
+        # вхождение зафиксировано offsets.
+        _occ_count = _count_occurrences_for_mode(_pg_text, _txt, _m["mode"])
+        _ambiguous = _occ_count > 1
         span_records.append({
             "original_quote": _txt,
             "normalized_quote": _m["matched"],
-            "start_offset": _m["start_offset"],
-            "end_offset": _m["end_offset"],
+            "start_offset": _s,
+            "end_offset": _e,
             "match_type": _m["mode"],
             "heading": _m.get("heading"),
+            "quote_occurrences": _occ_count,
+            "ambiguous_quote": _ambiguous,
+            "offsets_verified": True,
             # ISSUE-07: provenance разрешаемой страницы фрагмента.
             "source_url": _key,
             "final_url": _pg.get("url") or _key,
@@ -813,14 +916,19 @@ def _save_raw_response(raw_text: str, item_id: str, section: str, attempt: int,
 
 
 def _parse_json_diagnosed_local(raw_text: str) -> dict:
-    """FIX-EVIDENCE-01 (Блок A): строгий разбор JSON-ответа с диагностикой.
+    """FIX-EVIDENCE-01 (Блок A) + Блок 2: строгий разбор JSON-ответа с
+    диагностикой и явной структурной валидацией.
 
     Сначала сохраняется сырой ответ, затем json.loads в строгом режиме:
     без извлечения обрывков через raw_decode и без опасного repair. Если
     разбор не удался — data=None, ошибка сохраняется.
+
+    Блок 2: добавляет структурную валидацию всех уровней (корень,
+    секции, claim-поля, вложенные evidence). structure_errors — список
+    диагностических записей; пустой = структура валидна.
     """
-    from scripts.pipeline_guards import parse_json_diagnosed
-    return parse_json_diagnosed(raw_text)
+    from scripts.pipeline_guards import parse_json_diagnosed_strict
+    return parse_json_diagnosed_strict(raw_text)
 
 
 def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
@@ -881,7 +989,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
         # strip fences) — fence_stripped/mutations отражают реально применённые
         # преобразования, а не всегда пустую диагностику.
         parsed_diag = _parse_json_diagnosed_local(raw_text)
-        if parsed_diag["error"] is None:
+        structure_errors = parsed_diag.get("structure_errors") or []
+        if parsed_diag["error"] is None and not structure_errors:
             parsed = parsed_diag["data"]
             cl = _mc_flatten_claims(parsed)
             out = {"claims": cl}
@@ -889,7 +998,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
             _STAGE1_JSON_DIAG.append({**diag, "parse_status": "ok", "parse_error": None,
                                       "recovered": parsed_diag["recovered"],
                                       "fence_stripped": parsed_diag["fence_stripped"],
-                                      "mutations": parsed_diag["mutations"]})
+                                      "mutations": parsed_diag["mutations"],
+                                      "structure_errors": []})
             if not cl:
                 # Существующее поведение: пустой claims — одна попытка с
                 # явной заметкой. Не фабрикует данные.
@@ -904,7 +1014,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                     "bytes": len(res2.get("text", "") or ""),
                 }
                 parsed2_diag = _parse_json_diagnosed_local(res2.get("text", "") or "")
-                if parsed2_diag["error"] is None:
+                structure2 = parsed2_diag.get("structure_errors") or []
+                if parsed2_diag["error"] is None and not structure2:
                     p2 = parsed2_diag["data"]
                     cl2 = _mc_flatten_claims(p2)
                     # Финальная доработка: валидный ответ с пустым claims
@@ -921,28 +1032,49 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                         out, res = p2, res2
                         cl = out.get("claims") or []
                 else:
-                    # ISSUE-05: ошибка второй попытки тоже фиксируется —
-                    # диагностика попыток достоверна.
+                    # ISSUE-05 + Блок 2: ошибка второй попытки (разбора или
+                    # структуры) тоже фиксируется — диагностика попыток
+                    # достоверна.
+                    _second_err = parsed2_diag["error"]
+                    if _second_err is None and structure2:
+                        _second_err = (
+                            f"structure_validation_failed: {len(structure2)} errors"
+                        )
                     _STAGE1_JSON_DIAG.append({**diag2, "parse_status": "failed",
-                                              "parse_error": parsed2_diag["error"],
+                                              "parse_error": _second_err,
                                               "recovered": parsed2_diag["recovered"],
                                               "fence_stripped": parsed2_diag["fence_stripped"],
-                                              "mutations": parsed2_diag["mutations"]})
+                                              "mutations": parsed2_diag["mutations"],
+                                              "structure_errors": structure2})
             sample_u = cl[0].get("source_url") if cl else None
             print(f"  PASS done '{cat}': raw={len(cl)} sample_url={sample_u}", flush=True)
             return out, res
-        last_error = parsed_diag["error"]
+        # Блок 2: ошибки структуры — тоже失败 попытки. Если JSON декодируется,
+        # но структура не валидна, last_error = структурная диагностика.
+        if parsed_diag["error"] is None and structure_errors:
+            last_error = (
+                f"structure_validation_failed: {len(structure_errors)} errors: "
+                + "; ".join(
+                    f"{e.get('path')}: {e.get('reason')}"
+                    for e in structure_errors[:5]
+                )
+            )
+        else:
+            last_error = parsed_diag["error"]
         _STAGE1_JSON_DIAG.append({**diag, "parse_status": "failed", "parse_error": last_error,
                                   "recovered": parsed_diag["recovered"],
                                   "fence_stripped": parsed_diag["fence_stripped"],
-                                  "mutations": parsed_diag["mutations"]})
+                                  "mutations": parsed_diag["mutations"],
+                                  "structure_errors": structure_errors})
         print(f"  PASS json parse failed (attempt {attempt}) '{cat}': {last_error}", flush=True)
 
     # Все попытки истощились: изоляция сбоя только этой секции — результаты
     # уже обработанных секций не теряются (обрабатывается вызывателем).
-    _STAGE1_SECTION_FAILURES[cat] = f"json_parse_failure: {last_error}"
+    # Потеря обязательной секции/структуры — не успешная карточка.
+    _STAGE1_SECTION_FAILURES[cat] = f"json_parse_or_structure_failure: {last_error}"
     raise RuntimeError(
-        f"JSON parse failed for section '{cat}' after {MAX_JSON_RETRIES} retries: {last_error}"
+        f"JSON parse/structure failed for section '{cat}' "
+        f"after {MAX_JSON_RETRIES} retries: {last_error}"
     )
 
 
@@ -1358,6 +1490,9 @@ def process_one():
         ai_result = {"claims": combined_claims}
 
         pages_by_url = {page["url"]: page for page in pages}
+        # AUD-05: канонический индекс страниц с detection коллизий.
+        canonical_index = _build_canonical_page_index(
+            {u: p["text"] for u, p in pages_by_url.items()})
         folded_pages = {u: _fold_text(p["text"]) for u, p in pages_by_url.items()}
         # FIX-EVIDENCE-01 (Блок B): ws-нормированные страницы — для
         # normalized_exact-фрагментов (контекст и сравнение по пробелам).
@@ -1377,6 +1512,7 @@ def process_one():
             "quote_or_statement_too_short": 0, "quote_not_in_page": 0,
             "quote_fuzzy_not_evidence": 0,
             "duplicate_quote": 0,
+            "invalid_source_url": 0, "source_url_conflict": 0,
         }
 
         for claim in ai_result["claims"]:
@@ -1393,6 +1529,28 @@ def process_one():
             if category not in ALLOWED_CATEGORIES:
                 dropped_reasons["bad_category"] += 1
                 _STAGE1_DROPPED.append({"reason": "bad_category", "category": category, "url": url, "statement": claim.get("statement")})
+                continue
+            # AUD-05: разрешение source_url через канонический индекс —
+            # невалидный URL не получает fallback на raw-строку, а
+            # конфликт канонизации не подтверждает claim.
+            _resolved_text, _resolve_status = _resolve_source_text(
+                canonical_index, url)
+            if _resolve_status in ("invalid_source_url",
+                                   "source_url_conflict"):
+                dropped_reasons[_resolve_status] += 1
+                _conflicts = []
+                if _resolve_status == "source_url_conflict":
+                    try:
+                        _ckey = canonicalize_url(url)
+                        _conflicts = canonical_index.get(_ckey, {}).get(
+                            "conflicts", [])
+                    except Exception:
+                        pass
+                _STAGE1_DROPPED.append({
+                    "reason": _resolve_status, "category": category,
+                    "url": url, "statement": claim.get("statement"),
+                    "conflicts": _conflicts,
+                })
                 continue
             if url not in pages_by_url:
                 dropped_reasons["url_not_fetched"] += 1
@@ -1522,6 +1680,10 @@ def process_one():
                 "matched_quote": primary_matched,
                 "match_type": claim_match_type,
                 "evidence_spans": span_records,
+                # AUD-03: aggregate-маркер неоднозначности передаётся в
+                # итоговую claim-структуру (всё evidence_spans тоже).
+                "ambiguous_quote": any(
+                    r.get("ambiguous_quote") for r in span_records),
                 "volatile": bool(
                     claim.get("volatile", category in {"pricing", "limit"})
                 )

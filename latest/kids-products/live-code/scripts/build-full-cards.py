@@ -429,6 +429,9 @@ def _catalog_title(lang):
 
 root = mc_root()
 ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
+# AUD-09: schema gate на approved-dataset до использования.
+from scripts.schema_version import validate_artifact_version as _validate_ds
+_validate_ds(ds, "approved-dataset")
 out_dir = mc_site()
 if out_dir.exists():
     shutil.rmtree(out_dir)

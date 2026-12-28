@@ -77,6 +77,9 @@ if __name__ == "__main__":
     dossier_fp = run_dir / "stage4-dossier.json"
     if dossier_fp.exists():
         ds = json.loads(dossier_fp.read_text(encoding="utf-8"))
+        # AUD-09: schema gate до использования содержимого.
+        from scripts.schema_version import validate_artifact_version
+        validate_artifact_version(ds, "dossier")
         item_name = (ds.get("item") or {}).get("name")
     dr_fp = run_dir / "draft-report.json"
     if not item_name and dr_fp.exists():
@@ -94,6 +97,9 @@ if __name__ == "__main__":
     if not item_name:
         raise SystemExit(0)
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
+    # AUD-09: schema gate до использования содержимого.
+    from scripts.schema_version import validate_artifact_version as _avv
+    _avv(bundle, "evidence-store")
     sem = json.loads((run_dir / "semantic-assessments.json").read_text(encoding="utf-8"))
     sup = [c for c in bundle["claims"] if sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
     write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date)

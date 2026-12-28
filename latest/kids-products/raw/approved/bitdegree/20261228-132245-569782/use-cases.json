@@ -1,0 +1,87 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет изучать криптовалюты и Web3 в игровом формате и получать за это реальные крипто-награды",
+      "target_user": "Новичок или энтузиаст в сфере Web3",
+      "workflow": [
+        "Участвовать в тематических или проектных миссиях BitDegree Missions, решая викторины, выполняя блокчейн- и социальные действия, а также исследуя темы по предоставленным материалам в рамках установленного лимита времени",
+        "Собирать Bits (очки) за успешное прохождение раундов, полное завершение миссий, достижение определенных серий (Streak milestones) или приглашение друзей",
+        "Превращать собранные Bits в реальные токены, эйрдропы и эксклюзивные призы"
+      ],
+      "expected_output": "Полученные крипто-награды, токены, эйрдропы, NFT или осязаемые призы вроде мерча и аппаратных кошельков, а также прокачанные навыки в Web3",
+      "required_features": [
+        "BitDegree Missions",
+        "Bits accumulation",
+        "Rewards system"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.06)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bitdegree.org/",
+          "source_type": "official",
+          "exact_quote": "Players participate in topic- or project-dedicated BitDegree Missions, where they solve quizzes, tackle blockchain & social actions, and research topics from provided content pieces - all within a set time limit.",
+          "supports": "Описывает процесс прохождения миссий и решения задач"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Создателю сообщества или проекта нужно вовлечь аудиторию, обучить пользователей и построить активное комьюнити вокруг своего продукта",
+      "target_user": "Создатель контента или крипто-проект",
+      "workflow": [
+        "Использовать инструмент Mission Builder для настройки визуального оформления миссий, информации о бесплатных крипто-наградах и создания уникальных раундов из различных заданий",
+        "Создать свой проектно-посвященный спейс (Guild) в платформе BitDegree Missions для обучения фанатов и предложения уникального опыта миссий"
+      ],
+      "expected_output": "Готовая кастомная P2E-игра и вовлеченное сообщество, проходящее образовательные миссии проекта",
+      "required_features": [
+        "Mission Builder",
+        "Guilds"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.24)",
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bitdegree.org/",
+          "source_type": "official",
+          "exact_quote": "The BitDegree Mission Builder is a dedicated tool for creating \"Learn and Earn\" crypto Missions . It's a custom-developed, fully functional user interface that will guide you every step of the way, from setting up your Mission visuals and free crypto rewards info, all the way to creating unique rounds comprised of different tasks to complete.",
+          "supports": "Описывает функционал конструктора миссий для создателей"
+        },
+        {
+          "source_url": "https://www.bitdegree.org/",
+          "source_type": "official",
+          "exact_quote": "For creators, Guilds serve as a community-building tool - a place where you can educate your fans about your project, offer unique Mission experiences, and reach a broader audience.",
+          "supports": "Описывает гильдии как инструмент построения комьюнити"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Изучение через трекеры и обучающие материалы",
+        "reason": "independence_unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

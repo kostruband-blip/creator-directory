@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Пользователь хочет выучить новый язык для реальной жизни без скучного зубрежа и перевода на родной язык.\",\n      \"target_user\": \"Самостоятельный учащийся, путешественник или человек, изучающий языки как хобби\",\n      \"workflow\": [\n        \"Пользователь оформляет подписку на платформе Rosetta Stone и выбирает нужный язык из доступных 25 вариантов.\",\n        \"Проходит погружение через иммерсивные уроки по методу Dynamic Immersion без использования перевода и зубрёжки.\",\n        \"Использует инструмент распознавания речи TruAccent для отработки и совершенствования произношения.\",\n        \"Практикует разговорную речь с помощью Chat Missions в различных жизненных ситуациях.\"\n      ],\n      \"expected_output\": \"Уверенное владение разговорными навыками и правильным произношением для путешествий и повседневного общения.\",\n      \"required_features\": [\n        \"Dynamic Immersion\",\n        \"TruAccent\",\n        \"Chat Missions\",\n        \"Word Whimsy\"\n      ],\n      \"limitations\": [\n        \"В предоставленных источниках нет информации о специализированном детском режиме или отдельном интерфейсе для детей (продукт позиционируется как универсальный языковой сервис в составе IXL Learning).\"\n      ],\n      \"missing_evidence\": [\n        \"Страницы с описанием продуктовой линейки для детей или подтверждением наличия детского контента.\"\n      ],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.rosettastone.com/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Immersive lessons Learn intuitively and speak confidently with our proven Dynamic Immersion method, and top-rated TruAccent tool.\",\n          \"supports\": \"Подтверждает наличие метода иммерсивных уроков и инструмента TruAccent для уверенной речи.\"\n        },\n        {\n          \"source_url\": \"https://www.rosettastone.com/help\",\n          \"source_type\": \"docs\",\n          \"exact_quote\": \"All-access subscription Access to all 25 of our languages Immersive lessons Master your new language with immersive lessons and our TruAccent speech tool\",\n          \"supports\": \"Подтверждает состав подписки на 25 языков, иммерсивные уроки и речевой инструмент TruAccent.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"name\": \"Индивидуальные занятия с репетитором через платформу Wyzant\",\n      \"note\": \"Если пользователю требуется живое человеческое общение и персональный преподаватель по более чем 300 предметам в рамках экосистемы IXL Learning.\",\n      \"exact_quote\": \"Trusted tutors ready to help in 300+ subjects\",\n      \"source_url\": \"https://www.rosettastone.com/\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vPid5D3lAGvc3sLXov+eDKcVxI0LpB/TZEdRU8yvxaeNtR0c+3i2VDAhDOFBc/zrHGg8kg58lgLG4DrbJ7KM/mIbNddLcWTxhTCjP/qViawKUoqJVh55b2RW8pQtWnKVOCpP7DRmmeJXkVUBj6/qhF5X0yQbmoCHvVvA9adqaZClhFKfLm2OVQIq2njzKrYCzYzIp2SDkrzhClA5M="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 13729,
+    "candidatesTokenCount": 692,
+    "totalTokenCount": 14421,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 13729
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Jlkya6D-N6ufkdUP1uuimAk"
+}

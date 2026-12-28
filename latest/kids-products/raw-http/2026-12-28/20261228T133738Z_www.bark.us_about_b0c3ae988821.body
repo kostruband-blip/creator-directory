@@ -1,0 +1,2788 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="turbolinks-visit-control" content="reload">
+  <meta name="turbolinks-cache-control" content="no-cache">
+	<link rel="profile" href="https://gmpg.org/xfn/11" />
+
+	<style class="color-palette-css-classes">:root {
+  --black: #1e1e1e;
+  --black-rgb: 30, 30, 30;
+  --grayVeryDark: #24292E;
+  --grayVeryDark-rgb: 36, 41, 46;
+  --grayMedDark: #202020;
+  --grayMedDark-rgb: 32, 32, 32;
+  --grayDark: #444444;
+  --grayDark-rgb: 68, 68, 68;
+  --gray: #6a737d;
+  --gray-rgb: 106, 115, 125;
+  --grayMed: #999999;
+  --grayMed-rgb: 153, 153, 153;
+  --grayMedTwo: #aaaaaa;
+  --grayMedTwo-rgb: 170, 170, 170;
+  --grayMedLight: #c4c4c4;
+  --grayMedLight-rgb: 196, 196, 196;
+  --grayLight: #d9d9d9;
+  --grayLight-rgb: 217, 217, 217;
+  --grayVeryLight: #e1e4e8;
+  --grayVeryLight-rgb: 225, 228, 232;
+  --gray2: #f3f4f7;
+  --gray2-rgb: 243, 244, 247;
+  --greige: #f2f0ee;
+  --greige-rgb: 242, 240, 238;
+  --offWhite: #f6f8fa;
+  --offWhite-rgb: 246, 248, 250;
+  --indigo: #0e0e2c;
+  --indigo-rgb: 14, 14, 44;
+  --blue: #1942d8;
+  --blue-rgb: 25, 66, 216;
+  --blueMed: #2c75ff;
+  --blueMed-rgb: 44, 117, 255;
+  --blueDark: #283D91;
+  --blueDark-rgb: 40, 61, 145;
+  --midnightBlue: #090862;
+  --midnightBlue-rgb: 9, 8, 98;
+  --atlantaBlue: #3f68ff;
+  --atlantaBlue-rgb: 63, 104, 255;
+  --fadedBlue: #CFE0FF;
+  --fadedBlue-rgb: 207, 224, 255;
+  --blueLight: #F8F8FA;
+  --blueLight-rgb: 248, 248, 250;
+  --coral: #ff4431;
+  --coral-rgb: 255, 68, 49;
+  --coralMed: #e16259;
+  --coralMed-rgb: 225, 98, 89;
+  --coralLight: #ff6666;
+  --coralLight-rgb: 255, 102, 102;
+  --darkGreen: #0d402e;
+  --darkGreen-rgb: 13, 64, 46;
+  --error: #d73a49;
+  --error-rgb: 215, 58, 73;
+  --errorMed: #fdaeb7;
+  --errorMed-rgb: 253, 174, 183;
+  --errorLight: #ffebe9;
+  --errorLight-rgb: 255, 235, 233;
+  --warning: #dbab09;
+  --warning-rgb: 219, 171, 9;
+  --warningMed: #ffd33d;
+  --warningMed-rgb: 255, 211, 61;
+  --warningLight: #fffbdd;
+  --warningLight-rgb: 255, 251, 221;
+  --sage: #bfe0cb;
+  --sage-rgb: 191, 224, 203;
+  --success: #22c476;
+  --success-rgb: 34, 196, 118;
+  --successMed: #85e89d;
+  --successMed-rgb: 133, 232, 157;
+  --successLight: #f0fff4;
+  --successLight-rgb: 240, 255, 244;
+  --info: #0366d6;
+  --info-rgb: 3, 102, 214;
+  --infoMed: #c8e1ff;
+  --infoMed-rgb: 200, 225, 255;
+  --infoLight: #f1f4ff;
+  --infoLight-rgb: 241, 244, 255;
+  --white: #ffffff;
+  --white-rgb: 255, 255, 255;
+  --contrast: #FAFBFC;
+  --contrast-rgb: 250, 251, 252;
+  --starYellow: #FFDA91;
+  --starYellow-rgb: 255, 218, 145;
+  --tildeOrange: #F7931E;
+  --tildeOrange-rgb: 247, 147, 30;
+  --yellowLight: #F7F1C9;
+  --yellowLight-rgb: 247, 241, 201;
+  --orangeLight: #F5D6A3;
+  --orangeLight-rgb: 245, 214, 163;
+  --maroon: #99333D;
+  --maroon-rgb: 153, 51, 61;
+  --lavender: #ece1fd;
+  --lavender-rgb: 236, 225, 253;
+  --lavenderDark: #D2A5EA;
+  --lavenderDark-rgb: 210, 165, 234;
+}
+.has-black-color { color: var(--black); }
+.has-black-background-color { background-color: var(--black); }
+.has-color-black { color: var(--black); }
+.has-background-color-black { background-color: var(--black); }
+.has-grayVeryDark-color { color: var(--grayVeryDark); }
+.has-grayVeryDark-background-color { background-color: var(--grayVeryDark); }
+.has-color-grayVeryDark { color: var(--grayVeryDark); }
+.has-background-color-grayVeryDark { background-color: var(--grayVeryDark); }
+.has-grayMedDark-color { color: var(--grayMedDark); }
+.has-grayMedDark-background-color { background-color: var(--grayMedDark); }
+.has-color-grayMedDark { color: var(--grayMedDark); }
+.has-background-color-grayMedDark { background-color: var(--grayMedDark); }
+.has-grayDark-color { color: var(--grayDark); }
+.has-grayDark-background-color { background-color: var(--grayDark); }
+.has-color-grayDark { color: var(--grayDark); }
+.has-background-color-grayDark { background-color: var(--grayDark); }
+.has-gray-color { color: var(--gray); }
+.has-gray-background-color { background-color: var(--gray); }
+.has-color-gray { color: var(--gray); }
+.has-background-color-gray { background-color: var(--gray); }
+.has-grayMed-color { color: var(--grayMed); }
+.has-grayMed-background-color { background-color: var(--grayMed); }
+.has-color-grayMed { color: var(--grayMed); }
+.has-background-color-grayMed { background-color: var(--grayMed); }
+.has-grayMedTwo-color { color: var(--grayMedTwo); }
+.has-grayMedTwo-background-color { background-color: var(--grayMedTwo); }
+.has-color-grayMedTwo { color: var(--grayMedTwo); }
+.has-background-color-grayMedTwo { background-color: var(--grayMedTwo); }
+.has-grayMedLight-color { color: var(--grayMedLight); }
+.has-grayMedLight-background-color { background-color: var(--grayMedLight); }
+.has-color-grayMedLight { color: var(--grayMedLight); }
+.has-background-color-grayMedLight { background-color: var(--grayMedLight); }
+.has-grayLight-color { color: var(--grayLight); }
+.has-grayLight-background-color { background-color: var(--grayLight); }
+.has-color-grayLight { color: var(--grayLight); }
+.has-background-color-grayLight { background-color: var(--grayLight); }
+.has-grayVeryLight-color { color: var(--grayVeryLight); }
+.has-grayVeryLight-background-color { background-color: var(--grayVeryLight); }
+.has-color-grayVeryLight { color: var(--grayVeryLight); }
+.has-background-color-grayVeryLight { background-color: var(--grayVeryLight); }
+.has-gray2-color { color: var(--gray2); }
+.has-gray2-background-color { background-color: var(--gray2); }
+.has-color-gray2 { color: var(--gray2); }
+.has-background-color-gray2 { background-color: var(--gray2); }
+.has-greige-color { color: var(--greige); }
+.has-greige-background-color { background-color: var(--greige); }
+.has-color-greige { color: var(--greige); }
+.has-background-color-greige { background-color: var(--greige); }
+.has-offWhite-color { color: var(--offWhite); }
+.has-offWhite-background-color { background-color: var(--offWhite); }
+.has-color-offWhite { color: var(--offWhite); }
+.has-background-color-offWhite { background-color: var(--offWhite); }
+.has-indigo-color { color: var(--indigo); }
+.has-indigo-background-color { background-color: var(--indigo); }
+.has-color-indigo { color: var(--indigo); }
+.has-background-color-indigo { background-color: var(--indigo); }
+.has-blue-color { color: var(--blue); }
+.has-blue-background-color { background-color: var(--blue); }
+.has-color-blue { color: var(--blue); }
+.has-background-color-blue { background-color: var(--blue); }
+.has-blueMed-color { color: var(--blueMed); }
+.has-blueMed-background-color { background-color: var(--blueMed); }
+.has-color-blueMed { color: var(--blueMed); }
+.has-background-color-blueMed { background-color: var(--blueMed); }
+.has-blueDark-color { color: var(--blueDark); }
+.has-blueDark-background-color { background-color: var(--blueDark); }
+.has-color-blueDark { color: var(--blueDark); }
+.has-background-color-blueDark { background-color: var(--blueDark); }
+.has-midnightBlue-color { color: var(--midnightBlue); }
+.has-midnightBlue-background-color { background-color: var(--midnightBlue); }
+.has-color-midnightBlue { color: var(--midnightBlue); }
+.has-background-color-midnightBlue { background-color: var(--midnightBlue); }
+.has-atlantaBlue-color { color: var(--atlantaBlue); }
+.has-atlantaBlue-background-color { background-color: var(--atlantaBlue); }
+.has-color-atlantaBlue { color: var(--atlantaBlue); }
+.has-background-color-atlantaBlue { background-color: var(--atlantaBlue); }
+.has-fadedBlue-color { color: var(--fadedBlue); }
+.has-fadedBlue-background-color { background-color: var(--fadedBlue); }
+.has-color-fadedBlue { color: var(--fadedBlue); }
+.has-background-color-fadedBlue { background-color: var(--fadedBlue); }
+.has-blueLight-color { color: var(--blueLight); }
+.has-blueLight-background-color { background-color: var(--blueLight); }
+.has-color-blueLight { color: var(--blueLight); }
+.has-background-color-blueLight { background-color: var(--blueLight); }
+.has-coral-color { color: var(--coral); }
+.has-coral-background-color { background-color: var(--coral); }
+.has-color-coral { color: var(--coral); }
+.has-background-color-coral { background-color: var(--coral); }
+.has-coralMed-color { color: var(--coralMed); }
+.has-coralMed-background-color { background-color: var(--coralMed); }
+.has-color-coralMed { color: var(--coralMed); }
+.has-background-color-coralMed { background-color: var(--coralMed); }
+.has-coralLight-color { color: var(--coralLight); }
+.has-coralLight-background-color { background-color: var(--coralLight); }
+.has-color-coralLight { color: var(--coralLight); }
+.has-background-color-coralLight { background-color: var(--coralLight); }
+.has-darkGreen-color { color: var(--darkGreen); }
+.has-darkGreen-background-color { background-color: var(--darkGreen); }
+.has-color-darkGreen { color: var(--darkGreen); }
+.has-background-color-darkGreen { background-color: var(--darkGreen); }
+.has-error-color { color: var(--error); }
+.has-error-background-color { background-color: var(--error); }
+.has-color-error { color: var(--error); }
+.has-background-color-error { background-color: var(--error); }
+.has-errorMed-color { color: var(--errorMed); }
+.has-errorMed-background-color { background-color: var(--errorMed); }
+.has-color-errorMed { color: var(--errorMed); }
+.has-background-color-errorMed { background-color: var(--errorMed); }
+.has-errorLight-color { color: var(--errorLight); }
+.has-errorLight-background-color { background-color: var(--errorLight); }
+.has-color-errorLight { color: var(--errorLight); }
+.has-background-color-errorLight { background-color: var(--errorLight); }
+.has-warning-color { color: var(--warning); }
+.has-warning-background-color { background-color: var(--warning); }
+.has-color-warning { color: var(--warning); }
+.has-background-color-warning { background-color: var(--warning); }
+.has-warningMed-color { color: var(--warningMed); }
+.has-warningMed-background-color { background-color: var(--warningMed); }
+.has-color-warningMed { color: var(--warningMed); }
+.has-background-color-warningMed { background-color: var(--warningMed); }
+.has-warningLight-color { color: var(--warningLight); }
+.has-warningLight-background-color { background-color: var(--warningLight); }
+.has-color-warningLight { color: var(--warningLight); }
+.has-background-color-warningLight { background-color: var(--warningLight); }
+.has-sage-color { color: var(--sage); }
+.has-sage-background-color { background-color: var(--sage); }
+.has-color-sage { color: var(--sage); }
+.has-background-color-sage { background-color: var(--sage); }
+.has-success-color { color: var(--success); }
+.has-success-background-color { background-color: var(--success); }
+.has-color-success { color: var(--success); }
+.has-background-color-success { background-color: var(--success); }
+.has-successMed-color { color: var(--successMed); }
+.has-successMed-background-color { background-color: var(--successMed); }
+.has-color-successMed { color: var(--successMed); }
+.has-background-color-successMed { background-color: var(--successMed); }
+.has-successLight-color { color: var(--successLight); }
+.has-successLight-background-color { background-color: var(--successLight); }
+.has-color-successLight { color: var(--successLight); }
+.has-background-color-successLight { background-color: var(--successLight); }
+.has-info-color { color: var(--info); }
+.has-info-background-color { background-color: var(--info); }
+.has-color-info { color: var(--info); }
+.has-background-color-info { background-color: var(--info); }
+.has-infoMed-color { color: var(--infoMed); }
+.has-infoMed-background-color { background-color: var(--infoMed); }
+.has-color-infoMed { color: var(--infoMed); }
+.has-background-color-infoMed { background-color: var(--infoMed); }
+.has-infoLight-color { color: var(--infoLight); }
+.has-infoLight-background-color { background-color: var(--infoLight); }
+.has-color-infoLight { color: var(--infoLight); }
+.has-background-color-infoLight { background-color: var(--infoLight); }
+.has-white-color { color: var(--white); }
+.has-white-background-color { background-color: var(--white); }
+.has-color-white { color: var(--white); }
+.has-background-color-white { background-color: var(--white); }
+.has-contrast-color { color: var(--contrast); }
+.has-contrast-background-color { background-color: var(--contrast); }
+.has-color-contrast { color: var(--contrast); }
+.has-background-color-contrast { background-color: var(--contrast); }
+.has-starYellow-color { color: var(--starYellow); }
+.has-starYellow-background-color { background-color: var(--starYellow); }
+.has-color-starYellow { color: var(--starYellow); }
+.has-background-color-starYellow { background-color: var(--starYellow); }
+.has-tildeOrange-color { color: var(--tildeOrange); }
+.has-tildeOrange-background-color { background-color: var(--tildeOrange); }
+.has-color-tildeOrange { color: var(--tildeOrange); }
+.has-background-color-tildeOrange { background-color: var(--tildeOrange); }
+.has-yellowLight-color { color: var(--yellowLight); }
+.has-yellowLight-background-color { background-color: var(--yellowLight); }
+.has-color-yellowLight { color: var(--yellowLight); }
+.has-background-color-yellowLight { background-color: var(--yellowLight); }
+.has-orangeLight-color { color: var(--orangeLight); }
+.has-orangeLight-background-color { background-color: var(--orangeLight); }
+.has-color-orangeLight { color: var(--orangeLight); }
+.has-background-color-orangeLight { background-color: var(--orangeLight); }
+.has-maroon-color { color: var(--maroon); }
+.has-maroon-background-color { background-color: var(--maroon); }
+.has-color-maroon { color: var(--maroon); }
+.has-background-color-maroon { background-color: var(--maroon); }
+.has-lavender-color { color: var(--lavender); }
+.has-lavender-background-color { background-color: var(--lavender); }
+.has-color-lavender { color: var(--lavender); }
+.has-background-color-lavender { background-color: var(--lavender); }
+.has-lavenderDark-color { color: var(--lavenderDark); }
+.has-lavenderDark-background-color { background-color: var(--lavenderDark); }
+.has-color-lavenderDark { color: var(--lavenderDark); }
+.has-background-color-lavenderDark { background-color: var(--lavenderDark); }
+</style><meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+    <!-- Start Wingify Common Smartcode -->
+    <script data-cfasync="false" nowprocket data-jetpack-boost="ignore" type='text/javascript'>
+        var _vwo_clicks = 10;
+    </script>
+    <!-- End Wingify Common Smartcode -->
+                    <!-- Start Wingify Async SmartCode -->
+        <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com"/>
+        <script type='text/javascript' id="vwoCode" data-cfasync="false" nowprocket data-jetpack-boost="ignore">
+        window._vwo_code ||
+        (function () {
+        var w=window,
+        d=document;
+        var account_id=701831,
+        version=2.2,
+        settings_tolerance=2000,
+        hide_element='body',
+        hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important';
+        /* DO NOT EDIT BELOW THIS LINE */
+        var f=0, v;
+        if(f=!1,v=d.querySelector('#vwoCode'),cc={},-1<d.URL.indexOf('__vwo_disable__')||w._vwo_code)return;try{var e=JSON.parse(localStorage.getItem('_vwo_'+account_id+'_config'));cc=e&&'object'==typeof e?e:{}}catch(e){}function r(t){try{return decodeURIComponent(t)}catch(e){return t}}var s=function(){var e={combination:[],combinationChoose:[],split:[],exclude:[],uuid:null,consent:null,optOut:null},t=d.cookie||'';if(!t)return e;for(var n,i,o=/(?:^|;\s*)(?:(_vis_opt_exp_(\d+)_combi=([^;]*))|(_vis_opt_exp_(\d+)_combi_choose=([^;]*))|(_vis_opt_exp_(\d+)_split=([^:;]*))|(_vis_opt_exp_(\d+)_exclude=[^;]*)|(_vis_opt_out=([^;]*))|(_vwo_global_opt_out=[^;]*)|(_vwo_uuid=([^;]*))|(_vwo_consent=([^;]*)))/g;null!==(n=o.exec(t));)try{n[1]?e.combination.push({id:n[2],value:r(n[3])}):n[4]?e.combinationChoose.push({id:n[5],value:r(n[6])}):n[7]?e.split.push({id:n[8],value:r(n[9])}):n[10]?e.exclude.push({id:n[11]}):n[12]?e.optOut=r(n[13]):n[14]?e.optOut=!0:n[15]?e.uuid=r(n[16]):n[17]&&(i=r(n[18]),e.consent=i&&3<=i.length?i.substring(0,3):null)}catch(e){}return e}();function i(){var e=function(){if(w.VWO&&Array.isArray(w.VWO))for(var e=0;e<w.VWO.length;e++){var t=w.VWO[e];if(Array.isArray(t)&&('setVisitorId'===t[0]||'setSessionId'===t[0]))return!0}return!1}(),t='a='+account_id+'&u='+encodeURIComponent(w._vis_opt_url||d.URL)+'&vn='+version+'&ph=1'+('undefined'!=typeof platform?'&p='+platform:'')+'&st='+w.performance.now();e||((n=function(){var e,t=[],n={},i=w.VWO&&w.VWO.appliedCampaigns||{};for(e in i){var o=i[e]&&i[e].v;o&&(t.push(e+'-'+o+'-1'),n[e]=!0)}if(s&&s.combination)for(var r=0;r<s.combination.length;r++){var a=s.combination[r];n[a.id]||t.push(a.id+'-'+a.value)}return t.join('|')}())&&(t+='&c='+n),(n=function(){var e=[],t={};if(s&&s.combinationChoose)for(var n=0;n<s.combinationChoose.length;n++){var i=s.combinationChoose[n];e.push(i.id+'-'+i.value),t[i.id]=!0}if(s&&s.split)for(var o=0;o<s.split.length;o++)t[(i=s.split[o]).id]||e.push(i.id+'-'+i.value);return e.join('|')}())&&(t+='&cc='+n),(n=function(){var e={},t=[];if(w.VWO&&Array.isArray(w.VWO))for(var n=0;n<w.VWO.length;n++){var i=w.VWO[n];if(Array.isArray(i)&&'setVariation'===i[0]&&i[1]&&Array.isArray(i[1]))for(var o=0;o<i[1].length;o++){var r,a=i[1][o];a&&'object'==typeof a&&(r=a.e,a=a.v,r&&a&&(e[r]=a))}}for(r in e)t.push(r+'-'+e[r]);return t.join('|')}())&&(t+='&sv='+n)),s&&s.optOut&&(t+='&o='+s.optOut);var n=function(){var e=[],t={};if(s&&s.exclude)for(var n=0;n<s.exclude.length;n++){var i=s.exclude[n];t[i.id]||(e.push(i.id),t[i.id]=!0)}return e.join('|')}();return n&&(t+='&e='+n),s&&s.uuid&&(t+='&id='+s.uuid),s&&s.consent&&(t+='&consent='+s.consent),w.name&&-1<w.name.indexOf('_vis_preview')&&(t+='&pM=true'),w.VWO&&w.VWO.ed&&(t+='&ed='+w.VWO.ed),t}code={script:v,nonce:v&&v.nonce,library_tolerance:function(){return'undefined'!=typeof library_tolerance?library_tolerance:void 0},settings_tolerance:function(){return cc.sT||settings_tolerance},hide_element_style:function(){return'{'+(cc.hES||hide_element_style)+'}'},hide_element:function(){return performance.getEntriesByName('first-contentful-paint')[0]?'':'string'==typeof cc.hE?cc.hE:hide_element},getVersion:function(){return version},finish:function(e){var t;f||(f=!0,(t=d.getElementById('_vis_opt_path_hides'))&&t.parentNode.removeChild(t),e&&((new Image).src='https://dev.visualwebsiteoptimizer.com/ee.gif?a='+account_id+e))},finished:function(){return f},addScript:function(e){var t=d.createElement('script');t.type='text/javascript',e.src?t.src=e.src:t.text=e.text,v&&t.setAttribute('nonce',v.nonce),d.getElementsByTagName('head')[0].appendChild(t)},load:function(e,t){t=t||{};var n=new XMLHttpRequest;n.open('GET',e,!0),n.withCredentials=!t.dSC,n.responseType=t.responseType||'text',n.onload=function(){if(t.onloadCb)return t.onloadCb(n,e);200===n.status?_vwo_code.addScript({text:n.responseText}):_vwo_code.finish('&e=loading_failure:'+e)},n.onerror=function(){if(t.onerrorCb)return t.onerrorCb(e);_vwo_code.finish('&e=loading_failure:'+e)},n.send()},init:function(){var e,t=this.settings_tolerance();w._vwo_settings_timer=setTimeout(function(){_vwo_code.finish()},t),'body'!==this.hide_element()?(n=d.createElement('style'),e=(t=this.hide_element())?t+this.hide_element_style():'',t=d.getElementsByTagName('head')[0],n.setAttribute('id','_vis_opt_path_hides'),v&&n.setAttribute('nonce',v.nonce),n.setAttribute('type','text/css'),n.styleSheet?n.styleSheet.cssText=e:n.appendChild(d.createTextNode(e)),t.appendChild(n)):(n=d.getElementsByTagName('head')[0],(e=d.createElement('div')).style.cssText='z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;',e.setAttribute('id','_vis_opt_path_hides'),e.classList.add('_vis_hide_layer'),n.parentNode.insertBefore(e,n.nextSibling));var n='https://dev.visualwebsiteoptimizer.com/j.php?'+i();-1!==w.location.search.indexOf('_vwo_xhr')?this.addScript({src:n}):this.load(n+'&x=true',{l:1})}};w._vwo_code=code;code.init();})();
+        </script>
+        <!-- End Wingify Async SmartCode -->
+
+        
+	<!-- This site is optimized with the Yoast SEO Premium plugin v28.9 (Yoast SEO v28.9) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>Learn About Internet Child Protection and Our Team | Bark</title>
+	<meta name="description" content="The Bark app helps keep kids safer online by monitoring children cell phones and tracking social media, text and email conversations. Learn more about Bark." />
+	<link rel="canonical" href="https://www.bark.us/about/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="About" />
+	<meta property="og:description" content="The Bark app helps keep kids safer online by monitoring children cell phones and tracking social media, text and email conversations. Learn more about Bark." />
+	<meta property="og:url" content="https://www.bark.us/about/" />
+	<meta property="og:site_name" content="Bark" />
+	<meta property="article:modified_time" content="2026-12-07T19:55:00+00:00" />
+	<meta property="og:image" content="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/BrianBason_600x600-opt.webp" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="8 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":["WebPage","AboutPage"],"@id":"https:\/\/www.bark.us\/about\/","url":"https:\/\/www.bark.us\/about\/","name":"Learn About Internet Child Protection and Our Team | Bark","isPartOf":{"@id":"https:\/\/www.bark.us\/#website"},"primaryImageOfPage":{"@id":"https:\/\/www.bark.us\/about\/#primaryimage"},"image":{"@id":"https:\/\/www.bark.us\/about\/#primaryimage"},"thumbnailUrl":"https:\/\/www.bark.us\/wp-content\/uploads\/2026\/10\/BrianBason_600x600-opt.webp","datePublished":"2021-10-26T13:13:22+00:00","dateModified":"2026-12-07T19:55:00+00:00","description":"The Bark app helps keep kids safer online by monitoring children cell phones and tracking social media, text and email conversations. Learn more about Bark.","breadcrumb":{"@id":"https:\/\/www.bark.us\/about\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.bark.us\/about\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.bark.us\/about\/#primaryimage","url":"https:\/\/www.bark.us\/wp-content\/uploads\/2026\/10\/BrianBason_600x600-opt.webp","contentUrl":"https:\/\/www.bark.us\/wp-content\/uploads\/2026\/10\/BrianBason_600x600-opt.webp","width":600,"height":600,"caption":"Brian Bason, Bark CEO and founder"},{"@type":"BreadcrumbList","@id":"https:\/\/www.bark.us\/about\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.bark.us\/"},{"@type":"ListItem","position":2,"name":"About"}]},{"@type":"WebSite","@id":"https:\/\/www.bark.us\/#website","url":"https:\/\/www.bark.us\/","name":"Bark","description":"Monitor. Detect. Alert.","publisher":{"@id":"https:\/\/www.bark.us\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.bark.us\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.bark.us\/#organization","name":"Bark","url":"https:\/\/www.bark.us\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.bark.us\/#\/schema\/logo\/image\/","url":"https:\/\/www.bark.us\/wp-content\/uploads\/2022\/02\/Bark-Logo-2tone.svg","contentUrl":"https:\/\/www.bark.us\/wp-content\/uploads\/2022\/02\/Bark-Logo-2tone.svg","width":"1024","height":"1024","caption":"Bark"},"image":{"@id":"https:\/\/www.bark.us\/#\/schema\/logo\/image\/"}}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='bark-main-style-css' href='https://d12jofbmgge65s.cloudfront.net/wp-content/themes/bark/dist/css/app.1797525889822.css?ver=7.0.6' media='all' />
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-color]){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #1e1e1e;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--gray-very-dark: #24292E;--wp--preset--color--gray-med-dark: #202020;--wp--preset--color--gray-dark: #444444;--wp--preset--color--gray: #6a737d;--wp--preset--color--gray-med: #999999;--wp--preset--color--gray-med-two: #aaaaaa;--wp--preset--color--gray-med-light: #c4c4c4;--wp--preset--color--gray-light: #d9d9d9;--wp--preset--color--gray-very-light: #e1e4e8;--wp--preset--color--gray-2: #f3f4f7;--wp--preset--color--greige: #f2f0ee;--wp--preset--color--off-white: #f6f8fa;--wp--preset--color--indigo: #0e0e2c;--wp--preset--color--blue: #1942d8;--wp--preset--color--blue-med: #2c75ff;--wp--preset--color--blue-dark: #283D91;--wp--preset--color--midnight-blue: #090862;--wp--preset--color--atlanta-blue: #3f68ff;--wp--preset--color--faded-blue: #CFE0FF;--wp--preset--color--blue-light: #F8F8FA;--wp--preset--color--coral: #ff4431;--wp--preset--color--coral-med: #e16259;--wp--preset--color--coral-light: #ff6666;--wp--preset--color--dark-green: #0d402e;--wp--preset--color--error: #d73a49;--wp--preset--color--error-med: #fdaeb7;--wp--preset--color--error-light: #ffebe9;--wp--preset--color--warning: #dbab09;--wp--preset--color--warning-med: #ffd33d;--wp--preset--color--warning-light: #fffbdd;--wp--preset--color--sage: #bfe0cb;--wp--preset--color--success: #22c476;--wp--preset--color--success-med: #85e89d;--wp--preset--color--success-light: #f0fff4;--wp--preset--color--info: #0366d6;--wp--preset--color--info-med: #c8e1ff;--wp--preset--color--info-light: #f1f4ff;--wp--preset--color--contrast: #FAFBFC;--wp--preset--color--star-yellow: #FFDA91;--wp--preset--color--tilde-orange: #F7931E;--wp--preset--color--yellow-light: #F7F1C9;--wp--preset--color--orange-light: #F5D6A3;--wp--preset--color--maroon: #99333D;--wp--preset--color--lavender: #ece1fd;--wp--preset--color--lavender-dark: #D2A5EA;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-gray-very-dark-color{color: var(--wp--preset--color--gray-very-dark) !important;}.has-gray-med-dark-color{color: var(--wp--preset--color--gray-med-dark) !important;}.has-gray-dark-color{color: var(--wp--preset--color--gray-dark) !important;}.has-gray-color{color: var(--wp--preset--color--gray) !important;}.has-gray-med-color{color: var(--wp--preset--color--gray-med) !important;}.has-gray-med-two-color{color: var(--wp--preset--color--gray-med-two) !important;}.has-gray-med-light-color{color: var(--wp--preset--color--gray-med-light) !important;}.has-gray-light-color{color: var(--wp--preset--color--gray-light) !important;}.has-gray-very-light-color{color: var(--wp--preset--color--gray-very-light) !important;}.has-gray-2-color{color: var(--wp--preset--color--gray-2) !important;}.has-greige-color{color: var(--wp--preset--color--greige) !important;}.has-off-white-color{color: var(--wp--preset--color--off-white) !important;}.has-indigo-color{color: var(--wp--preset--color--indigo) !important;}.has-blue-color{color: var(--wp--preset--color--blue) !important;}.has-blue-med-color{color: var(--wp--preset--color--blue-med) !important;}.has-blue-dark-color{color: var(--wp--preset--color--blue-dark) !important;}.has-midnight-blue-color{color: var(--wp--preset--color--midnight-blue) !important;}.has-atlanta-blue-color{color: var(--wp--preset--color--atlanta-blue) !important;}.has-faded-blue-color{color: var(--wp--preset--color--faded-blue) !important;}.has-blue-light-color{color: var(--wp--preset--color--blue-light) !important;}.has-coral-color{color: var(--wp--preset--color--coral) !important;}.has-coral-med-color{color: var(--wp--preset--color--coral-med) !important;}.has-coral-light-color{color: var(--wp--preset--color--coral-light) !important;}.has-dark-green-color{color: var(--wp--preset--color--dark-green) !important;}.has-error-color{color: var(--wp--preset--color--error) !important;}.has-error-med-color{color: var(--wp--preset--color--error-med) !important;}.has-error-light-color{color: var(--wp--preset--color--error-light) !important;}.has-warning-color{color: var(--wp--preset--color--warning) !important;}.has-warning-med-color{color: var(--wp--preset--color--warning-med) !important;}.has-warning-light-color{color: var(--wp--preset--color--warning-light) !important;}.has-sage-color{color: var(--wp--preset--color--sage) !important;}.has-success-color{color: var(--wp--preset--color--success) !important;}.has-success-med-color{color: var(--wp--preset--color--success-med) !important;}.has-success-light-color{color: var(--wp--preset--color--success-light) !important;}.has-info-color{color: var(--wp--preset--color--info) !important;}.has-info-med-color{color: var(--wp--preset--color--info-med) !important;}.has-info-light-color{color: var(--wp--preset--color--info-light) !important;}.has-contrast-color{color: var(--wp--preset--color--contrast) !important;}.has-star-yellow-color{color: var(--wp--preset--color--star-yellow) !important;}.has-tilde-orange-color{color: var(--wp--preset--color--tilde-orange) !important;}.has-yellow-light-color{color: var(--wp--preset--color--yellow-light) !important;}.has-orange-light-color{color: var(--wp--preset--color--orange-light) !important;}.has-maroon-color{color: var(--wp--preset--color--maroon) !important;}.has-lavender-color{color: var(--wp--preset--color--lavender) !important;}.has-lavender-dark-color{color: var(--wp--preset--color--lavender-dark) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-gray-very-dark-background-color{background-color: var(--wp--preset--color--gray-very-dark) !important;}.has-gray-med-dark-background-color{background-color: var(--wp--preset--color--gray-med-dark) !important;}.has-gray-dark-background-color{background-color: var(--wp--preset--color--gray-dark) !important;}.has-gray-background-color{background-color: var(--wp--preset--color--gray) !important;}.has-gray-med-background-color{background-color: var(--wp--preset--color--gray-med) !important;}.has-gray-med-two-background-color{background-color: var(--wp--preset--color--gray-med-two) !important;}.has-gray-med-light-background-color{background-color: var(--wp--preset--color--gray-med-light) !important;}.has-gray-light-background-color{background-color: var(--wp--preset--color--gray-light) !important;}.has-gray-very-light-background-color{background-color: var(--wp--preset--color--gray-very-light) !important;}.has-gray-2-background-color{background-color: var(--wp--preset--color--gray-2) !important;}.has-greige-background-color{background-color: var(--wp--preset--color--greige) !important;}.has-off-white-background-color{background-color: var(--wp--preset--color--off-white) !important;}.has-indigo-background-color{background-color: var(--wp--preset--color--indigo) !important;}.has-blue-background-color{background-color: var(--wp--preset--color--blue) !important;}.has-blue-med-background-color{background-color: var(--wp--preset--color--blue-med) !important;}.has-blue-dark-background-color{background-color: var(--wp--preset--color--blue-dark) !important;}.has-midnight-blue-background-color{background-color: var(--wp--preset--color--midnight-blue) !important;}.has-atlanta-blue-background-color{background-color: var(--wp--preset--color--atlanta-blue) !important;}.has-faded-blue-background-color{background-color: var(--wp--preset--color--faded-blue) !important;}.has-blue-light-background-color{background-color: var(--wp--preset--color--blue-light) !important;}.has-coral-background-color{background-color: var(--wp--preset--color--coral) !important;}.has-coral-med-background-color{background-color: var(--wp--preset--color--coral-med) !important;}.has-coral-light-background-color{background-color: var(--wp--preset--color--coral-light) !important;}.has-dark-green-background-color{background-color: var(--wp--preset--color--dark-green) !important;}.has-error-background-color{background-color: var(--wp--preset--color--error) !important;}.has-error-med-background-color{background-color: var(--wp--preset--color--error-med) !important;}.has-error-light-background-color{background-color: var(--wp--preset--color--error-light) !important;}.has-warning-background-color{background-color: var(--wp--preset--color--warning) !important;}.has-warning-med-background-color{background-color: var(--wp--preset--color--warning-med) !important;}.has-warning-light-background-color{background-color: var(--wp--preset--color--warning-light) !important;}.has-sage-background-color{background-color: var(--wp--preset--color--sage) !important;}.has-success-background-color{background-color: var(--wp--preset--color--success) !important;}.has-success-med-background-color{background-color: var(--wp--preset--color--success-med) !important;}.has-success-light-background-color{background-color: var(--wp--preset--color--success-light) !important;}.has-info-background-color{background-color: var(--wp--preset--color--info) !important;}.has-info-med-background-color{background-color: var(--wp--preset--color--info-med) !important;}.has-info-light-background-color{background-color: var(--wp--preset--color--info-light) !important;}.has-contrast-background-color{background-color: var(--wp--preset--color--contrast) !important;}.has-star-yellow-background-color{background-color: var(--wp--preset--color--star-yellow) !important;}.has-tilde-orange-background-color{background-color: var(--wp--preset--color--tilde-orange) !important;}.has-yellow-light-background-color{background-color: var(--wp--preset--color--yellow-light) !important;}.has-orange-light-background-color{background-color: var(--wp--preset--color--orange-light) !important;}.has-maroon-background-color{background-color: var(--wp--preset--color--maroon) !important;}.has-lavender-background-color{background-color: var(--wp--preset--color--lavender) !important;}.has-lavender-dark-background-color{background-color: var(--wp--preset--color--lavender-dark) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-gray-very-dark-border-color{border-color: var(--wp--preset--color--gray-very-dark) !important;}.has-gray-med-dark-border-color{border-color: var(--wp--preset--color--gray-med-dark) !important;}.has-gray-dark-border-color{border-color: var(--wp--preset--color--gray-dark) !important;}.has-gray-border-color{border-color: var(--wp--preset--color--gray) !important;}.has-gray-med-border-color{border-color: var(--wp--preset--color--gray-med) !important;}.has-gray-med-two-border-color{border-color: var(--wp--preset--color--gray-med-two) !important;}.has-gray-med-light-border-color{border-color: var(--wp--preset--color--gray-med-light) !important;}.has-gray-light-border-color{border-color: var(--wp--preset--color--gray-light) !important;}.has-gray-very-light-border-color{border-color: var(--wp--preset--color--gray-very-light) !important;}.has-gray-2-border-color{border-color: var(--wp--preset--color--gray-2) !important;}.has-greige-border-color{border-color: var(--wp--preset--color--greige) !important;}.has-off-white-border-color{border-color: var(--wp--preset--color--off-white) !important;}.has-indigo-border-color{border-color: var(--wp--preset--color--indigo) !important;}.has-blue-border-color{border-color: var(--wp--preset--color--blue) !important;}.has-blue-med-border-color{border-color: var(--wp--preset--color--blue-med) !important;}.has-blue-dark-border-color{border-color: var(--wp--preset--color--blue-dark) !important;}.has-midnight-blue-border-color{border-color: var(--wp--preset--color--midnight-blue) !important;}.has-atlanta-blue-border-color{border-color: var(--wp--preset--color--atlanta-blue) !important;}.has-faded-blue-border-color{border-color: var(--wp--preset--color--faded-blue) !important;}.has-blue-light-border-color{border-color: var(--wp--preset--color--blue-light) !important;}.has-coral-border-color{border-color: var(--wp--preset--color--coral) !important;}.has-coral-med-border-color{border-color: var(--wp--preset--color--coral-med) !important;}.has-coral-light-border-color{border-color: var(--wp--preset--color--coral-light) !important;}.has-dark-green-border-color{border-color: var(--wp--preset--color--dark-green) !important;}.has-error-border-color{border-color: var(--wp--preset--color--error) !important;}.has-error-med-border-color{border-color: var(--wp--preset--color--error-med) !important;}.has-error-light-border-color{border-color: var(--wp--preset--color--error-light) !important;}.has-warning-border-color{border-color: var(--wp--preset--color--warning) !important;}.has-warning-med-border-color{border-color: var(--wp--preset--color--warning-med) !important;}.has-warning-light-border-color{border-color: var(--wp--preset--color--warning-light) !important;}.has-sage-border-color{border-color: var(--wp--preset--color--sage) !important;}.has-success-border-color{border-color: var(--wp--preset--color--success) !important;}.has-success-med-border-color{border-color: var(--wp--preset--color--success-med) !important;}.has-success-light-border-color{border-color: var(--wp--preset--color--success-light) !important;}.has-info-border-color{border-color: var(--wp--preset--color--info) !important;}.has-info-med-border-color{border-color: var(--wp--preset--color--info-med) !important;}.has-info-light-border-color{border-color: var(--wp--preset--color--info-light) !important;}.has-contrast-border-color{border-color: var(--wp--preset--color--contrast) !important;}.has-star-yellow-border-color{border-color: var(--wp--preset--color--star-yellow) !important;}.has-tilde-orange-border-color{border-color: var(--wp--preset--color--tilde-orange) !important;}.has-yellow-light-border-color{border-color: var(--wp--preset--color--yellow-light) !important;}.has-orange-light-border-color{border-color: var(--wp--preset--color--orange-light) !important;}.has-maroon-border-color{border-color: var(--wp--preset--color--maroon) !important;}.has-lavender-border-color{border-color: var(--wp--preset--color--lavender) !important;}.has-lavender-dark-border-color{border-color: var(--wp--preset--color--lavender-dark) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<script id="jquery-core-js" src="https://d12jofbmgge65s.cloudfront.net/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://d12jofbmgge65s.cloudfront.net/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+
+<!-- Google tag (gtag.js) snippet added by Site Kit -->
+<!-- Google Analytics snippet added by Site Kit -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=GT-PLW2SW4D" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["www.bark.us"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-PLW2SW4D", {"googlesitekit_post_type":"page"});
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel='shortlink' href='https://www.bark.us/?p=13933' />
+<meta name="generator" content="Site Kit by Google 1.192.0" /><meta name="google-site-verification" content="UwkQwOgNd41XAnu5VIT6shCY-1WmXEX7arth4upVjXo"><meta name="google-site-verification" content="UzhOUFAXLLQWXowi2ySTCVGPVoKv43E7rs0xbLXDBE4">
+<!-- Google AdSense meta tags added by Site Kit -->
+<meta name="google-adsense-platform-account" content="ca-host-pub-2644536267352236">
+<meta name="google-adsense-platform-domain" content="sitekit.withgoogle.com">
+<!-- End Google AdSense meta tags added by Site Kit -->
+<link rel="icon" href="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/07/cropped-barkus-favicon-1-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/07/cropped-barkus-favicon-1-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/07/cropped-barkus-favicon-1-180x180.png" />
+<meta name="msapplication-TileImage" content="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/07/cropped-barkus-favicon-1-270x270.png" />
+<style id="wp-custom-css">
+.glide--dragging .glide__slides {
+  transition-delay: 1ms !important;
+}
+
+.icon-block {
+  display: block;
+}
+
+ol.circle-numbers li a, ul.circle-numbers li a, ol.circle-numbers-outline li a, ul.circle-numbers-outline li a {
+	display: contents;
+}
+
+.three-across-stats.overlap-top .card {
+	transform: translateY(-6rem) !important;
+}
+
+
+.features-carousel-button-slider__image {
+  height: 100%;
+}
+
+.page-header--updated {
+	margin-top: var(--wp-admin--admin-bar--height, 0px);
+}
+
+@media (max-width: 1096px) {
+	.bark-reviews-archive__header {
+		top: calc(var(--page-header-height, 80px) + var(--wp-admin--admin-bar--height, 0px));
+	}
+}
+
+#popup-modal-87667 .modal-content {
+	background-color: #F2F0EE;
+	--content-padding: 40px;
+	max-width: 390px;
+}
+#popup-modal-87667 .modal-content .wysiwyg-content {
+	gap: 0;
+}
+#popup-modal-87667 .form-group,
+#popup-modal-87667 form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+#popup-modal-87667 form .form-group > *,
+#popup-modal-87667 form .form-control {
+	width: 100%;
+}
+#popup-modal-87667 form {
+	margin-bottom: 0;
+	margin-top: var(--content-padding);
+}
+#popup-modal-87667 form button {
+		margin-top: 1.25em;
+}
+
+
+
+.image-bleed-thirds {
+	isolation: isolate;
+}
+
+.block-card .card-link:hover span,
+.block-card .card-link a:hover span {
+	border-bottom: none !important;
+}
+
+.block-card .card-link a.button-primary:hover {
+	color: white;
+}
+
+@media (max-width: 767px) {
+	body.page-template-template-annual-report-2025 .page-content .page-hero .hero-footer-image {
+		min-height: initial !important;
+    background-size: cover;
+	}
+	
+	.big-stats__stats-list {
+		margin-bottom: 0;
+	}
+}
+
+body.page-template-template-annual-report-2025 .page-content .link-list-item a:not([class]), body.page-template-template-annual-report-2025 .page-content .link-list-item a:not([class]):hover {
+	text-decoration: none !important;
+	background: none !important;
+}
+body.page-template-template-annual-report-2025 .page-content blockquote.wp-block-quote>p {
+	font-weight: 300;
+}
+
+body.page-template-template-annual-report-2025 .page-content .link-list-item a {
+	display: flex;
+}
+
+
+.is-layout-flex {
+  -webkit-box-align: unset;
+      -ms-flex-align: unset;
+          align-items: unset; }
+  .is-layout-flex.are-vertically-aligned-top, .is-layout-flex.flex-align-start, .is-layout-flex.wp-block-columns-align-start {
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start; }
+  .is-layout-flex.are-vertically-aligned-bottom, .is-layout-flex.flex-align-end, .is-layout-flex.wp-block-columns-align-end {
+    -webkit-box-align: end;
+        -ms-flex-align: end;
+            align-items: flex-end; }
+  .is-layout-flex.are-vertically-aligned-center, .is-layout-flex.flex-align-center, .is-layout-flex.wp-block-columns-align-center {
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center; }
+
+
+@media (max-width: 767px) {
+		.wp-block-column.overflow-mobile {
+		min-width: 100vw;
+		position: relative;
+    left: 40px;
+	}
+}
+@media (max-width: 600px) {
+		.wp-block-column.overflow-mobile {
+    left: 20px;
+	}
+}
+
+@media (max-width: 500px) {
+    .product-comparison-cards-carousel .product-description {
+        font-size: 1rem !important;
+    }
+}
+
+.sliding-cards__cards {
+	overflow: initial !important;
+}
+
+.product-comparison-cards-carousel .product-price-sub-amount + .usd {
+	left: calc(100% + 2.5em);
+}
+
+.product-comparison-cards-carousel .has-cents span.product-price-sub-time {
+    left: 1.8em;
+}
+
+.wysiwyg-content-modal .wysiwyg-content > div {
+	margin: 0 !important;
+	width: 100% !important;
+}
+
+
+.three-across-stats.overlap-top > .container {
+	z-index: 4;
+}
+
+@media (max-width: 767px){
+	.comparison-chart-popup__feature_group_title_row.first.no-chart-header {
+		margin-top: -10px !important;
+	}	
+}
+
+body .align-items-start {
+	align-items: flex-start;
+}
+body .align-items-end {
+	align-items: flex-end;
+}
+body .align-items-center {
+	align-items: center;
+}
+body .stack-vertically-centered {
+	display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+@media (max-width:1023px) {
+	body .stack-on-tablet-centered {
+		flex-direction: column;
+		align-items: center;
+	}
+}
+@media (max-width:768px) {
+	body .stack-on-mobile-centered {
+		flex-direction: column;
+		align-items: center;
+	}
+}
+.form-search-app-reviews .form-control-search-button {
+	right: 0;
+	padding-right: 0;
+  padding-left: 0;
+}
+.accordion-panel-content ul {
+		list-style: disc;
+		padding-left: 1.5em;
+	}
+.accordion-panel-content ol {
+		list-style: auto;
+		padding-left: 1.5em;	
+}
+.wp-block-file > a + a {
+	margin-left: 1em;
+}
+
+@media (max-width: 400px){
+	#header-free-trial-button-mobile {
+		font-size: 12px;
+		padding: 1em;
+	}
+}
+
+
+.wp-block-file a {
+	margin: 8px;
+  display: inline-block;
+	margin-right: 16px !important;
+	margin-left: 0 !important;
+	text-decoration: underline !important;
+}
+.wp-block-file .wp-block-file__button {
+  padding: 0.5em 0.9em;
+  border-radius: 5px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.wp-block-file .wp-block-file__button:hover {
+  background: #1942d8;
+	color: white;
+}
+
+
+
+
+@media (max-width: 767px) {
+	.full-width-mobile img {
+        width: -webkit-fill-available;
+    }
+	.full-width-mobile-150 img {
+        max-width: 150px;
+    }
+}
+
+body .jumbo-300 {
+	font-size: 300px;
+}
+@media (max-width:1023px) {
+	body .jumbo-300 {
+		font-size: 30vw;
+	}
+}
+
+body .wp-block-columns {
+	max-width: unset;
+}
+
+/* Annual Report 2023 */
+body.page-template-template-annual-report .annual-report iframe {
+	max-width: 100%;
+	margin: auto;
+	height: auto;
+	aspect-ratio: 10/9;
+}
+@media (min-width:1350px) {
+	img.image-overflow-right-hard,
+	.image-overflow-right-hard img {
+		transform: scale(1.06) translate3d(30%, -20%, 0);
+	}	
+}
+@media (min-width:1024px) and (max-width:1349px) {
+	img.image-overflow-right-hard,
+	.image-overflow-right-hard img {
+		transform: scale(1.06) translate3d(3%, -15%, 0);
+	}	
+}
+@media (max-width:1023px) {
+	img.image-overflow-right-hard,
+	.image-overflow-right-hard img {
+		transform:  scale(1) translate3d(0, -6%, 0);
+	}
+}
+
+.page-header .container {
+	height: fit-content;
+}
+
+.rive-animation.top-5 canvas {
+	margin-left: 0 !important;
+	aspect-ratio: 50/45;
+  object-fit: cover;
+	max-width: 600px !important;
+}
+/* End Annual Report 2023 */
+
+
+.page-id-28328 #header-login-button,
+.page-id-28328 #header-login-button-minimal,
+.page-id-17156 #header-login-button,
+.page-id-17156 #header-login-button-minimal,
+.page-id-64424 #header-login-button,
+.page-id-64424 #header-free-trial-button,
+.page-id-64424 #header-login-button-minimal,
+.page-id-64424 #header-free-trial-button-mobile,
+.page-id-75426 #header-login-button,
+.page-id-75426 #header-free-trial-button,
+.page-id-75426 #header-login-button-minimal,
+.page-id-75426 #header-login-button,
+.page-id-75426 #header-free-trial-button-mobile,
+.page-id-67293 #header-login-button,
+.page-id-67293 #header-free-trial-button,
+.page-id-67293 #header-login-button-minimal,
+.page-id-67293 #header-free-trial-button-mobile,
+.page-id-53184 #header-login-button,
+.page-id-53184 #header-login-button-minimal,
+.page-id-76673 #header-login-button,
+.page-id-76673 #header-free-trial-button,
+.page-id-76673 #header-login-button-minimal,
+.page-id-76673 #header-free-trial-button-mobile,
+.page-id-19815 #header-login-button,
+.page-id-19815 #header-free-trial-button,
+.page-id-19815 #header-login-button-minimal,
+.page-id-19815 #header-free-trial-button-mobile,
+.page-id-79401 #header-login-button,
+.page-id-79401 #header-free-trial-button,
+.page-id-79401 #header-login-button-minimal,
+.page-id-79401 #header-free-trial-button-mobile,
+.page-id-53829 #header-login-button,
+.page-id-53829 #header-login-button-minimal
+{
+	display: none;
+}
+.page-id-98548 {
+        background-color: #000000;
+    }
+.page-id-100082 {
+        background-color: #100E4C;
+    }
+.thin-cta-amazon-logo {
+  margin-top: 0.8rem !important;
+}
+
+.big-stats__stats-list {
+	--gap: 36px;	
+}
+
+
+.container-above-marquee-helper {
+	padding-bottom: 30px;
+}
+@media (max-width: 767px) {
+	.container-above-marquee-helper {
+		padding-bottom: 1rem;
+	}
+}
+    
+.hand-with-app-helper img {
+	padding-bottom: 100px;
+}
+@media (max-width: 767px) {
+	.hand-with-app-helper img {
+		padding-bottom: 14vw;
+	}
+}
+
+
+.news-carousel-block .glide__item blockquote .quote-text {
+	font-weight: initial;
+}
+
+.color-inherit {
+	color: inherit;
+}
+
+@media (max-width:500px){
+	.product-comparison-cards-carousel .product-features .product-features-icon-list {
+		font-size: 0.875rem !important;
+	}
+}
+
+.testimonial-carousel-block-updated .attribution-name {
+	flex: 0 0 auto;
+}
+@media (max-width: 767px) {
+	.video-shorts-carousel > .container {
+			padding-inline: 10px;
+	}	
+}
+
+.signup-form-updated-block .form-control {
+	outline-color: #3f68ff;
+}
+
+.text-content-block.text-center ul, .text-content-block.text-center p {
+ margin-inline: auto !important;	
+}
+
+.text-content-block a, .mock-link {
+  text-underline-offset: 0.15em;
+}
+
+body {
+	overflow-x: clip;
+}
+
+
+.email-cta-redirect.flex {
+	display: flex;
+}
+
+.page-header--updated .page-header-nav ul .sub-nav .subnav-list.has-images li > a > img {
+	max-height: 100px;
+	max-width: 100px;
+}
+
+.facebook-style-testimonial-carousel-block .glide__slides {
+	overflow: visible;
+}
+
+.product-cards-carousel-simple__image {
+	height: 100%;
+}
+
+.flex-wrap {
+	flex-wrap: wrap !important;
+}
+.pricing-card-sub-amount {
+	top: 0.35em;
+}
+.pricing-card-sub-amount.usd {
+	position: absolute;
+}
+
+.wysiwyg-content h1, .wysiwyg-content h2, .wysiwyg-content h3, .wysiwyg-content h4, .wysiwyg-content h5, .wysiwyg-content h6 {
+	font-weight: normal !important;
+}
+.page-id-107781 {
+    background-color: #F2F0EE;
+}
+
+
+
+/* Affirm logo +3px sitewide (2026-12-11, Mariel). Overrides each page's inline size; html body raises specificity. Remove this block to revert. */
+html body .bp-plan__total p.df-card-affirm img:not(.df-klarna-logo){height:calc(1.25em + 3px)!important}
+html body .df-dev img.df-affirm-logo{height:calc(1.2em + 3px)!important}
+html body .df-ec img.df-affirm-logo{height:calc(1.2em + 3px)!important}
+html body .df-affirm-sm img:not(.df-klarna-logo){height:calc(1.2em + 3px)!important}
+html body .bk-kn.pl-cards .df-affirm-sm img:not(.df-klarna-logo){height:calc(1.2em + 3px)!important}
+html body .b-root .b-affirm-logo{height:calc(1.25em + 3px)!important}
+
+</style>
+
+	<meta name="google-site-verification" content="6-fC3dPkVXAaJ9hdA6-HVfZzEWB-Mp7YwMfDa_MybiM" />
+
+				<script>
+				window.intercomSettings = { api_base: "https://api-iam.intercom.io", app_id: "aumc18c1",};
+			</script>
+			<script>
+				(function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/aumc18c1';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+			</script>
+		
+	
+	<script data-cfasync="false" nowprocket>
+		(function () {
+			var EVERYONE = true;
+			try {
+				var m = location.search.match(/[?&]bark_exp_bridge=([01])/);
+				if (m) localStorage.setItem('bark_exp_bridge', m[1]);
+				if (!EVERYONE && localStorage.getItem('bark_exp_bridge') !== '1') return;
+			} catch (e) { if (!EVERYONE) return; }
+
+			function seg() { return window.analytics; }
+			function ready() { var a = seg(); return !!(a && a.initialized && a.user); }
+			function stored(k) { try { return JSON.parse(localStorage.getItem(k)) || undefined; } catch (e) { return undefined; } }
+			window.experimentIntegration = {
+				type: 'integration',
+				getUser: function () {
+					if (ready()) {
+						var u = seg().user();
+						return { user_id: u.id() || undefined, device_id: u.anonymousId() || undefined };
+					}
+					return { user_id: stored('ajs_user_id'), device_id: stored('ajs_anonymous_id') };
+				},
+				track: function (e) {
+					// false = Amplitude keeps the event and retries until Segment has loaded
+					if (!ready()) return false;
+					seg().track(e.eventType, e.eventProperties, { integrations: { All: false, Amplitude: true } });
+					return true;
+				}
+			};
+		})();
+	</script>
+
+	<script data-cfasync="false" nowprocket src="https://cdn.amplitude.com/script/8d008d418e7f11fdad892b3d4e63f26f.experiment.js"></script>
+
+	<link rel="preconnect" href="https://d12jofbmgge65s.cloudfront.net/" crossorigin>
+
+			<!-- Amplitude Experiment (JS client SDK) — Bark WordPress loader v1 -->
+		<script id="bark_amplitude" src="https://cdn.jsdelivr.net/npm/@amplitude/experiment-js-client@1.23.1/dist/experiment.umd.js"></script>
+		<script id="bark_amplitude_head_code" data-cfasync="false" nowprocket>
+		(function (w, d) {
+			var DEPLOYMENT_KEY = 'client-iGgT4Urf5zW9n1z3whaDy3nVazRJxKln';
+			var AMP_API_KEY = '8d008d418e7f11fdad892b3d4e63f26f';
+			var FIRST_VISIT_WAIT_MS = 8000; // how long to wait for Segment to load amplitude-js on a first visit
+			var DEFAULT_VARIANT_TIMEOUT_MS = 2500; // barkExperiment.variant() gives up and shows control after this
+
+			if (!w.Experiment || w.barkExperiment) return;
+
+			function ampInstance() {
+				try { return w.amplitude && w.amplitude.getInstance ? w.amplitude.getInstance() : null; } catch (e) { return null; }
+			}
+			function idsFromAmp() {
+				var i = ampInstance();
+				return i && i.options && i.options.deviceId ? { device_id: i.options.deviceId, user_id: i.options.userId || undefined } : null;
+			}
+			function idsFromCookie() {
+				var m = d.cookie.match(new RegExp('(?:^|; )amplitude_id_' + AMP_API_KEY + '[^=]*=([^;]*)'));
+				if (!m) return null;
+				try {
+					var o = JSON.parse(atob(decodeURIComponent(m[1])));
+					return o.deviceId ? { device_id: o.deviceId, user_id: o.userId || undefined } : null;
+				} catch (e) { return null; }
+			}
+			function whenAmp(timeoutMs) {
+				return new Promise(function (resolve) {
+					var t0 = Date.now();
+					(function poll() {
+						var ids = idsFromAmp();
+						if (ids || Date.now() - t0 > timeoutMs) return resolve(ids);
+						setTimeout(poll, 50);
+					})();
+				});
+			}
+
+			var pending = [];
+			function flushExposures() {
+				var i = ampInstance();
+				if (!i || !i.options || !i.options.deviceId) return false;
+				while (pending.length) i.logEvent('$exposure', pending.shift());
+				return true;
+			}
+			var client = w.Experiment.initialize(DEPLOYMENT_KEY, {
+				fetchTimeoutMillis: 3000,
+				exposureTrackingProvider: {
+					track: function (exposure) {
+						var props = { flag_key: exposure.flag_key, variant: exposure.variant };
+						if (exposure.experiment_key) props.experiment_key = exposure.experiment_key;
+						pending.push(props);
+						if (!flushExposures()) whenAmp(15000).then(flushExposures);
+					}
+				}
+			});
+
+			function fetchFor(ids) {
+				// No stable id (e.g. Segment blocked): skip the fetch, so variant() falls back to control.
+				if (!ids) return Promise.resolve(client);
+				var q = new URLSearchParams(w.location.search);
+				return client.fetch({
+					device_id: ids.device_id,
+					user_id: ids.user_id,
+					user_properties: {
+						page_path: w.location.pathname,
+						utm_source: q.get('utm_source') || undefined,
+						utm_campaign: q.get('utm_campaign') || undefined
+					}
+				}).then(function () { return client; }, function () { return client; });
+			}
+
+			var ids = idsFromCookie() || idsFromAmp();
+			var ready = ids ? fetchFor(ids) : whenAmp(FIRST_VISIT_WAIT_MS).then(fetchFor);
+
+			w.barkExperiment = {
+				client: client,
+				ready: ready,
+				// Resolves to the variant key ('control', 'treatment', …) or undefined (= show control).
+				// Calling this tracks the exposure, so call it where the visitor actually meets the change.
+				variant: function (flagKey, timeoutMs) {
+					var timeout = new Promise(function (r) { setTimeout(r, timeoutMs || DEFAULT_VARIANT_TIMEOUT_MS); });
+					return Promise.race([ready, timeout]).then(function () { return client.variant(flagKey).value; });
+				}
+			};
+		})(window, document);
+		</script>
+	
+	<!-- Segment Analytics -->
+	<script defer>
+		!function(){var analytics=window.analytics=window.analytics||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware"];analytics.factory=function(e){return function(){var t=Array.prototype.slice.call(arguments);t.unshift(e);analytics.push(t);return analytics}};for(var e=0;e<analytics.methods.length;e++){var key=analytics.methods[e];analytics[key]=analytics.factory(key)}analytics.load=function(key,e){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(t,n);analytics._loadOptions=e};analytics._writeKey="PqMP42Mel9bWNW9UB2MMFIt0FWCxlHGz";analytics.SNIPPET_VERSION="4.13.2";
+		analytics.load("PqMP42Mel9bWNW9UB2MMFIt0FWCxlHGz");
+		analytics.page();
+		}}();
+	</script>
+
+	<script async id="vwo-javascript-sdk" src="https://cdn.jsdelivr.net/npm/vwo-node-sdk@1/dist/vwo-javascript-sdk.min.js"></script>
+
+	
+</head>
+
+<body class="wp-singular page-template-default page page-id-13933 page-parent wp-theme-bark header-nav-template--default">
+	
+	
+	
+<header
+	class="page-header page-header--updated
+	default-navigation-header	show-free-trial-link	show-login-link		">
+		<div class="container">
+			<div class="flex margin-top flex-no-gutters flex-align-center has-gap-md no-gap-mobile">
+			<div class="flex-col flex-col-auto">
+				<a class="bark-logo" href="/"><img class="desktop-img"  src="https://d12jofbmgge65s.cloudfront.net/wp-content/themes/bark/dist/img/primary-logo.svg" alt="Bark" /></a>
+			</div>
+			<div class="flex-col flex-col-full-height">
+				<nav class="page-header-nav" data-main-nav>
+					<ul>
+																			
+							<li
+								data-expandset								class="expandset"
+							>
+								<a
+									class="nav-item
+																				has-down-arrow									"
+									href="#"
+									data-toggle-expandset="header-nav-0"																		data-allow-default="false"
+								>
+								<span data-allow-default="false">Products</span>
+																			<i class="icon icon-chevron-down"></i>
+																	</a>
+
+																	<div data-expandset-panel="header-nav-0">
+										<div class="sub-nav">
+											<div class="subnav-title" data-toggle-expandset="header-nav-0">
+												<i class="icon icon-chevron-left"></i>
+												Products											</div>
+											<ul class="subnav-list">
+																								<li>
+													<a
+														href="https://www.bark.us/bark-phone/"
+																											>
+														Bark Phone													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/bark-phone-pro/"
+																											>
+														Bark Phone Pro													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/bark-watch/"
+																											>
+														Bark Watch													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/bark-app-ios/"
+																											>
+														Bark App for iOS													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/bark-app-android/"
+																											>
+														Bark App for Android													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/learn/bark-home/"
+																											>
+														Bark Home													</a>
+												</li>
+																							</ul>
+
+											
+										</div>
+									</div>
+															</li>
+																				
+							<li
+								data-expandset								class="expandset"
+							>
+								<a
+									class="nav-item
+																				has-down-arrow									"
+									href="#"
+									data-toggle-expandset="header-nav-1"																		data-allow-default="false"
+								>
+								<span data-allow-default="false">Parental Controls</span>
+																			<i class="icon icon-chevron-down"></i>
+																	</a>
+
+																	<div data-expandset-panel="header-nav-1">
+										<div class="sub-nav">
+											<div class="subnav-title" data-toggle-expandset="header-nav-1">
+												<i class="icon icon-chevron-left"></i>
+												Parental Controls											</div>
+											<ul class="subnav-list">
+																								<li>
+													<a
+														href="https://www.bark.us/how/"
+																											>
+														How Bark Works													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/what-bark-monitors/"
+																											>
+														What Bark Monitors													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/monitor-content/"
+																											>
+														Monitor Content													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/manage-screen-time/"
+																											>
+														Manage Screen Time													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/website-blocking/"
+																											>
+														Block Websites & Apps													</a>
+												</li>
+																								<li>
+													<a
+														href="https://www.bark.us/location-sharing/"
+																											>
+														Location Sharing													</a>
+												</li>
+																							</ul>
+
+											
+										</div>
+									</div>
+															</li>
+																				
+							<li
+																class=""
+							>
+								<a
+									class="nav-item
+																													"
+									href="https://www.bark.us/pricing/ "
+																											data-allow-default="true"
+								>
+								<span data-allow-default="false">Pricing</span>
+																	</a>
+
+															</li>
+																				
+							<li
+																class=""
+							>
+								<a
+									class="nav-item
+																													"
+									href="https://www.bark.us/learn/bark-reviews-and-testimonials/"
+																											data-allow-default="true"
+								>
+								<span data-allow-default="false">Reviews</span>
+																	</a>
+
+															</li>
+																				
+							<li
+																class=""
+							>
+								<a
+									class="nav-item
+																													"
+									href="https://www.bark.us/learn/resources/"
+																											data-allow-default="true"
+								>
+								<span data-allow-default="false">Resources</span>
+																	</a>
+
+															</li>
+																				
+							<li
+																class=""
+							>
+								<a
+									class="nav-item
+																													"
+									href="https://www.bark.us/blog/"
+																											data-allow-default="true"
+								>
+								<span data-allow-default="false">Blog</span>
+																	</a>
+
+															</li>
+																				
+							<li
+																class=""
+							>
+								<a
+									class="nav-item
+																													"
+									href="https://www.bark.us/learn/solutions/"
+																											data-allow-default="true"
+								>
+								<span data-allow-default="false">For Organizations</span>
+																	</a>
+
+															</li>
+																		</ul>
+					<div class="mobile-buttons drawer-buttons">
+						<div class="button-group">
+
+															<a href="https://www.bark.us/signup/" type="button" class="button button-primary free-trial-link" >Start free trial</a>
+							
+							<a href="https://www.bark.us/login" type="button" class="button header-login-button login-link">Already a Bark Parent? <span class="is-blue">Log in</span></a>
+
+						</div>
+					</div>
+				</nav>
+			</div>
+			<div class="flex-col flex-col-auto page-header-nav-buttons" data-nav-buttons>
+
+				<div class="mobile-buttons">
+					<div class="button-group button-group-mobile-flex">
+
+													<a id="header-free-trial-button-mobile" href="https://www.bark.us/signup/" type="button" class="button button-primary button-small free-trial-link" >Start free trial</a>
+						
+						<button aria-label="Open and close navigation menu" title="Menu" class="page-header-hamburger hidden-desktop-menu" page-header-hamburger="" data-toggle-nav="true"></button>
+
+					</div>
+				</div>
+
+				<div class="desktop-buttons">
+					<div class="button-group">
+
+						<a id="header-login-button" href="https://www.bark.us/login" type="button" class="button header-login-button login-link" >Log in</a>
+
+													<a id="header-free-trial-button" href="https://www.bark.us/signup/" type="button" class="button button-primary free-trial-link" >Start free trial</a>
+						
+					</div>
+				</div>
+			</div>
+
+			
+		</div>
+	</div>
+
+	
+	</header>
+	
+			<div id="bark-banner-2" role="dialog" class="bark-banner banner-selection-id--119491 position--top-below-nav text-size--small padding--small" style="background-color: #0d402e; color: #ffffff" aria-label="Information banner">
+
+									<div class="bark-banner__inner">
+						<div class="container">
+							<span class="bark-banner__banner-text">🎁 <b>$100 off</b> Bark Phone, <b>$150 off</b> Phone Pro, <b>$50 off</b> Watch — code <a href="#bigdeal" class="bd-code-link" data-bd-open role="button"><b>BIGDEAL</b></a><style> .bd-code-link{color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:700} .bd-modal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px} .bd-modal[hidden]{display:none} .bd-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55)} .bd-card{position:relative;width:100%;max-width:360px;background:#fff;border-radius:16px;padding:24px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);text-align:center;color:#111;font-family:inherit} .bd-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer;border-radius:50%} .bd-x:hover{background:#f2f2f2} .bd-eyebrow{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0D402E;font-weight:700} .bd-title{margin:0 0 16px;font-size:22px;line-height:1.25;font-weight:700} .bd-list{list-style:none;margin:0 0 16px;padding:0;text-align:left} .bd-list li{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #eee} .bd-list li:last-child{border-bottom:1px solid #eee} .bd-card,.bd-card *{box-sizing:border-box} .bd-list li{margin:0;list-style:none} .bd-list li::before,.bd-list li::marker{content:none} .bd-card button{text-transform:none;letter-spacing:normal;margin:0;min-width:0;box-shadow:none;line-height:1.2} .bd-card p,.bd-card h2{padding:0;text-align:center} .bd-name{flex:1;font-size:16px;font-weight:700} .bd-price{font-size:14px;color:#333;white-space:nowrap} .bd-price s{color:#999;margin-right:4px} .bd-pct{min-width:72px;text-align:center;background:#E3F1EA;color:#0D402E;font-weight:700;font-size:14px;border-radius:999px;padding:5px 10px;white-space:nowrap} .bd-copy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:0;border-radius:999px;background:#0D402E;color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit} .bd-copy:hover{background:#0a3324} .bd-copy .bd-chip{border:1.5px dashed rgba(255,255,255,.7);border-radius:6px;padding:2px 8px;letter-spacing:.06em} .bd-copy{position:relative;transition:background-color .25s ease} .bd-copy.is-copied{background:#12a150;animation:bd-pop .5s cubic-bezier(.3,1.7,.5,1)} .bd-copy.is-copied .bd-chip{animation:bd-wiggle .6s ease .1s;border-color:#fff} @keyframes bd-pop{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}} @keyframes bd-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}} .bd-confetti{position:fixed;left:0;top:0;width:7px;height:12px;border-radius:2px;pointer-events:none;z-index:100001;will-change:transform,opacity} .bd-fine{margin:10px 0 0;font-size:12px;color:#777;transition:color .2s} .bd-fine.is-copied{color:#0D402E;font-weight:700} @media (prefers-reduced-motion: reduce){.bd-copy.is-copied,.bd-copy.is-copied .bd-chip{animation:none}} </style><div class="bd-modal" id="bd-modal" role="dialog" aria-modal="true" aria-labelledby="bd-title" hidden><div class="bd-backdrop" data-bd-close></div><div class="bd-card"><button type="button" class="bd-x" aria-label="Close" data-bd-close>&times;</button><p class="bd-eyebrow">Limited-time deal</p><h2 class="bd-title" id="bd-title">Save with code BIGDEAL</h2><ul class="bd-list"><li><span class="bd-name">Bark Watch</span><span class="bd-price"><s>$288</s>$238</span><span class="bd-pct">$50 off</span></li><li><span class="bd-name">Bark Phone</span><span class="bd-price"><s>$360</s>$260</span><span class="bd-pct">$100 off</span></li><li><span class="bd-name">Bark Phone Pro</span><span class="bd-price"><s>$600</s>$450</span><span class="bd-pct">$150 off</span></li></ul><button type="button" class="bd-copy" data-bd-copy="BIGDEAL"><span class="bd-copy-label">Copy code</span><span class="bd-chip">BIGDEAL</span></button><p class="bd-fine">Paste it at checkout. Discount applies to the device price.</p></div></div><script> (function(){ if (window.__bdModal) return; window.__bdModal = true; var modal = document.getElementById('bd-modal'); if (!modal) return; if (document.body && modal.parentNode !== document.body) document.body.appendChild(modal); var lastFocus = null; var fine = modal.querySelector('.bd-fine'), fineOrig = fine.textContent; var COLORS = ['#0D402E','#12a150','#7DD3A8','#FFC93C','#3B6FF5','#FF7AA2']; function burst(btn){ if (!btn.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; var r = btn.getBoundingClientRect(); for (var i = 0; i < 40; i++) { var p = document.createElement('span'); p.className = 'bd-confetti'; p.style.background = COLORS[i % COLORS.length]; if (i % 3 === 0) { p.style.width = p.style.height = '8px'; p.style.borderRadius = '50%'; } modal.appendChild(p); var x0 = r.left + r.width * (0.15 + Math.random() * 0.7), y0 = r.top + 4; var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2, v = 140 + Math.random() * 170; var dx = Math.cos(a) * v, dy = Math.sin(a) * v, rot = (Math.random() - 0.5) * 900; p.animate([ { transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(0deg)', opacity: 1 }, { transform: 'translate(' + (x0 + dx * 0.75) + 'px,' + (y0 + dy) + 'px) rotate(' + rot / 2 + 'deg)', opacity: 1, offset: 0.45 }, { transform: 'translate(' + (x0 + dx) + 'px,' + (y0 + dy + 260) + 'px) rotate(' + rot + 'deg)', opacity: 0 } ], { duration: 1100 + Math.random() * 600, easing: 'cubic-bezier(.2,.65,.4,1)' }).onfinish = (function(el){ return function(){ el.remove(); }; })(p); } } function open(e){ if(e) e.preventDefault(); lastFocus = document.activeElement; modal.hidden = false; document.documentElement.style.overflow='hidden'; modal.querySelector('.bd-copy').focus(); } function close(){ modal.hidden = true; document.documentElement.style.overflow=''; if(lastFocus && lastFocus.focus) lastFocus.focus(); } document.addEventListener('click', function(e){ var t = e.target.closest ? e.target.closest('[data-bd-open],[data-bd-close],[data-bd-copy],a[href="#bigdeal"]') : null; if (!t) return; if (t.hasAttribute('data-bd-open') || t.matches('a[href="#bigdeal"]')) return open(e); if (t.hasAttribute('data-bd-close')) return close(); if (t.hasAttribute('data-bd-copy')) { var code = t.getAttribute('data-bd-copy'), label = t.querySelector('.bd-copy-label'); var done = function(){ clearTimeout(t._bdT); t.classList.remove('is-copied'); void t.offsetWidth; t.classList.add('is-copied'); label.textContent = 'Copied! 🎉'; fine.textContent = 'Nice! Now paste it at checkout to save.'; fine.classList.add('is-copied'); burst(t); if (navigator.vibrate) { try { navigator.vibrate(20); } catch(_){} } t._bdT = setTimeout(function(){ t.classList.remove('is-copied'); label.textContent = 'Copy code'; fine.textContent = fineOrig; fine.classList.remove('is-copied'); }, 2800); }; if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(code).then(done, fallback); } else { fallback(); } function fallback(){ var i=document.createElement('textarea'); i.value=code; i.setAttribute('readonly',''); i.style.position='fixed'; i.style.opacity='0'; document.body.appendChild(i); i.select(); try{document.execCommand('copy');}catch(_){} document.body.removeChild(i); done(); } } }); document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) close(); }); })(); </script></span>
+
+													</div>
+					</div>
+
+				
+				
+			</div>
+
+			
+<main id="page-content" class="page-content">
+            
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="turbolinks-visit-control" content="reload">
+  <meta name="turbolinks-cache-control" content="no-cache">
+	<link rel="profile" href="https://gmpg.org/xfn/11" />
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	<title>Our Story | Bark | Bark</title>
+	<meta name="description" content="Bark is a parental control tool that helps parents and guardians keep their kids safe online. We provide monitoring, site blocking, and more!" />
+	<link rel="canonical" href="https://www.bark.us/learn/our-story/" />
+	<link rel='stylesheet' id='thanos_styles-css' href='https://d12jofbmgge65s.cloudfront.net/wp-content/themes/bark/dist/css/app.1770852999092.css?ver=6.8.1' type='text/css' media='all' />
+	<script type="text/javascript" src="https://d12jofbmgge65s.cloudfront.net/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+	<link rel="icon" href="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/07/cropped-barkus-favicon-1-32x32.png" sizes="32x32" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+	<script id="__ada" data-handle="bark-gen" src="https://static.ada.support/embed2.js" async></script>
+	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+</head>
+
+<body class="wp-singular page-template-default page page-id-105881 page-child parent-pageid-7999 wp-theme-bark header-nav-template--default">
+
+<main id="page-content" class="page-content">
+
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Founded in 2015 by a dad of two, Bark was built by parents who understand the challenges of raising kids in a digital world. Learn how our mission to keep families safer online grew into a movement trusted by millions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bark-blue: #1942D8;
+  --bark-dark: #1a1a2e;
+  --bark-gray: #4a4a68;
+  --bark-light: #f7f7fb;
+  --bark-warm: #faf8f5;
+  --bark-accent: #e8f0fe;
+  --bark-green: #22c55e;
+  --bark-orange: #f59e0b;
+  --radius: 16px;
+}
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--bark-dark); line-height: 1.7; overflow-x: hidden; background: #fff; }
+
+/* Hero */
+.hero { padding: 100px 24px; background: #f2f0ee; position: relative; overflow: hidden; text-align: center; }
+.hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(40, 96, 246, 0.06) 0%, transparent 70%); }
+.hero-inner { max-width: 800px; margin: 0 auto; }
+.hero-text h1 { font-size: 56px; font-weight: 900; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1.5px; }
+.hero-text h1 span { color: #1942D8; }
+.hero-subtitle { font-size: 20px; color: var(--bark-gray); max-width: 640px; line-height: 1.8; margin: 0 auto; }
+
+/* Section Foundations */
+section { padding: 100px 24px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label { font-size: 13px !important; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--bark-blue); margin-bottom: 16px; }
+.section-title { font-size: 42px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; letter-spacing: -1px; }
+.section-desc { font-size: 18px; color: var(--bark-gray); max-width: 640px; line-height: 1.8; }
+
+/* Origin Story */
+.origin { background: #fff; }
+.origin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.origin-image { position: relative; padding-bottom: 70px; }
+.origin-image img { width: 60%; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.08); margin: 0 auto; display: block; }
+.quote-badge { position: absolute; bottom: -50px; left: 30px; background: #fff; padding: 20px 28px; border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,0.08); max-width: 320px; font-style: italic; font-size: 14px; color: var(--bark-gray); line-height: 1.6; z-index: 3; }
+.quote-badge strong { display: block; margin-top: 8px; color: var(--bark-dark); font-style: normal; }
+.origin-content h2 { font-size: 38px; font-weight: 800; line-height: 1.2; margin-bottom: 24px; }
+.origin-content p { font-size: 17px; color: var(--bark-gray); margin-bottom: 20px; line-height: 1.8; }
+.origin .section-label { color: var(--bark-blue); background: transparent; }
+
+/* Timeline */
+.timeline-section { background: linear-gradient(180deg, #FFFFFF 0%, #CFE0FF 100%); padding-top: 40px; }
+.timeline-header { text-align: center; margin-bottom: 64px; }
+.timeline-header .section-desc { margin: 0 auto; }
+.timeline { position: relative; max-width: 800px; margin: 0 auto; }
+.timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, #3F68FF 0%, #1942D8 50%, #100E4C 100%); border-radius: 3px; }
+.timeline-item { display: flex; align-items: flex-start; margin-bottom: 48px; position: relative; }
+.timeline-item:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+.timeline-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; background: var(--bark-blue); border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(40, 96, 246, 0.2); z-index: 2; }
+.timeline-content { width: 45%; background: #FFFFFF; padding: 28px; border-radius: var(--radius); transition: transform 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.timeline-content:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.timeline-year { font-size: 14px; font-weight: 700; color: var(--bark-blue); margin-bottom: 8px; }
+.timeline-content h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--bark-blue); }
+.timeline-content p { font-size: 15px; color: var(--bark-gray); line-height: 1.6; }
+
+/* Numbers */
+.numbers { background: #f2f0ee; }
+.numbers-header { text-align: center; margin-bottom: 64px; }
+.numbers-header .section-desc { margin: 0 auto; }
+.numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.number-card { text-align: center; background: #fff; padding: 40px 24px; border-radius: var(--radius); box-shadow: 0 4px 24px rgba(0,0,0,0.04); }
+.number-value { font-size: 48px; font-weight: 900; color: var(--bark-blue); line-height: 1; margin-bottom: 8px; opacity: 0; transform: translateY(20px) scale(0.9); transition: opacity 0.56s ease-out, transform 0.56s ease-out; min-width: 150px; display: inline-block; }
+.number-value.animate-in { opacity: 1; transform: translateY(0) scale(1); }
+.number-label { font-size: 15px; color: var(--bark-gray); font-weight: 500; }
+
+/* Products */
+.products { background: #fff; }
+.products-header { text-align: center; margin-bottom: 64px; }
+.products-header .section-desc { margin: 0 auto; }
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.product-card { background: #fff; border-radius: var(--radius); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.08); }
+.product-card-image { height: 260px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; padding: 24px; }
+.product-card-image img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.product-card-body { padding: 28px; background: #fff; }
+.product-card-body h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.product-card-body p { font-size: 15px; color: var(--bark-gray); line-height: 1.7; margin-bottom: 20px; }
+.product-btn { display: inline-block; background: var(--bark-blue); color: #fff; padding: 12px 28px; border-radius: 100px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.product-btn:hover { background: #3F68FF; color: #ffffff; }
+
+/* Leadership */
+.leadership { background: #f2f0ee; }
+.leadership-header { text-align: center; margin-bottom: 64px; }
+.leadership-header .section-desc { margin: 0 auto; }
+.leadership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 960px; margin: 0 auto; }
+.leader-card { text-align: center; }
+.leader-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 20px; display: block; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 4px solid #fff; }
+.leader-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.leader-card .role { font-size: 14px; color: var(--bark-blue); font-weight: 600; margin-bottom: 8px; }
+.leader-card .role a { color: var(--bark-blue); text-decoration: none; transition: opacity 0.2s; }
+.leader-card .role a:hover { opacity: 0.7; text-decoration: underline; }
+.leader-card .bio { font-size: 14px; color: var(--bark-gray); line-height: 1.6; }
+
+/* Community */
+.community { background: #fff; }
+.community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+/* CHANGE 1: image fills full column width */
+.community-image img { width: 100%; max-width: 100%; border-radius: 20px; }
+.community-content h2 { font-size: 38px; font-weight: 800; line-height: 1.2; margin-bottom: 24px; }
+.community .section-label { color: var(--bark-blue); background: transparent; }
+.community-content p { font-size: 17px; color: var(--bark-gray); margin-bottom: 20px; line-height: 1.8; }
+
+/* Partners */
+.partners { background: #f2f0ee; padding: 60px 24px; }
+.partners-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+.partners-label { font-size: 13px !important; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--bark-gray); margin-bottom: 32px; }
+.partners-logos { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.partners-logos img { height: 48px; opacity: 0.6; transition: opacity 0.2s; filter: grayscale(100%); mix-blend-mode: multiply; }
+.partners-logos img:hover { opacity: 1; filter: grayscale(0%); }
+
+/* Questions */
+.questions { background: var(--bark-light); padding: 100px 24px; }
+.questions-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+.questions h2 { font-size: 42px; font-weight: 800; margin-bottom: 52px; line-height: 1.2; }
+.questions-subtitle { font-size: 18px; color: var(--bark-gray); margin-bottom: 56px; }
+.questions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 900px; margin: 0 auto; }
+.question-card { background: #fff; border-radius: var(--radius); padding: 48px 32px; text-decoration: none; display: flex; flex-direction: column; align-items: center; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.question-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+.question-icon { width: 120px; height: 120px; margin-bottom: 24px; }
+.question-icon img { width: 100%; height: 100%; object-fit: contain; }
+.question-card h3 { font-size: 20px; font-weight: 700; color: var(--bark-dark); margin: 0; }
+
+/* Full Width Image */
+.full-width-image { padding: 80px 24px 20px 24px; background: #090862; text-align: center; }
+.full-width-image img { max-width: 650px; width: 100%; height: auto; display: inline-block; border: 16px solid #fff; border-radius: 0; box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+
+/* CTA */
+.cta { background: #090862; color: #fff; text-align: center; padding: 40px 24px 100px 24px; }
+.cta h2 { font-size: 42px; font-weight: 800; margin-bottom: 16px; color: #fff; line-height: 1.056; }
+.cta p { font-size: 18px; opacity: 0.9; max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
+.cta-btn { display: inline-block; background: var(--bark-blue); color: #fff; padding: 16px 40px; border-radius: 100px; font-weight: 700; font-size: 17px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.cta-btn:hover { background: #3F68FF; color: #ffffff; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-text h1 { font-size: 44px; }
+  .section-title { font-size: 36px; }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .origin-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  .origin-image {
+    order: 2;
+    padding-bottom: 0;
+    margin-bottom: -15px;
+  }
+
+  .origin-content {
+    order: 1;
+  }
+
+  .quote-badge {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: -15px;
+    margin-bottom: 40px;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  section { padding: 40px 24px; }
+  .hero { padding: 50px 24px; }
+  .timeline-section { padding-top: 20px; padding-bottom: 20px; }
+  .timeline-header { margin-bottom: 44px; }
+  .numbers-header { margin-bottom: 44px; }
+  .numbers { padding-bottom: 60px; }
+  .products { padding-top: 60px; padding-bottom: 60px; }
+  .leadership { padding-top: 60px; }
+  .cta { padding: 40px 24px 50px 24px; }
+  .hero-subtitle { font-size: 17px; line-height: 1.6; }
+  .cta h2 { margin-bottom: 20px; }
+  .cta p { margin-bottom: 24px; }
+  .section-label { margin-bottom: 12px; }
+  .partners-label { margin-bottom: 28px; }
+  .full-width-image { margin-bottom: 0; }
+  .full-width-image img { display: block; margin-bottom: 0; }
+  .partners { padding-bottom: 40px; }
+  .questions { padding: 40px 24px; }
+  .community-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-text h1 { font-size: 36px; }
+  .section-title { font-size: 30px; }
+  .origin-content h2, .community-content h2 { font-size: 30px; }
+  .products-grid { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+  .leadership-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .timeline::before { left: 20px; }
+  .timeline-item, .timeline-item:nth-child(odd) { flex-direction: row; text-align: left; padding-left: 50px; }
+  .timeline-dot { left: 20px; }
+  .timeline-content { width: 100%; }
+  .cta h2 { font-size: 32px; }
+  .questions h2 { font-size: 32px; }
+  .questions-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  .numbers-grid { grid-template-columns: 1fr; }
+  .leadership-grid { grid-template-columns: 1fr; }
+  .hero-text h1 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>We’re parents.<br>We <span>get it.</span></h1>
+      <p class="hero-subtitle">Bark was born from the same worry that keeps every parent up at night &mdash; the need to keep our kids safe in a world that’s increasingly digital. So, we built the tools we wished existed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Origin Story -->
+<section class="origin">
+  <div class="section-inner">
+    <div class="origin-grid">
+      <div class="origin-image">
+        <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/BrianBason_600x600-opt.webp" alt="Brian Bason, Bark CEO and founder">
+        <div class="quote-badge">
+          "I started Bark because I wanted to protect my own kids &mdash; and every family deserves that same peace of mind."
+          <strong>&mdash; Brian Bason, Founder &amp; CEO</strong>
+        </div>
+      </div>
+      <div class="origin-content">
+        <p class="section-label">Where it all started</p>
+        <h2>A dad’s mission became a movement</h2>
+        <p>In 2015, Brian Bason &mdash; a father of two &mdash; looked at the digital landscape his children were growing up in and realized there was a critical gap. Parents needed real tools to help them navigate the online world alongside their kids, not just filters or locks, but genuine insight into what their children experience online.</p>
+        <p>So he built Bark. Not as a corporation, but as a parent who understood the stakes. From day one, the mission was simple: give families the awareness and tools they need to keep kids safer &mdash; without breaking the trust between parent and child.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section">
+  <div class="section-inner">
+    <div class="timeline-header">
+      <p class="section-label">Our journey</p>
+      <h2 class="section-title">10 years of putting families first</h2>
+      <p class="section-desc">From a small team with a big idea to helping protect millions of kids &mdash; here’s how we got here.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">2015</p>
+          <h3>Bark is born</h3>
+          <p>CEO Brian Bason, a dad of two, founds Bark with a mission to help families navigate the digital world safely.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">2018</p>
+          <h3>Bark for Schools launches</h3>
+          <p>After the Parkland tragedy, Bark offers free monitoring to all K-12 schools in the U.S. &mdash; no strings attached.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">2020</p>
+          <h3>Millions of families covered</h3>
+          <p>Bark grows to monitor 30+ apps and platforms, becoming the go-to safety tool for families nationwide.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">2023</p>
+          <h3>The Bark Phone arrives</h3>
+          <p>Designed with parent feedback, the Bark Phone launches as the first phone built from the ground up for child safety.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">2024</p>
+          <h3>The Bark Watch launches</h3>
+          <p>For kids not quite <a href="https://www.bark.us/learn/first-phone-ready/">ready for a phone</a>, the Bark Watch gives families GPS tracking and messaging with built-in safety.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">Today</p>
+          <h3>More than 7 million kids covered by Bark</h3>
+          <p>Bark for Schools helps protect students in thousands of districts, while millions of families across the US, South Africa, and Australia use Bark at home everyday.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- By the Numbers -->
+<section class="numbers">
+  <div class="section-inner">
+    <div class="numbers-header">
+      <p class="section-label">Our impact</p>
+      <h2 class="section-title">The numbers behind our mission</h2>
+      <p class="section-desc">Every alert, every conversation started, every crisis averted &mdash; it all adds up to safer childhoods.</p>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-card">
+        <div class="number-value">7M+</div>
+        <div class="number-label">kids covered by Bark</div>
+      </div>
+      <div class="number-card">
+        <div class="number-value">3,400+</div>
+        <div class="number-label">school districts</div>
+      </div>
+      <div class="number-card">
+        <div class="number-value">30+</div>
+        <div class="number-label">platforms monitored</div>
+      </div>
+      <div class="number-card">
+        <div class="number-value">10</div>
+        <div class="number-label">years helping protect families</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products">
+  <div class="section-inner">
+    <div class="products-header">
+      <p class="section-label">What we’ve built</p>
+      <h2 class="section-title">Tools that grow with your family</h2>
+      <p class="section-desc">From a child’s first device to their teenage years, Bark has a solution for every stage of the journey.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-card-image">
+          <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/09/Bark-Watch8-800x800-1.webp" alt="Bark Watch - a kid’s smart watch with safety built in">
+        </div>
+        <div class="product-card-body">
+          <h3>Bark Watch</h3>
+          <p>A smartwatch for kids not quite ready for a phone. GPS tracking, monitoring, contact management — and no browsers or social media.</p>
+          <a href="https://www.bark.us/bark-watch/" class="product-btn">Learn more</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-image">
+          <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/bark-phone-800-A15-opt.webp" alt="Bark Phone - the best phone for kids powered by Bark">
+        </div>
+        <div class="product-card-body">
+          <h3>Bark Phone</h3>
+          <p>Built from the ground up with parents in mind. Content monitoring, app approvals, 24/7 location tracking and more are built right in.</p>
+          <a href="https://www.bark.us/bark-phone/" class="product-btn">Learn more</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-image">
+          <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/bark-app-900x900_png-1-opt.webp" alt="Bark App on two smartphones showing monitoring and parental control features">
+        </div>
+        <div class="product-card-body">
+          <h3>Bark App</h3>
+          <p>The parental control app that does it all — monitoring texts, emails, and 30+ social platforms, with location tracking and screen time controls included.</p>
+          <a href="https://www.bark.us/bark-app/" class="product-btn">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section class="leadership">
+  <div class="section-inner">
+    <div class="leadership-header">
+      <p class="section-label">The people behind Bark</p>
+      <h2 class="section-title">Led by parents who care</h2>
+      <p class="section-desc">Our leadership team isn’t just experienced in tech &mdash; they’re experienced in bedtime negotiations, carpool logistics, and the real-life challenges of raising kids today.</p>
+    </div>
+    <div class="leadership-grid">
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/BrianBason_600x600-opt.webp" alt="Brian Bason">
+        <h3>Brian Bason</h3>
+        <p class="role"><a href="https://www.bark.us/blog/newsroom/media-kit#brian-bason" target="_blank" rel="noopener">Chief Executive Officer</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/TitaniaJordan_600x600-opt.webp" alt="Titania Jordan">
+        <h3>Titania Jordan</h3>
+        <p class="role"><a href="https://www.bark.us/about/titania-jordan/" target="_blank" rel="noopener">Chief Marketing Officer</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/Brandon_Hilkert_600x600-opt.webp" alt="Brandon Hilkert">
+        <h3>Brandon Hilkert</h3>
+        <p class="role"><a href="https://www.bark.us/blog/newsroom/media-kit/#brandon-hilkert" target="_blank" rel="noopener">Chief Technology Officer</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/10/scovell_trent-9c54093a37b29455d7296ef4524c6f6a94a60190d58e542088568b6bf352f2ea.png" alt="Trent Scovell">
+        <h3>Trent Scovell</h3>
+        <p class="role"><a href="https://www.linkedin.com/in/trentscovell/" target="_blank" rel="noopener">Chief Operating Officer</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/10/walker_skylar-0fe32e9e7884b9e9411095c4a75eb1845c140d8a9da56fd45913ecabf6a3145a.png" alt="Skylar Walker">
+        <h3>Skylar Walker</h3>
+        <p class="role"><a href="https://www.linkedin.com/in/skywalk/" target="_blank" rel="noopener">Chief Financial Officer</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/christian-brucculeri-1-opt.webp" alt="Christian Brucculeri">
+        <h3>Christian Brucculeri</h3>
+        <p class="role"><a href="https://www.linkedin.com/in/christianbrucculeri/" target="_blank" rel="noopener">Chief Commercial Officer</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2024/02/justin_hackney.webp" alt="Justin Hackney">
+        <h3>Justin Hackney</h3>
+        <p class="role"><a href="https://www.linkedin.com/in/jchackney/" target="_blank" rel="noopener">Chief Growth Officer</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/Becca_Dominguez_600x600-1-opt.webp" alt="Beka Swegman">
+        <h3>Beka Swegman</h3>
+        <p class="role"><a href="https://www.linkedin.com/in/bekaswegman/" target="_blank" rel="noopener">Senior VP, Customer Success</a></p>
+      </div>
+      <div class="leader-card">
+        <img decoding="async" class="leader-photo" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/T04JJRX06-UC30H2LNM-a38b1a1f8613-512-opt.webp" alt="Whit Honea">
+        <h3>Whit Honea</h3>
+        <p class="role"><a href="https://www.linkedin.com/in/whithonea/" target="_blank" rel="noopener">VP, Data Annotation &amp; Escalation</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community Giveback -->
+<!-- CHANGE 2: Added Learn more CTA button linking to /learn/k-12/ -->
+<section class="community">
+  <div class="section-inner">
+    <div class="community-grid">
+      <div class="community-content">
+        <p class="section-label">Giving back</p>
+        <h2>Free protection for every school</h2>
+        <p>After the tragic shooting in Parkland, Florida, we knew we had to do more. Bark opened its monitoring service to every K-12 public and private school in the country &mdash; completely free. No contracts, no upsells, no strings attached.</p>
+        <p>Today, more than 3,400 school districts rely on Bark for Schools to help protect their students from cyberbullying, self-harm, threats of violence, and other digital dangers. </p>
+        <a href="https://www.bark.us/learn/k-12/" class="product-btn">Learn more</a>
+      </div>
+      <div class="community-image">
+        <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2026/10/bark-phone-to-school-square-opt.webp" alt="Bark for Schools backpack illustration">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="partners">
+  <div class="partners-inner">
+    <p class="partners-label">Trusted partners in child safety</p>
+    <div class="partners-logos">
+      <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/09/shp_logo-6b4782329a245d1f3edd9708bb29a32c72a6ccd5a08af83af65785b642d78b67.png" alt="Sandy Hook Promise">
+      <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/09/npf_logo-4e8240cfd4e0d2aa2d712bfbb0edb393e3659571c20b3e4d1f44891bb4266424.png" alt="National Police Foundation">
+      <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/09/ncmec_logo-4ad638edb8bcd7a6693edb943c9f95bf7cf2c2abdd9a4db3f4cd913969cfe476.png" alt="National Center for Missing &amp; Exploited Children">
+      <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/09/crimestoppers_logo-2a66c8cc06f0520adba21978e3c473b76a41129affdf8159fc55bdc6220733cf.png" alt="Crime Stoppers">
+      <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/10/CRC_logo-2.png" alt="Child Rescue Coalition">
+      <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/10/CDC-01.svg" alt="CDC">
+    </div>
+  </div>
+</section>
+
+<!-- Full Width Image -->
+<section class="full-width-image">
+  <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2024/07/how-family-hero-e1770839330631.webp" alt="Bark family">
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Join millions of families<br>who trust Bark</h2>
+  <p>Whether you’re navigating your child’s first device or their teenage years, Bark is here to help. Built by parents, for parents.</p>
+  <a href="https://www.bark.us/learn/get-started/" class="cta-btn">Get started</a>
+</section>
+
+<!-- Questions Section -->
+<!-- CHANGE 3: Removed Media Kit card, updated to 2-column layout -->
+<section class="questions">
+  <div class="questions-inner">
+    <h2>Still have questions?<br>We can help.</h2>
+    <div class="questions-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 600px;">
+      <a href="https://www.bark.us/faq/" class="question-card">
+        <div class="question-icon">
+          <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/10/FAQ-v2-1.svg" alt="FAQs">
+        </div>
+        <h3>FAQs</h3>
+      </a>
+      <a href="https://www.bark.us/contact-us" class="question-card">
+        <div class="question-icon">
+          <img decoding="async" src="https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2021/10/Custome-Service-1.svg" alt="Contact Us">
+        </div>
+        <h3>Contact Us</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const numberValues = document.querySelectorAll('.number-value');
+
+  function animateCount(element, delay) {
+    setTimeout(function() {
+      element.classList.add('animate-in');
+      const text = element.textContent;
+      let target = 0;
+      let suffix = '';
+      let hasComma = false;
+
+      if (text.includes('M+')) {
+        target = parseFloat(text.replace('M+', ''));
+        suffix = 'M+';
+      } else if (text.includes('+')) {
+        target = parseFloat(text.replace(/,/g, '').replace('+', ''));
+        suffix = '+';
+        hasComma = text.includes(',');
+      } else {
+        target = parseFloat(text.replace(/,/g, ''));
+        hasComma = text.includes(',');
+      }
+
+      const duration = 800;
+      const steps = 60;
+      const increment = target / steps;
+      const stepDuration = duration / steps;
+      let current = 0;
+
+      const counter = setInterval(function() {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(counter);
+        }
+        let displayValue = Math.floor(current);
+        if (hasComma && displayValue >= 1000) {
+          displayValue = displayValue.toLocaleString('en-US');
+        }
+        element.textContent = displayValue + suffix;
+      }, stepDuration);
+    }, delay);
+  }
+
+  const observerOptions = { threshold: 0.5, rootMargin: '0px' };
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        const numberCards = entry.target.closest('.numbers-grid').querySelectorAll('.number-value');
+        numberCards.forEach(function(card, index) {
+          animateCount(card, index * 60);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  if (numberValues.length > 0) {
+    observer.observe(numberValues[0]);
+  }
+});
+</script>
+</body></html>
+
+</main>
+
+<script type="text/javascript" src="https://d12jofbmgge65s.cloudfront.net/wp-content/themes/bark/dist/js/app.1770852999092.js" id="thanos_bundle-js"></script>
+</body>
+</html>
+    </main>
+
+
+		<footer class="global-footer site-footer">
+			<div class="container">
+				<div class="footer-icon">
+					<a class="logo-link" href="/?utm_source=blog&utm_medium=footer">
+								<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="385.3" height="356.6" viewBox="0 0 385.3 356.6" class="bark-dog-svg-color ">
+			<path fill="#3f68ff" d="M361.1,63.7c-3.6,0-6.5-2.9-6.5-6.4,0-3,2.1-5.7,5-6.3l17.7-4.3c3.5-.7,6.9,1.6,7.6,5.1.7,3.3-1.4,6.6-4.6,7.5l-17.7,4.3c-.5.1-1,.2-1.5.2"/>
+			<path fill="#3f68ff" d="M342.4,41.2c-3.6,0-6.5-2.9-6.5-6.5,0-1.2.3-2.3.9-3.4l7-11.5c1.9-3.1,5.9-4,8.9-2.2s4,5.9,2.2,8.9l-7.1,11.5c-1.2,1.9-3.3,3.1-5.5,3.1"/>
+			<path fill="#3f68ff" d="M366.2,99.3c-1.2,0-2.4-.4-3.4-1l-11.5-7c-3.2-1.6-4.5-5.5-2.8-8.7,1.6-3.2,5.5-4.5,8.7-2.8.3.2.6.3.9.6l11.5,7c3,1.9,4,5.9,2.1,8.9-1.2,1.9-3.3,3.1-5.5,3.1"/>
+			<path fill="#3f68ff" d="M40.8,351.5c.5,3,3.1,5.2,6.2,5.2h103.4l4.2-15.2c.8-2.8-.8-5.7-3.6-6.6l-37.9-11.9,74.9-42.8c1.8-.9,4-.3,4.9,1.5.1.2.2.5.3.7l19.1,69.7c.7,2.7,3.2,4.6,6,4.6h54l4.3-15.5c.7-2.7-.6-5.4-3.2-6.5l-19-7.5c-4.9-1.9-8.4-6.2-9.2-11.4-2.1-13.7-4-46.6,5.4-118.5,4.5-34.2,16.3-50.1,34.2-66,9.1-8.3,19.4-15,30.6-20.1,1.2-.6,2-1.8,2-3.1v-7.1c0-2.4-1.9-4.3-4.3-4.3,0,0,0,0,0,0l-29.7,1.8c-1,.2-2-.6-2.2-1.6-.1-.8.2-1.5.9-1.9,15.4-10.6,28.5-26.4,37.4-39.7,1.2-1.7,1.2-4-.1-5.6l-10.9-13.3c-1.3-1.5-3.4-2.1-5.2-1.2-16.6,6.9-33.1,8.7-51.3,8.7s-37-4.8-52.3-11.8l10.8-28.2c.2-.6.1-1.2-.3-1.7l-1.1-1.3c-.7-.8-1.9-1-2.9-.5l-39.9,23.4c-4.9,2.9-8.7,7.2-10.8,12.5l-14.1,34.6c-1.5,3.7-1.8,7.9-.6,11.8l21.6,51.3c1.2,4.3-.8,8.8-4.7,10.9l-106.6,60c-2.4,1.2-4.4,3.1-5.8,5.4l-1.8,3c-.8,1.2-2.4,1.6-3.6.9-.7-.4-1.1-1.1-1.2-1.9l-10.1-61.7c-.5-3.1-3.4-5.2-6.5-4.7-2.3.4-4.1,2.1-4.6,4.3l-14.8,63.1c-5.7,24.4-2.4,50,9.4,72.2l28.7,66.2Z"/>
+		</svg>
+						</a>
+				</div>
+			</div>
+
+			<div class="container footer-cols">
+
+				<div class="footer-tagline">
+					<p>Parenting in the digital age, made easier.</p>
+					<p class="footer-newsletter-label">Sign up for our newsletter:</p>
+										<form class="footer-newsletter" name="iterable_optin" action="//links.iterable.com/lists/publicAddSubscriberForm?publicIdString=3f13fcd8-2cfd-4642-a9f7-e1638c696e9b" target="_blank" method="POST">
+						<label for="footerEmail" class="visually-hidden">Email address</label>
+						<div class="footer-newsletter-field">
+							<input id="footerEmail" type="email" name="email" autocomplete="email" placeholder="Email address" aria-label="Sign up for our newsletter" required>
+							<button type="submit" class="footer-newsletter-submit" aria-label="Submit" title="Submit">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+							</button>
+						</div>
+					</form>
+				</div>
+
+												<div class="footer-col">
+								<button type="button" class="footer-col-head" aria-expanded="false">Products<span class="chev"></span></button>
+																			<ul class="footer-col-list">
+																							<li>
+													<a
+														href="https://www.bark.us/bark-watch/"
+																											>
+														Bark Watch													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/bark-phone/"
+																											>
+														Bark Phone													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/bark-phone-pro/"
+																											>
+														Bark Phone Pro													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/bark-app-ios/"
+																											>
+														Bark App for iOS													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/bark-app-android/"
+																											>
+														Bark App for Android													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/learn/bark-home/"
+																											>
+														Bark Home													</a>
+												</li>
+																					</ul>
+																	</div>
+															<div class="footer-col">
+								<button type="button" class="footer-col-head" aria-expanded="false">About<span class="chev"></span></button>
+																			<ul class="footer-col-list">
+																							<li>
+													<a
+														href="https://www.bark.us/pricing/"
+																											>
+														Pricing													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/about/"
+																											>
+														About													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/faq/"
+																											>
+														FAQs													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/contact-us/"
+																											>
+														Contact Us													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/learn/bark-reviews-and-testimonials/"
+																											>
+														Customer Reviews													</a>
+												</li>
+																					</ul>
+																	</div>
+															<div class="footer-col">
+								<button type="button" class="footer-col-head" aria-expanded="false">Learn<span class="chev"></span></button>
+																			<ul class="footer-col-list">
+																							<li>
+													<a
+														href="https://www.bark.us/blog/"
+																											>
+														Blog													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/product-updates/"
+																											>
+														Product Updates													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/learn/resources/"
+																											>
+														Resources													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/tech-guides/"
+																											>
+														Tech Guides													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/app-overviews/"
+																											>
+														App Overviews													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/answers/"
+																											>
+														Q&A													</a>
+												</li>
+																					</ul>
+																	</div>
+															<div class="footer-col">
+								<button type="button" class="footer-col-head" aria-expanded="false">Partners<span class="chev"></span></button>
+																			<ul class="footer-col-list">
+																							<li>
+													<a
+														href="https://www.bark.us/affiliates/"
+																											>
+														Affiliates													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/blog/newsroom/media-kit/"
+																											>
+														Media Kit													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/blog/newsroom/"
+																											>
+														Newsroom													</a>
+												</li>
+																					</ul>
+																	</div>
+															<div class="footer-col">
+								<button type="button" class="footer-col-head" aria-expanded="false">Solutions<span class="chev"></span></button>
+																			<ul class="footer-col-list">
+																							<li>
+													<a
+														href="https://www.bark.us/learn/solutions/"
+																											>
+														General													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/learn/k-12/"
+																											>
+														K12													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/learn/children-family-services/"
+																											>
+														Children and Family Services													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/learn/disabilities-behavioral-health/"
+																											>
+														Disabilities and Behavioral Health													</a>
+												</li>
+																							<li>
+													<a
+														href="https://www.bark.us/learn/barks-connected-communities/"
+																											>
+														Digital Citizenship													</a>
+												</li>
+																					</ul>
+																	</div>
+							
+			</div>
+
+			<div class="container footer-bottom">
+
+				<div class="footer-legal">
+					<ul>
+																					<li>
+									<a
+										href="https://www.bark.us/privacy/"
+										 >
+										Privacy									</a>
+								</li>
+															<li>
+									<a
+										href="https://www.bark.us/terms/"
+										 >
+										Terms									</a>
+								</li>
+															<li>
+									<a
+										href="https://www.bark.us/privacy/#ca_privacy_rights"
+										 >
+										Privacy Rights (CA)									</a>
+								</li>
+															<li>
+									<a
+										href="https://www.bark.us/google-policy/"
+										 >
+										Google Policy									</a>
+								</li>
+																			<li class="footer-copyright">&copy; 2026 Bark</li>
+					</ul>
+				</div>
+
+				<div class="footer-bottom-right">
+											<div class="footer-social">
+															<a
+									href="https://www.facebook.com/barktechnologies"
+									title="Facebook"
+									aria-labe="Facebook"
+									target="_blank" rel="norefferer noopener"
+								>
+									<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>								</a>
+															<a
+									href="https://twitter.com/barktechco"
+									title="Twitter"
+									aria-labe="Twitter"
+									target="_blank" rel="norefferer noopener"
+								>
+									<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>								</a>
+															<a
+									href="https://www.instagram.com/barktechnologies/"
+									title="Instagram"
+									aria-labe="Instagram"
+									target="_blank" rel="norefferer noopener"
+								>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><circle cx="12" cy="12" r="3"></circle><circle cx="16.5" cy="7.5" r="0.6" stroke="none"></circle></svg>								</a>
+															<a
+									href="https://www.youtube.com/barktechnologies"
+									title="YouTube"
+									aria-labe="YouTube"
+									target="_blank" rel="norefferer noopener"
+								>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"></path><path d="M10 9l5 3l-5 3z"></path></svg>								</a>
+													</div>
+									</div>
+			</div>
+		</footer>
+
+		
+    <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/bark/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="polyfills-js" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?version=4.8.0&#038;features=Element.prototype.remove%2CNodeList.prototype.forEach%2CObject.assign%2CPromise%2CNode.prototype.contains"></script>
+<script id="bark-main-js-js-extra">
+var wpApiSettings = {"nonce":"7e5769b7f8","api_domain":"https://www.bark.us"};
+//# sourceURL=bark-main-js-js-extra
+</script>
+<script id="bark-main-js-js" src="https://d12jofbmgge65s.cloudfront.net/wp-content/themes/bark/dist/js/app.1797525889822.js"></script>
+<script id="rtrar.appLocal-js-extra">
+var rtafr = {"rules":""};
+//# sourceURL=rtrar.appLocal-js-extra
+</script>
+<script id="rtrar.appLocal-js" src="https://d12jofbmgge65s.cloudfront.net/wp-content/plugins/real-time-auto-find-and-replace/assets/js/rtafar.local.js?ver=2.0.2"></script>
+<script id="breeze-lazy-js" src="https://d12jofbmgge65s.cloudfront.net/wp-content/plugins/breeze/assets/js/js-front-end/breeze-lazy-load.min.js?ver=2.6.5"></script>
+<script id="breeze-lazy-js-after">
+document.addEventListener("DOMContentLoaded", function () {
+							if ( "function" !== typeof window.LazyLoad && "function" !== typeof LazyLoad ) {
+								return;
+							}
+
+							var breezeLazyLoad = window.LazyLoad || LazyLoad;
+
+							window.lazyLoadInstance = new breezeLazyLoad({
+						    elements_selector: ".br-lazy",
+						    data_src: "breeze",
+						    data_srcset: "brsrcset",
+						    data_sizes: "brsizes",
+						    class_loaded: "br-loaded",
+						    threshold: 300,
+								    });
+						});
+//# sourceURL=breeze-lazy-js-after
+</script>
+<script id="googlesitekit-events-provider-content-events-js-before">
+window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":13933,"isReadableSinglePost":false,"hasVimeoEmbed":false,"wordCount":0,"estimatedReadTimeSeconds":0,"isLastPageOfMultiPagePost":false,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before
+</script>
+<script id="googlesitekit-events-provider-content-events-js" src="https://d12jofbmgge65s.cloudfront.net/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js" defer></script>
+<script id="googlesitekit-events-provider-wpforms-js" src="https://d12jofbmgge65s.cloudfront.net/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-wpforms-7c53eae50325da8a6935.js" defer></script>
+<script id="rtrar.app-js" src="https://d12jofbmgge65s.cloudfront.net/wp-content/plugins/real-time-auto-find-and-replace/assets/js/rtafar.app.min.js?ver=2.0.2"></script>
+		<script class="event-tracker-clicked_phone_button">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_phone_button, a[href*='#clicked_phone_button']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_order');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_phone_button%22%2C%22destination%22%3A%22phone_order_main_flow%22%2C%22location%22%3A%22universal%22%2C%22product%22%3A%22phone%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-submit_app_signupform_homepage">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".submit_app_signupform_homepage form [type='submit'], .submit_app_signupform_homepage form [data-action='submit'], form.submit_app_signupform_homepage [type='submit'], form.submit_app_signupform_homepage [data-action='submit']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_signup');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22submit_app_signupform_homepage%22%2C%22location%22%3A%22bottom_signup_form%22%2C%22destination%22%3A%22app_signup_main_flow%22%7D');
+					target.setAttribute('data-event-trigger', 'form-submit');
+
+											// trigger the event-tracker only if the parent form is valid
+						const form = target.closest('form');
+						if(form && form.contains(target)) {
+							target.addEventListener('click', function(e) {
+								if(form.checkValidity()) {
+									trackEvent(e);
+								}
+							});
+						}
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-submit_app_signupform_signuppage">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".submit_app_signupform_signuppage form [type='submit'], .submit_app_signupform_signuppage form [data-action='submit'], form.submit_app_signupform_signuppage [type='submit'], form.submit_app_signupform_signuppage [data-action='submit']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_signup');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22submit_app_signupform_signuppage%22%2C%22location%22%3A%22top_signup_form%22%2C%22destination%22%3A%22app_signup_main_flow%22%7D');
+					target.setAttribute('data-event-trigger', 'form-submit');
+
+											// trigger the event-tracker only if the parent form is valid
+						const form = target.closest('form');
+						if(form && form.contains(target)) {
+							target.addEventListener('click', function(e) {
+								if(form.checkValidity()) {
+									trackEvent(e);
+								}
+							});
+						}
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_home_button">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_home_button, a[href*='#clicked_home_button']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_order');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_home_button%22%2C%22location%22%3A%22barkhome%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_homepage_video">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_homepage_video, a[href*='#clicked_homepage_video']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_homepage_video%22%2C%22location%22%3A%22homepage%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_phone_button_1">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_phone_button_1, a[href*='#clicked_phone_button_1']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_order');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_phone_button_1%22%2C%22location%22%3A%22bp_lander_bottom_cta%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-coverage_map_check">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".coverage_map_check, a[href*='#coverage_map_check']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22coverage_map_check%22%2C%22location%22%3A%22bp_lander_coverage_map%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_amazon_order">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_amazon_order, a[href*='#clicked_amazon_order']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_amazon_order%22%2C%22location%22%3A%22bp_lander%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_phone_lander_video">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_phone_lander_video, a[href*='#clicked_phone_lander_video']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_phone_lander_video%22%2C%22location%22%3A%22bp_lander%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_starter_modal">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_starter_modal, a[href*='#clicked_starter_modal']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_starter_modal%22%2C%22location%22%3A%22location%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_advanced_modal">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_advanced_modal, a[href*='#clicked_advanced_modal']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_advanced_modal%22%2C%22location%22%3A%22location%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_log_in">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_log_in, a[href*='#clicked_log_in']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_log_in%22%2C%22location%22%3A%22sign_up_page%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_video_carousel_phone">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_video_carousel_phone, a[href*='#clicked_video_carousel_phone']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_video_carousel_phone%22%2C%22location%22%3A%22bp_lander%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_arrow_features_carousel_button_slider_home">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_arrow_features_carousel_button_slider_home, a[href*='#clicked_arrow_features_carousel_button_slider_home']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_arrow_features_carousel_button_slider_home%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_pill_features_carousel_button_slider_home">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_pill_features_carousel_button_slider_home, a[href*='#clicked_pill_features_carousel_button_slider_home']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_pill_features_carousel_button_slider_home%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_arrow_features_carousel_button_slider_phone">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_arrow_features_carousel_button_slider_phone, a[href*='#clicked_arrow_features_carousel_button_slider_phone']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_arrow_features_carousel_button_slider_phone%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_pill_features_carousel_button_slider_phone">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_pill_features_carousel_button_slider_phone, a[href*='#clicked_pill_features_carousel_button_slider_phone']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_pill_features_carousel_button_slider_phone%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_arrow_features_minimal_fade_carousel_home">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_arrow_features_minimal_fade_carousel_home, a[href*='#clicked_arrow_features_minimal_fade_carousel_home']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_arrow_features_minimal_fade_carousel_home%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_product_phone_features_minimal_fade_carousel_home">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_product_phone_features_minimal_fade_carousel_home, a[href*='#clicked_product_phone_features_minimal_fade_carousel_home']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_product_phone_features_minimal_fade_carousel_home%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_product_home_features_minimal_fade_carousel_home">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_product_home_features_minimal_fade_carousel_home, a[href*='#clicked_product_home_features_minimal_fade_carousel_home']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_product_home_features_minimal_fade_carousel_home%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_product_jr_features_minimal_fade_carousel_home">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_product_jr_features_minimal_fade_carousel_home, a[href*='#clicked_product_jr_features_minimal_fade_carousel_home']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_product_jr_features_minimal_fade_carousel_home%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_product_premium_features_minimal_fade_carousel_home">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_product_premium_features_minimal_fade_carousel_home, a[href*='#clicked_product_premium_features_minimal_fade_carousel_home']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_product_premium_features_minimal_fade_carousel_home%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_watch_button">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_watch_button, a[href*='#clicked_watch_button']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_order');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_watch_button%22%2C%22location%22%3A%22watch%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_product_quiz">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_product_quiz, a[href*='#clicked_product_quiz']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_product_quiz%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-phone_order_hp_product_card">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".phone_order_hp_product_card, a[href*='#phone_order_hp_product_card']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_order');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22phone_order_hp_product_card%22%2C%22location%22%3A%22phone_order_hp_product_card%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-watch_order_hp_product_card">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".watch_order_hp_product_card, a[href*='#watch_order_hp_product_card']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link_order');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22watch_order_hp_product_card%22%2C%22location%22%3A%22watch_order_hp_product_card%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-app_signup_hp_product_card">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".app_signup_hp_product_card, a[href*='#app_signup_hp_product_card']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22app_signup_hp_product_card%22%2C%22location%22%3A%22app_signup_hp_product_card%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-phone_learn_hp_product_card">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".phone_learn_hp_product_card, a[href*='#phone_learn_hp_product_card']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22phone_learn_hp_product_card%22%2C%22location%22%3A%22phone_learn_hp_product_card%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-watch_learn_hp_product_card">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".watch_learn_hp_product_card, a[href*='#watch_learn_hp_product_card']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22watch_learn_hp_product_card%22%2C%22location%22%3A%22watch_learn_hp_product_card%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-app_learn_hp_product_card">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".app_learn_hp_product_card, a[href*='#app_learn_hp_product_card']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22app_learn_hp_product_card%22%2C%22location%22%3A%22app_learn_hp_product_card%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+				<script class="event-tracker-clicked_2024_AR">
+			window.addEventListener('load', function(){
+				const targets = document.querySelectorAll(".clicked_2024_AR, a[href*='#clicked_2024_AR']");
+				targets.forEach(function(target) {
+					if(needsTabindexAdded(target)) {
+						target.setAttribute('tabindex', '0');
+						target.classList.add('focus-outline-none');
+					}
+					target.setAttribute('data-behavior','track-event');
+					target.setAttribute('data-event','clicked_link');
+					target.setAttribute('data-api', 'vwo-events');
+					target.setAttribute('data-event-properties','%7B%22event_tracker_name%22%3A%22clicked_2024_AR%22%2C%22location%22%3A%22view_data_media_kit%22%7D');
+					target.setAttribute('data-event-trigger', 'url-anchor-and-css-class');
+
+					
+				});
+			});
+		</script>
+			<script id="route_order_flow_thru_guarantee_pages">
+		(function () {
+			var p = window.location.pathname;
+			// Don't run inside the order app, or on the guarantee pages themselves
+			// (their Continue button points into /app/order/* and would loop).
+			if (p.indexOf('/app/') === 0) return;
+			if (/\/learn\/(60-day-guarantee-(phone|watch)-v1|money-back-guarantee-(phone|watch))\/?$/.test(p)) return;
+
+			var ROUTES = [
+				{ match: '/app/order/bark-phone', guarantee: 'https://www.bark.us/learn/money-back-guarantee-phone/' },
+				{ match: '/app/order/bark-watch', guarantee: 'https://www.bark.us/learn/stepper-bark-watch-step-1/' }
+			];
+
+			document.addEventListener('click', function (e) {
+				if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+				var link = e.target.closest('a[href]');
+				if (!link) return;
+				var href = link.getAttribute('href') || '';
+				var route = null;
+				for (var i = 0; i < ROUTES.length; i++) {
+					if (href.indexOf(ROUTES[i].match) !== -1) { route = ROUTES[i]; break; }
+				}
+				if (!route) return;
+				e.preventDefault();
+				try {
+					var dest = new URL(route.guarantee);
+					new URLSearchParams(window.location.search).forEach(function (v, k) { dest.searchParams.set(k, v); });
+					if (window.location.hash) dest.hash = window.location.hash;
+					window.location.href = dest.toString();
+				} catch (err) { window.location.href = route.guarantee; }
+			}, true);
+		})();
+	</script>
+	<!-- Amplitude Guides & Surveys -->
+<script src="https://cdn.amplitude.com/script/8d008d418e7f11fdad892b3d4e63f26f.js"></script>
+<script src="https://cdn.amplitude.com/script/8d008d418e7f11fdad892b3d4e63f26f.engagement.js"></script>
+<script>if (window.amplitude && typeof window.amplitude.add === 'function' && window.engagement) { window.amplitude.add(window.engagement.plugin()); }</script>
+</body>
+</html>

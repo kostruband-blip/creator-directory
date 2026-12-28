@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родители и дети хотят изучать математику увлекательно через игры\",\n      \"target_user\": \"Дети, родители, учителя и школы\",\n      \"workflow\": [\n        \"Посетите сайт Kahoot!\",\n        \"Найдите информацию о DragonBox как создателях образовательных математических приложений\",\n        \"Скачайте приложения DragonBox\"\n      ],\n      \"expected_output\": \"Доступ к обучающим математическим приложениям DragonBox для детей, родителей и школ\",\n      \"required_features\": [],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://kahoot.com/breaking-news/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Nordic-based DragonBox is an award-winning game studio that’s on a mission to empower children to explore and make learning math awesome. It’s the company behind the award-winning DragonBox series of educational math apps that are immensely popular among children, parents, teachers and schools, with millions of users around the world.\",\n          \"supports\": \"Подтверждает, что DragonBox создает популярные образовательные математические приложения для детей, родителей, учителей и школ.\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": []\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tkhCgK0Qn7OHZ4rVq7r7K3tkZrSdFwePQJAlS7IJ74fcA+Z5I8sIPJJl0jAQmnUUAnCmiAVydxVb66tVqoIDDiRG5+5BfgTflSUWNNNMxeyJ//sAWvuOtvKBJfZILCw6Qj0P6bJ7imCWFCRp6XeADkqSzd5Y5wZ/WpimFRSMECgE74l41NoEHd3O900yHthPCfxJvI26MwT/+PuzM="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0,
+      "citationMetadata": {
+        "citationSources": [
+          {
+            "startIndex": 771,
+            "endIndex": 1083,
+            "uri": "https://kahoot.com/breaking-news/_1",
+            "license": ""
+          }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 9280,
+    "candidatesTokenCount": 327,
+    "totalTokenCount": 9607,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9280
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "HWYya-ivKfWnkdUPud-VgA4"
+}

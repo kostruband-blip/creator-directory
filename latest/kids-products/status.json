@@ -1,18 +1,23 @@
 {
-  "request_id": "2026-12-27-kids-6-check-06",
-  "updated_at": "2026-12-27T15:34:59Z",
+  "schema_version": 1,
+  "request_id": "manual",
+  "updated_at": "2026-12-28T13:53:16Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "ExPPiCsPZXWNz9LWT1YerDct9bZR",
-  "deployment_url": "https://megacatalog-kids-products-izwvo1t7c-kostruband-blip.vercel.app",
+  "deployment_id": "2NKW37ngsMPT9YUpoxEWquK7BtU2",
+  "deployment_url": "https://megacatalog-kids-products-ow2x31xjc-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
-  "approved_count": 25,
+  "approved_count": 30,
   "approved_slugs": [
     "audible-kids",
     "bark",
+    "bitdegree",
+    "busykid",
     "code-org",
+    "coolmath-games",
+    "cosmic-kids-yoga",
     "curious-world",
     "detmir",
     "duolingo",
@@ -25,6 +30,7 @@
     "khan-academy-kids",
     "kiwico",
     "lingokids",
+    "minecraft-education",
     "mobicip",
     "mystery-science",
     "night-zookeeper",
@@ -38,7 +44,17 @@
   ],
   "last_rejected": [
     {
-      "slug": "brainpop",
+      "slug": "bark-jr",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: capability",
+        "Required section lacks current supported coverage: capability",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
+      "slug": "dragonbox",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
@@ -48,17 +64,7 @@
       ]
     },
     {
-      "slug": "prodigy-english",
-      "stage": "quality_gate",
-      "error": null,
-      "reasons": [
-        "Required sections lacking supported Claim coverage: limit",
-        "Required section lacks current supported coverage: limit",
-        "Latest seo_review decision is REVISE"
-      ]
-    },
-    {
-      "slug": "splashlearn",
+      "slug": "hopscotch",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
@@ -66,12 +72,6 @@
         "Required section lacks current supported coverage: pricing",
         "Latest seo_review decision is REVISE"
       ]
-    },
-    {
-      "slug": "starfall",
-      "stage": "collect",
-      "error": "'list' object has no attribute 'get'",
-      "reasons": []
     }
   ],
   "legacy_missing_count": 0,

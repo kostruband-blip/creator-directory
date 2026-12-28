@@ -282,12 +282,31 @@ class ResearchEngineReworkTests(unittest.TestCase):
 
 
 class UseCaseSemanticWorkflowTests(unittest.TestCase):
-    """validate_use_case must judge workflow steps by meaningful token coverage,
-    not a loose substring of a random token (doc §'no scenario without evidence')."""
+    """validate_use_case judges workflow steps via production semantic
+    verifier (AUD-08): лексическое покрытие — не доказательство,
+    вердикт claim не реиспользуется без явной привязки claim_id."""
 
-    def _ev(self, supports: str, quote: str) -> dict:
+    def _ev(self, supports: str, quote: str, claim_id: str = "c1") -> dict:
         return {"source_url": "https://vendor.org/guides", "source_type": "docs",
-                "exact_quote": quote, "supports": supports}
+                "exact_quote": quote, "supports": supports, "claim_id": claim_id}
+
+    @staticmethod
+    def _verifier_double(statement: str, excerpt: str, url: str,
+                         claim_id=None) -> str | None:
+        """Stand-in production verifier: требует явной claim_id.
+
+        entailed только если claim_id задан и значимые токены statement
+        покрыты excerpt (тестовая double-модель). Без claim_id — None
+        (не подтвердить связь).
+        """
+        if not claim_id:
+            return None
+        toks = {t for t in __import__("re").findall(
+            r"[a-z0-9а-яё]{4,}", statement.lower())}
+        ex = excerpt.lower()
+        if not toks:
+            return "inconclusive"
+        return "entailed" if all(t in ex for t in toks) else "inconclusive"
 
     def test_strongly_grounded_workflow_is_supported(self) -> None:
         from research.use_case_agent import validate_use_case
@@ -300,11 +319,12 @@ class UseCaseSemanticWorkflowTests(unittest.TestCase):
                 "Запустите обработку видео",
             ],
             "evidence": [
-                self._ev("шаг подключения", "Подключите проект и выберите шаблон"),
-                self._ev("шаг запуска", "запустите обработку видео"),
+                self._ev("шаг подключения", "Подключите проект и выберите шаблон", "c1"),
+                self._ev("шаг запуска", "запустите обработку видео", "c2"),
             ],
         }
-        status, missing = validate_use_case(uc, pages)
+        status, missing = validate_use_case(
+            uc, pages, verifier=self._verifier_double)
         self.assertEqual(status, "supported")
         self.assertEqual(missing, [])
 
@@ -319,9 +339,29 @@ class UseCaseSemanticWorkflowTests(unittest.TestCase):
             ],
             "evidence": [self._ev("шаг подключения", "Подключите проект и выберите шаблон")],
         }
-        status, missing = validate_use_case(uc, pages)
+        status, missing = validate_use_case(
+            uc, pages, verifier=self._verifier_double)
         self.assertEqual(status, "partial")
-        self.assertTrue(missing and missing[0].startswith("partial_workflow_1_of_2"))
+        self.assertTrue(
+            any(m.startswith("partial_workflow_1_of_2") for m in missing))
+        self.assertTrue(any(m.startswith("step_not_supported")
+                            for m in missing))
+
+    def test_verdict_not_reused_without_claim_id(self) -> None:
+        """AUD-08: без claim_id шаг не подтверждается (verdict чужого claim)."""
+        from research.use_case_agent import validate_use_case
+        pages = ["Подключите проект и выберите шаблон".lower()]
+        uc = {
+            "problem": "Нужен рендер",
+            "workflow": ["Подключите проект и выберите шаблон"],
+            # evidence без claim_id — связь не подтверждена.
+            "evidence": [{"source_url": "https://vendor.org/guides",
+                          "exact_quote": "Подключите проект и выберите шаблон"}],
+        }
+        status, missing = validate_use_case(
+            uc, pages, verifier=self._verifier_double)
+        self.assertEqual(status, "partial")
+        self.assertTrue(any("claim_id_not_bound" in m for m in missing))
 
     def test_missing_problem_is_insufficient(self) -> None:
         from research.use_case_agent import validate_use_case

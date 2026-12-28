@@ -1,0 +1,73 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родителю нужно быстро и без лишней рутины выдать ребенку внеплановые карманные деньги или бонус за хорошее поведение.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Зайдите в родительский дашборд и выберите ребенка.",
+        "Нажмите кнопку «Send Bonus».",
+        "Введите сумму, при желании добавьте сообщение и на экране одобрения выберите отправку напрямую на карту или распределение по целям."
+      ],
+      "expected_output": "Деньги мгновенно отправляются ребенку в виде бонуса.",
+      "required_features": [
+        "Send Bonus"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.50)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://busykid.com/faq/",
+          "source_type": "official",
+          "exact_quote": "Start at parent dashboard and pick a child; Press “Send Bonus”; Enter the amount and leave a message (if you’d like); On the approval screen, check the box “Directly on Spend Card” to have money added right to the card.",
+          "supports": "Описывает шаги для отправки бонуса ребенку."
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родителю необходимо подключить банковский счет вручную, если его банк не нашелся через стандартный поиск.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Откройте настройки в правом нижнем углу и перейдите в раздел «Funding Source».",
+        "Нажмите «Add Bank Account» и «Continue», затем тапните «Search» и нажмите пробел на клавиатуре, чтобы появилась скрытая кнопка.",
+        "Выберите «Link with account numbers» и введите номер счета и банковский роутинг-код.",
+        "Дождитесь появления микро-депозитов на вашем банковском счете, зайдите в приложение, перейдите в «Settings» -> «Funding Source» -> «Verify Bank Account» и введите суммы микро-депозитов."
+      ],
+      "expected_output": "Банковский счет успешно привязан к системе для финансирования детских счетов.",
+      "required_features": [
+        "Funding Source",
+        "Add Bank Account",
+        "Verify Bank Account"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Auto-Allowance",
+        "reason": "independence_unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

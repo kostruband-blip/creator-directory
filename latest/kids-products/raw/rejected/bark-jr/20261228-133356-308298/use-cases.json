@@ -1,0 +1,115 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок уже достаточно подрос, чтобы гулять самостоятельно или ходить к друзьям, но покупать ему полноценный смартфон страшно из-за соцсетей, игр и открытого интернета.",
+      "target_user": "Родители детей в возрасте от 5 до 13 лет",
+      "workflow": [
+        "Покупаете часы Bark Watch и активируете тарифный план за 15 долларов в месяц для связи.",
+        "Настраиваете список доверенных контактов, чтобы ребенок мог общаться только с семьей и друзьями.",
+        "Отпускаете ребенка гулять и при необходимости связываетесь с ним через звонки или текстовые сообщения.",
+        "Следите за перемещениями ребенка в реальном времени через GPS-трекер в родительском приложении."
+      ],
+      "expected_output": "Ребенок всегда на связи и под присмотром, при этом он защищен от влияния соцсетей и нежелательного контента, так как в часах нет браузера.",
+      "required_features": [
+        "GPS location tracking",
+        "Calls and texts",
+        "Contact management",
+        "No browser/social media/games"
+      ],
+      "limitations": [
+        "Требуется обязательная ежемесячная подписка за 15 долларов для работы устройства."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "official",
+          "exact_quote": "The Bark Watch A smartwatch for kids with calls, texts, and GPS location tracking. No browser, no social media, no games.",
+          "supports": "required_features"
+        },
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "user_experience",
+          "exact_quote": "My son can play in the neighborhood without me having to hover.",
+          "supports": "workflow"
+        },
+        {
+          "source_url": "https://www.bark.us/faq/",
+          "source_type": "official",
+          "exact_quote": "A $15/month service plan is required to activate the watch and includes cell service, parental controls, and a Bark App subscription for the entire family",
+          "supports": "limitations"
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Хочется обеспечить безопасность ребенка в цифровой среде, но при этом не превращаться в «надзирателя», который постоянно читает личные переписки и подрывает доверие.",
+      "target_user": "Родители, ценящие баланс между безопасностью и приватностью ребенка",
+      "workflow": [
+        "Подключаете Bark Watch к общей семейной подписке Bark.",
+        "Включаете встроенный мониторинг сообщений, который работает в фоновом режиме.",
+        "Получаете автоматическое уведомление на свой телефон только в том случае, если ИИ обнаружит в переписке ребенка признаки буллинга или опасного контента.",
+        "Обсуждаете с ребенком конкретную проблему, опираясь на рекомендации экспертов, присланные вместе с алертом."
+      ],
+      "expected_output": "Родитель спокоен за безопасность, а ребенок сохраняет чувство приватности, так как его переписку не читают без веской причины.",
+      "required_features": [
+        "Built-in monitoring",
+        "AI-powered safety alerts",
+        "Expert recommendations"
+      ],
+      "limitations": [
+        "Мониторинг ограничен только текстовыми сообщениями на устройстве, так как сторонние приложения (соцсети) на часы установить нельзя."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "user_experience",
+          "exact_quote": "Allows me to keep an eye on them without invading privacy.",
+          "supports": "problem"
+        },
+        {
+          "source_url": "https://www.bark.us/faq/",
+          "source_type": "official",
+          "exact_quote": "Parents receive text or email alerts only when something potentially problematic occurs online. You won’t have full access to everything on your child’s phone — just the things you might need to know about.",
+          "supports": "workflow"
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Bark Phone",
+        "reason": "ownership_unverified"
+      },
+      {
+        "name": "Bark App",
+        "reason": "ownership_unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

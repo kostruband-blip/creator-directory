@@ -217,6 +217,9 @@ def _finalize_diagnostics(pending: list, assessments: dict, diagnostics: dict) -
 
 def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
+    # AUD-09: schema gate до использования содержимого.
+    from scripts.schema_version import validate_artifact_version
+    validate_artifact_version(bundle, "evidence-store")
     claims = bundle.get("claims") or []
     ev_map = {e["id"]: e["excerpt"] for e in bundle["evidence"]}
 

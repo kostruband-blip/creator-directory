@@ -1,0 +1,61 @@
+{
+  "artifact": "approved-dataset",
+  "run_id": "kids-6-check-06 (corpus 20261224-155238Z)",
+  "acceptance_run_dir": "artifacts/acceptance/run-20261228-pr166",
+  "commit_sha": "5209f3aa9d1165ee3e2d047e4c07027b9cf14417",
+  "source": {
+    "corpus": "MegaCatalog-v2/tests/regression_corpus (Regression Corpus V1)",
+    "corpus_archive_sha256": "eaf2da6a6d3e5f3d9ccde64d4dcc82ee54569b12e7a593432acce6c35267f633",
+    "producer": "scripts/export-approved-dataset.mjs (production code path)",
+    "producer_params": {
+      "MC_DATA": "/tmp/mc-acceptance/prod-data (corpus layout)",
+      "MC_EXPORTS_DIR": "/tmp/mc-acceptance/run-artifacts/exports",
+      "MC_ROOT": "/tmp/mc166-full/MegaCatalog-v2"
+    }
+  },
+  "dataset": {
+    "file": "approved-dataset/auto-approved-dataset.json",
+    "sha256": "87336fc6bdbfcad67c2a6ba2eb183351086acf53caf102d8d72b2df672d467d7",
+    "approvedCount": 0,
+    "quarantinedCount": 6,
+    "quarantined_reasons_real": true,
+    "note": "все 6 items QUARANTINED по реальным причинам (pricing coverage, seo REVISE); искусственные APPROVE не добавлялись"
+  },
+  "schema_validation": {
+    "validator": "scripts.schema_version.validate_artifact_version",
+    "type": "approved-dataset",
+    "status": "legacy",
+    "note": "legacy: exporter не пишет schema_version в dataset; структурная валидация пройдена (items list, slug check), gate rejects битые items (проверено негативным тестом)"
+  },
+  "build_full_cards": {
+    "script": "scripts/build-full-cards.py",
+    "runs": [
+      {
+        "run": "run1",
+        "exit": 0,
+        "log": "site-run1"
+      },
+      {
+        "run": "run2",
+        "exit": 0,
+        "log": "site-run2"
+      }
+    ],
+    "reproducible_byte_identical": true,
+    "site_files_sha256": {
+      "run1/en/index.html": "8130a3397b311f0ab7f7d4899905bd9758c2bd31a4d842bbf85c5bd5769a2a93",
+      "run1/index.html": "7573ffb088cc4765fe28bc596ebe255ae67abcb2f9ce4252ec97b3a86089299d",
+      "run1/robots.txt": "e6f88172dc8451f7ec48759b7787540827a302517c4bc8fb9e078d12bd1e63fd",
+      "run1/ru/index.html": "7573ffb088cc4765fe28bc596ebe255ae67abcb2f9ce4252ec97b3a86089299d",
+      "run1/sitemap.xml": "79a056882764f60c2709f4d4407ae6e4dc513d90f5753399b38e498d2e50efb0",
+      "run1/uk/index.html": "e039711bf52c79ca8bfe1389691a61eb12e8ba8bc3e987dff376c2854b9390b0",
+      "run2/en/index.html": "8130a3397b311f0ab7f7d4899905bd9758c2bd31a4d842bbf85c5bd5769a2a93",
+      "run2/index.html": "7573ffb088cc4765fe28bc596ebe255ae67abcb2f9ce4252ec97b3a86089299d",
+      "run2/robots.txt": "e6f88172dc8451f7ec48759b7787540827a302517c4bc8fb9e078d12bd1e63fd",
+      "run2/ru/index.html": "7573ffb088cc4765fe28bc596ebe255ae67abcb2f9ce4252ec97b3a86089299d",
+      "run2/sitemap.xml": "79a056882764f60c2709f4d4407ae6e4dc513d90f5753399b38e498d2e50efb0",
+      "run2/uk/index.html": "e039711bf52c79ca8bfe1389691a61eb12e8ba8bc3e987dff376c2854b9390b0"
+    },
+    "i18n_note": "uk/en без Gemini-ключей: fallback ru (I18N_WARN в логах), бесплатный путь"
+  }
+}

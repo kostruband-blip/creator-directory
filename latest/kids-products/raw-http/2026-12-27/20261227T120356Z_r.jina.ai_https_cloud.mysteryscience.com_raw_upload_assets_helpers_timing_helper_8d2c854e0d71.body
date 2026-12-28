@@ -1,8 +1,0 @@
-Title: 
-
-URL Source: https://cloud.mysteryscience.com/raw/upload/assets/helpers/timing_helpers-5ed97a0169d9d4c3437095eecfb0bf6a3c4bf9d804fcd66973ae7a9a5142da13.js
-
-Published Time: Thu, 19 Feb 2026 09:26:28 GMT
-
-Markdown Content:
-export function throttle(e,t=1e3){let n=null;return(...o)=>{n||(e(...o),n=setTimeout(()=>n=null,t))}}export function debounce(e,t=1e3){let n=null;return(...o)=>{clearTimeout(n),n=setTimeout(()=>e.apply(this,o),t)}}export function nextEventLoopTick(){return delay(0)}export function onNextEventLoopTick(e){setTimeout(e,0)}export function nextFrame(){return new Promise(requestAnimationFrame)}export function nextEventNamed(e,t=window){return new Promise(n=>t.addEventListener(e,n,{once:!0}))}export function delay(e){return new Promise(t=>setTimeout(t,e))}

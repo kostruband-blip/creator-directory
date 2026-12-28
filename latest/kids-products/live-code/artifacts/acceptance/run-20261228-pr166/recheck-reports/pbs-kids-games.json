@@ -1,0 +1,43 @@
+{
+  "run_dir": "tests/regression_corpus/raw/20261224-155238Z/pbs-kids-games/gemini-runs/20261224-152145-842747",
+  "mechanism": "deterministic-free (quote presence, numeric consistency, link integrity); model-semantic NOT recomputed — paid model in production, not imitated",
+  "stored_assessments_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "counts": {
+      "entailed": 1
+    }
+  },
+  "independent": {
+    "results": {
+      "clm-3f950e0fbd58": {
+        "missing_evidence_ids": [],
+        "missing_source_ids": [],
+        "unresolved_urls": [],
+        "conflicting_page_versions": false,
+        "quotes_missing_in_page": [],
+        "missing_numbers": [],
+        "status": "ok"
+      }
+    },
+    "summary": {
+      "claims_total": 1,
+      "ok": 1,
+      "numbers_missing_from_excerpt": 0,
+      "structural_defects": 0,
+      "conflicting_pages": 0
+    }
+  },
+  "comparison": {
+    "categories": {
+      "clm-3f950e0fbd58": "consistent_deterministic"
+    },
+    "counts": {
+      "no_stored_verdict": 0,
+      "invalid_stored_verdict": 0,
+      "contradicted_by_structure": 0,
+      "downgrade_required_missing_numbers": 0,
+      "not_recomputable_free": 0,
+      "consistent_deterministic": 1
+    }
+  }
+}

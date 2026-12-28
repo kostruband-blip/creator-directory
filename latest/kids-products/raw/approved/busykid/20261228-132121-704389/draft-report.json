@@ -1,0 +1,110 @@
+{
+  "slug": "busykid",
+  "itemName": "BusyKid",
+  "runId": "20261228-132121-704389",
+  "evaluatedAt": "2026-12-28T13:38:38Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "publishable": true,
+  "supportedCount": 25,
+  "rejectedCount": 2,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "BusyKid помогает детям и подросткам осваивать карманные деньги, копить и инвестировать через удобное приложение и карту. Это готовый инструмент для семьи, чтобы вместе учиться финансовым привычкам.",
+    "pros": [
+      "Можно получить до пяти предоплаченных карт BusyKid Visa для детей и подростков в рамках одной подписки.",
+      "Функция Auto-Allowance автоматически переводит деньги ребенку каждую пятницу или дважды в месяц.",
+      "Вся история дел, переводов и покупок видна в общей ленте активности."
+    ],
+    "tradeoffs": [
+      "Инвестировать через приложение могут только граждане США, а сами пластиковые карты не отправляются за рубеж.",
+      "Деньги, добавленные на карту, нельзя просто так убрать обратно или вернуть на счета сбережений и трат.",
+      "Сервис не работает с PayPal, Chime, Venmo и Cash App для пополнения счета."
+    ],
+    "verdict": "Сервис пригодится родителям, которые хотят приучать детей к финансовой грамотности в цифровом формате. При этом семьям за пределами США пользоваться частью функций не получится.",
+    "faq": [
+      {
+        "q": "Сколько стоит подписка и можно ли вернуть деньги, если передумаем?",
+        "a": "Стоимость составляет 4 доллара в месяц при оплате за год, но возврата средств за годовые подписки не предусмотрено."
+      },
+      {
+        "q": "С какого возраста дети могут пробовать инвестировать?",
+        "a": "Инвестиционные возможности доступны для детей и подростков, а минимальная сумма для покупки акций составляет 10 долларов."
+      },
+      {
+        "q": "Как можно пополнить счет в системе?",
+        "a": "Для пополнения подходят проверенный банковский счет, дебетовая или кредитная карта, а привязать банковский счет можно без комиссии за транзакции."
+      }
+    ],
+    "disclosure": "Данные сверены с первоисточниками (4) на 2026-12-28.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-702810386202",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "При использовании кредитной или дебетовой карты в качестве источника финансирования банковская комиссия составляет 2,9% плюс 0,30 доллара от суммы транзакции.",
+      "reason": "missing_numbers_in_excerpt:0.30"
+    },
+    {
+      "id": "clm-f739db384512",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "При оформлении подписки BusyKid пользователи получают первые 30 дней бесплатно, при этом возвраты средств за годовые подписки не предусмотрены.",
+      "reason": "Утверждение объединяет информацию из двух разных частей текста, что делает его комплексным, но формально опирается на несколько разных цитат."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-busykid-1",
+    "itemId": "busykid",
+    "version": 1,
+    "locale": "ru",
+    "summary": "BusyKid: draft v1 (25 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-b561059e4d2d",
+      "clm-239ffb844b74",
+      "clm-410316a3eef8",
+      "clm-3094f4138dbd",
+      "clm-a4c70e36a360",
+      "clm-1cb2fc1b89c8",
+      "clm-89a9033174c5",
+      "clm-b521bf749250",
+      "clm-0f2d0e9a93d9",
+      "clm-865d991c25c5",
+      "clm-7c94d2166ba4",
+      "clm-0f8e0f269c7c",
+      "clm-9742bf3dfdf9",
+      "clm-c340300855bb",
+      "clm-7df3664038d7",
+      "clm-9917be086576",
+      "clm-0c54bcebc030",
+      "clm-cffb76acff4c",
+      "clm-5a3b4fc28b1d",
+      "clm-b7235a6f5c15",
+      "clm-0e5f1b6f4e5c",
+      "clm-afbf530d202b",
+      "clm-ec0bac71c029",
+      "clm-44db55dde9f7",
+      "clm-0cd229467a57"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-28T13:38:38Z"
+  }
+}
