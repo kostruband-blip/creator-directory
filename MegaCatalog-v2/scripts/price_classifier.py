@@ -1248,14 +1248,64 @@ def validate_category_for_profile(category: str, profile_tabs: list | None,
     }
 
 
+def resolve_profile_category(raw: dict | None, facts: list | None,
+                             product_type: str,
+                             profile_tabs: list | None) -> str:
+    """Stage 4: resolve category inside the active profile tab set.
+
+    - If an explicit category is already set on raw/card, preserve it verbatim
+      so Stage 4/6 validation rejects out-of-profile categories (e.g. 'shorts'
+      in kids-products) instead of silently masking them.
+    - If unset and profile_tabs are configured, score declarative tab keywords
+      against slug/name/lead/capability facts; fallback uses physical_product ->
+      'toys', then 'family', then first configured tab — NEVER SaaS 'shorts'.
+    """
+    raw = raw if isinstance(raw, dict) else {}
+    explicit = re.sub(r"[^a-z0-9-]+", "-", str(raw.get("category") or "").strip().lower()).strip("-")
+    if explicit and explicit not in {"general", "other", "saas", "tool", "ai"}:
+        return explicit
+    tabs = [t for t in (profile_tabs or []) if isinstance(t, dict) and str(t.get("key") or "").strip()]
+    if not tabs:
+        return explicit
+    tab_keys = {str(t["key"]).strip().lower() for t in tabs}
+    slug = str(raw.get("slug") or "").lower()
+    name = str(raw.get("name") or raw.get("itemName") or "").lower()
+    lead = str((raw.get("editorial") or {}).get("lead") or "").lower()
+    head = f"{slug} {name} {lead}"
+    caps = " ".join(
+        f"{f.get('statement', '')} {f.get('quote', '')}"
+        for f in (facts or [])
+        if isinstance(f, dict) and f.get("category") == "capability"
+    ).lower()
+    best_key, best_score = None, 0
+    for tab in tabs:
+        kws = [str(kw).lower() for kw in (tab.get("keywords") or []) if str(kw).strip()]
+        if not kws:
+            continue
+        score = sum(head.count(kw) for kw in kws) * 3 + sum(caps.count(kw) for kw in kws)
+        if score > best_score:
+            best_key, best_score = str(tab["key"]).strip().lower(), score
+    if best_key:
+        return best_key
+    if product_type == "physical_product" and "toys" in tab_keys:
+        return "toys"
+    if "family" in tab_keys:
+        return "family"
+    return str(tabs[0]["key"]).strip().lower()
+
+
 def classify_product_pipeline(raw: dict | None, facts: list | None,
                               profile_tabs: list | None = None,
                               category: str | None = None) -> dict:
     """Run ordered 6-stage classification (product_type -> kind -> price -> category -> badges -> check)."""
-    stage1 = classify_product_type(raw, facts)
-    kind = resolve_item_kind(stage1["product_type"], raw)
-    price = detect_price(raw, facts)
-    cat_check = validate_category_for_profile(category or (raw or {}).get("category") or "", profile_tabs, stage="pre_export")
+    raw_in = dict(raw) if isinstance(raw, dict) else {}
+    if category is not None:
+        raw_in["category"] = category
+    stage1 = classify_product_type(raw_in, facts)
+    kind = resolve_item_kind(stage1["product_type"], raw_in)
+    price = detect_price(raw_in, facts)
+    resolved_cat = resolve_profile_category(raw_in, facts, stage1["product_type"], profile_tabs)
+    cat_check = validate_category_for_profile(resolved_cat, profile_tabs, stage="pre_export")
     return {
         "stage_order": [
             "product_type",
@@ -1270,6 +1320,7 @@ def classify_product_pipeline(raw: dict | None, facts: list | None,
         "kind": kind,
         "price": price,
         "price_label": PRICE_LABELS.get(price, PRICE_LABELS["unknown"]),
+        "category": resolved_cat,
         "category_check": cat_check,
         "ok": cat_check["valid"] and not (stage1["product_type"] == "physical_product" and kind == "ai_service"),
     }

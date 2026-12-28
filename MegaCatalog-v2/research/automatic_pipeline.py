@@ -186,9 +186,18 @@ def _write_raw_http(root: Path, request_id: str, page: dict,
         if not atomic_create(path, body):
             raise DurabilityError("raw-http body directory fsync failed")
         headers = filtered_headers(attempt.get("response_headers") or attempt.get("headers"))
-        attempt_rid = attempt.get("request_id") or attempt.get("attempt_request_id") or request_id
+        root_rid = attempt.get("root_request_id") or attempt.get("parent_request_id") or request_id
+        attempt_rid = attempt.get("request_id") or attempt.get("attempt_request_id")
+        if not attempt_rid:
+            if attempt.get("via") == "redirect":
+                attempt_rid = f"{root_rid}:redirect:{index}"
+            elif index == 0:
+                attempt_rid = root_rid
+            else:
+                attempt_rid = f"{root_rid}:{attempt.get('via') or 'attempt'}:{index}"
         parent_rid = attempt.get("parent_request_id")
-        root_rid = attempt.get("root_request_id") or parent_rid or request_id
+        if parent_rid is None and attempt_rid != root_rid:
+            parent_rid = root_rid
         record = make_diagnostic("raw-http", request_id=attempt_rid, run_id=run_id,
             attempt_id=f"{root_rid}:{index}", attempt_index=index,
             attempt_request_id=attempt_rid,

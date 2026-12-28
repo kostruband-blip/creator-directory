@@ -1,8 +1,33 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { computeExportedContentHash } from "./verify-publication-chain.mjs";
 import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
+
+const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
+
+function runProductClassifier(raw, facts, profileTabs, category) {
+  const pyCode = [
+    "import json, sys",
+    "from scripts.price_classifier import classify_product_pipeline",
+    "payload = json.loads(sys.stdin.read())",
+    "res = classify_product_pipeline(payload['raw'], payload['facts'], profile_tabs=payload.get('profile_tabs'), category=payload.get('category'))",
+    "print(json.dumps(res, ensure_ascii=False))",
+  ].join("\n");
+  const proc = spawnSync(process.env.MC_PYTHON || "python3", ["-c", pyCode], {
+    cwd: PROJECT_ROOT,
+    input: JSON.stringify({ raw, facts, profile_tabs: profileTabs, category }),
+    encoding: "utf8",
+    env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
+  });
+  if (proc.status !== 0) return null;
+  try {
+    return JSON.parse((proc.stdout || "").trim().split("\n").at(-1) || "{}");
+  } catch {
+    return null;
+  }
+}
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const MC_EXPORTS_DIR = process.env.MC_EXPORTS_DIR || path.join(process.env.MC_ROOT || "/opt/megacatalog", "data", "exports");
@@ -37,20 +62,17 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     quarantined.push({ slug: rep.slug, reasons: [`version_id_mismatch:${versionId}!=${publication.cardVersionId}`] });
     continue;
   }
-  // Check active profile category constraint on intermediate exported data when configured.
+  // Load active profile tabs (if MC_PROFILE is configured).
   const activeProfile = process.env.MC_PROFILE || "";
-  const rawCategory = rep.category ?? rep.cardVersion?.category ?? null;
-  if (activeProfile && rawCategory) {
+  let profileTabs = null;
+  if (activeProfile) {
     const profPath = path.resolve(import.meta.dirname, "..", "profiles", `${activeProfile}.json`);
     if (fs.existsSync(profPath)) {
       const prof = JSON.parse(fs.readFileSync(profPath, "utf8").replace(/^\uFEFF/, ""));
-      const allowedTabs = new Set((prof.storefront?.tabs || []).map((t) => String(t.key || "").toLowerCase()).filter(Boolean));
-      if (allowedTabs.size > 0 && !allowedTabs.has(String(rawCategory).toLowerCase())) {
-        quarantined.push({ slug: rep.slug, reasons: [`category_not_in_active_profile:${rawCategory}`] });
-        continue;
-      }
+      profileTabs = prof.storefront?.tabs || null;
     }
   }
+  const rawCategory = rep.category ?? rep.cardVersion?.category ?? null;
   const revalidatedIds = new Set((publication.checkedClaims || []).filter(x => x.claim.status === "supported").map(x => x.claim.id));
   const facts = [...supportedIds]
     .map((id) => claimMap.get(id))
@@ -71,13 +93,31 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
           materialFragments: evMap.get(id)?.material_fragments ?? [] })) };
     });
 
+  // Run ordered 6-stage product classification (product_type -> kind -> price -> profile category -> check).
+  const dossierPath = path.join(runDir, "stage4-dossier.json");
+  const dossier = fs.existsSync(dossierPath) ? JSON.parse(fs.readFileSync(dossierPath, "utf8")) : {};
+  const classification = runProductClassifier(
+    { slug: rep.slug, name: rep.itemName, editorial: rep.editorial, kind: dossier.item?.kind ?? rep.cardVersion?.kind ?? null, category: rawCategory },
+    facts,
+    profileTabs,
+    rawCategory,
+  );
+  if (classification && profileTabs && profileTabs.length > 0 && !classification.category_check?.valid) {
+    quarantined.push({ slug: rep.slug, reasons: [classification.category_check?.reason || `category_not_in_active_profile:${classification.category}`] });
+    continue;
+  }
+  const resolvedKind = classification?.kind ?? rep.cardVersion?.kind ?? dossier.item?.kind ?? null;
+  const resolvedCategory = classification?.category || rawCategory || null;
+
   const itemPayload = {
     slug: rep.slug,
     name: rep.itemName,
     runId: rep.runId,
     cardVersionId: versionId,
-    category: rawCategory ?? null,
-    kind: rep.cardVersion?.kind ?? null,
+    product_type: classification?.product_type ?? null,
+    price: classification?.price ?? null,
+    category: resolvedCategory,
+    kind: resolvedKind,
     summary: rep.cardVersion?.summary ?? null,
     evaluatedAt: rep.evaluatedAt,
     editorial: rep.editorial,
