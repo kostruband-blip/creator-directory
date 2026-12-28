@@ -54,6 +54,10 @@ def copy_latest_run(slug: str, runs_root: pathlib.Path, bucket: str):
 ds_p = MC_EXPORTS_DIR / "auto-approved-dataset.json"
 ds = json.loads(ds_p.read_text(encoding="utf-8")) if ds_p.exists() else {}
 # AUD-09: schema gate на approved-dataset до использования.
+import pathlib as _p, sys as _s
+_root = str(_p.Path(__file__).resolve().parent.parent)
+if _root not in _s.path:
+    _s.path.insert(0, _root)
 from scripts.schema_version import validate_artifact_version as _validate_ds2
 _validate_ds2(ds, "approved-dataset")
 items = ds if isinstance(ds, list) else (ds.get("items") or [])
