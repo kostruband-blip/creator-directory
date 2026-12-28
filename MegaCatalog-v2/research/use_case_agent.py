@@ -56,10 +56,19 @@ def _brand_ownership_confirmed(name: str, brand: str, page_texts: list[str]) -> 
     if not name or not brand:
         return False
     blob = " ".join(page_texts)
-    # Явное упоминание ownership/company/same-brand в тексте.
-    if re.search(
-        r"(same (brand|company)|own (brand|company)|бренд|компания)\b",
-        blob, re.I) and _same_brand_or_company(name, brand):
+    b = _brand_root(brand)
+    n_low = (name or "").lower().strip()
+    # Явное ownership-отношение: "is a product of <brand>", "by <brand>",
+    # "owned by <brand>", "a <brand> product", "бренд <brand>", etc.
+    # Просто brand/company + совпадение бренда НЕ подтвердит принадлежность.
+    esc = re.escape(b or "")
+    ownership_re = re.compile(
+        r"(is a (product|service) of|owned by|a product of|by\s+" + esc +
+        r"|" + esc + r"\s+product|product of\s+" + esc +
+        r"|бренд\s+" + esc + r"|продукт\s+" + esc +
+        r"|принадлежит\s+" + esc + r"|от\s+" + esc + r")",
+        re.I)
+    if b and ownership_re.search(blob) and _same_brand_or_company(name, brand):
         return True
     return False
 

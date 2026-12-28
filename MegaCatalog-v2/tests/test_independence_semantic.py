@@ -157,6 +157,18 @@ class ClassifyAlternativeTests(unittest.TestCase):
         self.assertEqual(res["decision"], "rejected")
         self.assertEqual(res["reason"], "ownership_unverified")
 
+    def test_brand_mention_without_ownership_not_confirmed(self):
+        # Упоминание brand/company без ЯВНОго ownership-отношения к
+        # конкретному кандидату НЕ подтверждает принадлежность (AUD-07).
+        from research.use_case_agent import _brand_ownership_confirmed
+        text = "ABCmouse Math has a great brand and company."
+        self.assertFalse(
+            _brand_ownership_confirmed("ABCmouse Math", "ABCmouse", [text]))
+        # Явное ownership-отношение подтверждает.
+        text2 = "ABCmouse Math is a product of ABCmouse."
+        self.assertTrue(
+            _brand_ownership_confirmed("ABCmouse Math", "ABCmouse", [text2]))
+
     def test_quote_not_in_source(self):
         alt = {"name": "KiwiCo", "exact_quote":
                "KiwiCo is an alternative to ABCmouse.",
