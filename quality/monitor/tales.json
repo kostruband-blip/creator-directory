@@ -47,20 +47,13 @@
       "ok": true
     },
     "brobaks": {
-      "action": "RECHECK_REQUIRED",
-      "changes": [
-        {
-          "kind": "not_checked",
-          "new": 0,
-          "target": "https://brobaks.suspilne.media/",
-          "why": "robots.txt is closed to visitors (HTTP 401/403)"
-        }
-      ],
-      "checked_at": "2026-12-15T21:18:30Z",
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-28T08:38:25Z",
       "failures": 0,
       "final_url": "https://brobaks.suspilne.media/",
-      "http_status": 0,
-      "ok": false
+      "http_status": 200,
+      "ok": true
     },
     "chtenie-po-sloham-pervye-slo": {
       "action": "NO_ACTION",
@@ -99,7 +92,7 @@
           "why": "behind a paywall / login: not bypassed"
         }
       ],
-      "checked_at": "2026-12-15T21:18:30Z",
+      "checked_at": "2026-12-28T08:38:25Z",
       "failures": 0,
       "final_url": "https://www.wbur.org/podcasts/circleround",
       "http_status": 200,
@@ -196,7 +189,7 @@
           "why": "robots.txt disallows this page"
         }
       ],
-      "checked_at": "2026-12-15T21:29:53Z",
+      "checked_at": "2026-12-28T08:38:25Z",
       "failures": 0,
       "final_url": "https://libbyapp.com/",
       "http_status": 0,
@@ -266,7 +259,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-15T21:35:52Z",
+      "checked_at": "2026-12-28T08:38:25Z",
       "failures": 0,
       "final_url": "https://www.moshikids.com/",
       "http_status": 200,
@@ -309,7 +302,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-22T08:39:22Z",
+      "checked_at": "2026-12-28T08:38:25Z",
       "failures": 0,
       "final_url": "https://pinna.fm/",
       "http_status": 200,
@@ -409,16 +402,16 @@
       "action": "RECHECK_REQUIRED",
       "changes": [
         {
-          "kind": "site_down",
-          "new": 202,
+          "kind": "not_checked",
+          "new": 0,
           "target": "https://www.storyberries.com/",
-          "why": ""
+          "why": "robots.txt did not answer: the site is not read (RFC 9309)"
         }
       ],
-      "checked_at": "2026-12-25T08:38:31Z",
+      "checked_at": "2026-12-28T08:38:25Z",
       "failures": 1,
       "final_url": "https://www.storyberries.com/",
-      "http_status": 202,
+      "http_status": 0,
       "ok": false
     },
     "storybooks-ukraine": {
@@ -440,7 +433,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-25T08:38:31Z",
+      "checked_at": "2026-12-28T08:38:25Z",
       "failures": 0,
       "final_url": "https://storylineonline.net/",
       "http_status": 200,
@@ -506,11 +499,38 @@
       "final_url": "https://www.uniteforliteracy.com/",
       "http_status": 200,
       "ok": true
+    },
+    "vooks": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-28T08:38:25Z",
+      "failures": 0,
+      "final_url": "https://www.vooks.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "yoto": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-28T08:38:25Z",
+      "failures": 0,
+      "final_url": "https://us.yotoplay.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "z-liubovyu-do-ditei": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2026-12-28T08:38:25Z",
+      "failures": 0,
+      "final_url": "https://www.youtube.com/@SonechkoProject",
+      "http_status": 200,
+      "ok": true
     }
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-25T08:38:31Z",
+    "checked_at": "2026-12-28T08:38:25Z",
     "duplicates": [],
     "issues": {
       "abuk": [
@@ -632,6 +652,13 @@
       "duplicates": 0,
       "pages_with_issues": 20,
       "problem_cards": 8
+    },
+    {
+      "avg_score": null,
+      "date": "2026-12-28",
+      "duplicates": 0,
+      "pages_with_issues": 20,
+      "problem_cards": 7
     }
   ]
 }

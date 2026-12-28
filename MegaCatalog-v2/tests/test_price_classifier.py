@@ -826,5 +826,98 @@ class CodeOrgRegressionTests(unittest.TestCase):
         self.assertEqual(detect_price(raw, self.facts), "freemium")
 
 
+class AuditDefect2RoleBasedClassificationTests(unittest.TestCase):
+    """Регрессионные тесты Дефекта 2 (audit 2026-12-27-kids-6-check-05):
+    классификация цены по смысловой роли утверждения.
+
+    - shipping / trial / scholarship_or_grant НЕ классифицируют
+      продукт как free;
+    - подтверждённая цена самого продукта (product_subscription /
+      product_one_time) или явное отрицание бесплатности продукта
+      (negated_product_free) → paid (freemium при одновременном
+      подтверждённом бесплатном тарифе самого продукта);
+    - закреплённые free-продукты владельца сохраняют контракт free.
+    """
+
+    # Reading Eggs: отрицание бесплатности продукта + цена подписки.
+    def test_reading_eggs_paid_by_negation_and_subscription(self):
+        facts = [
+            claim("f1", "The program isn't a free program.",
+                  excerpt="The program isn't a free program."),
+            claim("f2", "Annual subscription is £39.99.",
+                  excerpt="Annual subscription is £39.99."),
+        ]
+        tier = classify_price(facts)
+        self.assertEqual(tier, "paid")
+
+    # Mystery Science: подтверждённые платные тарифы продукта +
+    # ограниченная стипендия (scholarship_or_grant) — стипендия не
+    # делает продукт free, tariff продукта → paid.
+    def test_mystery_science_paid_with_scholarship_not_free(self):
+        facts = [
+            claim("f1", "Classroom subscription costs $2250 per year.",
+                  excerpt="Classroom subscription costs $2250 per year."),
+            claim("f2", "Free scholarships are available for eligible schools.",
+                  excerpt="Free scholarships are available for eligible schools."),
+        ]
+        tier = classify_price(facts)
+        self.assertEqual(tier, "paid")
+
+    # KiwiCo: free shipping — не подтверждение бесплатности продукта.
+    # Без цены продукта → unknown (не free).
+    def test_kiwico_free_shipping_not_free_product(self):
+        facts = [
+            claim("f1", "Free shipping is included with every order.",
+                  excerpt="Free shipping is included with every order."),
+        ]
+        tier = classify_price(facts)
+        self.assertNotEqual(tier, "free")
+        self.assertEqual(tier, "unknown")
+
+    # KiwiCo (продолжение): плоская подписка без цены → не free.
+    def test_kiwico_trial_and_shipping_do_not_give_free(self):
+        facts = [
+            claim("f1", "Try it free for the first month, free shipping included.",
+                  excerpt="Try it free for the first month, free shipping included."),
+        ]
+        tier = classify_price(facts)
+        # Trial + shipping — не подтверждённая бесплатность продукта.
+        self.assertNotEqual(tier, "free")
+
+    # Free tariff самого продукта + подтверждённая цена подписки → freemium.
+    def test_freemium_with_confirmed_subscription_price(self):
+        facts = [
+            claim("f1", "The basic plan of the product is free.",
+                  excerpt="The basic plan of the product is free."),
+            claim("f2", "The premium subscription is $9.99 per month.",
+                  excerpt="The premium subscription is $9.99 per month."),
+        ]
+        tier = classify_price(facts)
+        self.assertEqual(tier, "freemium")
+
+    # Закреплённые free-продукты владельца сохраняют контракт free
+    # (thumbnail-title-lab, nicheradar-ai, content-repurposer, koshorts-ai-studio).
+    def test_pinned_free_slugs_keep_contract(self):
+        for slug in ("thumbnail-title-lab", "nicheradar-ai",
+                     "content-repurposer", "koshorts-ai-studio"):
+            facts = [claim("f1", "The product is free to use.",
+                           excerpt="The product is free to use.")]
+            raw = {"name": slug, "slug": slug}
+            tier = detect_price(raw, facts)
+            self.assertEqual(tier, "free", f"pinned slug {slug} must stay free")
+
+    # Pinned slug с подтверждённым free-claim → контракт free сохраняется
+    # (закреплённые бесплатные продукты владельца не ломаются новым
+    # role-based классификатором).
+    def test_pinned_slug_confirmed_free_keeps_free(self):
+        for slug in ("thumbnail-title-lab", "nicheradar-ai",
+                     "content-repurposer", "koshorts-ai-studio"):
+            facts = [claim("f1", "The product is free to use.",
+                           excerpt="The product is free to use.")]
+            raw = {"name": slug, "slug": slug}
+            self.assertEqual(detect_price(raw, facts), "free",
+                             f"pinned slug {slug} must stay free")
+
+
 if __name__ == "__main__":
     unittest.main()

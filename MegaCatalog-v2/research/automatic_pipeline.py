@@ -9,6 +9,7 @@ def _clean_item_slug(slug: str, item_name: str) -> str:
 
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -21,7 +22,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from discovery.candidate_queue import CandidateQueue
-from research.research_engine import build_dossier, export_store_bundle, write_dossier
+from research.research_engine import (
+    build_dossier, canonicalize_url, export_store_bundle, write_dossier,
+)
 
 MAX_BYTES = 1_500_000
 TIMEOUT = 20
@@ -147,9 +150,15 @@ def fetch_page(url: str, *args, **kwargs):
                 target_status = int(_m.group(1))
     raw_text = _jina_fallback_raw(url)
     text = re.sub(r"\s+", " ", raw_text).strip()
+    # Дефект 1.3: не записываем final_url: url вслепую. Извлекаем
+    # реальный конечный адрес из ответа прокси (Final URL: ... /
+    # URL Source: ... в теле r.jina.ai) — иначе все страницы одного
+    # домена считаются разными по requested_url, а на самом деле
+    # это одна canonical страница (кейс Khan Academy Kids).
+    real_final = _extract_proxy_final_url(raw_text, url)
     return {
         "url": url,
-        "final_url": url,
+        "final_url": real_final,
         # Контракт результата fetch_page (Block B): direct и fallback
         # возвращают одинаковую структуру. http_status — HTTP-статус
         # соединения, через которое получен контент (fallback — 200 от
@@ -168,6 +177,22 @@ def fetch_page(url: str, *args, **kwargs):
         "target_http_status": target_status,
         "proxy_http_status": 200,
     }
+
+
+def _extract_proxy_final_url(raw_text: str, fallback_url: str) -> str:
+    """Извлечь реальный конечный URL из ответа fallback-прокси.
+
+    В теле r.jina.ai заголовки метаданных прокси содержат строки
+    ``Final URL: ...`` / ``URL Source: ...``. Если они есть —
+    сохраняем именно этот адрес; иначе — исходный requested_url.
+    """
+    if not raw_text:
+        return fallback_url
+    for pattern in (r"Final URL:\s*(\S+)", r"URL Source:\s*(\S+)"):
+        m = re.search(pattern, raw_text, re.I)
+        if m and m.group(1).lower().startswith(("http://", "https://")):
+            return m.group(1).rstrip(".,;)]}")
+    return fallback_url
 
 def app_data_root():
     if os.environ.get("MC_DATA"):
@@ -203,8 +228,27 @@ def process_one():
         fetched_at = utc_now()
         raw_sources = []
         fetch_results = []
+        # Дедупликация по каноническому final_url: одна canonical
+        # страница не должна считаться независимым источником даже
+        # при разных requested_url (кейс Khan Academy Kids: 21 запись
+        # с одним final_url).
+        seen_final_urls = set()
+
         for index, url in enumerate(urls):
             if not url:
+                continue
+            # Дефект 1.2: статические ассеты фильтруются ДО загрузки —
+            # JS-контроллеры, стили, изображения не могут стать
+            # источниками.
+            from research.content_validator import is_static_asset
+            if is_static_asset(url):
+                fetch_results.append({
+                    "requested_url": url,
+                    "final_url": url,
+                    "content_status": "static_asset",
+                    "status": "static_asset",
+                    "reason": "static_asset_filtered_before_fetch",
+                })
                 continue
             try:
                 page = fetch_page(url)
@@ -240,6 +284,38 @@ def process_one():
                         "excerpt": excerpt,
                         "locator": "HTML text extraction; beginning of visible page text",
                     })
+
+                # Дефект 1.3: дедупликация по каноническому final_url и
+                # хешу содержимого без заголовков метаданных прокси.
+                # Одна canonical страница — один источник, даже если
+                # пришли разные requested_url.
+                final_url = page.get("final_url") or page.get("url") or url
+                content_for_hash = re.sub(
+                    r"^\s*URL Source:\s*\S+\s*", "", page.get("text", ""),
+                    flags=re.I | re.M)
+                content_for_hash = re.sub(
+                    r"^\s*Final URL:\s*\S+\s*", "", content_for_hash,
+                    flags=re.I | re.M)
+                content_for_hash = re.sub(
+                    r"^\s*Markdown Content:[^\S\n]*\r?\n", "",
+                    content_for_hash, flags=re.I | re.M)
+                content_for_hash = re.sub(r"^\s+", "", content_for_hash)
+                content_hash = hashlib.sha256(
+                    content_for_hash.encode("utf-8", errors="replace")
+                ).hexdigest()
+                canon_final = canonicalize_url(final_url)
+                dedup_key = (canon_final, content_hash)
+                if dedup_key in seen_final_urls:
+                    fetch_results.append({
+                        "requested_url": url,
+                        "final_url": final_url,
+                        "content_status": "duplicate_content",
+                        "status": "duplicate_url",
+                        "reason": "duplicate_canonical_final_url",
+                    })
+                    continue
+                seen_final_urls.add(dedup_key)
+
                 host = urlparse(page["url"]).netloc.lower()
                 raw_sources.append({
                     "url": page["url"],

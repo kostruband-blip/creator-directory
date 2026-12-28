@@ -240,6 +240,77 @@ _NEGATED_FREE_PATTERNS = (
     re.compile(r"не\s+бесплатн", re.I),
 )
 
+# === Смысловые роли цены (Дефект 2) ===
+# Роли определяют, к чему относится ценовое утверждение: самому
+# продукту (subscription/one_time/free), доставке (shipping), пробному
+# периоду (trial) или стипендии/гранту (scholarship_or_grant).
+# shipping/trial/scholarship_or_grant НЕ классифицируют продукт как
+# free — они не подтверждают бесплатный доступ к продукту.
+
+# Роль shipping (доставка): бесплатная доставка — это не бесплатность
+# продукта.
+_SHIPPING_PATTERNS = (
+    re.compile(r"\bfree\s+shipping\b", re.I),
+    re.compile(r"\bshipping\s+(?:is\s+)?free\b", re.I),
+    re.compile(r"\bshipping\b", re.I),
+    re.compile(r"бесплатная\s+доставка", re.I),
+    re.compile(r"доставка\s+(?:бесплатн|free)", re.I),
+    re.compile(r"доставка", re.I),
+)
+
+# Роль trial (пробный период): уже покрыта _TRIAL_PATTERNS; роль
+# переиспользуется в агрегации.
+
+# Роль scholarship_or_grant (ограниченная стипендия/грант): это
+# не бесплатность продукта, а ограниченная финансовая помощь.
+_SCHOLARSHIP_PATTERNS = (
+    re.compile(r"\bscholarships?\b", re.I),
+    re.compile(r"\bgrants?\b", re.I),
+    re.compile(r"\bfinancial\s+aid\b", re.I),
+    re.compile(r"стипенди", re.I),
+    re.compile(r"грант", re.I),
+    re.compile(r"финансовая\s+помощ", re.I),
+)
+
+# Роль product_subscription: подтверждённая цена подписки на сам
+# продукт (в любой валюте) — это платный продукт.
+_PRODUCT_SUBSCRIPTION_PATTERNS = (
+    re.compile(r"\bsubscription\s+(?:is|costs?|prices?|at)\s*[$€£]", re.I),
+    re.compile(r"\bsubscription\s+(?:is|costs?|prices?)\s*\d", re.I),
+    re.compile(r"\bsubscription\s+price\b", re.I),
+    re.compile(r"\b(?:monthly|yearly|annual)\s+subscription\s+(?:is|costs?)", re.I),
+    re.compile(r"подписка\s+(?:стоит|costs|prices?)", re.I),
+    re.compile(r"подписка\s+(?:приходится|приходит)\s+[€£$]", re.I),
+    re.compile(r"цена\s+подписки", re.I),
+    re.compile(r"подписку\s+стоит", re.I),
+)
+
+# Роль product_one_time: подтверждённая разовая цена самого продукта.
+# Требует контекста продукта: общая формулировка «the price is $10»
+# без объекта не подтверждает цену самого продукта.
+_PRODUCT_ONE_TIME_PATTERNS = (
+    re.compile(r"\bone[- ]?time\s+(?:purchase|price|fee)\b", re.I),
+    re.compile(r"\bpurchase\s+(?:price|cost)\b", re.I),
+    re.compile(
+        r"\b(?:product|service|plan|subscription)\s+"
+        r"(?:price|cost)\s+(?:is|of)?\s*[$€£]",
+        re.I),
+    re.compile(r"\bproduct\s+costs?\s*[$€£]\d", re.I),
+    re.compile(r"единоразов(?:ая|ое)\s+(?:оплат|цена|покупк)", re.I),
+    re.compile(r"разовая\s+оплата", re.I),
+)
+
+# Явное отрицание бесплатности самого продукта.
+_NEGATED_PRODUCT_FREE_PATTERNS = (
+    re.compile(r"\bisn'?t\s+a\s+free\s+program\b", re.I),
+    re.compile(r"\bis\s+not\s+a\s+free\s+program\b", re.I),
+    re.compile(r"\bnot\s+a\s+free\s+program\b", re.I),
+    re.compile(r"\bnot\s+free\s+to\s+use\b", re.I),
+    re.compile(r"не\s+бесплатная\s+программа", re.I),
+    re.compile(r"не\s+бесплатный\s+продукт", re.I),
+    re.compile(r"не\s+бесплатн", re.I),
+)
+
 
 # --- Семантик-верификатор (доказательство смысла, не только цитаты) ---
 # Разделены два независимых признака:
@@ -315,9 +386,16 @@ def semantic_verifier(statement: str, quote: str) -> str:
     q_paid_features = q["paid_features"]
     q_paid_weak = q["paid_weak"]
     q_trial = q["trial"]
+    # Дефект 2: новые смысловые роли.
+    q_product_subscription = q["product_subscription"]
+    q_product_one_time = q["product_one_time"]
+    q_negated_product_free = q["negated_product_free"]
+    q_product_paid = (
+        q_product_subscription or q_product_one_time or q_negated_product_free)
     q_has_info = bool(
         q_free or q_free_scoped or q_mandatory or q_paid_plans
         or q_paid_features or q_paid_weak or q_trial
+        or q_product_paid
     )
     if not q_has_info:
         # Цитата без ценовой информации — не доказательство.
@@ -328,6 +406,12 @@ def semantic_verifier(statement: str, quote: str) -> str:
     s_mandatory = s["mandatory_payment"]
     s_paid_plans = s["paid_plans"]
     s_paid_features = s["paid_features"]
+    # Дефект 2: новые смысловые роли.
+    s_product_subscription = s["product_subscription"]
+    s_product_one_time = s["product_one_time"]
+    s_negated_product_free = s["negated_product_free"]
+    s_product_paid = (
+        s_product_subscription or s_product_one_time or s_negated_product_free)
     s_asserts_free = s_free or s_free_scoped
 
     # Негация бесплатности в цитате.
@@ -336,12 +420,19 @@ def semantic_verifier(statement: str, quote: str) -> str:
             return SEMANTIC_CONTRADICTED
         if s_mandatory and q_mandatory:
             return SEMANTIC_ENTAILED
+        if s_product_paid and q_product_paid:
+            # Утверждение платности (отрицание бесплатности / цена
+            # продукта) подтверждается цитатой с той же ролью.
+            return SEMANTIC_ENTAILED
         return SEMANTIC_INSUFFICIENT
 
     # Противоречия.
     if s_asserts_free and q_mandatory:
         return SEMANTIC_CONTRADICTED
     if s_mandatory and q_free:
+        return SEMANTIC_CONTRADICTED
+    if s_product_paid and q_free and not q_product_paid:
+        # Утверждение платности продукта, цитата — бесплатный продукт.
         return SEMANTIC_CONTRADICTED
 
     # Утверждение mandatory_payment.
@@ -350,6 +441,18 @@ def semantic_verifier(statement: str, quote: str) -> str:
         if q_mandatory:
             return SEMANTIC_ENTAILED
         # Наличие платных тарифов НЕ доказывает обязательность оплаты.
+        return SEMANTIC_INSUFFICIENT
+
+    # Утверждение платности самого продукта (цена подписки/разовой
+    # оплаты или отрицание бесплатности продукта).
+    if s_product_paid:
+        # Платность продукта следует из цитаты с той же ролью
+        # (цена продукта или отрицание его бесплатности).
+        if q_product_paid:
+            return SEMANTIC_ENTAILED
+        # Цитата с обязательной оплатой также подтверждает платность.
+        if q_mandatory:
+            return SEMANTIC_ENTAILED
         return SEMANTIC_INSUFFICIENT
 
     # Утверждение free (весь продукт).
@@ -435,7 +538,9 @@ def _classify_claim(fact: dict) -> dict:
 
     Возвращает словарь сигналов:
     {"free", "free_scoped", "trial", "mandatory_payment",
-     "paid_plans", "paid_features", "paid_weak"}.
+     "paid_plans", "paid_features", "paid_weak", "shipping",
+     "scholarship_or_grant", "product_subscription", "product_one_time",
+     "negated_product_free"}.
 
     free=True только при подтверждённой бесплатности ВСЕГО продукта/доступа
     (whole-product-объект или общий free без scope-объекта). free_scoped=True
@@ -443,6 +548,11 @@ def _classify_claim(fact: dict) -> dict:
 
     Платные сигналы по приоритету (первый совпавший):
     mandatory_payment > paid_plans > paid_features > paid_weak.
+
+    Смысловые роли (Дефект 2): shipping/trial/scholarship_or_grant НЕ
+    классифицируют продукт как free. product_subscription/product_one_time
+    — подтверждённая цена самого продукта → платность.
+    negated_product_free — явное отрицание бесплатности продукта → платность.
     """
     text = _claim_text(fact).lower()
     signals = {
@@ -453,31 +563,83 @@ def _classify_claim(fact: dict) -> dict:
         "paid_plans": False,
         "paid_features": False,
         "paid_weak": False,
+        "shipping": False,
+        "scholarship_or_grant": False,
+        "product_subscription": False,
+        "product_one_time": False,
+        "negated_product_free": False,
     }
 
     if _has_any(_TRIAL_PATTERNS, text):
         signals["trial"] = True
 
+    # Смысловые роли (не классифицируют продукт как free).
+    if _has_any(_SHIPPING_PATTERNS, text):
+        signals["shipping"] = True
+    if _has_any(_SCHOLARSHIP_PATTERNS, text):
+        signals["scholarship_or_grant"] = True
+    if _has_any(_PRODUCT_SUBSCRIPTION_PATTERNS, text):
+        signals["product_subscription"] = True
+    if _has_any(_PRODUCT_ONE_TIME_PATTERNS, text):
+        signals["product_one_time"] = True
+    if _has_any(_NEGATED_PRODUCT_FREE_PATTERNS, text):
+        signals["negated_product_free"] = True
+
     free_hit = _has_any(_FREE_PATTERNS, text)
     if free_hit:
-        # «free trial» / «пробный период» — не бесплатность продукта.
+        # «free trial» / «пробный период» / «try it free for the first
+        # month» — не бесплатность продукта.
         rest = re.sub(
-            r"\bfree\s+trial\b|пробн\w*\s+период|пробный\s+период",
+            r"\bfree\s+trial\b|\btry\s+it\s+free\b"
+            r"|\bfree\s+for\s+(?:the\s+)?(?:first\s+\w+\s+|[0-9]+\s*day)"
+            r"|пробн\w*\s+период|пробный\s+период",
             " ",
             text,
         )
         if _has_any(_FREE_PATTERNS, rest):
-            # Объект, на который направлен free-сигнал, проверяется по
-            # всему тексту claim: whole-продукт берёт приоритет над
-            # scoped (часть продукта).
-            has_whole = _has_any(_WHOLE_PRODUCT_PATTERNS, text)
-            has_scope = _has_any(_SCOPE_PATTERNS, text)
-            if has_whole:
-                signals["free"] = True
-            elif has_scope:
-                signals["free_scoped"] = True
+            # Дефект 2: free-сигнал, связанный только с доставкой
+            # («free shipping», «бесплатная доставка») — не подтверждает
+            # бесплатный продукт. Удаляем shipping-фразы и проверяем,
+            # остаётся ли free-сигнал.
+            rest_no_shipping = re.sub(
+                r"\bfree\s+shipping\b|shipping\s+(?:is\s+)?free\b"
+                r"|бесплатн\w*\s+доставка|доставка\s+(?:бесплатн\w*|free)",
+                " ",
+                rest,
+            )
+            # Дефект 2: free-сигнал, связанный только со стипендией/грантом
+            # («free scholarships») — не подтверждает бесплатный тариф
+            # самого продукта.
+            rest_no_grant = re.sub(
+                r"\bfree\s+scholarships?\b|\bfree\s+grants?\b"
+                r"|\bfinancial\s+aid\s+(?:is\s+)?(?:free|available)\b"
+                r"|бесплатн\w*\s+стипенди\w*|бесплатн\w*\s+гранты?\b",
+                " ",
+                rest,
+            )
+            only_shipping_free = (
+                signals["shipping"]
+                and not _has_any(_FREE_PATTERNS, rest_no_shipping))
+            only_grant_free = (
+                signals["scholarship_or_grant"]
+                and not _has_any(_FREE_PATTERNS, rest_no_grant))
+            if only_shipping_free or only_grant_free:
+                # Free-сигнал относится только к доставке / стипендии
+                # → не бесплатный продукт (кейсы KiwiCo / Mystery Science).
+                signals["free"] = False
+                signals["free_scoped"] = False
             else:
-                signals["free"] = True
+                # Объект, на который направлен free-сигнал, проверяется по
+                # всему тексту claim: whole-продукт берёт приоритет над
+                # scoped (часть продукта).
+                has_whole = _has_any(_WHOLE_PRODUCT_PATTERNS, text)
+                has_scope = _has_any(_SCOPE_PATTERNS, text)
+                if has_whole:
+                    signals["free"] = True
+                elif has_scope:
+                    signals["free_scoped"] = True
+                else:
+                    signals["free"] = True
 
     # open-source — НЕ автоматическое доказательство бесплатности.
 
@@ -490,6 +652,12 @@ def _classify_claim(fact: dict) -> dict:
         signals["paid_features"] = True
     elif _has_any(_PAID_WEAK_PATTERNS, text):
         signals["paid_weak"] = True
+
+    # Отрицание бесплатности продукта перекрывает free-сигнал в той же
+    # цитате: «isn't a free program» содержит «free», но это отрицание,
+    # а не подтверждение бесплатности продукта (кейс Reading Eggs).
+    if signals["negated_product_free"]:
+        signals["free"] = False
 
     return signals
 
@@ -529,13 +697,27 @@ def _trusted_price_tier(facts: list) -> str | None:
             return "unknown"
         if s["mandatory_payment"]:
             evidence_tier = "paid"
-        elif s["free"] and (s["paid_plans"] or s["paid_features"]):
+        elif s["free"] and (
+            s["paid_plans"] or s["paid_features"]
+            or s["product_subscription"] or s["product_one_time"]
+            or s["negated_product_free"]
+        ):
+            # Бесплатный тариф самого продукта + подтверждённая цена
+            # подписки/разовой оплаты или отрицание бесплатности → freemium.
             evidence_tier = "freemium"
         elif s["free"]:
             evidence_tier = "free"
+        elif (
+            s["product_subscription"] or s["product_one_time"]
+            or s["negated_product_free"]
+        ):
+            # Подтверждённая цена самого продукта или отрицание
+            # бесплатности — платный продукт.
+            evidence_tier = "paid"
         else:
-            # Только платные тарифы/функции, scoped-free или
-            # недостаточные сведения — недостаточно для price_tier.
+            # Только платные тарифы/функции, scoped-free, shipping,
+            # trial, scholarship_or_grant или недостаточные сведения —
+            # недостаточно для price_tier.
             evidence_tier = "unknown"
 
         if tier != evidence_tier:
@@ -599,11 +781,23 @@ def _aggregate_signals(pricing: list) -> dict:
         "mandatory_payment": False,
         "paid_plans": False,
         "paid_features": False,
+        "shipping": False,
+        "scholarship_or_grant": False,
+        "product_subscription": False,
+        "product_one_time": False,
+        "negated_product_free": False,
     }
     for fact in pricing:
         s = _classify_claim(fact)
         for key in signals:
             signals[key] = signals[key] or s[key]
+    # product_paid: подтверждённая цена самого продукта (подписка,
+    # разовая оплата) или явное отрицание бесплатности продукта.
+    signals["product_paid"] = (
+        signals["product_subscription"]
+        or signals["product_one_time"]
+        or signals["negated_product_free"]
+    )
     return signals
 
 
@@ -612,6 +806,15 @@ def _classify_from_signals(signals: dict) -> str:
 
     Единственный источник итоговой классификации. price_tier здесь
     не участвует — он может лишь наложить вето на результат.
+
+    Смысловые роли (Дефект 2):
+    - shipping/trial/scholarship_or_grant НЕ классифицируют продукт
+      как free;
+    - подтверждённая цена самого продукта (product_subscription /
+      product_one_time) или явное отрицание бесплатности продукта
+      (negated_product_free) дают paid;
+    - free + product_paid → freemium (бесплатный тариф самого продукта
+      плюс подтверждённая цена).
     """
     # Противоречие: подтверждённый бесплатный продукт + обязательная оплата.
     if signals["free"] and signals["mandatory_payment"]:
@@ -619,6 +822,14 @@ def _classify_from_signals(signals: dict) -> str:
 
     # Обязательная оплата за использование — платный продукт.
     if signals["mandatory_payment"]:
+        return "paid"
+
+    # Подтверждённая цена самого продукта или отрицание его бесплатности.
+    if signals["product_paid"]:
+        if signals["free"]:
+            # Бесплатный тариф самого продукта + подтверждённая цена
+            # подписки/разовой оплаты → freemium.
+            return "freemium"
         return "paid"
 
     # Бесплатный продукт/доступ.
@@ -634,6 +845,7 @@ def _classify_from_signals(signals: dict) -> str:
 
     # Только наличие платных тарифов/функций — не платный продукт.
     # Наличие платных тарифов НЕ доказывает обязательную оплату.
+    # shipping/trial/scholarship_or_grant сами по себе не дают free.
     if signals["paid_plans"] or signals["paid_features"]:
         return "unknown"
 
@@ -733,7 +945,8 @@ def detect_price(raw, facts):
         has_unscoped_free = any(
             _classify_claim(f)["free"] for f in pricing)
         if not has_unscoped_free:
-            # Pinned без corroboration — классификация по claims.
+            # Pinned без corroboration — классификация по claims
+            # (старый контракт: pinned не перекрывает доказательства).
             return classify_price(facts)
 
     # 3. Строгая классификация по claims (агрегация + вето price_tier).
