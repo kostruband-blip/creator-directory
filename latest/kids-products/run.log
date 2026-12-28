@@ -1,0 +1,63 @@
+CLEAN_START_OK: {"archive_wiped": 1, "stale_queue_removed": 0}
+[19:40:02] models.list key#23ea73: selected=21
+[19:40:03] models.list key#d4230f: selected=21
+[19:40:03] models.list key#1f2837: selected=21
+[19:40:04]   OK  #1 key#23ea73 | gemini-3.5-flash-lite (1.6s, step=1)
+SKIP_URL: scratchjr https://www.scratchjr.org thin_page_874
+BATCH QUEUED: 0
+QUEUE_EMPTY
+QUEUE_EMPTY
+QUEUE_EMPTY
+QUEUE_EMPTY
+QUEUE_EMPTY
+QUEUE_EMPTY
+(node:702245) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+AUTO_APPROVED | Audible Kids | supported=13 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Bark       | supported=33 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | BitDegree  | supported=13 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | BusyKid    | supported=25 rejected=2 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Code.org   | supported=15 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Coolmath Games | supported=34 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Cosmic Kids Yoga | supported=13 rejected=4 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Curious World | supported=26 rejected=3 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Detmir     | supported=18 rejected=11 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Duolingo   | supported=7 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Epic       | supported=13 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Google Family Link | supported=25 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Green Kid Crafts | supported=29 rejected=3 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | HOMER      | supported=25 rejected=11 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Hooked on Phonics | supported=19 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Kahoot!    | supported=30 rejected=31 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Khan Academy Kids | supported=35 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | KiwiCo     | supported=18 rejected=2 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Lingokids  | supported=14 rejected=0 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Minecraft Education | supported=29 rejected=10 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Mobicip    | supported=24 rejected=5 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Mystery Science | supported=41 rejected=14 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Night Zookeeper | supported=32 rejected=18 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Outschool  | supported=10 rejected=9 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Prodigy Math | supported=18 rejected=4 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Raddish Kids | supported=40 rejected=2 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Reading Eggs | supported=37 rejected=2 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Toca Boca  | supported=22 rejected=9 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Tynker     | supported=23 rejected=1 | seo=APPROVE qg=APPROVE index=true
+AUTO_APPROVED | Vozrast    | supported=9 rejected=4 | seo=APPROVE qg=APPROVE index=true
+(node:702256) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXPORT_CACHE: cached=30 new_or_updated=0
+EXPORT_OK: auto_approved=30 publication_approved=0 quarantined=0 -> /var/lib/megacatalog-kids-products/exports/auto-approved-dataset.json
+TAB_SUGGEST_IDLE: new=5 < 8
+BUILT FULL CARDS: 30 ['audible-kids', 'bark', 'bitdegree', 'busykid', 'code-org', 'coolmath-games', 'cosmic-kids-yoga', 'curious-world', 'detmir', 'duolingo', 'epic', 'google-family-link', 'green-kid-crafts', 'homer', 'hooked-on-phonics', 'kahoot', 'khan-academy-kids', 'kiwico', 'lingokids', 'minecraft-education', 'mobicip', 'mystery-science', 'night-zookeeper', 'outschool', 'prodigy-math', 'raddish-kids', 'reading-eggs', 'toca-boca', 'tynker', 'vozrast']
+SEO_OK: linked=30 sitemap_urls=31 origin=https://megacatalog-kids-products.vercel.app
+[19:40:09] models.list key#23ea73: selected=21
+[19:40:09] models.list key#d4230f: selected=21
+[19:40:09] models.list key#1f2837: selected=21
+[19:40:09]   ERR #1 key#23ea73 | gemini-3.5-flash-lite -> HTTP 503 (scope=model, cd=60s)
+[19:40:22]   OK  #2 key#d4230f | gemini-3.5-flash-lite (6.0s, step=2)
+[19:40:29]   OK  #1 key#d4230f | gemini-3.5-flash-lite (5.8s, step=1)
+[19:40:31]   OK  #1 key#d4230f | gemini-3.5-flash-lite (1.4s, step=1)
+I18N_ROOT_INDEX: copied ru/index.html -> site-live/index.html
+I18N_OK: langs=ru,uk,en pages_per_lang=31 sitemap_urls=93
+ARCHIVE_OK: {"approved": 30, "archived": [], "archive_dir": null, "queue_kept": 36}
+DEPLOY_OK: https://megacatalog-kids-products.vercel.app verified

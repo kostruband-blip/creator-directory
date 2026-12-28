@@ -146,7 +146,8 @@ class FetchPageContractTests(unittest.TestCase):
                                   side_effect=RuntimeError("proxy down")):
             with self.assertRaises(RuntimeError) as cm:
                 ap.fetch_page(self.url)
-        self.assertIn("proxy down", str(cm.exception))
+        self.assertIn("fetch failed: RuntimeError", str(cm.exception))
+        self.assertNotIn("proxy down", str(cm.exception))
 
     def test_short_direct_explicit_non_200_status(self):
         # Короткий прямой ответ с явным http_status (206).
@@ -196,14 +197,14 @@ class FetchPageContractTests(unittest.TestCase):
         # Не записан вслепую requested url.
         self.assertNotEqual(pg["final_url"], self.url)
 
-    def test_fallback_final_url_falls_back_to_requested_url(self):
-        # Без маркеров прокси final_url = requested url (старый контракт).
+    def test_fallback_final_url_unknown_is_null(self):
+        # CHECK-08: without proxy metadata the actual final URL is unknown.
         with mock.patch.object(ap, "_fetch_page_direct",
                                side_effect=_http_error(404)), \
                 mock.patch.object(ap, "_jina_fallback_raw",
                                   return_value=LONG_TEXT):
             pg = ap.fetch_page(self.url)
-        self.assertEqual(pg["final_url"], self.url)
+        self.assertIsNone(pg["final_url"])
 
     def test_extract_proxy_final_url_variants(self):
         # Разные вариации маркеров прокси.
@@ -372,7 +373,7 @@ class ProcessOnePageUsabilityTests(unittest.TestCase):
         self.assertEqual(fr["target_http_status"], 404)
         self.assertEqual(fr["proxy_http_status"], 200)
         # Безусловный отказ: не пригодно, не попадает в raw_sources.
-        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(fr["content_status"], "soft_404")
         self.assertEqual(fr["reason"], "target_http_404_explicit")
         # Запись отказа не содержит captured-контент и не тянется в sources.
         self.assertNotIn("excerpt_captured", fr)
@@ -386,7 +387,7 @@ class ProcessOnePageUsabilityTests(unittest.TestCase):
         report, sources = self._run_process_one(
             {"https://e3.example/": page})
         fr = report["fetch_results"][0]
-        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(fr["content_status"], "soft_404")
         self.assertEqual(fr.get("reason", ""), "target_http_404_explicit")
         self.assertEqual(sources, [])
 
@@ -400,7 +401,7 @@ class ProcessOnePageUsabilityTests(unittest.TestCase):
         fr = report["fetch_results"][0]
         self.assertEqual(fr["target_http_status"], 404)
         self.assertEqual(fr["proxy_http_status"], 200)
-        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(fr["content_status"], "soft_404")
         self.assertEqual(sources, [])
 
 
@@ -469,7 +470,7 @@ class ProcessOneFallbackTests(unittest.TestCase):
         page["target_http_status"] = 404
         report = self._run_process_one(page)
         fr = report["fetch_results"][0]
-        self.assertEqual(fr["content_status"], "http_error")
+        self.assertEqual(fr["content_status"], "soft_404")
         self.assertEqual(fr["reason"], "target_http_404_explicit")
         self.assertEqual(fr["target_http_status"], 404)
         self.assertEqual(fr["proxy_http_status"], 200)
@@ -520,7 +521,9 @@ class ProcessOneFallbackTests(unittest.TestCase):
                 .read_text(encoding="utf-8"))
         fr = report["fetch_results"][0]
         self.assertIn("error", fr)
-        self.assertIn("boom", fr["error"])
+        self.assertEqual(fr["error"],"RuntimeError")
+        self.assertIsNone(fr["final_url"])
+        self.assertFalse(fr["usable"])
 
 
 class StaticAssetAndDedupTests(unittest.TestCase):
@@ -628,6 +631,21 @@ class StaticAssetAndDedupTests(unittest.TestCase):
         # raw_sources содержит ровно один источник.
         self.assertEqual(len(sources), 1)
         self.assertEqual(sources[0]["url"], url_a)
+
+    def test_conflicting_final_url_versions_are_both_diagnostic(self):
+        url_a="https://kids.example/a"
+        url_b="https://kids.example/b"
+        page_a=_fallback_page(LONG_TEXT,url=url_a)
+        page_b=_fallback_page(LONG_TEXT+" Different published terms.",url=url_b)
+        page_a["final_url"]=page_b["final_url"]="https://kids.example/page"
+        report,sources=self._run_process_one({url_a:page_a,url_b:page_b})
+        self.assertEqual(sources,[])
+        for result in report["fetch_results"]:
+            self.assertEqual(result["content_status"],"source_conflict")
+            self.assertFalse(result["usable"])
+            for key in ("run_id","request_id","requested_url","final_url","target_http_status","proxy_http_status","raw_http"):
+                self.assertIn(key,result)
+        self.assertEqual(len(report["raw_http"]),2)
 
     def test_dedup_content_hash_ignores_proxy_metadata_headers(self):
         # Два разных requested_url, один canonical final_url, текст

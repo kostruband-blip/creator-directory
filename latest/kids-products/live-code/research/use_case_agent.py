@@ -234,50 +234,70 @@ def _independence_confirmed(name: str, quote: str, brand: str,
     return True, "independence_statement_bound_to_candidate"
 
 
-def classify_alternative(alt: dict, item_name: str, brand: str,
-                         source_map: dict) -> dict:
-    """AUD-07: классификация альтернативы с сохранением доказательства.
+def _relationship_evidence(name: str, item_name: str, source_map: dict) -> dict | None:
+    """Explicit, candidate-bound relationship sentences, not name/category overlap.
 
-    Принятая альтернатива сохраняет URL, цитату, тип свидетельства,
-    причину принятия. Неподтверждённая независимость — rejected
-    (independence_unverified); неоднозначная принадлежность —
-    ownership_unverified (не принимается автоматически).
+    source_map must contain official, validated pages at production call sites.
+    The same owner must be evidenced separately for the candidate and subject.
+    No product-name blacklist or integration/technology-platform inference.
     """
-    name = _WS(alt.get("name"))
-    quote = _WS(alt.get("exact_quote"))
-    su = _WS(alt.get("source_url"))
-    base = {"candidate_name": name or None, "source_url": su or None,
-            "quote": quote or None}
-    # Сначала принадлежность бренду (ownership_unverified без
-    # подтверждённого контекста), затем собственная функция.
-    if brand and _same_brand_or_company(name, brand):
-        if _brand_ownership_confirmed(name, brand, list(source_map.values())):
-            return {**base, "decision": "rejected",
-                    "reason": "same_brand_product",
-                    "evidence_kind": "brand_ownership_context"}
-        return {**base, "decision": "rejected", "reason": "ownership_unverified",
-                "evidence_kind": "ownership_context_insufficient"}
-    if _is_own_feature(name, item_name, list(source_map.values())):
-        return {**base, "decision": "rejected", "reason": "own_feature"}
-    if not quote or len(quote) < 10:
-        return {**base, "decision": "rejected", "reason": "not_comparable"}
-    text = source_map.get(su)
-    if text is None:
-        return {**base, "decision": "rejected", "reason": "not_comparable",
-                "detail": "source_not_found"}
-    existence = quote.lower() in text.lower()
-    if not existence:
-        return {**base, "decision": "rejected", "reason": "not_comparable",
-                "detail": "quote_not_in_source"}
-    confirmed, evidence_kind = _independence_confirmed(
-        name, quote, brand, su, text)
+    import hashlib
+    def bound(value):
+        return r"(?<!\w)" + re.escape(value) + r"(?!\w)"
+    owners = {}
+    for product in (name,item_name):
+        found = []
+        for url,text in source_map.items():
+            for sentence in re.split(r"[.\n;]+", str(text)):
+                pattern = bound(product)+r"\s+(?:is|was)\s+(?:a |an )?(?:product|brand|service|subsidiary|company)\s+(?:of|owned by)\s+([^.;\n]+)"
+                reverse = r"([^.;\n]+?)\s+(?:owns|acquired)\s+"+bound(product)+r"$"
+                owned = bound(product)+r"\s+(?:is|was)\s+owned by\s+([^.;\n]+)"
+                branded = bound(product)+r"\s+(?:is|was)\s+(?:a |an )([^.;\n]+?)\s+(?:company|product|brand)$"
+                match = (re.search(pattern,sentence,re.I) or re.search(owned,sentence,re.I)
+                         or re.search(branded,sentence.strip(),re.I) or re.search(reverse,sentence.strip(),re.I))
+                if match and not _NEGATION.search(sentence):
+                    owner = re.sub(r"[^\w]","",match.group(1).lower())
+                    found.append((owner,url,sentence.strip(),hashlib.sha256(str(text).encode()).hexdigest()))
+        owners[product]=found
+    def decision(reason, entries):
+        return {"reason":reason,"relationship":reason,"verification_status":"verified",
+                "relationship_evidence":[{"source_url":u,"quote":q,"source_text_sha256":h} for _,u,q,h in entries]}
+    for owner,url,quote,digest in owners.get(name,[]):
+        if owner==re.sub(r"[^\w]","",item_name.lower()):
+            return decision("same_company_product",[(owner,url,quote,digest)])
+        for target in owners.get(item_name,[]):
+            if owner and owner==target[0]:return decision("same_company_product",[(owner,url,quote,digest),target])
+    for url,text in source_map.items():
+        for sentence in re.split(r"[.\n;]+",str(text)):
+            if _NEGATION.search(sentence):continue
+            for relation, pattern in (
+                ("own_feature",bound(name)+r"\s+is\s+(?:a |an )?(?:built-in )?feature of\s+"+bound(item_name)),
+                ("white_label",bound(name)+r"\s+is\s+(?:a |an )?white[- ]label (?:product|solution|offering) (?:of|for)\s+"+bound(item_name)),
+                ("partner_program",bound(name)+r"\s+is\s+(?:part of |a product in )?"+bound(item_name)+r"(?:'s)?\s+(?:partner|reseller) (?:program|offering)")):
+                if re.search(pattern,sentence,re.I):
+                    return decision(relation,[("",url,sentence.strip(),hashlib.sha256(str(text).encode()).hexdigest())])
+    return None
+
+
+def classify_alternative(alt: dict, item_name: str, brand: str,
+                         source_map: dict, *, official_sources=None) -> dict:
+    name,quote,su=(_WS(alt.get(k)) for k in ("name","exact_quote","source_url"))
+    base={"candidate_name":name or None,"candidate_url":alt.get("url"),
+          "source_url":su or None,"quote":quote or None}
+    official = source_map if official_sources is None else {u:t for u,t in source_map.items() if u in official_sources}
+    relation = _relationship_evidence(name,item_name,official) if name else None
+    if relation:
+        return {**base,"decision":"rejected",**relation,"evidence_kind":"official_relationship_statement"}
+    if not name or not quote or len(quote)<10 or su not in source_map or quote.lower() not in source_map[su].lower():
+        reason="ownership_unverified" if name and _same_brand_or_company(name,brand) else "not_comparable"
+        return {**base,"decision":"rejected","reason":reason,"verification_status":"unverified"}
+    # A similar name, integration or common partner alone is not ownership.
+    confirmed,kind=_independence_confirmed(name,quote,"",su,source_map[su])
     if not confirmed:
-        return {**base, "decision": "rejected",
-                "reason": "independence_unverified",
-                "evidence_kind": evidence_kind}
-    return {**base, "decision": "accepted",
-            "evidence_kind": evidence_kind,
-            "accept_reason": "independence_statement_bound_to_candidate"}
+        return {**base,"decision":"rejected","reason":"independence_unverified",
+                "evidence_kind":kind,"verification_status":"unverified"}
+    return {**base,"decision":"accepted","evidence_kind":kind,
+            "accept_reason":"independence_statement_bound_to_candidate","verification_status":"verified"}
 
 
 def validate_use_case(uc: dict, page_texts: list[str], *,
@@ -400,7 +420,7 @@ def validate_use_case(uc: dict, page_texts: list[str], *,
     missing.append(f"partial_workflow_{supported_steps}_of_{len(workflow)}")
     return "partial", missing
 
-def _collect_pages(base_url: str, bundle: dict) -> list[dict]:
+def _collect_pages(base_url: str, bundle: dict, run_dir=None) -> list[dict]:
     urls = []
     for s in bundle.get("sources") or []:
         u = _WS(s.get("url"))
@@ -414,18 +434,61 @@ def _collect_pages(base_url: str, bundle: dict) -> list[dict]:
             if cand not in urls:
                 urls.append(cand)
     pages = []
+    from research.automatic_pipeline import write_raw_http
+    from research.content_validator import classify_page, classify_fetch_failure
+    diagnostics = []
     for u in urls[:6]:
         try:
             pg = _fetch_with_fallback(u)
-            txt = _WS(pg.get("text") or pg.get("raw_text") or "")
-            if len(txt) >= 350:
-                pages.append({
-                    "url": pg.get("url") or u,
-                    "type": _classify_source_type(pg.get("url") or u, base_url),
-                    "text": txt[:8000],
-                })
-        except Exception:
+        except Exception as error:
+            info = classify_fetch_failure(error)
+            failed = getattr(error, "page", {})
+            if run_dir is not None:
+                write_raw_http(run_dir, getattr(error,"request_id",None) or os.urandom(16).hex(),
+                    {**failed,**info,"requested_url":u},"fetch_failed",run_dir.name)
+            diagnostics.append({"requested_url":u,"final_url":None,
+                "request_id":getattr(error,"request_id",None),"run_id":run_dir.name if run_dir else None,**info})
             continue
+        validation = classify_page(pg)
+        pg.update(validation)
+        raw = None
+        rid = pg.get("request_id") or os.urandom(16).hex()
+        if run_dir is not None:
+            raw = write_raw_http(run_dir, rid, pg, validation["content_status"],run_dir.name)
+            if raw.get("save_error"):
+                validation.update(usable=False,reason="raw_archive_unavailable")
+        diagnostics.append({"requested_url":u,"final_url":pg.get("final_url"),"request_id":rid,
+            "run_id":run_dir.name if run_dir else None,**validation,"raw_http":raw})
+        if not validation["usable"]:
+            continue
+        txt = pg.get("text") or ""
+        if len(txt) >= 350:
+            import hashlib
+            body_hash = (raw or {}).get("sha256")
+            pages.append({
+                "url": pg.get("url") or u,"requested_url":u,"final_url":pg.get("final_url"),
+                "type": _classify_source_type(pg.get("url") or u, base_url),
+                "source_type": _classify_source_type(pg.get("url") or u, base_url),
+                "content_type":pg.get("content_type"),**validation,
+                "text":txt, "request_id":rid,"raw_http":raw,"body_sha256":body_hash,
+                "run_id":run_dir.name if run_dir else None,
+                "material_id":hashlib.sha256((str(run_dir)+":"+rid+":"+str(body_hash)).encode()).hexdigest(),
+            })
+    from research.gemini_pipeline import _gemini_dedup_key
+    versions = {}
+    for page in pages:
+        key,digest = _gemini_dedup_key(page,page["url"])
+        versions.setdefault(key,set()).add(digest)
+    conflicting = {key for key,digests in versions.items() if len(digests)>1}
+    rejected_ids = {page["request_id"] for page in pages
+                    if _gemini_dedup_key(page,page["url"])[0] in conflicting}
+    for row in diagnostics:
+        if row.get("request_id") in rejected_ids:
+            row.update(usable=False,content_status="source_conflict",reason="conflicting_canonical_url_versions")
+    pages = [page for page in pages if page["request_id"] not in rejected_ids]
+    if run_dir is not None:
+        (run_dir/"use-case-source-materials.json").write_text(json.dumps(pages,ensure_ascii=False,indent=2)+"\n")
+        (run_dir/"use-case-fetch-results.json").write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2)+"\n")
     return pages
 
 def run_for_slug(slug: str) -> dict:
@@ -440,12 +503,15 @@ def run_for_slug(slug: str) -> dict:
     # AUD-09: schema gate до использования содержимого.
     from scripts.schema_version import validate_artifact_version
     validate_artifact_version(bundle, "evidence-store")
+    from research.source_materials import trusted_claim_ids, load_run_materials
+    trusted_ids, _ = trusted_claim_ids(bundle,run_dir)
+    saved_materials, _ = load_run_materials(run_dir)
     item_name = bundle.get("itemName") or slug
     base_url = next(
         (s.get("url") for s in (bundle.get("sources") or []) if s.get("type") == "official" and s.get("url")),
         "",
     )
-    pages = _collect_pages(base_url, bundle)
+    pages = _collect_pages(base_url, bundle, run_dir=run_dir)
     if not pages:
         payload = {
             "evidence_status": "insufficient",
@@ -504,13 +570,26 @@ def run_for_slug(slug: str) -> dict:
             assessments = {}
     claims_by_statement = {}
     for c in bundle.get("claims") or []:
-        if isinstance(c, dict) and c.get("statement"):
+        if isinstance(c, dict) and c.get("id") in trusted_ids and c.get("statement"):
             claims_by_statement[_WS(c["statement"]).lower()] = c.get("id")
 
-    def _verifier(statement, excerpt, source_url):
+    def _verifier(statement, excerpt, source_url, claim_id=None):
         """Soхранённый ответ verifier по statement claim."""
         cid = claims_by_statement.get(_WS(statement).lower())
-        if not cid:
+        if not cid or cid != claim_id:
+            return None
+        from research.research_engine import canonicalize_url
+        canonical = canonicalize_url(source_url)
+        old_hashes = {m.get("body_sha256") for m in saved_materials
+                      if canonicalize_url(m.get("url") or "")==canonical}
+        fresh_hashes = {(p.get("raw_http") or {}).get("sha256") for p in pages
+                        if canonicalize_url(p.get("url") or "")==canonical}
+        if not old_hashes or None in fresh_hashes or fresh_hashes != old_hashes:
+            return None
+        claim = next((c for c in bundle.get("claims",[]) if c.get("id")==cid),{})
+        source_ids = {s["id"] for s in bundle.get("sources",[]) if canonicalize_url(s.get("url") or "")==canonicalize_url(source_url)}
+        if not any(e.get("id") in claim.get("evidenceIds",[]) and e.get("sourceId") in source_ids
+                   and _WS(e.get("excerpt"))==_WS(excerpt) for e in bundle.get("evidence",[])):
             return None
         rec = assessments.get(cid) or {}
         v = rec.get("verdict")
@@ -518,6 +597,10 @@ def run_for_slug(slug: str) -> dict:
 
     checked_ucs = []
     for i, uc in enumerate(raw_ucs, 1):
+        for evidence in uc.get("evidence") or []:
+            matches = [page for page in pages if page.get("url")==evidence.get("source_url")]
+            if len(matches)==1:
+                evidence.update({k:matches[0].get(k) for k in ("request_id","run_id","material_id","body_sha256","raw_http")})
         status, miss = validate_use_case(
             uc, page_texts, canonical_index=canonical_index,
             verifier=_verifier)
@@ -542,7 +625,8 @@ def run_for_slug(slug: str) -> dict:
         if not isinstance(alt, dict):
             rejected_alts.append({"name": "", "reason": "not_comparable"})
             continue
-        result = classify_alternative(alt, item_name, brand, source_map)
+        result = classify_alternative(alt, item_name, brand, source_map,
+            official_sources={p["url"] for p in pages if p.get("type") in {"official","docs","pricing"}})
         if result.get("decision") == "accepted":
             checked_alts.append(alt)
             checked_alts[-1]["accept_evidence"] = {
@@ -552,10 +636,7 @@ def run_for_slug(slug: str) -> dict:
                 "accept_reason": result.get("accept_reason"),
             }
         else:
-            rejected_alts.append({
-                "name": _WS(alt.get("name")) or None,
-                "reason": result.get("reason"),
-            })
+            rejected_alts.append({"name":_WS(alt.get("name")) or None, **result})
     # Нуль валидных внешних альтернатив — явная диагностика.
     alternatives_diagnostics = {
         "valid_count": len(checked_alts),

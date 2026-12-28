@@ -54,6 +54,10 @@ def copy_latest_run(slug: str, runs_root: pathlib.Path, bucket: str):
 ds_p = MC_EXPORTS_DIR / "auto-approved-dataset.json"
 ds = json.loads(ds_p.read_text(encoding="utf-8")) if ds_p.exists() else {}
 # AUD-09: schema gate на approved-dataset до использования.
+import pathlib as _p, sys as _s
+_root = str(_p.Path(__file__).resolve().parent.parent)
+if _root not in _s.path:
+    _s.path.insert(0, _root)
 from scripts.schema_version import validate_artifact_version as _validate_ds2
 _validate_ds2(ds, "approved-dataset")
 items = ds if isinstance(ds, list) else (ds.get("items") or [])
@@ -113,6 +117,7 @@ if _ds_status_p.exists():
         _deploy_status = {}
 
 from scripts.schema_version import CURRENT_SCHEMA_VERSION
+from research.publication_reporting import publication_summary
 
 status = {
     "schema_version": CURRENT_SCHEMA_VERSION,  # AUD-09: run-manifest
@@ -125,8 +130,7 @@ status = {
     "deployment_url": _deploy_status.get("deployment_url"),
     "production_verified": _deploy_status.get("production_verified"),
     "deployment_error": _deploy_status.get("deployment_error"),
-    "approved_count": len(approved_slugs),
-    "approved_slugs": approved_slugs,
+    **publication_summary(items),
     "last_rejected": rejected_report,
     "legacy_missing_count": len(lt.get("missing") or []),
     "legacy_attempted_count": len(lt.get("attempted") or []),

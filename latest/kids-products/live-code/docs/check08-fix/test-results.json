@@ -1,0 +1,53 @@
+[
+  {
+    "log": "python-final.log",
+    "command": [
+      "python3",
+      "-u",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "cwd": "MegaCatalog-v2",
+    "exit": 1
+  },
+  {
+    "log": "node-final.log",
+    "command": [
+      "bash",
+      "-c",
+      "node --test tests/*.test.mjs"
+    ],
+    "cwd": "MegaCatalog-v2",
+    "exit": 1
+  },
+  {
+    "log": "check08-final.log",
+    "command": [
+      "python3",
+      "-u",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_check08_flow.py"
+    ],
+    "cwd": "MegaCatalog-v2",
+    "exit": 0
+  },
+  {
+    "log": "faq-final.log",
+    "command": [
+      "node",
+      "--test",
+      "tests/faq-sanitize.test.mjs",
+      "tests/draft-faq-journal.test.mjs"
+    ],
+    "cwd": "MegaCatalog-v2",
+    "exit": 0
+  }
+]
