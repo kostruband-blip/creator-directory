@@ -1,0 +1,69 @@
+{
+  "code_head_sha": "67cd2e3cfcac4deddaf29abe8f2f173e23b906fe",
+  "baseline_sha": "7b98569ff71e1c95a0618db6b436a3137619d1e0 (merge-base с main)",
+  "python_suite": {
+    "total": 523,
+    "passed": 522,
+    "failures": 1,
+    "failing": [
+      "test_research_engine.ResearchEngineReworkTests.test_r415_item_identity_and_unique_canonical_source_urls"
+    ],
+    "baseline_confirmed": "падает на чистом 701dba4 (worktree /tmp/mc-baseline) — не регрессия",
+    "note": "+33 новых теста (20 recheck + 13 raw-http) поверх 490 baseline"
+  },
+  "node_suite": {
+    "total": 147,
+    "passed": 139,
+    "failures": 8,
+    "failure_sets_base_vs_head": "identical (diff пуст) — все 8 baseline",
+    "failing": [
+      "R7-08 (R7-02): enforces all Claim reference integrity and malformed element checks",
+      "buildAndWriteStaticSite writes deterministic bundle and refuses non-empty outDir",
+      "buildStaticSiteFromExportDir verifies export directory before building site",
+      "stage14-site-generator: adaptDatasetToSiteItems filters unpublished, synthetic and bad slugs",
+      "stage14-site-generator: buildInMemoryArtifactBundle returns validated UTF-8 sorted Map",
+      "stage14-site-generator: deterministic locales, slug filter, sitemap and manifest",
+      "stage14-site-generator: rejects non-https origin",
+      "stage14-site-generator: renders escaped item title and localized summary in memory"
+    ]
+  },
+  "compileall": {
+    "status": "PASS",
+    "scope": "research scripts tests"
+  },
+  "comparator": {
+    "script": "scripts/compare_test_failures.py (изолированные worktrees, симметрично)",
+    "python_status": "BASELINE_FAILURE",
+    "node_status": "BASELINE_FAILURE",
+    "verdict": "новых блокирующих регрессий нет",
+    "report_saved": "comparator-report.json"
+  },
+  "candidate_queue": {
+    "status": "PASS (в составе suite: queue тесты)"
+  },
+  "atomicity_durability": {
+    "status": "PASS (test_atomic_io 30 + test_raw_http_replayability 13)"
+  },
+  "replay": {
+    "status": "PASS",
+    "network_calls": 0,
+    "socket_blocked": true,
+    "fingerprint_sha256": "8a927515ac21b1e4…",
+    "semantic_stage": "PASS ×6 (независимая перепроверка)"
+  },
+  "network_isolation": {
+    "status": "PASS",
+    "mechanism": "adapter + self_check + socket-level блок"
+  },
+  "artifact_integrity": {
+    "status": "PASS",
+    "verify_corpus": "52/52 checksums, archive sha256 match",
+    "regression_fixed": "тесты recheck писали отчёты в корпус (мутировали) — исправлено: out_path в temp + тест-страж неизменности"
+  },
+  "repeat_run_identical_inputs": {
+    "status": "PASS",
+    "build_full_cards": "site trees byte-identical ×2",
+    "replay_fingerprint": "M-1 детерминирован (без duration_s)"
+  },
+  "new_regressions": "нет"
+}

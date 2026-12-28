@@ -243,7 +243,7 @@ class HonestBoundaryTests(unittest.TestCase):
     def test_stored_contradicted_not_recomputable_free(self):
         rd = _make_run(self.dir, assessments={
             "clm-1": {"verdict": "contradicted", "reason": "model said so"}})
-        report = recheck_run_dir(rd)
+        report = recheck_run_dir(rd, out_path=self.dir / "r.json")
         self.assertEqual(
             report["comparison"]["categories"]["clm-1"],
             "not_recomputable_free")
@@ -251,7 +251,7 @@ class HonestBoundaryTests(unittest.TestCase):
     def test_invalid_stored_verdict_flagged(self):
         rd = _make_run(self.dir, assessments={
             "clm-1": {"verdict": "excellent", "reason": "bogus"}})
-        report = recheck_run_dir(rd)
+        report = recheck_run_dir(rd, out_path=self.dir / "r.json")
         self.assertEqual(
             report["comparison"]["categories"]["clm-1"],
             "invalid_stored_verdict")
@@ -259,7 +259,7 @@ class HonestBoundaryTests(unittest.TestCase):
     def test_report_metadata_states_mechanism(self):
         rd = _make_run(self.dir, assessments={
             "clm-1": {"verdict": "entailed", "reason": ""}})
-        report = recheck_run_dir(rd)
+        report = recheck_run_dir(rd, out_path=self.dir / "r.json")
         self.assertIn("NOT recomputed", report["mechanism"])
 
     def test_fold_normalization_shared_with_production(self):
@@ -276,8 +276,12 @@ class RealCorpusTests(unittest.TestCase):
     """Реальные данные Regression Corpus V1 (kids-6, 20261224-155238Z)."""
 
     def test_abcmouse_full_pass(self):
-        rd = CORPUS_RUN / "abcmouse" / "gemini-runs" / "20261224-152002-285012"
-        report = recheck_run_dir(rd)
+        with tempfile.TemporaryDirectory() as od:
+            rd = (CORPUS_RUN / "abcmouse" / "gemini-runs"
+                  / "20261224-152002-285012")
+            # out_path в temp: корпус read-only, отчёты внутрь НЕ пишутся
+            # (регрессия: без out_path recheck_run_dir мутировал корпус).
+            report = recheck_run_dir(rd, out_path=Path(od) / "r.json")
         ind = report["independent"]["summary"]
         self.assertEqual(ind["claims_total"], 18)
         self.assertEqual(ind["structural_defects"], 0)
@@ -288,9 +292,10 @@ class RealCorpusTests(unittest.TestCase):
             report["comparison"]["counts"]["consistent_deterministic"], 18)
 
     def test_little_passports_numeric_gate_visible(self):
-        rd = (CORPUS_RUN / "little-passports" / "gemini-runs"
-              / "20261224-152819-828725")
-        report = recheck_run_dir(rd)
+        with tempfile.TemporaryDirectory() as od:
+            rd = (CORPUS_RUN / "little-passports" / "gemini-runs"
+                  / "20261224-152819-828725")
+            report = recheck_run_dir(rd, out_path=Path(od) / "r.json")
         ind = report["independent"]["summary"]
         self.assertEqual(ind["claims_total"], 32)
         self.assertEqual(ind["structural_defects"], 0)
@@ -300,6 +305,29 @@ class RealCorpusTests(unittest.TestCase):
         cmp_counts = report["comparison"]["counts"]
         self.assertEqual(cmp_counts["downgrade_required_missing_numbers"], 0)
         self.assertEqual(cmp_counts["contradicted_by_structure"], 0)
+
+    def test_corpus_immutable_after_rechecks(self):
+        # Страж: перепроверки (в т.ч. с out_path) НЕ мутируют корпус —
+        # все 52 файла совпадают с checksums.sha256.
+        import hashlib
+        corpus = CORPUS_RUN.parents[1]
+        expect = {}
+        for line in (corpus / "checksums.sha256").read_text(
+                encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            digest, _, rel = line.partition("  ")
+            expect[rel.strip()] = digest
+        checked = 0
+        for rel, digest in expect.items():
+            f = corpus / rel
+            if not f.exists():
+                continue
+            self.assertEqual(
+                hashlib.sha256(f.read_bytes()).hexdigest(), digest, rel)
+            checked += 1
+        self.assertEqual(checked, 53)  # архив + 52 JSON
 
     def test_recheck_report_written_to_out_dir(self):
         with tempfile.TemporaryDirectory() as od:
