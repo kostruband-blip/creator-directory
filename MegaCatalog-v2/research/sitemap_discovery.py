@@ -115,26 +115,67 @@ def _classify_cached(url, serialized_metadata):
 
 
 class Robots:
-    """RFC-style longest applicable agent/rule matching; Allow wins equal length."""
+    """RFC-style longest applicable agent/rule matching; Allow wins equal length.
+
+    Implements explicit parse states (case: Panda Tree):
+    - parsed: all non-empty/non-comment lines are recognized directives
+    - partial: recognized rules (incl. Disallow) applied, warnings recorded
+    - unknown_directives: unknown directives ignored (neither Allow nor Disallow),
+      recognized Disallow rules preserved
+    - malformed: syntactically damaged lines present, not treated as fully parsed,
+      recognized Disallow rules preserved
+    """
+    _KNOWN_DIRECTIVES = {"user-agent", "allow", "disallow", "sitemap", "crawl-delay", "host"}
+
     def __init__(self, text, agent):
         self.sitemaps, self.sitemap_overflow, groups = [], False, []
+        self.warnings, self.unknown_directives, self.malformed_lines = [], [], []
+        self.recognized_directive_count = 0
         agents, rules, has_rules = [], [], False
-        for line in text.lstrip("\ufeff").splitlines():
-            line = line.split("#", 1)[0].strip()
+        for lineno, raw_line in enumerate(text.lstrip("\ufeff").splitlines(), 1):
+            line = raw_line.split("#", 1)[0].strip()
+            if not line:
+                continue
             if ":" not in line:
+                self.malformed_lines.append({"line": lineno, "reason": "missing_colon"})
+                self.warnings.append(f"line {lineno}: missing ':' delimiter")
                 continue
             key, value = (v.strip() for v in line.split(":", 1))
             key = key.lower()
+            if not key or not re.fullmatch(r"[a-z0-9_-]+", key):
+                self.malformed_lines.append({"line": lineno, "reason": "invalid_directive_name"})
+                self.warnings.append(f"line {lineno}: invalid directive syntax")
+                continue
+            if key not in self._KNOWN_DIRECTIVES:
+                self.unknown_directives.append({"line": lineno, "directive": key})
+                self.warnings.append(f"line {lineno}: unknown directive '{key}' ignored")
+                continue
+            self.recognized_directive_count += 1
             if key == "sitemap":
-                if len(self.sitemaps) < 1000:
+                if value and len(self.sitemaps) < 1000:
                     self.sitemaps.append(value)
+                elif not value:
+                    self.malformed_lines.append({"line": lineno, "reason": "empty_sitemap"})
+                    self.warnings.append(f"line {lineno}: empty sitemap directive")
                 else:
                     self.sitemap_overflow = True
             elif key == "user-agent":
+                if not value:
+                    self.malformed_lines.append({"line": lineno, "reason": "empty_user_agent"})
+                    self.warnings.append(f"line {lineno}: empty user-agent directive")
+                    continue
                 if has_rules:
                     groups.append((agents, rules)); agents, rules, has_rules = [], [], False
                 agents.append(value.lower())
-            elif key in {"allow", "disallow"} and agents:
+            elif key in {"allow", "disallow"}:
+                if not agents:
+                    self.warnings.append(f"line {lineno}: '{key}' before user-agent preserved under wildcard")
+                    # Preserve Disallow even in syntactically damaged files.
+                    if key == "disallow" and value:
+                        rules.append((False, value))
+                        agents = ["*"]
+                        has_rules = True
+                    continue
                 has_rules = True
                 if value:
                     rules.append((key == "allow", value))
@@ -142,6 +183,14 @@ class Robots:
         specificity = lambda names: max([len(n) for n in names if n != "*" and n in agent.lower()] or ([0] if "*" in names else [-1]))
         best = max([specificity(names) for names, _ in groups] or [-1])
         self.rules = [rule for names, rules in groups if best >= 0 and specificity(names) == best for rule in rules]
+        if self.malformed_lines and self.recognized_directive_count == 0:
+            self.parse_status = "malformed"
+        elif self.malformed_lines:
+            self.parse_status = "partial"
+        elif self.unknown_directives:
+            self.parse_status = "unknown_directives" if self.recognized_directive_count == 0 else "partial"
+        else:
+            self.parse_status = "parsed"
 
     def allowed(self, url):
         p = urlsplit(normalize_url(url))
@@ -248,6 +297,8 @@ class Discovery:
         self.registry.execute("CREATE TABLE origins(id TEXT, origin TEXT, UNIQUE(id,origin))")
         self.registry.execute("CREATE TABLE hints(cache_key TEXT PRIMARY KEY, payload TEXT)")
         self.count = 0
+        self.origin_seq = 0
+        self.profile_fallback_diag = None
         self.events = (root / "discovery-events.jsonl").open("x", encoding="utf-8")
         self.seen_files = set()
         self.map_attempts = 0
@@ -266,6 +317,21 @@ class Discovery:
             self.map_hosts.add(host)
             self.policy.allowed_hosts.add(host)
 
+    def _discovery_sources_for_id(self, uid):
+        rows = self.registry.execute("SELECT origin FROM origins WHERE id=?", (uid,)).fetchall()
+        sources = []
+        for (raw,) in rows:
+            o = json.loads(raw)
+            sources.append({
+                "discovery_method": o.get("discovery_method"),
+                "discovery_source_url": o.get("discovery_source_url") or o.get("source_origin"),
+                "source_sitemap_url": o.get("source_sitemap_url"),
+                "discovered_at": o.get("discovered_at"),
+                "discovery_seq": o.get("discovery_seq"),
+                "requested_url": o.get("requested_url"),
+            })
+        return sorted(sources, key=lambda x: (x.get("discovery_seq") if x.get("discovery_seq") is not None else 0, x.get("discovery_method") or ""))
+
     def metadata(self, url):
         try:
             key = normalize_url(url)
@@ -275,7 +341,9 @@ class Discovery:
         if not row:
             return {}
         record = json.loads(row[0])
-        return {k:record.get(k) for k in ("url_id", "discovery_method", "source_sitemap_url", "source_origin", "depth")}
+        out = {k:record.get(k) for k in ("url_id", "discovery_method", "source_sitemap_url", "source_origin", "depth")}
+        out["discovery_sources"] = self._discovery_sources_for_id(record["url_id"])
+        return out
 
     def add(self, url, method, source, sitemap=None, lastmod=None, metadata=None, depth=0):
         try:
@@ -285,11 +353,20 @@ class Discovery:
             self.event("unsafe_or_invalid_url", source_method=method)
             return
         uid = hashlib.sha256((self.run_id + ":" + key).encode()).hexdigest()
-        origin = {"requested_url":url,"discovery_method":method,"source_origin":source,"source_sitemap_url":sitemap}
+        self.origin_seq += 1
+        origin = {
+            "requested_url": url,
+            "discovery_method": method,
+            "discovery_source_url": source,
+            "source_origin": source,
+            "source_sitemap_url": sitemap if sitemap is not None else None,
+            "discovered_at": now(),
+            "discovery_seq": self.origin_seq,
+        }
         exists = self.registry.execute("SELECT payload FROM urls WHERE id=?", (uid,)).fetchone()
         if exists:
             self.registry.execute("INSERT OR IGNORE INTO origins VALUES(?,?)", (uid,json.dumps(origin)))
-            self.event("exact_normalized_duplicate", url_id=uid)
+            self.event("exact_normalized_duplicate", url_id=uid, discovery_method=method)
             return key
         if self.count >= self.config["max_urls"]:
             self.event("registry_limit_reached")
@@ -305,11 +382,11 @@ class Discovery:
         reasons = [*reasons, "official_origin" if urlsplit(key).hostname in self.official else "external_origin_not_evidence"]
         exclusion = None if urlsplit(key).hostname in self.page_hosts else "non_official_host"
         record = {"url_id":uid,"run_id":self.run_id,"requested_url":url,"normalized_url":key,
-                  "source_origin":source,"source_sitemap_url":sitemap,"discovery_method":method,
-                  "lastmod":lastmod,"discovery_timestamp":now(),"classification":kind,
+                  "source_origin":source,"source_sitemap_url":sitemap if sitemap is not None else None,"discovery_method":method,
+                  "lastmod":lastmod,"discovery_timestamp":origin["discovered_at"],"classification":kind,
                   "classification_stage":"preliminary","expected_categories":TYPE_CATEGORIES[kind],"relevance_score":score,"relevance_reasons":reasons,
                   "fetch_priority":score,"fetch_status":"excluded" if exclusion else "pending",
-                  "exclusion_reason":exclusion,"depth":depth,"metadata":metadata or {}}
+                  "exclusion_reason":exclusion,"depth":depth,"metadata":metadata or {},"redirect_chain":[]}
         self.registry.execute("INSERT INTO urls VALUES(?,?,?)", (uid,key,json.dumps(record)))
         self.registry.execute("INSERT INTO origins VALUES(?,?)", (uid,json.dumps(origin)))
         self.count += 1
@@ -367,21 +444,55 @@ class Discovery:
         data, info = self.resource(origin + "/robots.txt", "robots")
         code = info["target_http_status"]
         state, parser = "unknown", None
+        robots_state = "unknown"
+        warnings = []
         if code in {404,410}:
             state = "missing_no_rules"  # policy, not a fictitious Allow directive
+            robots_state = "missing_no_rules"
         elif code in {401,403}:
             state = "denied"
+            robots_state = "denied"
+        elif info.get("error"):
+            state = "unknown"
+            robots_state = "network_error"
+            warnings.append(f"robots fetch error: {info['error']}")
         elif info["status"] == "received_unvalidated":
             try:
                 text = data.decode(info.get("charset") or "utf-8-sig", errors="strict").lstrip("\ufeff")
             except (LookupError, UnicodeError):
                 text = data.decode("utf-8-sig", errors="replace")
+                warnings.append("robots decode fallback to utf-8 replace")
+            looks_html = bool(re.search(r"<\s*(?:!doctype|html)", text, re.I))
+            looks_blocked = bool(re.search(r"captcha|target url returned error|access denied", text, re.I))
             comments_only = not any(line.split("#",1)[0].strip() for line in text.splitlines())
-            if b"\x00" not in data and not re.search(r"<\s*(?:!doctype|html)|captcha|target url returned error|access denied", text, re.I) and (comments_only or re.search(r"(?im)^\s*(?:user-agent|sitemap)\s*:", text)):
-                parser, state = Robots(text, USER_AGENT), "parsed"
+            if b"\x00" in data:
+                state = "unknown"
+                robots_state = "malformed"
+                warnings.append("robots response contains NUL bytes")
+            elif looks_html or looks_blocked:
+                # Never treat an HTML/block page as valid robots, record malformed explicitly.
+                state = "unknown"
+                robots_state = "malformed"
+                warnings.append("robots response looks like HTML or block page")
+            else:
+                parser = Robots(text, USER_AGENT)
+                warnings.extend(parser.warnings)
+                if comments_only:
+                    state = "parsed"
+                    robots_state = "parsed"
+                else:
+                    state = parser.parse_status
+                    robots_state = parser.parse_status
                 if parser.sitemap_overflow:
                     self.event("robots_sitemap_directive_limit")
         info["status"] = "robots_"+state
+        info["robots_state"] = robots_state
+        if warnings:
+            info["warnings"] = warnings
+        if parser is not None:
+            info["unknown_directives"] = parser.unknown_directives
+            info["malformed_lines"] = parser.malformed_lines
+            info["recognized_rules_count"] = len(parser.rules)
         self.robots[origin] = (parser, state)
         return parser, state
 
@@ -391,7 +502,90 @@ class Discovery:
         p = urlsplit(normalize_url(url))
         origin = p.scheme+"://"+p.netloc
         parser, state = self.load_robots(origin)
-        return parser.allowed(url) if parser else state == "missing_no_rules"
+        if parser is not None and state in {"parsed", "partial", "unknown_directives", "malformed"}:
+            return parser.allowed(url)
+        return state == "missing_no_rules"
+
+    def apply_profile_path_fallback(self, suffixes, base_url=None, *, max_per_category=2):
+        """Controlled post-discovery fallback for uncovered categories only.
+
+        Neither a parsed robots.txt nor finding >=1 internal link disables
+        profile_paths. Decision is made after URL Registry formation and
+        evaluation of required informational category coverage: only suffixes
+        targeting uncovered categories are added, skipping already-discovered
+        normalized URLs, with explicit diagnostic reasons.
+        """
+        base = str(base_url or self.initial).rstrip("/")
+        covered = set()
+        existing_urls = set()
+        for (payload,) in self.registry.execute("SELECT payload FROM urls"):
+            r = json.loads(payload)
+            existing_urls.add(r["normalized_url"])
+            if r.get("exclusion_reason") == "non_official_host":
+                continue
+            for c in TYPE_CATEGORIES.get(r.get("classification"), []):
+                covered.add(c)
+        uncovered = sorted(set(CATEGORIES) - covered)
+        diag = {
+            "enabled": bool(self.config.get("profile_paths")),
+            "covered_categories_before": sorted(covered),
+            "uncovered_categories": uncovered,
+            "added_urls": [],
+            "skipped_existing_urls": [],
+            "skipped_covered_suffixes": [],
+            "reason": "",
+        }
+        if not self.config.get("profile_paths"):
+            diag["reason"] = "profile_paths_disabled_in_config"
+            self.profile_fallback_diag = diag
+            self.event("profile_paths_fallback", fallback_reason=diag["reason"], **{k: v for k, v in diag.items() if k != "reason"})
+            return diag
+        if not uncovered:
+            diag["reason"] = "all_required_categories_already_covered"
+            self.profile_fallback_diag = diag
+            self.event("profile_paths_fallback", fallback_reason=diag["reason"], **{k: v for k, v in diag.items() if k != "reason"})
+            return diag
+        added_per_cat = {c: 0 for c in uncovered}
+        generic_added = 0
+        max_generic = 2
+        for suffix in (suffixes or []):
+            s = str(suffix or "").strip()
+            if not s:
+                continue
+            candidate = base + (s if s.startswith("/") else "/" + s)
+            try:
+                norm = normalize_url(candidate)
+            except (UnsafeURL, TypeError):
+                continue
+            if norm in existing_urls:
+                diag["skipped_existing_urls"].append(norm)
+                continue
+            kind, _score, _reasons = classify(norm)
+            targets = [c for c in TYPE_CATEGORIES.get(kind, []) if c in added_per_cat and added_per_cat[c] < max_per_category]
+            if not targets:
+                if not TYPE_CATEGORIES.get(kind) and uncovered and generic_added < max_generic:
+                    targets = uncovered[:1]
+                    generic_added += 1
+                    fallback_kind = "uncovered_category_generic_probe"
+                else:
+                    diag["skipped_covered_suffixes"].append(s)
+                    continue
+            else:
+                fallback_kind = "uncovered_category_fallback"
+            self.add(candidate, "profile_path", base)
+            existing_urls.add(norm)
+            diag["added_urls"].append({"url": norm, "targets": targets, "reason": fallback_kind})
+            for c in targets:
+                added_per_cat[c] += 1
+        diag["reason"] = (
+            "added_bounded_profile_paths_for_uncovered_categories"
+            if diag["added_urls"]
+            else "no_eligible_profile_paths_for_uncovered_categories"
+        )
+        self.profile_fallback_diag = diag
+        self.event("profile_paths_fallback", fallback_reason=diag["reason"], **{k: v for k, v in diag.items() if k != "reason"})
+        self.registry.commit()
+        return diag
 
     def discover(self):
         p = urlsplit(self.initial)
@@ -491,8 +685,12 @@ class Discovery:
         meta = parser.meta
         final = page.get("final_url") or url
         kind, score, reasons = classify(final, meta)
+        redirect_chain = []
+        if final and normalize_url(final) != normalize_url(url):
+            redirect_chain.append({"from": url, "to": final})
         self.update(url,fetch_status="validated",classification=kind,classification_stage="content_metadata",
-                    metadata=meta,final_url=page.get("final_url"),body_sha256=page.get("body_sha256"),relevance_score=score,relevance_reasons=reasons)
+                    metadata=meta,final_url=page.get("final_url"),body_sha256=page.get("body_sha256"),
+                    relevance_score=score,relevance_reasons=reasons,redirect_chain=redirect_chain)
         for c in TYPE_CATEGORIES[kind]:
             self.checked[c].append(url)
         row = self.metadata(url)
@@ -564,6 +762,7 @@ class Discovery:
         with (self.root/"discovery-origins.jsonl").open("w",encoding="utf-8") as origins:
             for uid, origin in self.registry.execute("SELECT id,origin FROM origins"):
                 origins.write(json.dumps({"url_id":uid,**json.loads(origin)},ensure_ascii=False)+"\n")
+        registry_entries = []
         with (self.root/"discovery-urls.jsonl").open("w",encoding="utf-8") as out:
             for uid,payload in self.registry.execute("SELECT id,payload FROM urls ORDER BY url"):
                 r = json.loads(payload)
@@ -571,10 +770,31 @@ class Discovery:
                     r["fetch_status"] = "not_selected"
                     r["exclusion_reason"] = reason
                     self.registry.execute("UPDATE urls SET payload=? WHERE id=?",(json.dumps(r),uid))
+                sources = self._discovery_sources_for_id(uid)
+                r["discovery_sources"] = sources
                 r["origins"] = [json.loads(o[0]) for o in self.registry.execute("SELECT origin FROM origins WHERE id=? LIMIT 64",(uid,))]
                 r["origins_total"] = self.registry.execute("SELECT COUNT(*) FROM origins WHERE id=?",(uid,)).fetchone()[0]
                 r["all_origins_file"] = "discovery-origins.jsonl"
                 out.write(json.dumps(r,ensure_ascii=False)+"\n")
+                registry_entries.append({
+                    "url_id": r["url_id"],
+                    "normalized_url": r["normalized_url"],
+                    "requested_url": r["requested_url"],
+                    "final_url": r.get("final_url"),
+                    "redirect_chain": r.get("redirect_chain") or [],
+                    "classification": r["classification"],
+                    "expected_categories": r["expected_categories"],
+                    "fetch_status": r["fetch_status"],
+                    "exclusion_reason": r.get("exclusion_reason"),
+                    "discovery_sources": sources,
+                })
+        (self.root/"url-registry.json").write_text(json.dumps({
+            "schema_version": 1,
+            "run_id": self.run_id,
+            "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+            "profile_paths_fallback": self.profile_fallback_diag,
+            "entries": registry_entries,
+        }, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
         coverage = {c:{"candidates":0,"eligible_candidates":0,"candidate_sufficient":False,"checked_pages":[],"claim_support":[],
                        "missing":"no_confirmed_claims_yet","stop_reason":reason} for c in CATEGORIES}
         for (payload,) in self.registry.execute("SELECT payload FROM urls"):
@@ -588,7 +808,44 @@ class Discovery:
                     coverage[c]["checked_pages"].append(r["normalized_url"])
         (self.root/"discovery-coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n")
         (self.root/"discovery-files.json").write_text(json.dumps(self.files,ensure_ascii=False,indent=2)+"\n")
-        (self.root/"discovery-config.json").write_text(json.dumps(self.config,ensure_ascii=False,indent=2)+"\n")
+        (self.root/"discovery-config.json").write_text(json.dumps({
+            **self.config,
+            "profile_paths_fallback": self.profile_fallback_diag,
+        },ensure_ascii=False,indent=2)+"\n")
+        manifest = {
+            "schema_version": 1,
+            "run_id": self.run_id,
+            "files": [
+                "discovery-files.json",
+                "url-registry.json",
+                "discovery-coverage.json",
+                "discovery-config.json",
+                "discovery-urls.jsonl",
+                "discovery-origins.jsonl",
+                "discovery-events.jsonl",
+            ],
+            "robots": [
+                {
+                    "url": f.get("url"),
+                    "status": f.get("status"),
+                    "request_id": f.get("request_id"),
+                    "raw_http": f.get("raw_http"),
+                }
+                for f in self.files if f.get("resource_kind") == "robots"
+            ],
+            "sitemaps": [
+                {
+                    "url": f.get("url"),
+                    "status": f.get("status"),
+                    "discovery_method": f.get("discovery_method"),
+                    "entries": f.get("entries", 0),
+                    "request_id": f.get("request_id"),
+                    "raw_http": f.get("raw_http"),
+                }
+                for f in self.files if f.get("resource_kind") == "sitemap"
+            ],
+        }
+        (self.root/"discovery-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n", encoding="utf-8")
         self.events.close()
         self.registry.commit()
         self.registry.close()

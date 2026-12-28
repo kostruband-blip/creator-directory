@@ -1,0 +1,393 @@
+{
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Хочется создавать яркие и необычные рисунки на камнях, используя неоновые цвета.",
+      "target_user": "дети от 6 лет и подростки, увлекающиеся творчеством",
+      "workflow": [
+        "открыть набор Zap! Extra Neon Rock Painting",
+        "использовать 48-страничную книгу и выбрать один из более чем 20 дизайнов",
+        "взять 6 больших речных камней, 5 красок (включая 3 неона) и 2 кисти для создания яркого рисунка"
+      ],
+      "expected_output": "готовые яркие расписанные неоновые камни",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.67)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+          "source_type": "official",
+          "exact_quote": "Create your own really cool neon rock art with this eye-catching Zap! Extra Neon Rock Painting kit! This kit contains everything that you need to create your own bright rock art designs, with over 20 gorgeous designs to pick from what will you make today?",
+          "supports": "описание набора для росписи неоновых камней",
+          "request_id": "dce092c959a64bdfabeb98faa2d6867d",
+          "run_id": "20261228-200713-105291",
+          "material_id": "a5cd2b008f88272f25bd3b797d8edba7d684e410392912f93f494e67eb5fa915",
+          "body_sha256": "1edbb745f71b3c2b3f3e6f58f04bee15eeaea8f4af1c5dad1d6fb7fd45fbb237",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "dce092c959a64bdfabeb98faa2d6867d",
+            "run_id": "20261228-200713-105291",
+            "attempt_id": "dce092c959a64bdfabeb98faa2d6867d:0",
+            "attempt_index": 0,
+            "url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+            "requested_url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+            "final_url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+            "via": "direct",
+            "transport_url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-GB",
+              "ETag": "W/\"sfr:computation:v2:ff706ce19afeb90e089b8da4c3575f9baca2db1a1ac17fa47b0cfbb1563736e1:52038d2dc2eaf3b0e69765a807bd7d18\"",
+              "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-GB",
+              "ETag": "W/\"sfr:computation:v2:ff706ce19afeb90e089b8da4c3575f9baca2db1a1ac17fa47b0cfbb1563736e1:52038d2dc2eaf3b0e69765a807bd7d18\"",
+              "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 743532,
+            "sha256": "1edbb745f71b3c2b3f3e6f58f04bee15eeaea8f4af1c5dad1d6fb7fd45fbb237",
+            "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/dce092c959a64bdfabeb98faa2d6867d-d773951ae05a8dc9-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-28T20:12:47Z",
+            "elapsed_ms": 205,
+            "error": null,
+            "outcome": "received",
+            "url_id": null,
+            "discovery_method": null,
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok",
+            "attempt_records": [
+              {
+                "schema_version": 1,
+                "kind": "raw-http",
+                "request_id": "dce092c959a64bdfabeb98faa2d6867d",
+                "run_id": "20261228-200713-105291",
+                "attempt_id": "dce092c959a64bdfabeb98faa2d6867d:0",
+                "attempt_index": 0,
+                "url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+                "requested_url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+                "final_url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+                "via": "direct",
+                "transport_url": "https://www.curiousuniverse.co.uk/products/zap-extra-neon-rock-painting",
+                "fallback_reason": null,
+                "http_status": 200,
+                "target_http_status": 200,
+                "proxy_http_status": null,
+                "content_type": "text/html",
+                "charset": "utf-8",
+                "headers": {
+                  "Content-Type": "text/html; charset=utf-8",
+                  "Content-Language": "en-GB",
+                  "ETag": "W/\"sfr:computation:v2:ff706ce19afeb90e089b8da4c3575f9baca2db1a1ac17fa47b0cfbb1563736e1:52038d2dc2eaf3b0e69765a807bd7d18\"",
+                  "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+                },
+                "response_headers": {
+                  "Content-Type": "text/html; charset=utf-8",
+                  "Content-Language": "en-GB",
+                  "ETag": "W/\"sfr:computation:v2:ff706ce19afeb90e089b8da4c3575f9baca2db1a1ac17fa47b0cfbb1563736e1:52038d2dc2eaf3b0e69765a807bd7d18\"",
+                  "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+                },
+                "body_truncated": false,
+                "bytes": 743532,
+                "sha256": "1edbb745f71b3c2b3f3e6f58f04bee15eeaea8f4af1c5dad1d6fb7fd45fbb237",
+                "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/dce092c959a64bdfabeb98faa2d6867d-d773951ae05a8dc9-0.body",
+                "body_representation": "response_bytes",
+                "received_at": "2026-12-28T20:12:47Z",
+                "elapsed_ms": 205,
+                "error": null,
+                "outcome": "received",
+                "url_id": null,
+                "discovery_method": null,
+                "source_sitemap_url": null,
+                "content_status": "valid_content",
+                "usable": true,
+                "reason": "ok"
+              }
+            ]
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Хочется научиться смешивать ингредиенты и создавать собственные бальзамы для губ и скрабы.",
+      "target_user": "подростки и любители косметических DIY-наборов",
+      "workflow": [
+        "изучить 48-страничную книгу из набора Zap! Extra Mix & Make Lip Balm Kit, содержащую информацию об уходе за губами",
+        "использовать ингредиенты из набора (18г масла ши, восковые чипсы, ягодный ароматизатор, палочку для перемешивания, тюбики для бальзама)",
+        "следовать рецептам, чтобы сделать 13 бальзамов и скрабов для губ"
+      ],
+      "expected_output": "собственные блески, бальзамы и скрабы для губ",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.36)",
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+          "source_type": "official",
+          "exact_quote": "Zap! Extra Mix & Make Lip Balm Kit contains a 48-page book filled with information about lip care, plus step-by-step instructions for making your very own glossy lip balms and simple lip scrubs, as well as the ingredients to get started straight away!",
+          "supports": "описание набора для создания бальзамов для губ",
+          "request_id": "4f452e78f53047e2a41a97fcd4e47253",
+          "run_id": "20261228-200713-105291",
+          "material_id": "6f5b95f8c16f919b1630f8268692c24c19fc5c73ad560a368ba69f1e2e2c5a21",
+          "body_sha256": "f41cf2298648041752437db3aacafcbe114b67deafe10b0de94b6d35c4052b76",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "4f452e78f53047e2a41a97fcd4e47253",
+            "run_id": "20261228-200713-105291",
+            "attempt_id": "4f452e78f53047e2a41a97fcd4e47253:0",
+            "attempt_index": 0,
+            "url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+            "requested_url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+            "final_url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+            "via": "direct",
+            "transport_url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-GB",
+              "ETag": "W/\"sfr:computation:v2:dda0213e6390a158ae1fe7a59939f2d24edd8cf9b32998fe2ff90475ef24bfc6:7a4c97e116adccda6ea4bb94f2fdbe10\"",
+              "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-GB",
+              "ETag": "W/\"sfr:computation:v2:dda0213e6390a158ae1fe7a59939f2d24edd8cf9b32998fe2ff90475ef24bfc6:7a4c97e116adccda6ea4bb94f2fdbe10\"",
+              "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 760834,
+            "sha256": "f41cf2298648041752437db3aacafcbe114b67deafe10b0de94b6d35c4052b76",
+            "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/4f452e78f53047e2a41a97fcd4e47253-fc9db3253010dfd0-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-28T20:12:47Z",
+            "elapsed_ms": 234,
+            "error": null,
+            "outcome": "received",
+            "url_id": null,
+            "discovery_method": null,
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok",
+            "attempt_records": [
+              {
+                "schema_version": 1,
+                "kind": "raw-http",
+                "request_id": "4f452e78f53047e2a41a97fcd4e47253",
+                "run_id": "20261228-200713-105291",
+                "attempt_id": "4f452e78f53047e2a41a97fcd4e47253:0",
+                "attempt_index": 0,
+                "url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+                "requested_url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+                "final_url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+                "via": "direct",
+                "transport_url": "https://www.curiousuniverse.co.uk/products/zap-extra-mix-make-lip-balm-kit",
+                "fallback_reason": null,
+                "http_status": 200,
+                "target_http_status": 200,
+                "proxy_http_status": null,
+                "content_type": "text/html",
+                "charset": "utf-8",
+                "headers": {
+                  "Content-Type": "text/html; charset=utf-8",
+                  "Content-Language": "en-GB",
+                  "ETag": "W/\"sfr:computation:v2:dda0213e6390a158ae1fe7a59939f2d24edd8cf9b32998fe2ff90475ef24bfc6:7a4c97e116adccda6ea4bb94f2fdbe10\"",
+                  "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+                },
+                "response_headers": {
+                  "Content-Type": "text/html; charset=utf-8",
+                  "Content-Language": "en-GB",
+                  "ETag": "W/\"sfr:computation:v2:dda0213e6390a158ae1fe7a59939f2d24edd8cf9b32998fe2ff90475ef24bfc6:7a4c97e116adccda6ea4bb94f2fdbe10\"",
+                  "Date": "Mon, 28 Dec 2026 20:12:47 GMT"
+                },
+                "body_truncated": false,
+                "bytes": 760834,
+                "sha256": "f41cf2298648041752437db3aacafcbe114b67deafe10b0de94b6d35c4052b76",
+                "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/4f452e78f53047e2a41a97fcd4e47253-fc9db3253010dfd0-0.body",
+                "body_representation": "response_bytes",
+                "received_at": "2026-12-28T20:12:47Z",
+                "elapsed_ms": 234,
+                "error": null,
+                "outcome": "received",
+                "url_id": null,
+                "discovery_method": null,
+                "source_sitemap_url": null,
+                "content_status": "valid_content",
+                "usable": true,
+                "reason": "ok"
+              }
+            ]
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Хочется нарисовать мини-галактику и космос на камнях с помощью пошаговых инструкций.",
+      "target_user": "дети и взрослые, любящие космическую тематику и рисование",
+      "workflow": [
+        "открыть набор Zap! Extra Paint Your Own Galaxy Rocks",
+        "следовать 9 пошаговым проектам из 48-страничной книги",
+        "использовать 5 больших речных камней, 7 тюбиков акриловой краски, губку, кисть и трафареты для создания космических узоров"
+      ],
+      "expected_output": "мини-галактики и расписанные камни с космическими эффектами",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+          "source_type": "official",
+          "exact_quote": "It contains nine step-by-step, easy-to-follow projects, two stencil-template pages and all the tools that you need to get started on making your own universe.",
+          "supports": "описание набора для создания галактик на камнях",
+          "request_id": "85a1f1da40194d21b3cae51475256bad",
+          "run_id": "20261228-200713-105291",
+          "material_id": "74437e2d2fc714fa01617d6448f16f1e8ca0ffb9c4e2ba92ca03bbec277a9837",
+          "body_sha256": "cc80f53e78985c02b79be82b980cb73be3baa7e8e7942c973d6ea8472d9e43ad",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "85a1f1da40194d21b3cae51475256bad",
+            "run_id": "20261228-200713-105291",
+            "attempt_id": "85a1f1da40194d21b3cae51475256bad:0",
+            "attempt_index": 0,
+            "url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+            "requested_url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+            "final_url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+            "via": "direct",
+            "transport_url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-GB",
+              "ETag": "W/\"sfr:computation:v2:c201cbdb9bee174f7f3544425cb9f825e0bb3d175252a4cfc9acc6689bd84aae:aab8aaaf7368e271a0952d8647f8286e\"",
+              "Date": "Mon, 28 Dec 2026 20:12:46 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-GB",
+              "ETag": "W/\"sfr:computation:v2:c201cbdb9bee174f7f3544425cb9f825e0bb3d175252a4cfc9acc6689bd84aae:aab8aaaf7368e271a0952d8647f8286e\"",
+              "Date": "Mon, 28 Dec 2026 20:12:46 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 749978,
+            "sha256": "cc80f53e78985c02b79be82b980cb73be3baa7e8e7942c973d6ea8472d9e43ad",
+            "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/85a1f1da40194d21b3cae51475256bad-d183b14ce78516bc-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-28T20:12:46Z",
+            "elapsed_ms": 206,
+            "error": null,
+            "outcome": "received",
+            "url_id": null,
+            "discovery_method": null,
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok",
+            "attempt_records": [
+              {
+                "schema_version": 1,
+                "kind": "raw-http",
+                "request_id": "85a1f1da40194d21b3cae51475256bad",
+                "run_id": "20261228-200713-105291",
+                "attempt_id": "85a1f1da40194d21b3cae51475256bad:0",
+                "attempt_index": 0,
+                "url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+                "requested_url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+                "final_url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+                "via": "direct",
+                "transport_url": "https://www.curiousuniverse.co.uk/products/zap-extra-paint-your-own-galaxy-rocks",
+                "fallback_reason": null,
+                "http_status": 200,
+                "target_http_status": 200,
+                "proxy_http_status": null,
+                "content_type": "text/html",
+                "charset": "utf-8",
+                "headers": {
+                  "Content-Type": "text/html; charset=utf-8",
+                  "Content-Language": "en-GB",
+                  "ETag": "W/\"sfr:computation:v2:c201cbdb9bee174f7f3544425cb9f825e0bb3d175252a4cfc9acc6689bd84aae:aab8aaaf7368e271a0952d8647f8286e\"",
+                  "Date": "Mon, 28 Dec 2026 20:12:46 GMT"
+                },
+                "response_headers": {
+                  "Content-Type": "text/html; charset=utf-8",
+                  "Content-Language": "en-GB",
+                  "ETag": "W/\"sfr:computation:v2:c201cbdb9bee174f7f3544425cb9f825e0bb3d175252a4cfc9acc6689bd84aae:aab8aaaf7368e271a0952d8647f8286e\"",
+                  "Date": "Mon, 28 Dec 2026 20:12:46 GMT"
+                },
+                "body_truncated": false,
+                "bytes": 749978,
+                "sha256": "cc80f53e78985c02b79be82b980cb73be3baa7e8e7942c973d6ea8472d9e43ad",
+                "body_file": "/var/lib/megacatalog-kids-products/research/curious-universe/gemini-runs/20261228-200713-105291/raw-http/85a1f1da40194d21b3cae51475256bad-d183b14ce78516bc-0.body",
+                "body_representation": "response_bytes",
+                "received_at": "2026-12-28T20:12:46Z",
+                "elapsed_ms": 206,
+                "error": null,
+                "outcome": "received",
+                "url_id": null,
+                "discovery_method": null,
+                "source_sitemap_url": null,
+                "content_status": "valid_content",
+                "usable": true,
+                "reason": "ok"
+              }
+            ]
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

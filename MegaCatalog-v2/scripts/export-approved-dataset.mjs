@@ -1,7 +1,70 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { computeExportedContentHash } from "./verify-publication-chain.mjs";
 import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
+
+const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
+
+function runProductClassifier(raw, facts, profileTabs, category) {
+  const pyCode = [
+    "import json, sys",
+    "from scripts.price_classifier import classify_product_pipeline",
+    "payload = json.loads(sys.stdin.read())",
+    "res = classify_product_pipeline(payload['raw'], payload['facts'], profile_tabs=payload.get('profile_tabs'), category=payload.get('category'))",
+    "print(json.dumps(res, ensure_ascii=False))",
+  ].join("\n");
+  const proc = spawnSync(process.env.MC_PYTHON || "python3", ["-c", pyCode], {
+    cwd: PROJECT_ROOT,
+    input: JSON.stringify({ raw, facts, profile_tabs: profileTabs, category }),
+    encoding: "utf8",
+    env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
+  });
+  if (proc.error) {
+    return {
+      ok: false,
+      error: "classifier_execution_failed",
+      detail: proc.error.message || String(proc.error),
+    };
+  }
+  if (proc.status !== 0) {
+    return {
+      ok: false,
+      error: "classifier_execution_failed",
+      status: proc.status,
+      detail: String(proc.stderr || proc.stdout || "").trim().slice(0, 300),
+    };
+  }
+  let parsed;
+  try {
+    const lastLine = (proc.stdout || "").trim().split("\n").at(-1) || "";
+    if (!lastLine) {
+      return { ok: false, error: "classifier_invalid_json", detail: "empty_stdout" };
+    }
+    parsed = JSON.parse(lastLine);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "classifier_invalid_json",
+      detail: err?.message || String(err),
+    };
+  }
+  if (
+    !parsed ||
+    typeof parsed !== "object" ||
+    typeof parsed.ok !== "boolean" ||
+    typeof parsed.kind !== "string" ||
+    !parsed.kind ||
+    typeof parsed.product_type !== "string" ||
+    typeof parsed.price !== "string" ||
+    !parsed.category_check ||
+    typeof parsed.category_check !== "object"
+  ) {
+    return { ok: false, error: "classifier_invalid_output" };
+  }
+  return parsed;
+}
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const MC_EXPORTS_DIR = process.env.MC_EXPORTS_DIR || path.join(process.env.MC_ROOT || "/opt/megacatalog", "data", "exports");
@@ -30,6 +93,23 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const supportedIds = new Set(rep.cardVersion?.claimIds
     ?? Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
   const publication = reviewSavedPublication(runDir);
+  // Enforce version ID consistency across draft-report -> Publication Gate -> export.
+  const versionId = rep.cardVersion?.id ?? null;
+  if (versionId && publication.cardVersionId && publication.cardVersionId !== versionId) {
+    quarantined.push({ slug: rep.slug, reasons: [`version_id_mismatch:${versionId}!=${publication.cardVersionId}`] });
+    continue;
+  }
+  // Load active profile tabs (if MC_PROFILE is configured).
+  const activeProfile = process.env.MC_PROFILE || "";
+  let profileTabs = null;
+  if (activeProfile) {
+    const profPath = path.resolve(import.meta.dirname, "..", "profiles", `${activeProfile}.json`);
+    if (fs.existsSync(profPath)) {
+      const prof = JSON.parse(fs.readFileSync(profPath, "utf8").replace(/^\uFEFF/, ""));
+      profileTabs = prof.storefront?.tabs || null;
+    }
+  }
+  const rawCategory = rep.category ?? rep.cardVersion?.category ?? null;
   const revalidatedIds = new Set((publication.checkedClaims || []).filter(x => x.claim.status === "supported").map(x => x.claim.id));
   const facts = [...supportedIds]
     .map((id) => claimMap.get(id))
@@ -50,16 +130,61 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
           materialFragments: evMap.get(id)?.material_fragments ?? [] })) };
     });
 
-  items.push({
+  // Run ordered 6-stage product classification (product_type -> kind -> price -> profile category -> check).
+  // Fail-closed: if classifier fails to execute, emits invalid JSON/output, or returns ok !== true,
+  // quarantine the item with diagnostic reasons. Never fall back to legacy kind/category values.
+  const dossierPath = path.join(runDir, "stage4-dossier.json");
+  const dossier = fs.existsSync(dossierPath) ? JSON.parse(fs.readFileSync(dossierPath, "utf8")) : {};
+  const classification = runProductClassifier(
+    { slug: rep.slug, name: rep.itemName, editorial: rep.editorial, kind: dossier.item?.kind ?? rep.cardVersion?.kind ?? null, category: rawCategory },
+    facts,
+    profileTabs,
+    rawCategory,
+  );
+  if (!classification || classification.ok !== true) {
+    const reasons = [];
+    if (classification?.error) {
+      reasons.push(classification.detail ? `${classification.error}:${classification.detail}` : classification.error);
+    } else if (classification?.category_check && classification.category_check.valid === false) {
+      reasons.push(classification.category_check.reason || `category_not_in_active_profile:${classification.category ?? ""}`);
+    } else if (classification?.product_type === "physical_product" && classification?.kind === "ai_service") {
+      reasons.push("physical_product_cannot_be_ai_service");
+    } else {
+      reasons.push("classifier_failed_or_not_ok");
+    }
+    quarantined.push({ slug: rep.slug, reasons });
+    continue;
+  }
+  if (profileTabs && profileTabs.length > 0 && classification.category_check.valid !== true) {
+    quarantined.push({ slug: rep.slug, reasons: [classification.category_check.reason || `category_not_in_active_profile:${classification.category ?? ""}`] });
+    continue;
+  }
+
+  const itemPayload = {
     slug: rep.slug,
     name: rep.itemName,
     runId: rep.runId,
+    cardVersionId: versionId,
+    product_type: classification.product_type,
+    price: classification.price,
+    category: classification.category,
+    kind: classification.kind,
+    summary: rep.cardVersion?.summary ?? null,
     evaluatedAt: rep.evaluatedAt,
     editorial: rep.editorial,
-    publicationStatus: publication,
+    publicationStatus: {
+      ...publication,
+      cardVersion: rep.cardVersion ? { ...rep.cardVersion } : null,
+    },
     facts,
     sources: bundle.sources.map((s) => ({ type: s.type, publisher: s.publisher, url: s.url })),
-  });
+  };
+  const contentHash = computeExportedContentHash(itemPayload);
+  itemPayload.contentHash = contentHash;
+  if (itemPayload.publicationStatus.cardVersion) {
+    itemPayload.publicationStatus.cardVersion.contentHash = contentHash;
+  }
+  items.push(itemPayload);
 }
 
 const _cacheFile = path.join(outDir, ".export-cache.json");
