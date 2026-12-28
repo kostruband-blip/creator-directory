@@ -1,0 +1,116 @@
+"""AUD-01: атомарный quarantine CandidateQueue, reconciliation, идемпотентность."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from discovery.candidate_queue import (
+    CandidateQueue,
+    QuarantineConflictError,
+)
+
+
+class QuarantineTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.queue = CandidateQueue(self.dir / "queue.json")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _item(self, cid="cid-1", **extra):
+        item = {"candidate_id": cid, "name": "n", "url": "https://example.com",
+                "canonical_url": "https://example.com", "status": "processing",
+                "attempts": 1}
+        item.update(extra)
+        return item
+
+    def test_item_without_candidate_id_removed_from_queue(self):
+        item = {"name": "no-id", "url": "https://x.example",
+                "canonical_url": "https://x.example", "status": "processing"}
+        self.queue._write({"schema": "candidate-queue-v1",
+                           "items": [item]})
+        rec = self.queue.quarantine_item(item, reason="no_candidate_id")
+        # Запись удалена из активной очереди.
+        self.assertEqual(self.queue.list_items(), [])
+        # Исходная запись целиком в quarantine.
+        self.assertEqual(rec["item"], item)
+        self.assertEqual(rec["reason"], "no_candidate_id")
+        self.assertIsNotNone(rec["original_index"])
+        self.assertEqual(rec["original_index"], 0)
+
+    def test_original_index_saved_before_filter(self):
+        good = self._item("cid-good")
+        damaged = self._item("cid-bad")
+        self.queue._write({"schema": "candidate-queue-v1",
+                           "items": [good, damaged]})
+        rec = self.queue.quarantine_item(damaged, reason="bad")
+        self.assertEqual(rec["original_index"], 1)
+        # Удалён именно второй элемент, первый остался.
+        remaining = self.queue.list_items()
+        self.assertEqual([x["candidate_id"] for x in remaining], ["cid-good"])
+
+    def test_identical_reprocess_no_duplicate(self):
+        item = self._item()
+        self.queue._write({"schema": "candidate-queue-v1", "items": [item]})
+        self.queue.quarantine_item(item, reason="r1")
+        # Повторная обработка идентичного элемента — идемпотентный успех.
+        rec2 = self.queue.quarantine_item(item, reason="r2")
+        self.assertEqual(rec2["quarantine_id"], "cid-1")
+        qfiles = list((self.queue.quarantine_dir()).glob("*.json"))
+        self.assertEqual(len(qfiles), 1)
+
+    def test_conflicting_content_raises(self):
+        item = self._item()
+        self.queue.quarantine_item(item, reason="r1")
+        # Другое содержимое с тем же qid — явный конфликт, без перезаписи.
+        with self.assertRaises(QuarantineConflictError):
+            self.queue.quarantine_item(
+                {**item, "name": "tampered"}, reason="r2")
+        qfiles = list((self.queue.quarantine_dir()).glob("*.json"))
+        self.assertEqual(len(qfiles), 1)
+        saved = json.loads(qfiles[0].read_text(encoding="utf-8"))
+        self.assertEqual(saved["item"]["name"], "n")  # исходное сохранено
+
+    def test_crash_between_quarantine_and_queue_write_recovered(self):
+        item = self._item()
+        self.queue._write({"schema": "candidate-queue-v1", "items": [item]})
+        # Авария после durable quarantine, но до удаления из очереди:
+        # для симуляции — записали quarantine напрямую, очередь не меняли.
+        self.queue.quarantine_item(item, reason="crash-sim")
+        self.queue._write({"schema": "candidate-queue-v1",
+                           "items": [item]})  # будто удаление не произошло
+        # reconciliation убирает запись из активной очереди.
+        n = self.queue.reconcile_quarantine()
+        self.assertEqual(n, 1)
+        self.assertEqual(self.queue.list_items(), [])
+
+    def test_reconcile_idempotent(self):
+        item = self._item()
+        self.queue.quarantine_item(item, reason="r")
+        self.assertEqual(self.queue.reconcile_quarantine(), 1)
+        self.assertEqual(self.queue.reconcile_quarantine(), 1)
+        self.assertEqual(self.queue.list_items(), [])
+
+    def test_reconcile_keeps_unrelated_items(self):
+        keep = self._item("cid-keep")
+        gone = self._item("cid-gone")
+        self.queue.quarantine_item(gone, reason="r")
+        self.queue._write({"schema": "candidate-queue-v1",
+                           "items": [keep, gone]})
+        self.queue.reconcile_quarantine()
+        remaining = self.queue.list_items()
+        self.assertEqual([x["candidate_id"] for x in remaining], ["cid-keep"])
+
+    def test_no_item_stuck_in_processing_after_quarantine(self):
+        item = self._item()
+        self.queue._write({"schema": "candidate-queue-v1", "items": [item]})
+        self.queue.quarantine_item(item, reason="r")
+        stats = self.queue.stats()
+        self.assertEqual(stats.get("processing", 0), 0)
+        self.assertEqual(stats["total"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

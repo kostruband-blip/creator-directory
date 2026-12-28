@@ -167,6 +167,63 @@ REQUIRED_ROOT_SECTIONS = ("claims",)
 REQUIRED_CLAIM_FIELDS = ("statement", "category", "source_url", "quote")
 
 
+class InputStructureError(ValueError):
+    """Входные данные не соответствуют ожидаемой структуре."""
+
+    def __init__(self, message: str, path: str = "", payload=None):
+        self.path = path
+        self.payload = payload if payload is not None else {}
+        super().__init__(message)
+
+
+def require_dict(value, path: str = "input") -> dict:
+    """Строгая проверка входа как dict. Не допускает молчаливое {}.
+
+    Некорректный вход (list, str, None, повреждённый объект) —
+    InputStructureError с диагностикой, а не пустой словарь.
+    """
+    if isinstance(value, dict):
+        return value
+    raise InputStructureError(
+        f"expected dict at {path}, got {type(value).__name__}",
+        path=path,
+        payload={"actual_type": type(value).__name__},
+    )
+
+
+class ValidationResult:
+    """Результат структурной валидации (AUD-02).
+
+    .errors — список диагностических записей; пустой = валидно.
+    .ok — явный признак валидности. Ошибки не теряются при
+    преобразовании результата — это единственный структурный вход для
+    parse_json_diagnosed_strict и caller'ов.
+    """
+
+    __slots__ = ("errors",)
+
+    def __init__(self, errors: list):
+        self.errors = errors
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors
+
+    def __bool__(self) -> bool:
+        return self.ok
+
+
+def validate_structure_result(data) -> ValidationResult:
+    """Строгая структурная валидация — единственный структурный вход.
+
+    Результат ValidationResult сохраняет ALL ошибки (не скрывает
+    первую): корень, обязательные секции, claims, вложенные evidence
+    (source_url/quote), evidence_spans (source_url/original_quote),
+    категории/статусы, типы полей.
+    """
+    return ValidationResult(validate_response_structure(data))
+
+
 def validate_response_structure(data) -> list:
     """Блок 2: явный структурный валидатор JSON-ответа модели.
 
@@ -222,12 +279,17 @@ def _validate_claim(claim, path: str, errors: list) -> None:
             add(f"{path}.{field}", "missing_required_field", field=field)
 
     category = claim.get("category")
-    if category is not None and category not in VALID_CLAIM_CATEGORIES:
-        add(f"{path}.category", "invalid_category", category=category)
+    # Неhashable значения (list/dict) — диагностика, не TypeError.
+    if category is not None and (not isinstance(category, str)
+                                 or category not in VALID_CLAIM_CATEGORIES):
+        add(f"{path}.category", "invalid_category",
+            category=category if isinstance(category, (str, int)) else repr(category))
 
     status = claim.get("status")
-    if status is not None and status not in VALID_CLAIM_STATUSES:
-        add(f"{path}.status", "invalid_status", status=status)
+    if status is not None and (not isinstance(status, str)
+                               or status not in VALID_CLAIM_STATUSES):
+        add(f"{path}.status", "invalid_status",
+            status=status if isinstance(status, str) else repr(status))
 
     metadata = claim.get("metadata")
     if "metadata" in claim and metadata is not None and not isinstance(metadata, dict):
@@ -248,6 +310,12 @@ def _validate_claim(claim, path: str, errors: list) -> None:
             for j, ev in enumerate(evidence):
                 _validate_evidence(ev, f"{path}.evidence[{j}]", errors)
 
+    # AUD-02: evidence_spans — обязательные source_url/original_quote.
+    evidence_spans = claim.get("evidence_spans")
+    if "evidence_spans" in claim and evidence_spans is not None:
+        _validate_evidence_spans(evidence_spans, f"{path}.evidence_spans",
+                                 errors)
+
 
 def _validate_evidence(ev, path: str, errors: list) -> None:
     from scripts.schema_version import make_diagnostic
@@ -262,6 +330,41 @@ def _validate_evidence(ev, path: str, errors: list) -> None:
             errors.append(make_diagnostic("structure-error", path=path,
                                           reason="missing_required_field",
                                           field=field))
+        elif not isinstance(ev[field], str) or not ev[field].strip():
+            errors.append(make_diagnostic(
+                "structure-error", path=f"{path}.{field}",
+                reason="invalid_field_type", field=field,
+                expected="non-empty str",
+                actual_type=type(ev[field]).__name__))
+
+
+def _validate_evidence_spans(spans, path: str, errors: list) -> None:
+    """evidence_spans: обязательные source_url + original_quote со типами."""
+    from scripts.schema_version import make_diagnostic
+
+    if not isinstance(spans, list):
+        errors.append(make_diagnostic("structure-error", path=path,
+                                      reason="evidence_spans_not_list",
+                                      actual_type=type(spans).__name__))
+        return
+    for j, span in enumerate(spans):
+        sp = f"{path}[{j}]"
+        if not isinstance(span, dict):
+            errors.append(make_diagnostic("structure-error", path=sp,
+                                          reason="evidence_span_not_object",
+                                          actual_type=type(span).__name__))
+            continue
+        for field in ("source_url", "original_quote"):
+            if field not in span:
+                errors.append(make_diagnostic("structure-error", path=sp,
+                                              reason="missing_required_field",
+                                              field=field))
+            elif not isinstance(span[field], str) or not span[field].strip():
+                errors.append(make_diagnostic(
+                    "structure-error", path=f"{sp}.{field}",
+                    reason="invalid_field_type", field=field,
+                    expected="non-empty str",
+                    actual_type=type(span[field]).__name__))
 
 
 def parse_json_diagnosed_strict(raw_text: str) -> dict:
@@ -275,8 +378,11 @@ def parse_json_diagnosed_strict(raw_text: str) -> dict:
     """
     diag = parse_json_diagnosed(raw_text)
     data = diag.get("data")
+    # AUD-02: единственный структурный вход — validate_structure_result;
+    # .errors сохраняются в diagnostic-объект без потерь.
     if isinstance(data, (dict, list)):
-        diag["structure_errors"] = validate_response_structure(data)
+        result = validate_structure_result(data)
+        diag["structure_errors"] = result.errors
     else:
         diag["structure_errors"] = []
     return diag

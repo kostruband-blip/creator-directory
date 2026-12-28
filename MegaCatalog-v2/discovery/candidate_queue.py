@@ -10,6 +10,22 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from contextlib import contextmanager
 
+try:
+    from scripts.atomic_io import atomic_create, ArtifactConflictError
+except ImportError:  # прямые запуски из discovery/
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts.atomic_io import atomic_create, ArtifactConflictError
+
+
+class QuarantineConflictError(RuntimeError):
+    """quarantine-файл с тем же ID, но другим содержимым — без перезаписи."""
+
+    def __init__(self, qid: str, path):
+        self.qid = qid
+        self.path = Path(path)
+        super().__init__(f"quarantine conflict for {qid}: {self.path}")
+
 STATUSES = {"queued", "processing", "dossier_created", "blocked", "failed", "needs_review"}
 
 def canonicalize_url(value: str) -> str:
@@ -31,6 +47,37 @@ def default_path() -> Path:
         return Path(os.environ["MC_DATA"]) / "discovery" / "queue.json"
     root = os.environ.get("LOCALAPPDATA") or str(Path.home())
     return Path(root) / "MegaCatalog-v2" / "discovery" / "queue.json"
+
+def _is_same_item(x, item) -> bool:
+    """Проверить, что элемент x — это item (по candidate_id либо содержимому)."""
+    if not isinstance(x, dict) or not isinstance(item, dict):
+        return x is item
+    x_cid = x.get("candidate_id")
+    i_cid = item.get("candidate_id")
+    if isinstance(x_cid, str) and isinstance(i_cid, str) and x_cid and i_cid:
+        return x_cid == i_cid
+    if x_cid or i_cid:
+        return False
+    return x.get("canonical_url") == item.get("canonical_url") and json.dumps(
+        x, sort_keys=True, default=str) == json.dumps(item, sort_keys=True,
+                                                     default=str)
+
+
+def _items_identical(x, item) -> bool:
+    """Полное равенство двух записей (для идемпотентности quarantine)."""
+    if not isinstance(x, dict) or not isinstance(item, dict):
+        return x == item
+    return json.dumps(x, sort_keys=True, default=str) == json.dumps(
+        item, sort_keys=True, default=str)
+
+
+def _original_index(items: list, item) -> int | None:
+    """Исходная позиция элемента в списке ДО фильтрации."""
+    for i, x in enumerate(items):
+        if _is_same_item(x, item):
+            return i
+    return None
+
 
 class CandidateQueue:
     def __init__(self, path=None):
@@ -146,3 +193,90 @@ class CandidateQueue:
                     result[item["status"]] += 1
             result["total"] = len(items)
             return result
+
+    def quarantine_dir(self) -> Path:
+        """Путь к quarantine-записям (сразу рядом с очередью)."""
+        return self.path.parent / "quarantine"
+
+    def quarantine_item(self, item, reason: str) -> dict:
+        """Атомарно переместить повреждённую запись в quarantine.
+
+        Одна транзакция под одной блокировкой очереди:
+        1. исходный список и индекс — ДО фильтрации;
+        2. полная запись quarantine (исходная запись, позиция, причина);
+        3. durable-запись quarantine (atomic_create, bytes-сравнение);
+        4. удаление элемента из активной очереди и сохранение очереди.
+
+        Повторный qid: идентичное содержимое — идемпотентный успех;
+        другое содержимое — QuarantineConflictError (без перезаписи).
+        """
+        cid = item.get("candidate_id") if isinstance(item, dict) else None
+        qid = (
+            cid
+            or hashlib.sha256(
+                json.dumps(item, sort_keys=True, default=str).encode()
+            ).hexdigest()[:20]
+        )
+        with self._lock():
+            data = self._read()
+            original_items = data["items"]
+            original_index = _original_index(original_items, item)
+            record = {
+                "quarantine_id": qid,
+                "candidate_id": cid,
+                "reason": reason,
+                "detected_at": int(time.time()),
+                "original_index": original_index,
+                "item": item,
+            }
+            qroot = self.quarantine_dir()
+            qpath = qroot / f"{qid}.json"
+            data_bytes = (json.dumps(record, ensure_ascii=False,
+                                     sort_keys=True) + "\n").encode("utf-8")
+            # 3. quarantine — durable; конфликт содержимого — явная ошибка.
+            # Идентичность — по исходной записи (item), а не по метаданным
+            # quarantine (reason/detected_at меняются между запусками).
+            if qpath.exists():
+                try:
+                    existing = json.loads(qpath.read_text(encoding="utf-8"))
+                except (json.JSONDecodeError, OSError):
+                    existing = None
+                if (isinstance(existing, dict)
+                        and _items_identical(existing.get("item"), item)):
+                    # Идентичная запись — идемпотентный успех, без дубликата.
+                    return existing
+                raise QuarantineConflictError(qid, qpath)
+            try:
+                atomic_create(qpath, data_bytes)
+            except ArtifactConflictError as exc:
+                raise QuarantineConflictError(qid, qpath) from exc
+            # 4. удаление из активной очереди.
+            data["items"] = [
+                x for x in original_items
+                if not _is_same_item(x, item)
+            ]
+            self._write(data)
+        return record
+
+    def reconcile_quarantine(self) -> int:
+        """Восстановить согласованность quarantine и активной очереди.
+
+        Убрать из активной очереди все записи, уже выведенные в quarantine
+        (по candidate_id). Идемпотентна; не удаляет несвязанные записи.
+        Запись не может одновременно находиться в активной очереди и
+        считаться выведенной в quarantine.
+        """
+        qroot = self.quarantine_dir()
+        qids = {p.stem for p in qroot.glob("*.json")}
+        with self._lock():
+            data = self._read()
+            data["items"] = [
+                x for x in data["items"]
+                if not (
+                    isinstance(x, dict)
+                    and isinstance(x.get("candidate_id"), str)
+                    and x["candidate_id"] in qids
+                )
+            ]
+            self._write(data)
+        return len(qids)

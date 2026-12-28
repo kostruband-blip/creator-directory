@@ -32,26 +32,41 @@ TIMEOUT = 20
 USER_AGENT = "MegaCatalog-v2-ResearchCollector/1.0"
 
 
-def _as_dict(value) -> dict:
-    """Защита от падения 'list' object has no attribute 'get' (кейс Starfall).
+def _set_failed(queue, cid: str, payload: dict) -> None:
+    """Перевод элемента в failed с сохранением причины (AUD-01).
 
-    Поля discovered_data/source_record/extra_urls в queue-записи могут
-    прийти как list (повреждённый/старый ввод). Все .get-обращения к
-    этим объектам делаются через _as_dict — список тихо превращается
-    в пустой dict, и конвейер продолжает с явной диагностикой, а не
-    падает в collect-stage.
+    Ошибка set_status (не KeyError) НЕ маскирует первоначальный сбой:
+    KeyError (элемент уже удалён) — нормально, любая другая ошибка
+    фиксируется в stderr рядом с исходной диагностикой.
     """
-    return value if isinstance(value, dict) else {}
+    try:
+        queue.set_status(cid, "failed",
+                         error=json.dumps(payload, ensure_ascii=False))
+    except KeyError:
+        pass  # элемент уже удалён из очереди — сбой не теряется в логе
+    except Exception as status_err:
+        print(f"ELEMENT_FAILED (status_write_error: {status_err!r}): "
+              + json.dumps(payload, ensure_ascii=False), file=sys.stderr)
+    else:
+        print("ELEMENT_FAILED: " + json.dumps(payload, ensure_ascii=False),
+              file=sys.stderr)
 
 
-def make_request_id(batch_id: str, slug: str, index: int) -> str:
-    """Единый request_id логического запроса.
+def make_request_id(batch_id: str, candidate_key: str, slug: str,
+                    index: int) -> str:
+    """Единый request_id логического запроса (AUD-06).
 
     Записывается в run.log, fetch_results и raw-http — один и тот же
     идентификатор для одного логического запроса по всем трём местам.
+
+    candidate_key однозначно связывает запрос с кандидатом (canonical
+    URL / candidate_id): request_id не может быть переиспользован для
+    другого кандидата, и повторный логический запрос сохраняет тот
+    же request_id.
     """
     batch = (batch_id or "run").strip() or "run"
-    return f"{batch}:{slug}:{index}"
+    key = (candidate_key or "").strip() or "unknown"
+    return f"{batch}:{key}:{slug}:{index}"
 
 
 def _batch_request_id() -> str:
@@ -69,12 +84,15 @@ def write_raw_http(root: Path, request_id: str, page: dict,
      null, без догадок.
     """
     try:
+        from scripts.atomic_io import atomic_create, append_jsonl_line
         http_dir = root / "raw-http"
         http_dir.mkdir(parents=True, exist_ok=True)
         safe_rid = safe_filename(request_id or "req")
         body = page.get("raw_text") or page.get("html") or page.get("text") or ""
+        body_bytes = (body or "").encode("utf-8")
+        # AUD-06: body — атомарное создание, bytes-сравнение, без перезаписи.
         path = http_dir / f"{safe_rid}.body"
-        path.write_text(body or "", encoding="utf-8")
+        atomic_create(path, body_bytes)
         record = make_diagnostic("raw-http",
             request_id=request_id,
             requested_url=page.get("requested_url") or page.get("url", ""),
@@ -83,23 +101,13 @@ def write_raw_http(root: Path, request_id: str, page: dict,
             proxy_http_status=page.get("proxy_http_status"),
             via=page.get("via"),
             outcome=outcome,
-            bytes=len(body or ""),
+            bytes=len(body_bytes),
             body_file=str(path),
         )
-        manifest_path = http_dir / "raw-http-manifest.json"
-        manifest = []
-        if manifest_path.exists():
-            try:
-                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-                if not isinstance(manifest, list):
-                    manifest = []
-            except (json.JSONDecodeError, OSError):
-                manifest = []
-        manifest.append(record)
-        manifest_path.write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        # AUD-06: manifest — append-only JSONL с flock + fsync (не
+        # read-all-write-all JSON, не атомарная перезапись всего файла).
+        manifest_path = http_dir / "raw-http-manifest.jsonl"
+        append_jsonl_line(manifest_path, record)
         return record
     except OSError:
         return make_diagnostic("raw-http",
@@ -327,12 +335,22 @@ def process_one():
     if item is None:
         print("QUEUE_EMPTY")
         return 0
-    cid = item["candidate_id"]
+    cid = item.get("candidate_id")
+    if not isinstance(cid, str) or not cid.strip():
+        # AUD-01: запись без candidate_id — атомарный quarantine
+        # (не пропуск, не выдуманный ID), запись не остаётся processing.
+        queue.quarantine_item(item, reason="no_candidate_id")
+        print("QUARANTINED: no_candidate_id", file=sys.stderr)
+        return 1
     try:
-        # Защита от повреждённого ввода (кейс Starfall: discovered_data
-        # может прийти как list — 'list' object has no attribute 'get').
-        record = _as_dict(item.get("discovered_data")).get("source_record")
-        record = _as_dict(record)
+        # AUD-02: строгая проверка входа — некорректные типы не
+        # превращаются молча в {} (кейс Starfall: discovered_data как
+        # list должен давать диагностику, а не обходить конвейер).
+        from scripts.pipeline_guards import require_dict
+        discovered = require_dict(item.get("discovered_data"),
+                                  "queue.item.discovered_data")
+        record = require_dict(discovered.get("source_record"),
+                              "queue.item.discovered_data.source_record")
         item_id = record.get("id") or safe_filename(cid)
         item_name = item.get("name") or record.get("name") or item_id
         urls = [item.get("url")]
@@ -355,7 +373,9 @@ def process_one():
                 continue
             # Единый request_id логического запроса — записывается в
             # run.log (сетевые события), fetch_results и raw-http.
-            request_id = make_request_id(_batch_request_id(), item_id, index)
+            request_id = make_request_id(
+                _batch_request_id(), item.get("canonical_url") or cid,
+                item_id, index)
             # Дефект 1.2: статические ассеты фильтруются ДО загрузки —
             # JS-контроллеры, стили, изображения не могут стать
             # источниками.
@@ -491,7 +511,9 @@ def process_one():
                                    outcome="collected"))
             except Exception as exc:
                 fetch_results.append({
-                    "request_id": make_request_id(_batch_request_id(), item_id, index),
+                    "request_id": make_request_id(
+                        _batch_request_id(), item.get("canonical_url") or cid,
+                        item_id, index),
                     "requested_url": url,
                     "error": str(exc),
                 })
@@ -546,10 +568,9 @@ def process_one():
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0
     except Exception as exc:
-        try:
-            queue.set_status(cid, "failed", error=str(exc))
-        except Exception:
-            pass
+        # AUD-01: _set_failed сохраняет причину и не маскирует сбой
+        # при ошибке set_status.
+        _set_failed(queue, cid, {"stage": "collect", "error": repr(exc)})
         print("PROCESSING_FAILED: " + repr(exc), file=sys.stderr)
         return 1
 
@@ -568,6 +589,9 @@ def main():
         discover(args.source, args.id)
         return 0
     if args.command == "process-one":
+        # AUD-01: реконсилирация quarantine перед обработкой — запись,
+        # уже выведенная в quarantine, не остаётся в активной очереди.
+        CandidateQueue().reconcile_quarantine()
         return process_one()
     if args.command == "stats":
         print(json.dumps(CandidateQueue().stats(), ensure_ascii=False, indent=2))

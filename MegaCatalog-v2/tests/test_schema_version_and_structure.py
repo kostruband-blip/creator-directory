@@ -11,7 +11,9 @@ from scripts.schema_version import (
     read_schema_version,
 )
 from scripts.pipeline_guards import (
-    validate_response_structure, parse_json_diagnosed_strict,
+    validate_response_structure, validate_structure_result,
+    parse_json_diagnosed_strict, require_dict, InputStructureError,
+    ValidationResult,
 )
 from research.gemini_pipeline import _match_claim_spans, _match_span
 
@@ -188,8 +190,27 @@ class RequestIdTests(unittest.TestCase):
 
     def test_make_request_id(self):
         from research.automatic_pipeline import make_request_id
-        rid = make_request_id("batch-1", "reading-eggs", 0)
-        self.assertEqual(rid, "batch-1:reading-eggs:0")
+        rid = make_request_id("batch-1", "https://example.com",
+                              "reading-eggs", 0)
+        self.assertEqual(rid, "batch-1:https://example.com:reading-eggs:0")
+
+    def test_request_id_unique_per_candidate(self):
+        # AUD-06: candidate_key в области уникальности — другой кандидат
+        # не получает тот же request_id.
+        from research.automatic_pipeline import make_request_id
+        r1 = make_request_id("b", "https://a.example", "slug", 0)
+        r2 = make_request_id("b", "https://b.example", "slug", 0)
+        self.assertNotEqual(r1, r2)
+
+    def test_request_id_stable_on_retry(self):
+        # Повторный логический запрос (тот же список URL) — тот же request_id.
+        from research.automatic_pipeline import make_request_id
+        key = "https://example.com"
+        self.assertEqual(make_request_id("b", key, "slug", 0),
+                         make_request_id("b", key, "slug", 0))
+        # Перестановка URL → другой индекс → другой request_id.
+        self.assertNotEqual(make_request_id("b", key, "slug", 0),
+                            make_request_id("b", key, "slug", 1))
 
     def test_request_id_in_fetch_page_result(self):
         # fetch_page без сети: проверяем структуру результата.
@@ -215,6 +236,78 @@ class RequestIdTests(unittest.TestCase):
         finally:
             ap._fetch_page_direct = orig_direct
             ap._jina_fallback_raw = orig_fb
+
+
+class ValidationResultTests(unittest.TestCase):
+    """AUD-02: ValidationResult, require_dict, сохранённая диагностика."""
+
+    def test_validate_structure_result_valid(self):
+        result = validate_structure_result(
+            {"claims": [{"statement": "s", "category": "capability",
+                         "source_url": "https://x", "quote": "q"}]})
+        self.assertIsInstance(result, ValidationResult)
+        self.assertTrue(result.ok)
+        self.assertEqual(result.errors, [])
+
+    def test_validate_structure_result_collects_all_errors(self):
+        data = {"claims": [
+            {"statement": "s1"},  # missing category/source_url/quote
+            {"statement": "s2", "category": "bad", "source_url": "u",
+             "quote": "q"},
+        ]}
+        result = validate_structure_result(data)
+        self.assertFalse(result.ok)
+        # Ошибки обеих claims сохранены, не только первая.
+        paths = {e.get("path") for e in result.errors}
+        self.assertTrue(any("claims[0]" in (p or "") for p in paths))
+        self.assertTrue(any("claims[1]" in (p or "") for p in paths))
+
+    def test_validate_response_structure_delegates(self):
+        # Старый вход продолжает работать, ошибки не теряются.
+        errs = validate_response_structure([1, 2, 3])
+        self.assertEqual(errs, validate_structure_result([1, 2, 3]).errors)
+        self.assertNotEqual(errs, [])
+
+    def test_require_dict_rejects_non_dict(self):
+        with self.assertRaises(InputStructureError):
+            require_dict([1, 2], path="queue.item.discovered_data")
+        with self.assertRaises(InputStructureError):
+            require_dict(None)
+        self.assertEqual(require_dict({"a": 1}), {"a": 1})
+
+    def test_evidence_type_checks(self):
+        data = {"claims": [{"statement": "s", "category": "capability",
+                            "source_url": "https://x", "quote": "q",
+                            "evidence": [{"source_url": 5, "quote": ""}]}]}
+        errs = validate_structure_result(data).errors
+        reasons = {e.get("reason") for e in errs}
+        self.assertIn("invalid_field_type", reasons)
+
+    def test_evidence_spans_required_fields(self):
+        data = {"claims": [{"statement": "s", "category": "capability",
+                            "source_url": "https://x", "quote": "q",
+                            "evidence_spans": [{"source_url": "u"}]}]}
+        errs = validate_structure_result(data).errors
+        self.assertTrue(any(e.get("reason") == "missing_required_field"
+                            and e.get("field") == "original_quote"
+                            for e in errs))
+
+    def test_parse_json_diagnosed_strict_preserves_errors(self):
+        raw = json.dumps({"claims": [{"statement": "only-statement"}]})
+        diag = parse_json_diagnosed_strict(raw)
+        self.assertIn("structure_errors", diag)
+        self.assertNotEqual(diag["structure_errors"], [])
+        # Ошибки структуры дошли в диагностический объект.
+        reasons = {e.get("reason") for e in diag["structure_errors"]}
+        self.assertIn("missing_required_field", reasons)
+
+    def test_unhashable_category_no_typeerror(self):
+        # Неhashable значение в категории — диагностика, не TypeError.
+        data = {"claims": [{"statement": "s", "category": ["pricing"],
+                            "source_url": "u", "quote": "q"}]}
+        errs = validate_structure_result(data).errors
+        self.assertTrue(any(e.get("reason") == "invalid_category"
+                            for e in errs))
 
 
 if __name__ == "__main__":
