@@ -7,8 +7,8 @@
 | Working branch | `fix/megacatalog-v2-pipeline-hardening` |
 | Base commit (before implementation) | `5de4e3e` |
 | Merge-base with `main` | `7b98569` |
-| Head after implementation | `c665cc9f` (implementation incl. round 2/3/5 audit-fixes: AUD-10, replay, AUD-06, AUD-05) |
-| Commits added | `d72c76c`…`c665cc9f` (implementation) + doc-sync commits | (включая AUD-01/06/07/08/09/10, replay, §19-2) |
+| Head after implementation | `f0c78f61` (implementation incl. round 2/3/5/6 audit-fixes: AUD-10, replay, AUD-06, AUD-05, M-1, M-2) |
+| Commits added | `d72c76c`…`f0c78f61` (implementation) + doc-sync commits | (включая AUD-01/06/07/08/09/10, replay, §19-2) |
 | Push | УСПЕШНО в `origin/fix/megacatalog-v2-pipeline-hardening` |
 | Merge / Deploy | **НЕ выполнены** (по требованию) |
 | Основная рабочая область `arena/8ef994e3-creator-directory` (HEAD `acc0bf61`) | Не тронута; 19+ пользовательских незакоммиченных изменений сохранены |
@@ -49,7 +49,7 @@
 
 ## 4. Тесты
 
-- **Python:** 485 tests, **1 failure** = предопределённый baseline-failure `test_r415_item_identity_and_unique_canonical_source_urls`.
+- **Python:** 490 tests, **1 failure** = предопределённый baseline-failure `test_r415_item_identity_and_unique_canonical_source_urls`.
 - **compileall:** PASS.
 - **Node:** 147 tests, 8 failures — все baseline-failures (stage14/build/R7-08).
 - Сравнение с baseline (`/tmp/mc-baseline.txt`):
@@ -99,6 +99,10 @@
 3. **baseline-failure** `test_r415_item_identity_and_unique_canonical_source_urls` — предопределённый, не регрессия (соответствует baseline).
 4. **AUD-08 replay-ограничение** — независимая семантическая оценка сохранённого verdict не доказана (требует live платных вызовов, запрещено). Связь step→claim→quote→URL исправлена.
 
+**Решены по шестому аудиту (round 6) — M-1/M-2:**
+- **M-1 (deterministic fingerprint):** `input_sha256_run` теперь вычисляется через `_fingerprint_stages` — `duration_s` и timing-метрики исключены из fingerprint (остаются в отчёте как отдельная метрика). Идентичные входы дают одинаковый SHA-256 (проверено: два запуска → `bfe8a23957fc50b8`); изменение реального содержимого меняет хеш.
+- **M-2 (atomic_create consumer):** `write_raw_http` проверяет результат `atomic_create` (fsync каталога) — при неподтверждённой durability → `DurabilityError` (не успешный статус); `append_jsonl_line` для манифеста → strict. Регрессионные тесты (30 в test_atomic_io: fingerprint + write_raw_http success/failure).
+
 **Решены по пятому аудиту (round 5):**
 - **AUD-06 (Windows-контракт):** `CandidateQueue(require_dir_fsync=True)` явно отказывается при construction на Windows (fsync каталога не поддерживается); `require_dir_fsync=False` — documented weak-режим. `append_jsonl_line` фиксирует `_fsync_dir` (strict → `DurabilityError`, weak → `False`).
 - **AUD-10 (pip freeze):** неудачный `pip freeze` → `INFRA_ERROR` (не условный хеш). Dependency-детектор — requirements-семейство (glob `requirements*.txt`, приоритет requirements.txt).
@@ -130,13 +134,14 @@
 | **AUD-05** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | canonical key tests, no raw-fallback + реестр URL-конфликтов | canonical page index, collisions → conflict | source-materials registry: обе версии + sha256 сохраняются в diagnostics, conflict-URL исключён |
 | **AUD-06** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** (Windows-контракт + до consumers) | AtomicReplaceTests + fsync_dir-отказ + Windows-контракт + append_jsonl | atomic_io + CandidateQueue strict/weak → DurabilityError; append_jsonl_line strict/weak | — |
 | **AUD-07** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | ownership regression (brand-mention ≠ confirmation) | явное ownership-отношение | use-case-research stage |
-| **AUD-08** | ⚠️ **Связь исправлена, независимая семантика не доказана** | claim_id_not_bound, verifier-double contract | claim→source_url→excerpt связь | semantic-verification PASS = согласованность stored-verdict, **не** независимая оценка |
+| **AUD-08** | ⚠️ **PARTIAL** — связь исправлена, независимая семантика не доказана | claim_id_not_bound, verifier-double contract | claim→source_url→excerpt связь | semantic-verification PASS = согласованность stored-verdict, **не** независимая оценка |
 | **AUD-09** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 47 unit-тестов, bool-safe version | legacy-адаптеры на реальных evidence-store (abcmouse/minecraft ok=True errors=0) | claims stage PASS |
 | **AUD-10** | ✅ **ИСПРАВЛЕН И ДОКАЗАН** | 26 unit-тестов (+returncode guard, venv/deps-glob, pip_install_args, pip-freeze→INFRA_ERROR, интеграционная установка) | изолированные venv + requirements-glob + установка deps + full results | реальный прогон: BASELINE_FAILURE, REGRESSION=none, deps stdlib-only фиксировано |
-| **Replay (P1-3)** | ⚠️ **ЧЕСТНО ОГРАНИЧЕН** | status-разделение, multi-layer isolation, negative-тест | deterministic replay + stored-verdict consistency; ложные PASS устранены | raw-http NOT_REPLAYABLE, approved-dataset MISSING — **полный HTTP→карточка путь не доказан** |
+| **Replay (P1-3)** | ✅ **ИСПРАВЛЕН (честно)** — M-1 исправлен | status-разделение, multi-layer isolation, negative-тест, deterministic fingerprint | deterministic replay + stored-verdict consistency; ложные PASS устранены | raw-http NOT_REPLAYABLE, approved-dataset MISSING — **полный HTTP→карточка путь не доказан** |
 
 **Разделение статусов §19-2:**
 - **Исправлено и доказано:** AUD-01–AUD-07, AUD-09, AUD-10 — механизмы исправлены и подтверждены.
+- **PARTIAL:** AUD-08 — связь step→claim→quote→url исправлена, независимая семантическая оценка сохранённого verdict не выполнена (ограничение: запрещённые платные вызовы).
 - **Исправлено, но не доказано полностью:** AUD-08 (связь доказательств исправлена, независимая семантическая оценка сохранённого verdict не выполнена — требует live платных вызовов, запрещено); Replay (P1-3) ложные PASS устранены, но сквозной путь raw-http→карточка не доказан (артефакты отсутствуют).
 - **Исправлено, но не проверено:** — (replay independent verification ограничена by сохранением платных Gemini-вызовов, что запрещено).
 - **Не воспроизводится:** — (raw-http NOT_REPLAYABLE — отсутствие сохранённых байтов, не ошибка механизма).
