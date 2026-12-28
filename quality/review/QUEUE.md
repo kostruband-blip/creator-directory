@@ -22,3 +22,8 @@
 | [Yakaboo](items/tales--yakaboo.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Art Classes for Kids](items/classes--art-classes-for-kids.md) | classes | сомнительные сведения о безопасности или обучающие обещания; сомнительные сведения о безопасности или обучающие обещания | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Logos](items/classes--logos.md) | classes | сомнительные сведения о безопасности или обучающие обещания; сомнительные сведения о безопасности или обучающие обещания | REJECT | ждёт |
+| [Bounce Patrol](items/tales--bounce-patrol.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Little Angel](items/tales--little-angel.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Malecha TV](items/tales--malecha-tv.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Mother Goose Club](items/tales--mother-goose-club.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Nursery Rhymes TV](items/tales--nursery-rhymes-tv.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
