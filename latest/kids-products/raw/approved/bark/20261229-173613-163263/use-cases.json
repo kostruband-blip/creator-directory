@@ -1,0 +1,132 @@
+{
+  "run_id": "20261229-173613-163263",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет обеспечить безопасность ребенка в интернете, не вторгаясь в его личное пространство и не проверяя телефон вручную.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Установить приложение Bark на устройство ребенка или подключить его аккаунты социальных сетей.",
+        "Настроить чувствительность ИИ-алгоритмов в родительском дашборде для отслеживания потенциальных угроз (например, кибербуллинга или сексуального контента).",
+        "Получать автоматические уведомления от ИИ-системы только при обнаружении подозрительной активности."
+      ],
+      "expected_output": "Родитель получает оповещения о реальных рисках, сохраняя доверительные отношения с ребенком и не тратя время на ручной просмотр переписок.",
+      "required_features": [
+        "AI-powered safety alerts",
+        "Parent dashboard",
+        "Social media monitoring"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.bark.us/",
+          "source_type": "official",
+          "exact_quote": "Allows me to keep an eye on them without invading privacy.",
+          "supports": "Принцип ненавязчивого контроля.",
+          "request_id": "20261229-173613-163263:1b8051c4c2f181ea8557:cf9d00ccabbb56f94fb2cb298f6cbeade36055a91ccc6b8aba3a04ad02d3ceb8:bark:0",
+          "run_id": "20261229-173613-163263",
+          "material_id": "213d5918dbd8106a61eceb7d94ef996b8439abb767535034420a2b3d7134d6b4",
+          "body_sha256": "ff9891da963df72a8b159b005722f204918e911f0a468188d14cdd93a3c289b1",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-173613-163263:1b8051c4c2f181ea8557:cf9d00ccabbb56f94fb2cb298f6cbeade36055a91ccc6b8aba3a04ad02d3ceb8:bark:0",
+            "run_id": "20261229-173613-163263",
+            "attempt_id": "20261229-173613-163263:1b8051c4c2f181ea8557:cf9d00ccabbb56f94fb2cb298f6cbeade36055a91ccc6b8aba3a04ad02d3ceb8:bark:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-173613-163263:1b8051c4c2f181ea8557:cf9d00ccabbb56f94fb2cb298f6cbeade36055a91ccc6b8aba3a04ad02d3ceb8:bark:0",
+            "parent_request_id": null,
+            "root_request_id": "20261229-173613-163263:1b8051c4c2f181ea8557:cf9d00ccabbb56f94fb2cb298f6cbeade36055a91ccc6b8aba3a04ad02d3ceb8:bark:0",
+            "url": "https://www.bark.us/",
+            "requested_url": "https://www.bark.us/",
+            "final_url": "https://www.bark.us/",
+            "via": "direct",
+            "transport_url": "https://www.bark.us/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 17:36:42 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 17:36:42 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 343424,
+            "sha256": "ff9891da963df72a8b159b005722f204918e911f0a468188d14cdd93a3c289b1",
+            "body_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/raw-http/20261229-173613-163263-1b8051c4c2f181ea8557-cf9d00ccabbb56f94fb2cb298f6cbeade360-70694563de0b6078-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T17:36:43Z",
+            "elapsed_ms": 1598,
+            "error": null,
+            "outcome": "received",
+            "url_id": "6b92e8ef216ffbd37a4ef88f61a3b0fe3885f5eb327d8075aa93823fb2f34c87",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Bark Phone",
+        "candidate_name": "Bark Phone",
+        "candidate_url": null,
+        "source_url": "https://www.bark.us/",
+        "checked_at": "2026-12-29T17:39:31Z",
+        "quote": "A real smartphone for kids with Bark’s monitoring built in. Tamper-proof and customizable as your child grows.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Bark Watch",
+        "candidate_name": "Bark Watch",
+        "candidate_url": null,
+        "source_url": "https://www.bark.us/",
+        "checked_at": "2026-12-29T17:39:32Z",
+        "quote": "A smartwatch for kids with calls, texts, and GPS location tracking. No browser, no social media, no games.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

@@ -971,6 +971,13 @@ def _save_raw_response(raw_text: str, item_id: str, section: str, attempt: int,
         }
 
 
+def _is_claim_list_root(data) -> bool:
+    """Корень-список, где каждый элемент — объект (кандидат в claim).
+    Пустой список тоже подходит: станет {"claims": []} и пойдёт по штатному
+    пути пустого ответа секции (без покрытия секции)."""
+    return isinstance(data, list) and all(isinstance(x, dict) for x in data)
+
+
 def _parse_json_diagnosed_local(raw_text: str) -> dict:
     """FIX-EVIDENCE-01 (Блок A) + Блок 2: строгий разбор JSON-ответа с
     диагностикой и явной структурной валидацией.
@@ -983,7 +990,22 @@ def _parse_json_diagnosed_local(raw_text: str) -> dict:
     секции, claim-поля, вложенные evidence). structure_errors — список
     диагностических записей; пустой = структура валидна.
     """
-    from scripts.pipeline_guards import parse_json_diagnosed_strict
+    from scripts.pipeline_guards import (
+        parse_json_diagnosed,
+        parse_json_diagnosed_strict,
+        validate_structure_result,
+    )
+    diag = parse_json_diagnosed(raw_text)
+    if diag.get("error") is None and _is_claim_list_root(diag.get("data")):
+        # Нормализация корня: список объектов -> {"claims": [...]}. Элементы не
+        # меняются; их поля и цитаты проверяются штатной схемой и exact-quote.
+        data = {"claims": diag["data"]}
+        diag["data"] = data
+        diag["mutations"] = list(diag.get("mutations") or []) + ["root_list_wrapped_as_claims"]
+        diag["structure_errors"] = validate_structure_result(data).errors
+        return diag
+    # Прочие случаи (скаляры, смешанные списки, списки не-объектов, объекты) —
+    # прежний путь без изменений.
     return parse_json_diagnosed_strict(raw_text)
 
 

@@ -1,0 +1,220 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "bark",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/capability.attempt-0.txt",
+      "response_hash": "3079a3993016b60b7c28d51d57111c5ae62376db815d6aa1913db86381c62654",
+      "received_at": "2026-12-29T17:37:19Z",
+      "bytes": 6773,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "bark",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/pricing.attempt-0.txt",
+      "response_hash": "294a19f8db5c5b8e7991d0e179623111bc85213d8a52f8d1cd29e9fa91391153",
+      "received_at": "2026-12-29T17:37:42Z",
+      "bytes": 5656,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "bark",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/limit.attempt-0.txt",
+      "response_hash": "695763aef0796bdc9f0c501607630ccb47c9943915b97427fb56ae76b2174603",
+      "received_at": "2026-12-29T17:37:49Z",
+      "bytes": 5793,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "bark",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/audience.attempt-0.txt",
+      "response_hash": "c51ad4d0dff627d080661d0dc7d94702f51997ddd230315ebf18ca8ac5c364ec",
+      "received_at": "2026-12-29T17:37:51Z",
+      "bytes": 550,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "bark",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/caveat.attempt-0.txt",
+      "response_hash": "cfc045f521113ce0f8a4d57e9987f2c2e7775a30affec94261cfd6b70a60b437",
+      "received_at": "2026-12-29T17:38:01Z",
+      "bytes": 4540,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "bark",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/alternative.attempt-0.txt",
+      "response_hash": "3172d9896dafa256970c53a635dc9287e5b44011e9fed7438107fb4b60918816",
+      "received_at": "2026-12-29T17:38:21Z",
+      "bytes": 3884,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "bark",
+      "section": "alternative",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/alternative.attempt-1.txt",
+      "response_hash": "c870b3c0c7cff0c2575e722a9c8e7abeb748921fcf3c4936751a9ee67d6a91d4",
+      "received_at": "2026-12-29T17:38:27Z",
+      "bytes": 3476,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "bark",
+      "section": "alternative",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bark/gemini-runs/20261229-173613-163263/alternative.attempt-2.txt",
+      "response_hash": "d6797ce19b5dd272788d90cac064b2962c247473deb12ce5d66b4110b32bbf1c",
+      "received_at": "2026-12-29T17:38:34Z",
+      "bytes": 3458,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 2 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}
