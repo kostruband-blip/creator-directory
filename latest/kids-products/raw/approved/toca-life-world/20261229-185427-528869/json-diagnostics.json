@@ -1,0 +1,143 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "toca-life-world",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/capability.attempt-0.txt",
+      "response_hash": "2b5d595cb6aba5595687f9cb4370d51755f0228c91c6356ad78513c6e295ad6c",
+      "received_at": "2026-12-29T18:54:48Z",
+      "bytes": 8498,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "toca-life-world",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/pricing.attempt-0.txt",
+      "response_hash": "bfefb949e30ef8a15c96ccc82838a85ecddedbd06e3d1561200104adbf561b7b",
+      "received_at": "2026-12-29T18:54:55Z",
+      "bytes": 920,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "toca-life-world",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/limit.attempt-0.txt",
+      "response_hash": "3a87bb84f8cafdf8856bd7f85db8837e37eda2233173838005f9333290255789",
+      "received_at": "2026-12-29T18:55:01Z",
+      "bytes": 6388,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "toca-life-world",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/audience.attempt-0.txt",
+      "response_hash": "092aac90776c7504a86ce5bb33f0cfacc01db71f8824fb93f84b2264b32291ae",
+      "received_at": "2026-12-29T18:55:13Z",
+      "bytes": 809,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "toca-life-world",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/caveat.attempt-0.txt",
+      "response_hash": "73cf96b9bc4689addaded246ae6ea3d9dd6fb1fa02a4a3629df6ebf148ec5026",
+      "received_at": "2026-12-29T18:55:23Z",
+      "bytes": 6800,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "toca-life-world",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/caveat.attempt-1.txt",
+      "response_hash": "bac4d0139f0d20a499617b2d7222619500011c6a15fc3134a014be01bd99e6a9",
+      "received_at": "2026-12-29T18:55:32Z",
+      "bytes": 5938,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": []
+    },
+    {
+      "item_id": "toca-life-world",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/alternative.attempt-0.txt",
+      "response_hash": "db6ae1ae12f479dc9e97b1aee8b1dd6775bce3664b69d272645152162bc3ad8a",
+      "received_at": "2026-12-29T18:55:34Z",
+      "bytes": 1004,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    }
+  ],
+  "sections_failed": {}
+}

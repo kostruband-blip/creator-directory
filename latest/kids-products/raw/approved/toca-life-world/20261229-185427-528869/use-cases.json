@@ -1,0 +1,283 @@
+{
+  "run_id": "20261229-185427-528869",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет объединить всю семью под одним главным аккаунтом, чтобы дети могли делиться покупками и подарками, но при этом у каждого был свой собственный мир и персонажи.",
+      "target_user": "Родитель или законный представитель",
+      "workflow": [
+        "Откройте Toca Boca World и найдите кнопку \"Sign In\" в правом верхнем углу главного меню.",
+        "Нажмите \"Connect Now\" и завершите регистрацию на текущем устройстве или отсканируйте QR-код с помощью телефона или планшета.",
+        "Войдите в систему, используя предпочитаемый Apple ID или аккаунт Google для подтверждения личности.",
+        "Вернитесь в приложение, где автоматически сгенерируется профиль по умолчанию, после чего вы сможете создавать новые профили для членов семьи."
+      ],
+      "expected_output": "Создан единый аккаунт Toca Boca ID с общим доступом к покупкам и подаркам, а также индивидуальными профилями для каждого игрока.",
+      "required_features": [
+        "Toca Boca ID",
+        "Apple or Google Single Sign-On (SSO)",
+        "Individual profiles",
+        "Family-wide purchase & gift sharing"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+          "source_type": "official",
+          "exact_quote": "A Toca Boca ID allows parents and guardians to link multiple devices to a single central account using Apple or Google Single Sign-On (SSO).",
+          "supports": "Объединение устройств под единым аккаунтом с помощью Apple или Google SSO",
+          "request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+          "run_id": "20261229-185427-528869",
+          "material_id": "2a77912fb415fbbab318651c098b6f16cec4aff2c612f1679ebcb3381a6a82c5",
+          "body_sha256": "a77d8cfa30c26320248ff3c7c1c544bb8a5088214948dc23b306312c385072a1",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+            "run_id": "20261229-185427-528869",
+            "attempt_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+            "parent_request_id": null,
+            "root_request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+            "url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "requested_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "final_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "via": "direct",
+            "transport_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "409056",
+              "ETag": "\"tk35gl501i8rlw\"",
+              "Date": "Tue, 29 Dec 2026 18:54:32 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "409056",
+              "ETag": "\"tk35gl501i8rlw\"",
+              "Date": "Tue, 29 Dec 2026 18:54:32 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 409056,
+            "sha256": "a77d8cfa30c26320248ff3c7c1c544bb8a5088214948dc23b306312c385072a1",
+            "body_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/raw-http/20261229-185427-528869-fdf6c9e1ec3fee3e41a3-34f128318ef32b66852ad6e127cdef46a57e-4171a8ec983c5d04-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T18:54:32Z",
+            "elapsed_ms": 120,
+            "error": null,
+            "outcome": "received",
+            "url_id": "75f2c7b226da4cac642c576cdf9862024d3f78d98eb8f9b96e4da40651f187d8",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.tocaboca.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+          "source_type": "official",
+          "exact_quote": "All purchases (Home Designer packs, Furniture packs, Style Packs, Playsets) and claimed weekly gifts are shared across every profile linked to the account.",
+          "supports": "Общий доступ к покупкам и подаркам для всех профилей",
+          "request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+          "run_id": "20261229-185427-528869",
+          "material_id": "2a77912fb415fbbab318651c098b6f16cec4aff2c612f1679ebcb3381a6a82c5",
+          "body_sha256": "a77d8cfa30c26320248ff3c7c1c544bb8a5088214948dc23b306312c385072a1",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+            "run_id": "20261229-185427-528869",
+            "attempt_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+            "parent_request_id": null,
+            "root_request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:34f128318ef32b66852ad6e127cdef46a57ed2c5215ecb2ffcab4ba05b63011e:toca-life-world:2",
+            "url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "requested_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "final_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "via": "direct",
+            "transport_url": "https://www.tocaboca.com/toca-boca-accounts-a-guide-to-toca-boca-id",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "409056",
+              "ETag": "\"tk35gl501i8rlw\"",
+              "Date": "Tue, 29 Dec 2026 18:54:32 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "409056",
+              "ETag": "\"tk35gl501i8rlw\"",
+              "Date": "Tue, 29 Dec 2026 18:54:32 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 409056,
+            "sha256": "a77d8cfa30c26320248ff3c7c1c544bb8a5088214948dc23b306312c385072a1",
+            "body_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/raw-http/20261229-185427-528869-fdf6c9e1ec3fee3e41a3-34f128318ef32b66852ad6e127cdef46a57e-4171a8ec983c5d04-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T18:54:32Z",
+            "elapsed_ms": 120,
+            "error": null,
+            "outcome": "received",
+            "url_id": "75f2c7b226da4cac642c576cdf9862024d3f78d98eb8f9b96e4da40651f187d8",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.tocaboca.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Юный контент-креатор или его родитель хотят подать заявку на участие в официальной программе для создания контента по игре.",
+      "target_user": "Контент-креатор (YouTube или TikTok) либо родитель несовершеннолетнего участника",
+      "workflow": [
+        "Перейдите на страницу программы Superfans на официальном сайте Toca Boca.",
+        "Ознакомьтесь с требованиями для создания контента и убедитесь, что ваш канал имеет не менее 20 000 подписчиков/фолловеров.",
+        "Выберите подходящую опцию подачи заявки (взрослый креатор для себя или родитель от имени ребенка).",
+        "Заполните и отправьте заявку на участие."
+      ],
+      "expected_output": "Заявка на участие в программе Superfan успешно подана и передана на рассмотрение команде Toca Boca.",
+      "required_features": [
+        "Superfan Program application"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tocaboca.com/superfans",
+          "source_type": "official",
+          "exact_quote": "Creators under the age of 18 will need a parent or guardian to apply on their behalf.",
+          "supports": "Необходимость участия родителя при подаче заявки для несовершеннолетних",
+          "request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:d71610524ea257fe859492ad1720ae2af2ad4c17ec4b78b5553aa477706f2d2c:toca-life-world:11",
+          "run_id": "20261229-185427-528869",
+          "material_id": "a14d8fd188b039951c0773a6a0d02db0ba7bdc9496dc80d3a59f487505cf4456",
+          "body_sha256": "2a962b102d696caa92ff622a05c4dc5e7aab31e0b71800b1a59600cf99c0f5a2",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:d71610524ea257fe859492ad1720ae2af2ad4c17ec4b78b5553aa477706f2d2c:toca-life-world:11",
+            "run_id": "20261229-185427-528869",
+            "attempt_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:d71610524ea257fe859492ad1720ae2af2ad4c17ec4b78b5553aa477706f2d2c:toca-life-world:11:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:d71610524ea257fe859492ad1720ae2af2ad4c17ec4b78b5553aa477706f2d2c:toca-life-world:11",
+            "parent_request_id": null,
+            "root_request_id": "20261229-185427-528869:fdf6c9e1ec3fee3e41a3:d71610524ea257fe859492ad1720ae2af2ad4c17ec4b78b5553aa477706f2d2c:toca-life-world:11",
+            "url": "https://www.tocaboca.com/superfans",
+            "requested_url": "https://www.tocaboca.com/superfans",
+            "final_url": "https://www.tocaboca.com/superfans",
+            "via": "direct",
+            "transport_url": "https://www.tocaboca.com/superfans",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "478249",
+              "ETag": "\"15qbgqngge0a903\"",
+              "Date": "Tue, 29 Dec 2026 18:54:38 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "478249",
+              "ETag": "\"15qbgqngge0a903\"",
+              "Date": "Tue, 29 Dec 2026 18:54:38 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 478249,
+            "sha256": "2a962b102d696caa92ff622a05c4dc5e7aab31e0b71800b1a59600cf99c0f5a2",
+            "body_file": "/var/lib/megacatalog-kids-products/research/toca-life-world/gemini-runs/20261229-185427-528869/raw-http/20261229-185427-528869-fdf6c9e1ec3fee3e41a3-d71610524ea257fe859492ad1720ae2af2ad-0612baebe12e2c17-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T18:54:38Z",
+            "elapsed_ms": 306,
+            "error": null,
+            "outcome": "received",
+            "url_id": "63ecab4d326ec5285beb7c08c62d779357af4a9111f78821e971b29f810604fe",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.tocaboca.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Toca Boca Jr",
+        "candidate_name": "Toca Boca Jr",
+        "candidate_url": null,
+        "source_url": "https://www.tocaboca.com/toca-boca-jr",
+        "checked_at": "2026-12-29T18:55:41Z",
+        "quote": "Toca Boca Jr is a collection of Toca Boca’s much loved games for kids together in one app! Perfect for kids aged 2-6, Toca Boca Jr is full of fun ways to play, create, build worlds and explore.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Web Shop",
+        "candidate_name": "Web Shop",
+        "candidate_url": null,
+        "source_url": "https://webshop.tocaboca.com/?utm_source=tocaweb&utm_utm_medium=post",
+        "checked_at": "2026-12-29T18:55:42Z",
+        "quote": "Check out the Web Shop for packs for yourself or gifts for family and friends! We also offer plenty of payment options so you can check out however you prefer.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
