@@ -16,7 +16,7 @@ from email.message import Message
 
 from research import automatic_pipeline as ap, gemini_pipeline as gp
 from research.discovery_safety import NetworkPolicy, UnsafeURL, normalize_url, guarded_open
-from research.sitemap_discovery import Discovery, Robots, classify, settings, sitemap_entries, record_claim_coverage
+from research.sitemap_discovery import BRANCH_PREFIX_QUOTA, Discovery, Robots, classify, settings, sitemap_entries, record_claim_coverage
 
 BASE = "https://product.example"
 PUBLIC = [(socket.AF_INET,socket.SOCK_STREAM,6,"",("93.184.215.14",443))]
@@ -291,6 +291,108 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(self.rows()[0]["classification"],"unknown")
         self.assertEqual(self.rows()[0]["model_hint_scope"],"candidate_only_not_evidence")
 
+
+
+SHELL_HTML = ('<html><head><title>Product</title></head><body><div id="root"></div>'
+              '<a href="/help/about/">About</a><a href="/help/parents/">Parents</a></body></html>')
+
+
+class ShellLinkAndSelectionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.d = None
+
+    def tearDown(self):
+        if self.d:
+            self.d.finish("test_end")
+        self.temp.cleanup()
+
+    def make(self, sub="main"):
+        root = self.root / sub
+        root.mkdir()
+        self.d = Discovery(root, "shell-run", BASE, {"discovery": {}}, fetch=lambda *a, **k: {}, resolver=lambda *a, **k: PUBLIC)
+        return self.d
+
+    def registered(self, d):
+        return {json.loads(p[0])["normalized_url"]: json.loads(p[0]) for p in d.registry.execute("SELECT payload FROM urls")}
+
+    def test_shell_links_register_candidates_but_page_is_not_evidence(self):
+        d = self.make()
+        d.add(BASE, "initial_url", BASE)
+        d.observe(BASE, {"usable": False, "content_status": "empty_content", "reason": "js_only_shell_text_too_short_40",
+                         "target_http_status": 200, "proxy_http_status": None, "via": "direct",
+                         "final_url": BASE, "html": SHELL_HTML, "text": ""})
+        rows = self.registered(d)
+        for u in (BASE + "/help/about/", BASE + "/help/parents/"):
+            self.assertIn(u, rows)
+            self.assertEqual(rows[u]["fetch_status"], "pending")
+            self.assertEqual(rows[u]["discovery_method"], "html_link_from_unusable_page")
+        self.assertEqual(rows[normalize_url(BASE)]["fetch_status"], "empty_content")
+        self.assertTrue(all(not v for v in d.checked.values()))
+
+    def test_error_challenge_and_htmlless_pages_never_yield_links(self):
+        d = self.make()
+        d.add(BASE, "initial_url", BASE)
+        cases = [
+            {"usable": False, "content_status": "http_error", "reason": "target_http_503", "target_http_status": 503, "via": "direct", "final_url": BASE, "html": SHELL_HTML},
+            {"usable": False, "content_status": "soft_404", "reason": "target_http_404_explicit", "target_http_status": 404, "via": "direct", "final_url": BASE, "html": SHELL_HTML},
+            {"usable": False, "content_status": "empty_content", "reason": "js_only_shell_text_too_short_9", "target_http_status": 200, "via": "direct",
+             "final_url": BASE, "html": SHELL_HTML.replace("</body>", "<p>Just a moment...</p></body>")},
+            {"usable": False, "content_status": "empty_content", "reason": "empty_page_text", "target_http_status": 200, "via": "direct",
+             "final_url": BASE, "html": "", "text": 'Error <a href="/err/">x</a>'},
+            {"usable": False, "content_status": "empty_content", "reason": "js_only_shell_text_too_short_9", "target_http_status": 200, "via": "fallback",
+             "final_url": BASE, "html": SHELL_HTML},
+        ]
+        for page in cases:
+            d.observe(BASE, page)
+        self.assertEqual(set(self.registered(d)), {normalize_url(BASE)})
+
+    def test_shell_page_is_not_in_pages_but_its_links_are_fetched(self):
+        profile = {"url_suffixes": [], "discovery": {"enabled": True, "base_fetch_budget": 4, "additional_fetch_budget": 0}}
+        def transport(req, policy, timeout):
+            u = req.full_url
+            if u.endswith("/robots.txt"):
+                return Response(b"User-agent: *\nAllow: /", u)
+            if u.endswith(".xml"):
+                raise urllib.error.HTTPError(u, 404, "missing", Message(), io.BytesIO(b"missing"))
+            if u.rstrip("/") == BASE:
+                return Response(SHELL_HTML.encode(), u, "text/html")
+            return Response(('<html><title>Help</title><h1>About</h1><p>' + TEXT + '</p></html>').encode(), u, "text/html")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"MC_SITEMAP_DISCOVERY": "1"}), \
+             mock.patch.object(gp, "_active_profile", return_value=profile), \
+             mock.patch("research.discovery_safety.guarded_open", side_effect=transport):
+            root = Path(tmp)
+            pages, materials, results, rejected = gp._collect_run_pages({"url": BASE}, {}, root, root.name)
+        page_urls = [p["url"] for p in pages]
+        self.assertFalse(any(u.rstrip("/") == BASE for u in page_urls))
+        self.assertTrue(any(u.endswith("/help/about/") for u in page_urls))
+        self.assertTrue(any(r["url"].endswith("/help/about/") for r in results))
+
+    def selection_run(self, sub):
+        d = self.make(sub)
+        for i in range(1, 31):
+            d.add(BASE + "/chess/terms/item-" + str(i), "html_internal_link", BASE)
+        for path in ("/terms", "/super", "/about"):
+            d.add(BASE + path, "html_internal_link", BASE)
+        attempted, order = set(), []
+        for i in range(24):
+            url = d.next_url(attempted, i >= 16)
+            if not url:
+                break
+            attempted.add(url)
+            order.append(url)
+        return order
+
+    def test_tiers_and_branch_quota_select_high_priority_before_budget_ends(self):
+        first = self.selection_run("first")
+        second = self.selection_run("second")
+        self.assertEqual(first, second)
+        self.assertEqual(first[0], BASE + "/super")
+        self.assertEqual(first[1], BASE + "/about")
+        self.assertIn(BASE + "/terms", first)
+        self.assertLessEqual(sum("/chess/terms/" in u for u in first), BRANCH_PREFIX_QUOTA)
+        self.assertLessEqual(len(first), 24)
 
 
 class IntegrationTests(unittest.TestCase):
