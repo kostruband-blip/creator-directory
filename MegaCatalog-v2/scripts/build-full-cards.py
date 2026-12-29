@@ -43,7 +43,7 @@ from scripts.price_classifier import (
     detect_price, PRICE_LABELS,
     classify_product_type, resolve_item_kind, validate_category_for_profile,
 )
-import html, json, os, pathlib, re, shutil
+import html, json, os, pathlib, re, shutil, sys
 
 # Декларативные вкладки витрины из профиля (storefront.tabs).
 # Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
@@ -589,13 +589,26 @@ def _load_use_cases(sl, run_id):
     файла или run_id внутри файла не совпадает — пустой набор (fail-closed).
     """
     empty = {'use_cases': [], 'alternatives': []}
-    if not run_id:
+    if not isinstance(run_id, str) or not run_id.strip():
+        print(f'USE_CASES_REJECTED {sl}: reason=MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})', file=sys.stderr)
         return empty
-    fp = mc_data() / 'research' / sl / 'gemini-runs' / str(run_id) / 'use-cases.json'
+    fp = mc_data() / 'research' / sl / 'gemini-runs' / run_id / 'use-cases.json'
     if not fp.exists():
         return empty
-    payload = json.loads(fp.read_text(encoding='utf-8'))
-    if payload.get('run_id') not in (None, str(run_id)):
+    try:
+        payload = json.loads(fp.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        print(f'USE_CASES_REJECTED {sl}: reason=CORRUPT_JSON ({type(exc).__name__})', file=sys.stderr)
+        return empty
+    if not isinstance(payload, dict):
+        print(f'USE_CASES_REJECTED {sl}: reason=INVALID_STRUCTURE', file=sys.stderr)
+        return empty
+    actual = payload.get('run_id')
+    if not isinstance(actual, str) or not actual:
+        print(f'USE_CASES_REJECTED {sl}: reason=MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})', file=sys.stderr)
+        return empty
+    if actual != run_id:
+        print(f'USE_CASES_REJECTED {sl}: reason=RUN_ID_MISMATCH (file={actual} card={run_id})', file=sys.stderr)
         return empty
     return payload
 

@@ -86,19 +86,28 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
     if _cleaned != _lead:
         data["lead"] = _cleaned.strip()
 
-    # Вариант B: строка про источники — из фактических счётчиков, а не готовая
-    # фраза. «Данные сверены…» только при подтверждённых шагах (> 0).
+    # Disclosure формируется только из фактических счётчиков проверки.
+    # Подтверждение одного workflow не означает сверку всех сведений карточки,
+    # поэтому фраза «сверены» не используется вовсе.
+    _claims_n = len(supported_claims)
+    _parts = [f"Подтверждено первоисточниками утверждений: {_claims_n}."]
     if verified_step_count > 0:
-        data["disclosure"] = f"Данные сверены с первоисточниками ({sources_count}) на {checked_date}; подтверждённых шагов сценариев: {verified_step_count}."
+        _parts.append(f"Подтверждено шагов сценариев: {verified_step_count}.")
     else:
-        data["disclosure"] = f"Источников загружено: {sources_count}; подтверждённых шагов сценариев: 0; проверено {checked_date}."
+        _parts.append("Подтверждённых шагов сценариев нет.")
+    _parts.append(f"Источников загружено: {sources_count}; проверено {checked_date}.")
+    data["disclosure"] = " ".join(_parts)
+    data["claim_verification"] = {"supported_claims": _claims_n}
+    data["run_id"] = run_dir.name
     data["verified_workflow_steps"] = verified_step_count
-    # humanization_status: отдельно от content_quality_status (в draft-report).
-    _ok = bool(str(data.get("lead") or "").strip()) and bool(str(data.get("verdict") or "").strip()) and len(data.get("faq") or []) >= 2
-    data["humanization_status"] = "complete" if _ok else "partial"
+    # Статусы (humanization, editorial quality) вычисляет только scripts/card-status.mjs.
     data["model"] = res.get("model")
     out = run_dir / "editorial.json"
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Атомарная запись: временный файл рядом, затем os.replace. Частичный JSON
+    # не остаётся под именем editorial.json даже при сбое.
+    tmp = run_dir / "editorial.json.tmp"
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, out)
     print(f"EDITORIAL_OK {item_name}: model={res.get('model')} -> {out.name}", flush=True)
     return data
 
@@ -106,12 +115,12 @@ if __name__ == "__main__":
     slug = sys.argv[1]
     base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research" / slug / "gemini-runs"
     # Вариант B: run_id можно передать явно (второй аргумент), иначе — последний.
-    if len(sys.argv) > 2 and sys.argv[2].strip():
-        run_dir = base / sys.argv[2].strip()
-        if not run_dir.is_dir():
-            raise SystemExit(f"editorial_writer: run_id not found: {sys.argv[2]}")
-    else:
-        run_dir = sorted(base.iterdir())[-1]
+    # run_id обязателен: чужой (последний) запуск не используется.
+    if len(sys.argv) < 3 or not sys.argv[2].strip():
+        raise SystemExit("editorial_writer: explicit run_id required (usage: editorial_writer <slug> <run_id>)")
+    run_dir = base / sys.argv[2].strip()
+    if not run_dir.is_dir():
+        raise SystemExit(f"editorial_writer: run_id not found: {sys.argv[2]}")
     # Прямо из dossier (stage4-dossier.json) — он создаётся до вызова этого
     # скрипта pipeline'ом. draft-report.json записывается ПОСЛЕ генерации
     # editorial, поэтому для новой карточки его может ещё не быть.

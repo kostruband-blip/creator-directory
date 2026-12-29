@@ -56,10 +56,11 @@ class EditorialDisclosureTests(unittest.TestCase):
     def test_zero_verified_steps_no_confirmed_claim(self):
         data, gen = self._run({"run_id": "20261228-000000-000002", "use_cases": [
             {"problem": "P", "evidence_status": "partial", "workflow": ["Шаг"], "missing_evidence": ["partial_workflow_0_of_1"]}]})
-        self.assertNotIn("сверены", data["disclosure"])
-        self.assertIn("подтверждённых шагов сценариев: 0", data["disclosure"])
+        self.assertNotIn("сверен", data["disclosure"].lower())
+        self.assertIn("Подтверждённых шагов сценариев нет", data["disclosure"])
         self.assertEqual(data["verified_workflow_steps"], 0)
-        self.assertEqual(data["humanization_status"], "complete")
+        # humanization_status вычисляет только scripts/card-status.mjs (единый владелец)
+        self.assertNotIn("humanization_status", data)
         prompt = gen.call_args[0][0]
         self.assertIn("не описывай шаги", prompt)
 
@@ -73,7 +74,9 @@ class EditorialDisclosureTests(unittest.TestCase):
         data, gen = self._run({"run_id": "20261228-000000-000002", "use_cases": [
             {"problem": "P", "evidence_status": "supported", "workflow": ["Открыть", "Нажать"], "missing_evidence": []}]})
         self.assertEqual(data["verified_workflow_steps"], 2)
-        self.assertIn("сверены", data["disclosure"])
+        # Фраза о сверке не связывается с числом шагов workflow
+        self.assertNotIn("сверен", data["disclosure"].lower())
+        self.assertIn("Подтверждено шагов сценариев: 2", data["disclosure"])
         self.assertIn("Открыть", gen.call_args[0][0])
 
 
