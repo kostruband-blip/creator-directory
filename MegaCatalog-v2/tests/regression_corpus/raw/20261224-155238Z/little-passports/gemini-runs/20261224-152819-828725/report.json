@@ -1,0 +1,137 @@
+{
+  "candidate_id": "19b4a6892415d5523909",
+  "item_id": "little-passports",
+  "item_name": "Little Passports",
+  "fetched_at": "2026-12-24T15:28:19Z",
+  "fetch_results": [
+    {
+      "url": "https://www.littlepassports.com",
+      "text_length": 18077,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/about",
+      "text_length": 10764,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/about-us",
+      "text_length": 2783,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/catalog",
+      "text_length": 18128,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.littlepassports.com/collections",
+      "status": "duplicate_text",
+      "text_length": 10824,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/categories",
+      "status": "duplicate_text",
+      "text_length": 10814,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/delivery",
+      "status": "duplicate_text",
+      "text_length": 10794,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/payment",
+      "status": "duplicate_text",
+      "text_length": 10784,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/return",
+      "status": "duplicate_text",
+      "text_length": 10774,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/promo",
+      "status": "duplicate_text",
+      "text_length": 10764,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/goods",
+      "status": "duplicate_text",
+      "text_length": 10764,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/faq",
+      "status": "duplicate_text",
+      "text_length": 10744,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/pricing",
+      "status": "duplicate_text",
+      "text_length": 18128,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/help",
+      "status": "duplicate_text",
+      "text_length": 10754,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/getting-started",
+      "status": "duplicate_text",
+      "text_length": 10864,
+      "reason": "identical_text_as_earlier_page"
+    },
+    {
+      "url": "https://www.littlepassports.com/parent-guide",
+      "status": "duplicate_text",
+      "text_length": 10834,
+      "reason": "identical_text_as_earlier_page"
+    }
+  ],
+  "duplicate_text_pages_skipped": 12,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 15217,
+    "candidatesTokenCount": 131,
+    "totalTokenCount": 15348,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15217
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 49,
+  "claims_accepted_after_exact_quote_check": 32,
+  "claims_linked_to_evidence": 32,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 42,
+  "quote_match_fuzzy": 5,
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 1,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 1,
+    "duplicate_quote": 15
+  },
+  "evidence_count": 34,
+  "missing_sections": [
+    "pricing"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/little-passports/gemini-runs/20261224-152819-828725"
+}

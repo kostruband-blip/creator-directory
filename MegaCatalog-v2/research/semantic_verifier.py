@@ -18,6 +18,7 @@ CHUNK_SIZE = 9
 _PROVENANCE_KEYS = (
     "source_url", "final_url", "raw_response_id",
     "start_offset", "end_offset", "heading", "match_type",
+    "request_id", "run_id", "material_id", "body_sha256", "raw_http",
 )
 
 
@@ -217,7 +218,16 @@ def _finalize_diagnostics(pending: list, assessments: dict, diagnostics: dict) -
 
 def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
+    # AUD-09: schema gate до использования содержимого.
+    from scripts.schema_version import validate_artifact_version
+    validate_artifact_version(bundle, "evidence-store")
     claims = bundle.get("claims") or []
+    from research.source_materials import trusted_claim_ids
+    trusted, source_diagnostics = trusted_claim_ids(bundle, run_dir)
+    if any(c["id"] not in trusted for c in claims):
+        # Before reading cached verdicts or invoking any model. Historical
+        # artifacts are not rewritten into apparently verified new artifacts.
+        raise ValueError("source_materials_unverified: refetch required before semantic reuse")
     ev_map = {e["id"]: e["excerpt"] for e in bundle["evidence"]}
 
     out_path = run_dir / "semantic-assessments.json"

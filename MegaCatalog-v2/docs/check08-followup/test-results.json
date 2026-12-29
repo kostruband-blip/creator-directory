@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "python3",
+      "-u",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "exit": 1,
+    "log": "python-final.log"
+  },
+  {
+    "command": [
+      "bash",
+      "-c",
+      "node --test tests/*.test.mjs"
+    ],
+    "exit": 1,
+    "log": "node-final.log"
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/publication-status.test.mjs"
+    ],
+    "exit": 0,
+    "log": "publication-tests.log"
+  },
+  {
+    "command": [
+      "python3",
+      "-u",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_check08_flow.py"
+    ],
+    "exit": 0,
+    "log": "check08-final.log"
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/faq-sanitize.test.mjs",
+      "tests/draft-faq-journal.test.mjs"
+    ],
+    "exit": 0,
+    "log": "faq-final.log"
+  }
+]

@@ -59,6 +59,11 @@ _SOFT_404_TITLE_PATTERNS = (
     re.compile(r"target url returned error 404", re.I),
     re.compile(r"\berror\s+404\b", re.I),
     re.compile(r"title:\s*404", re.I),
+    # ТЗ: явные маркеры страницы ошибки в строке Title:.
+    re.compile(r"title:\s*not found\b", re.I),
+    re.compile(r"title:\s*file not found\b", re.I),
+    re.compile(r"the page you have requested is no longer available", re.I),
+    re.compile(r"warning:\s*target url returned error 404", re.I),
 )
 
 # Признаки soft-404 в ТЕЛЕ. Применяются ТОЛЬКО на коротких страницах
@@ -75,6 +80,10 @@ _SOFT_404_BODY_PATTERNS = (
     re.compile(r"target url returned error 404", re.I),
     re.compile(r"\berror\s+404\b", re.I),
     re.compile(r"title:\s*404", re.I),
+    re.compile(r"title:\s*not found\b", re.I),
+    re.compile(r"title:\s*file not found\b", re.I),
+    re.compile(r"the page you have requested is no longer available", re.I),
+    re.compile(r"warning:\s*target url returned error 404", re.I),
 )
 
 # Признаки generic shell: текст состоит из навигации/cookie/footer.
@@ -206,17 +215,87 @@ def extract_title(html: str) -> str:
 
 
 def extract_http_status(error) -> int | None:
-    """Извлечение HTTP-кода из исключения/строки, если он определён."""
-    code = getattr(error, "code", None)
-    if isinstance(code, int):
-        return code
-    code = getattr(error, "target_http_status", None)
-    if isinstance(code, int):
-        return code
-    m = re.search(r"\b(4\d{2}|5\d{2})\b", str(error or ""))
-    if m:
-        return int(m.group(1))
-    return None
+    """Explicit transport code only; a timeout message containing 404 is not HTTP."""
+    if hasattr(error, "target_http_status"):
+        value = error.target_http_status
+    else:
+        value = getattr(error, "code", None)
+    if type(value) is int and 100 <= value <= 599:
+        return value
+    # Compatibility with the documented legacy HTTPError string adapter.
+    match = re.match(r"^HTTP Error ([1-5][0-9]{2}):", str(error or ""))
+    return int(match.group(1)) if match and not hasattr(error, "target_http_status") else None
+
+
+def proxy_error_404(page: dict) -> bool:
+    """Only reader metadata/system preamble, never an arbitrary article mention."""
+    raw = str(page.get("raw_text") or page.get("text") or "")
+    has_warning_preamble = bool(re.match(
+        r"\s*Warning:[ \t]*Target URL returned error 404(?::[ \t]*Not Found)?(?![0-9])",
+        raw, re.I,
+    ))
+    if page.get("proxy_http_status") is None and page.get("via") != "fallback" and not has_warning_preamble:
+        return False
+    pattern = r"(?:Warning:[ \t]*)?Target URL returned error 404(?::[ \t]*Not Found)?(?![0-9])"
+    if "Markdown Content:" in raw:
+        return bool(re.search(r"^" + pattern, raw.split("Markdown Content:", 1)[0], re.I | re.M))
+    return bool(re.match(r"\s*" + pattern, raw, re.I))
+
+
+_JS_SHELL_MARKERS = (
+    re.compile(r"\bloading\s*(?:\.\.\.|…)", re.I),
+    re.compile(r"\benable\s+javascript\b|\bplease\s+enable\s+js\b", re.I),
+    re.compile(r"\bjavascript\s+is\s+required\b", re.I),
+    re.compile(r"id\s*=\s*[\"'](?:root|app|__next)[\"']", re.I),
+    re.compile(r"__next_data__|data-reactroot", re.I),
+)
+
+
+def detect_empty_content(page: dict) -> dict:
+    """Multi-signal empty_content detector (case: BrainPOP Jr SPA shell).
+
+    Combines byte length, HTML structure, substantive text length, JS-only
+    shell markers, metadata presence, and extraction result.
+    """
+    raw_bytes = page.get("raw_bytes")
+    html = str(page.get("html") or "")
+    text = _norm_text(str(page.get("text") or ""))
+    byte_len = len(raw_bytes) if isinstance(raw_bytes, (bytes, bytearray)) else len(html.encode("utf-8", errors="ignore"))
+    script_count = len(re.findall(r"<script\b", html, re.I))
+    noscript_count = len(re.findall(r"<noscript\b", html, re.I))
+    title = extract_title(html)
+    meta_desc = ""
+    m_desc = re.search(
+        r'<meta[^>]+(?:name=["\']description["\']|property=["\']og:description["\'])[^>]+content=["\']([^"\']*)["\']',
+        html, re.I,
+    )
+    if m_desc:
+        meta_desc = _norm_text(m_desc.group(1))
+    js_markers = [p.pattern for p in _JS_SHELL_MARKERS if p.search(text) or p.search(html)]
+    html_heavy_empty_text = byte_len >= 10_000 and len(text) < MIN_USABLE_TEXT and script_count >= 1
+    is_js_only_shell = bool(js_markers) and len(text) < MIN_USABLE_TEXT
+    is_empty = (not text) or (len(text) < MIN_USABLE_TEXT) or html_heavy_empty_text
+    if not text:
+        reason = "empty_page_text"
+    elif html_heavy_empty_text or is_js_only_shell:
+        reason = f"js_only_shell_text_too_short_{len(text)}"
+    elif len(text) < MIN_USABLE_TEXT:
+        reason = f"text_too_short_{len(text)}"
+    else:
+        reason = None
+    return {
+        "is_empty": is_empty,
+        "reason": reason,
+        "byte_length": byte_len,
+        "text_length": len(text),
+        "script_count": script_count,
+        "noscript_count": noscript_count,
+        "has_title": bool(title),
+        "has_meta_description": bool(meta_desc),
+        "js_shell_markers_count": len(js_markers),
+        "js_only_shell": is_js_only_shell,
+        "html_heavy_empty_text": html_heavy_empty_text,
+    }
 
 
 def classify_page(page: dict) -> dict:
@@ -252,12 +331,40 @@ def classify_page(page: dict) -> dict:
     # безусловно отсекаются.
     if isinstance(target_status, int) and target_status == 404:
         return {
-            "content_status": HTTP_ERROR,
+            "content_status": SOFT_404,
             "target_http_status": target_status,
             "proxy_http_status": proxy_status,
             "usable": False,
             "reason": "target_http_404_explicit",
         }
+
+    if proxy_error_404(page):
+        return {"content_status": SOFT_404, "target_http_status": target_status,
+                "proxy_http_status": proxy_status, "usable": False,
+                "reason": "proxy_target_404_warning"}
+    title = extract_title(str(page.get("html") or ""))
+    raw = str(page.get("raw_text") or "")
+    body_for_check = _norm_text(raw.split("Markdown Content:",1)[1]) if "Markdown Content:" in raw else text
+    if page.get("via") == "fallback":
+        proxy_title = re.search(r"^Title:[ \t]*(.+)$",raw.split("Markdown Content:",1)[0],re.M)
+        if proxy_title:title = proxy_title.group(1)
+    block = re.compile(r"(?:verify (?:that )?you are (?:a )?human|just a moment|access denied|captcha|checking your browser)", re.I)
+    if block.search(title) or block.match(body_for_check) or re.search(r"cf-chl-|challenge-platform", str(page.get("html") or ""), re.I):
+        return {"content_status": HTTP_ERROR, "target_http_status": target_status,
+                "proxy_http_status": proxy_status, "usable": False,
+                "reason": "challenge_or_access_denied"}
+    if page.get("via") == "fallback" and proxy_ok:
+        from urllib.parse import urlparse
+        requested = urlparse(page.get("requested_url") or page.get("url") or "")
+        final = urlparse(page.get("final_url") or "")
+        if not final.hostname or final.scheme not in {"http", "https"}:
+            return {"content_status": HTTP_ERROR, "target_http_status": target_status,
+                    "proxy_http_status": proxy_status, "usable": False,
+                    "reason": "proxy_source_unverified"}
+        if requested.hostname and requested.hostname.removeprefix("www.") != final.hostname.removeprefix("www."):
+            return {"content_status": HTTP_ERROR, "target_http_status": target_status,
+                    "proxy_http_status": proxy_status, "usable": False,
+                    "reason": "proxy_final_url_mismatch"}
 
     if target_error and not (proxy_ok and substantive):
         return {
@@ -268,20 +375,20 @@ def classify_page(page: dict) -> dict:
             "reason": f"target_http_{target_status}",
         }
 
-    # 2. Пустое содержимое.
+    # 2. Пустое содержимое (многосигнальная оценка: длина, HTML, текст, JS-оболочка, метаданные).
+    empty_signals = detect_empty_content(page)
     if not text:
         return {
             "content_status": EMPTY_CONTENT,
             "target_http_status": target_status,
             "proxy_http_status": proxy_status,
             "usable": False,
-            "reason": "empty_page_text",
+            "reason": empty_signals["reason"] or "empty_page_text",
+            "empty_content_signals": empty_signals,
         }
 
     # 3. Soft-404: заголовок/доминирующий error-шаблон (контекстный).
-    html = page.get("html") or ""
-    title = extract_title(html)
-    if _looks_like_soft_404(text, title):
+    if _looks_like_soft_404(body_for_check, title):
         return {
             "content_status": SOFT_404,
             "target_http_status": target_status,
@@ -300,14 +407,15 @@ def classify_page(page: dict) -> dict:
             "reason": "generic_shell_no_substantive_text",
         }
 
-    # 5. Короткий текст — не пригоден.
+    # 5. Короткий текст / JS-only оболочка — не пригоден.
     if len(text) < MIN_USABLE_TEXT:
         return {
             "content_status": EMPTY_CONTENT,
             "target_http_status": target_status,
             "proxy_http_status": proxy_status,
             "usable": False,
-            "reason": f"text_too_short_{len(text)}",
+            "reason": empty_signals["reason"] or f"text_too_short_{len(text)}",
+            "empty_content_signals": empty_signals,
         }
 
     # 6. Успешный ответ целевого URL (или прокси, если цель упала, но
@@ -333,7 +441,7 @@ def classify_fetch_failure(error) -> dict:
     return {
         "content_status": FETCH_FAILED,
         "target_http_status": target_status,
-        "proxy_http_status": None,
+        "proxy_http_status": getattr(error, "proxy_http_status", None),
         "usable": False,
-        "reason": str(error)[:500],
+        "reason": "connection_timeout" if isinstance(error, str) and error.lower().startswith("connection timeout") else type(error).__name__,
     }

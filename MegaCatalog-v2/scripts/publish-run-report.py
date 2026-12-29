@@ -34,6 +34,9 @@ RAW_FILES = (
     "draft-report.json",
     "report.json",
     "dropped-claims.json",
+    "discovery-files.json",
+    "url-registry.json",
+    "discovery-manifest.json",
 )
 MAX_BYTES = 2 * 1024 * 1024
 
@@ -53,6 +56,13 @@ def copy_latest_run(slug: str, runs_root: pathlib.Path, bucket: str):
 
 ds_p = MC_EXPORTS_DIR / "auto-approved-dataset.json"
 ds = json.loads(ds_p.read_text(encoding="utf-8")) if ds_p.exists() else {}
+# AUD-09: schema gate на approved-dataset до использования.
+import pathlib as _p, sys as _s
+_root = str(_p.Path(__file__).resolve().parent.parent)
+if _root not in _s.path:
+    _s.path.insert(0, _root)
+from scripts.schema_version import validate_artifact_version as _validate_ds2
+_validate_ds2(ds, "approved-dataset")
 items = ds if isinstance(ds, list) else (ds.get("items") or [])
 approved_slugs = [x.get("slug") for x in items if isinstance(x, dict) and x.get("slug")]
 
@@ -109,7 +119,11 @@ if _ds_status_p.exists():
     except Exception:
         _deploy_status = {}
 
+from scripts.schema_version import CURRENT_SCHEMA_VERSION
+from research.publication_reporting import publication_summary
+
 status = {
+    "schema_version": CURRENT_SCHEMA_VERSION,  # AUD-09: run-manifest
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "catalog": MC_CATALOG or "main",
@@ -119,8 +133,7 @@ status = {
     "deployment_url": _deploy_status.get("deployment_url"),
     "production_verified": _deploy_status.get("production_verified"),
     "deployment_error": _deploy_status.get("deployment_error"),
-    "approved_count": len(approved_slugs),
-    "approved_slugs": approved_slugs,
+    **publication_summary(items),
     "last_rejected": rejected_report,
     "legacy_missing_count": len(lt.get("missing") or []),
     "legacy_attempted_count": len(lt.get("attempted") or []),
@@ -180,10 +193,11 @@ import pathlib as _pl
 import shutil as _sh
 import os as _os
 import json as _js
+import re as _re
 
 _mc_data = _pl.Path(_os.environ.get("MC_DATA") or "/var/lib/megacatalog")
 _max_file_bytes = 15 * 1024 * 1024
-_raw_manifest = {"copied": [], "skipped": []}
+_raw_manifest = {"copied": [], "skipped": [], "discovery_artifacts": [], "daily_http_index_audit": None}
 
 for _sub in ("research", "rejected-runs"):
     _base = _mc_data / _sub
@@ -211,6 +225,29 @@ for _sub in ("research", "rejected-runs"):
                 continue
             _sh.copy2(_jf, _dst / _jf.name)
             _raw_manifest["copied"].append({"path": _rel, "bytes": _sz})
+            if _jf.name in ("discovery-files.json", "url-registry.json", "discovery-manifest.json"):
+                _raw_manifest["discovery_artifacts"].append({"slug": _sd.name, "run_id": _latest.name, "path": _rel})
+        # Guarantee discovery-manifest robots & parsed sitemap references are tracked in raw-manifest.
+        _dm_path = _latest / "discovery-manifest.json"
+        if _dm_path.is_file():
+            try:
+                _dm = _js.loads(_dm_path.read_text(encoding="utf-8"))
+                for _r_entry in (_dm.get("robots") or []):
+                    _raw_manifest["discovery_artifacts"].append({
+                        "slug": _sd.name, "run_id": _latest.name, "kind": "robots",
+                        "url": _r_entry.get("url"), "status": _r_entry.get("status"),
+                        "raw_http": _r_entry.get("raw_http"),
+                    })
+                for _s_entry in (_dm.get("sitemaps") or []):
+                    if str(_s_entry.get("status") or "").startswith("parsed") or _s_entry.get("entries", 0) > 0:
+                        _raw_manifest["discovery_artifacts"].append({
+                            "slug": _sd.name, "run_id": _latest.name, "kind": "sitemap",
+                            "url": _s_entry.get("url"), "status": _s_entry.get("status"),
+                            "entries": _s_entry.get("entries", 0),
+                            "raw_http": _s_entry.get("raw_http"),
+                        })
+            except (OSError, ValueError):
+                pass
 
 _http_env = _os.environ.get("MC_RAW_HTTP_DIR")
 _http_src = _pl.Path(_http_env) if _http_env else None
@@ -234,6 +271,38 @@ if _http_src and _http_src.exists():
             continue
         _sh.copy2(_hf, _http_dst / _hf.name)
         _raw_manifest["copied"].append({"path": _rel, "bytes": _sz})
+    # Non-destructive audit of daily index.jsonl (historical lines never rewritten).
+    _idx_path = _http_src / "index.jsonl"
+    if _idx_path.is_file():
+        _total = _full_sha = _has_rid = _has_run = _has_hdr = _has_lineage = 0
+        for _ln in _idx_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not _ln.strip():
+                continue
+            try:
+                _row = _js.loads(_ln)
+            except ValueError:
+                continue
+            _total += 1
+            if _re.fullmatch(r"[0-9a-f]{64}", str(_row.get("sha256") or "")):
+                _full_sha += 1
+            if _row.get("request_id"):
+                _has_rid += 1
+            if _row.get("run_id"):
+                _has_run += 1
+            if isinstance(_row.get("headers"), dict):
+                _has_hdr += 1
+            if "parent_request_id" in _row and _row.get("root_request_id"):
+                _has_lineage = _has_lineage + 1
+        _raw_manifest["daily_http_index_audit"] = {
+            "file": str(_http_dst.relative_to(run_dir) / "index.jsonl").replace("\\", "/"),
+            "total_lines": _total,
+            "full_64_sha256": _full_sha,
+            "has_request_id": _has_rid,
+            "has_run_id": _has_run,
+            "has_filtered_headers": _has_hdr,
+            "has_request_lineage": _has_lineage,
+            "compliant": _total > 0 and _full_sha == _total and _has_rid == _total and _has_run == _total and _has_hdr == _total and _has_lineage == _total,
+        }
 
 (run_dir / "raw-manifest.json").write_text(
     _js.dumps(_raw_manifest, ensure_ascii=False, indent=2) + "\n",

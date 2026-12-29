@@ -197,7 +197,7 @@ class Soft404ShellTests(unittest.TestCase):
         res = classify_page({"text": "Page not found",
                              "target_http_status": 404,
                              "proxy_http_status": 200})
-        self.assertEqual(res["content_status"], "http_error")
+        self.assertEqual(res["content_status"], "soft_404")
         self.assertFalse(res["usable"])
         self.assertEqual(res["target_http_status"], 404)
         self.assertEqual(res["proxy_http_status"], 200)
@@ -258,13 +258,14 @@ class Soft404ShellTests(unittest.TestCase):
         }, extra_urls=["https://KIWICO.example/"])
         rep = out["report.json"]
         fs = rep["fetch_summary"]
-        self.assertEqual(fs["duplicate_url"], 1)
+        # CHECK-08: neither conflicting version may become evidence.
         dup = [r for r in rep["fetch_results"]
-               if r["content_status"] == "duplicate_content"]
-        self.assertEqual(len(dup), 1)
-        self.assertEqual(dup[0]["status"], "duplicate_url")
-        # Не создаётся независимое evidence из дубля.
-        self.assertEqual(fs["fetched"], 1)
+               if r["content_status"] == "source_conflict"]
+        self.assertEqual(len(dup), 2)
+        self.assertTrue(all(not r["usable"] for r in dup))
+        self.assertEqual(fs["fetched"], 0)
+        # No conflicting version is silently selected as independent evidence.
+        self.assertNotIn("evidence-store-bundle.json",out)
 
     def test_duplicate_does_not_produce_claim(self):
         """Дубль по тексту не даёт independent evidence в bundle."""

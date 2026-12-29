@@ -457,7 +457,7 @@ class ETests(unittest.TestCase):
         quote2 = 'KiwiCo "Koala Crate" - monthly fun.'
         res2 = _match_span(quote2, page2)
         self.assertIsNotNone(res2)
-        self.assertEqual(res2["mode"], "exact")  # fold-exact
+        self.assertEqual(res2["mode"], "exact_fold")  # fold-exact (AUD-03)
         s2, e2 = res2["start_offset"], res2["end_offset"]
         self.assertLess(s2, e2)
         self.assertEqual(_fold(page2[s2:e2]), _fold(quote2))
@@ -882,6 +882,23 @@ class DTests(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class STests(unittest.TestCase):
+    @staticmethod
+    def _source_archive(run_dir, bundle):
+        # CHECK-08: existing verifier tests need actual verified provenance,
+        # not a mock that bypasses the new source-validation gate.
+        from research.automatic_pipeline import write_raw_http
+        url = bundle["sources"][0]["url"]
+        text = " ".join(e["excerpt"] for e in bundle["evidence"]) + " Documented source content." * 12
+        page = {"url":url,"requested_url":url,"final_url":url,"via":"direct",
+                "raw_bytes":text.encode(),"text":text,"content_type":"text/plain",
+                "http_status":200,"target_http_status":200,"proxy_http_status":None,
+                "response_headers":{"Content-Type":"text/plain"}}
+        raw = write_raw_http(run_dir,"verifier-fixture",page,"collected",run_dir.name)
+        material = {"url":url,"requested_url":url,"final_url":url,"text":text,
+                    "request_id":"verifier-fixture","run_id":run_dir.name,"usable":True,
+                    "raw_http":{"attempt_id":raw["attempt_id"]}}
+        (run_dir/"source-materials.json").write_text(json.dumps([material]))
+
 
     def test_s01_row_for_single_excerpt_backward_compatible(self):
         """S01: один excerpt — обратная совместимость."""
@@ -941,14 +958,17 @@ class STests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             run_dir = Path(td)
             bundle = {
+                "sources": [{"id": "s1", "url": "https://example.com"}],
                 "claims": [
                     {"id": "c1", "category": "pricing", "statement": "Цена есть",
                      "evidenceIds": ["e1"]},
                     {"id": "c2", "category": "capability", "statement": "Функция есть",
                      "evidenceIds": ["e1"]},
                 ],
-                "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+                "evidence": [{"id": "e1", "sourceId": "s1",
+                              "excerpt": "The price is $39.95 per month"}],
             }
+            self._source_archive(run_dir,bundle)
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
             )
@@ -968,12 +988,15 @@ class STests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             run_dir = Path(td)
             bundle = {
+                "sources": [{"id": "s1", "url": "https://example.com"}],
                 "claims": [
                     {"id": "c1", "category": "pricing", "statement": "Цена есть",
                      "evidenceIds": ["e1"]},
                 ],
-                "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+                "evidence": [{"id": "e1", "sourceId": "s1",
+                              "excerpt": "The price is $39.95 per month"}],
             }
+            self._source_archive(run_dir,bundle)
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
             )
@@ -996,12 +1019,15 @@ class STests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             run_dir = Path(td)
             bundle = {
+                "sources": [{"id": "s1", "url": "https://example.com"}],
                 "claims": [
                     {"id": "c1", "category": "pricing", "statement": "Цена есть",
                      "evidenceIds": ["e1"]},
                 ],
-                "evidence": [{"id": "e1", "excerpt": "The price is $39.95 per month"}],
+                "evidence": [{"id": "e1", "sourceId": "s1",
+                              "excerpt": "The price is $39.95 per month"}],
             }
+            self._source_archive(run_dir,bundle)
             (run_dir / "evidence-store-bundle.json").write_text(
                 json.dumps(bundle, ensure_ascii=False), encoding="utf-8"
             )

@@ -39,7 +39,10 @@ def _fix_lead(v):
     return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
 
 from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_profile, mc_root, mc_site
-from scripts.price_classifier import detect_price, PRICE_LABELS
+from scripts.price_classifier import (
+    detect_price, PRICE_LABELS,
+    classify_product_type, resolve_item_kind, validate_category_for_profile,
+)
 import html, json, os, pathlib, re, shutil
 
 # Декларативные вкладки витрины из профиля (storefront.tabs).
@@ -429,6 +432,9 @@ def _catalog_title(lang):
 
 root = mc_root()
 ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
+# AUD-09: schema gate на approved-dataset до использования.
+from scripts.schema_version import validate_artifact_version as _validate_ds
+_validate_ds(ds, "approved-dataset")
 out_dir = mc_site()
 if out_dir.exists():
     shutil.rmtree(out_dir)
@@ -459,12 +465,14 @@ SRC_LBL = {
 }
 
 def detect_cat(raw):
+    active_tab_keys = {t["key"] for t in STOREFRONT_TABS} if STOREFRONT_TABS else set()
     explicit = re.sub(r'[^a-z0-9-]+', '-', str(raw.get('category') or '').strip().lower()).strip('-')
     if explicit and explicit not in {'general', 'other', 'saas', 'tool', 'ai'}:
-        lbl = str(raw.get('categoryLabel') or '').strip()
-        if explicit not in CAT_LBL:
-            CAT_LBL[explicit] = lbl or explicit.replace('-', ' ').title()
-        return explicit
+        if not active_tab_keys or explicit in active_tab_keys:
+            lbl = str(raw.get('categoryLabel') or '').strip()
+            if explicit not in CAT_LBL:
+                CAT_LBL[explicit] = lbl or explicit.replace('-', ' ').title()
+            return explicit
     slug = str(raw.get('slug') or '').lower()
     name = str(raw.get('itemName') or raw.get('name') or '').lower()
     lead = str((raw.get('editorial') or {}).get('lead') or '').lower()
@@ -474,7 +482,7 @@ def detect_cat(raw):
         for f in (raw.get('facts') or [])
         if f.get('category') == 'capability'
     ).lower()
-    if 'telegram' in f'{slug} {name}' or 't.me/' in caps or 'koshorts' in slug:
+    if (not active_tab_keys or 'telegram' in active_tab_keys) and ('telegram' in f'{slug} {name}' or 't.me/' in caps or 'koshorts' in slug):
         return 'telegram'
     # Декларативные вкладки из профиля (storefront.tabs): ключевые слова
     # по slug/name/lead/capability — приоритетнее захардкоженных правил.
@@ -491,6 +499,15 @@ def detect_cat(raw):
             best_tab, best_tab_score = tab["key"], score
     if best_tab:
         return best_tab
+    # Если активный профиль задаёт собственные вкладки (например kids-products),
+    # запрещён fallback на SaaS-категорию 'shorts' («Shorts и нарезка»).
+    if active_tab_keys:
+        ptype = classify_product_type(raw, raw.get('facts') or []).get('product_type')
+        if ptype == 'physical_product' and 'toys' in active_tab_keys:
+            return 'toys'
+        if 'family' in active_tab_keys:
+            return 'family'
+        return STOREFRONT_TABS[0]['key']
     rules = [
         ('shorts', ('opus', 'repurpos', 'long video to short', 'long-to-short', 'viral clip', 'shorts', 'нарезк', 'клип')),
         ('avatars', ('heygen', 'avatar', 'lip-sync', 'lipsync', 'talking head', 'аватар')),
@@ -575,7 +592,16 @@ for raw in ds.get("items") or []:
     facts, sources = raw.get("facts") or [], raw.get("sources") or []
     slug = str(raw.get("slug") or raw.get("id"))
     name = str(raw.get("name") or raw.get("itemName") or slug)
-    cat, price, lead = detect_cat(raw), detect_price(raw, facts), clean_lead(raw, facts)
+    # Ordered stages: (1) product_type -> (2) kind -> (3) price ->
+    # (4) profile category -> (5) card/badges -> (6) pre-render check.
+    _ptype = classify_product_type(raw, facts)["product_type"]
+    _kind = resolve_item_kind(_ptype, raw)
+    price = detect_price(raw, facts)
+    cat = detect_cat(raw)
+    _cat_check = validate_category_for_profile(cat, STOREFRONT_TABS, stage="card")
+    if STOREFRONT_TABS and not _cat_check["valid"]:
+        raise ValueError(f"Category '{cat}' is invalid for active profile '{mc_profile()}' (slug={slug})")
+    lead = clean_lead(raw, facts)
     ed = raw.get("editorial") or {}
     off_url = safe_url(raw.get("url") or next((s.get("url") for s in sources if s.get("type") == "official"), ""))
     caps = [f for f in facts if f.get("category") == "capability"]

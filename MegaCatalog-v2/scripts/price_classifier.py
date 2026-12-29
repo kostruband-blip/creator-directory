@@ -43,6 +43,16 @@ Scope (область действия):
   scoped-free и не даёт free для всей карточки.
 - Отсутствие упоминания бесплатного тарифа НЕ доказывает его отсутствие.
 
+Дополнение к Разделу 4 (закреплённое правило):
+- Платная дополнительная функция (консультация, отдельный курс,
+  доп. услуга) САМА ПО СЕБЕ НЕ даёт paid/freemium. Она может повлиять
+  на классификацию только как part-of-payment-signal в сочетании
+  с доказательством платности ВСЕЙ зоны доступа основного продукта.
+- Отрицание бесплатности (не бесплатно/paid is required/cost) засчитывается
+  в paid ТОЛЬКО для доступа к ОСНОВНОМУ продукту — не для доставки,
+  отдельной услуги, мероприятия или add-on. Отрицание бесплатности
+  для add-on не превращает карточку в paid.
+
 Правила:
 - free      — подтверждена бесплатность ВЕСЬМУ продукту/доступу
               (не пробный период, не scoped-free).
@@ -250,12 +260,24 @@ _NEGATED_FREE_PATTERNS = (
 # Роль shipping (доставка): бесплатная доставка — это не бесплатность
 # продукта.
 _SHIPPING_PATTERNS = (
-    re.compile(r"\bfree\s+shipping\b", re.I),
-    re.compile(r"\bshipping\s+(?:is\s+)?free\b", re.I),
+    re.compile(r"\bfree\s+(?:express\s+|next[- ]day\s+|standard\s+|uk\s+mainland\s+|mainland\s+uk\s+)?(?:shipping|delivery)\b", re.I),
+    re.compile(r"\b(?:shipping|delivery)\s+(?:is\s+)?free\b", re.I),
     re.compile(r"\bshipping\b", re.I),
-    re.compile(r"бесплатная\s+доставка", re.I),
+    re.compile(r"\bdelivery\b", re.I),
+    re.compile(r"бесплатн\w*\s+(?:экспресс[- ])?доставка", re.I),
     re.compile(r"доставка\s+(?:бесплатн|free)", re.I),
     re.compile(r"доставка", re.I),
+)
+
+# Не-продуктовые упоминания free (рассылка, розыгрыши, промо-акции):
+# «free giveaways», «giveaway», «newsletter», «free express shipping».
+_NON_PRODUCT_FREE_PATTERNS = (
+    re.compile(r"\bfree\s+giveaways?\b", re.I),
+    re.compile(r"\bgiveaways?\b", re.I),
+    re.compile(r"\bnewsletter\b", re.I),
+    re.compile(r"\bfree\s+express\s+shipping\b", re.I),
+    re.compile(r"бесплатн\w*\s+(?:розыгрыш\w*|раздач\w*)", re.I),
+    re.compile(r"\bрассылк\w*\b", re.I),
 )
 
 # Роль trial (пробный период): уже покрыта _TRIAL_PATTERNS; роль
@@ -272,18 +294,148 @@ _SCHOLARSHIP_PATTERNS = (
     re.compile(r"финансовая\s+помощ", re.I),
 )
 
-# Роль product_subscription: подтверждённая цена подписки на сам
-# продукт (в любой валюте) — это платный продукт.
+# Роль product_subscription: подтверждённая цена подписки либо членства
+# на сам продукт (в любой валюте) — это платный продукт.
+# Разрешено название продукта/тарифа/аудитории между термином тарифа
+# (subscription / membership / подписка / членство) и глаголом/признаком
+# стоимости (is / costs / prices / at / стоит / составляет / приходитится +
+# сумма с валютой) в пределах одного простого предложения — без привязки
+# к конкретным брендам. Не срабатывает на пожертвования, доставку, скидки
+# и пробный период (последние отсеиваются отдельной проверкой контекста).
 _PRODUCT_SUBSCRIPTION_PATTERNS = (
-    re.compile(r"\bsubscription\s+(?:is|costs?|prices?|at)\s*[$€£]", re.I),
-    re.compile(r"\bsubscription\s+(?:is|costs?|prices?)\s*\d", re.I),
+    re.compile(r"\bsubscription\s+(?:is|costs?|prices?|at)\s*[$€£\d]", re.I),
     re.compile(r"\bsubscription\s+price\b", re.I),
     re.compile(r"\b(?:monthly|yearly|annual)\s+subscription\s+(?:is|costs?)", re.I),
-    re.compile(r"подписка\s+(?:стоит|costs|prices?)", re.I),
-    re.compile(r"подписка\s+(?:приходится|приходит)\s+[€£$]", re.I),
+    re.compile(r"\bmembership\s+(?:is|costs?|prices?|at)\s*[$€£\d]", re.I),
+    re.compile(r"\bmembership\s+(?:fee|price)\b", re.I),
+    re.compile(r"подписка\s+(?:стоит|составляет|приходится|приходит|costs|prices?)\s*[$€£\d]", re.I),
     re.compile(r"цена\s+подписки", re.I),
     re.compile(r"подписку\s+стоит", re.I),
+    re.compile(r"членство\s+(?:стоит|составляет|приходится|приходит|costs|prices?)\s*[$€£\d]", re.I),
+    re.compile(r"цена\s+членства", re.I),
 )
+
+# --- Распознавание роли тарифа/членства с названием между термином и
+# признаком стоимости (дополнение к разделу 4, подтверждено аудитом
+# SHA 20b45ca: Reading Eggs «подписка Reading Eggs стоит 9,99 фунтов» и
+# Mystery Science «школьное членство стоит 2199 долларов» не ловились
+# шаблоном, потому что название стояло между существительным и глаголом).
+# Стем «членств» покрывает все падежи (членство/членства/членствам);
+# стем «подписк» — подписка/подписки/подписку.
+_TARIFF_TERM_RE = re.compile(r"\b(?:subscription|membership)\b|подписк|членств", re.I)
+_COST_MARKER_RE = re.compile(
+    r"\b(?:is|costs?|prices?|runs?|at)\b|стоит|составляет|приходится|приходит",
+    re.I,
+)
+_AMOUNT_RE = re.compile(r"[$€£]|\d", re.I)
+
+# Прямая форма цены тарифа: «цена подписки/членства — сумма»,
+# «subscription/membership price — $X».
+_PRICE_OF_TARIFF_RE = re.compile(
+    r"\b(?:subscription|membership)\s+(?:price|fee)\b"
+    r"|\bprice\s+of\s+(?:the\s+)?(?:subscription|membership)\b"
+    r"|цена\s+(?:подписки|членства)",
+    re.I,
+)
+
+# Слова в окне между термином тарифа и признаком стоимости, которые делают
+# окно непродуктовым: пожертвования, доставка, скидки, пробный период.
+_NON_PRODUCT_WINDOW_RE = re.compile(
+    r"\b(?:trial|пробн|shipping|delivery|доставк|пожертвован|donat|скидк|discount|"
+    r"grant|стипенди|refund|возврат|giveaways?|newsletter|рассылк)",
+    re.I,
+)
+# Пробный период ДО термина тарифа (trial subscription / пробная подписка).
+_TRIAL_PREFIX_RE = re.compile(r"\btrial\b|пробн", re.I)
+
+# Распространённые аббревиатуры: точка внутри них НЕ разрывает предложение.
+_ABBREVIATIONS = frozenset({
+    "e.g", "i.e", "u.s", "dr", "mr", "mrs", "ms", "inc", "ltd", "co",
+    "etc", "vs", "approx", "dept", "est", "no", "fig", "al", "jr", "sr",
+    "st", "ave", "blvd", "ph.d", "b.a", "m.a", "cf", "resp",
+})
+
+# Максимальная длина окна между термином тарифа и признаком стоимости
+# (название продукта/тарифа/аудитории). Граница предложения всегда
+# ограничивает окно — кап — только защита от бесконечного сканирования.
+_TARIFF_WINDOW_MAX = 80
+
+
+def _sentence_boundary(text: str, pos: int) -> int:
+    """Индекс границы предложения после pos (или len(text)).
+
+    Точка — граница предложения, если за ней идёт пробел/конец и это НЕ
+    десятичная точка (9.99, .99) и НЕ аббревиатура (e.g., u.s., inc.).
+    Аббревиатуры с точкой внутри слова не разрывают окно, когда их точка
+    не завершает предложение.
+    """
+    n = len(text)
+    i = pos
+    while i < n:
+        ch = text[i]
+        if ch in "!?\n":
+            return i
+        if ch == ".":
+            prev = text[i - 1] if i > 0 else ""
+            nxt = text[i + 1] if i + 1 < n else ""
+            # Десятичная точка: 9.99, .99, $9.99.
+            if (prev.isdigit() and nxt.isdigit()) or nxt.isdigit():
+                i += 1
+                continue
+            # Точка + пробел/конец — граница предложения.
+            if not nxt or nxt.isspace():
+                # Аббревиатура: слово до точки — в списке аббревиатур.
+                tok_m = re.search(r"([A-Za-z.]+)\s*$", text[:i])
+                if tok_m:
+                    tok = tok_m.group(1).rstrip(".").lower()
+                    if tok in _ABBREVIATIONS:
+                        i += 1
+                        continue
+                return i
+        i += 1
+    return n
+
+
+def product_tariff_price_match(text: str) -> bool:
+    """Роль подтверждённой цены тарифа/членства самого продукта.
+
+    Термин тарифа (subscription / membership / подписка / членство) и
+    признак стоимости (is / costs / prices / at / стоит / составляет +
+    сумма с валютой) могут отделяться названием продукта, тарифа или
+    аудитории в пределах одного простого предложения (без привязки к
+    конкретным брендам). Не срабатывает, когда область между термином и
+    признаком стоимости содержит пожертвования, доставку, скидки или пробный
+    период — такие формулировки не подтверждают цену самого продукта.
+    Упоминания доставки/пробного периода ПОСЛЕ приведённой цены возможны и
+    не отменяют подтверждённую цену тарифа.
+    """
+    if not text:
+        return False
+    # Прямая форма «цена подписки/членства — сумма».
+    for m in _PRICE_OF_TARIFF_RE.finditer(text):
+        sent = text[m.end():_sentence_boundary(text, m.end())]
+        if _AMOUNT_RE.search(sent[:40]):
+            return True
+    for m in _TARIFF_TERM_RE.finditer(text):
+        # Пробный период перед термином тарифа — не регулярная подписка.
+        prefix = text[max(0, m.start() - 40):m.start()]
+        if _TRIAL_PREFIX_RE.search(prefix):
+            continue
+        # Окно после термина: до границы предложения, максимум 80 символов.
+        start = m.end()
+        window = text[start:_sentence_boundary(text, start)]
+        if len(window) > _TARIFF_WINDOW_MAX:
+            window = window[:_TARIFF_WINDOW_MAX]
+        # Признак стоимости + сумма в окне. Фильтр не-продуктовых слов
+        # применяется к ОБЛАСТИ МЕЖДУ термином и признаком стоимости —
+        # именно там должно стоять название продукта/тарифа/аудитории.
+        for cm in _COST_MARKER_RE.finditer(window):
+            gap = window[:cm.start()]
+            if _NON_PRODUCT_WINDOW_RE.search(gap):
+                continue
+            if _AMOUNT_RE.search(window[cm.end():]):
+                return True
+    return False
 
 # Роль product_one_time: подтверждённая разовая цена самого продукта.
 # Требует контекста продукта: общая формулировка «the price is $10»
@@ -564,6 +716,7 @@ def _classify_claim(fact: dict) -> dict:
         "paid_features": False,
         "paid_weak": False,
         "shipping": False,
+        "non_product_free": False,
         "scholarship_or_grant": False,
         "product_subscription": False,
         "product_one_time": False,
@@ -576,9 +729,14 @@ def _classify_claim(fact: dict) -> dict:
     # Смысловые роли (не классифицируют продукт как free).
     if _has_any(_SHIPPING_PATTERNS, text):
         signals["shipping"] = True
+    if _has_any(_NON_PRODUCT_FREE_PATTERNS, text):
+        signals["non_product_free"] = True
     if _has_any(_SCHOLARSHIP_PATTERNS, text):
         signals["scholarship_or_grant"] = True
-    if _has_any(_PRODUCT_SUBSCRIPTION_PATTERNS, text):
+    # Роль тарифа/членства: цена самого продукта с разрешением названия
+    # между термином тарифа и признаком стоимости (без срабатывания на
+    # пожертвования, доставку, скидки, пробный период).
+    if product_tariff_price_match(text):
         signals["product_subscription"] = True
     if _has_any(_PRODUCT_ONE_TIME_PATTERNS, text):
         signals["product_one_time"] = True
@@ -598,14 +756,23 @@ def _classify_claim(fact: dict) -> dict:
         )
         if _has_any(_FREE_PATTERNS, rest):
             # Дефект 2: free-сигнал, связанный только с доставкой
-            # («free shipping», «бесплатная доставка») — не подтверждает
-            # бесплатный продукт. Удаляем shipping-фразы и проверяем,
-            # остаётся ли free-сигнал.
+            # («free shipping», «free express shipping», «free delivery»,
+            # «бесплатная доставка») — не подтверждает бесплатный продукт.
             rest_no_shipping = re.sub(
-                r"\bfree\s+shipping\b|shipping\s+(?:is\s+)?free\b"
-                r"|бесплатн\w*\s+доставка|доставка\s+(?:бесплатн\w*|free)",
+                r"\bfree\s+(?:express\s+|next[- ]day\s+|standard\s+|uk\s+mainland\s+|mainland\s+uk\s+)?(?:shipping|delivery)\b"
+                r"|(?:shipping|delivery)\s+(?:is\s+)?free\b"
+                r"|бесплатн\w*\s+(?:экспресс[- ])?доставка|доставка\s+(?:бесплатн\w*|free)",
                 " ",
                 rest,
+                flags=re.I,
+            )
+            # Не-продуктовые упоминания: free giveaways / giveaway / newsletter.
+            rest_no_non_product = re.sub(
+                r"\bfree\s+giveaways?\b|\bgiveaways?\b|\bnewsletter\b"
+                r"|бесплатн\w*\s+(?:розыгрыш\w*|раздач\w*)",
+                " ",
+                rest_no_shipping,
+                flags=re.I,
             )
             # Дефект 2: free-сигнал, связанный только со стипендией/грантом
             # («free scholarships») — не подтверждает бесплатный тариф
@@ -620,12 +787,15 @@ def _classify_claim(fact: dict) -> dict:
             only_shipping_free = (
                 signals["shipping"]
                 and not _has_any(_FREE_PATTERNS, rest_no_shipping))
+            only_non_product_free = (
+                signals["non_product_free"]
+                and not _has_any(_FREE_PATTERNS, rest_no_non_product))
             only_grant_free = (
                 signals["scholarship_or_grant"]
                 and not _has_any(_FREE_PATTERNS, rest_no_grant))
-            if only_shipping_free or only_grant_free:
-                # Free-сигнал относится только к доставке / стипендии
-                # → не бесплатный продукт (кейсы KiwiCo / Mystery Science).
+            if only_shipping_free or only_non_product_free or only_grant_free:
+                # Free-сигнал относится только к доставке / giveaway /
+                # newsletter / стипендии → не бесплатный продукт.
                 signals["free"] = False
                 signals["free_scoped"] = False
             else:
@@ -951,3 +1121,206 @@ def detect_price(raw, facts):
 
     # 3. Строгая классификация по claims (агрегация + вето price_tier).
     return classify_price(facts)
+
+
+# === Стадийная классификация (CHECK-10, п. 4):
+# (1) фактический тип продукта -> (2) kind -> (3) цена ->
+# (4) категория активного профиля -> (5) карточка и бейджи ->
+# (6) проверка перед экспортом.
+
+_PHYSICAL_PRODUCT_RE = re.compile(
+    r"\b(?:physical\s+(?:product|goods|kit|kits|book|books|toy|toys)|craft\s+kits?|"
+    r"activity\s+kits?|paint\s+your\s+own|lip\s+balms?|body\s+scrubs?|rocks?\s+kit|"
+    r"dispatched|mainland\s+uk\s+delivery|next\s+day\s+delivery|free\s+express\s+shipping|"
+    r"box\s+of\s+toys|subscription\s+box|orders?\s+over|физическ\w+\s+товар\w*|"
+    r"набор\w*\s+для\s+творчеств\w*|игрушк\w*|доставк\w*\s+заказ\w*)\b",
+    re.I,
+)
+_AI_SERVICE_RE = re.compile(
+    r"\b(?:ai\s+(?:assistant|video|voice|image|generator|tool|service|avatar|dubbing)|"
+    r"text[- ]to[- ]speech|lip[- ]sync|llm|machine\s+learning\s+api|"
+    r"нейросет\w*|ии[- ]сервис|ии[- ]генератор)\b",
+    re.I,
+)
+_DIGITAL_APP_RE = re.compile(
+    r"\b(?:mobile\s+app|ios\s+app|android\s+app|app\s+store|google\s+play|"
+    r"web\s+app|online\s+platform|learning\s+platform|parental\s+control|"
+    r"saas|browser\s+extension|приложени\w*|онлайн[- ]платформ\w*)\b",
+    re.I,
+)
+_ALLOWED_CONTRACT_KINDS = ("tool", "ai_service", "automation_platform")
+
+
+def classify_product_type(raw: dict | None, facts: list | None) -> dict:
+    """Stage 1: evidence-based actual product type with contradiction rules.
+
+    Signals are collected from item metadata (name, summary/editorial) and
+    verified facts (statement + quote). Contradictory equal-weight signals
+    resolve conservatively to 'unknown' instead of defaulting to 'ai_service'.
+    """
+    raw = raw if isinstance(raw, dict) else {}
+    texts = [
+        str(raw.get("name") or raw.get("itemName") or ""),
+        str((raw.get("editorial") or {}).get("lead") or raw.get("summary") or ""),
+    ]
+    for f in (facts or []):
+        if isinstance(f, dict):
+            texts.append(str(f.get("statement") or ""))
+            texts.append(str(f.get("quote") or ""))
+    blob = " ".join(t for t in texts if t)
+    phys_hits = len(_PHYSICAL_PRODUCT_RE.findall(blob))
+    ai_hits = len(_AI_SERVICE_RE.findall(blob))
+    app_hits = len(_DIGITAL_APP_RE.findall(blob))
+    scores = {
+        "physical_product": phys_hits,
+        "ai_service": ai_hits,
+        "digital_app": app_hits,
+    }
+    best_type, best_score = max(scores.items(), key=lambda kv: kv[1])
+    if best_score == 0:
+        return {
+            "product_type": "unknown",
+            "scores": scores,
+            "conflict": False,
+            "evidence_rule": "no_product_type_signals",
+        }
+    tied = [k for k, v in scores.items() if v == best_score]
+    if len(tied) > 1:
+        return {
+            "product_type": "unknown",
+            "scores": scores,
+            "conflict": True,
+            "tied_types": sorted(tied),
+            "evidence_rule": "contradictory_equal_signals_fail_closed",
+        }
+    if best_type == "physical_product" and ai_hits > 0 and ai_hits >= phys_hits * 0.5:
+        return {
+            "product_type": "unknown",
+            "scores": scores,
+            "conflict": True,
+            "tied_types": ["ai_service", "physical_product"],
+            "evidence_rule": "material_physical_vs_ai_conflict",
+        }
+    return {
+        "product_type": best_type,
+        "scores": scores,
+        "conflict": False,
+        "evidence_rule": f"dominant_evidence_{best_type}",
+    }
+
+
+def resolve_item_kind(product_type: str, raw: dict | None = None) -> str:
+    """Stage 2: map actual product_type to contract-valid ItemKind.
+
+    src/lib/contracts.ts restricts ItemKind to:
+      {"tool", "ai_service", "automation_platform"}.
+    Physical goods and non-AI products MUST NOT be labeled 'ai_service'.
+    """
+    if product_type == "ai_service":
+        return "ai_service"
+    if product_type in {"physical_product", "digital_app", "unknown"}:
+        return "tool"
+    existing = str((raw or {}).get("kind") or "").strip()
+    if existing in _ALLOWED_CONTRACT_KINDS and existing != "ai_service":
+        return existing
+    return "tool"
+
+
+def validate_category_for_profile(category: str, profile_tabs: list | None,
+                                  *, stage: str = "card") -> dict:
+    """Stage 4/6: verify category belongs to the active profile tab set."""
+    allowed = {
+        str(t.get("key") or "").strip().lower()
+        for t in (profile_tabs or [])
+        if isinstance(t, dict) and str(t.get("key") or "").strip()
+    }
+    cat_norm = str(category or "").strip().lower()
+    if not allowed:
+        return {"valid": bool(cat_norm), "category": cat_norm, "stage": stage, "reason": "no_profile_tabs_constraint"}
+    if cat_norm in allowed:
+        return {"valid": True, "category": cat_norm, "stage": stage, "reason": "category_in_active_profile"}
+    return {
+        "valid": False,
+        "category": cat_norm,
+        "allowed": sorted(allowed),
+        "stage": stage,
+        "reason": f"category_not_in_active_profile:{cat_norm}",
+    }
+
+
+def resolve_profile_category(raw: dict | None, facts: list | None,
+                             product_type: str,
+                             profile_tabs: list | None) -> str:
+    """Stage 4: resolve category inside the active profile tab set.
+
+    - If an explicit category is already set on raw/card, preserve it verbatim
+      so Stage 4/6 validation rejects out-of-profile categories (e.g. 'shorts'
+      in kids-products) instead of silently masking them.
+    - If unset and profile_tabs are configured, score declarative tab keywords
+      against slug/name/lead/capability facts; fallback uses physical_product ->
+      'toys', then 'family', then first configured tab — NEVER SaaS 'shorts'.
+    """
+    raw = raw if isinstance(raw, dict) else {}
+    explicit = re.sub(r"[^a-z0-9-]+", "-", str(raw.get("category") or "").strip().lower()).strip("-")
+    if explicit and explicit not in {"general", "other", "saas", "tool", "ai"}:
+        return explicit
+    tabs = [t for t in (profile_tabs or []) if isinstance(t, dict) and str(t.get("key") or "").strip()]
+    if not tabs:
+        return explicit
+    tab_keys = {str(t["key"]).strip().lower() for t in tabs}
+    slug = str(raw.get("slug") or "").lower()
+    name = str(raw.get("name") or raw.get("itemName") or "").lower()
+    lead = str((raw.get("editorial") or {}).get("lead") or "").lower()
+    head = f"{slug} {name} {lead}"
+    caps = " ".join(
+        f"{f.get('statement', '')} {f.get('quote', '')}"
+        for f in (facts or [])
+        if isinstance(f, dict) and f.get("category") == "capability"
+    ).lower()
+    best_key, best_score = None, 0
+    for tab in tabs:
+        kws = [str(kw).lower() for kw in (tab.get("keywords") or []) if str(kw).strip()]
+        if not kws:
+            continue
+        score = sum(head.count(kw) for kw in kws) * 3 + sum(caps.count(kw) for kw in kws)
+        if score > best_score:
+            best_key, best_score = str(tab["key"]).strip().lower(), score
+    if best_key:
+        return best_key
+    if product_type == "physical_product" and "toys" in tab_keys:
+        return "toys"
+    if "family" in tab_keys:
+        return "family"
+    return str(tabs[0]["key"]).strip().lower()
+
+
+def classify_product_pipeline(raw: dict | None, facts: list | None,
+                              profile_tabs: list | None = None,
+                              category: str | None = None) -> dict:
+    """Run ordered 6-stage classification (product_type -> kind -> price -> category -> badges -> check)."""
+    raw_in = dict(raw) if isinstance(raw, dict) else {}
+    if category is not None:
+        raw_in["category"] = category
+    stage1 = classify_product_type(raw_in, facts)
+    kind = resolve_item_kind(stage1["product_type"], raw_in)
+    price = detect_price(raw_in, facts)
+    resolved_cat = resolve_profile_category(raw_in, facts, stage1["product_type"], profile_tabs)
+    cat_check = validate_category_for_profile(resolved_cat, profile_tabs, stage="pre_export")
+    return {
+        "stage_order": [
+            "product_type",
+            "kind",
+            "price",
+            "profile_category",
+            "card_and_badges",
+            "pre_export_check",
+        ],
+        "product_type": stage1["product_type"],
+        "product_type_evidence": stage1,
+        "kind": kind,
+        "price": price,
+        "price_label": PRICE_LABELS.get(price, PRICE_LABELS["unknown"]),
+        "category": resolved_cat,
+        "category_check": cat_check,
+        "ok": cat_check["valid"] and not (stage1["product_type"] == "physical_product" and kind == "ai_service"),
+    }
