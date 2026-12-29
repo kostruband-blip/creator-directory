@@ -6,6 +6,7 @@
 // поэтому драфт-пайплайн, editorial_writer.py и экспорт работают на одном наборе.
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { defaultPython } from "./python-interpreter.mjs";
 
 // Экспорт: факт попадает в dataset только если claim повторно проверен и
 // его статус supported после повторной проверки (revalidatedIds уже содержит
@@ -29,7 +30,7 @@ export function selectTrustedSupportedClaims(checked, trustedIds) {
 }
 
 // Fail-closed: при ошибке CLI или неверном JSON доверенных нет.
-export function loadTrustedClaimIds(runDir, { python = process.env.MC_PYTHON || "python3", project } = {}) {
+export function loadTrustedClaimIds(runDir, { python = defaultPython(), project } = {}) {
   const cwd = project ?? path.resolve(import.meta.dirname, "..");
   const proc = spawnSync(python, ["-m", "research.source_materials", runDir], {
     cwd, encoding: "utf8", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },

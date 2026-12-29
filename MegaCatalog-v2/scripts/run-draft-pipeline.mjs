@@ -6,6 +6,7 @@ import { sanitizeFaqList } from "./faq-sanitize.mjs";
 import { ensureCurrentEditorial } from "./editorial-run-guard.mjs";
 import { checkEditorialFields } from "./editorial-checks.mjs";
 import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
+import { defaultPython } from "./python-interpreter.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -65,10 +66,10 @@ for (const slug of slugs) {
     // он очищает старые вердикты для этого прогона.
     const forceFlags = args.includes("--reverify") ? ["--reverify"] : [];
     for (let _try = 1; _try <= 3; _try++) {
-      spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.semantic_verifier", slug, ...forceFlags], { stdio: "inherit" });
+      spawnSync(defaultPython(), ["-u", "-m", "research.semantic_verifier", slug, ...forceFlags], { stdio: "inherit" });
       if (_hasValidSem()) break;
       console.log(`SEMANTIC_RETRY: ${slug} attempt=${_try}/3`);
-      spawnSync(process.env.MC_PYTHON || "py", ["-c", "import time; time.sleep(3)"]);
+      spawnSync(defaultPython(), ["-c", "import time; time.sleep(3)"]);
     }
     // Если после всех 3 попыток assessments всё равно пуст — явная диагностика.
     if (!_hasValidSem()) {
@@ -167,7 +168,7 @@ for (const entry of entries) {
   const guard = ensureCurrentEditorial({
     edPath, runDir, latest,
     rewrite: args.includes("--rewrite") || args.includes("--refresh-editorial"),
-    runWriter: () => spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" }),
+    runWriter: () => spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" }),
   });
   const editorialFailure = guard.ok ? null : guard.reason;
   if (editorialFailure !== null) {
@@ -204,7 +205,7 @@ for (const entry of entries) {
   // Единственный владелец статусов — scripts/card-status.mjs. Доказанность workflow
   // берём из helper по явному run_id; при ошибке helper статус = missing, не stale.
   let workflowEvidence = null;
-  const wf = spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.use_case_status", "research", slug, latest], { encoding: "utf8" });
+  const wf = spawnSync(defaultPython(), ["-u", "-m", "research.use_case_status", "research", slug, latest], { encoding: "utf8" });
   if (wf.status === 0) {
     try { workflowEvidence = JSON.parse(wf.stdout); } catch { workflowEvidence = null; }
   }
