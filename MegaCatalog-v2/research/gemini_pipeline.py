@@ -330,6 +330,32 @@ def _resolve_page(pages_by_url: dict, url: str):
     return None
 
 
+def _canonical_source_url(url: str) -> str:
+    try:
+        return canonicalize_url(url)
+    except Exception:
+        return url
+
+
+def _resolve_claim_page_key(url, pages_by_url: dict, page_aliases: dict):
+    """Разрешить source_url claim в ключ принятой страницы.
+
+    Порядок строгий: 1) прямое совпадение; 2) каноническое разрешение
+    через _resolve_page; 3) явный алиас duplicate_url -> accepted_page,
+    который записывается только в ветке duplicate_content при полном
+    совпадении нормализованного текста. Возвращает ключ или None.
+    """
+    if url in pages_by_url:
+        return url
+    resolved = _resolve_page(pages_by_url, url)
+    if resolved is not None:
+        return resolved[0]
+    alias = page_aliases.get(url)
+    if alias is not None and alias in pages_by_url:
+        return alias
+    return None
+
+
 def _is_evidence_match(claim_match_type: str) -> bool:
     """BLOCKER-01: даёт ли тип совпадения доказательность.
 
@@ -1433,22 +1459,33 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             for _,page in entries:
                 page.update(usable=False,content_status="source_conflict",reason="conflicting_canonical_url_versions")
                 page["_report"].update(usable=False,content_status="source_conflict",status="source_conflict",reason=page["reason"])
-    kept, seen = [], set()
+    kept, seen = [], {}
     for page in pages:
         if not page["usable"]:
             rejected.append(page)
             continue
         digest = hashlib.sha256(re.sub(r"\s+"," ",re.sub(r"https?://\S+"," ",page["text"])).strip().encode()).hexdigest()
         if digest in seen:
+            original = seen[digest]
             page.update(usable=False,content_status="duplicate_content",reason="identical_text_as_earlier_page")
             page["_report"].update(usable=False,content_status="duplicate_content",status="duplicate_text",reason=page["reason"])
+            # Явный алиас duplicate_url -> accepted_page: только при полном
+            # совпадении нормализованного текста с принятой usable-страницей
+            # (не по хэшу без URL-токенов). Цитаты потом сверяются с текстом
+            # принятой страницы, а не дубликата.
+            if _normalize_ws(page.get("text") or "") == _normalize_ws(original.get("text") or ""):
+                page["duplicate_of"] = original["url"]
+                aliases = original.setdefault("duplicate_aliases", [])
+                for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
+                    if alias_url and alias_url != original["url"] and alias_url not in aliases:
+                        aliases.append(alias_url)
             rejected.append(page)
         else:
-            seen.add(digest);kept.append(page)
+            seen[digest] = page;kept.append(page)
     def material(page):
         fields=("request_id","parent_request_id","root_request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
                 "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
-                "url_id","discovery_method","discovery_sources","source_sitemap_url","source_origin")
+                "url_id","discovery_method","discovery_sources","source_sitemap_url","source_origin","duplicate_of")
         src_type = _classify_source_type(page.get("url") or page["requested_url"], item.get("url"))
         return {
             "url": page.get("url") or page["requested_url"],
@@ -1558,6 +1595,8 @@ def process_one():
         ai_result = {"claims": combined_claims}
 
         pages_by_url = {page["url"]: page for page in pages}
+        # Явные алиасы дубликатов (заполняются только веткой duplicate_content).
+        page_aliases = {a: p["url"] for p in pages for a in (p.get("duplicate_aliases") or [])}
         # AUD-05: канонический индекс страниц с detection коллизий.
         canonical_index = _build_canonical_page_index(
             {u: p["text"] for u, p in pages_by_url.items()})
@@ -1621,10 +1660,13 @@ def process_one():
                     "conflicts": _conflicts,
                 })
                 continue
-            if url not in pages_by_url:
+            _resolved_key = _resolve_claim_page_key(url, pages_by_url, page_aliases)
+            if _resolved_key is None:
                 dropped_reasons["url_not_fetched"] += 1
                 _STAGE1_DROPPED.append({"reason": "url_not_fetched", "category": category, "url": url, "statement": claim.get("statement")})
                 continue
+            # Дальше весь путь работает с ключом принятой страницы.
+            url = _resolved_key
 
             # FIX-EVIDENCE-01 (Блок B): несколько самостоятельных фрагментов
             # evidence_spans[]. Разрозненные куски НЕ склеиваются в одну
@@ -1709,7 +1751,7 @@ def process_one():
             folded_quotes = [_fold_text(r["normalized_quote"]) for r in span_records]
             existing_folded = {
                 _fold_text(a["quote"]) for a in accepted
-                if a["source_url"] == url
+                if a.get("source_page_url") == url
             } | {_fold_text(s) for s in snippets_by_url[url]}
             if set(folded_quotes) <= existing_folded:
                 dropped_reasons["duplicate_quote"] += 1
@@ -1761,7 +1803,11 @@ def process_one():
             accepted.append({
                 "category": category,
                 "statement": statement,
-                "source_url": url,
+                "source_url": _canonical_source_url(url),
+                "source_page_url": url,
+                "source_request_id": _pg_obj.get("request_id"),
+                "source_url_id": _pg_obj.get("url_id"),
+                "source_body_sha256": _pg_obj.get("body_sha256"),
                 "source_type": _pg_obj.get("type") or _classify_source_type(url, item.get("url")),
                 "fetched_at": _pg_obj.get("fetched_at") or _mc_dt.now(_mc_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "source_date": _sd,
