@@ -16,8 +16,11 @@ def _load_use_cases_fn(data_root):
     """Извлекает _load_use_cases из build-full-cards.py без запуска всего скрипта."""
     src = (ROOT / "scripts" / "build-full-cards.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
-    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_load_use_cases")
-    mod = ast.Module(body=[fn], type_ignores=[])
+    nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef)
+             and n.name in ("_load_use_cases", "_load_use_cases_status")]
+    nodes += [n for n in tree.body if isinstance(n, ast.Assign)
+              and any(isinstance(t, ast.Name) and t.id.startswith("USE_CASES_") for t in n.targets)]
+    mod = ast.Module(body=nodes, type_ignores=[])
     ns = {"json": __import__("json"), "sys": __import__("sys"),
           "mc_data": lambda: pathlib.Path(data_root)}
     exec(compile(mod, "build-full-cards.py", "exec"), ns)

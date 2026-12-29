@@ -709,30 +709,50 @@ def _claim_quote_text(fact: dict) -> str:
     return ""
 
 
+_SAVED_VERDICT_KEYS = ("semanticAssessment", "semantic_verdict")
+# "not_provided" — признак отсутствия вердикта конвейера, а не вердикт.
+_NO_SAVED_VERDICT = {"", "not_provided"}
+
+
+def _saved_semantic_verdict(fact: dict):
+    """Сохранённый вердикт основного конвейера или None, если его не передали."""
+    for key in _SAVED_VERDICT_KEYS:
+        val = str(fact.get(key) or "").strip().lower()
+        if val not in _NO_SAVED_VERDICT:
+            return val
+    return None
+
+
 def _claim_is_admissible(fact: dict) -> bool:
     """Пригодность claim для классификации: доказательная цепочка.
 
-    Требуется все три условия (контракт ценового утверждения):
+    Требуются все три условия (контракт ценового утверждения):
     1. evidenceClass == "fact" — claim прошёл gate проверки цитаты
        (exact/normalized_exact/multi_span; fuzzy не принимается).
-    2. quoteVerified — цитата присутствует (непусто).
-    3. semanticStatus == "entailed" — смысл утверждения следует из
-       цитаты, по проверке semantic_verifier().
+    2. Непустая цитата: _claim_quote_text(fact) берёт excerpt или quote
+       и требует непустую строку после strip().
+    3. Семантический вердикт == "entailed". Источник вердикта:
+       - сохранённый вердикт основного конвейера (поле semanticAssessment
+         или semantic_verdict), если он передан;
+       - локальный semantic_verifier(statement, quote) только как fallback,
+         когда сохранённого вердикта в fact нет.
 
     Точное совпадение цитаты (exact/normalized_exact/multi_span)
     подтверждает только наличие цитаты на странице, НЕ семантическую
     истинность утверждения. Поэтому evidenceClass == "fact" сам по себе
     недостаточен: без семантического подтверждения claim не участвует
-    в классификации цены (не допускается). Claims с
-    evidenceClass "experience"/"inference" или без evidenceClass — не
-    доказательство.
+    в классификации цены. Claims с evidenceClass "experience"/"inference"
+    или без evidenceClass — не доказательство.
     """
     if str(fact.get("evidenceClass") or "").strip() != _EVIDENCE_FACT:
         return False
     quote = _claim_quote_text(fact)
     if not quote:
-        # quoteVerified = False — цитата отсутствует.
+        # Цитата отсутствует (пустые excerpt и quote).
         return False
+    saved = _saved_semantic_verdict(fact)
+    if saved is not None:
+        return saved == SEMANTIC_ENTAILED
     semantic_status = semantic_verifier(
         str(fact.get("statement") or ""), quote
     )

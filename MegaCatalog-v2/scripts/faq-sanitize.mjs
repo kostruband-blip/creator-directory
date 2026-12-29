@@ -8,8 +8,10 @@
 //   объектом в памяти и возвращаем новую структуру.
 //
 // Конвейер (run-draft-pipeline.mjs) вызывает это сразу после чтения
-// editorial.json. Если после очистки осталось < 2 корректных FAQ —
-// карантин (insufficient_faq_for_indexability).
+// editorial.json. Если после очистки осталось < 2 корректных FAQ, это
+// НЕ карантин: editorial-checks.mjs добавляет warning
+// insufficient_faq_for_indexability (не блокирует публикацию; влияет
+// только на indexability). Поведение фильтра здесь не меняется.
 
 function isQuestion(q) {
   return q.endsWith("?") || q.endsWith("？");
