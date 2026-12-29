@@ -1,0 +1,266 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "babbel",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/capability.attempt-0.txt",
+      "response_hash": "3a7f735982ecbaee682cf1f03db8409df7fd16f66da0435fdcce2a286e5b046f",
+      "received_at": "2026-12-29T21:24:42Z",
+      "bytes": 5363,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "babbel",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/pricing.attempt-0.txt",
+      "response_hash": "87b87530f5a9e12401021bfcc763b623684589ab6b6a51d85132e9189ab81d60",
+      "received_at": "2026-12-29T21:24:55Z",
+      "bytes": 4629,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "babbel",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/pricing.attempt-1.txt",
+      "response_hash": "8bb17dc8e0c3f214f839d6f4168b7c0d67bd820bbf0c73c3e62e7bf3cdc74bf8",
+      "received_at": "2026-12-29T21:25:02Z",
+      "bytes": 4625,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "babbel",
+      "section": "pricing",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/pricing.attempt-2.txt",
+      "response_hash": "e14804936e7d293ff171d60bf13600e57c87b5c903a7574a0ad7117387af1fea",
+      "received_at": "2026-12-29T21:25:09Z",
+      "bytes": 4664,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "babbel",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/limit.attempt-0.txt",
+      "response_hash": "f9045cba086aad1f7334001bf4b4a1103150cde277eb8089d1191616d716ce60",
+      "received_at": "2026-12-29T21:25:34Z",
+      "bytes": 3750,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "babbel",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/audience.attempt-0.txt",
+      "response_hash": "a9a2783ca2555777b577447c6af85c7d9a1103194661920f0019c1dec5d2b39c",
+      "received_at": "2026-12-29T21:25:36Z",
+      "bytes": 1233,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "babbel",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/caveat.attempt-0.txt",
+      "response_hash": "9135180d2da424ad1d1f0ad3ff8850f3d12af4791f9c44f57ef9203b856b1c22",
+      "received_at": "2026-12-29T21:25:47Z",
+      "bytes": 4621,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "babbel",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/caveat.attempt-1.txt",
+      "response_hash": "74a075dd9d40e866676d0eeff46b16f1679b4983740b3beb374844a2e75d43bd",
+      "received_at": "2026-12-29T21:25:52Z",
+      "bytes": 5185,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "babbel",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/babbel/gemini-runs/20261229-212429-278062/alternative.attempt-0.txt",
+      "response_hash": "e2b08a92375e7ad4fcc0ab9e03af98d4af98292f5d3fc48f837a4a52f2b06ced",
+      "received_at": "2026-12-29T21:26:51Z",
+      "bytes": 6580,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    }
+  ],
+  "sections_failed": {
+    "pricing": "JSON parse/structure failed for section 'pricing' after 2 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

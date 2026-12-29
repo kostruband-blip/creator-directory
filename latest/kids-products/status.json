@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "request_id": "2026-12-29-kids-4-grow-06",
-  "updated_at": "2026-12-29T20:49:10Z",
+  "request_id": "2026-12-29-kids-4-grow-07",
+  "updated_at": "2026-12-29T21:30:42Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "9vGv2F3Sr2wjsxE8kQ69QH83HcAS",
-  "deployment_url": "https://megacatalog-kids-products-luty91pdz-kostruband-blip.vercel.app",
+  "deployment_id": "GFAxNriv9RFvSHKCewKfm3Fhpwy6",
+  "deployment_url": "https://megacatalog-kids-products-bmiyd520f-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
   "approved_count": 0,
@@ -33,7 +33,7 @@
   "deployment_means_publication_approval": false,
   "last_rejected": [
     {
-      "slug": "epic",
+      "slug": "babbel",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
@@ -43,14 +43,22 @@
       ]
     },
     {
-      "slug": "national-geographic-kids",
-      "stage": "quality_gate",
-      "error": null,
-      "reasons": [
-        "Required sections lacking supported Claim coverage: pricing",
-        "Required section lacks current supported coverage: pricing",
-        "Latest seo_review decision is REVISE"
-      ]
+      "slug": "brilliant",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
+    },
+    {
+      "slug": "century",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
+    },
+    {
+      "slug": "codecademy",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
     }
   ],
   "legacy_missing_count": 0,
