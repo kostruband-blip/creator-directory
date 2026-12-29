@@ -1,0 +1,238 @@
+[
+  {
+    "url": "https://sagomini.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "841e1d6dc527325a2488533eba00da54cf6f57f864387debb1af597de8bbfaf9",
+    "run_id": "20261229-203214-259407",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://sagomini.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://sagomini.com/robots.txt",
+        "elapsed_ms": 225,
+        "outcome": "received",
+        "request_id": "841e1d6dc527325a2488533eba00da54cf6f57f864387debb1af597de8bbfaf9",
+        "root_request_id": "841e1d6dc527325a2488533eba00da54cf6f57f864387debb1af597de8bbfaf9",
+        "attempt_request_id": "841e1d6dc527325a2488533eba00da54cf6f57f864387debb1af597de8bbfaf9",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "821c3593f7664ad6c524b93856f46ac2a8d081642aaf99bdb27fedfac109f1e3",
+      "body_file": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261229-203214-259407/raw-http/841e1d6dc527325a2488533eba00da54cf6f57f864387debb1af597de8bbfaf9-794c386c787dd3ab-0.body",
+      "bytes": 23,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 1
+  },
+  {
+    "url": "https://sagomini.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e1127a90539fb49193ceb377d59789453ec96d88d7e8c7ab76cf8dc41bba80ac",
+    "run_id": "20261229-203214-259407",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://sagomini.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://sagomini.com/sitemap.xml",
+        "elapsed_ms": 342,
+        "outcome": "received",
+        "request_id": "e1127a90539fb49193ceb377d59789453ec96d88d7e8c7ab76cf8dc41bba80ac",
+        "root_request_id": "e1127a90539fb49193ceb377d59789453ec96d88d7e8c7ab76cf8dc41bba80ac",
+        "attempt_request_id": "e1127a90539fb49193ceb377d59789453ec96d88d7e8c7ab76cf8dc41bba80ac",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "6a1a011bbfc716faae260e0db75ca75c81511dba3f101b21119140b6004f1ae3",
+      "body_file": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261229-203214-259407/raw-http/e1127a90539fb49193ceb377d59789453ec96d88d7e8c7ab76cf8dc41bba80ac-6bf6991add465904-0.body",
+      "bytes": 302,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://sagomini.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 2
+  },
+  {
+    "url": "https://sagomini.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "56d519d039aaa1d5621e2c74e2bc1d3cccbfb2e32a9bd2657cb16274683cfa9a",
+    "run_id": "20261229-203214-259407",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://sagomini.com/sitemap_index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "56d519d039aaa1d5621e2c74e2bc1d3cccbfb2e32a9bd2657cb16274683cfa9a",
+        "root_request_id": "56d519d039aaa1d5621e2c74e2bc1d3cccbfb2e32a9bd2657cb16274683cfa9a",
+        "attempt_request_id": "56d519d039aaa1d5621e2c74e2bc1d3cccbfb2e32a9bd2657cb16274683cfa9a",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://sagomini.com/sitemap_index.xml/",
+        "received_at": "2026-12-29T20:32:15Z",
+        "elapsed_ms": 506,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "bb6ad8e2d9a3366999e1c517c85c46385460578717ac2ebd7eb6e23814d2f79a",
+      "body_file": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261229-203214-259407/raw-http/56d519d039aaa1d5621e2c74e2bc1d3cccbfb2e32a9bd2657cb16274683cfa9a-443364c77fe6fccf-1.body",
+      "bytes": 60365,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://sagomini.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://sagomini.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f4f37427625a45288d8455668764a7348ddc845853bb57f6d3d0b3796c401cad",
+    "run_id": "20261229-203214-259407",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://sagomini.com/sitemap-index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "f4f37427625a45288d8455668764a7348ddc845853bb57f6d3d0b3796c401cad",
+        "root_request_id": "f4f37427625a45288d8455668764a7348ddc845853bb57f6d3d0b3796c401cad",
+        "attempt_request_id": "f4f37427625a45288d8455668764a7348ddc845853bb57f6d3d0b3796c401cad",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://sagomini.com/sitemap-index.xml/",
+        "received_at": "2026-12-29T20:32:16Z",
+        "elapsed_ms": 1389,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "288adc282b32b97cd092eaaba8310f072815d1b1b5896bf58c84d64d186fa458",
+      "body_file": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261229-203214-259407/raw-http/f4f37427625a45288d8455668764a7348ddc845853bb57f6d3d0b3796c401cad-4530cd68e02b6bb8-1.body",
+      "bytes": 60365,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://sagomini.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://sagomini.com/en/sitemap-xml/",
+    "resource_kind": "sitemap",
+    "request_id": "4a08633f8f5169a201ad591d1e4baccc1eda5301209d5f5aa15e569aa830380b",
+    "run_id": "20261229-203214-259407",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "4a08633f8f5169a201ad591d1e4baccc1eda5301209d5f5aa15e569aa830380b",
+        "root_request_id": "4a08633f8f5169a201ad591d1e4baccc1eda5301209d5f5aa15e569aa830380b",
+        "attempt_request_id": "4a08633f8f5169a201ad591d1e4baccc1eda5301209d5f5aa15e569aa830380b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://sagomini.com/en/sitemap-xml/",
+        "received_at": "2026-12-29T20:32:16Z",
+        "elapsed_ms": 159,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "d83837791f908f6133099b55c808535e96e4f7176758a19d17e439568224d12f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261229-203214-259407/raw-http/4a08633f8f5169a201ad591d1e4baccc1eda5301209d5f5aa15e569aa830380b-9165ea8a3ddbcc32-0.body",
+      "bytes": 60356,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://sagomini.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://sagomini.com/fr/sitemap-xml/",
+    "resource_kind": "sitemap",
+    "request_id": "b2ea3cf5ffae5f4a16ad5cc31cef77ab52e729a01ffd981f3360aeb5c5551a33",
+    "run_id": "20261229-203214-259407",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "b2ea3cf5ffae5f4a16ad5cc31cef77ab52e729a01ffd981f3360aeb5c5551a33",
+        "root_request_id": "b2ea3cf5ffae5f4a16ad5cc31cef77ab52e729a01ffd981f3360aeb5c5551a33",
+        "attempt_request_id": "b2ea3cf5ffae5f4a16ad5cc31cef77ab52e729a01ffd981f3360aeb5c5551a33",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://sagomini.com/fr/sitemap-xml/",
+        "received_at": "2026-12-29T20:32:17Z",
+        "elapsed_ms": 183,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "4cce35fc1e70944474871f14af12348cf398fe5fd9b5ea7cb6c3a985f3626749",
+      "body_file": "/var/lib/megacatalog-kids-products/research/sago-mini-world/gemini-runs/20261229-203214-259407/raw-http/b2ea3cf5ffae5f4a16ad5cc31cef77ab52e729a01ffd981f3360aeb5c5551a33-320ba1079a932e7a-0.body",
+      "bytes": 60356,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://sagomini.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  }
+]

@@ -6,7 +6,6 @@ clearing completed entries. All HTTP is delegated to shared Fetch/raw archive.
 import gzip
 import functools
 import hashlib
-import heapq
 import io
 import json
 import re
@@ -229,6 +228,57 @@ def sitemap_entries(data, limit):
                 yield {"kind":tag, "loc": fields["loc"], "lastmod": fields.get("lastmod", "")[:80] or None, "title": fields.get("title"), "changefreq":fields.get("changefreq"), "sitemap_priority":fields.get("priority")}
             element.clear()
             root.clear()
+
+
+# Детерминированный приоритет выбора URL: меньший номер выбирается раньше.
+# Совпадение по токенам пути (сегменты, разделённые не-буквенно-цифровыми символами).
+SELECTION_TIERS = (
+    ({"pricing", "plans", "super", "subscribe", "membership"}, 1),
+    ({"about", "help", "parents", "faq"}, 2),
+    ({"courses", "features", "products", "programs", "download"}, 3),
+)
+ORDINARY_TIER = 4
+# Не более стольких страниц из одного родительского префикса (>= 2 сегмента пути).
+BRANCH_PREFIX_QUOTA = 3
+# Только заглушки с реально загруженным HTML могут дать внутренние ссылки-кандидаты.
+# Ошибки HTTP, soft-404 и страницы проверки доступа в этот набор не входят.
+SHELL_LINK_SOURCE_STATUSES = {"empty_content", "generic_shell"}
+_CHALLENGE_RE = re.compile(
+    r"cf-chl-|challenge-platform|just a moment|verify (?:that )?you are (?:a )?human|captcha|access denied",
+    re.I,
+)
+
+
+def selection_tier(url):
+    tokens = set(re.split(r"[^a-z0-9]+", urlsplit(url).path.lower()))
+    for words, tier in SELECTION_TIERS:
+        if tokens & words:
+            return tier
+    return ORDINARY_TIER
+
+
+def branch_prefix(url):
+    """Родительский префикс из >= 2 сегментов; для коротких путей квоты нет."""
+    parts = urlsplit(url)
+    segments = [s for s in parts.path.split("/") if s]
+    if len(segments) < 3:
+        return None
+    return parts.netloc + "/" + "/".join(segments[:-1])
+
+
+def is_shell_link_source(page):
+    """Загружен ли HTML страницы без пригодного текста (а не ошибка и не заглушка ошибки)."""
+    if page.get("content_status") not in SHELL_LINK_SOURCE_STATUSES:
+        return False
+    if page.get("via") == "fallback":
+        return False
+    status = page.get("target_http_status")
+    if not isinstance(status, int) or not 200 <= status < 300:
+        return False
+    html = str(page.get("html") or "")
+    if "<a" not in html.lower():
+        return False
+    return not _CHALLENGE_RE.search(html)
 
 
 class HTMLMetadata(HTMLParser):
@@ -649,10 +699,18 @@ class Discovery:
             self.stop_reason = "discovery_wall_time_budget_exhausted"
             return None
         missing = {c for c in CATEGORIES if not self.checked[c]}
+        prefix_counts = {}
+        for done in attempted:
+            key = branch_prefix(done)
+            if key:
+                prefix_counts[key] = prefix_counts.get(key, 0) + 1
         def candidates():
             for (payload,) in self.registry.execute("SELECT payload FROM urls"):
                 r = json.loads(payload)
                 if r["fetch_status"] != "pending" or r["normalized_url"] in attempted:
+                    continue
+                prefix = branch_prefix(r["normalized_url"])
+                if prefix and prefix_counts.get(prefix, 0) >= BRANCH_PREFIX_QUOTA:
                     continue
                 kind = r.get("model_hint", r["classification"])
                 coverage = len(missing.intersection(TYPE_CATEGORIES[kind])) * 25
@@ -666,19 +724,37 @@ class Discovery:
                         score += 50
                 if r["discovery_method"] == "initial_url":
                     score += 1000
-                yield (score, r["normalized_url"])
-        best = heapq.nlargest(1, candidates())
-        if not best:
+                # Ключ полностью детерминирован: стартовый URL, уровень, score, затем URL.
+                lead = 0 if r["discovery_method"] == "initial_url" else 1
+                yield ((lead, selection_tier(r["normalized_url"]), -score, r["normalized_url"]), score, r["normalized_url"])
+        best = min(candidates(), default=None)
+        if best is None:
             return None
-        score, url = best[0]
+        _, score, url = best
         self.update(url, selected_score=score, selection_reasons=["deterministic_rank", "coverage_gap:"+",".join(sorted(missing)),
                     "additional_fetch_budget" if expanded else "base_fetch_budget",
                     "opaque_url_exploration_slot" if expanded or len(attempted) % 4 == 3 else "coverage_priority_slot"])
         return url
 
+    def _register_links(self, url, final, links, method):
+        """Discovery only: links become pending candidates; nothing here is evidence."""
+        row = self.metadata(url)
+        depth = row.get("depth", 0)
+        if self.config["html_links"] and depth < self.config["max_link_depth"]:
+            for link in links:
+                absolute = urljoin(final, link["href"])
+                self.add(absolute, method, final, metadata={"anchor": link["anchor"]}, depth=depth+1)
+
     def observe(self, url, page):
         if not page.get("usable"):
             self.update(url,fetch_status=page.get("content_status", "fetch_failed"),exclusion_reason=page.get("reason"))
+            # Страница с загруженным HTML без текста (JS-оболочка) может указывать на разделы сайта.
+            # Ссылки регистрируются как кандидаты; сама страница не становится источником.
+            if is_shell_link_source(page):
+                shell = HTMLMetadata(self.config["max_links_per_page"])
+                shell.feed(str(page.get("html") or ""))
+                self._register_links(url, page.get("final_url") or url, shell.links,
+                                     "html_link_from_unusable_page")
             return
         parser = HTMLMetadata(self.config["max_links_per_page"])
         parser.feed(page.get("html") or "")
@@ -693,12 +769,7 @@ class Discovery:
                     relevance_score=score,relevance_reasons=reasons,redirect_chain=redirect_chain)
         for c in TYPE_CATEGORIES[kind]:
             self.checked[c].append(url)
-        row = self.metadata(url)
-        depth = row.get("depth",0)
-        if self.config["html_links"] and depth < self.config["max_link_depth"]:
-            for link in parser.links:
-                absolute = urljoin(final,link["href"])
-                self.add(absolute,"html_internal_link",final,metadata={"anchor":link["anchor"]},depth=depth+1)
+        self._register_links(url, final, parser.links, "html_internal_link")
         # Canonical is an observation, NOT permission to merge versions/evidence.
         if meta.get("canonical"):
             try:
@@ -707,7 +778,7 @@ class Discovery:
                 if urlsplit(canonical).hostname in self.official:
                     page["discovery_canonical"] = canonical
             except UnsafeURL:
-                self.event("invalid_canonical",url_id=row.get("url_id"))
+                self.event("invalid_canonical",url_id=self.metadata(url).get("url_id"))
 
     def model_hints(self, callback, classifier_version="local-v1"):
         """Opt-in, caller-supplied free/local classifier. No API/library fallback."""

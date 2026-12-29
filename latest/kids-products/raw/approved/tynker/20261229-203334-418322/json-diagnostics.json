@@ -1,0 +1,256 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "tynker",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/capability.attempt-0.txt",
+      "response_hash": "1e9ef92363284b5264d6fd7235ecfccbc7f852ecba7d22e1894987de2f79f23f",
+      "received_at": "2026-12-29T20:34:03Z",
+      "bytes": 10286,
+      "parse_status": "failed",
+      "parse_error": "Expecting ':' delimiter: line 1 column 4727 (char 4726)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "tynker",
+      "section": "capability",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/capability.attempt-1.txt",
+      "response_hash": "0b4fd36bc01e6b47da4b46958a4de795bf3d6e319c3eb04331ea7b60df152d57",
+      "received_at": "2026-12-29T20:34:11Z",
+      "bytes": 10273,
+      "parse_status": "failed",
+      "parse_error": "Expecting ':' delimiter: line 1 column 5601 (char 5600)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "tynker",
+      "section": "capability",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/capability.attempt-2.txt",
+      "response_hash": "6efdd4d72f0e0203e934da20a10c1c4a1f33886171d609b281efd947b950a67d",
+      "received_at": "2026-12-29T20:34:25Z",
+      "bytes": 8836,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "tynker",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/pricing.attempt-0.txt",
+      "response_hash": "a68aa87764dfcd947b5a7bbf1f125de7a6e020bd5dda4a7c860db0eb02a56bf4",
+      "received_at": "2026-12-29T20:34:31Z",
+      "bytes": 772,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "tynker",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/limit.attempt-0.txt",
+      "response_hash": "acfdc2fc3d60dc3dbe7d0cfcdca210e2013eba24f23e324896ecb036a7491f9c",
+      "received_at": "2026-12-29T20:34:44Z",
+      "bytes": 4259,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": []
+    },
+    {
+      "item_id": "tynker",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/audience.attempt-0.txt",
+      "response_hash": "8d5921a127a43861fdc16089ff065a2b7e2667e8f8afc09b92dafeeb00315dd7",
+      "received_at": "2026-12-29T20:34:50Z",
+      "bytes": 4870,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": []
+    },
+    {
+      "item_id": "tynker",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/caveat.attempt-0.txt",
+      "response_hash": "a65b19bb9cdcdcd727943af17d22c87054d9bf81126dd0a7cf74d6cef256a202",
+      "received_at": "2026-12-29T20:35:04Z",
+      "bytes": 3690,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": []
+    },
+    {
+      "item_id": "tynker",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/alternative.attempt-0.txt",
+      "response_hash": "3fde2d08b22be6e9de2c03a8d4ac40e909878d1c6edefb669b05c3f46ba3ec96",
+      "received_at": "2026-12-29T20:35:09Z",
+      "bytes": 1709,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "tynker",
+      "section": "alternative",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/alternative.attempt-1.txt",
+      "response_hash": "6416ca68360bcfacedbe06a7258f4d5a157763a7b6cdc4ab3f9fe49d085a4996",
+      "received_at": "2026-12-29T20:35:23Z",
+      "bytes": 1763,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "tynker",
+      "section": "alternative",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/alternative.attempt-2.txt",
+      "response_hash": "29fc0b61e72fb2908894f809f972bf5ee1412ab72d58d2250783802ec95b31f6",
+      "received_at": "2026-12-29T20:35:31Z",
+      "bytes": 1406,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 2 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

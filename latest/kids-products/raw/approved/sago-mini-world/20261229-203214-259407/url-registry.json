@@ -1,0 +1,4216 @@
+{
+  "schema_version": 1,
+  "run_id": "20261229-203214-259407",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://sagomini.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://sagomini.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://sagomini.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://sagomini.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://sagomini.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://sagomini.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "2b678a5237716f02f7748a627f4554b9c17c4ff04b2c01ad134fac34a35f2623",
+      "normalized_url": "http://www.spinmaster.com/",
+      "requested_url": "http://www.spinmaster.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249647+00:00",
+          "discovery_seq": 316,
+          "requested_url": "http://www.spinmaster.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "02ed98bf7db1b736b55e2da31679dc51624e8d0764fbee7f565c35ff2ee01c00",
+      "normalized_url": "https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en",
+      "requested_url": "https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.371343+00:00",
+          "discovery_seq": 149,
+          "requested_url": "https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en"
+        }
+      ]
+    },
+    {
+      "url_id": "ccc0412d965c537b3f816caa1830eb0d5f557f3b18f425d9c153e1d41000983a",
+      "normalized_url": "https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc/standard-contractual-clauses-international-transfers_en",
+      "requested_url": "https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc/standard-contractual-clauses-international-transfers_en",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.371647+00:00",
+          "discovery_seq": 151,
+          "requested_url": "https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc/standard-contractual-clauses-international-transfers_en"
+        }
+      ]
+    },
+    {
+      "url_id": "24ab67bcda0a62414617087837ceaf6da53a8e0b6b1b3d0f3370fe0bcabbe854",
+      "normalized_url": "https://goo.gl/maps/xSwsrrpfcSMgCj6W9",
+      "requested_url": "https://goo.gl/maps/xSwsrrpfcSMgCj6W9",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927617+00:00",
+          "discovery_seq": 276,
+          "requested_url": "https://goo.gl/maps/xSwsrrpfcSMgCj6W9"
+        }
+      ]
+    },
+    {
+      "url_id": "6e21f0483d74fa2acd2b415d37e2af82199d8c09ded77baee5b6159ce52b071b",
+      "normalized_url": "https://help.sagomini.com/",
+      "requested_url": "https://help.sagomini.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927879+00:00",
+          "discovery_seq": 277,
+          "requested_url": "https://help.sagomini.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "5462fafb1c3d3b177e6ab56e3d825c74dfcb3fec2e2b940bf5725c3c77f9d49d",
+      "normalized_url": "https://kidsafe.com/home",
+      "requested_url": "https://kidsafe.com/home",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.372202+00:00",
+          "discovery_seq": 154,
+          "requested_url": "https://kidsafe.com/home"
+        }
+      ]
+    },
+    {
+      "url_id": "d5fc568243b0c8c1ddc999b5e0f1d2d36a0e05b5f643eb91dc5882289bd8c223",
+      "normalized_url": "https://playpiknik.com/",
+      "requested_url": "https://playpiknik.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.348195+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349436+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.350590+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351457+00:00",
+          "discovery_seq": 32,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352643+00:00",
+          "discovery_seq": 44,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.085892+00:00",
+          "discovery_seq": 54,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086490+00:00",
+          "discovery_seq": 61,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087300+00:00",
+          "discovery_seq": 71,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088507+00:00",
+          "discovery_seq": 85,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366472+00:00",
+          "discovery_seq": 95,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366970+00:00",
+          "discovery_seq": 102,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367780+00:00",
+          "discovery_seq": 112,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373173+00:00",
+          "discovery_seq": 161,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616234+00:00",
+          "discovery_seq": 171,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616772+00:00",
+          "discovery_seq": 178,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617517+00:00",
+          "discovery_seq": 188,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618588+00:00",
+          "discovery_seq": 201,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746353+00:00",
+          "discovery_seq": 211,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746874+00:00",
+          "discovery_seq": 218,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747614+00:00",
+          "discovery_seq": 228,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749201+00:00",
+          "discovery_seq": 243,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.925925+00:00",
+          "discovery_seq": 253,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926497+00:00",
+          "discovery_seq": 260,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927195+00:00",
+          "discovery_seq": 270,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928484+00:00",
+          "discovery_seq": 283,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.247913+00:00",
+          "discovery_seq": 293,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248528+00:00",
+          "discovery_seq": 300,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249235+00:00",
+          "discovery_seq": 310,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250344+00:00",
+          "discovery_seq": 324,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509194+00:00",
+          "discovery_seq": 334,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509758+00:00",
+          "discovery_seq": 341,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510560+00:00",
+          "discovery_seq": 351,
+          "requested_url": "https://playpiknik.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.516950+00:00",
+          "discovery_seq": 388,
+          "requested_url": "https://playpiknik.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "ea24c04a613adf7aecd67e9af08d4f283c9eef1d96ec7e6eed37f5aaac748d25",
+      "normalized_url": "https://playpiknik.link/faq",
+      "requested_url": "https://playpiknik.link/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.350969+00:00",
+          "discovery_seq": 29,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352849+00:00",
+          "discovery_seq": 47,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087505+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088704+00:00",
+          "discovery_seq": 88,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367979+00:00",
+          "discovery_seq": 115,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373393+00:00",
+          "discovery_seq": 164,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617716+00:00",
+          "discovery_seq": 191,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618856+00:00",
+          "discovery_seq": 204,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747807+00:00",
+          "discovery_seq": 231,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749414+00:00",
+          "discovery_seq": 246,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927417+00:00",
+          "discovery_seq": 273,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928682+00:00",
+          "discovery_seq": 286,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249455+00:00",
+          "discovery_seq": 313,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250558+00:00",
+          "discovery_seq": 327,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510763+00:00",
+          "discovery_seq": 354,
+          "requested_url": "https://playpiknik.link/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517233+00:00",
+          "discovery_seq": 391,
+          "requested_url": "https://playpiknik.link/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "7b3448e6111d9461f886d97bdffd795f87fe36c08ded6b286658c74b66806e6d",
+      "normalized_url": "https://playpiknik.link/my-account",
+      "requested_url": "https://playpiknik.link/my-account",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349189+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349356+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086333+00:00",
+          "discovery_seq": 59,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086420+00:00",
+          "discovery_seq": 60,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366840+00:00",
+          "discovery_seq": 100,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366905+00:00",
+          "discovery_seq": 101,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616640+00:00",
+          "discovery_seq": 176,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616701+00:00",
+          "discovery_seq": 177,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746743+00:00",
+          "discovery_seq": 216,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746807+00:00",
+          "discovery_seq": 217,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926349+00:00",
+          "discovery_seq": 258,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926409+00:00",
+          "discovery_seq": 259,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248380+00:00",
+          "discovery_seq": 298,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248456+00:00",
+          "discovery_seq": 299,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509627+00:00",
+          "discovery_seq": 339,
+          "requested_url": "https://playpiknik.link/my-account"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509694+00:00",
+          "discovery_seq": 340,
+          "requested_url": "https://playpiknik.link/my-account"
+        }
+      ]
+    },
+    {
+      "url_id": "ac9815afe910f5b95461ba4384dbf389a810b3a13ce362287e3141d349b65dec",
+      "normalized_url": "https://playpiknik.link/privacy-policy/",
+      "requested_url": "https://playpiknik.link/privacy-policy/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087698+00:00",
+          "discovery_seq": 77,
+          "requested_url": "https://playpiknik.link/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087906+00:00",
+          "discovery_seq": 78,
+          "requested_url": "https://playpiknik.link/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087995+00:00",
+          "discovery_seq": 79,
+          "requested_url": "https://playpiknik.link/privacy-policy/"
+        }
+      ]
+    },
+    {
+      "url_id": "ee463f1453c37d027edf059c80c3cb979217f5d3293999a1b80b47709e554d01",
+      "normalized_url": "https://policies.google.com/privacy",
+      "requested_url": "https://policies.google.com/privacy",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370975+00:00",
+          "discovery_seq": 146,
+          "requested_url": "https://policies.google.com/privacy"
+        }
+      ]
+    },
+    {
+      "url_id": "50fbe93dece17e29d7e4655cdc4ada96be65b100576168ce68db9114a9549482",
+      "normalized_url": "https://sagomini.com/",
+      "requested_url": "https://sagomini.com",
+      "final_url": "https://sagomini.com/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://sagomini.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:14.292665+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://sagomini.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.347950+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://sagomini.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.085771+00:00",
+          "discovery_seq": 53,
+          "requested_url": "https://sagomini.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366355+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://sagomini.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616055+00:00",
+          "discovery_seq": 170,
+          "requested_url": "https://sagomini.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618119+00:00",
+          "discovery_seq": 195,
+          "requested_url": "https://sagomini.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746235+00:00",
+          "discovery_seq": 210,
+          "requested_url": "https://sagomini.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.925805+00:00",
+          "discovery_seq": 252,
+          "requested_url": "https://sagomini.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.247795+00:00",
+          "discovery_seq": 292,
+          "requested_url": "https://sagomini.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509021+00:00",
+          "discovery_seq": 333,
+          "requested_url": "https://sagomini.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "8269ac4b3413985e27eb7253e6b00c36d9252b3e37eafa2bf861ab09446cf611",
+      "normalized_url": "https://sagomini.com/accessibility-statement/",
+      "requested_url": "https://sagomini.com/accessibility-statement/",
+      "final_url": "https://sagomini.com/accessibility-statement/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.353426+00:00",
+          "discovery_seq": 52,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.089026+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373729+00:00",
+          "discovery_seq": 169,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.619223+00:00",
+          "discovery_seq": 209,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749817+00:00",
+          "discovery_seq": 251,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.929086+00:00",
+          "discovery_seq": 291,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250942+00:00",
+          "discovery_seq": 332,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517677+00:00",
+          "discovery_seq": 396,
+          "requested_url": "https://sagomini.com/accessibility-statement/"
+        }
+      ]
+    },
+    {
+      "url_id": "f76bac990b63dcff7e2782d4d2d8ffdd93670576145b40d7e8175dfd1b00e4fc",
+      "normalized_url": "https://sagomini.com/blog/",
+      "requested_url": "https://sagomini.com/blog/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "blog",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.350664+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352715+00:00",
+          "discovery_seq": 45,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087368+00:00",
+          "discovery_seq": 72,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088574+00:00",
+          "discovery_seq": 86,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367849+00:00",
+          "discovery_seq": 113,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373261+00:00",
+          "discovery_seq": 162,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617586+00:00",
+          "discovery_seq": 189,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618705+00:00",
+          "discovery_seq": 202,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747679+00:00",
+          "discovery_seq": 229,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749283+00:00",
+          "discovery_seq": 244,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927272+00:00",
+          "discovery_seq": 271,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928548+00:00",
+          "discovery_seq": 284,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249313+00:00",
+          "discovery_seq": 311,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250412+00:00",
+          "discovery_seq": 325,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510630+00:00",
+          "discovery_seq": 352,
+          "requested_url": "https://sagomini.com/blog/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517034+00:00",
+          "discovery_seq": 389,
+          "requested_url": "https://sagomini.com/blog/"
+        }
+      ]
+    },
+    {
+      "url_id": "83b4fe0098404070f55f83069449897a5d2cd1f93a60324df6f55a04b1fb57c9",
+      "normalized_url": "https://sagomini.com/careers/",
+      "requested_url": "https://sagomini.com/careers/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "careers",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351121+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352910+00:00",
+          "discovery_seq": 48,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087568+00:00",
+          "discovery_seq": 75,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088772+00:00",
+          "discovery_seq": 89,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.368050+00:00",
+          "discovery_seq": 116,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373459+00:00",
+          "discovery_seq": 165,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617786+00:00",
+          "discovery_seq": 192,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618926+00:00",
+          "discovery_seq": 205,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747880+00:00",
+          "discovery_seq": 232,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749530+00:00",
+          "discovery_seq": 247,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927482+00:00",
+          "discovery_seq": 274,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928754+00:00",
+          "discovery_seq": 287,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249520+00:00",
+          "discovery_seq": 314,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249826+00:00",
+          "discovery_seq": 317,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249889+00:00",
+          "discovery_seq": 318,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250621+00:00",
+          "discovery_seq": 328,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510828+00:00",
+          "discovery_seq": 355,
+          "requested_url": "https://sagomini.com/careers/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517314+00:00",
+          "discovery_seq": 392,
+          "requested_url": "https://sagomini.com/careers/"
+        }
+      ]
+    },
+    {
+      "url_id": "9751051acb6a89f746d95dc5c74c2808b47b2c40b7fe62ef421d08cea0d06edc",
+      "normalized_url": "https://sagomini.com/categories",
+      "requested_url": "https://sagomini.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sagomini.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.187653+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://sagomini.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "2c218338fb3c2a4a57df0b16b771c3591c35900413d0d270e3270a60a7319275",
+      "normalized_url": "https://sagomini.com/characters/",
+      "requested_url": "https://sagomini.com/characters/",
+      "final_url": "https://sagomini.com/characters/",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349001+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349697+00:00",
+          "discovery_seq": 20,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086255+00:00",
+          "discovery_seq": 58,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086810+00:00",
+          "discovery_seq": 65,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366754+00:00",
+          "discovery_seq": 99,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367338+00:00",
+          "discovery_seq": 106,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616566+00:00",
+          "discovery_seq": 175,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617035+00:00",
+          "discovery_seq": 182,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746670+00:00",
+          "discovery_seq": 215,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747108+00:00",
+          "discovery_seq": 222,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926276+00:00",
+          "discovery_seq": 257,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926756+00:00",
+          "discovery_seq": 264,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248304+00:00",
+          "discovery_seq": 297,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248781+00:00",
+          "discovery_seq": 304,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509554+00:00",
+          "discovery_seq": 338,
+          "requested_url": "https://sagomini.com/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510014+00:00",
+          "discovery_seq": 345,
+          "requested_url": "https://sagomini.com/characters/"
+        }
+      ]
+    },
+    {
+      "url_id": "652861f34a89e740ac68e6e0ad1c0a202bc225b637be16d36f3339ea9850bd4a",
+      "normalized_url": "https://sagomini.com/characters/harvey/",
+      "requested_url": "https://sagomini.com/characters/harvey/",
+      "final_url": "https://sagomini.com/characters/harvey/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.748483+00:00",
+          "discovery_seq": 236,
+          "requested_url": "https://sagomini.com/characters/harvey/"
+        }
+      ]
+    },
+    {
+      "url_id": "8fa211384238181a1d2ca1f236a335bb3ed6cb69ab9afccf075f2cbb82e276cb",
+      "normalized_url": "https://sagomini.com/characters/jack/",
+      "requested_url": "https://sagomini.com/characters/jack/",
+      "final_url": "https://sagomini.com/characters/jack/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.748663+00:00",
+          "discovery_seq": 237,
+          "requested_url": "https://sagomini.com/characters/jack/"
+        }
+      ]
+    },
+    {
+      "url_id": "118b8a0f8fde6b575151be70fa27b5f255cc5eb06e830d45aab96e35f3de0b86",
+      "normalized_url": "https://sagomini.com/characters/jinja/",
+      "requested_url": "https://sagomini.com/characters/jinja/",
+      "final_url": "https://sagomini.com/characters/jinja/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.748288+00:00",
+          "discovery_seq": 235,
+          "requested_url": "https://sagomini.com/characters/jinja/"
+        }
+      ]
+    },
+    {
+      "url_id": "9364da9a07f5b669eb4b30582e5d5ccee16e44a1a17e14398f622ef8ac4ad160",
+      "normalized_url": "https://sagomini.com/characters/robin/",
+      "requested_url": "https://sagomini.com/characters/robin/",
+      "final_url": "https://sagomini.com/characters/robin/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.748018+00:00",
+          "discovery_seq": 234,
+          "requested_url": "https://sagomini.com/characters/robin/"
+        }
+      ]
+    },
+    {
+      "url_id": "424e2924f114971c4610df71d6f80909d30d0618a92448fa6be3b98ad917333b",
+      "normalized_url": "https://sagomini.com/childrens-privacy-policy/",
+      "requested_url": "https://sagomini.com/childrens-privacy-policy/",
+      "final_url": "https://sagomini.com/childrens-privacy-policy/",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.371986+00:00",
+          "discovery_seq": 153,
+          "requested_url": "https://sagomini.com/childrens-privacy-policy/"
+        }
+      ]
+    },
+    {
+      "url_id": "d37cf7ab56396c5fb12e8b24aace4804eb2e5b606bf534268de5341966642ea6",
+      "normalized_url": "https://sagomini.com/collections",
+      "requested_url": "https://sagomini.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sagomini.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.187272+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://sagomini.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "577bfcdf0729f9869b208049c78144b60cbd02794aa90aff4fea4e44c80da5b9",
+      "normalized_url": "https://sagomini.com/contact/",
+      "requested_url": "https://sagomini.com/contact/",
+      "final_url": "https://sagomini.com/contact/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351304+00:00",
+          "discovery_seq": 31,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352970+00:00",
+          "discovery_seq": 49,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087633+00:00",
+          "discovery_seq": 76,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088838+00:00",
+          "discovery_seq": 90,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.368117+00:00",
+          "discovery_seq": 117,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373525+00:00",
+          "discovery_seq": 166,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617852+00:00",
+          "discovery_seq": 193,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618998+00:00",
+          "discovery_seq": 206,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747948+00:00",
+          "discovery_seq": 233,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749610+00:00",
+          "discovery_seq": 248,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927547+00:00",
+          "discovery_seq": 275,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928819+00:00",
+          "discovery_seq": 288,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249583+00:00",
+          "discovery_seq": 315,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250687+00:00",
+          "discovery_seq": 329,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510972+00:00",
+          "discovery_seq": 356,
+          "requested_url": "https://sagomini.com/contact/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517448+00:00",
+          "discovery_seq": 393,
+          "requested_url": "https://sagomini.com/contact/"
+        }
+      ]
+    },
+    {
+      "url_id": "c553cc653352f21ca4d42d542c6de4da3a9ead89671a48dafd487391cebb9a71",
+      "normalized_url": "https://sagomini.com/delivery",
+      "requested_url": "https://sagomini.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sagomini.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.187840+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://sagomini.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "5d80e74bfd58b0fc8a3c49a64562488414b17992992745ff5f7e62ec2db1b18b",
+      "normalized_url": "https://sagomini.com/faq",
+      "requested_url": "https://sagomini.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sagomini.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.188470+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://sagomini.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "42727609d0c595893f02b2df67e4981f25387d09a42ee8f909ca3ad1c5d9697d",
+      "normalized_url": "https://sagomini.com/our-story/",
+      "requested_url": "https://sagomini.com/our-story/",
+      "final_url": "https://sagomini.com/our-story/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351978+00:00",
+          "discovery_seq": 37,
+          "requested_url": "https://sagomini.com/our-story/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352195+00:00",
+          "discovery_seq": 38,
+          "requested_url": "https://sagomini.com/our-story/"
+        }
+      ]
+    },
+    {
+      "url_id": "7615eec39bc4efb48f8357f6b7ede1f0baad8d702926d1f4712264e36a5732bc",
+      "normalized_url": "https://sagomini.com/payment",
+      "requested_url": "https://sagomini.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sagomini.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.188010+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://sagomini.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "3f9fc68ba565849a4b6e723190a0995486b5d7dc5d1e106f7213f4fb5a290cfe",
+      "normalized_url": "https://sagomini.com/press/",
+      "requested_url": "https://sagomini.com/press/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "news",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.350819+00:00",
+          "discovery_seq": 28,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352784+00:00",
+          "discovery_seq": 46,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087438+00:00",
+          "discovery_seq": 73,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088637+00:00",
+          "discovery_seq": 87,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367914+00:00",
+          "discovery_seq": 114,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373329+00:00",
+          "discovery_seq": 163,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617650+00:00",
+          "discovery_seq": 190,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618785+00:00",
+          "discovery_seq": 203,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747743+00:00",
+          "discovery_seq": 230,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749350+00:00",
+          "discovery_seq": 245,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927342+00:00",
+          "discovery_seq": 272,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928619+00:00",
+          "discovery_seq": 285,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249384+00:00",
+          "discovery_seq": 312,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250484+00:00",
+          "discovery_seq": 326,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510695+00:00",
+          "discovery_seq": 353,
+          "requested_url": "https://sagomini.com/press/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517102+00:00",
+          "discovery_seq": 390,
+          "requested_url": "https://sagomini.com/press/"
+        }
+      ]
+    },
+    {
+      "url_id": "a0035269147d1b2b7f492d609ace9dfada26740c1341b3eb22c3011a1df01254",
+      "normalized_url": "https://sagomini.com/pricing",
+      "requested_url": "https://sagomini.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sagomini.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.188704+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://sagomini.com/pricing"
+        }
+      ]
+    },
+    {
+      "url_id": "e7fe76ad1a7719d12dea5edea6850724f0d6e6c973ef831931fda01a2af50f41",
+      "normalized_url": "https://sagomini.com/printables/",
+      "requested_url": "https://sagomini.com/printables/",
+      "final_url": "https://sagomini.com/printables/",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.348820+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349638+00:00",
+          "discovery_seq": 19,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351686+00:00",
+          "discovery_seq": 35,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086173+00:00",
+          "discovery_seq": 57,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086674+00:00",
+          "discovery_seq": 64,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366688+00:00",
+          "discovery_seq": 98,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367196+00:00",
+          "discovery_seq": 105,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616486+00:00",
+          "discovery_seq": 174,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616973+00:00",
+          "discovery_seq": 181,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746607+00:00",
+          "discovery_seq": 214,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747050+00:00",
+          "discovery_seq": 221,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926192+00:00",
+          "discovery_seq": 256,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926697+00:00",
+          "discovery_seq": 263,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248211+00:00",
+          "discovery_seq": 296,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248721+00:00",
+          "discovery_seq": 303,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509477+00:00",
+          "discovery_seq": 337,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509950+00:00",
+          "discovery_seq": 344,
+          "requested_url": "https://sagomini.com/printables/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.511033+00:00",
+          "discovery_seq": 357,
+          "requested_url": "https://sagomini.com/printables/"
+        }
+      ]
+    },
+    {
+      "url_id": "db98130993918f3b69a178b0de53e72ce6fdc77c34f195e8261ae219901d04f2",
+      "normalized_url": "https://sagomini.com/printables/characters/",
+      "requested_url": "https://sagomini.com/printables/characters/",
+      "final_url": "https://sagomini.com/printables/characters/",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.511524+00:00",
+          "discovery_seq": 360,
+          "requested_url": "https://sagomini.com/printables/characters/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.513856+00:00",
+          "discovery_seq": 371,
+          "requested_url": "https://sagomini.com/printables/characters/"
+        }
+      ]
+    },
+    {
+      "url_id": "2f7bdde77f8f0d609f5663a5ffc4f9857c63a353b9690505d61d1fbbeb0fded0",
+      "normalized_url": "https://sagomini.com/printables/characters/jack-activity-pack/",
+      "requested_url": "https://sagomini.com/printables/characters/jack-activity-pack/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.514647+00:00",
+          "discovery_seq": 374,
+          "requested_url": "https://sagomini.com/printables/characters/jack-activity-pack/"
+        }
+      ]
+    },
+    {
+      "url_id": "c3570d8d279019a954e26875b566793ba1596cf26f2a707d39e040788e407193",
+      "normalized_url": "https://sagomini.com/printables/characters/robin-activity-pack/",
+      "requested_url": "https://sagomini.com/printables/characters/robin-activity-pack/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.514263+00:00",
+          "discovery_seq": 373,
+          "requested_url": "https://sagomini.com/printables/characters/robin-activity-pack/"
+        }
+      ]
+    },
+    {
+      "url_id": "3ea11243c8322492f492cd815829b84ade8ee02fa2c36346910aba47f64d3ea1",
+      "normalized_url": "https://sagomini.com/printables/characters/rosie-activity-pack/",
+      "requested_url": "https://sagomini.com/printables/characters/rosie-activity-pack/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.513938+00:00",
+          "discovery_seq": 372,
+          "requested_url": "https://sagomini.com/printables/characters/rosie-activity-pack/"
+        }
+      ]
+    },
+    {
+      "url_id": "4009c71e0e4f62ed00fc7769bc4de8807e5e27d54e08a6b9966082943d5e63e0",
+      "normalized_url": "https://sagomini.com/printables/coloring/",
+      "requested_url": "https://sagomini.com/printables/coloring/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.511699+00:00",
+          "discovery_seq": 361,
+          "requested_url": "https://sagomini.com/printables/coloring/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.514871+00:00",
+          "discovery_seq": 375,
+          "requested_url": "https://sagomini.com/printables/coloring/"
+        }
+      ]
+    },
+    {
+      "url_id": "946597e41f5181743a6bb6a875a3d5976d55bd000ae330e4531b4206427522fc",
+      "normalized_url": "https://sagomini.com/printables/coloring/mindful-coloring-pack/",
+      "requested_url": "https://sagomini.com/printables/coloring/mindful-coloring-pack/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.514947+00:00",
+          "discovery_seq": 376,
+          "requested_url": "https://sagomini.com/printables/coloring/mindful-coloring-pack/"
+        }
+      ]
+    },
+    {
+      "url_id": "7f89371b322550eeaa4cb61a42fabc3cbe61b84ca527ca9f2b2e989b9dbb04ab",
+      "normalized_url": "https://sagomini.com/printables/coloring/placemat-activity/",
+      "requested_url": "https://sagomini.com/printables/coloring/placemat-activity/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.515226+00:00",
+          "discovery_seq": 377,
+          "requested_url": "https://sagomini.com/printables/coloring/placemat-activity/"
+        }
+      ]
+    },
+    {
+      "url_id": "a7be34e27d90a1a42360a78b8742adcd740c3042d4d8eebc0ba8d87b769c392a",
+      "normalized_url": "https://sagomini.com/printables/coloring/trucks-and-diggers/",
+      "requested_url": "https://sagomini.com/printables/coloring/trucks-and-diggers/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.515455+00:00",
+          "discovery_seq": 378,
+          "requested_url": "https://sagomini.com/printables/coloring/trucks-and-diggers/"
+        }
+      ]
+    },
+    {
+      "url_id": "f7930e19fe0f9facbb2a28d0327ad05608ebb0f4a86b7afb2b8d59e0b7ec2b4e",
+      "normalized_url": "https://sagomini.com/printables/holidays/",
+      "requested_url": "https://sagomini.com/printables/holidays/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.511861+00:00",
+          "discovery_seq": 362,
+          "requested_url": "https://sagomini.com/printables/holidays/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.515673+00:00",
+          "discovery_seq": 379,
+          "requested_url": "https://sagomini.com/printables/holidays/"
+        }
+      ]
+    },
+    {
+      "url_id": "bc4807a191aafc27c062e6ececd4e3238bf015006024488a12ae6b2aa7d75574",
+      "normalized_url": "https://sagomini.com/printables/holidays/dear-santa/",
+      "requested_url": "https://sagomini.com/printables/holidays/dear-santa/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.516247+00:00",
+          "discovery_seq": 382,
+          "requested_url": "https://sagomini.com/printables/holidays/dear-santa/"
+        }
+      ]
+    },
+    {
+      "url_id": "4feedc7d6925871db8691252195608faed1c460adcafdb0bd260800cf5dd6558",
+      "normalized_url": "https://sagomini.com/printables/holidays/eid-mubarak/",
+      "requested_url": "https://sagomini.com/printables/holidays/eid-mubarak/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.515956+00:00",
+          "discovery_seq": 381,
+          "requested_url": "https://sagomini.com/printables/holidays/eid-mubarak/"
+        }
+      ]
+    },
+    {
+      "url_id": "452086129401383b098da0d75b17b93c6376d78bf32db389338622b26627e45c",
+      "normalized_url": "https://sagomini.com/printables/holidays/golden-week-printable/",
+      "requested_url": "https://sagomini.com/printables/holidays/golden-week-printable/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.515750+00:00",
+          "discovery_seq": 380,
+          "requested_url": "https://sagomini.com/printables/holidays/golden-week-printable/"
+        }
+      ]
+    },
+    {
+      "url_id": "6dd7d191771957b7db88274cf307454df9156f23f4bea1414fbb22cee0baa664",
+      "normalized_url": "https://sagomini.com/printables/learning/",
+      "requested_url": "https://sagomini.com/printables/learning/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.511347+00:00",
+          "discovery_seq": 359,
+          "requested_url": "https://sagomini.com/printables/learning/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.512901+00:00",
+          "discovery_seq": 367,
+          "requested_url": "https://sagomini.com/printables/learning/"
+        }
+      ]
+    },
+    {
+      "url_id": "362690c2d1098fdf2c12bcddb2f8016e254f056b7f75066f70831a446b3cb067",
+      "normalized_url": "https://sagomini.com/printables/learning/back-to-school-mega-pack/",
+      "requested_url": "https://sagomini.com/printables/learning/back-to-school-mega-pack/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.512981+00:00",
+          "discovery_seq": 368,
+          "requested_url": "https://sagomini.com/printables/learning/back-to-school-mega-pack/"
+        }
+      ]
+    },
+    {
+      "url_id": "c02197983f0357ccb6b678c52d62fde5443c4f46722c11277126d42a9e1d359d",
+      "normalized_url": "https://sagomini.com/printables/learning/forest-learning-pack/",
+      "requested_url": "https://sagomini.com/printables/learning/forest-learning-pack/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.513624+00:00",
+          "discovery_seq": 370,
+          "requested_url": "https://sagomini.com/printables/learning/forest-learning-pack/"
+        }
+      ]
+    },
+    {
+      "url_id": "56693a5b44ab1a3bb17ab1db7ceccaaaae260b9aecf957e7127b8ae163a1a308",
+      "normalized_url": "https://sagomini.com/printables/learning/weather-chart/",
+      "requested_url": "https://sagomini.com/printables/learning/weather-chart/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.513376+00:00",
+          "discovery_seq": 369,
+          "requested_url": "https://sagomini.com/printables/learning/weather-chart/"
+        }
+      ]
+    },
+    {
+      "url_id": "5836dcd6f0e69cdb21ab869d16f86f32454a22b159292427e32e900193fcb9e8",
+      "normalized_url": "https://sagomini.com/printables/playing/",
+      "requested_url": "https://sagomini.com/printables/playing/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.511098+00:00",
+          "discovery_seq": 358,
+          "requested_url": "https://sagomini.com/printables/playing/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.512017+00:00",
+          "discovery_seq": 363,
+          "requested_url": "https://sagomini.com/printables/playing/"
+        }
+      ]
+    },
+    {
+      "url_id": "e87e85fe3dfe91ccc4ac682b5dc5666954cd67ca58282a9c7c211ee71588b59d",
+      "normalized_url": "https://sagomini.com/printables/playing/game-day-printable/",
+      "requested_url": "https://sagomini.com/printables/playing/game-day-printable/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.512682+00:00",
+          "discovery_seq": 366,
+          "requested_url": "https://sagomini.com/printables/playing/game-day-printable/"
+        }
+      ]
+    },
+    {
+      "url_id": "b11b6f88043cf244f71ae6e7f684bc5019edc3d1ef754c9ec70f3bc5a5893218",
+      "normalized_url": "https://sagomini.com/printables/playing/sago-mini-friends-printables/",
+      "requested_url": "https://sagomini.com/printables/playing/sago-mini-friends-printables/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.512097+00:00",
+          "discovery_seq": 364,
+          "requested_url": "https://sagomini.com/printables/playing/sago-mini-friends-printables/"
+        }
+      ]
+    },
+    {
+      "url_id": "98226f3f99b3619318293911bf59e5a9de8aab7ae9e338b34f0b44a19cc1b547",
+      "normalized_url": "https://sagomini.com/printables/playing/winter-charades/",
+      "requested_url": "https://sagomini.com/printables/playing/winter-charades/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.512438+00:00",
+          "discovery_seq": 365,
+          "requested_url": "https://sagomini.com/printables/playing/winter-charades/"
+        }
+      ]
+    },
+    {
+      "url_id": "5cd42107e94a44dea84f1aa12b5b7b8624649101e3532cd74d29593e120dc57c",
+      "normalized_url": "https://sagomini.com/privacy-policy-jinjas-garden/",
+      "requested_url": "https://sagomini.com/privacy-policy-jinjas-garden/",
+      "final_url": "https://sagomini.com/privacy-policy-jinjas-garden/",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.368693+00:00",
+          "discovery_seq": 120,
+          "requested_url": "https://sagomini.com/privacy-policy-jinjas-garden/"
+        }
+      ]
+    },
+    {
+      "url_id": "fcfea7a450d892f722eb7e5134ae76fe32b08e0b56fa464420ee83ce4ab674e5",
+      "normalized_url": "https://sagomini.com/privacy-policy-paw-patrol-academy/",
+      "requested_url": "https://sagomini.com/privacy-policy-paw-patrol-academy/",
+      "final_url": "https://sagomini.com/privacy-policy-paw-patrol-academy/",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.368882+00:00",
+          "discovery_seq": 121,
+          "requested_url": "https://sagomini.com/privacy-policy-paw-patrol-academy/"
+        }
+      ]
+    },
+    {
+      "url_id": "e8f05a11c5ed958268f4981555992b77018a67715a5ad170de42879b87838c16",
+      "normalized_url": "https://sagomini.com/privacy-policy-toca-classics/",
+      "requested_url": "https://sagomini.com/privacy-policy-toca-classics/",
+      "final_url": "https://sagomini.com/privacy-policy-toca-classics/",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.368481+00:00",
+          "discovery_seq": 119,
+          "requested_url": "https://sagomini.com/privacy-policy-toca-classics/"
+        }
+      ]
+    },
+    {
+      "url_id": "4e64b396101029cc56d7916322c1a66388c0e6f38a5b71aff6756db4e4ad4904",
+      "normalized_url": "https://sagomini.com/privacy-policy-trips/",
+      "requested_url": "https://sagomini.com/privacy-policy-trips/",
+      "final_url": "https://sagomini.com/privacy-policy-trips/",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.368246+00:00",
+          "discovery_seq": 118,
+          "requested_url": "https://sagomini.com/privacy-policy-trips/"
+        }
+      ]
+    },
+    {
+      "url_id": "12066af84a22b493b3d84c66ea1da4a2614af4dad9e2536ed113c347b4a002f6",
+      "normalized_url": "https://sagomini.com/privacy-policy/",
+      "requested_url": "https://sagomini.com/privacy-policy/",
+      "final_url": "https://sagomini.com/privacy-policy/",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.353034+00:00",
+          "discovery_seq": 50,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088901+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369068+00:00",
+          "discovery_seq": 122,
+          "requested_url": "https://sagomini.com/privacy-policy/#section11"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369157+00:00",
+          "discovery_seq": 123,
+          "requested_url": "https://sagomini.com/privacy-policy/#section10"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369804+00:00",
+          "discovery_seq": 127,
+          "requested_url": "https://sagomini.com/privacy-policy/#section3"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369879+00:00",
+          "discovery_seq": 128,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369944+00:00",
+          "discovery_seq": 129,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370007+00:00",
+          "discovery_seq": 130,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370065+00:00",
+          "discovery_seq": 131,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370123+00:00",
+          "discovery_seq": 132,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370208+00:00",
+          "discovery_seq": 133,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370277+00:00",
+          "discovery_seq": 134,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370340+00:00",
+          "discovery_seq": 135,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370398+00:00",
+          "discovery_seq": 136,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370455+00:00",
+          "discovery_seq": 137,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370513+00:00",
+          "discovery_seq": 138,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370568+00:00",
+          "discovery_seq": 139,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370626+00:00",
+          "discovery_seq": 140,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370685+00:00",
+          "discovery_seq": 141,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370738+00:00",
+          "discovery_seq": 142,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370793+00:00",
+          "discovery_seq": 143,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370846+00:00",
+          "discovery_seq": 144,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.370903+00:00",
+          "discovery_seq": 145,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.371175+00:00",
+          "discovery_seq": 147,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.371253+00:00",
+          "discovery_seq": 148,
+          "requested_url": "https://sagomini.com/privacy-policy/#section1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.371569+00:00",
+          "discovery_seq": 150,
+          "requested_url": "https://sagomini.com/privacy-policy/#section3"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.371913+00:00",
+          "discovery_seq": 152,
+          "requested_url": "https://sagomini.com/privacy-policy/#section3"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373585+00:00",
+          "discovery_seq": 167,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.619061+00:00",
+          "discovery_seq": 207,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749684+00:00",
+          "discovery_seq": 249,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928882+00:00",
+          "discovery_seq": 289,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250753+00:00",
+          "discovery_seq": 330,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517538+00:00",
+          "discovery_seq": 394,
+          "requested_url": "https://sagomini.com/privacy-policy/"
+        }
+      ]
+    },
+    {
+      "url_id": "8570ce0bbdb4f67a831b8fe484ddce0fe0576ab1c2e0499d8658714f1a0b2229",
+      "normalized_url": "https://sagomini.com/school/",
+      "requested_url": "https://sagomini.com/school/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.348447+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349506+00:00",
+          "discovery_seq": 17,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351610+00:00",
+          "discovery_seq": 34,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.085995+00:00",
+          "discovery_seq": 55,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086552+00:00",
+          "discovery_seq": 62,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366552+00:00",
+          "discovery_seq": 96,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367034+00:00",
+          "discovery_seq": 103,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616335+00:00",
+          "discovery_seq": 172,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616838+00:00",
+          "discovery_seq": 179,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746446+00:00",
+          "discovery_seq": 212,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746935+00:00",
+          "discovery_seq": 219,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926011+00:00",
+          "discovery_seq": 254,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926567+00:00",
+          "discovery_seq": 261,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248006+00:00",
+          "discovery_seq": 294,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248591+00:00",
+          "discovery_seq": 301,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509299+00:00",
+          "discovery_seq": 335,
+          "requested_url": "https://sagomini.com/school/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509825+00:00",
+          "discovery_seq": 342,
+          "requested_url": "https://sagomini.com/school/"
+        }
+      ]
+    },
+    {
+      "url_id": "62a2b76a19a0712e0886a55652913bea41d53f40a8230055f74daff9380a5f7e",
+      "normalized_url": "https://sagomini.com/terms-of-use/",
+      "requested_url": "https://sagomini.com/terms-of-use/",
+      "final_url": "https://sagomini.com/terms-of-use/",
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.353244+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088964+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373657+00:00",
+          "discovery_seq": 168,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.619129+00:00",
+          "discovery_seq": 208,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749752+00:00",
+          "discovery_seq": 250,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.929001+00:00",
+          "discovery_seq": 290,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250820+00:00",
+          "discovery_seq": 331,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.517610+00:00",
+          "discovery_seq": 395,
+          "requested_url": "https://sagomini.com/terms-of-use/"
+        }
+      ]
+    },
+    {
+      "url_id": "a034c5a474ebacf8ca9e2b8c2ed1b1c92414f9456149dc7f808a3a0a3aad3e2d",
+      "normalized_url": "https://sagomini.com/world/",
+      "requested_url": "https://sagomini.com/world/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.348653+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349573+00:00",
+          "discovery_seq": 18,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351530+00:00",
+          "discovery_seq": 33,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086081+00:00",
+          "discovery_seq": 56,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086615+00:00",
+          "discovery_seq": 63,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.366621+00:00",
+          "discovery_seq": 97,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367097+00:00",
+          "discovery_seq": 104,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616413+00:00",
+          "discovery_seq": 173,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.616902+00:00",
+          "discovery_seq": 180,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746527+00:00",
+          "discovery_seq": 213,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.746993+00:00",
+          "discovery_seq": 220,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926091+00:00",
+          "discovery_seq": 255,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926634+00:00",
+          "discovery_seq": 262,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248084+00:00",
+          "discovery_seq": 295,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248659+00:00",
+          "discovery_seq": 302,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509388+00:00",
+          "discovery_seq": 336,
+          "requested_url": "https://sagomini.com/world/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.509891+00:00",
+          "discovery_seq": 343,
+          "requested_url": "https://sagomini.com/world/"
+        }
+      ]
+    },
+    {
+      "url_id": "a00a702b2b03f155b80def8d7932836894c1ebab043d585441a525954dd528df",
+      "normalized_url": "https://www.amazon.com/stores/SagoSagoToysInc/page/850EDFB8-8F35-4AE8-91FD-B50028E68776?ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto",
+      "requested_url": "https://www.amazon.com/stores/SagoSagoToysInc/page/850EDFB8-8F35-4AE8-91FD-B50028E68776?ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.351774+00:00",
+          "discovery_seq": 36,
+          "requested_url": "https://www.amazon.com/stores/SagoSagoToysInc/page/850EDFB8-8F35-4AE8-91FD-B50028E68776?ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto"
+        }
+      ]
+    },
+    {
+      "url_id": "ddb3f05a46b2d0ab7643dcb07792b513f97e90b6e59908e089405fe91f163a22",
+      "normalized_url": "https://www.autoriteitpersoonsgegevens.nl/en",
+      "requested_url": "https://www.autoriteitpersoonsgegevens.nl/en",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369453+00:00",
+          "discovery_seq": 125,
+          "requested_url": "https://www.autoriteitpersoonsgegevens.nl/en"
+        }
+      ]
+    },
+    {
+      "url_id": "a2006cdebffa3e9ae045b90301c65ef0447fa246b81a3709a10af1721e6f41fb",
+      "normalized_url": "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en",
+      "requested_url": "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369627+00:00",
+          "discovery_seq": 126,
+          "requested_url": "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en"
+        }
+      ]
+    },
+    {
+      "url_id": "e94191d9a68c44c691daf38f30c7dd8ad6bb0f266de9f277f4c033d47f71bb5b",
+      "normalized_url": "https://www.facebook.com/sagomini/",
+      "requested_url": "https://www.facebook.com/sagomini/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349762+00:00",
+          "discovery_seq": 21,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352288+00:00",
+          "discovery_seq": 39,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086903+00:00",
+          "discovery_seq": 66,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088085+00:00",
+          "discovery_seq": 80,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367430+00:00",
+          "discovery_seq": 107,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.372721+00:00",
+          "discovery_seq": 156,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617106+00:00",
+          "discovery_seq": 183,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618232+00:00",
+          "discovery_seq": 196,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747214+00:00",
+          "discovery_seq": 223,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.748836+00:00",
+          "discovery_seq": 238,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926826+00:00",
+          "discovery_seq": 265,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928058+00:00",
+          "discovery_seq": 278,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248847+00:00",
+          "discovery_seq": 305,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249959+00:00",
+          "discovery_seq": 319,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510105+00:00",
+          "discovery_seq": 346,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.516461+00:00",
+          "discovery_seq": 383,
+          "requested_url": "https://www.facebook.com/sagomini/"
+        }
+      ]
+    },
+    {
+      "url_id": "9f7fe2a1ba6863c4c757781ded8940f98649c1ad7671cb9aae4389de174f4dab",
+      "normalized_url": "https://www.instagram.com/sagomini/",
+      "requested_url": "https://www.instagram.com/sagomini/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.349916+00:00",
+          "discovery_seq": 22,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352358+00:00",
+          "discovery_seq": 40,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.086975+00:00",
+          "discovery_seq": 67,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088213+00:00",
+          "discovery_seq": 81,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367500+00:00",
+          "discovery_seq": 108,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.372795+00:00",
+          "discovery_seq": 157,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617214+00:00",
+          "discovery_seq": 184,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618316+00:00",
+          "discovery_seq": 197,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747307+00:00",
+          "discovery_seq": 224,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.748910+00:00",
+          "discovery_seq": 239,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926897+00:00",
+          "discovery_seq": 266,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928180+00:00",
+          "discovery_seq": 279,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248918+00:00",
+          "discovery_seq": 306,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250033+00:00",
+          "discovery_seq": 320,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510255+00:00",
+          "discovery_seq": 347,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.516543+00:00",
+          "discovery_seq": 384,
+          "requested_url": "https://www.instagram.com/sagomini/"
+        }
+      ]
+    },
+    {
+      "url_id": "15e5c4884ee0d58b0b3640a5eefc5140289862f6d3c15688fe0ae1cae9f6877b",
+      "normalized_url": "https://www.kidsafeseal.com/certifiedproducts/sagomini_appseries.html",
+      "requested_url": "https://www.kidsafeseal.com/certifiedproducts/sagomini_appseries.html",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.372384+00:00",
+          "discovery_seq": 155,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/sagomini_appseries.html"
+        }
+      ]
+    },
+    {
+      "url_id": "116d401ebc9818f359ac9611464b01600a9034bd52ec344ddf84e39f71589a8b",
+      "normalized_url": "https://www.linkedin.com/company/sagomini/",
+      "requested_url": "https://www.linkedin.com/company/sagomini/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.350435+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352567+00:00",
+          "discovery_seq": 43,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087220+00:00",
+          "discovery_seq": 70,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088437+00:00",
+          "discovery_seq": 84,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367711+00:00",
+          "discovery_seq": 111,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.373062+00:00",
+          "discovery_seq": 160,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617445+00:00",
+          "discovery_seq": 187,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618520+00:00",
+          "discovery_seq": 200,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747539+00:00",
+          "discovery_seq": 227,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749107+00:00",
+          "discovery_seq": 242,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927104+00:00",
+          "discovery_seq": 269,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928412+00:00",
+          "discovery_seq": 282,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249129+00:00",
+          "discovery_seq": 309,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250275+00:00",
+          "discovery_seq": 323,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510490+00:00",
+          "discovery_seq": 350,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.516865+00:00",
+          "discovery_seq": 387,
+          "requested_url": "https://www.linkedin.com/company/sagomini/"
+        }
+      ]
+    },
+    {
+      "url_id": "a847de81ac06502209e2d536f4ef6618839b8e0f07c539ffcb3c412798623ccf",
+      "normalized_url": "https://www.pinterest.ca/sagominitoys/",
+      "requested_url": "https://www.pinterest.ca/sagominitoys/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.350063+00:00",
+          "discovery_seq": 23,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352423+00:00",
+          "discovery_seq": 41,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087046+00:00",
+          "discovery_seq": 68,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088302+00:00",
+          "discovery_seq": 82,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367570+00:00",
+          "discovery_seq": 109,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.372873+00:00",
+          "discovery_seq": 158,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617302+00:00",
+          "discovery_seq": 185,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618385+00:00",
+          "discovery_seq": 198,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747394+00:00",
+          "discovery_seq": 225,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.748975+00:00",
+          "discovery_seq": 240,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.926968+00:00",
+          "discovery_seq": 267,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928267+00:00",
+          "discovery_seq": 280,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.248986+00:00",
+          "discovery_seq": 307,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250101+00:00",
+          "discovery_seq": 321,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510340+00:00",
+          "discovery_seq": 348,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.516611+00:00",
+          "discovery_seq": 385,
+          "requested_url": "https://www.pinterest.ca/sagominitoys/"
+        }
+      ]
+    },
+    {
+      "url_id": "14e0ebc3b395ae97054298550c7a56d91fbffaaf015803d26a3e9d781f37af40",
+      "normalized_url": "https://www.priv.gc.ca/en",
+      "requested_url": "https://www.priv.gc.ca/en",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.369256+00:00",
+          "discovery_seq": 124,
+          "requested_url": "https://www.priv.gc.ca/en"
+        }
+      ]
+    },
+    {
+      "url_id": "b9c38a010370703756338db5ad56b25df1e0afa51753cc2a1b965d16d0abb984",
+      "normalized_url": "https://www.spinmaster.com/",
+      "requested_url": "https://www.spinmaster.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617921+00:00",
+          "discovery_seq": 194,
+          "requested_url": "https://www.spinmaster.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "c11bb3dbc31a185211583a75dc55ec2e6395382f31124f639a433784af8fd9a1",
+      "normalized_url": "https://www.youtube.com/user/SagoSagoToys",
+      "requested_url": "https://www.youtube.com/user/SagoSagoToys",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.350259+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:17.352489+00:00",
+          "discovery_seq": 42,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.087121+00:00",
+          "discovery_seq": 69,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/terms-of-use/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.088372+00:00",
+          "discovery_seq": 83,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.367641+00:00",
+          "discovery_seq": 110,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/privacy-policy/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.372951+00:00",
+          "discovery_seq": 159,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.617376+00:00",
+          "discovery_seq": 186,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/accessibility-statement/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:24.618454+00:00",
+          "discovery_seq": 199,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.747464+00:00",
+          "discovery_seq": 226,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/characters/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:26.749039+00:00",
+          "discovery_seq": 241,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.927037+00:00",
+          "discovery_seq": 268,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/contact/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:28.928338+00:00",
+          "discovery_seq": 281,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.249057+00:00",
+          "discovery_seq": 308,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/our-story/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.250192+00:00",
+          "discovery_seq": 322,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.510410+00:00",
+          "discovery_seq": 349,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sagomini.com/printables/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T20:32:29.516759+00:00",
+          "discovery_seq": 386,
+          "requested_url": "https://www.youtube.com/user/SagoSagoToys"
+        }
+      ]
+    }
+  ]
+}

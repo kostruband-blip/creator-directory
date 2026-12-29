@@ -1,0 +1,211 @@
+{
+  "run_id": "20261229-203334-418322",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет познакомить маленького ребенка (5-7 лет) с программированием, но ребенок еще не умеет читать или испытывает трудности с набором текста и сложными интерфейсами.",
+      "target_user": "Родители детей в возрасте 5–7 лет",
+      "workflow": [
+        "Запустить приложение Tynker Junior на планшете или выбрать курс с иконками для начинающих.",
+        "Использовать визуальные картинки, голосовые подсказки и простые взаимодействия в формате «нажми и тапай» для сбора кода без использования слов.",
+        "Проходить встроенные интерактивные уроки и решать веселые головоломки в своем собственном темпе."
+      ],
+      "expected_output": "Ребенок осваивает базовые понятия программирования и логику через картинки и голос без стресса от набора текста.",
+      "required_features": [
+        "Icon Coding",
+        "Tynker Junior app",
+        "Voiceovers",
+        "Picture-based blocks"
+      ],
+      "limitations": [
+        "Подходит только для детей раннего возраста (5-7 лет)",
+        "Требует наличия поддерживаемого планшета (например, iPad)"
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tynker.com/courses/super-squad",
+          "source_type": "official",
+          "exact_quote": "Tynker's icon coding is designed specifically for young children aged 5-7 who have limited motor skills and are still developing hand-eye coordination. Picture-based icon coding helps them learn to code using big blocks, pictures, voiceovers and tap-tap-tap interactions, without words or drag-and-drop or other actions they may find too tedious or overwhelming.",
+          "supports": "Подтверждает использование иконок и голосового сопровождения для детей 5-7 лет.",
+          "request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:088d40463d9e3633b08461743f033db7370f34e48d35e942a7fc3cb07570cd1c:tynker:3",
+          "run_id": "20261229-203334-418322",
+          "material_id": "bec9f9db4545043b29714e901fd6af471e72ab22faf0cbabb567aa94d59744a7",
+          "body_sha256": "30d83a394f7f5e32b40c72f57fc551a4c3a46558b8aaa102ea1f11511dd8329f",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:088d40463d9e3633b08461743f033db7370f34e48d35e942a7fc3cb07570cd1c:tynker:3",
+            "run_id": "20261229-203334-418322",
+            "attempt_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:088d40463d9e3633b08461743f033db7370f34e48d35e942a7fc3cb07570cd1c:tynker:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:088d40463d9e3633b08461743f033db7370f34e48d35e942a7fc3cb07570cd1c:tynker:3",
+            "parent_request_id": null,
+            "root_request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:088d40463d9e3633b08461743f033db7370f34e48d35e942a7fc3cb07570cd1c:tynker:3",
+            "url": "https://www.tynker.com/courses/super-squad",
+            "requested_url": "https://www.tynker.com/courses/super-squad",
+            "final_url": "https://www.tynker.com/courses/super-squad",
+            "via": "direct",
+            "transport_url": "https://www.tynker.com/courses/super-squad",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "71939",
+              "Content-Language": "en",
+              "Date": "Tue, 29 Dec 2026 20:33:37 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "71939",
+              "Content-Language": "en",
+              "Date": "Tue, 29 Dec 2026 20:33:37 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 71939,
+            "sha256": "30d83a394f7f5e32b40c72f57fc551a4c3a46558b8aaa102ea1f11511dd8329f",
+            "body_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/raw-http/20261229-203334-418322-cdb2bac4ec71e3dbd19c-088d40463d9e3633b08461743f033db7370f-8d32c85609b80a6a-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T20:33:37Z",
+            "elapsed_ms": 214,
+            "error": null,
+            "outcome": "received",
+            "url_id": "2a00cecb5ef93068669fcc5460c41f0981d331be5ec5a057823ac023819c8541",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.tynker.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Подросток хочет изучить реальный язык программирования Python и освоить продвинутые концепции информатики (функции, структуры данных, рекурсию).",
+      "target_user": "Подростки от 12 лет и старше",
+      "workflow": [
+        "Перейти в раздел курса «Advanced Python Concepts» и ознакомиться со списком модулей.",
+        "Проходить интерактивные уроки с концептуальными объяснениями и решать практические задачи по программированию.",
+        "Пройти оценочный тест по завершении уровня для получения сертификата."
+      ],
+      "expected_output": "Учащийся осваивает профессиональный язык Python, решает прикладные задачи и получает сертификат о прохождении курса.",
+      "required_features": [
+        "Advanced Python Concepts",
+        "Interactive Lessons",
+        "Assessments and Certificates"
+      ],
+      "limitations": [
+        "Рекомендуется предварительное прохождение Python 1 или сдача теста",
+        "Рассчитано на возраст от 12 лет"
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tynker.com/parents/curriculum/advanced-python-concepts/",
+          "source_type": "official",
+          "exact_quote": "Take your Python skills to the next level by learning about functions, data structures, recursion and more. As always at Tynker, short, hands-on exercises keep things engaging. Learn the bread-and-butter computer science topics that every good coder needs.",
+          "supports": "Описывает содержание продвинутого курса по Python и формат занятий.",
+          "request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:c300fd1566646935dc06395b8efc09676dfa601305caf0ee0ca762ade771623b:tynker:14",
+          "run_id": "20261229-203334-418322",
+          "material_id": "f2c75d237eda9e5ea7cc9623899486f72e1784789e9eecb09c44dd9ae3aa71a2",
+          "body_sha256": "d55840a5e7699f1774fe57222c27f75a5d058b9ee0eb5fb6eefeb3103e176044",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:c300fd1566646935dc06395b8efc09676dfa601305caf0ee0ca762ade771623b:tynker:14",
+            "run_id": "20261229-203334-418322",
+            "attempt_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:c300fd1566646935dc06395b8efc09676dfa601305caf0ee0ca762ade771623b:tynker:14:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:c300fd1566646935dc06395b8efc09676dfa601305caf0ee0ca762ade771623b:tynker:14",
+            "parent_request_id": null,
+            "root_request_id": "20261229-203334-418322:cdb2bac4ec71e3dbd19c:c300fd1566646935dc06395b8efc09676dfa601305caf0ee0ca762ade771623b:tynker:14",
+            "url": "https://www.tynker.com/parents/curriculum/advanced-python-concepts/",
+            "requested_url": "https://www.tynker.com/parents/curriculum/advanced-python-concepts/",
+            "final_url": "https://www.tynker.com/parents/curriculum/advanced-python-concepts/",
+            "via": "direct",
+            "transport_url": "https://www.tynker.com/parents/curriculum/advanced-python-concepts/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "82553",
+              "Content-Language": "en",
+              "Date": "Tue, 29 Dec 2026 20:33:42 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "82553",
+              "Content-Language": "en",
+              "Date": "Tue, 29 Dec 2026 20:33:42 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 82553,
+            "sha256": "d55840a5e7699f1774fe57222c27f75a5d058b9ee0eb5fb6eefeb3103e176044",
+            "body_file": "/var/lib/megacatalog-kids-products/research/tynker/gemini-runs/20261229-203334-418322/raw-http/20261229-203334-418322-cdb2bac4ec71e3dbd19c-c300fd1566646935dc06395b8efc09676dfa-08eb01e9dc8a2500-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T20:33:42Z",
+            "elapsed_ms": 196,
+            "error": null,
+            "outcome": "received",
+            "url_id": "8926530d5a1e94fd5698f49212d0ee2ed13092706bf7f90ed762fcefd9abd03f",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.tynker.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Scratch",
+        "candidate_name": "Scratch",
+        "candidate_url": null,
+        "source_url": "https://www.tynker.com/",
+        "checked_at": "2026-12-29T20:40:43Z",
+        "quote": "When your kids are starting, pick a program like MIT's Scratch or Tynker Junior app. The visual style of these programs makes it easy for young children to learn to code. Scratch and Tynker have a graphical interface that works.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

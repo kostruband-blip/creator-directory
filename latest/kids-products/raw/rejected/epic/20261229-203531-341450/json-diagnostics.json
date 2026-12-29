@@ -1,0 +1,204 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "epic",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/capability.attempt-0.txt",
+      "response_hash": "bae1860490599ff1800a3274504618f483c3fedcecdc51baf0dcb11a7311abcb",
+      "received_at": "2026-12-29T20:37:40Z",
+      "bytes": 7391,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "epic",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/pricing.attempt-0.txt",
+      "response_hash": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "received_at": "2026-12-29T20:37:46Z",
+      "bytes": 18,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "epic",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/pricing.attempt-1.txt",
+      "response_hash": "3874259b03f259e4aef8750b018008aa3a1bcda33a25aff0a8bf0a299c279324",
+      "received_at": "2026-12-29T20:37:53Z",
+      "bytes": 14,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "empty_claims": true
+    },
+    {
+      "item_id": "epic",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/limit.attempt-0.txt",
+      "response_hash": "aa30c77d72bc7dc88e4110bb701fde1e7eed65785b9ba276763054588bc3a277",
+      "received_at": "2026-12-29T20:38:00Z",
+      "bytes": 1035,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "epic",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/audience.attempt-0.txt",
+      "response_hash": "d0e3d9ffcb13f39fb5a557bdd67b086fd9bc189f593866e414196837fa80a9c4",
+      "received_at": "2026-12-29T20:38:13Z",
+      "bytes": 4537,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "epic",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/caveat.attempt-0.txt",
+      "response_hash": "67f782ee995a31dcd992682bf04b928f8edc9983f6a262bf6c785ce4e0a1f745",
+      "received_at": "2026-12-29T20:38:22Z",
+      "bytes": 1295,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "epic",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/alternative.attempt-0.txt",
+      "response_hash": "ef36ea3ab006b83c5121410f5ba444aa11b2daaeced661f3458db6daca97fe3c",
+      "received_at": "2026-12-29T20:38:39Z",
+      "bytes": 15026,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 15006 (char 15005)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "epic",
+      "section": "alternative",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/alternative.attempt-1.txt",
+      "response_hash": "92525f9323b4d0779e3b31a26a426db7bcf22545ce63a43eb9230879bba37e07",
+      "received_at": "2026-12-29T20:38:50Z",
+      "bytes": 3388,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "alternative",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-203531-341450/alternative.attempt-2.txt",
+      "response_hash": "28487ce356127e3438a8d27a7a79a1b40c41156338979539139a7dc1add3d95b",
+      "received_at": "2026-12-29T20:38:56Z",
+      "bytes": 3783,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 2 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

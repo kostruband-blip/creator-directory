@@ -1,0 +1,274 @@
+{
+  "run_id": "20261229-203857-337680",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребёнок или школьник хочет подготовить доклад по биологии про земноводных или птиц и ищет проверенные факты.",
+      "target_user": "Ученик школы или ребёнок, выполняющий домашнее задание",
+      "workflow": [
+        "Зайти на сайт National Geographic Kids и открыть раздел с животными.",
+        "Выбрать интересующий класс животных, например амфибий или птиц.",
+        "Кликнуть на конкретное животное — например, американскую лягушку-быка, аксолотля или пингвина Адели.",
+        "Изучить научное название, рацион питания, размеры и другие факты для доклада."
+      ],
+      "expected_output": "Готовая проверенная информация и характеристики животного для школьного проекта",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kids.nationalgeographic.com/animals/amphibians/facts/american-bullfrog",
+          "source_type": "official",
+          "exact_quote": "Common Name : American bullfrogs Scientific Name : Lithobates catesbeianus Type : Amphibians Diet : Carnivore Group Name : Army, colony Average Life Span In The Wild : 7 to 9 years Size : 3.5 to 6 inches (adult female) Weight : 1.1 pounds",
+          "supports": "Предоставление подробных данных о животном для использования в учебных целях",
+          "request_id": "20261229-203857-337680:cb230d44df433a480a46:38f3ba9e6c73f254a3b16ec2e5295ce3268b90f76fb9cdb5bef2a8c23fb75d9e:national-geographic-kids:17",
+          "run_id": "20261229-203857-337680",
+          "material_id": "d075d7c925b8f753c15df228f7ef0b14e36148d28494f6fce2fec7d50824406c",
+          "body_sha256": "6f6166e0e66708465c89e638b6479c56fd1e1e1a1813fc73a38b91dd74fbaf83",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-203857-337680:cb230d44df433a480a46:38f3ba9e6c73f254a3b16ec2e5295ce3268b90f76fb9cdb5bef2a8c23fb75d9e:national-geographic-kids:17",
+            "run_id": "20261229-203857-337680",
+            "attempt_id": "20261229-203857-337680:cb230d44df433a480a46:38f3ba9e6c73f254a3b16ec2e5295ce3268b90f76fb9cdb5bef2a8c23fb75d9e:national-geographic-kids:17:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-203857-337680:cb230d44df433a480a46:38f3ba9e6c73f254a3b16ec2e5295ce3268b90f76fb9cdb5bef2a8c23fb75d9e:national-geographic-kids:17",
+            "parent_request_id": null,
+            "root_request_id": "20261229-203857-337680:cb230d44df433a480a46:38f3ba9e6c73f254a3b16ec2e5295ce3268b90f76fb9cdb5bef2a8c23fb75d9e:national-geographic-kids:17",
+            "url": "https://kids.nationalgeographic.com/animals/amphibians/facts/american-bullfrog",
+            "requested_url": "https://kids.nationalgeographic.com/animals/amphibians/facts/american-bullfrog",
+            "final_url": "https://kids.nationalgeographic.com/animals/amphibians/facts/american-bullfrog",
+            "via": "direct",
+            "transport_url": "https://kids.nationalgeographic.com/animals/amphibians/facts/american-bullfrog",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Tue, 29 Dec 2026 20:40:10 GMT",
+              "Date": "Tue, 29 Dec 2026 20:39:12 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Tue, 29 Dec 2026 20:40:10 GMT",
+              "Date": "Tue, 29 Dec 2026 20:39:12 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 99903,
+            "sha256": "6f6166e0e66708465c89e638b6479c56fd1e1e1a1813fc73a38b91dd74fbaf83",
+            "body_file": "/var/lib/megacatalog-kids-products/research/national-geographic-kids/gemini-runs/20261229-203857-337680/raw-http/20261229-203857-337680-cb230d44df433a480a46-38f3ba9e6c73f254a3b16ec2e5295ce3268b-eff6e7b51d82718a-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T20:39:12Z",
+            "elapsed_ms": 630,
+            "error": null,
+            "outcome": "received",
+            "url_id": "1a9cf1a0a76d6fe1e735f299364ffad4ac8d19d18322906e4d8ad9c50176712e",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Школьнику нужно написать качественный страноведческий или научный доклад для школы, и он ищет пошаговое руководство по оформлению работы.",
+      "target_user": "Школьник или родитель, помогающий с учебой",
+      "workflow": [
+        "Перейти в раздел помощи с домашней работой (Homework Help).",
+        "Выбрать инструкцию по написанию доклада — например, руководство по подготовке отчета о стране.",
+        "Ознакомиться с этапами: выбор локации, сбор информации, организация заметок и написание текста.",
+        "Использовать советы для проверки источников и добавления визуальных материалов."
+      ],
+      "expected_output": "Понятная инструкция по структурированию и написанию школьного доклада",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-a-country-report",
+          "source_type": "official",
+          "exact_quote": "ORGANIZE YOUR NOTES Put the information you gathered into a rough outline. For example, sort everything you found about the country’s system of government, climate, etc. WRITE IT UP Follow the basic structure of good writing: introduction, body, and conclusion.",
+          "supports": "Пошаговое руководство по организации заметок и написанию доклада",
+          "request_id": "20261229-203857-337680:cb230d44df433a480a46:e261eeff0c69bcd9ec630d45db5a438a206929cca467b419706a1bcbb4880569:national-geographic-kids:6",
+          "run_id": "20261229-203857-337680",
+          "material_id": "3f259d1289b579577688c9eab81b5470b1ed27ca3dbfd2a48fcf406e255b55a5",
+          "body_sha256": "9c951acd8a395d43b5f6a24a7006f59e437dae1140fe8bacf6e677650dd76d30",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-203857-337680:cb230d44df433a480a46:e261eeff0c69bcd9ec630d45db5a438a206929cca467b419706a1bcbb4880569:national-geographic-kids:6",
+            "run_id": "20261229-203857-337680",
+            "attempt_id": "20261229-203857-337680:cb230d44df433a480a46:e261eeff0c69bcd9ec630d45db5a438a206929cca467b419706a1bcbb4880569:national-geographic-kids:6:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-203857-337680:cb230d44df433a480a46:e261eeff0c69bcd9ec630d45db5a438a206929cca467b419706a1bcbb4880569:national-geographic-kids:6",
+            "parent_request_id": null,
+            "root_request_id": "20261229-203857-337680:cb230d44df433a480a46:e261eeff0c69bcd9ec630d45db5a438a206929cca467b419706a1bcbb4880569:national-geographic-kids:6",
+            "url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-a-country-report",
+            "requested_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-a-country-report",
+            "final_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-a-country-report",
+            "via": "direct",
+            "transport_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-write-a-country-report",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Tue, 29 Dec 2026 20:40:00 GMT",
+              "Date": "Tue, 29 Dec 2026 20:39:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Tue, 29 Dec 2026 20:40:00 GMT",
+              "Date": "Tue, 29 Dec 2026 20:39:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 95897,
+            "sha256": "9c951acd8a395d43b5f6a24a7006f59e437dae1140fe8bacf6e677650dd76d30",
+            "body_file": "/var/lib/megacatalog-kids-products/research/national-geographic-kids/gemini-runs/20261229-203857-337680/raw-http/20261229-203857-337680-cb230d44df433a480a46-e261eeff0c69bcd9ec630d45db5a438a2069-c9b2337316c61481-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T20:39:04Z",
+            "elapsed_ms": 641,
+            "error": null,
+            "outcome": "received",
+            "url_id": "4a7ad650405b95f9752139fc1d756757130c17d9a6261ea68cc07084003daabd",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Ребёнок учится отличать правду от фейков в интернете и хочет освоить навыки проверки фактов для школьных проектов.",
+      "target_user": "Ребёнок или подросток, занимающийся медиаграмотностью",
+      "workflow": [
+        "Открыть раздел помощи по учебе и выбрать руководство по проверке фактов.",
+        "Изучить методы фактчекинга: поиск точного заголовка, проверка даты и поиск других источников.",
+        "Проверить экспертов, упомянутых в материале, и убедиться в надежности первоисточника."
+      ],
+      "expected_output": "Навыки критического мышления и проверки достоверности информации в сети",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-be-an-expert-fact-checker",
+          "source_type": "official",
+          "exact_quote": "Search the exact headline. Type the exact same title of the story into a search engine. If the story isn’t real, websites may pop up right away that call it out as fake.",
+          "supports": "Практические советы для проверки информации на достоверность",
+          "request_id": "20261229-203857-337680:cb230d44df433a480a46:53cb5741d07063e490d5bdfee823243fbebdc59030c7d4276c8590f1b84b1a4f:national-geographic-kids:4",
+          "run_id": "20261229-203857-337680",
+          "material_id": "54a28dbc7dbb2e1d219e238af585abf82237549879da91dc2ce33ccdff9475eb",
+          "body_sha256": "648760015a1e67b0ddf011124405048776c4a921a3b858aca0990a2af7763651",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-203857-337680:cb230d44df433a480a46:53cb5741d07063e490d5bdfee823243fbebdc59030c7d4276c8590f1b84b1a4f:national-geographic-kids:4",
+            "run_id": "20261229-203857-337680",
+            "attempt_id": "20261229-203857-337680:cb230d44df433a480a46:53cb5741d07063e490d5bdfee823243fbebdc59030c7d4276c8590f1b84b1a4f:national-geographic-kids:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-203857-337680:cb230d44df433a480a46:53cb5741d07063e490d5bdfee823243fbebdc59030c7d4276c8590f1b84b1a4f:national-geographic-kids:4",
+            "parent_request_id": null,
+            "root_request_id": "20261229-203857-337680:cb230d44df433a480a46:53cb5741d07063e490d5bdfee823243fbebdc59030c7d4276c8590f1b84b1a4f:national-geographic-kids:4",
+            "url": "https://kids.nationalgeographic.com/homework-help/article/how-to-be-an-expert-fact-checker",
+            "requested_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-be-an-expert-fact-checker",
+            "final_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-be-an-expert-fact-checker",
+            "via": "direct",
+            "transport_url": "https://kids.nationalgeographic.com/homework-help/article/how-to-be-an-expert-fact-checker",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Tue, 29 Dec 2026 20:40:01 GMT",
+              "Date": "Tue, 29 Dec 2026 20:39:02 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Tue, 29 Dec 2026 20:40:01 GMT",
+              "Date": "Tue, 29 Dec 2026 20:39:02 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 106378,
+            "sha256": "648760015a1e67b0ddf011124405048776c4a921a3b858aca0990a2af7763651",
+            "body_file": "/var/lib/megacatalog-kids-products/research/national-geographic-kids/gemini-runs/20261229-203857-337680/raw-http/20261229-203857-337680-cb230d44df433a480a46-53cb5741d07063e490d5bdfee823243fbebd-235a0da8a1b18dd6-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T20:39:02Z",
+            "elapsed_ms": 1527,
+            "error": null,
+            "outcome": "received",
+            "url_id": "2dd54f519a198746a44a543130723cc457c1f479f21af459f71c2428f8ec0991",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Discovery Education",
+        "candidate_name": "Discovery Education",
+        "candidate_url": null,
+        "source_url": null,
+        "checked_at": null,
+        "quote": null,
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
