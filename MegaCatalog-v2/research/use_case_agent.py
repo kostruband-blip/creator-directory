@@ -570,7 +570,7 @@ def _collect_pages(base_url: str, bundle: dict, run_dir=None) -> list[dict]:
         (run_dir/"use-case-fetch-results.json").write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2)+"\n")
     return pages
 
-def _pages_from_saved_run(run_dir: pathlib.Path) -> tuple[list[dict], dict]:
+def _pages_from_saved_run(run_dir: pathlib.Path, loaded=None) -> tuple[list[dict], dict]:
     """Вариант B: страницы берутся из source-materials.json текущего run_id.
 
     Повторного HTTP-прохода нет. Каждая страница проходит тот же fail-closed
@@ -578,8 +578,10 @@ def _pages_from_saved_run(run_dir: pathlib.Path) -> tuple[list[dict], dict]:
     запуска, sha256 тела, classify_page). Непроверяемые материалы отбрасываются
     с причиной, а не загружаются из сети.
     """
-    from research.source_materials import load_run_materials
-    materials, rejected = load_run_materials(run_dir)
+    if loaded is None:
+        from research.source_materials import load_run_materials
+        loaded = load_run_materials(run_dir)
+    materials, rejected = loaded
     pages = []
     for material in materials:
         text = material.get("text") or ""
@@ -611,15 +613,18 @@ def run_for_slug(slug: str) -> dict:
     from scripts.schema_version import validate_artifact_version
     validate_artifact_version(bundle, "evidence-store")
     from research.source_materials import trusted_claim_ids, load_run_materials
-    trusted_ids, _ = trusted_claim_ids(bundle,run_dir)
-    saved_materials, _ = load_run_materials(run_dir)
+    # Один проход по source-materials.json текущего run_id: SHA-256 тел проверяется
+    # один раз, результат передаётся дальше (trust, страницы, old-hash).
+    loaded = load_run_materials(run_dir)
+    trusted_ids, _ = trusted_claim_ids(bundle, run_dir, loaded=loaded)
+    saved_materials, _ = loaded
     item_name = bundle.get("itemName") or slug
     base_url = next(
         (s.get("url") for s in (bundle.get("sources") or []) if s.get("type") == "official" and s.get("url")),
         "",
     )
     # Вариант B: без HTTP. Источник — source-materials.json текущего run_id.
-    pages, materials_diag = _pages_from_saved_run(run_dir)
+    pages, materials_diag = _pages_from_saved_run(run_dir, loaded=loaded)
     stage = {
         "run_id": run_dir.name,
         "http_requests": 0,
