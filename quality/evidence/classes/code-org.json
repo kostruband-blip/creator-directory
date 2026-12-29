@@ -1,0 +1,1203 @@
+{
+  "schema_version": "1.0",
+  "item_id": "code-org",
+  "catalog": "classes",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-29T08:39:06Z",
+  "checked_at": "2026-12-29T08:46:22Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://code.org/",
+      "title": "Free K–12 Curriculum for Digital Fluency | CodeAI",
+      "type": "official_website",
+      "retrieved_at": "2026-12-29T08:39:06Z",
+      "last_checked_at": "2026-12-29T08:39:06Z",
+      "http_status": 200,
+      "final_url": "https://code.org/en-US",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… formerly… Watch the video June 2, 2026 Students Know AI Will Define Their Future. Now They Need The Tools To Understand It. Code.org becomes CodeAI to close the gap, expanding its mission from computer science into the full digital fluency… Read the article …"
+        },
+        {
+          "id": "s2",
+          "text": "Free K–12 Curriculum for Digital Fluency | CodeAI"
+        },
+        {
+          "id": "s3",
+          "text": "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed."
+        },
+        {
+          "id": "s4",
+          "text": "… CodeAI In Your School Privacy & Safety Privacy Policy Accessibility IT Requirements Security Terms Of Service Manage Cookies © CodeAI, 2026. CodeAI, the CodeAI logo, Hour of AI, and CS Discoveries are trademarks of CodeAI. \"Code.org\" is a former trademark of …"
+        },
+        {
+          "id": "s5",
+          "text": "… every student leaves knowing not just how to use AI, but how to think about it too. Topics: Artificial Intelligence, Data, Programming, Web Development, ... School Year Explore curriculum Grades 3-5 How AI Makes Decisions Introduce young students to AI and …"
+        },
+        {
+          "id": "s6",
+          "text": "page language: en"
+        }
+      ],
+      "content_sha256": "2fbcd0b33974b171439dd6762e3430b87520aa8a6c513892971a0029ab86912c"
+    },
+    {
+      "id": "src-002",
+      "url": "https://code.org/about",
+      "title": "About CodeAI – Our Mission, Impact, and Approach | CodeAI",
+      "type": "official_website",
+      "retrieved_at": "2026-12-29T08:39:06Z",
+      "last_checked_at": "2026-12-29T08:39:06Z",
+      "http_status": 200,
+      "final_url": "https://code.org/en-US/about",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… CodeAI In Your School Privacy & Safety Privacy Policy Accessibility IT Requirements Security Terms Of Service Manage Cookies © CodeAI, 2026. CodeAI, the CodeAI logo, Hour of AI, and CS Discoveries are trademarks of CodeAI. \"Code.org\" is a former trademark of …"
+        }
+      ],
+      "content_sha256": "ce9911c9f63508daf2ca24cb39fa92cf7ca40423ff17205a32c64209851c0a77"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "learning_lang",
+      "value": "english-lang",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s6"
+      ],
+      "checked_at": "2026-12-29T08:39:06Z",
+      "confidence": "low",
+      "notes": "only the site's interface language is known; the language of the lessons is not stated"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "Code.org",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-29T08:39:06Z",
+      "confidence": "medium",
+      "notes": "the name is in the text, not in the page title"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "publisher",
+      "value": "CodeAI",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-29T08:39:06Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "purpose",
+      "value": "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2026-12-29T08:39:06Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "subject",
+      "value": [
+        "coding"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s5"
+      ],
+      "checked_at": "2026-12-29T08:39:06Z",
+      "confidence": "high",
+      "notes": "subjects named on the page"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "url",
+      "value": "https://code.org/en-US",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-29T08:39:06Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2026-12-29T08:39:06Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-29T08:40:40Z",
+    "profile": "classes",
+    "model_version": "gemini-4-helium",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "48deb01d4d330fe4a3a10d6599571dd43c0a4ada94d4d3626be071e66540f45d",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "It provides a K–12 curriculum focused on computer science, AI, and coding, with hands-on projects and teacher professional development.",
+          "claims": [
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "The curriculum is for grades K through 12.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "According to the site, the page language is English.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "According to the site, the page language is English; confirm the language of the lessons before signing up.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Предоставляет учебную программу K–12, ориентированную на компьютерные науки, ИИ и программирование, с практическими проектами и профессиональным развитием учителей.",
+          "claims": [
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Учебная программа предназначена для классов с K по 12.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Согласно сайту, язык страницы — английский.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "Согласно сайту, язык страницы — английский; уточните язык уроков перед регистрацией.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Надає навчальну програму K–12, зосереджену на комп'ютерних науках, ШІ та програмуванні, з практичними проєктами та професійним розвитком учителів.",
+          "claims": [
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Навчальна програма призначена для класів з K по 12.",
+            "claims": [
+              "claim-004"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Згідно із сайтом, мова сторінки — англійська.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "Згідно із сайтом, мова сторінки — англійська; уточніть мову уроків перед реєстрацією.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: price, ages, trial_lesson",
+      "partially verified (hedged in the text): learning_lang, name, publisher",
+      "no licence found: texts, images and fragments of the source are not copied (own wording only)",
+      "no safety, medical or educational promises are made (nothing in the sources can prove them)"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-004",
+      "claim-005"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-29T08:44:37Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-4-hydrogen",
+      "writer_model_version": "gemini-4-helium",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "48deb01d4d330fe4a3a10d6599571dd43c0a4ada94d4d3626be071e66540f45d",
+      "summary": {
+        "verified": 0,
+        "partially_verified": 3,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 1,
+        "checked": 4
+      },
+      "critical_errors": [
+        {
+          "id": "card.learning_lang",
+          "kind": "card_field",
+          "text": "card.learning_lang: the card says \"bilingual\", the sources say \"english-lang\""
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "audience.1: a person decides - an age needs the publisher's own statement of the ages (an age rating is not one)",
+        "card.learning_lang: the card's value differs from the sources - a person checks and fixes the card"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "It provides a K–12 curriculum focused on computer science, AI, and coding, with hands-on projects and teacher professional development.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-004",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-004",
+            "claim-005"
+          ],
+          "values": [
+            "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed.",
+            [
+              "coding"
+            ]
+          ],
+          "source_refs": [
+            "src-001#s3",
+            "src-001#s5"
+          ],
+          "source_urls": [
+            "https://code.org/en-US"
+          ],
+          "evidence_quote": "free K–12 curriculum, hands-on projects, and teacher professional development",
+          "checker_verdict": "supported",
+          "explanation": "The quotes state that CodeAI offers a free K–12 curriculum in computer science, AI, and programming with hands-on projects and teacher professional development.",
+          "rule_notes": [
+            "an educational statement is at most partially verified by the product's own pages"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "The curriculum is for grades K through 12.",
+          "type": "age_claim",
+          "types": [
+            "age_claim",
+            "educational_claim",
+            "audience_claim"
+          ],
+          "critical": true,
+          "status": "NEEDS_HUMAN_REVIEW",
+          "kind": "age",
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-004"
+          ],
+          "values": [
+            "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://code.org/en-US"
+          ],
+          "evidence_quote": "CodeAI’s free K–12 curriculum",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly identifies the offering as a K–12 curriculum.",
+          "rule_notes": [
+            "an age needs the publisher's own statement of the ages (an age rating is not one)"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": true
+        },
+        {
+          "id": "format.1",
+          "section": "format",
+          "lang": "en",
+          "text": "According to the site, the page language is English.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            "english-lang"
+          ],
+          "source_refs": [
+            "src-001#s6"
+          ],
+          "source_urls": [
+            "https://code.org/en-US"
+          ],
+          "evidence_quote": "page language: en",
+          "checker_verdict": "supported",
+          "explanation": "The site quote explicitly lists the page language as en (English).",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "before_signup.1",
+          "section": "before_signup",
+          "lang": "en",
+          "text": "According to the site, the page language is English; confirm the language of the lessons before signing up.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            "english-lang"
+          ],
+          "source_refs": [
+            "src-001#s6"
+          ],
+          "source_urls": [
+            "https://code.org/en-US"
+          ],
+          "evidence_quote": "page language: en",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quote supports that the page language is English, while the advice to confirm lesson language before signing up is not in the quotes.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.subject",
+          "field": "subject",
+          "card_value": "coding",
+          "evidence_values": [
+            [
+              "coding"
+            ]
+          ],
+          "claim_ids": [
+            "claim-005"
+          ],
+          "status": "VERIFIED",
+          "critical": false,
+          "explanation": ""
+        },
+        {
+          "id": "card.learning_lang",
+          "field": "learning_lang",
+          "card_value": "bilingual",
+          "evidence_values": [
+            "english-lang"
+          ],
+          "claim_ids": [
+            "claim-001"
+          ],
+          "status": "CONTRADICTED",
+          "critical": true,
+          "explanation": "the card says \"bilingual\", the sources say \"english-lang\""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Non-profit platform providing free computer science courses for students of all ages.",
+          "type": "age_claim",
+          "types": [
+            "age_claim",
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "NEEDS_HUMAN_REVIEW",
+          "kind": "age",
+          "claim_ids": [
+            "claim-004"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed."
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://code.org/en-US"
+          ],
+          "evidence_quote": "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quote supports free computer science education for K–12, but does not mention being non-profit or serving students of all ages.",
+          "rule_notes": [
+            "an age needs the publisher's own statement of the ages (an age rating is not one)"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": true
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "Includes self-paced tutorials, block-based coding, and curriculum for schools.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-004"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed.",
+            "CodeAI"
+          ],
+          "source_refs": [
+            "src-001#s3",
+            "src-001#s4"
+          ],
+          "source_urls": [
+            "https://code.org/en-US"
+          ],
+          "evidence_quote": "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quotes support a curriculum for classrooms and schools, but do not mention self-paced tutorials or block-based coding.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.3",
+          "section": "description",
+          "lang": "en",
+          "text": "Supports multiple languages.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "No quote mentions support for multiple languages.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "needs_human_review": 1,
+        "partially_verified": 1,
+        "unverified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-29T08:46:22Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "48deb01d4d330fe4a3a10d6599571dd43c0a4ada94d4d3626be071e66540f45d",
+      "fact_check_version": 1,
+      "review_key": "1:48deb01d4d330fe4:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (subject, language of the lessons); unknown in the sources: ages, format, price",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.5,
+          "explanation": "closest card: Art Classes for Kids, 4% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 5 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 5.6,
+          "explanation": "55 words, 4 of 6 sections filled (length is not a goal)",
+          "issues": [
+            {
+              "criterion": "content_depth",
+              "kind": "short",
+              "severity": "warning",
+              "text": "only 55 words in 4 sections"
+            }
+          ]
+        },
+        "search_intent_match": {
+          "score": 6.0,
+          "explanation": "answers 3 of 5 questions of a visitor (not: by age, the price)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 0 of 4 statements verified, 3 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: card.learning_lang: the card says \"bilingual\", the sources say \"english-lang\""
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 8.0,
+          "explanation": "3 page(s) checked: description",
+          "issues": [
+            {
+              "criterion": "technical_seo",
+              "kind": "description",
+              "severity": "warning",
+              "text": "RU: meta description of 220 characters"
+            }
+          ]
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 6.9,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: card.learning_lang: the card says \"bilingual\", the sources say \"english-lang\""
+        }
+      ],
+      "human_review": [],
+      "warnings": [
+        {
+          "criterion": "content_depth",
+          "kind": "short",
+          "severity": "warning",
+          "text": "only 55 words in 4 sections"
+        },
+        {
+          "criterion": "technical_seo",
+          "kind": "description",
+          "severity": "warning",
+          "text": "RU: meta description of 220 characters"
+        }
+      ],
+      "weak_criteria": [
+        "content_depth",
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: ages, format, price - research again instead of writing more",
+        "fix the Fact Checker's critical errors first",
+        "more confirmed facts would help - research, not longer wording"
+      ],
+      "similar_cards": [
+        {
+          "id": "art-classes-for-kids",
+          "name": "Art Classes for Kids",
+          "similarity": 0.046,
+          "compared_with": "text"
+        },
+        {
+          "id": "chessity",
+          "name": "Chessity",
+          "similarity": 0.026,
+          "compared_with": "text"
+        },
+        {
+          "id": "logos",
+          "name": "Logos",
+          "similarity": 0.014,
+          "compared_with": "text"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://talenook.vercel.app/classes/code-org/",
+          "ru": "https://talenook.vercel.app/ru/classes/code-org/",
+          "uk": "https://talenook.vercel.app/uk/classes/code-org/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-29T08:39:06Z",
+      "pages": [
+        {
+          "url": "https://code.org/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://code.org/about",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [
+        {
+          "field": "learning_lang",
+          "card": "bilingual",
+          "evidence": "english-lang"
+        }
+      ],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "code-org",
+      "catalog": "classes",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-29T08:46:22Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REJECT",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:48deb01d4d33:9a947d41de53:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 66,
+        "parts": {
+          "facts": 38,
+          "value": 60,
+          "editing": 100,
+          "originality": 95,
+          "technical": 80,
+          "structure": 56
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "card_field_contradicted",
+          "route": "reject",
+          "severity": "blocking",
+          "text": "card.learning_lang: the card says \"bilingual\", the sources say \"english-lang\"",
+          "action": "a person corrects the card's field from the sources (or drops the card)"
+        },
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: audience.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (educational_claim): It provides a K–12 curriculum focused on computer science, A; audience.1 (age_claim): The curriculum is for grades K through 12.; card.desc.1 (age_claim): Non-profit platform providing free computer science courses ",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "D",
+          "kind": "seo_short",
+          "route": null,
+          "severity": "warning",
+          "text": "only 55 words in 4 sections",
+          "action": ""
+        },
+        {
+          "group": "D",
+          "kind": "seo_description",
+          "route": null,
+          "severity": "warning",
+          "text": "RU: meta description of 220 characters",
+          "action": ""
+        },
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: audience.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (educational_claim): It provides a K–12 curriculum focused on computer science, A; audience.1 (age_claim): The curriculum is for grades K through 12.; card.desc.1 (age_claim): Non-profit platform providing free computer science courses ",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "actions": [
+        "a person corrects the card's field from the sources (or drops the card)",
+        "a person decides the statements the Fact Checker could not",
+        "a person decides the age / safety / learning statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-29T08:39:06Z",
+          "sources": 2,
+          "claims": 7,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-4-helium",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-4-hydrogen",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/classes/code-org.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "created",
+      "target": "code-org"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://code.org/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://code.org/about",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "learning_lang",
+        "value": "english-lang",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "Code.org",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "publisher",
+        "value": "CodeAI",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "purpose",
+        "value": "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "subject",
+        "value": [
+          "coding"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "url",
+        "value": "https://code.org/en-US",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:39:06Z",
+      "event": "status_changed",
+      "target": "code-org",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-29T08:40:40Z",
+      "event": "enrichment_saved",
+      "target": "code-org",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-4-helium",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-29T08:40:40Z",
+      "event": "status_changed",
+      "target": "code-org",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-29T08:44:37Z",
+      "event": "fact_check_saved",
+      "target": "code-org",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-4-hydrogen",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-29T08:46:22Z",
+      "event": "seo_review_saved",
+      "target": "code-org",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-29T08:46:22Z",
+      "event": "quality_decision",
+      "target": "code-org",
+      "new": {
+        "decision": "REJECT",
+        "score": 66
+      },
+      "reason": "Quality Controller (quality-1): card_field_contradicted, child_safety, fact_human"
+    }
+  ]
+}
