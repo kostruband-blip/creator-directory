@@ -6,7 +6,7 @@ research  — полнота исследования, вычисляется п
 
 CLI:
   python3 -m research.use_case_status init   <status_file> <slug> [<slug> ...]
-  python3 -m research.use_case_status record <status_file> <slug> <exit_code>
+  python3 -m research.use_case_status record <status_file> <slug> <exit_code> [<run_id>]
 
 Запись статусного файла атомарная (tmp + os.replace) и выполняется под
 блокировкой flock, чтобы параллельные batch не теряли записи друг друга.
@@ -62,21 +62,15 @@ def summarize_research(payload, run_id: str) -> dict:
     return {"status": status, "reason": reason, **counts}
 
 
-def _latest_run_id(slug: str, base: Path) -> str | None:
-    """Тот же выбор запуска, что и research.use_case_agent.run_for_slug."""
-    runs_dir = base / slug / "gemini-runs"
-    if not runs_dir.is_dir():
-        return None
-    runs = sorted(p for p in runs_dir.iterdir() if (p / "evidence-store-bundle.json").exists())
-    return runs[-1].name if runs else None
+def research_for_run(slug: str, run_id: str | None, data_root: Path) -> dict:
+    """Статус исследования строго по <slug>/gemini-runs/<run_id>/use-cases.json.
 
-
-def research_for_slug(slug: str, data_root: Path) -> dict:
-    base = data_root / "research"
-    run_id = _latest_run_id(slug, base)
-    if run_id is None:
-        return {"run_id": None, "status": "not_evaluated", "reason": "no_run", **_EMPTY}
-    fp = base / slug / "gemini-runs" / run_id / "use-cases.json"
+    Выбор «последнего» запуска не используется: без run_id, при битом JSON или
+    при несовпадении run_id внутри файла результат — not_evaluated.
+    """
+    if not isinstance(run_id, str) or not run_id.strip():
+        return {"run_id": None, "status": "not_evaluated", "reason": "run_id_not_reported", **_EMPTY}
+    fp = data_root / "research" / slug / "gemini-runs" / run_id / "use-cases.json"
     payload = None
     if fp.exists():
         try:
@@ -117,12 +111,14 @@ def init_statuses(status_file: Path, slugs: list[str]) -> None:
             "research": None, "updated_at": _now()})
 
 
-def record(status_file: Path, slug: str, exit_code: int, data_root: Path) -> None:
+def record(status_file: Path, slug: str, exit_code: int, data_root: Path, run_id: str | None = None) -> None:
     execution = {"status": "succeeded" if exit_code == 0 else "failed",
                  "exit_code": int(exit_code),
                  "failure_reason": None if exit_code == 0 else f"use_case_agent exited with code {exit_code}"}
-    research = research_for_slug(slug, data_root) if exit_code == 0 else {
-        "run_id": None, "status": "failed", "reason": "execution_failed", **_EMPTY}
+    if exit_code != 0:
+        research = {"run_id": run_id, "status": "failed", "reason": "execution_failed", **_EMPTY}
+    else:
+        research = research_for_run(slug, run_id, data_root)
     _locked_update(status_file, slug, lambda _old: {"execution": execution, "research": research,
                                                     "updated_at": _now()})
 
@@ -132,8 +128,9 @@ def main(argv: list[str]) -> int:
     if len(argv) >= 3 and argv[0] == "init":
         init_statuses(Path(argv[1]), argv[2:])
         return 0
-    if len(argv) == 4 and argv[0] == "record":
-        record(Path(argv[1]), argv[2], int(argv[3]), mc_data())
+    if len(argv) in (4, 5) and argv[0] == "record":
+        run_id = argv[4] if len(argv) == 5 else None
+        record(Path(argv[1]), argv[2], int(argv[3]), mc_data(), run_id or None)
         return 0
     if len(argv) == 3 and argv[0] == "research":
         # Явный run_id: только его use-cases.json, без выбора «последнего» запуска.
@@ -145,9 +142,7 @@ def main(argv: list[str]) -> int:
                 payload = json.loads(fp.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 payload = None
-        out = summarize_research(payload, argv[2])
-        out["run_id"] = argv[2]
-        print(json.dumps(out, ensure_ascii=False))
+        print(json.dumps(research_for_run(argv[1], argv[2], mc_data()), ensure_ascii=False))
         return 0
     print("usage: use_case_status init <file> <slug...> | record <file> <slug> <exit_code> | research <slug> <run_id>", file=sys.stderr)
     return 2

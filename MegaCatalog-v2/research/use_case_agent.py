@@ -782,4 +782,7 @@ if __name__ == "__main__":
         base = mc_data() / "research"
         targets = sorted(d.name for d in base.iterdir() if d.is_dir()) if base.exists() else []
     for sl in targets:
-        run_for_slug(sl)
+        result = run_for_slug(sl)
+        # Точный run_id обработанного запуска — для run-batch / use_case_status.
+        if isinstance(result, dict) and result.get("run_id"):
+            print(f"UC_RUN_ID={result['run_id']}", flush=True)

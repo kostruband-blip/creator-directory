@@ -92,13 +92,16 @@ if [ -n "${NEW_SLUGS:-}" ]; then
   UC_STATUS_FILE="$MC_DATA/use-case-stage-status.json"
   "$PY" -u -m research.use_case_status init "$UC_STATUS_FILE" $NEW_SLUGS || echo "USE_CASE_STATUS_INIT_FAILED" >&2
   for uc_slug in $NEW_SLUGS; do
-    if nice -n 15 "$PY" -u -m research.use_case_agent "$uc_slug"; then
+    # stdout агента сохраняем, чтобы извлечь точный run_id (строка UC_RUN_ID=...).
+    if uc_out="$(nice -n 15 "$PY" -u -m research.use_case_agent "$uc_slug")"; then
       uc_rc=0
     else
       uc_rc=$?
       echo "USE_CASE_FAILED $uc_slug: use_case_agent exited with code $uc_rc" >&2
     fi
-    "$PY" -u -m research.use_case_status record "$UC_STATUS_FILE" "$uc_slug" "$uc_rc" \
+    printf '%s\n' "$uc_out"
+    uc_run_id="$(printf '%s\n' "$uc_out" | sed -n 's/^UC_RUN_ID=//p' | tail -n 1)"
+    "$PY" -u -m research.use_case_status record "$UC_STATUS_FILE" "$uc_slug" "$uc_rc" "$uc_run_id" \
       || echo "USE_CASE_STATUS_WRITE_FAILED $uc_slug" >&2
   done
 fi

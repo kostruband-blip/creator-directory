@@ -17,11 +17,20 @@
 
 const LEVELS = new Set(["complete", "partial", "missing"]);
 
+// Валидный FAQ-элемент: объект с непустыми строками вопроса (question/q) и ответа (answer/a).
+// Пустые объекты, строки и числа в FAQ не считаются.
+export function isValidFaqItem(item) {
+  if (!item || typeof item !== "object") return false;
+  const q = item.question ?? item.q;
+  const a = item.answer ?? item.a;
+  return typeof q === "string" && q.trim() !== "" && typeof a === "string" && a.trim() !== "";
+}
+
 export function editorialQualityStatus(editorial) {
   if (!editorial) return "missing";
   const hasLead = Boolean(String(editorial.lead ?? "").trim());
   const hasVerdict = Boolean(String(editorial.verdict ?? "").trim());
-  const faqCount = Array.isArray(editorial.faq) ? editorial.faq.length : 0;
+  const faqCount = Array.isArray(editorial.faq) ? editorial.faq.filter(isValidFaqItem).length : 0;
   if (!hasLead && !hasVerdict && faqCount === 0) return "missing";
   if (hasLead && hasVerdict && faqCount >= 2) return "complete";
   return "partial";

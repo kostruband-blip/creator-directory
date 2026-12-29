@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { deriveCardStatuses } from "../scripts/card-status.mjs";
+import { deriveCardStatuses, isValidFaqItem } from "../scripts/card-status.mjs";
 
 const full = { lead: "Сервис для семьи.", verdict: "Подходит для дома.", faq: [{ q: "Цена?", a: "Бесплатно." }, { q: "Возраст?", a: "С 5 лет." }], pros: ["Простой вход"], tradeoffs: ["Ограничено по времени"] };
 const gates = { seoDecision: "APPROVE", qgDecision: "APPROVE", indexabilityPassed: true, supportedCount: 3 };
@@ -35,4 +35,20 @@ test("workflow evidence maps research status, never promotes insufficient or fai
 test("missing workflow evidence does not lower humanization", () => {
   const s = deriveCardStatuses({ ...gates, editorial: full, workflowEvidence: { status: "insufficient" } });
   assert.equal(s.humanization_status, "complete");
+});
+
+test("two empty FAQ objects are not valid FAQ: editorial is not complete", () => {
+  const e = { lead: "Сервис для семьи.", verdict: "Подходит.", faq: [{}, {}], pros: ["a"], tradeoffs: ["b"] };
+  const s = deriveCardStatuses({ ...gates, editorial: e });
+  assert.equal(s.editorial_quality_status, "partial");
+  assert.equal(s.humanization_status, "partial");
+});
+
+test("FAQ item needs non-empty question and answer (q/a or question/answer)", () => {
+  assert.equal(isValidFaqItem({ q: "Цена?", a: "Бесплатно." }), true);
+  assert.equal(isValidFaqItem({ question: "Цена?", answer: "Бесплатно." }), true);
+  assert.equal(isValidFaqItem({ q: "Цена?", a: "   " }), false);
+  assert.equal(isValidFaqItem({ q: "", a: "x" }), false);
+  assert.equal(isValidFaqItem("строка"), false);
+  assert.equal(isValidFaqItem(null), false);
 });

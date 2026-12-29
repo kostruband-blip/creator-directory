@@ -129,6 +129,70 @@ class UseCaseStatusTests(unittest.TestCase):
             self.assertEqual(entry["research"]["status"], "not_evaluated")
 
 
+class ExactRunIdStatusTests(unittest.TestCase):
+    """Статус use_case_status пишется строго по переданному run_id, а не по «последнему» каталогу."""
+    OLD = "20261228-100000-000001"
+    NEW = "20261228-200000-000002"
+
+    def setUp(self):
+        from research import use_case_status as m
+        self.m = m
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self._tmp.name)
+        self.status = self.root / "use-case-stage-status.json"
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _run(self, run_id, payload_text, bundle=True):
+        d = self.root / "research" / "s1" / "gemini-runs" / run_id
+        d.mkdir(parents=True, exist_ok=True)
+        if bundle:
+            (d / "evidence-store-bundle.json").write_text("{}", encoding="utf-8")
+        if payload_text is not None:
+            (d / "use-cases.json").write_text(payload_text, encoding="utf-8")
+
+    def _entry(self):
+        return json.loads(self.status.read_text(encoding="utf-8"))["cards"]["s1"]
+
+    def test_status_written_for_first_run_even_if_newer_run_appears_before_record(self):
+        complete = json.dumps({"run_id": self.OLD, "use_cases": [{"evidence_status": "supported", "missing_evidence": []}]})
+        self._run(self.OLD, complete)
+        self.m.init_statuses(self.status, ["s1"])
+        # Более новый запуск появляется до record(): статус не должен переключиться на него.
+        newer = json.dumps({"run_id": self.NEW, "use_cases": []})
+        self._run(self.NEW, newer)
+        self.m.record(self.status, "s1", 0, self.root, self.OLD)
+        entry = self._entry()
+        self.assertEqual(entry["research"]["run_id"], self.OLD)
+        self.assertEqual(entry["research"]["status"], "complete")
+        self.assertEqual(entry["research"]["supported_workflow_count"], 1)
+
+    def test_no_run_id_reported_is_not_evaluated(self):
+        self._run(self.OLD, json.dumps({"run_id": self.OLD, "use_cases": []}))
+        self.m.record(self.status, "s1", 0, self.root, None)
+        self.assertEqual(self._entry()["research"]["status"], "not_evaluated")
+
+    def test_run_id_payload_mismatch_is_not_evaluated(self):
+        self._run(self.OLD, json.dumps({"run_id": self.NEW, "use_cases": [{"evidence_status": "supported", "missing_evidence": []}]}))
+        self.m.record(self.status, "s1", 0, self.root, self.OLD)
+        self.assertEqual(self._entry()["research"]["status"], "not_evaluated")
+
+    def test_corrupt_json_is_not_evaluated(self):
+        self._run(self.OLD, "{broken")
+        self.m.record(self.status, "s1", 0, self.root, self.OLD)
+        self.assertEqual(self._entry()["research"]["status"], "not_evaluated")
+
+    def test_missing_use_cases_file_is_not_evaluated(self):
+        self._run(self.OLD, None)
+        self.m.record(self.status, "s1", 0, self.root, self.OLD)
+        self.assertEqual(self._entry()["research"]["status"], "not_evaluated")
+
+    def test_latest_selection_removed(self):
+        self.assertFalse(hasattr(self.m, "_latest_run_id"))
+        self.assertFalse(hasattr(self.m, "research_for_slug"))
+
+
 class EditorialContractTests(unittest.TestCase):
     RUN = "20261228-213412-599956"
 
