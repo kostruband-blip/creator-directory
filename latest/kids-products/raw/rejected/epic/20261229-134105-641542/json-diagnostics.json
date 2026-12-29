@@ -1,0 +1,316 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "epic",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/capability.attempt-0.txt",
+      "response_hash": "9e28e1fd5206bf94b584155a52d0d2a7569b5a239f40b6069cfb3b67404000cc",
+      "received_at": "2026-12-29T13:43:38Z",
+      "bytes": 13421,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "epic",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/pricing.attempt-0.txt",
+      "response_hash": "98b8a3e3a5fc305dd126b3a449b8c32cc8e70113bbc216c3dcabde52e5a0665f",
+      "received_at": "2026-12-29T13:44:15Z",
+      "bytes": 9027,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/pricing.attempt-1.txt",
+      "response_hash": "74469c7e9269453644de32c1b26beadc6021e3edcf4cef55a7df77dbf8006841",
+      "received_at": "2026-12-29T13:44:24Z",
+      "bytes": 836,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "pricing",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/pricing.attempt-2.txt",
+      "response_hash": "74469c7e9269453644de32c1b26beadc6021e3edcf4cef55a7df77dbf8006841",
+      "received_at": "2026-12-29T13:44:31Z",
+      "bytes": 836,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/limit.attempt-0.txt",
+      "response_hash": "3ab3848467082497434bf868849a7c76877a5363c9f9b25a43498f53d61aa146",
+      "received_at": "2026-12-29T13:44:40Z",
+      "bytes": 1413,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "limit",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/limit.attempt-1.txt",
+      "response_hash": "64c18cfdaa2d715ef187ef0a3e4af1941b8230fa830d697db8f6d8734dccbe71",
+      "received_at": "2026-12-29T13:44:48Z",
+      "bytes": 2287,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "limit",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/limit.attempt-2.txt",
+      "response_hash": "64c18cfdaa2d715ef187ef0a3e4af1941b8230fa830d697db8f6d8734dccbe71",
+      "received_at": "2026-12-29T13:44:59Z",
+      "bytes": 2287,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/audience.attempt-0.txt",
+      "response_hash": "c38382f7cc965c4749eb06a32c91621c210117e5cee5c76026935ed6f4fcbfa8",
+      "received_at": "2026-12-29T13:45:58Z",
+      "bytes": 3309,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "audience",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/audience.attempt-1.txt",
+      "response_hash": "725c6915f8985ae7ba363bfebbdd1678cdb7c2b6ccaf32c093a618a07ec779e4",
+      "received_at": "2026-12-29T13:46:03Z",
+      "bytes": 2293,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "audience",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/audience.attempt-2.txt",
+      "response_hash": "725c6915f8985ae7ba363bfebbdd1678cdb7c2b6ccaf32c093a618a07ec779e4",
+      "received_at": "2026-12-29T13:46:30Z",
+      "bytes": 2293,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/caveat.attempt-0.txt",
+      "response_hash": "422a951d2c0c54b970d6f704a14947befcf2ca1acb26721f7eae6049b53329da",
+      "received_at": "2026-12-29T13:46:33Z",
+      "bytes": 2571,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/caveat.attempt-1.txt",
+      "response_hash": "a45c4e5a8dc020d74a6ed2f822d3c6327d914b6d696d48b351617a00cffe9481",
+      "received_at": "2026-12-29T13:46:40Z",
+      "bytes": 4958,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "caveat",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/caveat.attempt-2.txt",
+      "response_hash": "43b46df398d85a89f0cb7ea9ba3fad4ddd3e82093d7715c10909498f8377632f",
+      "received_at": "2026-12-29T13:46:53Z",
+      "bytes": 1605,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $: root_not_object",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$",
+          "reason": "root_not_object",
+          "actual_type": "list"
+        }
+      ]
+    },
+    {
+      "item_id": "epic",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261229-134105-641542/alternative.attempt-0.txt",
+      "response_hash": "504cc504302e5d4b9e4246926b2e97118506255e42dce8c62276357d5ce18507",
+      "received_at": "2026-12-29T13:47:02Z",
+      "bytes": 2949,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    }
+  ],
+  "sections_failed": {
+    "pricing": "JSON parse/structure failed for section 'pricing' after 2 retries: structure_validation_failed: 1 errors: $: root_not_object",
+    "limit": "JSON parse/structure failed for section 'limit' after 2 retries: structure_validation_failed: 1 errors: $: root_not_object",
+    "audience": "JSON parse/structure failed for section 'audience' after 2 retries: structure_validation_failed: 1 errors: $: root_not_object",
+    "caveat": "JSON parse/structure failed for section 'caveat' after 2 retries: structure_validation_failed: 1 errors: $: root_not_object"
+  }
+}

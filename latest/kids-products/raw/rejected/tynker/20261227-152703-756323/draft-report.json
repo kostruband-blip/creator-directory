@@ -2,11 +2,110 @@
   "slug": "tynker",
   "itemName": "Tynker",
   "runId": "20261227-152703-756323",
-  "evaluatedAt": "2026-12-29T11:54:50Z",
+  "evaluatedAt": "2026-12-29T13:52:09Z",
   "reviewer": "auto_policy",
   "status": "QUARANTINED",
-  "content_quality_status": "missing",
-  "humanization_status": "missing",
+  "content_quality_status": "partial",
+  "humanization_status": "partial",
+  "editorial_quality_status": "partial",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "not_evaluated",
+    "reason": "run_id_missing_or_mismatch",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 0,
+    "run_id": "20261227-152703-756323"
+  },
   "publishable": false,
-  "editorial_failure": "run_id mismatch or missing (file=null, current=20261227-152703-756323)"
+  "supportedCount": 23,
+  "rejectedCount": 1,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": false,
+  "indexabilityIssues": [
+    "insufficient_faq_for_indexability"
+  ],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Tynker — это платформа, где дети учатся программировать через создание игр и анимации. Отличный вариант для ребят, которые любят проводить время за компьютером и хотят делать что-то полезное.",
+    "pros": [
+      "Можно создавать собственные игры и анимацию",
+      "Ребёнок учится основам программирования"
+    ],
+    "tradeoffs": [
+      "Нужно учесть, что для работы потребуется стабильный интернет и компьютер."
+    ],
+    "verdict": "Подойдет детям, увлеченным играми и гаджетами, чтобы направить интерес в полезное русло. Если ребенок совсем не интересуется компьютером, спешить с покупкой не стоит.",
+    "faq": [
+      {
+        "q": "А как вообще начать пользоваться?",
+        "a": "Просто зарегистрируйтесь на платформе, чтобы ребёнок мог приступить к занятиям."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 0. Подтверждённых шагов сценариев нет. Источников загружено: 4; проверено 2026-12-29.",
+    "claim_verification": {
+      "supported_claims": 0
+    },
+    "run_id": "20261227-152703-756323",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-63da3dc020d2",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Согласно отзыву родителя, платформа Tynker является безопасным местом, где ребёнок не столкнётся с какими-либо онлайн-опасностями.",
+      "reason": "Мнение одного родителя обобщено в утверждении как безусловный факт без надлежащей атрибуции как цитаты из отзыва."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-tynker-1",
+    "itemId": "tynker",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Tynker: draft v1 (23 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-b045d2d4c32f",
+      "clm-3e8641a1abe8",
+      "clm-887193e330c3",
+      "clm-6392c402e54a",
+      "clm-58652ceadb8b",
+      "clm-b6c4a6afea79",
+      "clm-8b429e9c5fde",
+      "clm-1f03f9f96369",
+      "clm-d0e3f9746930",
+      "clm-bede4bffc30f",
+      "clm-9ef880e92364",
+      "clm-cd8b9ab1686c",
+      "clm-a7d32ba8958d",
+      "clm-e1fc72c73e20",
+      "clm-8b67a98c4ba9",
+      "clm-13de96e25397",
+      "clm-ceafe966e33b",
+      "clm-32b2a7af60d9",
+      "clm-d81fe7e151d1",
+      "clm-425b8e8b1431",
+      "clm-1a2049309e95",
+      "clm-f51b28cec28a",
+      "clm-551e3953df23"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-29T13:52:09Z"
+  }
 }

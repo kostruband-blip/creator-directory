@@ -1,0 +1,202 @@
+{
+  "run_id": "20261229-132225-685563",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учителю нужно сделать практику математики увлекательной, выровнять задания под учебный план без лишней подготовки и при этом отслеживать успехи класса.",
+      "target_user": "Учитель начальной или средней школы (grades 1–8)",
+      "workflow": [
+        "Создайте бесплатный аккаунт преподавателя за пару минут.",
+        "Добавьте свой класс и привяжите Prodigy к тем навыкам по математике, которые вы уже объясняете на уроках.",
+        "Ученики заходят в игру самостоятельно, отправляются в квесты и отвечают на математические вопросы для продвижения.",
+        "Получайте отчеты в реальном времени и отслеживайте развитие учеников."
+      ],
+      "expected_output": "Ученики с увлечением практикуют математику в игровой форме, а учитель получает готовые инструменты адаптивной дифференциации и отчеты в реальном времени.",
+      "required_features": [
+        "Curriculum-aligned practice",
+        "Real-time reporting",
+        "Adaptive differentiation",
+        "Math Facts"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.prodigygame.com/pt/web/teachers-bts-m",
+          "source_type": "official",
+          "exact_quote": "Create your free teacher account Takes about 2 minutes. No credit card, no commitment — just a free account built for classroom teachers. Add your class and connect to your curriculum Assign Prodigy to the math skills you're already teaching. It adapts to where your students are and where they need to go. Students log in and start playing They get a game. You get real-time reports. Everyone wins.",
+          "supports": "Описывает шаги настройки для учителя и процесс работы в классе",
+          "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:1b34ef443fbf740ade7e60b9ad43ab5ce9fbb8518144716e7ffe07d10df85330:prodigy-math:12",
+          "run_id": "20261229-132225-685563",
+          "material_id": "79e60e048e1914ea615d279457dd85ef8ed302a2d5ce98b8748f690eb1172f3f",
+          "body_sha256": "c99529db4a9219be2811d6c52d579999cace03e910cc4a5451c541c0d9bb318d",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:1b34ef443fbf740ade7e60b9ad43ab5ce9fbb8518144716e7ffe07d10df85330:prodigy-math:12",
+            "run_id": "20261229-132225-685563",
+            "attempt_id": "20261229-132225-685563:3518ae75d9f50814bf50:1b34ef443fbf740ade7e60b9ad43ab5ce9fbb8518144716e7ffe07d10df85330:prodigy-math:12:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:1b34ef443fbf740ade7e60b9ad43ab5ce9fbb8518144716e7ffe07d10df85330:prodigy-math:12",
+            "parent_request_id": null,
+            "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:1b34ef443fbf740ade7e60b9ad43ab5ce9fbb8518144716e7ffe07d10df85330:prodigy-math:12",
+            "url": "https://www.prodigygame.com/pt/web/teachers-bts-m",
+            "requested_url": "https://www.prodigygame.com/pt/web/teachers-bts-m",
+            "final_url": "https://www.prodigygame.com/pt/web/teachers-bts-m",
+            "via": "direct",
+            "transport_url": "https://www.prodigygame.com/pt/web/teachers-bts-m",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Sun, 27 Dec 2026 05:41:20 GMT",
+              "Date": "Tue, 29 Dec 2026 13:22:37 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Sun, 27 Dec 2026 05:41:20 GMT",
+              "Date": "Tue, 29 Dec 2026 13:22:37 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 177676,
+            "sha256": "c99529db4a9219be2811d6c52d579999cace03e910cc4a5451c541c0d9bb318d",
+            "body_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/20261229-132225-685563-3518ae75d9f50814bf50-1b34ef443fbf740ade7e60b9ad43ab5ce9fb-904b8a9657c8efc8-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T13:22:37Z",
+            "elapsed_ms": 408,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5103bc6db907db288583d1b9435c67c6fb9171babcd56977e7e3b286e9017879",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.prodigygame.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родителю хочется превратить экранное время ребенка в полезную учебу и мотивировать его заниматься математикой без уговоров.",
+      "target_user": "Родитель школьника (grades 1–8)",
+      "workflow": [
+        "Создайте бесплатный родительский аккаунт без ввода данных кредитной карты.",
+        "Настройте профиль ребенка, указав его класс, чтобы запустить учебное приключение.",
+        "Ребенок погружается в математические квесты в игре, пока вы следите за его успепхами через панель управления (dashboard)."
+      ],
+      "expected_output": "Ребенок с интересом играет и подтягивает математику дома, а родитель видит прогресс и развитие уверенности в своих силах.",
+      "required_features": [
+        "Parent Dashboard",
+        "Curriculum-Aligned Practice"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.prodigygame.com/pt/web/increasing-parents",
+          "source_type": "official",
+          "exact_quote": "01 Sign up free Create your parent account — no credit card, no catch. Just you and your child, ready to go. 02 Set up your child's profile Add your child's grade and let Prodigy set the adventure in motion. 03 They play, you watch the magic Your child dives into math quests while you track their growth from your dashboard.",
+          "supports": "Описывает пошаговый процесс для родителя",
+          "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:165eacd4647b1a9d939c0a0b834a6640d947b930dc8d5cf329f4cdc517c36079:prodigy-math:15",
+          "run_id": "20261229-132225-685563",
+          "material_id": "f93919d07645374326760c7004927dc58c95cfb392c0a7139ff1f1cbb2017a19",
+          "body_sha256": "91b8eb775cec909cb4d71c2da5bf37b4ab18699608b51e37113016a42430d0b5",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:165eacd4647b1a9d939c0a0b834a6640d947b930dc8d5cf329f4cdc517c36079:prodigy-math:15",
+            "run_id": "20261229-132225-685563",
+            "attempt_id": "20261229-132225-685563:3518ae75d9f50814bf50:165eacd4647b1a9d939c0a0b834a6640d947b930dc8d5cf329f4cdc517c36079:prodigy-math:15:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:165eacd4647b1a9d939c0a0b834a6640d947b930dc8d5cf329f4cdc517c36079:prodigy-math:15",
+            "parent_request_id": null,
+            "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:165eacd4647b1a9d939c0a0b834a6640d947b930dc8d5cf329f4cdc517c36079:prodigy-math:15",
+            "url": "https://www.prodigygame.com/pt/web/increasing-parents",
+            "requested_url": "https://www.prodigygame.com/pt/web/increasing-parents",
+            "final_url": "https://www.prodigygame.com/pt/web/increasing-parents",
+            "via": "direct",
+            "transport_url": "https://www.prodigygame.com/pt/web/increasing-parents",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Sun, 27 Dec 2026 02:00:31 GMT",
+              "Date": "Tue, 29 Dec 2026 13:22:39 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Sun, 27 Dec 2026 02:00:31 GMT",
+              "Date": "Tue, 29 Dec 2026 13:22:39 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 182092,
+            "sha256": "91b8eb775cec909cb4d71c2da5bf37b4ab18699608b51e37113016a42430d0b5",
+            "body_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/20261229-132225-685563-3518ae75d9f50814bf50-165eacd4647b1a9d939c0a0b834a6640d947-6d5cf573acfa3fd7-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T13:22:39Z",
+            "elapsed_ms": 408,
+            "error": null,
+            "outcome": "received",
+            "url_id": "7f7ad7a3d1115b3d36270eb23c5c10dc51fe4e08071e8e604571a67f1fc93adf",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.prodigygame.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Blooket",
+        "candidate_name": "Blooket",
+        "candidate_url": null,
+        "source_url": "https://www.prodigygame.com/pt/web/lp-test-oct14v2-teachers-competitor-blooket",
+        "checked_at": "2026-12-29T13:49:48Z",
+        "quote": "Looking for games like Blooket? Meet Prodigy, the game-based math platform for grades 1–8.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

@@ -1,0 +1,780 @@
+[
+  {
+    "url": "https://sso.prodigygame.com/login",
+    "text": "",
+    "source_type": "official",
+    "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+    "parent_request_id": null,
+    "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+    "run_id": "20261229-132225-685563",
+    "requested_url": "https://sso.prodigygame.com/",
+    "final_url": "https://sso.prodigygame.com/login",
+    "target_http_status": 202,
+    "proxy_http_status": null,
+    "content_status": "empty_content",
+    "usable": false,
+    "reason": "empty_page_text",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+      "run_id": "20261229-132225-685563",
+      "attempt_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3:1",
+      "sha256": "714de4f050c3860cc2d6b96f2a2033759f79bedbfd3d2ed14b02a31f369f2713",
+      "bytes": 2051,
+      "body_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/20261229-132225-685563-3518ae75d9f50814bf50-62ce208159dfdb9cb285ba1f73f0adfedede-d27d7d2dc3b10e77-1.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/index.jsonl"
+    },
+    "body_sha256": "714de4f050c3860cc2d6b96f2a2033759f79bedbfd3d2ed14b02a31f369f2713",
+    "material_id": "adf0873aad71c8efca8518048c27fe35e9e7b27c94341e626124a320e9b77a94",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://sso.prodigygame.com/",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 202,
+        "final_url": "https://sso.prodigygame.com/login",
+        "elapsed_ms": 571,
+        "outcome": "received",
+        "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+        "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+        "attempt_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "a37195a3cf2011704337f62d2cc4c3c3de737e41aedc39764f641a036e32f1c9",
+    "discovery_method": "html_internal_link",
+    "discovery_sources": [
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.530996+00:00",
+        "discovery_seq": 3039,
+        "requested_url": "https://sso.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.545759+00:00",
+        "discovery_seq": 3160,
+        "requested_url": "https://sso.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.545958+00:00",
+        "discovery_seq": 3163,
+        "requested_url": "https://sso.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.850620+00:00",
+        "discovery_seq": 3245,
+        "requested_url": "https://sso.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.860778+00:00",
+        "discovery_seq": 3366,
+        "requested_url": "https://sso.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.860968+00:00",
+        "discovery_seq": 3369,
+        "requested_url": "https://sso.prodigygame.com/"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://www.prodigygame.com/main-en",
+    "provenance": {
+      "url_id": "a37195a3cf2011704337f62d2cc4c3c3de737e41aedc39764f641a036e32f1c9",
+      "source_type": "official",
+      "discovery_method": "html_internal_link",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.530996+00:00",
+          "discovery_seq": 3039,
+          "requested_url": "https://sso.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.545759+00:00",
+          "discovery_seq": 3160,
+          "requested_url": "https://sso.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.545958+00:00",
+          "discovery_seq": 3163,
+          "requested_url": "https://sso.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.850620+00:00",
+          "discovery_seq": 3245,
+          "requested_url": "https://sso.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.860778+00:00",
+          "discovery_seq": 3366,
+          "requested_url": "https://sso.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.860968+00:00",
+          "discovery_seq": 3369,
+          "requested_url": "https://sso.prodigygame.com/"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://www.prodigygame.com/main-en",
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+      "parent_request_id": null,
+      "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:62ce208159dfdb9cb285ba1f73f0adfedede74db90a565dee5efb5f059dee53b:prodigy-math:3",
+      "run_id": "20261229-132225-685563",
+      "final_url": "https://sso.prodigygame.com/login",
+      "target_http_status": 202,
+      "proxy_http_status": null,
+      "content_status": "empty_content"
+    }
+  },
+  {
+    "url": "https://sso.prodigygame.com/game/login",
+    "text": "",
+    "source_type": "official",
+    "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+    "parent_request_id": null,
+    "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+    "run_id": "20261229-132225-685563",
+    "requested_url": "https://play.prodigygame.com/?_gl=1*w2l9c4*_gcl_au*MTg5NDM4NzE3Ni4xNzQyMjE4NDgx*_ga*OTIzNTU1Njk5LjE3NDIyMTg0NzY.*_ga_MXZJXY3K57*MTc0MjIxODQ3NS4xLjEuMTc0MjIyMDcwMC42MC4wLjA.",
+    "final_url": "https://sso.prodigygame.com/game/login",
+    "target_http_status": 202,
+    "proxy_http_status": null,
+    "content_status": "empty_content",
+    "usable": false,
+    "reason": "empty_page_text",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+      "run_id": "20261229-132225-685563",
+      "attempt_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4:2",
+      "sha256": "62ec81621d334802bf3d7d5e42cbaf636d3d8b59054d5c710e279006087289b3",
+      "bytes": 2055,
+      "body_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/20261229-132225-685563-3518ae75d9f50814bf50-d03d638376a4f76e5fde0ede73c0e3c32578-b14545d09935bce7-2.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/index.jsonl"
+    },
+    "body_sha256": "62ec81621d334802bf3d7d5e42cbaf636d3d8b59054d5c710e279006087289b3",
+    "material_id": "9755d08b07839c9058816ebd355899af2df5b7d2c83d9a88ce126307b20eed17",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://play.prodigygame.com/?_gl=1*w2l9c4*_gcl_au*MTg5NDM4NzE3Ni4xNzQyMjE4NDgx*_ga*OTIzNTU1Njk5LjE3NDIyMTg0NzY.*_ga_MXZJXY3K57*MTc0MjIxODQ3NS4xLjEuMTc0MjIyMDcwMC42MC4wLjA.",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://sso.prodigygame.com/next/launcher?_gl=1*w2l9c4*_gcl_au*MTg5NDM4NzE3Ni4xNzQyMjE4NDgx*_ga*OTIzNTU1Njk5LjE3NDIyMTg0NzY.*_ga_MXZJXY3K57*MTc0MjIxODQ3NS4xLjEuMTc0MjIyMDcwMC42MC4wLjA.",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 202,
+        "final_url": "https://sso.prodigygame.com/game/login",
+        "elapsed_ms": 854,
+        "outcome": "received",
+        "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+        "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+        "attempt_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "567935de0355fd2b74573d46e2c0f4d2fb5fa256e8890f773c1439ed9171c6a5",
+    "discovery_method": "html_internal_link",
+    "discovery_sources": [
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.541592+00:00",
+        "discovery_seq": 3122,
+        "requested_url": "https://play.prodigygame.com/?_gl=1*w2l9c4*_gcl_au*MTg5NDM4NzE3Ni4xNzQyMjE4NDgx*_ga*OTIzNTU1Njk5LjE3NDIyMTg0NzY.*_ga_MXZJXY3K57*MTc0MjIxODQ3NS4xLjEuMTc0MjIyMDcwMC42MC4wLjA."
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.857681+00:00",
+        "discovery_seq": 3328,
+        "requested_url": "https://play.prodigygame.com/?_gl=1*w2l9c4*_gcl_au*MTg5NDM4NzE3Ni4xNzQyMjE4NDgx*_ga*OTIzNTU1Njk5LjE3NDIyMTg0NzY.*_ga_MXZJXY3K57*MTc0MjIxODQ3NS4xLjEuMTc0MjIyMDcwMC42MC4wLjA."
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://www.prodigygame.com/main-en",
+    "provenance": {
+      "url_id": "567935de0355fd2b74573d46e2c0f4d2fb5fa256e8890f773c1439ed9171c6a5",
+      "source_type": "official",
+      "discovery_method": "html_internal_link",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.541592+00:00",
+          "discovery_seq": 3122,
+          "requested_url": "https://play.prodigygame.com/?_gl=1*w2l9c4*_gcl_au*MTg5NDM4NzE3Ni4xNzQyMjE4NDgx*_ga*OTIzNTU1Njk5LjE3NDIyMTg0NzY.*_ga_MXZJXY3K57*MTc0MjIxODQ3NS4xLjEuMTc0MjIyMDcwMC42MC4wLjA."
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.857681+00:00",
+          "discovery_seq": 3328,
+          "requested_url": "https://play.prodigygame.com/?_gl=1*w2l9c4*_gcl_au*MTg5NDM4NzE3Ni4xNzQyMjE4NDgx*_ga*OTIzNTU1Njk5LjE3NDIyMTg0NzY.*_ga_MXZJXY3K57*MTc0MjIxODQ3NS4xLjEuMTc0MjIyMDcwMC42MC4wLjA."
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://www.prodigygame.com/main-en",
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+      "parent_request_id": null,
+      "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:d03d638376a4f76e5fde0ede73c0e3c3257869ef6e850f184caccd4c46f1ee86:prodigy-math:4",
+      "run_id": "20261229-132225-685563",
+      "final_url": "https://sso.prodigygame.com/game/login",
+      "target_http_status": 202,
+      "proxy_http_status": null,
+      "content_status": "empty_content"
+    }
+  },
+  {
+    "url": "https://sso.prodigygame.com/game/login",
+    "text": "",
+    "source_type": "official",
+    "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+    "parent_request_id": null,
+    "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+    "run_id": "20261229-132225-685563",
+    "requested_url": "https://play.prodigygame.com/",
+    "final_url": "https://sso.prodigygame.com/game/login",
+    "target_http_status": 202,
+    "proxy_http_status": null,
+    "content_status": "empty_content",
+    "usable": false,
+    "reason": "empty_page_text",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+      "run_id": "20261229-132225-685563",
+      "attempt_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5:2",
+      "sha256": "fd9fa2f0ed90f4ef326610f08e134c7ca152f80aa93cc6e871ed283bb5af4214",
+      "bytes": 2055,
+      "body_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/20261229-132225-685563-3518ae75d9f50814bf50-b67f5f46a779ab00cd1a69c6d9d8f4ef894e-e7b4eadf44fc1bc7-2.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/index.jsonl"
+    },
+    "body_sha256": "fd9fa2f0ed90f4ef326610f08e134c7ca152f80aa93cc6e871ed283bb5af4214",
+    "material_id": "259978d7962d62c8909ade80f3b4353545fb8a95cd6c488996e1882152d55cd2",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://play.prodigygame.com/",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://sso.prodigygame.com/next/launcher",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 202,
+        "final_url": "https://sso.prodigygame.com/game/login",
+        "elapsed_ms": 852,
+        "outcome": "received",
+        "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+        "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+        "attempt_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "5e573973306f58589bd0551160254c3d7ea0b4abaddcd6927d5f4beb36ecef61",
+    "discovery_method": "html_internal_link",
+    "discovery_sources": [
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.529691+00:00",
+        "discovery_seq": 3029,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.530575+00:00",
+        "discovery_seq": 3034,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.534358+00:00",
+        "discovery_seq": 3076,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.539587+00:00",
+        "discovery_seq": 3108,
+        "requested_url": "https://play.prodigygame.com"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.545694+00:00",
+        "discovery_seq": 3159,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.545820+00:00",
+        "discovery_seq": 3161,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.849831+00:00",
+        "discovery_seq": 3235,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.850304+00:00",
+        "discovery_seq": 3240,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.853742+00:00",
+        "discovery_seq": 3282,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.856403+00:00",
+        "discovery_seq": 3314,
+        "requested_url": "https://play.prodigygame.com"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.860706+00:00",
+        "discovery_seq": 3365,
+        "requested_url": "https://play.prodigygame.com/"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:30.860839+00:00",
+        "discovery_seq": 3367,
+        "requested_url": "https://play.prodigygame.com/"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://www.prodigygame.com/main-en",
+    "provenance": {
+      "url_id": "5e573973306f58589bd0551160254c3d7ea0b4abaddcd6927d5f4beb36ecef61",
+      "source_type": "official",
+      "discovery_method": "html_internal_link",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.529691+00:00",
+          "discovery_seq": 3029,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.530575+00:00",
+          "discovery_seq": 3034,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.534358+00:00",
+          "discovery_seq": 3076,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.539587+00:00",
+          "discovery_seq": 3108,
+          "requested_url": "https://play.prodigygame.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.545694+00:00",
+          "discovery_seq": 3159,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.545820+00:00",
+          "discovery_seq": 3161,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.849831+00:00",
+          "discovery_seq": 3235,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.850304+00:00",
+          "discovery_seq": 3240,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.853742+00:00",
+          "discovery_seq": 3282,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.856403+00:00",
+          "discovery_seq": 3314,
+          "requested_url": "https://play.prodigygame.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.860706+00:00",
+          "discovery_seq": 3365,
+          "requested_url": "https://play.prodigygame.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en?direct=true",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:30.860839+00:00",
+          "discovery_seq": 3367,
+          "requested_url": "https://play.prodigygame.com/"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://www.prodigygame.com/main-en",
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+      "parent_request_id": null,
+      "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:b67f5f46a779ab00cd1a69c6d9d8f4ef894e5fd6a10f7ee83bd2eb92db25227b:prodigy-math:5",
+      "run_id": "20261229-132225-685563",
+      "final_url": "https://sso.prodigygame.com/game/login",
+      "target_http_status": 202,
+      "proxy_http_status": null,
+      "content_status": "empty_content"
+    }
+  },
+  {
+    "url": "https://sso.prodigygame.com/game/login",
+    "text": "",
+    "source_type": "official",
+    "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+    "parent_request_id": null,
+    "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+    "run_id": "20261229-132225-685563",
+    "requested_url": "https://play.prodigygame.com/?suggested_lang=pt",
+    "final_url": "https://sso.prodigygame.com/game/login",
+    "target_http_status": 202,
+    "proxy_http_status": null,
+    "content_status": "empty_content",
+    "usable": false,
+    "reason": "empty_page_text",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+      "run_id": "20261229-132225-685563",
+      "attempt_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9:2",
+      "sha256": "c858b1f2f0d71d331d67eb00d896b5ca8ba50db0c6ebb53e79d75b64485d9dff",
+      "bytes": 2055,
+      "body_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/20261229-132225-685563-3518ae75d9f50814bf50-6b83bc75f23111b82773fe56fc6201f29536-24fba5186f66a2ae-2.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/index.jsonl"
+    },
+    "body_sha256": "c858b1f2f0d71d331d67eb00d896b5ca8ba50db0c6ebb53e79d75b64485d9dff",
+    "material_id": "fb521e9860296593b6d262ef24f1d968ccf0dfa8793e8845e225051e3c9ddbc3",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://play.prodigygame.com/?suggested_lang=pt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://sso.prodigygame.com/next/launcher?suggested_lang=pt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 202,
+        "final_url": "https://sso.prodigygame.com/game/login",
+        "elapsed_ms": 861,
+        "outcome": "received",
+        "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+        "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+        "attempt_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "95cd9261969b70253e3edda032af37c4da8dc3600d6d8a34f9396effed6f66c2",
+    "discovery_method": "html_internal_link",
+    "discovery_sources": [
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/pt/prodigy-newsroom/prodigy-named-winner-in-district-administration-top-edtech-products-of-2026",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:34.428675+00:00",
+        "discovery_seq": 3428,
+        "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/pt/prodigy-newsroom/prodigy-named-winner-in-district-administration-top-edtech-products-of-2026",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:34.441042+00:00",
+        "discovery_seq": 3483,
+        "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/pt/web/winter-act-10123",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:34.947805+00:00",
+        "discovery_seq": 3528,
+        "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/pt/web/winter-act-10123",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:34.952751+00:00",
+        "discovery_seq": 3581,
+        "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://www.prodigygame.com/pt/prodigy-newsroom/prodigy-named-winner-in-district-administration-top-edtech-products-of-2026",
+    "provenance": {
+      "url_id": "95cd9261969b70253e3edda032af37c4da8dc3600d6d8a34f9396effed6f66c2",
+      "source_type": "official",
+      "discovery_method": "html_internal_link",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/pt/prodigy-newsroom/prodigy-named-winner-in-district-administration-top-edtech-products-of-2026",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:34.428675+00:00",
+          "discovery_seq": 3428,
+          "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/pt/prodigy-newsroom/prodigy-named-winner-in-district-administration-top-edtech-products-of-2026",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:34.441042+00:00",
+          "discovery_seq": 3483,
+          "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/pt/web/winter-act-10123",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:34.947805+00:00",
+          "discovery_seq": 3528,
+          "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/pt/web/winter-act-10123",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:34.952751+00:00",
+          "discovery_seq": 3581,
+          "requested_url": "https://play.prodigygame.com?suggested_lang=pt"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://www.prodigygame.com/pt/prodigy-newsroom/prodigy-named-winner-in-district-administration-top-edtech-products-of-2026",
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+      "parent_request_id": null,
+      "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:6b83bc75f23111b82773fe56fc6201f29536cc9718d8b523016cb4f7c413fd3a:prodigy-math:9",
+      "run_id": "20261229-132225-685563",
+      "final_url": "https://sso.prodigygame.com/game/login",
+      "target_http_status": 202,
+      "proxy_http_status": null,
+      "content_status": "empty_content"
+    }
+  },
+  {
+    "url": "https://www.prodigygame.com/main-en?direct=true",
+    "text": "Prodigy Math | Boost Student Learning & Love of Math Parents Getting Started Overview Explore Memberships State Challenge Resources Research Blog Support Make screen time learning time. Learn more Teachers Getting Started Overview Create free account Curriculum Math Facts State Challenge Resources Research Downloadables Blog Trust Safety & Privacy Support Your free classroom math tool. Create account Admins Homeschoolers Getting Started Overview Grant Funds Charter Schools Resources Research Blog Support Your homeschool math prep, solved. Learn more Game Games Prodigy Math Math Facts Prodigy English Arcadia Explore Memberships Resources Blog Support Your adventure awaits. Play now English Español Português Log in Play now English Español Português Log in Parents Getting Started Overview Explore memberships State Challenge Resources Research Blog Support Teachers Getting Started Overview Create free account Curriculum Math Facts State Challenge Resources Research Downloadables Blog Trust Safety & Privacy Support Administrators Homeschoolers Getting Started Overview Grant funds Charter schools Resources Research Blog Support Games Games Prodigy Math Math Facts Prodigy English Arcadia Explore Memberships Resources Blog Support Play now Make Math and English fun for kids With Prodigy, kids practice standards-aligned skills in Math and English as they play our fun, adaptive learning games. All with teacher and parent tools to support their learning in class and at home. Teachers, get full access for free Parents, explore memberships Trusted by almost 800,000 teachers in more than 70,000 schools \"Prodigy is a great way to get kids who don't like math into math.\" Caralena Luthi Parent \"In less than 12 months... I’ve got kids that have elevated two to three grade levels. That’s huge when you look at those kids who’ve grown three grade levels with everything that’s going on.\" Stephen P. 5th Grade Teacher \"Having access to Prodigy really helps supplement our math learning and tells me what areas of the curriculum I need to add more focus on. I think all teachers should use Prodigy if possible because it is an amazing learning tool.\" Monique G. 6th Grade Teacher *In one survey of parents commissioned by Prodigy Education. Our mission is to help every student in the world love learning! That’s why all of our standards-aligned educational math and English content is free and students can play Prodigy at school or at home. Teachers Here's how nearly one million teachers use Prodigy in the classroom at no cost! Help students master math standards with a fun and engaging gameplay experience Adjust and align Prodigy's in-game math content with your lesson plans Track student development to decide where to best spend your time No trial period, no hidden costs for educators. Our optional parent memberships ensure Prodigy stays free for all teachers. ‍ Prodigy for Teachers 2X Students reported an average of twice the level of math enjoyment in just a few months 68% In one school district, students mastered an average of 68% more math skills per month . 96% 96%** of parents and teachers were satisfied with the educational impact of Prodigy Math. **Based on a survey of parents and a survey of teachers commissioned by Prodigy Education. Parents Invest in your child's learning journey with engaging games that make learning fun! Help your child improve their math skills and confidence in a fun, safe and secure environment Motivate learning, track their progress and inspire them to practice new skills Get insights into their classroom progress with a Prodigy parent account Optional Prodigy memberships provide additional features that are engaging and promote more math practice - and they also help us keep Prodigy free for all teachers! ‍ Prodigy for Parents Learning made fun, in more ways than one Our safe, curriculum-aligned games make online learning an adventure! Prodigy Math Discover the magic of math! Players embark on a journey filled with quests, battles, spells and rewards. Every battle brings more skill-building math questions for students to solve. Discover Prodigy Math Prodigy English Power your imagination! Create a custom-built world through reading and language practice. Every correct answer gives students more energy to gather supplies and build up your village. Explore Prodigy English Aligned to your curriculum Prodigy Math provides comprehensive math curriculum coverage, including Common Core, TEKS and many more state-specific standards. Prodigy English also aligns with Common Core, with more skills and coverage on the way! See your Math curriculum See your English curriculum Ready to kickstart a learning adventure? Create a free account Prodigy About Us Careers News More Info Blog Research Trust Math Curriculum English Curriculum Solutions Play Prodigy Math Memberships English Memberships Homeschool & Grant Funds Support Parents Teachers Students Privacy Policy for Parents and Educators Privacy Policy for Students Terms of Use Cookies Settings Language English Español Português I’m a student Power your creativity or go on an adventure with Prodigy Math and English games. Play Prodigy I’m an educator Engage students and discover learning insights with game-based learning. Prodigy for educators I’m a parent Invest in your child's learning journey with engaging games that make learning fun! Prodigy for parents Your privacy is important to us. Like most websites and online services, Prodigy collects cookies to provide the most fulfilling experience when you visit our website. For more information, please ask your parents to visit our Terms of Use and Privacy Policy . Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Save 50% on annual memberships this holiday season! 🎁 Parents Getting Started Explore Memberships How it works The State Challenge Resources Research Blog Support Make screen time learning time. Learn more Educators Getting Started Create Account How It Works Curriculum State Challenge Resources Research Downloadables Blog Support Your FREE classroom math tool. Get Started Admins Homeschoolers Getting Started Explore Memberships How it works Grant funds Charter schools Resources Research Blog Support Your homeschool math prep, solved. Learn more Game Games Prodigy Math Prodigy English Explore Memberships Resources Blog Support Your adventure awaits. Play now Log in Play now Log in Parents Getting Started Explore memberships How it works State Challenge Resources Research Blog Support Educators Getting Started Create Account How It Works Curriculum State Challenge Resources Research Downloadables Blog Support Administrators Homeschool Getting Started Explore Memberships How It Works Grant funds Charter schools Resources Research Blog Support Game Games Prodigy Math Prodigy English Explore Memberships Resources Blog Support Play now",
+    "source_type": "official",
+    "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+    "parent_request_id": null,
+    "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+    "run_id": "20261229-132225-685563",
+    "requested_url": "https://www.prodigygame.com/?direct=true",
+    "final_url": "https://www.prodigygame.com/main-en?direct=true",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "content_status": "duplicate_content",
+    "usable": false,
+    "reason": "identical_text_as_earlier_page",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+      "run_id": "20261229-132225-685563",
+      "attempt_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2:1",
+      "sha256": "449c81bef7e0960bbc67faefce86a24db7cf94d72a9bc48435b8015492f9a257",
+      "bytes": 233809,
+      "body_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/20261229-132225-685563-3518ae75d9f50814bf50-065be5de12fd15a73b231479a99e0c4895bb-e841a966479b8f23-1.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/prodigy-math/gemini-runs/20261229-132225-685563/raw-http/index.jsonl"
+    },
+    "body_sha256": "449c81bef7e0960bbc67faefce86a24db7cf94d72a9bc48435b8015492f9a257",
+    "material_id": "603c7e350fe5d44d1583a1f0e42d6fcc2d7a76d9555059864a34e7db79fa7800",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.prodigygame.com/?direct=true",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.prodigygame.com/main-en?direct=true",
+        "elapsed_ms": 700,
+        "outcome": "received",
+        "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+        "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+        "attempt_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "5c3d9ecf649c1e1122d90d4df3835d3b56b8b692f7f6c3f5e018de56730987bd",
+    "discovery_method": "html_internal_link",
+    "discovery_sources": [
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://www.prodigygame.com/main-en",
+        "source_sitemap_url": null,
+        "discovered_at": "2026-12-29T13:22:29.523818+00:00",
+        "discovery_seq": 2994,
+        "requested_url": "https://www.prodigygame.com/?direct=true"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://www.prodigygame.com/main-en",
+    "provenance": {
+      "url_id": "5c3d9ecf649c1e1122d90d4df3835d3b56b8b692f7f6c3f5e018de56730987bd",
+      "source_type": "official",
+      "discovery_method": "html_internal_link",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.prodigygame.com/main-en",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T13:22:29.523818+00:00",
+          "discovery_seq": 2994,
+          "requested_url": "https://www.prodigygame.com/?direct=true"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://www.prodigygame.com/main-en",
+      "request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+      "parent_request_id": null,
+      "root_request_id": "20261229-132225-685563:3518ae75d9f50814bf50:065be5de12fd15a73b231479a99e0c4895bb612792f3a3b8d780fc9906a5c584:prodigy-math:2",
+      "run_id": "20261229-132225-685563",
+      "final_url": "https://www.prodigygame.com/main-en?direct=true",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content"
+    }
+  }
+]

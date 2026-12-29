@@ -1,0 +1,556 @@
+[
+  {
+    "url": "https://familytime.io/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "0580075695dc2b8c6828503423782dafda29ccf11b45edcc44416e9855497201",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/robots.txt",
+        "elapsed_ms": 700,
+        "outcome": "received",
+        "request_id": "0580075695dc2b8c6828503423782dafda29ccf11b45edcc44416e9855497201",
+        "root_request_id": "0580075695dc2b8c6828503423782dafda29ccf11b45edcc44416e9855497201",
+        "attempt_request_id": "0580075695dc2b8c6828503423782dafda29ccf11b45edcc44416e9855497201",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "dd1c195bbf1b9983acb4b4268ce89ac89d98490369c8895b83a61bd4159415f5",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/0580075695dc2b8c6828503423782dafda29ccf11b45edcc44416e9855497201-c7d8832e55024e4d-0.body",
+      "bytes": 1709,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 4
+  },
+  {
+    "url": "https://familytime.io/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f910473bcf2515960f896e87dc1f8a11e64d596a4abf17b693550790b8d0cf46",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemap.xml",
+        "elapsed_ms": 716,
+        "outcome": "received",
+        "request_id": "f910473bcf2515960f896e87dc1f8a11e64d596a4abf17b693550790b8d0cf46",
+        "root_request_id": "f910473bcf2515960f896e87dc1f8a11e64d596a4abf17b693550790b8d0cf46",
+        "attempt_request_id": "f910473bcf2515960f896e87dc1f8a11e64d596a4abf17b693550790b8d0cf46",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c1cc60ba3f4dbae3a5b3612e2537e64d044ff1a639f3fe464e07e1b9ab19c645",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/f910473bcf2515960f896e87dc1f8a11e64d596a4abf17b693550790b8d0cf46-a6bcb368f31fc060-0.body",
+      "bytes": 1326,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 10
+  },
+  {
+    "url": "https://familytime.io/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e63fc2be0d4c651faadd631d02138003bc4306059c01a7f2fe3fbd9346b04de6",
+    "run_id": "20261229-132930-321427",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "e63fc2be0d4c651faadd631d02138003bc4306059c01a7f2fe3fbd9346b04de6",
+        "root_request_id": "e63fc2be0d4c651faadd631d02138003bc4306059c01a7f2fe3fbd9346b04de6",
+        "attempt_request_id": "e63fc2be0d4c651faadd631d02138003bc4306059c01a7f2fe3fbd9346b04de6",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://familytime.io/sitemap_index.xml",
+        "received_at": "2026-12-29T13:29:32Z",
+        "elapsed_ms": 715,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "454097bed26c4e57aa4f1ce2bb90fd8bc456f3c1cb1b70c11067f9965572143c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/e63fc2be0d4c651faadd631d02138003bc4306059c01a7f2fe3fbd9346b04de6-1a9b21bb51c63c1c-0.body",
+      "bytes": 4243,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://familytime.io",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://familytime.io/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "bc9f57ae7cb2fd498b03a8c53e23abf7fa4d04948dfd3e6072fe0c6f63baadf3",
+    "run_id": "20261229-132930-321427",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "bc9f57ae7cb2fd498b03a8c53e23abf7fa4d04948dfd3e6072fe0c6f63baadf3",
+        "root_request_id": "bc9f57ae7cb2fd498b03a8c53e23abf7fa4d04948dfd3e6072fe0c6f63baadf3",
+        "attempt_request_id": "bc9f57ae7cb2fd498b03a8c53e23abf7fa4d04948dfd3e6072fe0c6f63baadf3",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://familytime.io/sitemap-index.xml",
+        "received_at": "2026-12-29T13:29:33Z",
+        "elapsed_ms": 728,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "454097bed26c4e57aa4f1ce2bb90fd8bc456f3c1cb1b70c11067f9965572143c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/bc9f57ae7cb2fd498b03a8c53e23abf7fa4d04948dfd3e6072fe0c6f63baadf3-34e4585365ab6513-0.body",
+      "bytes": 4243,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://familytime.io",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://familytime.io/sitemaps/en.xml",
+    "resource_kind": "sitemap",
+    "request_id": "338d13d2f785bcbf8498d5c400da78a1b7830ce0bda77863da5e1ad4a0e437cc",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/en.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/en.xml",
+        "elapsed_ms": 905,
+        "outcome": "received",
+        "request_id": "338d13d2f785bcbf8498d5c400da78a1b7830ce0bda77863da5e1ad4a0e437cc",
+        "root_request_id": "338d13d2f785bcbf8498d5c400da78a1b7830ce0bda77863da5e1ad4a0e437cc",
+        "attempt_request_id": "338d13d2f785bcbf8498d5c400da78a1b7830ce0bda77863da5e1ad4a0e437cc",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "6001654599194ae38f6f26699478f00f5d0f82080f8a6e0a10b0faf5e0ef047b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/338d13d2f785bcbf8498d5c400da78a1b7830ce0bda77863da5e1ad4a0e437cc-fef124139a47a4fc-0.body",
+      "bytes": 25683,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/es.xml",
+    "resource_kind": "sitemap",
+    "request_id": "3daa521c0acffb9a1050e0210a4a6bde732a9f82e977d6cdbd1a75c913c645b8",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/es.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/es.xml",
+        "elapsed_ms": 894,
+        "outcome": "received",
+        "request_id": "3daa521c0acffb9a1050e0210a4a6bde732a9f82e977d6cdbd1a75c913c645b8",
+        "root_request_id": "3daa521c0acffb9a1050e0210a4a6bde732a9f82e977d6cdbd1a75c913c645b8",
+        "attempt_request_id": "3daa521c0acffb9a1050e0210a4a6bde732a9f82e977d6cdbd1a75c913c645b8",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e6ec2c5cf96cb99d5bc31c6a63cb39ae07fc80509c91fbf83721408038b436d5",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/3daa521c0acffb9a1050e0210a4a6bde732a9f82e977d6cdbd1a75c913c645b8-f29ea8be854d9395-0.body",
+      "bytes": 25990,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/ja.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6f4ef613bdd66b1ee13c0887ea55ae5281b0c20e87a985bae7f08212b4fae83d",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/ja.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/ja.xml",
+        "elapsed_ms": 904,
+        "outcome": "received",
+        "request_id": "6f4ef613bdd66b1ee13c0887ea55ae5281b0c20e87a985bae7f08212b4fae83d",
+        "root_request_id": "6f4ef613bdd66b1ee13c0887ea55ae5281b0c20e87a985bae7f08212b4fae83d",
+        "attempt_request_id": "6f4ef613bdd66b1ee13c0887ea55ae5281b0c20e87a985bae7f08212b4fae83d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "2214540b2c4791fa7c7fa7e8173bde90c79d1b98816706901b0faf8552a3448f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/6f4ef613bdd66b1ee13c0887ea55ae5281b0c20e87a985bae7f08212b4fae83d-1327e5946eb3064a-0.body",
+      "bytes": 25991,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/pt.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d331c9134081581f5ab85b282d855b607e835fdba3ca2161b4182eadb14fbe0c",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/pt.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/pt.xml",
+        "elapsed_ms": 889,
+        "outcome": "received",
+        "request_id": "d331c9134081581f5ab85b282d855b607e835fdba3ca2161b4182eadb14fbe0c",
+        "root_request_id": "d331c9134081581f5ab85b282d855b607e835fdba3ca2161b4182eadb14fbe0c",
+        "attempt_request_id": "d331c9134081581f5ab85b282d855b607e835fdba3ca2161b4182eadb14fbe0c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "bffc633abc2ca408ecc5952b2264da54b35928e44d58e4e237ab18769306e355",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/d331c9134081581f5ab85b282d855b607e835fdba3ca2161b4182eadb14fbe0c-e623ffccb3dab8e4-0.body",
+      "bytes": 25992,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/fi.xml",
+    "resource_kind": "sitemap",
+    "request_id": "04a583ddffc736436e295a8c708f5c5c78da5e02af7adb351c1943be0d17d673",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/fi.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/fi.xml",
+        "elapsed_ms": 890,
+        "outcome": "received",
+        "request_id": "04a583ddffc736436e295a8c708f5c5c78da5e02af7adb351c1943be0d17d673",
+        "root_request_id": "04a583ddffc736436e295a8c708f5c5c78da5e02af7adb351c1943be0d17d673",
+        "attempt_request_id": "04a583ddffc736436e295a8c708f5c5c78da5e02af7adb351c1943be0d17d673",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "cf139bb44724e5f79de1c048f154bb8e6692de577fd56c85d910675c24207eab",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/04a583ddffc736436e295a8c708f5c5c78da5e02af7adb351c1943be0d17d673-29c8a1c5efcc0f8e-0.body",
+      "bytes": 25991,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/de.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ff395558787b99253998e1d2f650d353db1efe5625f3c49104e8cbb5351f3dd0",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/de.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/de.xml",
+        "elapsed_ms": 887,
+        "outcome": "received",
+        "request_id": "ff395558787b99253998e1d2f650d353db1efe5625f3c49104e8cbb5351f3dd0",
+        "root_request_id": "ff395558787b99253998e1d2f650d353db1efe5625f3c49104e8cbb5351f3dd0",
+        "attempt_request_id": "ff395558787b99253998e1d2f650d353db1efe5625f3c49104e8cbb5351f3dd0",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ff3e5d49e5c716038d00d0ea122e82e65d8298e4da8d92ea95891cc957f8ef29",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/ff395558787b99253998e1d2f650d353db1efe5625f3c49104e8cbb5351f3dd0-6cc44c50c62b1e24-0.body",
+      "bytes": 25991,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/fr.xml",
+    "resource_kind": "sitemap",
+    "request_id": "9334f4998d1096697e945ad211220b12463dd7c4e60205c195fe374bfff0e6a1",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/fr.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/fr.xml",
+        "elapsed_ms": 888,
+        "outcome": "received",
+        "request_id": "9334f4998d1096697e945ad211220b12463dd7c4e60205c195fe374bfff0e6a1",
+        "root_request_id": "9334f4998d1096697e945ad211220b12463dd7c4e60205c195fe374bfff0e6a1",
+        "attempt_request_id": "9334f4998d1096697e945ad211220b12463dd7c4e60205c195fe374bfff0e6a1",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8b4f56bef55819143b3b68e4fcc064ea08ee27755e7e80462b75c13b543a17d4",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/9334f4998d1096697e945ad211220b12463dd7c4e60205c195fe374bfff0e6a1-4833ba91974b097d-0.body",
+      "bytes": 25991,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/it.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f78fe396f16fd21f106ba137619b7fa229526a46dd5bb9307be11c5a2117980e",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/it.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/it.xml",
+        "elapsed_ms": 894,
+        "outcome": "received",
+        "request_id": "f78fe396f16fd21f106ba137619b7fa229526a46dd5bb9307be11c5a2117980e",
+        "root_request_id": "f78fe396f16fd21f106ba137619b7fa229526a46dd5bb9307be11c5a2117980e",
+        "attempt_request_id": "f78fe396f16fd21f106ba137619b7fa229526a46dd5bb9307be11c5a2117980e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4eaca00a3eb849895eb78664dc2eff60a4e7ea6d52056608d1c01c56b959faac",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/f78fe396f16fd21f106ba137619b7fa229526a46dd5bb9307be11c5a2117980e-b5bc4ce867dd479c-0.body",
+      "bytes": 25991,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/ar.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7396aaeaefeb6512004442f0d9f7b4bd7d15094f3117ce0a14b46a7ceb0b37d0",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/ar.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/ar.xml",
+        "elapsed_ms": 906,
+        "outcome": "received",
+        "request_id": "7396aaeaefeb6512004442f0d9f7b4bd7d15094f3117ce0a14b46a7ceb0b37d0",
+        "root_request_id": "7396aaeaefeb6512004442f0d9f7b4bd7d15094f3117ce0a14b46a7ceb0b37d0",
+        "attempt_request_id": "7396aaeaefeb6512004442f0d9f7b4bd7d15094f3117ce0a14b46a7ceb0b37d0",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f9c12e55a60653391f7cd72b1f9a5d5c1e9270bea683c8390a796335d7f66e1f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/7396aaeaefeb6512004442f0d9f7b4bd7d15094f3117ce0a14b46a7ceb0b37d0-652e92c285819f62-0.body",
+      "bytes": 25991,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://familytime.io/sitemaps/zh.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f8db0835c2c04dafdb24678fc13dfe8fa24893fe74b76cbdf893238bb5e1841d",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://familytime.io/sitemaps/zh.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://familytime.io/sitemaps/zh.xml",
+        "elapsed_ms": 909,
+        "outcome": "received",
+        "request_id": "f8db0835c2c04dafdb24678fc13dfe8fa24893fe74b76cbdf893238bb5e1841d",
+        "root_request_id": "f8db0835c2c04dafdb24678fc13dfe8fa24893fe74b76cbdf893238bb5e1841d",
+        "attempt_request_id": "f8db0835c2c04dafdb24678fc13dfe8fa24893fe74b76cbdf893238bb5e1841d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8223c94b39a07e5fbb60f049148b4889086e9e897bb3c884a1e5197dae68b4b2",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/f8db0835c2c04dafdb24678fc13dfe8fa24893fe74b76cbdf893238bb5e1841d-5342809080718e55-0.body",
+      "bytes": 25992,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://familytime.io/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://dashboard.familytime.io/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "97f98526cd8e2be788e0bdea84dd1dcec981ac472b397a3902a9d72f566cc3a7",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://dashboard.familytime.io/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://dashboard.familytime.io/robots.txt",
+        "elapsed_ms": 697,
+        "outcome": "received",
+        "request_id": "97f98526cd8e2be788e0bdea84dd1dcec981ac472b397a3902a9d72f566cc3a7",
+        "root_request_id": "97f98526cd8e2be788e0bdea84dd1dcec981ac472b397a3902a9d72f566cc3a7",
+        "attempt_request_id": "97f98526cd8e2be788e0bdea84dd1dcec981ac472b397a3902a9d72f566cc3a7",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/97f98526cd8e2be788e0bdea84dd1dcec981ac472b397a3902a9d72f566cc3a7-664614bf38fd5587-0.body",
+      "bytes": 24,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://corejr.familytime.io/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "055dfcd8c42175d0bef2be3214550600705bf91d9223f8883bd8e47f6d5c3f68",
+    "run_id": "20261229-132930-321427",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://corejr.familytime.io/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://corejr.familytime.io/robots.txt",
+        "elapsed_ms": 696,
+        "outcome": "received",
+        "request_id": "055dfcd8c42175d0bef2be3214550600705bf91d9223f8883bd8e47f6d5c3f68",
+        "root_request_id": "055dfcd8c42175d0bef2be3214550600705bf91d9223f8883bd8e47f6d5c3f68",
+        "attempt_request_id": "055dfcd8c42175d0bef2be3214550600705bf91d9223f8883bd8e47f6d5c3f68",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/familytime/gemini-runs/20261229-132930-321427/raw-http/055dfcd8c42175d0bef2be3214550600705bf91d9223f8883bd8e47f6d5c3f68-f5510843b0c2d95d-0.body",
+      "bytes": 24,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  }
+]

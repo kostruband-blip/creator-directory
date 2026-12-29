@@ -1,0 +1,127 @@
+{
+  "slug": "epic",
+  "itemName": "Epic!",
+  "runId": "20261229-134105-641542",
+  "evaluatedAt": "2026-12-29T13:52:09Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 2,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 9,
+    "run_id": "20261229-134105-641542"
+  },
+  "publishable": false,
+  "supportedCount": 13,
+  "rejectedCount": 2,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Epic! — это огромная цифровая библиотека с книгами и видео для детей до 12 лет. Она выручает дома и на учебе, помогая занять ребенка полезным чтением в любое время.",
+    "pros": [
+      "Больше 40 тысяч книг и роликов от сотен издателей со всего мира.",
+      "Есть знакомые бренды вроде Lego и National Geographic, а также свои оригинальные истории.",
+      "Учителя уже собрали удобные тематические подборки для детей."
+    ],
+    "tradeoffs": [
+      "Весь контент рассчитан строго на детей до 12 лет — для подростков старше материалов нет.",
+      "Нужно учесть, что это чисто цифровой формат, поэтому все книги и видео доступны только через экран устройства."
+    ],
+    "verdict": "Сервис отлично подойдет семьям с детьми помладше для учебы и досуга. Если ребенок уже старше 12 лет, стоит поискать другие варианты.",
+    "faq": [
+      {
+        "q": "А можно сначала попробовать сервис бесплатно?",
+        "a": "Да, для семей предусмотрен бесплатный пробный период, а педагоги могут пользоваться платформой бесплатно."
+      },
+      {
+        "q": "На какой возраст вообще рассчитаны все эти книги?",
+        "a": "Вся платформа создана специально для детей в возрасте 12 лет и младше."
+      },
+      {
+        "q": "Где искать подходящие по возрасту книги?",
+        "a": "Для каждой книги или видео может указываться информация о рекомендуемом возрасте, времени чтения, уровне AR и Lexile."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 13. Подтверждённых шагов сценариев нет. Источников загружено: 24; проверено 2026-12-29.",
+    "claim_verification": {
+      "supported_claims": 13
+    },
+    "run_id": "20261229-134105-641542",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-614f946db459",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Пользователи могут искать книги, отфильтрованные по возрасту: 5, 6, 7, 8, 9 и 10+ лет.",
+      "reason": "missing_numbers_in_excerpt:10,5,6,7,8,9"
+    },
+    {
+      "id": "clm-b0e8973fbd72",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "В библиотеке представлены книги на разных языках, включая испанский.",
+      "reason": "В тексте есть испаноязычное название ('Mi dragon y yo' и фраза со знаком вопроса), но прямого подтверждения наличия книг на разных языках нет."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-epic-1",
+    "itemId": "epic",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Epic!: draft v1 (13 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-5789d6d5ffb3",
+      "clm-3443309d31cb",
+      "clm-a89d37c76f2b",
+      "clm-b1baffd8f52e",
+      "clm-ff35be25cef0",
+      "clm-d3f39591039e",
+      "clm-4b06489931e4",
+      "clm-03b0e7e2d5e4",
+      "clm-b636d57fac3b",
+      "clm-59428a5d6fd1",
+      "clm-49749d856d84",
+      "clm-e6b129152a28",
+      "clm-f80c71db1a35"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-29T13:52:09Z"
+  }
+}

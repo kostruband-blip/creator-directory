@@ -156,6 +156,16 @@ _SCOPE_PATTERNS = (
     re.compile(r"модуль", re.I),
     re.compile(r"опция", re.I),
     re.compile(r"деятельность", re.I),
+    # Бесплатная замена деталей / комплектующих / игровых элементов — это
+    # бесплатность части продукта (scope), а не всего продукта.
+    re.compile(r"\breplacements?\b", re.I),
+    re.compile(r"\breplace\w*\b[^.;]{0,80}\bfree\s+of\s+charge\b", re.I),
+    re.compile(r"\bgame\s+pieces?\b", re.I),
+    re.compile(r"\bspare\s+parts?\b", re.I),
+    re.compile(r"\bparts?\b", re.I),
+    re.compile(r"бесплатн\w*\s+замен\w*", re.I),
+    re.compile(r"замен\w*\s+(?:деталей|детали|деталь|комплектующ\w*|запчаст\w*|элемент\w*)", re.I),
+    re.compile(r"игров\w*\s+элемент\w*", re.I),
 )
 
 # Обязательная оплата (mandatory_payment): оплата REQUIRED для использования

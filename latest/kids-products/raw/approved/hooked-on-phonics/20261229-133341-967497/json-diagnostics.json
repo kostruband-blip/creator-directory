@@ -1,0 +1,152 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/capability.attempt-0.txt",
+      "response_hash": "8a72114e7d3222aab1098aaaa79458065a04f67b7675ed8891e6b59bb91e5731",
+      "received_at": "2026-12-29T13:34:27Z",
+      "bytes": 5282,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/pricing.attempt-0.txt",
+      "response_hash": "e703c703adfa279a9fcf6d82e4a1b618fd2eefaa5225abb12968d8727a3a008f",
+      "received_at": "2026-12-29T13:34:35Z",
+      "bytes": 6637,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $.claims[4].statement: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[4].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/pricing.attempt-1.txt",
+      "response_hash": "6dec5b7a55fb8fbb146ac9b9dcea8e1f5a5b1d7901ac47589073cdbd11f29365",
+      "received_at": "2026-12-29T13:34:52Z",
+      "bytes": 4430,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/limit.attempt-0.txt",
+      "response_hash": "5582eac3e8177b8da00ea8236ded6be8618630f88183ed269f1bb82d411016c3",
+      "received_at": "2026-12-29T13:35:02Z",
+      "bytes": 4540,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/audience.attempt-0.txt",
+      "response_hash": "f6e0047f6371501dd54f87ecc1f2cee17a58b33301e8b3da8022e5bd9e5c7f98",
+      "received_at": "2026-12-29T13:35:10Z",
+      "bytes": 2198,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/caveat.attempt-0.txt",
+      "response_hash": "2a6017934c569201fab31c7b7971d284721ed25899cbc46c874047286d46c338",
+      "received_at": "2026-12-29T13:35:18Z",
+      "bytes": 5815,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/alternative.attempt-0.txt",
+      "response_hash": "4128f30e2b0e19e5800665a7b6595f8ac2bbdbea91e94950bbe3f2ec07f022ed",
+      "received_at": "2026-12-29T13:36:00Z",
+      "bytes": 1235,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1163 (char 1162)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": []
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "alternative",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/alternative.attempt-1.txt",
+      "response_hash": "3baa102a34448c44a5e020f15118cda486d39f16cb881f4870ccce17387e0f73",
+      "received_at": "2026-12-29T13:36:28Z",
+      "bytes": 1159,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1149 (char 1148)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": []
+    },
+    {
+      "item_id": "hooked-on-phonics",
+      "section": "alternative",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/hooked-on-phonics/gemini-runs/20261229-133341-967497/alternative.attempt-2.txt",
+      "response_hash": "bbf58b324c2d62d57208aadf4c2613bdb0172a050eb163deb6777d2da1d9dd36",
+      "received_at": "2026-12-29T13:36:52Z",
+      "bytes": 12134,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    }
+  ],
+  "sections_failed": {}
+}
