@@ -1,0 +1,89 @@
+{
+  "slug": "norton-family",
+  "itemName": "Norton Family",
+  "runId": "20261229-115301-857487",
+  "evaluatedAt": "2026-12-29T11:54:50Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 1,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 5,
+    "run_id": "20261229-115301-857487"
+  },
+  "publishable": false,
+  "supportedCount": 2,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Norton Family помогает родителям следить за тем, как дети пользуются телефонами и компьютерами. Программа работает на устройствах с iPhone, Android и Windows.",
+    "pros": [
+      "Подходит для популярных платформ: iPhone, Android и Windows."
+    ],
+    "tradeoffs": [
+      "Это платное ПО с гарантией возврата денег в течение 60 дней, поэтому сначала придётся оплатить покупку, а если сервис не подойдёт, оформлять возврат."
+    ],
+    "verdict": "Сервис пригодится тем, кому нужен родительский контроль именно на устройствах iPhone, Android и Windows. Если вы сомневаетесь, подойдёт ли программа, 60-дневная гарантия возврата денег позволяет вернуть средства.",
+    "faq": [
+      {
+        "q": "Можно ли вернуть деньги, если программа нам не подойдёт?",
+        "a": "Да, компания даёт 60-дневную гарантию возврата денег на свои продукты."
+      },
+      {
+        "q": "На каких устройствах будет работать контроль?",
+        "a": "Программа устанавливается на смартфоны и компьютеры с iPhone, Android и Windows."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 2. Подтверждённых шагов сценариев нет. Источников загружено: 23; проверено 2026-12-29.",
+    "claim_verification": {
+      "supported_claims": 2
+    },
+    "run_id": "20261229-115301-857487",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-norton-family-1",
+    "itemId": "norton-family",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Norton Family: draft v1 (2 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-e88bb43418df",
+      "clm-53d913ed105b"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      }
+    ],
+    "createdAt": "2026-12-29T11:54:50Z"
+  }
+}

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { deriveCardStatuses } from "./card-status.mjs";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
@@ -211,8 +212,38 @@ for (const entry of entries) {
   // --refresh-editorial: пересоздать editorial.json для уже кэшированных
   // карточек (editorial есть, но старый — до очеловечения). Не меняет
   // структуру: тот же editorial_writer, тот же формат.
+  let editorialFailure = null;
   if (!fs.existsSync(edPath) || args.includes("--rewrite") || args.includes("--refresh-editorial")) {
-    spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug], { stdio: "inherit" });
+    // Старый editorial.json изолируем переименованием (не удаляем): после
+    // неудачного запуска он не может быть прочитан как результат текущего.
+    if (fs.existsSync(edPath)) {
+      fs.renameSync(edPath, path.join(runDir, `editorial.json.stale-${Date.now()}`));
+    }
+    // Вариант B: редактор получает use-cases.json текущего run_id (явно).
+    const edRun = spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" });
+    if (edRun.error) editorialFailure = `failed to start: ${edRun.error.message}`;
+    else if (edRun.signal) editorialFailure = `terminated by signal: ${edRun.signal}`;
+    else if (edRun.status !== 0) editorialFailure = `exited with status ${edRun.status}`;
+  }
+  // Файл читается только после успешного завершения процесса и только если его
+  // run_id совпадает с текущим запуском.
+  if (editorialFailure === null && fs.existsSync(edPath)) {
+    let edRunId = null;
+    try { edRunId = JSON.parse(fs.readFileSync(edPath, "utf8")).run_id ?? null; } catch { edRunId = null; }
+    if (edRunId !== latest) editorialFailure = `run_id mismatch or missing (file=${edRunId}, current=${latest})`;
+  } else if (editorialFailure === null) {
+    editorialFailure = "editorial.json not produced";
+  }
+  if (editorialFailure !== null) {
+    // Карантин только этой карточки: остальные карточки batch продолжают обработку.
+    console.log(`EDITORIAL_FAILED ${slug}: ${editorialFailure}`);
+    const failReport = {
+      slug, itemName: item.name, runId: latest, evaluatedAt: nowIso, reviewer: "auto_policy",
+      status: "QUARANTINED", content_quality_status: "missing", humanization_status: "missing",
+      publishable: false, editorial_failure: editorialFailure,
+    };
+    fs.writeFileSync(path.join(runDir, "draft-report.json"), JSON.stringify(failReport, null, 2), "utf8");
+    continue;
   }
   let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
   let faqSanitized = null;
@@ -263,6 +294,17 @@ for (const entry of entries) {
   }
   const autoApproved = seoDecision === "APPROVE" && qgDecision === "APPROVE" && polish.indexabilityPassed;
   const status = autoApproved ? "AUTO_APPROVED" : "QUARANTINED";
+  // Единственный владелец статусов — scripts/card-status.mjs. Доказанность workflow
+  // берём из helper по явному run_id; при ошибке helper статус = missing, не stale.
+  let workflowEvidence = null;
+  const wf = spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.use_case_status", "research", slug, latest], { encoding: "utf8" });
+  if (wf.status === 0) {
+    try { workflowEvidence = JSON.parse(wf.stdout); } catch { workflowEvidence = null; }
+  }
+  const { content_quality_status, humanization_status, editorial_quality_status, workflow_evidence_status } = deriveCardStatuses({
+    seoDecision, qgDecision, indexabilityPassed: polish.indexabilityPassed,
+    supportedCount: supportedClaims.length, editorial: polish.editorial, workflowEvidence,
+  });
 
   const report = {
     slug,
@@ -271,6 +313,11 @@ for (const entry of entries) {
     evaluatedAt: nowIso,
     reviewer: "auto_policy",
     status,
+    content_quality_status,
+    humanization_status,
+    editorial_quality_status,
+    workflow_evidence_status,
+    workflow_evidence: workflowEvidence,
     publishable: autoApproved,
     supportedCount: supportedClaims.length,
     rejectedCount: rejectedClaims.length,

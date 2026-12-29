@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://ourpact.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "f7eda17d97b6c1a19c514894ddc46fe953f33cef1ef337058103fc1f1919a6c6",
+    "run_id": "20261229-115348-127550",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.ourpact.com/",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://ourpact.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.ourpact.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.ourpact.com/",
+        "elapsed_ms": 378,
+        "outcome": "received",
+        "request_id": "f7eda17d97b6c1a19c514894ddc46fe953f33cef1ef337058103fc1f1919a6c6",
+        "root_request_id": "f7eda17d97b6c1a19c514894ddc46fe953f33cef1ef337058103fc1f1919a6c6",
+        "attempt_request_id": "f7eda17d97b6c1a19c514894ddc46fe953f33cef1ef337058103fc1f1919a6c6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "729bd717460c7905b1d9acc2f8d45761923a42a0f8584df5a3c585ceec08fb8f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ourpact/gemini-runs/20261229-115348-127550/raw-http/f7eda17d97b6c1a19c514894ddc46fe953f33cef1ef337058103fc1f1919a6c6-5ce830cfffa7969e-2.body",
+      "bytes": 122188,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "malformed",
+    "warnings": [
+      "robots response looks like HTML or block page"
+    ]
+  },
+  {
+    "url": "https://ourpact.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://ourpact.com"
+  },
+  {
+    "url": "https://ourpact.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://ourpact.com"
+  },
+  {
+    "url": "https://ourpact.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://ourpact.com"
+  }
+]

@@ -1,0 +1,179 @@
+{
+  "run_id": "20261229-114854-561126",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет заблокировать доступ к нежелательным сайтам и порнографии для защиты ребенка в интернете.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Перейти на профиль ребенка",
+        "Выбрать \"Profileinstellungen\"",
+        "Выбрать \"Spezifische Webseiten\"",
+        "Ввести URL в поле \"Immer blockieren\" для блокировки страницы"
+      ],
+      "expected_output": "Выбранный сайт или порнографический контент заблокирован для ребенка.",
+      "required_features": [
+        "Webfilter",
+        "Blockieren von Webseiten"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.50)",
+        "step_not_supported:claim_id_not_bound(lexical=0.67)",
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+          "source_type": "official",
+          "exact_quote": "Wie kann ich Webseiten auf dem Smartphone meines Kindes blockieren? Gehen Sie auf das Profil Ihres Kindes Wählen Sie \"Profileinstellungen\" Wählen Sie \"Spezifische Webseiten\" Bei „Immer blockieren\" können Sie die URL einer Webseite eingeben, damit diese immer blockiert wird.",
+          "supports": "workflow",
+          "request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+          "run_id": "20261229-114854-561126",
+          "material_id": "aa782202d23380c418b1e3f89e397a569c1addb7d7f16e8bca4df02fbe1e36d2",
+          "body_sha256": "813c60e8e4da75ffe290e2e79fea8f5e97adc2945c085c84e35f6ea26ee9f7bf",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+            "run_id": "20261229-114854-561126",
+            "attempt_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+            "parent_request_id": null,
+            "root_request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+            "url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "requested_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "final_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "via": "direct",
+            "transport_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 11:49:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 11:49:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 12897,
+            "sha256": "813c60e8e4da75ffe290e2e79fea8f5e97adc2945c085c84e35f6ea26ee9f7bf",
+            "body_file": "/var/lib/megacatalog-kids-products/research/net-nanny/gemini-runs/20261229-114854-561126/raw-http/20261229-114854-561126-b9836d936fc42262d240-dd8b9e442c2ac3924279c7f3c1e582735a74-24129743d6a32e51-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T11:49:22Z",
+            "elapsed_ms": 949,
+            "error": null,
+            "outcome": "received",
+            "url_id": "43a1a7f54ae4a0442f3162749bc17246fbabcf97c2dd80304a1b87d32a5977b8",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель хочет ограничить время, которое ребенок проводит за гаджетами в интернете.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Перейти на профиль ребенка",
+        "Выбрать \"Profileinstellungen\"",
+        "Выбрать \"Tägliche Bildschirmzeit\"",
+        "Установить лимит времени на каждый день недели"
+      ],
+      "expected_output": "Время использования устройств ребенком ограничено в соответствии с заданным расписанием.",
+      "required_features": [
+        "Bildschirmzeitverwaltung"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.50)",
+        "step_not_supported:claim_id_not_bound(lexical=0.67)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+          "source_type": "official",
+          "exact_quote": "Wie kann ich die Bildschirmzeit meines Kindes regulieren? Gehen Sie auf das Profil Ihres Kindes Wählen Sie \"Profileinstellungen\" Wählen Sie \"Tägliche Bildschirmzeit\" Vergeben Sie ein Zeitlimit für jeden einzelnen Tag und entscheiden Sie, was passiert, wenn die Bildschirmzeit Ihres Kindes abgelaufen ist.",
+          "supports": "workflow",
+          "request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+          "run_id": "20261229-114854-561126",
+          "material_id": "aa782202d23380c418b1e3f89e397a569c1addb7d7f16e8bca4df02fbe1e36d2",
+          "body_sha256": "813c60e8e4da75ffe290e2e79fea8f5e97adc2945c085c84e35f6ea26ee9f7bf",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+            "run_id": "20261229-114854-561126",
+            "attempt_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+            "parent_request_id": null,
+            "root_request_id": "20261229-114854-561126:b9836d936fc42262d240:dd8b9e442c2ac3924279c7f3c1e582735a7430fea19cedc7d290f02a1a42f5db:net-nanny:2",
+            "url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "requested_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "final_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "via": "direct",
+            "transport_url": "https://www.netnanny.com/support/net-nanny-10/de/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 11:49:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 11:49:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 12897,
+            "sha256": "813c60e8e4da75ffe290e2e79fea8f5e97adc2945c085c84e35f6ea26ee9f7bf",
+            "body_file": "/var/lib/megacatalog-kids-products/research/net-nanny/gemini-runs/20261229-114854-561126/raw-http/20261229-114854-561126-b9836d936fc42262d240-dd8b9e442c2ac3924279c7f3c1e582735a74-24129743d6a32e51-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T11:49:22Z",
+            "elapsed_ms": 949,
+            "error": null,
+            "outcome": "received",
+            "url_id": "43a1a7f54ae4a0442f3162749bc17246fbabcf97c2dd80304a1b87d32a5977b8",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

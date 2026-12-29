@@ -1,0 +1,156 @@
+[
+  {
+    "url": "https://us.norton.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "bd8388f2eb8638f6311053648962db1403a43bbaf12b4a6ff842b401fa21bf72",
+    "run_id": "20261229-115301-857487",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://us.norton.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://us.norton.com/robots.txt",
+        "elapsed_ms": 112,
+        "outcome": "received",
+        "request_id": "bd8388f2eb8638f6311053648962db1403a43bbaf12b4a6ff842b401fa21bf72",
+        "root_request_id": "bd8388f2eb8638f6311053648962db1403a43bbaf12b4a6ff842b401fa21bf72",
+        "attempt_request_id": "bd8388f2eb8638f6311053648962db1403a43bbaf12b4a6ff842b401fa21bf72",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f4a7042c4fc88466520e6a1701cacb5a351de811d36112a58077689d9cea8921",
+      "body_file": "/var/lib/megacatalog-kids-products/research/norton-family/gemini-runs/20261229-115301-857487/raw-http/bd8388f2eb8638f6311053648962db1403a43bbaf12b4a6ff842b401fa21bf72-f4923cac430ba1e4-0.body",
+      "bytes": 483,
+      "save_error": null
+    },
+    "status": "robots_partial",
+    "robots_state": "partial",
+    "warnings": [
+      "line 33: unknown directive 'content-signal' ignored"
+    ],
+    "unknown_directives": [
+      {
+        "line": 33,
+        "directive": "content-signal"
+      }
+    ],
+    "malformed_lines": [],
+    "recognized_rules_count": 3
+  },
+  {
+    "url": "https://us.norton.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f10a5c89bc4dc8700532f9f61fd18c9a3d88eb7759c8552f3a7e78c66b18bf83",
+    "run_id": "20261229-115301-857487",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://us.norton.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://us.norton.com/sitemap.xml",
+        "elapsed_ms": 44,
+        "outcome": "received",
+        "request_id": "f10a5c89bc4dc8700532f9f61fd18c9a3d88eb7759c8552f3a7e78c66b18bf83",
+        "root_request_id": "f10a5c89bc4dc8700532f9f61fd18c9a3d88eb7759c8552f3a7e78c66b18bf83",
+        "attempt_request_id": "f10a5c89bc4dc8700532f9f61fd18c9a3d88eb7759c8552f3a7e78c66b18bf83",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8791dffe6dde37731a1c452a590a4936c7d90eab71ea589a7d4b8a008734990c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/norton-family/gemini-runs/20261229-115301-857487/raw-http/f10a5c89bc4dc8700532f9f61fd18c9a3d88eb7759c8552f3a7e78c66b18bf83-1d771b6c53ef18fc-0.body",
+      "bytes": 86034,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://us.norton.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 801
+  },
+  {
+    "url": "https://us.norton.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "483d72c2afb2ef06be581e03d9e6d38452da6b03e34dffd05d73bac8d859f3df",
+    "run_id": "20261229-115301-857487",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "483d72c2afb2ef06be581e03d9e6d38452da6b03e34dffd05d73bac8d859f3df",
+        "root_request_id": "483d72c2afb2ef06be581e03d9e6d38452da6b03e34dffd05d73bac8d859f3df",
+        "attempt_request_id": "483d72c2afb2ef06be581e03d9e6d38452da6b03e34dffd05d73bac8d859f3df",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html;charset=utf-8",
+        "final_url": "https://us.norton.com/sitemap_index.xml",
+        "received_at": "2026-12-29T11:53:02Z",
+        "elapsed_ms": 109,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "48d09377f7e06dd5c31e97375261b0a5b4fa252b1b132f1ae1e1e0d17e6fa389",
+      "body_file": "/var/lib/megacatalog-kids-products/research/norton-family/gemini-runs/20261229-115301-857487/raw-http/483d72c2afb2ef06be581e03d9e6d38452da6b03e34dffd05d73bac8d859f3df-43b264efbcf6ac31-0.body",
+      "bytes": 381963,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://us.norton.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://us.norton.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "36d752f49fa17122b05701032f1a4416dae59107fe91634bf56c9b20e4d7553a",
+    "run_id": "20261229-115301-857487",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "36d752f49fa17122b05701032f1a4416dae59107fe91634bf56c9b20e4d7553a",
+        "root_request_id": "36d752f49fa17122b05701032f1a4416dae59107fe91634bf56c9b20e4d7553a",
+        "attempt_request_id": "36d752f49fa17122b05701032f1a4416dae59107fe91634bf56c9b20e4d7553a",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html;charset=utf-8",
+        "final_url": "https://us.norton.com/sitemap-index.xml",
+        "received_at": "2026-12-29T11:53:02Z",
+        "elapsed_ms": 161,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "48d09377f7e06dd5c31e97375261b0a5b4fa252b1b132f1ae1e1e0d17e6fa389",
+      "body_file": "/var/lib/megacatalog-kids-products/research/norton-family/gemini-runs/20261229-115301-857487/raw-http/36d752f49fa17122b05701032f1a4416dae59107fe91634bf56c9b20e4d7553a-1af6944499828754-0.body",
+      "bytes": 381963,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://us.norton.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]

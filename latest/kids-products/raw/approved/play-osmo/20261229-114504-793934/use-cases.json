@@ -1,0 +1,309 @@
+{
+  "run_id": "20261229-114504-793934",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок (3-5 лет) проводит время за планшетом без пользы, просто листая видео, а хочется развивать моторику и учить буквы в игровой форме.",
+      "target_user": "Родители дошкольников",
+      "workflow": [
+        "Ставим планшет в специальную базу Osmo и надеваем красный рефлектор на камеру.",
+        "Раскладываем на столе перед планшетом физические детали: силиконовые палочки, кольца или элементы костюмов.",
+        "Ребенок собирает буквы или наряжает персонажей на столе, а Osmo сканирует эти действия и переносит их в игру на экране."
+      ],
+      "expected_output": "Ребенок учит алфавит, развивает творческое мышление и мелкую моторику через тактильную игру.",
+      "required_features": [
+        "Osmo Base",
+        "Red Reflector",
+        "Little Genius Starter Kit pieces",
+        "Compatible iPad or Fire tablet"
+      ],
+      "limitations": [
+        "Требуется iPad с iOS 15+ или Fire tablet с FireOS 7+.",
+        "Базы для iPad и Fire не взаимозаменяемы."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.playosmo.com/",
+          "source_type": "official",
+          "exact_quote": "Osmo scans the table and your child's creations come alive on the screen!",
+          "supports": "Технология сканирования физических объектов и их отображение в цифровой среде.",
+          "request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:976930886cea2bb71f0e074aad3433adce234f0a6ba8860e97487b989d7c635f:play-osmo:0",
+          "run_id": "20261229-114504-793934",
+          "material_id": "b3ff5d87f33042b1d6b47ce0c95b3caa2511dc56c97c4535abcd7698ceae89d7",
+          "body_sha256": "5b20efbc6fcf44119515c1aebfd0231324c69166bffc578db9d2843220a7c004",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:976930886cea2bb71f0e074aad3433adce234f0a6ba8860e97487b989d7c635f:play-osmo:0",
+            "run_id": "20261229-114504-793934",
+            "attempt_id": "20261229-114504-793934:6081e10c5b2ed6268d51:976930886cea2bb71f0e074aad3433adce234f0a6ba8860e97487b989d7c635f:play-osmo:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:976930886cea2bb71f0e074aad3433adce234f0a6ba8860e97487b989d7c635f:play-osmo:0",
+            "parent_request_id": null,
+            "root_request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:976930886cea2bb71f0e074aad3433adce234f0a6ba8860e97487b989d7c635f:play-osmo:0",
+            "url": "https://www.playosmo.com/",
+            "requested_url": "https://www.playosmo.com/",
+            "final_url": "https://www.playosmo.com/",
+            "via": "direct",
+            "transport_url": "https://www.playosmo.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "Date": "Tue, 29 Dec 2026 11:45:05 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "Date": "Tue, 29 Dec 2026 11:45:05 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 475706,
+            "sha256": "5b20efbc6fcf44119515c1aebfd0231324c69166bffc578db9d2843220a7c004",
+            "body_file": "/var/lib/megacatalog-kids-products/research/play-osmo/gemini-runs/20261229-114504-793934/raw-http/20261229-114504-793934-6081e10c5b2ed6268d51-976930886cea2bb71f0e074aad3433adce23-077cdc09553b29dc-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T11:45:05Z",
+            "elapsed_ms": 217,
+            "error": null,
+            "outcome": "received",
+            "url_id": "a72eed5116f34fba1a58a02d8f3f669a0df33f3728699a553b4cff5446d17801",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Школьнику скучно учить математику по учебникам, он не понимает, как применять счет и дроби в реальной жизни.",
+      "target_user": "Дети 5-12 лет и их родители",
+      "workflow": [
+        "Запускаем игру Pizza Co. и готовим игровое поле с ингредиентами и фишками денег.",
+        "Смотрим на экран: нужно понять заказ клиента по его лицу и жестам, а затем быстро выложить нужные топпинги на физическую заготовку пиццы.",
+        "Считаем сдачу, используя настоящие монетки и купюры из набора, чтобы выдать их виртуальному покупателю.",
+        "Копим заработанную игровую прибыль, чтобы вкладывать её в апгрейд своей пиццерии."
+      ],
+      "expected_output": "Ребенок осваивает быстрый счет в уме, учится обращаться с деньгами и понимать основы бизнеса.",
+      "required_features": [
+        "Pizza Co. game pieces (toppings, money tiles)",
+        "Osmo Base",
+        "Pizza board and tray"
+      ],
+      "limitations": [
+        "Игра Pizza Co. может быть временно недоступна как отдельный набор (out of stock), но поставляется в составе бандлов."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.playosmo.com/products/updated-pretend-play-bundle?variant=47485541253332",
+          "source_type": "official",
+          "exact_quote": "Customers show what they want with their faces and body language. Kids read the clues as they add toppings.",
+          "supports": "Развитие эмоционального интеллекта и внимательности через распознавание невербальных сигналов.",
+          "request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:76028f3902d94cef57f1899786c6ef21d6a6dfbe95e03b7b6801d82e8cf365ff:play-osmo:4",
+          "run_id": "20261229-114504-793934",
+          "material_id": "e4f3c7fa0e74f992068be0e4bd9efd4acd418a502e3bda7d1320c4d30219c479",
+          "body_sha256": "089b36f7f17a018a4113d281a0c0d8f54d09409a00c9f97bf4c9ade424263079",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:76028f3902d94cef57f1899786c6ef21d6a6dfbe95e03b7b6801d82e8cf365ff:play-osmo:4",
+            "run_id": "20261229-114504-793934",
+            "attempt_id": "20261229-114504-793934:6081e10c5b2ed6268d51:76028f3902d94cef57f1899786c6ef21d6a6dfbe95e03b7b6801d82e8cf365ff:play-osmo:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:76028f3902d94cef57f1899786c6ef21d6a6dfbe95e03b7b6801d82e8cf365ff:play-osmo:4",
+            "parent_request_id": null,
+            "root_request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:76028f3902d94cef57f1899786c6ef21d6a6dfbe95e03b7b6801d82e8cf365ff:play-osmo:4",
+            "url": "https://www.playosmo.com/products/updated-pretend-play-bundle?variant=47485541253332",
+            "requested_url": "https://www.playosmo.com/products/updated-pretend-play-bundle?variant=47485541253332",
+            "final_url": "https://www.playosmo.com/products/updated-pretend-play-bundle?variant=47485541253332",
+            "via": "direct",
+            "transport_url": "https://www.playosmo.com/products/updated-pretend-play-bundle?variant=47485541253332",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "Date": "Tue, 29 Dec 2026 11:45:08 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "Date": "Tue, 29 Dec 2026 11:45:08 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 699846,
+            "sha256": "089b36f7f17a018a4113d281a0c0d8f54d09409a00c9f97bf4c9ade424263079",
+            "body_file": "/var/lib/megacatalog-kids-products/research/play-osmo/gemini-runs/20261229-114504-793934/raw-http/20261229-114504-793934-6081e10c5b2ed6268d51-76028f3902d94cef57f1899786c6ef21d6a6-fc936ce1684e2e02-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T11:45:08Z",
+            "elapsed_ms": 346,
+            "error": null,
+            "outcome": "received",
+            "url_id": "fb958c7a626946ddf2fe37dfc9f7c2be8c9ad2b6c07719d1fc3975e0c05c1cfa",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Хочется познакомить ребенка с программированием, но он еще слишком мал для написания текстового кода на компьютере.",
+      "target_user": "Дети 5-10 лет",
+      "workflow": [
+        "Раскладываем на столе физические блоки команд из набора Coding Starter Kit.",
+        "Соединяем блоки между собой, составляя последовательность действий (алгоритм) для героя на экране.",
+        "Нажимаем кнопку старта и смотрим, как персонаж Awbie выполняет команды, которые мы собрали руками на столе."
+      ],
+      "expected_output": "Понимание логики программирования и алгоритмов без использования клавиатуры.",
+      "required_features": [
+        "Physical coding blocks",
+        "Coding Awbie/Jam/Duo apps",
+        "Osmo Base"
+      ],
+      "limitations": [
+        "Для некоторых планшетов Fire требуется специальный адаптер для рефлектора."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.38)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.playosmo.com/pages/faq",
+          "source_type": "official",
+          "exact_quote": "In Coding Awbie, for instance, players learn how to write lines of code by connecting and arranging physical coding blocks.",
+          "supports": "Механика обучения программированию через физические блоки.",
+          "request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:b32bc99f391b932f2acdc9c9c1b6762c4105cabd352747890b13e62bb1e34b3d:play-osmo:1",
+          "run_id": "20261229-114504-793934",
+          "material_id": "8d0d78ae9a47219e80d8c03d12008653302d0371986bf6d821d4bc9862948549",
+          "body_sha256": "e8ba0def36978c25f4cef764e13d20ab849c4719ede0e98572bafb5f2ab50f8c",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:b32bc99f391b932f2acdc9c9c1b6762c4105cabd352747890b13e62bb1e34b3d:play-osmo:1",
+            "run_id": "20261229-114504-793934",
+            "attempt_id": "20261229-114504-793934:6081e10c5b2ed6268d51:b32bc99f391b932f2acdc9c9c1b6762c4105cabd352747890b13e62bb1e34b3d:play-osmo:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:b32bc99f391b932f2acdc9c9c1b6762c4105cabd352747890b13e62bb1e34b3d:play-osmo:1",
+            "parent_request_id": null,
+            "root_request_id": "20261229-114504-793934:6081e10c5b2ed6268d51:b32bc99f391b932f2acdc9c9c1b6762c4105cabd352747890b13e62bb1e34b3d:play-osmo:1",
+            "url": "https://www.playosmo.com/pages/faq",
+            "requested_url": "https://www.playosmo.com/pages/faq",
+            "final_url": "https://www.playosmo.com/pages/faq",
+            "via": "direct",
+            "transport_url": "https://www.playosmo.com/pages/faq",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "Date": "Tue, 29 Dec 2026 11:45:05 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "Date": "Tue, 29 Dec 2026 11:45:05 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 522349,
+            "sha256": "e8ba0def36978c25f4cef764e13d20ab849c4719ede0e98572bafb5f2ab50f8c",
+            "body_file": "/var/lib/megacatalog-kids-products/research/play-osmo/gemini-runs/20261229-114504-793934/raw-http/20261229-114504-793934-6081e10c5b2ed6268d51-b32bc99f391b932f2acdc9c9c1b6762c4105-74a97156d0395061-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T11:45:06Z",
+            "elapsed_ms": 202,
+            "error": null,
+            "outcome": "received",
+            "url_id": "cfebdaf0f506ac016dd8ddb4dc22b682e0c74a2f2d7cf0a565b8909cfb2cd229",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Detective Agency",
+        "candidate_name": "Detective Agency",
+        "candidate_url": null,
+        "source_url": "https://www.playosmo.com/products/updated-pretend-play-bundle?variant=47485541253332",
+        "checked_at": "2026-12-29T11:54:33Z",
+        "quote": "Kids search the maps for hundreds of clues and learn about geography and cultures.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Math Wizard Series",
+        "candidate_name": "Math Wizard Series",
+        "candidate_url": null,
+        "source_url": "https://www.playosmo.com/collections/starter-kits?utm_source=site&utm_medium=sale_bar&utm_campaign=black_friday",
+        "checked_at": "2026-12-29T11:54:34Z",
+        "quote": "Math Wizard: Magical Workshop... Math Wizard: Secrets of the Dragons",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"use_cases\": [\n    {\n      \"use_case_id\": \"uc-1\",\n      \"problem\": \"Родитель хочет заблокировать доступ к нежелательным сайтам и порнографии для защиты ребенка в интернете.\",\n      \"target_user\": \"Родитель\",\n      \"workflow\": [\n        \"Перейти на профиль ребенка\",\n        \"Выбрать \\\"Profileinstellungen\\\"\",\n        \"Выбрать \\\"Spezifische Webseiten\\\"\",\n        \"Ввести URL в поле \\\"Immer blockieren\\\" для блокировки страницы\"\n      ],\n      \"expected_output\": \"Выбранный сайт или порнографический контент заблокирован для ребенка.\",\n      \"required_features\": [\n        \"Webfilter\",\n        \"Blockieren von Webseiten\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.netnanny.com/support/net-nanny-10/de/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Wie kann ich Webseiten auf dem Smartphone meines Kindes blockieren? Gehen Sie auf das Profil Ihres Kindes Wählen Sie \\\"Profileinstellungen\\\" Wählen Sie \\\"Spezifische Webseiten\\\" Bei „Immer blockieren\\\" können Sie die URL einer Webseite eingeben, damit diese immer blockiert wird.\",\n          \"supports\": \"workflow\"\n        }\n      ]\n    },\n    {\n      \"use_case_id\": \"uc-2\",\n      \"problem\": \"Родитель хочет ограничить время, которое ребенок проводит за гаджетами в интернете.\",\n      \"target_user\": \"Родитель\",\n      \"workflow\": [\n        \"Перейти на профиль ребенка\",\n        \"Выбрать \\\"Profileinstellungen\\\"\",\n        \"Выбрать \\\"Tägliche Bildschirmzeit\\\"\",\n        \"Установить лимит времени на каждый день недели\"\n      ],\n      \"expected_output\": \"Время использования устройств ребенком ограничено в соответствии с заданным расписанием.\",\n      \"required_features\": [\n        \"Bildschirmzeitverwaltung\"\n      ],\n      \"limitations\": [],\n      \"missing_evidence\": [],\n      \"evidence\": [\n        {\n          \"source_url\": \"https://www.netnanny.com/support/net-nanny-10/de/\",\n          \"source_type\": \"official\",\n          \"exact_quote\": \"Wie kann ich die Bildschirmzeit meines Kindes regulieren? Gehen Sie auf das Profil Ihres Kindes Wählen Sie \\\"Profileinstellungen\\\" Wählen Sie \\\"Tägliche Bildschirmzeit\\\" Vergeben Sie ein Zeitlimit für jeden einzelnen Tag und entscheiden Sie, was passiert, wenn die Bildschirmzeit Ihres Kindes abgelaufen ist.\",\n          \"supports\": \"workflow\"\n        }\n      ]\n    }\n  ],\n  \"alternatives\": []\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vSfCXB3x/Y4cTX0np2EstdsNMh6eAd26YgCaSbXXTLHHvz3ClGYb6Bd84c0rovgTts3Qd8z7cFFdW+AfMkws2u89g39H/6LbcDgAcmX9VIQJv+ue5ojanLxx3FFQi20B2tTgloOGuJejQspY3+4zxii6R8qwdxY7F3XnFV8qSlg1VXBfzW/ses+umb7KZ/iYP9dWUqMmoufZG3QG4="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 17593,
+    "candidatesTokenCount": 647,
+    "totalTokenCount": 18240,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 17593
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "e58za8L-OvuN28oPrZzqsQk"
+}
