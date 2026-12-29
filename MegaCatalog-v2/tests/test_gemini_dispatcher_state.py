@@ -159,6 +159,33 @@ class DispatcherStateTests(unittest.TestCase):
         self.assertEqual(kcd, {"tag_ok": NOW + 60})
         self.assertFalse(any(math.isnan(v) for v in list(pcd.values()) + list(kcd.values())))
 
+    def test_bool_timestamps_are_rejected_on_load_and_save(self):
+        # При now=0.5 значение True (== 1) было бы «активной» меткой, если бы
+        # bool не исключался явно. Поэтому здесь проверяется именно тип.
+        now = 0.5
+        payload = {
+            "version": 1,
+            "pcd": {"t|m_true": {"expires_at": True}, "t|m_false": {"expires_at": False},
+                    "t|m_num": {"expires_at": 5}},
+            "kcd": {"tag_true": {"expires_at": True}, "tag_num": {"expires_at": 5}},
+        }
+        Path(self.state_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(self.state_path).write_text(json.dumps(payload), encoding="utf-8")
+        pcd, kcd = gd.read_pause_state(self.state_path, now=now)
+        self.assertEqual(pcd, {("t", "m_num"): 5.0})
+        self.assertEqual(kcd, {"tag_num": 5.0})
+        self.assertNotIn(("t", "m_true"), pcd)
+        self.assertNotIn("tag_true", kcd)
+
+        # на запись bool тоже не попадает
+        self.assertTrue(gd.write_pause_state(self.state_path, {("t", "m_w"): True},
+                                             {"tag_w": True, "tag_ok": 9.0}, now=now))
+        pcd, kcd = gd.read_pause_state(self.state_path, now=now)
+        self.assertNotIn(("t", "m_w"), pcd)
+        self.assertNotIn("tag_w", kcd)
+        # слияние с уже записанным файлом: прежняя запись сохраняется, bool — нет
+        self.assertEqual(kcd, {"tag_num": 5.0, "tag_ok": 9.0})
+
     def test_broken_or_missing_file_is_ignored_without_stopping(self):
         self.assertEqual(gd.read_pause_state(self.state_path, now=NOW), ({}, {}))
         Path(self.state_path).parent.mkdir(parents=True, exist_ok=True)

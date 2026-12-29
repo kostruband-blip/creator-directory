@@ -146,6 +146,7 @@ class DuplicateAliasPipelineTests(unittest.TestCase):
                             for s in spans))
         self.assertTrue(all(s["source_url"] == ACCEPTED for s in spans))
         # trusted_claim_ids сопоставляет claim с материалом текущего запуска
+        self.assertEqual(out["trusted"], {c["id"] for c in out["bundle"]["claims"]})
         self.assertEqual(len(out["trusted"]), 1)
 
     def test_alias_step_resolves_non_canonical_duplicate(self):
@@ -158,6 +159,21 @@ class DuplicateAliasPipelineTests(unittest.TestCase):
         dup = [r for r in out["rejected"] if r.get("url") == ALIAS_ONLY]
         self.assertEqual(dup[0].get("duplicate_of"), ACCEPTED)
         self.assertEqual(out["report"]["claims_accepted_after_exact_quote_check"], 1)
+        # принятый через алиас claim проходит trusted_claim_ids
+        claim_ids = {c["id"] for c in out["bundle"]["claims"]}
+        self.assertEqual(len(claim_ids), 1)
+        self.assertEqual(out["trusted"], claim_ids)
+        # его источник в bundle — канонический источник принятой страницы
+        source_by_id = {s["id"]: s for s in out["bundle"]["sources"]}
+        self.assertEqual(
+            {canonicalize_url(s["url"]) for s in out["bundle"]["sources"]},
+            {canonicalize_url(ACCEPTED)})
+        for claim in out["bundle"]["claims"]:
+            for ev in out["bundle"]["evidence"]:
+                if ev["id"] in claim.get("evidenceIds", []):
+                    self.assertIn(ev["sourceId"], source_by_id)
+                    self.assertEqual(canonicalize_url(source_by_id[ev["sourceId"]]["url"]),
+                                     canonicalize_url(ACCEPTED))
 
     def test_unknown_url_without_alias_stays_url_not_fetched(self):
         claims = [

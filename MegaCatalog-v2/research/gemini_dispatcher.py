@@ -17,7 +17,8 @@ def _state_path():
         tempfile.gettempdir(), "megacatalog-gemini-dispatcher-state.json")
 
 def _valid_expiry(value, now):
-    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+    # bool — подкласс int: True/False не считаются метками времени.
+    return (not isinstance(value, bool) and isinstance(value, (int, float))
             and math.isfinite(value) and value > now)
 
 def read_pause_state(path, now=None):
