@@ -36,7 +36,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 def _fix_lead(v):
     s = str(v or "")
-    return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
+    # Только начало строки и целое слово: внутренние «такие»/«подойдёт» не трогаем.
+    s = re.sub(r"^одойдёт\b", "Подойдёт", s)
+    return re.sub(r"^акие\b", "Какие", s)
 
 from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_profile, mc_root, mc_site
 from scripts.price_classifier import (

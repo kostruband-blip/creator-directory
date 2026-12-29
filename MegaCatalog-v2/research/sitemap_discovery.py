@@ -14,7 +14,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from research.discovery_safety import NetworkPolicy, UnsafeURL, normalize_url
 
@@ -231,9 +231,9 @@ def sitemap_entries(data, limit):
 
 
 # Детерминированный приоритет выбора URL: меньший номер выбирается раньше.
-# Совпадение по токенам пути (сегменты, разделённые не-буквенно-цифровыми символами).
+# Совпадение только с целым нормализованным сегментом пути (без разбиения по дефисам).
 SELECTION_TIERS = (
-    ({"pricing", "plans", "super", "subscribe", "membership"}, 1),
+    ({"pricing", "plans", "pricing-plans", "super", "subscribe", "membership"}, 1),
     ({"about", "help", "parents", "faq"}, 2),
     ({"courses", "features", "products", "programs", "download"}, 3),
 )
@@ -250,9 +250,9 @@ _CHALLENGE_RE = re.compile(
 
 
 def selection_tier(url):
-    tokens = set(re.split(r"[^a-z0-9]+", urlsplit(url).path.lower()))
+    segments = {unquote(s).lower() for s in urlsplit(url).path.split("/") if s}
     for words, tier in SELECTION_TIERS:
-        if tokens & words:
+        if segments & words:
             return tier
     return ORDINARY_TIER
 
