@@ -7,6 +7,7 @@ import { ensureCurrentEditorial } from "./editorial-run-guard.mjs";
 import { checkEditorialFields } from "./editorial-checks.mjs";
 import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
 import { defaultPython } from "./python-interpreter.mjs";
+import { decideApproval } from "./approval-decision.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -204,8 +205,9 @@ for (const entry of entries) {
   const checks = checkEditorialFields(ed, { supportedClaims, sourcesCount: sources.length });
   const polish = { editorial: ed, indexabilityPassed: checks.blocking.length === 0, indexabilityIssues: checks.blocking };
   const editorialWarnings = checks.warnings;
-  const autoApproved = seoDecision === "APPROVE" && qgDecision === "APPROVE" && polish.indexabilityPassed;
-  const status = autoApproved ? "AUTO_APPROVED" : "QUARANTINED";
+  const { autoApproved, status } = decideApproval({
+    seoDecision, qgDecision, indexabilityPassed: polish.indexabilityPassed, semanticVerifierFailed,
+  });
   // Единственный владелец статусов — scripts/card-status.mjs. Доказанность workflow
   // берём из helper по явному run_id; при ошибке helper статус = missing, не stale.
   let workflowEvidence = null;

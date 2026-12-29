@@ -8,7 +8,7 @@ import ipaddress
 import re
 import socket
 import urllib.request
-from urllib.parse import urlsplit, urlunsplit, parse_qsl, quote
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, quote, unquote_plus
 
 
 class UnsafeURL(ValueError):
@@ -72,7 +72,13 @@ def normalize_url(value):
     if path.endswith(("/.", "/..")) and not normalized_path.endswith("/"):
         normalized_path += "/"
     normalized_path = quote(normalized_path, safe="/%:@!$&'()*+,;=-._~")
-    query = quote(p.query, safe="%/?@!$&'()*+,;=:-._~[]")
+    # Трекинговые параметры (googsrc, utm_*) не меняют страницу: удаляем только такие пары,
+    # остальные исходные фрагменты сохраняем в исходном порядке и форме.
+    def is_tracking(part):
+        name = unquote_plus(part.split("=", 1)[0]).lower()
+        return name == "googsrc" or name.startswith("utm_")
+    kept = [part for part in p.query.split("&") if not is_tracking(part)]
+    query = quote("&".join(kept), safe="%/?@!$&'()*+,;=:-._~[]")
     return urlunsplit((p.scheme.lower(), authority, normalized_path, query, ""))
 
 
