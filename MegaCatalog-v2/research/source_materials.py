@@ -33,15 +33,35 @@ def load_run_materials(run_dir):
         return [], [{"reason": "source_materials_missing_or_invalid"}]
     if not isinstance(materials, list):
         return [], [{"reason": "source_materials_not_list"}]
-    index = root / "raw-http/index.jsonl"
-    if not index.exists():
-        index = root / "raw-http/raw-http-manifest.jsonl"
+    # Два штатных пути индекса: <run_dir>/raw-http/index.jsonl (или manifest-алиас)
+    # и <MC_DATA>/raw-http/<YYYY-MM-DD>/index.jsonl. Каждая запись помнит каталог
+    # своего индекса: тело обязано лежать внутри него.
+    index_sources = []
+    run_index = root / "raw-http/index.jsonl"
+    if not run_index.exists():
+        run_index = root / "raw-http/raw-http-manifest.jsonl"
+    if run_index.exists():
+        index_sources.append((run_index, root / "raw-http"))
     try:
-        records = [json.loads(line) for line in index.read_text().splitlines() if line.strip()]
+        from scripts.paths_cfg import mc_data
+        daily_root = mc_data() / "raw-http"
+        if daily_root.is_dir():
+            for day_index in sorted(daily_root.glob("*/index.jsonl")):
+                index_sources.append((day_index, day_index.parent))
+    except (OSError, ImportError):
+        pass
+    records = []
+    try:
+        for index_path, base in index_sources:
+            for line in index_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                if not isinstance(rec, dict):
+                    return [], [{"reason": "raw_index_invalid_record"}]
+                records.append((rec, base))
     except (OSError, ValueError):
         return [], [{"reason": "raw_index_missing_or_invalid"}]
-    if any(not isinstance(r,dict) for r in records):
-        return [], [{"reason":"raw_index_invalid_record"}]
     try:
         excluded = json.loads((root/"rejected-source-materials.json").read_text())
     except FileNotFoundError:
@@ -66,23 +86,23 @@ def load_run_materials(run_dir):
         if not isinstance(ref,dict):
             rejected.append({"reason":"invalid_raw_reference"})
             continue
-        matches = [r for r in records if r.get("run_id") == root.name
+        matches = [(r, b) for r, b in records if r.get("run_id") == root.name
                    and _key(r.get("requested_url")) is not None
                    and _key(r.get("requested_url")) == _key(material.get("requested_url") or material.get("url"))
                    and (not ref.get("attempt_id") or ref["attempt_id"] == r.get("attempt_id"))
                    and (not material.get("request_id") or material["request_id"] == r.get("request_id"))]
         # Identical append-only records from an idempotent retry are not versions.
-        unique = {json.dumps(r, sort_keys=True): r for r in matches}
+        unique = {json.dumps(r, sort_keys=True): (r, b) for r, b in matches}
         if len(unique) != 1:
             reason = "raw_origin_missing_or_ambiguous"
         else:
-            record = next(iter(unique.values()))
+            record, record_base = next(iter(unique.values()))
             try:
                 body_path = Path(record.get("body_file", ""))
                 if not body_path.is_absolute():
-                    body_path = root / body_path
+                    body_path = record_base / body_path
                 body_path = body_path.resolve()
-                if not body_path.is_relative_to(root / "raw-http"):
+                if not body_path.is_relative_to(record_base.resolve()):
                     raise ValueError("body_outside_run")
                 body = body_path.read_bytes()
                 if (not re.fullmatch(r"[0-9a-f]{64}", str(record.get("sha256") or ""))

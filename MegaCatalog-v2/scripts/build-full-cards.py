@@ -43,7 +43,7 @@ from scripts.price_classifier import (
     detect_price, PRICE_LABELS,
     classify_product_type, resolve_item_kind, validate_category_for_profile,
 )
-import html, json, os, pathlib, re, shutil
+import html, json, os, pathlib, re, shutil, sys
 
 # Декларативные вкладки витрины из профиля (storefront.tabs).
 # Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
@@ -580,12 +580,55 @@ def shell(title, body, description=None, canonical=None, og_type="website", lang
             f'<title>{esc(title)}</title>{seo}{fonts}<style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>')
 
 import os as _os
-def _load_use_cases(sl):
-    rd = mc_data() / 'research' / sl / 'gemini-runs'
-    if not rd.exists():
-        return {'use_cases': [], 'alternatives': []}
-    runs = sorted(x for x in rd.iterdir() if (x / 'use-cases.json').exists())
-    return json.loads((runs[-1] / 'use-cases.json').read_text(encoding='utf-8')) if runs else {'use_cases': [], 'alternatives': []}
+_CJK_RE = re.compile(r'[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
+_CYR_RE = re.compile(r'[\u0400-\u04FF]')
+def _load_use_cases(sl, run_id):
+    """Вариант B: use-cases.json строго из каталога текущего run_id карточки.
+
+    Последний запуск (runs[-1]) чужого run_id не используется. Нет run_id,
+    файла или run_id внутри файла не совпадает — пустой набор (fail-closed).
+    """
+    empty = {'use_cases': [], 'alternatives': []}
+    if not isinstance(run_id, str) or not run_id.strip():
+        print(f'USE_CASES_REJECTED {sl}: reason=MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})', file=sys.stderr)
+        return empty
+    fp = mc_data() / 'research' / sl / 'gemini-runs' / run_id / 'use-cases.json'
+    if not fp.exists():
+        return empty
+    try:
+        payload = json.loads(fp.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        print(f'USE_CASES_REJECTED {sl}: reason=CORRUPT_JSON ({type(exc).__name__})', file=sys.stderr)
+        return empty
+    if not isinstance(payload, dict):
+        print(f'USE_CASES_REJECTED {sl}: reason=INVALID_STRUCTURE', file=sys.stderr)
+        return empty
+    actual = payload.get('run_id')
+    if not isinstance(actual, str) or not actual:
+        print(f'USE_CASES_REJECTED {sl}: reason=MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})', file=sys.stderr)
+        return empty
+    if actual != run_id:
+        print(f'USE_CASES_REJECTED {sl}: reason=RUN_ID_MISMATCH (file={actual} card={run_id})', file=sys.stderr)
+        return empty
+    return payload
+
+def _is_verified_use_case(uc):
+    """Шаги выводятся только для подтверждённого сценария без маркеров неполноты."""
+    if uc.get('evidence_status') != 'supported':
+        return False
+    return not any(('_of_' in str(m) or 'step_not_supported' in str(m)) for m in (uc.get('missing_evidence') or []))
+
+def _clean_steps(uc):
+    """Шаги сценария без строк с CJK-символами внутри кириллицы (артефакт модели)."""
+    out = []
+    for st in (uc.get('workflow') or []):
+        t = str(st or '').strip()
+        if not t:
+            continue
+        if _CJK_RE.search(t) and _CYR_RE.search(t):
+            continue
+        out.append(t)
+    return out
 
 cards = []
 for raw in ds.get("items") or []:
@@ -625,13 +668,13 @@ for raw in ds.get("items") or []:
     )
     if ed.get("verdict"):
         parts.append(f'<div class="verdict"><strong>Кому подойдёт:</strong> {esc(_fix_lead(ed["verdict"]))}</div>')
-    _uc_data = _load_use_cases(slug)
-    _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'supported']
+    _uc_data = _load_use_cases(slug, raw.get('runId') or raw.get('run_id'))
+    _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if _is_verified_use_case(x)]
     if _sup_ucs:
         parts.append('<h2>Какие задачи решает</h2><ul class="clean">' + ''.join(f'<li>{esc(x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
         parts.append('<h2>Как это помогает</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
-        parts.append('<h2>Как это работает по шагам</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' for x in _sup_ucs))
-    _par_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'partial']
+        parts.append('<h2>Как это работает по шагам</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in _clean_steps(x)) + '</ol>' for x in _sup_ucs))
+    _par_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'partial']  # шаги НЕ выводятся: не подтверждены
     if _par_ucs:
         # Честная пометка: шаги частично подтверждены по документации, но не все
         # шаги workflow проверены exact_quote — показываем как сценарии, не
@@ -639,7 +682,6 @@ for raw in ds.get("items") or []:
         parts.append('<h2>Полезные сценарии</h2><div class="exp-badge">Шаги собраны по документации · не гарантия</div>' + ''.join(
             f'<h3>{esc(x.get("problem") or "")}</h3>'
             + (f'<p class="meta">{esc(x.get("target_user") or "")}: {esc(x.get("expected_output") or "")}</p>' if (x.get("target_user") or x.get("expected_output")) else '')
-            + ('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' if (x.get('workflow') or []) else '')
             for x in _par_ucs
         ))
     _alts = _uc_data.get('alternatives') or []
