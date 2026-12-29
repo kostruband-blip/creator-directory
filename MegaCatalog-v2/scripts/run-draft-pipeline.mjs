@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { deriveCardStatuses } from "./card-status.mjs";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
+import { ensureCurrentEditorial } from "./editorial-run-guard.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -212,28 +213,14 @@ for (const entry of entries) {
   // --refresh-editorial: пересоздать editorial.json для уже кэшированных
   // карточек (editorial есть, но старый — до очеловечения). Не меняет
   // структуру: тот же editorial_writer, тот же формат.
-  let editorialFailure = null;
-  if (!fs.existsSync(edPath) || args.includes("--rewrite") || args.includes("--refresh-editorial")) {
-    // Старый editorial.json изолируем переименованием (не удаляем): после
-    // неудачного запуска он не может быть прочитан как результат текущего.
-    if (fs.existsSync(edPath)) {
-      fs.renameSync(edPath, path.join(runDir, `editorial.json.stale-${Date.now()}`));
-    }
-    // Вариант B: редактор получает use-cases.json текущего run_id (явно).
-    const edRun = spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" });
-    if (edRun.error) editorialFailure = `failed to start: ${edRun.error.message}`;
-    else if (edRun.signal) editorialFailure = `terminated by signal: ${edRun.signal}`;
-    else if (edRun.status !== 0) editorialFailure = `exited with status ${edRun.status}`;
-  }
-  // Файл читается только после успешного завершения процесса и только если его
-  // run_id совпадает с текущим запуском.
-  if (editorialFailure === null && fs.existsSync(edPath)) {
-    let edRunId = null;
-    try { edRunId = JSON.parse(fs.readFileSync(edPath, "utf8")).run_id ?? null; } catch { edRunId = null; }
-    if (edRunId !== latest) editorialFailure = `run_id mismatch or missing (file=${edRunId}, current=${latest})`;
-  } else if (editorialFailure === null) {
-    editorialFailure = "editorial.json not produced";
-  }
+  // Защита editorial.json: legacy (без run_id) регенерируется, чужой/невалидный run_id
+  // и сбой нового вызова редактора — жёсткий отказ карточки. См. editorial-run-guard.mjs.
+  const guard = ensureCurrentEditorial({
+    edPath, runDir, latest,
+    rewrite: args.includes("--rewrite") || args.includes("--refresh-editorial"),
+    runWriter: () => spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" }),
+  });
+  const editorialFailure = guard.ok ? null : guard.reason;
   if (editorialFailure !== null) {
     // Карантин только этой карточки: остальные карточки batch продолжают обработку.
     console.log(`EDITORIAL_FAILED ${slug}: ${editorialFailure}`);
