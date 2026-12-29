@@ -87,7 +87,22 @@ for _ in $(seq 1 "$COUNT"); do
   nice -n 15 ionice -c 3 "$PY" -u -m research.gemini_pipeline process-one || true
 done
 if [ -n "${NEW_SLUGS:-}" ]; then
-  nice -n 15 "$PY" -u -m research.use_case_agent $NEW_SLUGS || true
+  # Вариант B: без `|| true`. Каждая карточка — отдельный вызов с явным статусом
+  # (ok/failed, код выхода, причина). Сбой одной карточки не останавливает остальные.
+  UC_STATUS_FILE="$MC_DATA/use-case-stage-status.json"
+  for uc_slug in $NEW_SLUGS; do
+    if nice -n 15 "$PY" -u -m research.use_case_agent "$uc_slug"; then
+      uc_state=ok; uc_rc=0; uc_reason=""
+    else
+      uc_rc=$?; uc_state=failed; uc_reason="use_case_agent exited with code $uc_rc"
+      echo "USE_CASE_FAILED $uc_slug: $uc_reason" >&2
+    fi
+    "$PY" -c 'import json,os,sys,datetime,pathlib
+p=pathlib.Path(sys.argv[1]); p.parent.mkdir(parents=True,exist_ok=True)
+d=json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+d[sys.argv[2]]={"status":sys.argv[3],"exit_code":int(sys.argv[4]),"reason":sys.argv[5],"at":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")' "$UC_STATUS_FILE" "$uc_slug" "$uc_state" "$uc_rc" "$uc_reason"
+  done
 fi
 node "$MC_ROOT/scripts/run-draft-pipeline.mjs" ${EXTRA_FLAGS:-}
 node "$MC_ROOT/scripts/export-approved-dataset.mjs"

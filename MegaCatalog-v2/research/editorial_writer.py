@@ -6,8 +6,36 @@ from pathlib import Path
 from research.gemini_dispatcher import generate_content
 from scripts.pipeline_guards import parse_json_resilient
 
-def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str, sources_count: int, checked_date: str) -> dict:
+def verified_workflow_steps(use_cases_payload: dict | None, run_id: str) -> list[dict]:
+    """Только подтверждённые шаги текущего run_id (вариант B).
+
+    Сценарий допускается, если evidence_status == supported и в missing_evidence
+    нет маркеров partial_workflow_*_of_N / step_not_supported. Payload другого
+    run_id игнорируется целиком.
+    """
+    if not isinstance(use_cases_payload, dict) or use_cases_payload.get("run_id") != run_id:
+        return []
+    out = []
+    for uc in use_cases_payload.get("use_cases") or []:
+        if uc.get("evidence_status") != "supported":
+            continue
+        if any("_of_" in str(m) or "step_not_supported" in str(m) for m in (uc.get("missing_evidence") or [])):
+            continue
+        steps = [str(x).strip() for x in (uc.get("workflow") or []) if str(x).strip()]
+        if steps:
+            out.append({"problem": uc.get("problem") or "", "steps": steps})
+    return out
+
+
+def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str, sources_count: int, checked_date: str, use_cases_payload: dict | None = None) -> dict:
     facts = [{"cat": c["category"], "text": c["statement"]} for c in supported_claims]
+    verified = verified_workflow_steps(use_cases_payload, run_dir.name)
+    verified_step_count = sum(len(v["steps"]) for v in verified)
+    if verified:
+        scenario_rule = ("СЦЕНАРИИ (подтверждены первоисточниками, можно пересказать своими словами): "
+                         + json.dumps(verified, ensure_ascii=False) + " ")
+    else:
+        scenario_rule = "Подтверждённых пошаговых сценариев нет: не описывай шаги использования. "
     prompt = (
         f"Ты опытный редактор каталога family-friendly продуктов. Напиши для '{item_name}' "
         "естественный, тёплый, практичный текст для родителей — будто объясняешь сервис "
@@ -21,6 +49,7 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
         "FAQ: вопросы должны быть живыми, как их реально задают родители — по разным аспектам: "
         "цена/оплата, возраст и лимиты, настройка или начало использования. Ответ — прямой и "
         "простой, строго по факту из списка.\n"
+        + scenario_rule +
         'Оформи JSON: {"lead":"2 естественных предложения — что это и для кого",'
         '"pros":["до 3 коротких разговорных пунктов"],"tradeoffs":["до 3 конкретных нюансов или ограничений, с практической расшифровкой"],'
         '"verdict":"1-2 практичных предложения — кому подойдёт и кому стоит подумать"],'
@@ -57,9 +86,16 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
     if _cleaned != _lead:
         data["lead"] = _cleaned.strip()
 
-    lbl = "\u0414\u0430\u043d\u043d\u044b\u0435 \u0441\u0432\u0435\u0440\u0435\u043d\u044b \u0441 \u043f\u0435\u0440\u0432\u043e\u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430\u043c\u0438"
-    on_lbl = "\u043d\u0430"
-    data["disclosure"] = f"{lbl} ({sources_count}) {on_lbl} {checked_date}."
+    # Вариант B: строка про источники — из фактических счётчиков, а не готовая
+    # фраза. «Данные сверены…» только при подтверждённых шагах (> 0).
+    if verified_step_count > 0:
+        data["disclosure"] = f"Данные сверены с первоисточниками ({sources_count}) на {checked_date}; подтверждённых шагов сценариев: {verified_step_count}."
+    else:
+        data["disclosure"] = f"Источников загружено: {sources_count}; подтверждённых шагов сценариев: 0; проверено {checked_date}."
+    data["verified_workflow_steps"] = verified_step_count
+    # humanization_status: отдельно от content_quality_status (в draft-report).
+    _ok = bool(str(data.get("lead") or "").strip()) and bool(str(data.get("verdict") or "").strip()) and len(data.get("faq") or []) >= 2
+    data["humanization_status"] = "complete" if _ok else "partial"
     data["model"] = res.get("model")
     out = run_dir / "editorial.json"
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -69,7 +105,13 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
 if __name__ == "__main__":
     slug = sys.argv[1]
     base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research" / slug / "gemini-runs"
-    run_dir = sorted(base.iterdir())[-1]
+    # Вариант B: run_id можно передать явно (второй аргумент), иначе — последний.
+    if len(sys.argv) > 2 and sys.argv[2].strip():
+        run_dir = base / sys.argv[2].strip()
+        if not run_dir.is_dir():
+            raise SystemExit(f"editorial_writer: run_id not found: {sys.argv[2]}")
+    else:
+        run_dir = sorted(base.iterdir())[-1]
     # Прямо из dossier (stage4-dossier.json) — он создаётся до вызова этого
     # скрипта pipeline'ом. draft-report.json записывается ПОСЛЕ генерации
     # editorial, поэтому для новой карточки его может ещё не быть.
@@ -104,4 +146,8 @@ if __name__ == "__main__":
     from research.source_materials import trusted_claim_ids
     trusted, _ = trusted_claim_ids(bundle, run_dir)
     sup = [c for c in bundle["claims"] if c["id"] in trusted and sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
-    write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date)
+    uc_payload = None
+    uc_fp = run_dir / "use-cases.json"
+    if uc_fp.exists():
+        uc_payload = json.loads(uc_fp.read_text(encoding="utf-8"))
+    write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date, use_cases_payload=uc_payload)

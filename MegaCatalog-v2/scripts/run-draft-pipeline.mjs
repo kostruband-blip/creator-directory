@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { deriveCardStatuses } from "./card-status.mjs";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
@@ -212,7 +213,8 @@ for (const entry of entries) {
   // карточек (editorial есть, но старый — до очеловечения). Не меняет
   // структуру: тот же editorial_writer, тот же формат.
   if (!fs.existsSync(edPath) || args.includes("--rewrite") || args.includes("--refresh-editorial")) {
-    spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug], { stdio: "inherit" });
+    // Вариант B: редактор получает use-cases.json текущего run_id (явно).
+    spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" });
   }
   let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
   let faqSanitized = null;
@@ -263,6 +265,13 @@ for (const entry of entries) {
   }
   const autoApproved = seoDecision === "APPROVE" && qgDecision === "APPROVE" && polish.indexabilityPassed;
   const status = autoApproved ? "AUTO_APPROVED" : "QUARANTINED";
+  // Вариант B: раздельные статусы (содержание / гуманизация текста).
+  let editorialMeta = null;
+  try { editorialMeta = JSON.parse(fs.readFileSync(edPath, "utf8")); } catch { editorialMeta = null; }
+  const { content_quality_status, humanization_status } = deriveCardStatuses({
+    seoDecision, qgDecision, indexabilityPassed: polish.indexabilityPassed,
+    supportedCount: supportedClaims.length, editorial: polish.editorial, editorialMeta,
+  });
 
   const report = {
     slug,
@@ -271,6 +280,8 @@ for (const entry of entries) {
     evaluatedAt: nowIso,
     reviewer: "auto_policy",
     status,
+    content_quality_status,
+    humanization_status,
     publishable: autoApproved,
     supportedCount: supportedClaims.length,
     rejectedCount: rejectedClaims.length,

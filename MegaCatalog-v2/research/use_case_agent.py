@@ -570,6 +570,34 @@ def _collect_pages(base_url: str, bundle: dict, run_dir=None) -> list[dict]:
         (run_dir/"use-case-fetch-results.json").write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2)+"\n")
     return pages
 
+def _pages_from_saved_run(run_dir: pathlib.Path) -> tuple[list[dict], dict]:
+    """Вариант B: страницы берутся из source-materials.json текущего run_id.
+
+    Повторного HTTP-прохода нет. Каждая страница проходит тот же fail-closed
+    контроль, что и в source_materials.load_run_materials (raw-индекс текущего
+    запуска, sha256 тела, classify_page). Непроверяемые материалы отбрасываются
+    с причиной, а не загружаются из сети.
+    """
+    from research.source_materials import load_run_materials
+    materials, rejected = load_run_materials(run_dir)
+    pages = []
+    for material in materials:
+        text = material.get("text") or ""
+        if len(text) < 350:
+            continue
+        url = material.get("url") or material.get("final_url")
+        pages.append({
+            **material,
+            "url": url,
+            "requested_url": material.get("requested_url") or url,
+            "type": material.get("source_type"),
+            "source_type": material.get("source_type"),
+            "body_sha256": material.get("body_sha256"),
+            "run_id": run_dir.name,
+        })
+    return pages, {"materials_loaded": len(materials), "rejected": rejected}
+
+
 def run_for_slug(slug: str) -> dict:
     runs_dir = mc_data() / "research" / slug / "gemini-runs"
     if not runs_dir.exists():
@@ -590,16 +618,26 @@ def run_for_slug(slug: str) -> dict:
         (s.get("url") for s in (bundle.get("sources") or []) if s.get("type") == "official" and s.get("url")),
         "",
     )
-    pages = _collect_pages(base_url, bundle, run_dir=run_dir)
+    # Вариант B: без HTTP. Источник — source-materials.json текущего run_id.
+    pages, materials_diag = _pages_from_saved_run(run_dir)
+    stage = {
+        "run_id": run_dir.name,
+        "http_requests": 0,
+        "pages_used": len(pages),
+        "materials_loaded": materials_diag["materials_loaded"],
+        "rejected": materials_diag["rejected"],
+    }
+    (run_dir / "use-case-stage.json").write_text(json.dumps(stage, ensure_ascii=False, indent=2), encoding="utf-8")
     if not pages:
         payload = {
+            "run_id": run_dir.name,
             "evidence_status": "insufficient",
             "use_cases": [],
             "alternatives": [],
-            "missing_evidence": ["No reachable workflow or tutorial pages found"],
+            "missing_evidence": ["No verified source-materials for this run_id"],
         }
         (run_dir / "use-cases.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        return {"slug": slug, "supported": 0, "partial": 0}
+        return {"slug": slug, "supported": 0, "partial": 0, "run_id": run_dir.name}
 
     prompt = (
         f"ROLE: Use Case Research Agent for Mega Catalog.\nPRODUCT: {item_name}\n"
@@ -727,6 +765,7 @@ def run_for_slug(slug: str) -> dict:
     par_n = sum(1 for u in checked_ucs if u["evidence_status"] == "partial")
     overall = "supported" if sup_n else ("partial" if par_n else "insufficient")
     payload = {
+        "run_id": run_dir.name,
         "evidence_status": overall,
         "use_cases": checked_ucs,
         "alternatives": checked_alts,
@@ -735,7 +774,7 @@ def run_for_slug(slug: str) -> dict:
     }
     (run_dir / "use-cases.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"USE_CASES_OK {slug}: status={overall} supported={sup_n} partial={par_n} alts={len(checked_alts)}", flush=True)
-    return {"slug": slug, "supported": sup_n, "partial": par_n, "alts": len(checked_alts)}
+    return {"slug": slug, "supported": sup_n, "partial": par_n, "alts": len(checked_alts), "run_id": run_dir.name}
 
 if __name__ == "__main__":
     targets = sys.argv[1:]
