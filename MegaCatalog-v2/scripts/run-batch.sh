@@ -100,7 +100,7 @@ if [ -n "${NEW_SLUGS:-}" ]; then
       echo "USE_CASE_FAILED $uc_slug: use_case_agent exited with code $uc_rc" >&2
     fi
     printf '%s\n' "$uc_out"
-    uc_run_id="$(printf '%s\n' "$uc_out" | sed -n 's/^UC_RUN_ID=//p' | tail -n 1)"
+    uc_run_id="$(printf '%s\n' "$uc_out" | "$PY" -u -m research.use_case_status extract-run-id)"
     "$PY" -u -m research.use_case_status record "$UC_STATUS_FILE" "$uc_slug" "$uc_rc" "$uc_run_id" \
       || echo "USE_CASE_STATUS_WRITE_FAILED $uc_slug" >&2
   done

@@ -776,8 +776,8 @@ def run_for_slug(slug: str) -> dict:
     print(f"USE_CASES_OK {slug}: status={overall} supported={sup_n} partial={par_n} alts={len(checked_alts)}", flush=True)
     return {"slug": slug, "supported": sup_n, "partial": par_n, "alts": len(checked_alts), "run_id": run_dir.name}
 
-if __name__ == "__main__":
-    targets = sys.argv[1:]
+def main(argv: list[str]) -> int:
+    targets = argv
     if not targets:
         base = mc_data() / "research"
         targets = sorted(d.name for d in base.iterdir() if d.is_dir()) if base.exists() else []
@@ -786,3 +786,8 @@ if __name__ == "__main__":
         # Точный run_id обработанного запуска — для run-batch / use_case_status.
         if isinstance(result, dict) and result.get("run_id"):
             print(f"UC_RUN_ID={result['run_id']}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

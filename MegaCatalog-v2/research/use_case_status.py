@@ -7,6 +7,7 @@ research  — полнота исследования, вычисляется п
 CLI:
   python3 -m research.use_case_status init   <status_file> <slug> [<slug> ...]
   python3 -m research.use_case_status record <status_file> <slug> <exit_code> [<run_id>]
+  python3 -m research.use_case_status extract-run-id   (stdin: stdout use_case_agent)
 
 Запись статусного файла атомарная (tmp + os.replace) и выполняется под
 блокировкой flock, чтобы параллельные batch не теряли записи друг друга.
@@ -17,6 +18,7 @@ import datetime
 import fcntl
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -62,15 +64,30 @@ def summarize_research(payload, run_id: str) -> dict:
     return {"status": status, "reason": reason, **counts}
 
 
+_RUN_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,127}$")
+
+
+def is_valid_run_id(run_id) -> bool:
+    """Допустимый run_id: только безопасные символы, без разделителей, '..' и управляющих."""
+    return (isinstance(run_id, str) and bool(_RUN_ID_RE.fullmatch(run_id))
+            and ".." not in run_id and "/" not in run_id and "\\" not in run_id)
+
+
 def research_for_run(slug: str, run_id: str | None, data_root: Path) -> dict:
     """Статус исследования строго по <slug>/gemini-runs/<run_id>/use-cases.json.
 
-    Выбор «последнего» запуска не используется: без run_id, при битом JSON или
-    при несовпадении run_id внутри файла результат — not_evaluated.
+    Выбор «последнего» запуска не используется. Невалидный run_id/slug, путь вне
+    <data_root>/research/<slug>/gemini-runs/, отсутствующий или битый файл,
+    несовпадение run_id внутри файла — not_evaluated.
     """
-    if not isinstance(run_id, str) or not run_id.strip():
-        return {"run_id": None, "status": "not_evaluated", "reason": "run_id_not_reported", **_EMPTY}
-    fp = data_root / "research" / slug / "gemini-runs" / run_id / "use-cases.json"
+    if not is_valid_run_id(run_id) or not isinstance(slug, str) or not _SLUG_RE.fullmatch(slug):
+        return {"run_id": run_id if isinstance(run_id, str) else None, "status": "not_evaluated",
+                "reason": "run_id_missing_or_invalid", **_EMPTY}
+    gemini_runs = (data_root / "research" / slug / "gemini-runs").resolve()
+    fp = (gemini_runs / run_id / "use-cases.json").resolve()
+    if not fp.is_relative_to(gemini_runs):
+        return {"run_id": run_id, "status": "not_evaluated", "reason": "path_outside_gemini_runs", **_EMPTY}
     payload = None
     if fp.exists():
         try:
@@ -80,6 +97,21 @@ def research_for_run(slug: str, run_id: str | None, data_root: Path) -> dict:
     out = summarize_research(payload, run_id)
     out["run_id"] = run_id
     return out
+
+
+def extract_run_id(stdout_text: str) -> str:
+    """Извлекает UC_RUN_ID=<run_id> из stdout use_case_agent.
+
+    Отсутствие строки, пустое значение, невалидный формат и конфликтующие дубли
+    дают пустую строку (fail-closed). Одинаковые повторы допустимы.
+    """
+    values = []
+    for line in stdout_text.splitlines():
+        if line.startswith("UC_RUN_ID="):
+            values.append(line[len("UC_RUN_ID="):].strip())
+    if not values or len(set(values)) != 1:
+        return ""
+    return values[0] if is_valid_run_id(values[0]) else ""
 
 
 def _locked_update(status_file: Path, slug: str, entry_fn) -> None:
@@ -127,6 +159,10 @@ def main(argv: list[str]) -> int:
     from scripts.paths_cfg import mc_data
     if len(argv) >= 3 and argv[0] == "init":
         init_statuses(Path(argv[1]), argv[2:])
+        return 0
+    if len(argv) == 1 and argv[0] == "extract-run-id":
+        # stdin: stdout use_case_agent -> печатает валидный run_id или пусто
+        print(extract_run_id(sys.stdin.read()))
         return 0
     if len(argv) in (4, 5) and argv[0] == "record":
         run_id = argv[4] if len(argv) == 5 else None
