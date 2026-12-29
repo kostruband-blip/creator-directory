@@ -111,6 +111,27 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
     print(f"EDITORIAL_OK {item_name}: model={res.get('model')} -> {out.name}", flush=True)
     return data
 
+def read_supported_claim_allowlist(stream=None) -> set[str] | None:
+    """Allowlist supported_claim_ids из stdin (JSON {"supported_claim_ids": [...]}).
+
+    Пустой stdin → None (ручной запуск без allowlist). Некорректный payload
+    отклоняется жёстко: молча игнорировать allowlist нельзя.
+    """
+    src = stream if stream is not None else sys.stdin
+    if src is None or getattr(src, "isatty", lambda: False)():
+        return None
+    raw = src.read()
+    if not raw or not raw.strip():
+        return None
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"editorial_writer: invalid allowlist payload: {exc}")
+    ids = payload.get("supported_claim_ids") if isinstance(payload, dict) else None
+    if not isinstance(ids, list) or not all(isinstance(x, str) for x in ids):
+        raise SystemExit("editorial_writer: allowlist must be {\"supported_claim_ids\": [str, ...]}")
+    return set(ids)
+
 if __name__ == "__main__":
     slug = sys.argv[1]
     base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research" / slug / "gemini-runs"
@@ -155,6 +176,13 @@ if __name__ == "__main__":
     from research.source_materials import trusted_claim_ids
     trusted, _ = trusted_claim_ids(bundle, run_dir)
     sup = [c for c in bundle["claims"] if c["id"] in trusted and sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
+    # Allowlist от пайплайна (stdin): в текст попадают только claims, которые
+    # run-draft-pipeline.mjs уже принял как supported и доверенные. Без stdin
+    # (ручной запуск) используется вычисленный выше набор.
+    allow = read_supported_claim_allowlist()
+    if allow is not None:
+        sup = [c for c in sup if c["id"] in allow]
+        print(f"EDITORIAL_ALLOWLIST: {len(allow)} ids, used {len(sup)}", flush=True)
     uc_payload = None
     uc_fp = run_dir / "use-cases.json"
     if uc_fp.exists():

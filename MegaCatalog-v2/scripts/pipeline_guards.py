@@ -1,5 +1,6 @@
 from scripts.paths_cfg import mc_data, mc_root, mc_dataset, mc_site
-import json, os, pathlib, re, shutil, sys, urllib.request
+import json, os, pathlib, re, shutil, sys, urllib.error, urllib.request
+from urllib.parse import urlsplit
 from datetime import datetime, timezone
 
 # Ключи, которые идентифицируют «понятную» запись при fallback-parse.
@@ -401,20 +402,49 @@ def parse_json_diagnosed_strict(raw_text: str) -> dict:
     return diag
 
 def probe_candidate_url(url: str, min_chars: int = 1200, timeout: int = 12) -> tuple[bool, str]:
-    if not re.match(r"^https?://", (url or "").strip(), re.I):
+    """Проверка адреса кандидата: (ok, reason).
+
+    Адрес разбирается через urlsplit: схема http/https и непустой хост.
+    HTTP-статус берётся из HTTPError.code (urlopen бросает исключение на >=400),
+    поэтому причина имеет вид http_<код>. Короткая страница → thin_page_<n>.
+    Сетевые ошибки → fetch_err_<тип>.
+    """
+    raw = (url or "").strip()
+    parts = urlsplit(raw)
+    if parts.scheme.lower() not in ("http", "https"):
         return (False, "invalid_scheme")
+    if not parts.hostname:
+        return (False, "invalid_host")
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        req = urllib.request.Request(raw, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status >= 400:
-                return (False, f"http_{resp.status}")
+            status = getattr(resp, "status", None) or 200
+            if status >= 400:
+                return (False, f"http_{status}")
             body = resp.read(250_000).decode(resp.headers.get_content_charset() or "utf-8", errors="replace")
-        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
-        if len(text) < min_chars:
-            return (False, f"thin_page_{len(text)}")
-        return (True, f"ok_{len(text)}")
+    except urllib.error.HTTPError as exc:
+        return (False, f"http_{exc.code}")
     except Exception as exc:
         return (False, f"fetch_err_{type(exc).__name__}")
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
+    if len(text) < min_chars:
+        return (False, f"thin_page_{len(text)}")
+    return (True, f"ok_{len(text)}")
+
+def http_candidate_kept(ok: bool, reason: str) -> bool:
+    """Оставить HTTP-кандидата в очереди.
+
+    Короткий ответ (thin_page_*), 403, 429 и 5xx не отсеивают кандидата: сайт
+    отвечает по HTTP, а качество контента проверяет пайплайн позже. Отсеиваются
+    невалидный адрес и сетевые ошибки (fetch_err_*).
+    """
+    if ok:
+        return True
+    if reason.startswith("thin_page_") or reason in ("http_403", "http_429"):
+        return True
+    m = re.fullmatch(r"http_(\d{3})", reason or "")
+    return bool(m and 500 <= int(m.group(1)) <= 599)
+
 
 def _split_queue(raw):
     if isinstance(raw, list):
