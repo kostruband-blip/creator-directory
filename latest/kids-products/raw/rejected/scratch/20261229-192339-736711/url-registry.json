@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "20261229-192339-736711",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://scratch.mit.edu/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://scratch.mit.edu/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://scratch.mit.edu/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://scratch.mit.edu/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://scratch.mit.edu/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://scratch.mit.edu/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "ab5c8e9c6c6d71b23be3868a735def0c9e39396708e73871104bee1201362c22",
+      "normalized_url": "https://scratch.mit.edu/",
+      "requested_url": "https://scratch.mit.edu",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_33",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://scratch.mit.edu",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T19:23:39.760377+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://scratch.mit.edu"
+        }
+      ]
+    },
+    {
+      "url_id": "a373f2c89d703fb0d61c3c3c196204ead7706eb08c1c305264df798ed4e4d8f9",
+      "normalized_url": "https://scratch.mit.edu/categories",
+      "requested_url": "https://scratch.mit.edu/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://scratch.mit.edu",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T19:23:40.355824+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://scratch.mit.edu/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "9aa078561780bc02f96b7c8347a2aab5f5e881a2838e1c82f5e9a81bd0533f4d",
+      "normalized_url": "https://scratch.mit.edu/collections",
+      "requested_url": "https://scratch.mit.edu/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://scratch.mit.edu",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T19:23:40.355443+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://scratch.mit.edu/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "79ecb486dbc5d082122f5b6110c5ac664c1a08cbd7c11f43391652b247122260",
+      "normalized_url": "https://scratch.mit.edu/delivery",
+      "requested_url": "https://scratch.mit.edu/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://scratch.mit.edu",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T19:23:40.356007+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://scratch.mit.edu/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "2272317045621f86c59de5ab01c0642acd1218e2b9b785a1966b3c5968b86471",
+      "normalized_url": "https://scratch.mit.edu/faq",
+      "requested_url": "https://scratch.mit.edu/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_20",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://scratch.mit.edu",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T19:23:40.356689+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://scratch.mit.edu/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "97a13bbaede30aa556645eda649479aebc4d375af9aaff5f151a826097776d8b",
+      "normalized_url": "https://scratch.mit.edu/payment",
+      "requested_url": "https://scratch.mit.edu/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://scratch.mit.edu",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T19:23:40.356252+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://scratch.mit.edu/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "203e9e6eaf8ebc47ff3465af8dd35a3bf6fc0475ef51463a863ed465c96c074c",
+      "normalized_url": "https://scratch.mit.edu/pricing",
+      "requested_url": "https://scratch.mit.edu/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://scratch.mit.edu",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T19:23:40.356873+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://scratch.mit.edu/pricing"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "roblox",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/capability.attempt-0.txt",
+      "response_hash": "59c85495efdb670379b56a7674cfd62b1e4f8197a20691b1271732ff47605c13",
+      "received_at": "2026-12-29T19:20:54Z",
+      "bytes": 8404,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "roblox",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/pricing.attempt-0.txt",
+      "response_hash": "cff57fe2b6da73893103306802e44fac8269cf229b3cfd0dd8de4fde51756a52",
+      "received_at": "2026-12-29T19:21:00Z",
+      "bytes": 4276,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "roblox",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/limit.attempt-0.txt",
+      "response_hash": "6612e5d91671e4de958959677fec0b644cf797a507fc0d43d1e5197c41525d97",
+      "received_at": "2026-12-29T19:21:07Z",
+      "bytes": 1323,
+      "parse_status": "failed",
+      "parse_error": "Invalid \\uXXXX escape: line 1 column 618 (char 617)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "roblox",
+      "section": "limit",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/limit.attempt-1.txt",
+      "response_hash": "f0ccbedd945b505ca61062c1b5f97863cb7abd692636f95444591a9db6cda085",
+      "received_at": "2026-12-29T19:21:11Z",
+      "bytes": 3971,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "roblox",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/audience.attempt-0.txt",
+      "response_hash": "0085fff42fb334b2db450e49ec48f5e5500bceb8b45a997a82be38d971b56d5e",
+      "received_at": "2026-12-29T19:21:19Z",
+      "bytes": 877,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "roblox",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/caveat.attempt-0.txt",
+      "response_hash": "7ae668c6ee92e2aa9a5b6bb5849ae018ece5530532a5ffb60168c61bffa67958",
+      "received_at": "2026-12-29T19:21:25Z",
+      "bytes": 2437,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": []
+    },
+    {
+      "item_id": "roblox",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/alternative.attempt-0.txt",
+      "response_hash": "c6952d82b6f97ac669559da9284701da2799b4bdab7c12d275ddbae04762bf29",
+      "received_at": "2026-12-29T19:21:48Z",
+      "bytes": 7834,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "roblox",
+      "section": "alternative",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/alternative.attempt-1.txt",
+      "response_hash": "20b5e793787c0cecf7ba04399c3d374f054103ab73853f6d94072106ace72cf9",
+      "received_at": "2026-12-29T19:21:54Z",
+      "bytes": 4774,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    },
+    {
+      "item_id": "roblox",
+      "section": "alternative",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/roblox/gemini-runs/20261229-192019-571165/alternative.attempt-2.txt",
+      "response_hash": "b5591dc7fe0d958cfd83376a4ba654bf3c5e26e8c18917420ba09d97d40751e8",
+      "received_at": "2026-12-29T19:22:01Z",
+      "bytes": 4794,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ]
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 2 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

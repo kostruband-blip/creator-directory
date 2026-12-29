@@ -1,0 +1,198 @@
+{
+  "run_id": "20261229-192503-594365",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Управляющему семейным капиталом или семейным офисом нужно централизованно управлять множеством структур и отслеживать все глобальные активы, документы и сроки без путаницы с разными агентами.",
+      "target_user": "Управляющие семейными офисами (family offices) и финансовые институты",
+      "workflow": [
+        "Войдите в фирменную платформу Core через единый клиентский портал.",
+        "Используйте централизованную панель управления для просмотра всех ваших глобальных структур, документов и сроков соблюдения нормативов.",
+        "Назначайте задачи команде Catalyst через интерфейс и отслеживайте их выполнение в режиме реального времени.",
+        "Запрашивайте документы, резолюции и необходимые корпоративные действия через единый интерфейс с помощью встроенного чата и трекинга."
+      ],
+      "expected_output": "Единая консолидированная точка контроля и прозрачный мониторинг всех глобальных структур в одном защищенном портале.",
+      "required_features": [
+        "Core platform",
+        "Centralised dashboard",
+        "Service Requests & Progress Tracker",
+        "Live chat"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://thecatalystgroup.com/wealth-management-solutions/",
+          "source_type": "official",
+          "exact_quote": "Catalyst’s Wealth Solutions is a tailor-made offering designed specifically for private market family offices and financial institutions who are managing multiple client structures. Powered by our proprietary Core platform, Catalyst’s Wealth Solution provides our clients with a single, unified view of all their global structures, regardless of the underlying providers or agents - It’s one portal for all.",
+          "supports": "Описывает назначение платформы Core для управления структурами семейных офисов.",
+          "request_id": "20261229-192503-594365:063564b3c269986b4360:695d300b2350ad722a7a87d264692c7ed34a8947d5b62c87b004a352fb2f90c3:catalyst:6",
+          "run_id": "20261229-192503-594365",
+          "material_id": "013375bb0cd47453ac1bb4986e1756b58fc0524286aeef4b3745b185ffaf5ef9",
+          "body_sha256": "6dccd17de121d1abfbd9cc5f404d1a87a1b8df9d06ff5cba58f6fd82d3b4a33c",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-192503-594365:063564b3c269986b4360:695d300b2350ad722a7a87d264692c7ed34a8947d5b62c87b004a352fb2f90c3:catalyst:6",
+            "run_id": "20261229-192503-594365",
+            "attempt_id": "20261229-192503-594365:063564b3c269986b4360:695d300b2350ad722a7a87d264692c7ed34a8947d5b62c87b004a352fb2f90c3:catalyst:6:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-192503-594365:063564b3c269986b4360:695d300b2350ad722a7a87d264692c7ed34a8947d5b62c87b004a352fb2f90c3:catalyst:6",
+            "parent_request_id": null,
+            "root_request_id": "20261229-192503-594365:063564b3c269986b4360:695d300b2350ad722a7a87d264692c7ed34a8947d5b62c87b004a352fb2f90c3:catalyst:6",
+            "url": "https://thecatalystgroup.com/wealth-management-solutions/",
+            "requested_url": "https://thecatalystgroup.com/wealth-management-solutions/",
+            "final_url": "https://thecatalystgroup.com/wealth-management-solutions/",
+            "via": "direct",
+            "transport_url": "https://thecatalystgroup.com/wealth-management-solutions/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 19:25:44 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 19:25:44 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 218793,
+            "sha256": "6dccd17de121d1abfbd9cc5f404d1a87a1b8df9d06ff5cba58f6fd82d3b4a33c",
+            "body_file": "/var/lib/megacatalog-kids-products/research/catalyst/gemini-runs/20261229-192503-594365/raw-http/20261229-192503-594365-063564b3c269986b4360-695d300b2350ad722a7a87d264692c7ed34a-fc89ba5395c48c50-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T19:25:44Z",
+            "elapsed_ms": 2719,
+            "error": null,
+            "outcome": "received",
+            "url_id": "9c63cb18166091bee6a7be2f69537a7ea7d306f7d19f439bdcdc8e1d6e11b979",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://thecatalystgroup.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Инвестиционному менеджеру цифрового фонда требуется осуществлять подписки инвесторов в стейблкоинах для быстрого развертывания капитала и минимизации издержек.",
+      "target_user": "Инвестиционные менеджеры фондов цифровых активов",
+      "workflow": [
+        "Пройдите этап онбординга и свяжите персональный блокчейн-кошелек с системой после завершения процедур AML/KYC.",
+        "Отправляйте стейблкоины (например, USDC) напрямую на блокчейн-кошелек, который принадлежит фонду и контролируется им.",
+        "Отслеживайте через прозрачный блокчейн автоматическую привязку входящих поступлений к конкретному инвестору в системе."
+      ],
+      "expected_output": "Быстрое и недорогое внесение средств в фонд в стейблкоинах с автоматической сверкой и соблюдением требований комплаенс.",
+      "required_features": [
+        "Blockchain wallet screening",
+        "AML/KYC Services"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://thecatalystgroup.com/stablecoin-subscriptions-in-the-new-age-of-hedge-funds/",
+          "source_type": "official",
+          "exact_quote": "Instead of investors subscribing traditional fiat currency directly into the fund’s bank account, investors are able to send stablecoins such as USDC directly to a blockchain wallet owned and controlled by the fund.",
+          "supports": "Подтверждает возможность подписки инвесторов в стейблкоинах на кошелек фонда.",
+          "request_id": "20261229-192503-594365:063564b3c269986b4360:37f584bdbe3494b1d430aab5c30b4792abcfe7bbde7ecd1a1e8f7694998dc7db:catalyst:14",
+          "run_id": "20261229-192503-594365",
+          "material_id": "9b47737304b72438086598f67f7c29b9612fa7150fd9d8f6db5bdc52d2530bf7",
+          "body_sha256": "17cc4eed05278ad274da48b52c713cc26ae0b7d22f6de53e8ae84b044e74cd51",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-192503-594365:063564b3c269986b4360:37f584bdbe3494b1d430aab5c30b4792abcfe7bbde7ecd1a1e8f7694998dc7db:catalyst:14",
+            "run_id": "20261229-192503-594365",
+            "attempt_id": "20261229-192503-594365:063564b3c269986b4360:37f584bdbe3494b1d430aab5c30b4792abcfe7bbde7ecd1a1e8f7694998dc7db:catalyst:14:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-192503-594365:063564b3c269986b4360:37f584bdbe3494b1d430aab5c30b4792abcfe7bbde7ecd1a1e8f7694998dc7db:catalyst:14",
+            "parent_request_id": null,
+            "root_request_id": "20261229-192503-594365:063564b3c269986b4360:37f584bdbe3494b1d430aab5c30b4792abcfe7bbde7ecd1a1e8f7694998dc7db:catalyst:14",
+            "url": "https://thecatalystgroup.com/stablecoin-subscriptions-in-the-new-age-of-hedge-funds/",
+            "requested_url": "https://thecatalystgroup.com/stablecoin-subscriptions-in-the-new-age-of-hedge-funds/",
+            "final_url": "https://thecatalystgroup.com/stablecoin-subscriptions-in-the-new-age-of-hedge-funds/",
+            "via": "direct",
+            "transport_url": "https://thecatalystgroup.com/stablecoin-subscriptions-in-the-new-age-of-hedge-funds/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 19:26:08 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Tue, 29 Dec 2026 19:26:08 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 173308,
+            "sha256": "17cc4eed05278ad274da48b52c713cc26ae0b7d22f6de53e8ae84b044e74cd51",
+            "body_file": "/var/lib/megacatalog-kids-products/research/catalyst/gemini-runs/20261229-192503-594365/raw-http/20261229-192503-594365-063564b3c269986b4360-37f584bdbe3494b1d430aab5c30b4792abcf-7ce52bb51f53a623-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T19:26:09Z",
+            "elapsed_ms": 3186,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ea35344de5bd6968aa2c28bc9b9d9e59ed1d1c079d06f6f71341f01af8525878",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://thecatalystgroup.com/post-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Традиционные устаревшие системы администрирования фондов и ручные процессы",
+        "candidate_name": "Традиционные устаревшие системы администрирования фондов и ручные процессы",
+        "candidate_url": null,
+        "source_url": "https://thecatalystgroup.com/",
+        "checked_at": "2026-12-29T19:29:10Z",
+        "quote": "Yet our industry is saturated with legacy systems, manual processes, and fragmented client service experiences.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

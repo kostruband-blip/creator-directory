@@ -2,7 +2,10 @@ from scripts.paths_cfg import mc_data, mc_root
 import hashlib, json, os, pathlib, re
 from datetime import datetime, timezone
 from research.gemini_dispatcher import generate_content
-from scripts.pipeline_guards import http_candidate_kept, parse_json_resilient, probe_candidate_url
+from scripts.pipeline_guards import (
+    blocked_slugs, drop_blocked_items, http_candidate_kept, normalize_slug,
+    parse_json_resilient, probe_candidate_url,
+)
 
 qp = mc_data() / "discovery" / "queue.json"
 qp.parent.mkdir(parents=True, exist_ok=True)
@@ -21,14 +24,30 @@ if isinstance(raw, list):
 if not isinstance(raw, dict) or "items" not in raw:
     raw = {"schema": "candidate-queue-v1", "items": []}
 raw.setdefault("schema", "candidate-queue-v1")
-xs = raw if isinstance(raw, list) else (raw.get("items") or raw.get("queue") or raw.get("candidates") or [])
+# Список очереди должен оставаться объектом внутри raw: иначе пустой raw["items"]
+# (тождественно falsy) подменяется новым [] и добавленные кандидаты теряются при записи.
+_xs_key = next((k for k in ("items", "queue", "candidates") if isinstance(raw.get(k), list)), None)
+xs = raw if isinstance(raw, list) else (raw[_xs_key] if _xs_key else [])
+if _xs_key is None:
+    raw["items"] = xs
+    _xs_key = "items"
+# Постоянные исключения (khan-academy-kids, scratchjr, MC_EXCLUDED_SLUGS) и свежие отказы
+# из rejected-runs (MC_REJECTED_COOLDOWN_DAYS, по умолчанию 90) не должны возвращаться в очередь.
+_blocked = blocked_slugs(mc_data())
+xs, _dropped_q = drop_blocked_items(xs, _blocked)
+if _dropped_q:
+    print("QUEUE_EXCLUDED:", sorted({normalize_slug(x.get("slug")) for x in _dropped_q}))
+raw[_xs_key] = xs
 existing = {(x.get("slug") or "").lower() for x in xs} | {(x.get("name") or "").strip().lower() for x in xs}
+existing |= set(_blocked)  # общий фильтр для legacy, Gemini и fallback-промпта
 n = int(os.environ["MC_COUNT"])
 _lt_path = mc_data() / "discovery" / "legacy-targets.json"
 _lt_pick = []
 if _lt_path.exists():
     _lt_raw = json.loads(_lt_path.read_text(encoding="utf-8"))
-    _lt_pick = [m for m in (_lt_raw.get("missing") or []) if m.get("slug") not in existing and str(m.get("name") or "").strip().lower() not in existing][:max(n * 3, n + 4)]
+    _lt_pick = [m for m in (_lt_raw.get("missing") or [])
+                if normalize_slug(m.get("slug")) not in _blocked
+                and m.get("slug") not in existing and str(m.get("name") or "").strip().lower() not in existing][:max(n * 3, n + 4)]
 
 added = 0
 direct_queued = []

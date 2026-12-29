@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "stage4-dossier-v1",
+  "publishable": false,
+  "item": {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "kind": "ai_service"
+  },
+  "sources": [
+    {
+      "id": "src-2208eb4ca01d",
+      "url": "https://status.duolingo.com/",
+      "publisher": "status.duolingo.com",
+      "type": "official",
+      "publishedAt": null,
+      "fetchedAt": "2026-12-29T19:25:03Z",
+      "checkedAt": "2026-12-29T19:25:03Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    }
+  ],
+  "sourceConflicts": [],
+  "conflictedSourceIds": [],
+  "evidence": [
+    {
+      "id": "ev-e780ca992ea4",
+      "sourceId": "src-2208eb4ca01d",
+      "excerpt": "Get email notifications whenever Duolingo creates , updates or resolves an incident.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-29T19:25:03Z",
+      "material_fragments": [
+        {
+          "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+          "run_id": "20261229-192342-791458",
+          "material_id": "c040829d1b5cb1065a55d652792405f21af3cc8755d8b4b6a508f4fefcb59e1b",
+          "body_sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+          "url_id": "d96d26a15e994012cda58dd72ca62d0039a39b56a9dcc20fc0f76e33c469fdfe",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://www.duolingo.com/sitemap_static.xml",
+          "raw_http": {
+            "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+            "run_id": "20261229-192342-791458",
+            "attempt_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2:0",
+            "sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+            "bytes": 79133,
+            "body_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/20261229-192342-791458-8c8eaa5ce88eb2be59e1-2208eb4ca01d0cf068c66f3082c502261b0c-d628a3d1c7e94ceb-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/index.jsonl"
+          },
+          "source_url": "https://status.duolingo.com/",
+          "start_offset": 49,
+          "end_offset": 133,
+          "normalized_quote": "Get email notifications whenever Duolingo creates , updates or resolves an incident.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-deb12ccd8dd5",
+      "sourceId": "src-2208eb4ca01d",
+      "excerpt": "Duolingo Operational Duolingo English Test Operational Duolingo for Schools Operational",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2026-12-29T19:25:03Z",
+      "material_fragments": [
+        {
+          "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+          "run_id": "20261229-192342-791458",
+          "material_id": "c040829d1b5cb1065a55d652792405f21af3cc8755d8b4b6a508f4fefcb59e1b",
+          "body_sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+          "url_id": "d96d26a15e994012cda58dd72ca62d0039a39b56a9dcc20fc0f76e33c469fdfe",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://www.duolingo.com/sitemap_static.xml",
+          "raw_http": {
+            "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+            "run_id": "20261229-192342-791458",
+            "attempt_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2:0",
+            "sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+            "bytes": 79133,
+            "body_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/20261229-192342-791458-8c8eaa5ce88eb2be59e1-2208eb4ca01d0cf068c66f3082c502261b0c-d628a3d1c7e94ceb-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/index.jsonl"
+          },
+          "source_url": "https://status.duolingo.com/",
+          "start_offset": 496,
+          "end_offset": 583,
+          "normalized_quote": "Duolingo Operational Duolingo English Test Operational Duolingo for Schools Operational",
+          "match_type": "exact"
+        }
+      ]
+    }
+  ],
+  "candidateClaims": [
+    {
+      "id": "clm-a9e15fef90d4",
+      "itemId": "duolingo",
+      "category": "capability",
+      "statement": "На сервисе статуса Duolingo предлагается подписаться на обновления по электронной почте для получения уведомлений об инцидентах.",
+      "volatile": true,
+      "reviewAfter": "2027-01-28",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-e780ca992ea4"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Get email notifications whenever Duolingo creates , updates or resolves an incident.",
+          "normalized_quote": "Get email notifications whenever Duolingo creates , updates or resolves an incident.",
+          "start_offset": 49,
+          "end_offset": 133,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://status.duolingo.com/",
+          "final_url": "https://status.duolingo.com/",
+          "url_id": "d96d26a15e994012cda58dd72ca62d0039a39b56a9dcc20fc0f76e33c469fdfe",
+          "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+          "run_id": "20261229-192342-791458",
+          "material_id": "c040829d1b5cb1065a55d652792405f21af3cc8755d8b4b6a508f4fefcb59e1b",
+          "body_sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+          "raw_http": {
+            "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+            "run_id": "20261229-192342-791458",
+            "attempt_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2:0",
+            "sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+            "bytes": 79133,
+            "body_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/20261229-192342-791458-8c8eaa5ce88eb2be59e1-2208eb4ca01d0cf068c66f3082c502261b0c-d628a3d1c7e94ceb-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://www.duolingo.com/sitemap_static.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    },
+    {
+      "id": "clm-697dc6120bfd",
+      "itemId": "duolingo",
+      "category": "capability",
+      "statement": "В системе мониторинга статуса отображается операционный статус для основных продуктов компании, включая Duolingo, Duolingo English Test и Duolingo for Schools.",
+      "volatile": true,
+      "reviewAfter": "2027-01-28",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-deb12ccd8dd5"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Duolingo Operational Duolingo English Test Operational Duolingo for Schools Operational",
+          "normalized_quote": "Duolingo Operational Duolingo English Test Operational Duolingo for Schools Operational",
+          "start_offset": 496,
+          "end_offset": 583,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://status.duolingo.com/",
+          "final_url": "https://status.duolingo.com/",
+          "url_id": "d96d26a15e994012cda58dd72ca62d0039a39b56a9dcc20fc0f76e33c469fdfe",
+          "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+          "run_id": "20261229-192342-791458",
+          "material_id": "c040829d1b5cb1065a55d652792405f21af3cc8755d8b4b6a508f4fefcb59e1b",
+          "body_sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+          "raw_http": {
+            "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+            "run_id": "20261229-192342-791458",
+            "attempt_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2:0",
+            "sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+            "bytes": 79133,
+            "body_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/20261229-192342-791458-8c8eaa5ce88eb2be59e1-2208eb4ca01d0cf068c66f3082c502261b0c-d628a3d1c7e94ceb-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://www.duolingo.com/sitemap_static.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/capability.attempt-0.txt",
+          "section": "capability"
+        }
+      ]
+    }
+  ],
+  "evidenceCoverage": {
+    "evidenceCount": 2,
+    "linkedCategories": [
+      "capability"
+    ],
+    "missingSections": [
+      "limit",
+      "pricing",
+      "alternative"
+    ]
+  },
+  "claimVerification": {
+    "allPending": true,
+    "verifiedCount": 0,
+    "note": "Research Engine collects pending candidates only; Fact Checker verifies Claims."
+  },
+  "gaps": [
+    "Missing sourced coverage for section: limit",
+    "Missing sourced coverage for section: pricing",
+    "Missing sourced coverage for section: alternative"
+  ],
+  "aiUsed": true
+}

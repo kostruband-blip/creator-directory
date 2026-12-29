@@ -1,0 +1,168 @@
+{
+  "run_id": "20261229-192201-913633",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учителю нужно организовать увлекательные уроки киберспорта и соревновательные активности для учеников, чтобы развивать командную работу и навыки решения задач.",
+      "target_user": "педагог / организатор школьных кружков",
+      "workflow": [
+        "Перейти на официальную страницу киберспорта Minecraft Education для получения материалов",
+        "Скачать официальный киберспортивный путеводитель (playbook) для настройки соревнований и получения технических инструкций",
+        "Зарегистрироваться на бесплатную вводную онлайн-трансляцию Академии киберспорта (Esports Teacher Academy)"
+      ],
+      "expected_output": "Готовая программа киберспортивного турнира, технические инструкции и методические материалы для проведения соревнований в классе.",
+      "required_features": [
+        "Dedicated Servers"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.50)",
+        "step_not_supported:claim_id_not_bound(lexical=0.40)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://education.minecraft.net/en-us/resources/esports",
+          "source_type": "official",
+          "exact_quote": "Whether you are setting up a classroom build challenge or running a regional tournament, our playbook provides technical guidance, competition rubrics, examples from other school systems, and more! Download playbook",
+          "supports": "Позволяет скачать киберспортивный путеводитель для организации соревнований и челленджей.",
+          "request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+          "run_id": "20261229-192201-913633",
+          "material_id": "6f6f534611174b2bbb398b2b9fdf2b41c4c14c8156f89631d0b85007e4f0a876",
+          "body_sha256": "3c426d1e4ad14afd789ce82a9fd5ac088c9dc1501d7ae9b9bec9e50f420149b0",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+            "run_id": "20261229-192201-913633",
+            "attempt_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+            "parent_request_id": null,
+            "root_request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+            "url": "https://education.minecraft.net/resources/esports",
+            "requested_url": "https://education.minecraft.net/resources/esports",
+            "final_url": "https://education.minecraft.net/en-us/resources/esports",
+            "via": "direct",
+            "transport_url": "https://education.minecraft.net/en-us/resources/esports",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Date": "Tue, 29 Dec 2026 19:22:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Date": "Tue, 29 Dec 2026 19:22:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 112732,
+            "sha256": "3c426d1e4ad14afd789ce82a9fd5ac088c9dc1501d7ae9b9bec9e50f420149b0",
+            "body_file": "/var/lib/megacatalog-kids-products/research/minecraft-education/gemini-runs/20261229-192201-913633/raw-http/20261229-192201-913633-381d17ecc33ffe0a89c8-4591628fe85b112ef2ea8e940545d5feb527-9f0e626cd4a41ae6-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T19:22:04Z",
+            "elapsed_ms": 334,
+            "error": null,
+            "outcome": "received",
+            "url_id": "171549e26d482b25dcf22519140a3edaebc0e18cb4377b85ae904c37b00601bd",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://education.minecraft.net/en-us/resources/esports",
+          "source_type": "official",
+          "exact_quote": "The Minecraft Esports Teacher Academy is an introductory training available as an on-demand webinar. Learn how to establish an academic esports program as well as how Minecraft esports can help build a school-to-career pipeline. Register now",
+          "supports": "Описывает возможность регистрации на бесплатное обучение для преподавателей по программе киберспорта.",
+          "request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+          "run_id": "20261229-192201-913633",
+          "material_id": "6f6f534611174b2bbb398b2b9fdf2b41c4c14c8156f89631d0b85007e4f0a876",
+          "body_sha256": "3c426d1e4ad14afd789ce82a9fd5ac088c9dc1501d7ae9b9bec9e50f420149b0",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+            "run_id": "20261229-192201-913633",
+            "attempt_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+            "parent_request_id": null,
+            "root_request_id": "20261229-192201-913633:381d17ecc33ffe0a89c8:4591628fe85b112ef2ea8e940545d5feb5271c179a076f25a6bd079ee73bb0ee:minecraft-education:2",
+            "url": "https://education.minecraft.net/resources/esports",
+            "requested_url": "https://education.minecraft.net/resources/esports",
+            "final_url": "https://education.minecraft.net/en-us/resources/esports",
+            "via": "direct",
+            "transport_url": "https://education.minecraft.net/en-us/resources/esports",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Date": "Tue, 29 Dec 2026 19:22:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Date": "Tue, 29 Dec 2026 19:22:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 112732,
+            "sha256": "3c426d1e4ad14afd789ce82a9fd5ac088c9dc1501d7ae9b9bec9e50f420149b0",
+            "body_file": "/var/lib/megacatalog-kids-products/research/minecraft-education/gemini-runs/20261229-192201-913633/raw-http/20261229-192201-913633-381d17ecc33ffe0a89c8-4591628fe85b112ef2ea8e940545d5feb527-9f0e626cd4a41ae6-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T19:22:04Z",
+            "elapsed_ms": 334,
+            "error": null,
+            "outcome": "received",
+            "url_id": "171549e26d482b25dcf22519140a3edaebc0e18cb4377b85ae904c37b00601bd",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Minecraft Bedrock Edition (In-game store educational content)",
+        "candidate_name": "Minecraft Bedrock Edition (In-game store educational content)",
+        "candidate_url": null,
+        "source_url": "https://education.minecraft.net/zh-tw/get-started/parents",
+        "checked_at": "2026-12-29T19:28:56Z",
+        "quote": "Minecraft Bedrock players can access educational content for free in the in-game store. View guide",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

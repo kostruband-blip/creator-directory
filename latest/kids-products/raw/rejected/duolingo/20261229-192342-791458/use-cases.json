@@ -1,0 +1,95 @@
+{
+  "run_id": "20261229-192342-791458",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет подписаться на уведомления об инцидентах и обновлениях сервиса Duolingo.",
+      "target_user": "активный пользователь или администратор сервисов Duolingo",
+      "workflow": [
+        "открыть страницу статуса сервиса",
+        "нажать кнопку подписки на обновления",
+        "ввести адрес электронной почты и ввести полученный одноразовый пароль OTP"
+      ],
+      "expected_output": "подписка на получение уведомлений по электронной почте о создании, обновлении или разрешении инцидентов",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://status.duolingo.com/",
+          "source_type": "official",
+          "exact_quote": "Subscribe to Updates Subscribe x Get email notifications whenever Duolingo creates , updates or resolves an incident. Email address: Enter OTP: Resend OTP in: seconds Didn't receive the OTP?",
+          "supports": "Описывает процесс подписки на рассылку уведомлений об инцидентах через email с вводом OTP.",
+          "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+          "run_id": "20261229-192342-791458",
+          "material_id": "c040829d1b5cb1065a55d652792405f21af3cc8755d8b4b6a508f4fefcb59e1b",
+          "body_sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+            "run_id": "20261229-192342-791458",
+            "attempt_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+            "parent_request_id": null,
+            "root_request_id": "20261229-192342-791458:8c8eaa5ce88eb2be59e1:2208eb4ca01d0cf068c66f3082c502261b0c2bfc6bcccb6ca1572dfa7db7b7f0:duolingo:2",
+            "url": "https://status.duolingo.com/",
+            "requested_url": "https://status.duolingo.com/",
+            "final_url": "https://status.duolingo.com/",
+            "via": "direct",
+            "transport_url": "https://status.duolingo.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "W/\"2a0850bf1b7b1c8ca049235f7e4c3587\"",
+              "Date": "Tue, 29 Dec 2026 19:23:46 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "W/\"2a0850bf1b7b1c8ca049235f7e4c3587\"",
+              "Date": "Tue, 29 Dec 2026 19:23:46 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 79133,
+            "sha256": "2a0850bf1b7b1c8ca049235f7e4c35875493c0a7b839d5dd5e22db5bdd17db83",
+            "body_file": "/var/lib/megacatalog-kids-products/research/duolingo/gemini-runs/20261229-192342-791458/raw-http/20261229-192342-791458-8c8eaa5ce88eb2be59e1-2208eb4ca01d0cf068c66f3082c502261b0c-d628a3d1c7e94ceb-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-29T19:23:46Z",
+            "elapsed_ms": 382,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d96d26a15e994012cda58dd72ca62d0039a39b56a9dcc20fc0f76e33c469fdfe",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.duolingo.com/sitemap_static.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
