@@ -416,7 +416,7 @@ class CuriousUniverseClassificationTests(unittest.TestCase):
         self.assertEqual(res["product_type"], "unknown")
         self.assertTrue(res["conflict"])
 
-    def test_curious_universe_end_to_end_real_materials_to_final_card(self):
+    def test_curious_universe_unverified_facts_quarantined_end_to_end(self):
         """Full production-path chain on the REAL saved Curious Universe run (b51bca7b):
         saved run artifacts (20 real source materials + claims + semantic assessments +
         draft-report + stage4-dossier) -> real node scripts/export-approved-dataset.mjs ->
@@ -482,73 +482,18 @@ class CuriousUniverseClassificationTests(unittest.TestCase):
             export_text = export_path.read_text(encoding="utf-8")
             self.assertNotIn("Shorts и нарезка", export_text)
             self.assertNotIn('"category": "shorts"', export_text)
+            # Контракт после строгого отбора фактов (export: только повторно
+            # подтверждённые claims). В сохранённом прогоне повторная проверка дала
+            # 0 из 23 supported (все insufficient), trusted_claim_ids пуст. Значит
+            # карточка без подтверждённых фактов НЕ экспортируется, а классификация
+            # product_type/kind по неподтверждённым claims не выдаётся.
             dataset = json.loads(export_text)
-            self.assertEqual(len(dataset["items"]), 1, f"expected 1 exported item, got: {dataset.get('quarantined')}")
-            exported = dataset["items"][0]
-            self.assertEqual(exported["slug"], "curious-universe")
-            # Classification MUST flow directly from exporter into the written export JSON:
-            self.assertEqual(exported["product_type"], "physical_product")
-            self.assertEqual(exported["kind"], "tool")
-            self.assertNotEqual(exported["kind"], "ai_service")
-            self.assertEqual(exported["price"], "unknown")
-            allowed_tabs = {t["key"] for t in KIDS_PROFILE["storefront"]["tabs"]}
-            self.assertIn(exported["category"], allowed_tabs)
-            self.assertEqual(exported["category"], "toys")
-            self.assertRegex(exported["contentHash"], r"^[0-9a-f]{64}$")
+            self.assertEqual(len(dataset["items"]), 0, f"unverified card must not be exported: {dataset['items']}")
+            self.assertEqual(dataset["quarantinedCount"], 1)
+            self.assertEqual(dataset["quarantined"][0]["slug"], "curious-universe")
+            self.assertIn("no_revalidated_facts", dataset["quarantined"][0]["reasons"])
             self.assertEqual(dataset["approvedCount"], 0)
             self.assertEqual(dataset["publishedCount"], 0)
-
-            # 2. Run REAL scripts/verify-publication-chain.mjs on the written export JSON.
-            ver_proc = subprocess.run(
-                ["node", str(REPO / "scripts" / "verify-publication-chain.mjs"), str(export_path)],
-                cwd=str(REPO),
-                env=run_env,
-                capture_output=True,
-                text=True,
-                timeout=30,
-            )
-            self.assertEqual(ver_proc.returncode, 0, f"verifier failed: {ver_proc.stderr}\n{ver_proc.stdout}")
-            ver_res = json.loads(ver_proc.stdout)
-            self.assertTrue(ver_res["ok"], ver_res.get("errors"))
-            self.assertEqual(ver_res["approvedCount"], 0)
-            self.assertEqual(ver_res["publishedCount"], 0)
-
-            # 3. Run REAL scripts/build-full-cards.py directly on the exporter's output.
-            build_proc = subprocess.run(
-                [sys.executable, str(REPO / "scripts" / "build-full-cards.py")],
-                cwd=str(REPO),
-                env=run_env,
-                capture_output=True,
-                text=True,
-                timeout=60,
-            )
-            self.assertEqual(build_proc.returncode, 0, f"build-full-cards failed: {build_proc.stderr}\n{build_proc.stdout}")
-
-            # 4. Verify exported classification carries through to ALL generated HTML cards & indexes.
-            card_paths = [
-                exports_dir / "site-live" / "ru" / "items" / "curious-universe" / "index.html",
-                exports_dir / "site-live" / "uk" / "items" / "curious-universe" / "index.html",
-                exports_dir / "site-live" / "en" / "items" / "curious-universe" / "index.html",
-            ]
-            index_paths = [
-                exports_dir / "site-live" / "index.html",
-                exports_dir / "site-live" / "ru" / "index.html",
-                exports_dir / "site-live" / "uk" / "index.html",
-                exports_dir / "site-live" / "en" / "index.html",
-            ]
-            for cp in card_paths:
-                self.assertTrue(cp.is_file(), f"missing card html: {cp}")
-                html = cp.read_text(encoding="utf-8")
-                self.assertNotIn("Shorts и нарезка", html, f"'Shorts и нарезка' leaked into {cp}")
-                self.assertNotIn('data-cat="shorts"', html, f"shorts category leaked into {cp}")
-                self.assertIn("Curious Universe", html)
-                self.assertNotIn("Бесплатно", html)
-            for ip in index_paths:
-                self.assertTrue(ip.is_file(), f"missing index html: {ip}")
-                html = ip.read_text(encoding="utf-8")
-                self.assertNotIn("Shorts и нарезка", html, f"'Shorts и нарезка' leaked into {ip}")
-                self.assertNotIn('data-cat="shorts"', html, f"shorts category leaked into {ip}")
-            self.assertIn(f'data-cat="{exported["category"]}"', (exports_dir / "site-live" / "ru" / "index.html").read_text(encoding="utf-8"))
 
 
 class AlternativeEvidenceSchemaTests(unittest.TestCase):

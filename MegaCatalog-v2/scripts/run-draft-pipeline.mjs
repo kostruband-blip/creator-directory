@@ -5,6 +5,7 @@ import { deriveCardStatuses } from "./card-status.mjs";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
 import { ensureCurrentEditorial } from "./editorial-run-guard.mjs";
 import { checkEditorialFields } from "./editorial-checks.mjs";
+import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -98,15 +99,21 @@ for (const entry of entries) {
   const checked = bundle.claims.map((c) =>
     fc.verifyClaim(c, evidence, sources, today, sem.assessments?.[c.id]?.verdict ?? "not_provided")
   );
-  const supportedClaims = checked.filter((r) => r.claim.status === "supported").map((r) => r.claim);
+  // Тот же доверенный набор, что у editorial_writer.py и экспорта (trusted_claim_ids).
+  const trustedIds = new Set(loadTrustedClaimIds(runDir));
+  const supportedClaims = selectTrustedSupportedClaims(checked, trustedIds);
+  const supportedIdSet = new Set(supportedClaims.map((c) => c.id));
   const rejectedClaims = checked
-    .filter((r) => r.claim.status !== "supported")
+    .filter((r) => !supportedIdSet.has(r.claim.id))
     .map((r) => ({
       id: r.claim.id,
       category: r.claim.category,
       status: r.claim.status,
       statement: r.claim.statement,
-      reason: sem.assessments?.[r.claim.id]?.reason || r.reasons.join("; "),
+      reason: sem.assessments?.[r.claim.id]?.reason
+        || (r.claim.status === "supported" && !trustedIds.has(r.claim.id)
+          ? "untrusted_source_materials"
+          : r.reasons.join("; ")),
     }));
 
   // Блок E: первопричина убрана — peer-инжекция искусственного
