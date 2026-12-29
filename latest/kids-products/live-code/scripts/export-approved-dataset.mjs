@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { computeExportedContentHash } from "./verify-publication-chain.mjs";
 import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
+import { selectRevalidatedFacts } from "./claim-selection.mjs";
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -111,16 +112,8 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   }
   const rawCategory = rep.category ?? rep.cardVersion?.category ?? null;
   const revalidatedIds = new Set((publication.checkedClaims || []).filter(x => x.claim.status === "supported").map(x => x.claim.id));
-  const facts = [...supportedIds]
-    .map((id) => claimMap.get(id))
-    .filter(c => {
-      if (!c) return false;
-      if (revalidatedIds.has(c.id)) return true;
-      const chk = (publication.checkedClaims || []).find(x => x?.claim?.id === c.id);
-      if (!chk) return true;
-      const st = chk.claim?.status;
-      return st !== "rejected" && st !== "contradicted" && chk.usable !== false && chk.content_status !== "soft_404";
-    })
+  // Только claims, повторно проверенные в publication gate и имеющие статус supported.
+  const facts = selectRevalidatedFacts({ supportedIds, claimMap, revalidatedIds })
     .map((c) => {
       const ev = evMap.get(c.evidenceIds[0]);
       const src = ev ? srcMap.get(ev.sourceId) : null;
@@ -153,6 +146,14 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
       reasons.push("classifier_failed_or_not_ok");
     }
     quarantined.push({ slug: rep.slug, reasons });
+    continue;
+  }
+
+  // Карточка без единого повторно подтверждённого факта не экспортируется:
+  // решение о выпуске не опирается на неподтверждённые claims. Проверка стоит
+  // после классификатора, чтобы его отказ сохранял собственную причину.
+  if (facts.length === 0) {
+    quarantined.push({ slug: rep.slug, reasons: ["no_revalidated_facts"] });
     continue;
   }
   if (profileTabs && profileTabs.length > 0 && classification.category_check.valid !== true) {

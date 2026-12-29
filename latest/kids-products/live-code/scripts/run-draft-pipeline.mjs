@@ -4,6 +4,9 @@ import { spawnSync } from "node:child_process";
 import { deriveCardStatuses } from "./card-status.mjs";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
 import { ensureCurrentEditorial } from "./editorial-run-guard.mjs";
+import { checkEditorialFields } from "./editorial-checks.mjs";
+import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
+import { defaultPython } from "./python-interpreter.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -63,10 +66,10 @@ for (const slug of slugs) {
     // он очищает старые вердикты для этого прогона.
     const forceFlags = args.includes("--reverify") ? ["--reverify"] : [];
     for (let _try = 1; _try <= 3; _try++) {
-      spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.semantic_verifier", slug, ...forceFlags], { stdio: "inherit" });
+      spawnSync(defaultPython(), ["-u", "-m", "research.semantic_verifier", slug, ...forceFlags], { stdio: "inherit" });
       if (_hasValidSem()) break;
       console.log(`SEMANTIC_RETRY: ${slug} attempt=${_try}/3`);
-      spawnSync(process.env.MC_PYTHON || "py", ["-c", "import time; time.sleep(3)"]);
+      spawnSync(defaultPython(), ["-c", "import time; time.sleep(3)"]);
     }
     // Если после всех 3 попыток assessments всё равно пуст — явная диагностика.
     if (!_hasValidSem()) {
@@ -83,65 +86,6 @@ for (const slug of slugs) {
   entries.push({ slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason });
 }
 
-const SLOP_WORDS = ["инновационн", "революционн", "лучший на рынке", "идеальное решение", "уникальная платформа"];
-
-function buildEditorialAndCheck(itemName, supportedClaims, sourcesCount) {
-  const byCat = (cat) => supportedClaims.filter((c) => c.category === cat).map((c) => c.statement);
-  const caps = byCat("capability");
-  const limits = byCat("limit");
-  const prices = byCat("pricing");
-  const caveats = byCat("caveat");
-  const alts = byCat("alternative");
-
-  const lead = [
-    `${itemName} — разбираем по ${sourcesCount} проверенным источникам и ${supportedClaims.length} подтверждённым фактам.`,
-    caps[0] ? `Главная задача: ${caps[0].replace(/\.$/, "")}.` : "",
-    prices[0] ? `Условия доступа: ${prices[0].replace(/\.$/, "")}.` : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const pros = caps.slice(0, 3);
-  const tradeoffs = [...caveats.slice(0, 2), ...limits.slice(0, 2)];
-  const verdict =
-    tradeoffs.length > 0
-      ? `Подойдёт тем, кто ищет ${itemName} и готов заранее учесть ограничения: ${tradeoffs[0].replace(/\.$/, "")}.`
-      : `Подойдёт для задач, которые закрываются подтверждённым описанием ${itemName}; перед выбором стоит сверить актуальные условия на странице источника.`;
-
-  const faq = [];
-  if (prices[0]) faq.push({ q: `Какие условия доступа и оплаты у ${itemName}?`, a: prices[0] });
-  if (limits[0] || caveats[0]) faq.push({ q: `Какие ограничения и нюансы стоит учесть?`, a: limits[0] || caveats[0] });
-  if (alts[0]) faq.push({ q: `Чем можно заменить ${itemName}?`, a: alts[0] });
-
-  const combinedText = [lead, ...pros, ...tradeoffs, verdict, ...faq.map((f) => `${f.q} ${f.a}`)].join(" ");
-  const lower = combinedText.toLowerCase();
-  const hitSlop = SLOP_WORDS.filter((w) => lower.includes(w));
-
-  const allowedNums = new Set(
-    [String(sourcesCount), String(supportedClaims.length), ...supportedClaims.flatMap((c) => c.statement.match(/\d+/g) || [])]
-  );
-  const extraNums = (combinedText.match(/\d+/g) || []).filter((n) => !allowedNums.has(n));
-
-  const issues = [];
-  if (combinedText.length < 220) issues.push("editorial_too_short");
-  if (hitSlop.length > 0) issues.push(`marketing_slop:${hitSlop.join(",")}`);
-  if (extraNums.length > 0) issues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
-  if (faq.length < 2) issues.push("insufficient_faq_for_indexability");
-
-  return {
-    editorial: {
-      lead,
-      pros,
-      tradeoffs,
-      verdict,
-      faq,
-      disclosure: `Проверено по первоисточникам (${sourcesCount}) на ${today}; допущены только подтверждённые цитатами факты.`,
-    },
-    indexabilityPassed: issues.length === 0,
-    indexabilityIssues: issues,
-  };
-}
-
 for (const entry of entries) {
   const { slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason } = entry;
   const item = {
@@ -156,15 +100,21 @@ for (const entry of entries) {
   const checked = bundle.claims.map((c) =>
     fc.verifyClaim(c, evidence, sources, today, sem.assessments?.[c.id]?.verdict ?? "not_provided")
   );
-  const supportedClaims = checked.filter((r) => r.claim.status === "supported").map((r) => r.claim);
+  // Тот же доверенный набор, что у editorial_writer.py и экспорта (trusted_claim_ids).
+  const trustedIds = new Set(loadTrustedClaimIds(runDir));
+  const supportedClaims = selectTrustedSupportedClaims(checked, trustedIds);
+  const supportedIdSet = new Set(supportedClaims.map((c) => c.id));
   const rejectedClaims = checked
-    .filter((r) => r.claim.status !== "supported")
+    .filter((r) => !supportedIdSet.has(r.claim.id))
     .map((r) => ({
       id: r.claim.id,
       category: r.claim.category,
       status: r.claim.status,
       statement: r.claim.statement,
-      reason: sem.assessments?.[r.claim.id]?.reason || r.reasons.join("; "),
+      reason: sem.assessments?.[r.claim.id]?.reason
+        || (r.claim.status === "supported" && !trustedIds.has(r.claim.id)
+          ? "untrusted_source_materials"
+          : r.reasons.join("; ")),
     }));
 
   // Блок E: первопричина убрана — peer-инжекция искусственного
@@ -218,7 +168,7 @@ for (const entry of entries) {
   const guard = ensureCurrentEditorial({
     edPath, runDir, latest,
     rewrite: args.includes("--rewrite") || args.includes("--refresh-editorial"),
-    runWriter: () => spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" }),
+    runWriter: () => spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" }),
   });
   const editorialFailure = guard.ok ? null : guard.reason;
   if (editorialFailure !== null) {
@@ -232,59 +182,30 @@ for (const entry of entries) {
     fs.writeFileSync(path.join(runDir, "draft-report.json"), JSON.stringify(failReport, null, 2), "utf8");
     continue;
   }
-  let polish = buildEditorialAndCheck(item.name, supportedClaims, sources.length);
+  // editorial.json гарантированно существует и с текущим run_id (см. ensureCurrentEditorial).
+  // Отдельного детерминированного черновика нет: единственный источник текста — editorial.json.
+  const ed = JSON.parse(fs.readFileSync(edPath, "utf8"));
+  // Fix #5: санитизация FAQ до проверок. Некорректные элементы отбрасываются;
+  // editorial.json на диске НЕ перезаписывается.
   let faqSanitized = null;
-  if (fs.existsSync(edPath)) {
-    const ed = JSON.parse(fs.readFileSync(edPath, "utf8"));
-    // Fix #5: санитизация editorial.faq сразу после чтения, до lint /
-    // indexability. Некорректные элементы (голые строки, пустые q/a,
-    // не-вопросы) фильтруются; editorial.json на диске НЕ перезаписывается.
-    // Если после очистки осталось < 2 корректных FAQ — карантин ниже.
-    // Дефект 3: assignment внешней let faqSanitized (вместо const в
-    // блоке) — затенение оставляло external faqSanitized = null, поэтому
-    // editorial_faq_sanitized в отчёте всегда был [].
-    faqSanitized = sanitizeFaqList(ed.faq || []);
-    if (faqSanitized.removed.length > 0) {
-      console.log(
-        `   editorial_faq_sanitized: removed=${faqSanitized.removed.length}`,
-        faqSanitized.removed.map((r) => `${r.index}:${r.reason}`).join(", ")
-      );
-    }
-    ed.faq = faqSanitized.faq;
-    const edText = [ed.lead || "", ...(ed.pros || []), ...(ed.tradeoffs || []), ed.verdict || "", ...(ed.faq || []).map((f) => `${f.q} ${f.a}`)].join(" ");
-    const lowerEd = edText.toLowerCase();
-    const hitSlop = SLOP_WORDS.filter((w) => lowerEd.includes(w));
-    const allowedNums = new Set([String(sources.length), String(supportedClaims.length), ...supportedClaims.flatMap((c) => c.statement.match(/\d+/g) || [])]);
-    const extraNums = (edText.match(/\d+/g) || []).filter((n) => !allowedNums.has(n));
-    const edIssues = [];
-    if (edText.length < 220) edIssues.push("editorial_too_short");
-    if (hitSlop.length > 0) edIssues.push(`marketing_slop:${hitSlop.join(",")}`);
-    if (extraNums.length > 0) edIssues.push(`ungrounded_numbers:${[...new Set(extraNums)].join(",")}`);
-    if ((ed.faq || []).length < 2) edIssues.push("insufficient_faq_for_indexability");
-    polish = { editorial: ed, indexabilityPassed: edIssues.length === 0, indexabilityIssues: edIssues };
+  faqSanitized = sanitizeFaqList(ed.faq || []);
+  if (faqSanitized.removed.length > 0) {
+    console.log(
+      `   editorial_faq_sanitized: removed=${faqSanitized.removed.length}`,
+      faqSanitized.removed.map((r) => `${r.index}:${r.reason}`).join(", ")
+    );
   }
-  // Мягкий lint: стилистическая шероховатость — как предупреждения в
-  // отчёте (editorial_warnings). НЕ влияет на indexabilityPassed/AUTO_APPROVED:
-  // готовая подтверждённая карточка не выбрасывается в карантин из-за
-  // мелкой стилистики. Проверки на разрыв фактов остаются жёсткими.
-  const SOFT_PHRASES = ["позиция каталога", "представляет собой", "обеспечивает", "предназначен"];
-  const editorialWarnings = [];
-  const _edText = [(polish.editorial.lead || ""), ...(polish.editorial.pros || []), ...(polish.editorial.tradeoffs || []), (polish.editorial.verdict || "")].join(" ");
-  const _lower = _edText.toLowerCase();
-  for (const ph of SOFT_PHRASES) {
-    if (_lower.includes(ph)) editorialWarnings.push(`template_phrase:${ph}`);
-  }
-  for (const [i, f] of (polish.editorial.faq || []).entries()) {
-    const q = String((f && f.q) || "").trim();
-    if (!q) editorialWarnings.push(`empty_faq_q:${i}`);
-    else if (!q.endsWith("?") && !q.endsWith("？")) editorialWarnings.push(`faq_not_question:${i}`);
-  }
+  ed.faq = faqSanitized.faq;
+  // Блокирует только неподтверждённые числа; форматные проверки — предупреждения.
+  const checks = checkEditorialFields(ed, { supportedClaims, sourcesCount: sources.length });
+  const polish = { editorial: ed, indexabilityPassed: checks.blocking.length === 0, indexabilityIssues: checks.blocking };
+  const editorialWarnings = checks.warnings;
   const autoApproved = seoDecision === "APPROVE" && qgDecision === "APPROVE" && polish.indexabilityPassed;
   const status = autoApproved ? "AUTO_APPROVED" : "QUARANTINED";
   // Единственный владелец статусов — scripts/card-status.mjs. Доказанность workflow
   // берём из helper по явному run_id; при ошибке helper статус = missing, не stale.
   let workflowEvidence = null;
-  const wf = spawnSync(process.env.MC_PYTHON || "py", ["-u", "-m", "research.use_case_status", "research", slug, latest], { encoding: "utf8" });
+  const wf = spawnSync(defaultPython(), ["-u", "-m", "research.use_case_status", "research", slug, latest], { encoding: "utf8" });
   if (wf.status === 0) {
     try { workflowEvidence = JSON.parse(wf.stdout); } catch { workflowEvidence = null; }
   }
@@ -318,7 +239,7 @@ for (const entry of entries) {
     semanticVerifierReason: semanticVerifierReason || null,
     editorial: polish.editorial,
     editorial_warnings: editorialWarnings,
-    editorial_faq_sanitized: faqSanitized ? faqSanitized.removed : [],
+    editorial_faq_sanitized: faqSanitized.removed,
     rejectedClaims,
     cardVersion: composed.cardVersion,
   };

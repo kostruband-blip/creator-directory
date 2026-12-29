@@ -1,0 +1,120 @@
+{
+  "slug": "bark",
+  "itemName": "Bark",
+  "runId": "20261229-144211-522102",
+  "evaluatedAt": "2026-12-29T14:45:11Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 2,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 8,
+    "run_id": "20261229-144211-522102"
+  },
+  "publishable": false,
+  "supportedCount": 17,
+  "rejectedCount": 1,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Bark помогает родителям следить за безопасностью детей в сети и контролировать их гаджеты. Сервис предлагает как отдельные устройства вроде часов и смартфонов, так и приложение для защиты уже имеющихся у ребенка девайсов.",
+    "pros": [
+      "Искусственный интеллект сам присылает уведомления, если замечает что-то подозрительное в переписках или соцсетях.",
+      "Можно управлять доступом к интернету на всех домашних устройствах, включая телевизоры и игровые приставки.",
+      "Сервис охватывает более 30 социальных сетей, почту и браузеры, чтобы вы были в курсе активности ребенка."
+    ],
+    "tradeoffs": [
+      "Для работы Bark Phone и часов нужно отдельно оплачивать тарифный план, цена устройства его не включает.",
+      "Если ребенок использует iPhone, для полноценного мониторинга контента желательно приобрести устройство Bark Sync из-за ограничений Apple.",
+      "На смартфонах Bark Phone есть лимиты по трафику: после 35 ГБ скорость падает, а после 50 ГБ интернет могут отключить до конца месяца."
+    ],
+    "verdict": "Это хороший выбор для родителей, которые хотят видеть активность детей в сети и управлять домашним интернетом. Стоит учитывать, что сервис рассчитан на жителей США, а для работы с техникой Apple могут потребоваться дополнительные настройки.",
+    "faq": [
+      {
+        "q": "Сколько стоят услуги Bark?",
+        "a": "Цена самого устройства не включает стоимость ежемесячного тарифного плана, его нужно оплачивать отдельно для активации часов или смартфона."
+      },
+      {
+        "q": "С какого возраста можно использовать Bark?",
+        "a": "Умные часы подходят детям от 5 до 13 лет, смартфон популярен у ребят от 8 до 17 лет, а приложение обычно используют подростки от 10 до 17 лет."
+      },
+      {
+        "q": "Кто может создать учетную запись?",
+        "a": "Пользоваться сайтом Bark могут только резиденты США старше 18 лет."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 17. Подтверждённых шагов сценариев нет. Источников загружено: 12; проверено 2026-12-29.",
+    "claim_verification": {
+      "supported_claims": 17
+    },
+    "run_id": "20261229-144211-522102",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.1-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-384d0c934d58",
+      "category": "capability",
+      "status": "contradicted",
+      "statement": "Устройство Барк Санк представляет собой умное зодовое зодовое устройство для сканирования детского устройства при каждом подключении к зодовому питанию.",
+      "reason": "В утверждении содержатся опечатки и искажения («зодовое зодовое устройство»), не соответствующие оригинальному тексту."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-bark-1",
+    "itemId": "bark",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Bark: draft v1 (17 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-e23c11d92e67",
+      "clm-6ec009ea6340",
+      "clm-a5fcfb6fc93b",
+      "clm-0ce71543af5b",
+      "clm-d710f1c44714",
+      "clm-250487870b41",
+      "clm-6154dd4f792c",
+      "clm-5295f5241cba",
+      "clm-af80655976e5",
+      "clm-6ec174eebe09",
+      "clm-8c36512bf78e",
+      "clm-db5142654a82",
+      "clm-b04e4f5ab839",
+      "clm-21a25169a15e",
+      "clm-76cf6cfaa793",
+      "clm-ac2d17de4cdc",
+      "clm-9363486fe21c"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-29T14:45:11Z"
+  }
+}

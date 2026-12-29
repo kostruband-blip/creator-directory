@@ -1,0 +1,150 @@
+{
+  "slug": "duolingo",
+  "itemName": "Duolingo",
+  "runId": "20261226-171312-343257",
+  "evaluatedAt": "2026-12-29T14:45:11Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "missing",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "not_evaluated",
+    "reason": "run_id_missing_or_mismatch",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 0,
+    "run_id": "20261226-171312-343257"
+  },
+  "publishable": false,
+  "supportedCount": 0,
+  "rejectedCount": 7,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "CardVersion contains no linked factual Claims",
+    "Required sections lacking supported Claim coverage: capability, limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Duolingo — это бесплатное приложение для изучения языков всей семьей в игровой форме. Дети и взрослые могут учиться прямо с телефона или компьютера, когда выдалась свободная минута.",
+    "pros": [
+      "Сервис полностью бесплатный.",
+      "Заниматься можно с телефона или компьютера.",
+      "Учеба построена как увлекательная игра."
+    ],
+    "tradeoffs": [
+      "Для доступа к сервису нужен постоянный интернет, так что в поездках без связи позаниматься не получится.",
+      "Бесплатная версия содержит рекламу, которая будет появляться во время занятий."
+    ],
+    "verdict": "Приложение отлично подойдет тем, кто хочет бесплатно и в игровой форме знакомить ребенка с языками. Тем, кому мешает реклама или нужен постоянный доступ без интернета, стоит поискать другие варианты.",
+    "faq": [
+      {
+        "q": "Сколько стоит пользоваться приложением?",
+        "a": "Сервис полностью бесплатный."
+      },
+      {
+        "q": "С каких устройств можно заниматься?",
+        "a": "Учиться можно как с мобильного телефона, так и с компьютера."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 0. Подтверждённых шагов сценариев нет. Источников загружено: 3; проверено 2026-12-29.",
+    "claim_verification": {
+      "supported_claims": 0
+    },
+    "run_id": "20261226-171312-343257",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-78e63dbe0259",
+      "category": "capability",
+      "status": "supported",
+      "statement": "На платформе Duolingo пользователи могут изучать языки, шахматы и многое другое.",
+      "reason": "Выдержка подтверждает, что Duolingo позволяет учить языки, шахматы и многое другое."
+    },
+    {
+      "id": "clm-23b9a6220b1e",
+      "category": "capability",
+      "status": "supported",
+      "statement": "Платформа предлагает курсы обучения чтению, письму, восприятию на слух и разговорным навыкам.",
+      "reason": "Текст выдержки полностью подтверждает обучение чтению, письму, аудированию и разговорной речи."
+    },
+    {
+      "id": "clm-d8d9b5200f36",
+      "category": "capability",
+      "status": "supported",
+      "statement": "В ассортименте Duolingo представлены курсы по математике, музыке и шахматам.",
+      "reason": "Выдержка содержит упоминания курсов математики, музыки и шахмат."
+    },
+    {
+      "id": "clm-5bded7d04c09",
+      "category": "capability",
+      "status": "supported",
+      "statement": "Доступные продукты компании включают Duolingo, Duolingo for Schools, Duolingo English Test, Podcast, Duolingo for Business, Super Duolingo, Gift Super Duolingo и Duolingo Max.",
+      "reason": "Все перечисленные продукты присутствуют в списке продуктов из выдержки."
+    },
+    {
+      "id": "clm-375a42ed2f1a",
+      "category": "capability",
+      "status": "supported",
+      "statement": "Пользователям мобильных устройств доступны приложения Duolingo для Android и iOS.",
+      "reason": "Выдержка содержит ссылки на приложения Duolingo для Android и iOS."
+    },
+    {
+      "id": "clm-f31c8b7d3080",
+      "category": "pricing",
+      "status": "supported",
+      "statement": "Пользователям предлагается попробовать подписку Super Duolingo в течение 1 недели бесплатно.",
+      "reason": "Текст выдержки содержит предложение попробовать бесплатный период на 1 неделю."
+    },
+    {
+      "id": "clm-27039071d9b5",
+      "category": "caveat",
+      "status": "supported",
+      "statement": "На странице справки Duolingo представлены разделы для решения проблем с доступом к учетной записи и действиям при утечке данных.",
+      "reason": "Выдержка подтверждает наличие разделов о проблемах с доступом к аккаунту и утечке данных."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-duolingo-1",
+    "itemId": "duolingo",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Duolingo: draft v1 (0 supported, 0 unverified claims).",
+    "claimIds": [],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-29T14:45:11Z"
+  }
+}
