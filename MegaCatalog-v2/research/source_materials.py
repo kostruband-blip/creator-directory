@@ -164,9 +164,13 @@ def load_run_materials(run_dir):
     return [m for m in valid if _key(m.get("final_url")) not in conflicts], rejected
 
 
-def trusted_claim_ids(bundle, run_dir):
-    """Claims may only reuse quotations from verified current-run bodies."""
-    materials, diagnostics = load_run_materials(run_dir)
+def trusted_claim_ids(bundle, run_dir, loaded=None):
+    """Claims may only reuse quotations from verified current-run bodies.
+
+    loaded — необязательный готовый результат load_run_materials(run_dir)
+    (materials, diagnostics); передаётся, чтобы не проверять SHA-256 повторно.
+    """
+    materials, diagnostics = loaded if loaded is not None else load_run_materials(run_dir)
     pages = {}
     for material in materials:
         for url in (material.get("url"),material.get("requested_url"),material.get("final_url")):
