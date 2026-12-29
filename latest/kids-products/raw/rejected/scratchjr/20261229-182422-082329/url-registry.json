@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "20261229-182422-082329",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.scratchjr.org/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.scratchjr.org/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.scratchjr.org/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.scratchjr.org/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.scratchjr.org/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.scratchjr.org/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "b5e35d757422b7aba82b9a521cf66452f92ab912207b13ea6923972d38812ebc",
+      "normalized_url": "https://www.scratchjr.org/",
+      "requested_url": "https://www.scratchjr.org/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_16",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.scratchjr.org/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T18:24:22.105106+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.scratchjr.org/"
+        }
+      ]
+    },
+    {
+      "url_id": "728f5ad5bb81cd1b3a86c3cd724282f7d90ec7f51d80261383c6bf906c9e78b9",
+      "normalized_url": "https://www.scratchjr.org/categories",
+      "requested_url": "https://www.scratchjr.org/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.scratchjr.org",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T18:24:23.873904+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.scratchjr.org/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "c094e4d36602045a447710679580f596bef977f7b1bb8d35a0760de73ae93ed9",
+      "normalized_url": "https://www.scratchjr.org/collections",
+      "requested_url": "https://www.scratchjr.org/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.scratchjr.org",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T18:24:23.873531+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.scratchjr.org/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "2ea786862990d3ff0d5123660448c70807ac0719343ce2e3b1fbac6450ec012a",
+      "normalized_url": "https://www.scratchjr.org/delivery",
+      "requested_url": "https://www.scratchjr.org/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.scratchjr.org",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T18:24:23.874082+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.scratchjr.org/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "9c99966743e2e48b0e9dff8f22de50be262a455048596af62326f39f931bc160",
+      "normalized_url": "https://www.scratchjr.org/faq",
+      "requested_url": "https://www.scratchjr.org/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.scratchjr.org",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T18:24:23.874734+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.scratchjr.org/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "80df057b5131e2fe35082322e4c3661881b5c970934deaed9761369e937a1ff7",
+      "normalized_url": "https://www.scratchjr.org/payment",
+      "requested_url": "https://www.scratchjr.org/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.scratchjr.org",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T18:24:23.874303+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.scratchjr.org/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "8eded68d7e60ed3e9f0b1aabb745b64749bc82e20db2d0c8cff00316e9c679f0",
+      "normalized_url": "https://www.scratchjr.org/pricing",
+      "requested_url": "https://www.scratchjr.org/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.scratchjr.org",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-29T18:24:23.875001+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.scratchjr.org/pricing"
+        }
+      ]
+    }
+  ]
+}

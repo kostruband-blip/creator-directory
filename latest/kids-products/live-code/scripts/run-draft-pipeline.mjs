@@ -168,7 +168,11 @@ for (const entry of entries) {
   const guard = ensureCurrentEditorial({
     edPath, runDir, latest,
     rewrite: args.includes("--rewrite") || args.includes("--refresh-editorial"),
-    runWriter: () => spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slug, latest], { stdio: "inherit" }),
+    runWriter: () => spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slug, latest], {
+      // Allowlist: только claims, принятые пайплайном как supported и доверенные.
+      input: JSON.stringify({ supported_claim_ids: supportedClaims.map((c) => c.id) }),
+      stdio: ["pipe", "inherit", "inherit"],
+    }),
   });
   const editorialFailure = guard.ok ? null : guard.reason;
   if (editorialFailure !== null) {

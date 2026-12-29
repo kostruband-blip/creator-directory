@@ -2,7 +2,7 @@ from scripts.paths_cfg import mc_data, mc_root
 import hashlib, json, os, pathlib, re
 from datetime import datetime, timezone
 from research.gemini_dispatcher import generate_content
-from scripts.pipeline_guards import parse_json_resilient, probe_candidate_url
+from scripts.pipeline_guards import http_candidate_kept, parse_json_resilient, probe_candidate_url
 
 qp = mc_data() / "discovery" / "queue.json"
 qp.parent.mkdir(parents=True, exist_ok=True)
@@ -43,7 +43,7 @@ for _m in _lt_pick:
     _url = str(_m.get("url") or "").strip()
     if _url.startswith("http"):
         ok, reason = probe_candidate_url(_url)
-        if (ok or reason == "http_403") and _slug and _name and _slug not in existing and _name.lower() not in existing:
+        if http_candidate_kept(ok, reason) and _slug and _name and _slug not in existing and _name.lower() not in existing:
             cid = hashlib.sha1(f"{_slug}|{_url}".encode("utf-8")).hexdigest()[:20]
             xs.append({
                 "candidate_id": cid,
@@ -100,7 +100,7 @@ for it in parsed:
     ok, reason = probe_candidate_url(url)
     returned.add(slug)
     returned.add(name.lower())
-    if not ok and reason != "http_403":
+    if not http_candidate_kept(ok, reason):
         print("SKIP_URL:", slug, url, reason)
         probe_failed.add(slug)
         probe_failed.add(name.lower())
