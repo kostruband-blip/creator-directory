@@ -584,35 +584,52 @@ def shell(title, body, description=None, canonical=None, og_type="website", lang
 import os as _os
 _CJK_RE = re.compile(r'[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
 _CYR_RE = re.compile(r'[\u0400-\u04FF]')
-def _load_use_cases(sl, run_id):
+USE_CASES_LOADED = 'loaded'
+USE_CASES_MISSING = 'missing'
+USE_CASES_REJECTED_STATUS = 'rejected'
+
+def _load_use_cases_status(sl, run_id):
     """Вариант B: use-cases.json строго из каталога текущего run_id карточки.
 
-    Последний запуск (runs[-1]) чужого run_id не используется. Нет run_id,
-    файла или run_id внутри файла не совпадает — пустой набор (fail-closed).
+    Возвращает (payload, use_cases_status, use_cases_reason):
+    - loaded   — файл есть, run_id внутри совпадает с run_id карточки;
+    - missing  — файла нет (reason=FILE_MISSING); не ошибка, набор пуст;
+    - rejected — run_id карточки отсутствует/некорректен, файл повреждён,
+                 структура неверна, run_id в файле отсутствует или не совпадает.
+    Fail-closed: при missing и rejected payload = пустой набор.
+    Последний запуск (runs[-1]) чужого run_id не используется.
     """
     empty = {'use_cases': [], 'alternatives': []}
     if not isinstance(run_id, str) or not run_id.strip():
-        print(f'USE_CASES_REJECTED {sl}: reason=MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})', file=sys.stderr)
-        return empty
+        reason = f'MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
     fp = mc_data() / 'research' / sl / 'gemini-runs' / run_id / 'use-cases.json'
     if not fp.exists():
-        return empty
+        return empty, USE_CASES_MISSING, 'FILE_MISSING'
     try:
         payload = json.loads(fp.read_text(encoding='utf-8'))
     except (OSError, ValueError) as exc:
-        print(f'USE_CASES_REJECTED {sl}: reason=CORRUPT_JSON ({type(exc).__name__})', file=sys.stderr)
-        return empty
+        reason = f'CORRUPT_JSON ({type(exc).__name__})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
     if not isinstance(payload, dict):
         print(f'USE_CASES_REJECTED {sl}: reason=INVALID_STRUCTURE', file=sys.stderr)
-        return empty
+        return empty, USE_CASES_REJECTED_STATUS, 'INVALID_STRUCTURE'
     actual = payload.get('run_id')
     if not isinstance(actual, str) or not actual:
-        print(f'USE_CASES_REJECTED {sl}: reason=MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})', file=sys.stderr)
-        return empty
+        reason = f'MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
     if actual != run_id:
-        print(f'USE_CASES_REJECTED {sl}: reason=RUN_ID_MISMATCH (file={actual} card={run_id})', file=sys.stderr)
-        return empty
-    return payload
+        reason = f'RUN_ID_MISMATCH (file={actual} card={run_id})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
+    return payload, USE_CASES_LOADED, 'OK'
+
+def _load_use_cases(sl, run_id):
+    """Обёртка с прежним контрактом: только payload (fail-closed при любом отказе)."""
+    return _load_use_cases_status(sl, run_id)[0]
 
 def _is_verified_use_case(uc):
     """Шаги выводятся только для подтверждённого сценария без маркеров неполноты."""
@@ -675,7 +692,8 @@ for raw in ds.get("items") or []:
         )
         if ed.get("verdict"):
             parts.append(f'<div class="verdict"><strong>Кому подойдёт:</strong> {esc(_fix_lead(ed["verdict"]))}</div>')
-        _uc_data = _load_use_cases(slug, raw.get('runId') or raw.get('run_id'))
+        _uc_data, _uc_status, _uc_reason = _load_use_cases_status(slug, raw.get('runId') or raw.get('run_id'))
+        print(f'USE_CASES_STATUS {slug}: use_cases_status={_uc_status} use_cases_reason={_uc_reason}', file=sys.stderr)
         _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if _is_verified_use_case(x)]
         if _sup_ucs:
             parts.append('<h2>Какие задачи решает</h2><ul class="clean">' + ''.join(f'<li>{esc(x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
