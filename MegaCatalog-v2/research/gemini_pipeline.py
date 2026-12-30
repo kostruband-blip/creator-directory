@@ -1536,23 +1536,26 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             rejected.append(page)
             continue
         digest = hashlib.sha256(re.sub(r"\s+"," ",re.sub(r"https?://\S+"," ",page["text"])).strip().encode()).hexdigest()
-        if digest in seen:
-            original = seen[digest]
+        # Группа = все принятые страницы с одним предварительным SHA-256. Отказ
+        # только при полном совпадении _normalize_ws(text) с одной из них; иначе
+        # страница сохраняется и входит в группу (C == B при A != B → дубликат B).
+        group = seen.setdefault(digest, [])
+        full_text = _normalize_ws(page.get("text") or "")
+        original = next((p for p in group if _normalize_ws(p.get("text") or "") == full_text), None)
+        if original is not None:
             page.update(usable=False,content_status="duplicate_content",reason="identical_text_as_earlier_page")
             page["_report"].update(usable=False,content_status="duplicate_content",status="duplicate_text",reason=page["reason"])
-            # Явный алиас duplicate_url -> accepted_page: только при полном
-            # совпадении нормализованного текста с принятой usable-страницей
-            # (не по хэшу без URL-токенов). Цитаты потом сверяются с текстом
-            # принятой страницы, а не дубликата.
-            if _normalize_ws(page.get("text") or "") == _normalize_ws(original.get("text") or ""):
-                page["duplicate_of"] = original["url"]
-                aliases = original.setdefault("duplicate_aliases", [])
-                for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
-                    if alias_url and alias_url != original["url"] and alias_url not in aliases:
-                        aliases.append(alias_url)
+            # Явный алиас duplicate_url -> accepted_page: только на совпавшую
+            # принятую страницу при полном совпадении нормализованного текста.
+            # Цитаты потом сверяются с текстом принятой страницы, а не дубликата.
+            page["duplicate_of"] = original["url"]
+            aliases = original.setdefault("duplicate_aliases", [])
+            for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
+                if alias_url and alias_url != original["url"] and alias_url not in aliases:
+                    aliases.append(alias_url)
             rejected.append(page)
         else:
-            seen[digest] = page;kept.append(page)
+            group.append(page);kept.append(page)
     def material(page):
         fields=("request_id","parent_request_id","root_request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
                 "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
