@@ -1,4 +1,4 @@
-﻿import hashlib, json, os, re, threading, time, urllib.error, urllib.parse, urllib.request
+﻿import hashlib, json, math, os, re, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 
 API_BASE = "https://" + ".".join(("generativelanguage", "googleapis", "com")) + "/v1beta/models"
 BAD = ("embedding","embedcontent","imagen","imagegen","image-generation","text-to-speech","tts","audio","speech","transcription","veo","video","lyria","music","robotics","live-api","image","nano-banana","omni","antigravity","deep-research","computer-use","transcribe","gemini-2.5-")
@@ -7,6 +7,101 @@ _LOCK = threading.RLock()
 _ST = {"cells": [], "ts": 0.0, "cur": 0, "nxt": 0.0, "pcd": {}, "kcd": {}}
 _log = lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 _ktag = lambda k: "key#" + hashlib.sha256(k.encode("utf-8")).hexdigest()[:6]
+
+# Межпроцессное состояние пауз. В файл пишутся только теги ключей (короткий
+# хэш, не сам ключ), имена моделей и метки expires_at (time.time()).
+STATE_VERSION = 1
+
+def _state_path():
+    return os.environ.get("MC_GEMINI_STATE_FILE") or os.path.join(
+        tempfile.gettempdir(), "megacatalog-gemini-dispatcher-state.json")
+
+def _valid_expiry(value, now):
+    # bool — подкласс int: True/False не считаются метками времени.
+    return (not isinstance(value, bool) and isinstance(value, (int, float))
+            and math.isfinite(value) and value > now)
+
+def read_pause_state(path, now=None):
+    """Загрузить активные паузы (pcd по (tag, model), kcd по tag).
+
+    Отсутствующий или повреждённый файл, нечисловые и истёкшие записи
+    молча игнорируются: конвейер не останавливается.
+    """
+    now = time.time() if now is None else now
+    pcd, kcd = {}, {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError, TypeError, RecursionError):
+        return pcd, kcd
+    if not isinstance(data, dict):
+        return pcd, kcd
+    raw_pcd, raw_kcd = data.get("pcd"), data.get("kcd")
+    for raw_key, entry in (raw_pcd.items() if isinstance(raw_pcd, dict) else []):
+        parts = raw_key.split("|") if isinstance(raw_key, str) else []
+        if len(parts) == 2 and all(parts) and isinstance(entry, dict) \
+                and _valid_expiry(entry.get("expires_at"), now):
+            pcd[(parts[0], parts[1])] = float(entry["expires_at"])
+    for raw_key, entry in (raw_kcd.items() if isinstance(raw_kcd, dict) else []):
+        if isinstance(raw_key, str) and raw_key and isinstance(entry, dict) \
+                and _valid_expiry(entry.get("expires_at"), now):
+            kcd[raw_key] = float(entry["expires_at"])
+    return pcd, kcd
+
+def write_pause_state(path, pcd, kcd, now=None):
+    """Атомарно объединить активные паузы с файлом через max(old, new).
+
+    Временный файл создаётся в том же каталоге, затем os.replace. Файловых
+    локов нет. Ошибки записи не прерывают конвейер (возвращается False).
+    """
+    now = time.time() if now is None else now
+    try:
+        old_pcd, old_kcd = read_pause_state(path, now)
+        merged_pcd, merged_kcd = dict(old_pcd), dict(old_kcd)
+        for k, v in pcd.items():
+            if _valid_expiry(v, now):
+                merged_pcd[k] = max(merged_pcd.get(k, 0.0), float(v))
+        for k, v in kcd.items():
+            if _valid_expiry(v, now):
+                merged_kcd[k] = max(merged_kcd.get(k, 0.0), float(v))
+        payload = {
+            "version": STATE_VERSION,
+            "pcd": {f"{t}|{m}": {"expires_at": v} for (t, m), v in merged_pcd.items()},
+            "kcd": {t: {"expires_at": v} for t, v in merged_kcd.items()},
+        }
+        directory = os.path.dirname(os.path.abspath(path))
+        os.makedirs(directory, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=directory, prefix=".gemini-state-", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                json.dump(payload, fh, ensure_ascii=False, sort_keys=True)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp, path)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
+    except Exception as exc:
+        _log(f"  STATE_SAVE_SKIPPED {type(exc).__name__}")
+        return False
+    return True
+
+def _sync_pauses(now=None):
+    """Подтянуть паузы других процессов в память (max по меткам времени)."""
+    pcd, kcd = read_pause_state(_state_path(), now)
+    with _LOCK:
+        for k, v in pcd.items():
+            _ST["pcd"][k] = max(_ST["pcd"].get(k, 0.0), v)
+        for k, v in kcd.items():
+            _ST["kcd"][k] = max(_ST["kcd"].get(k, 0.0), v)
+
+def _persist_pauses(now=None):
+    with _LOCK:
+        pcd, kcd = dict(_ST["pcd"]), dict(_ST["kcd"])
+    write_pause_state(_state_path(), pcd, kcd, now)
 
 def _cells():
     with _LOCK:
@@ -44,6 +139,7 @@ def generate_content(prompt, temperature=0.1, max_output_tokens=4096, system_ins
     pl = {"contents": [{"parts": [{"text": str(prompt)}]}], "generationConfig": {"temperature": temperature, "maxOutputTokens": max_output_tokens, "responseMimeType": "application/json"}}
     if system_instruction: pl["systemInstruction"] = {"parts": [{"text": str(system_instruction)}]}
     body, skip, now = json.dumps(pl).encode("utf-8"), set(), time.time()
+    _sync_pauses(now)
     for step, c in enumerate(order, 1):
         t, m = c["tag"], c["model"]
         if t in skip or _ST["kcd"].get(t, 0) > now or _ST["pcd"].get((t, m), 0) > now: continue
@@ -66,7 +162,9 @@ def generate_content(prompt, temperature=0.1, max_output_tokens=4096, system_ins
             sec = float(rm.group(1)) if (he.code == 429 and rm) else (3600.0 if he.code in (401,403,404) else 60.0)
             (_ST["kcd"].__setitem__(t, time.time()+sec) or skip.add(t)) if sc == "key" else _ST["pcd"].__setitem__((t, m), time.time()+sec)
             _log(f"  ERR #{step} {t} | {m} -> HTTP {he.code} (scope={sc}, cd={int(sec)}s)")
+            _persist_pauses()
         except Exception as exc:
             _ST["pcd"][(t, m)] = time.time() + 120.0
             _log(f"  ERR #{step} {t} | {m} -> {type(exc).__name__}: {exc}")
+            _persist_pauses()
     raise RuntimeError("All carousel cells failed")

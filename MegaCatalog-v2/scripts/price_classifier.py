@@ -102,6 +102,11 @@ _FREE_PATTERNS = (
     re.compile(r"без оплаты", re.I),
 )
 
+# Государственная схема «Tax-Free Childcare»: «tax-free» здесь означает
+# льготу на оплату ухода за ребёнком, а не бесплатный продукт. Фраза
+# удаляется перед проверкой free и даёт только scope (free_scoped).
+_TAX_FREE_SCHEME_RE = re.compile(r"\btax[- ]free\s+child\s*care\b", re.I)
+
 # Сигналы пробного периода. Сам пробный период НЕ является free.
 _TRIAL_PATTERNS = (
     re.compile(r"\btrial\b", re.I),
@@ -156,6 +161,16 @@ _SCOPE_PATTERNS = (
     re.compile(r"модуль", re.I),
     re.compile(r"опция", re.I),
     re.compile(r"деятельность", re.I),
+    # Бесплатная замена деталей / комплектующих / игровых элементов — это
+    # бесплатность части продукта (scope), а не всего продукта.
+    re.compile(r"\breplacements?\b", re.I),
+    re.compile(r"\breplace\w*\b[^.;]{0,80}\bfree\s+of\s+charge\b", re.I),
+    re.compile(r"\bgame\s+pieces?\b", re.I),
+    re.compile(r"\bspare\s+parts?\b", re.I),
+    re.compile(r"\bparts?\b", re.I),
+    re.compile(r"бесплатн\w*\s+замен\w*", re.I),
+    re.compile(r"замен\w*\s+(?:деталей|детали|деталь|комплектующ\w*|запчаст\w*|элемент\w*)", re.I),
+    re.compile(r"игров\w*\s+элемент\w*", re.I),
 )
 
 # Обязательная оплата (mandatory_payment): оплата REQUIRED для использования
@@ -500,6 +515,43 @@ def _signals_of(text: str) -> dict:
     return _classify_claim({"statement": text})
 
 
+# === Кросс-языковой допуск (русский перевод цитаты) ===
+# Утверждение может быть переводом англоязычной цитаты. Сигналы ценовой роли
+# распознаются по английским шаблонам, поэтому русскую формулировку перед
+# извлечением сигналов переводим к тем же ценовым терминам. Применяется ТОЛЬКО
+# когда утверждение и цитата на разных языках; пара одного языка не меняется.
+_CYRILLIC_RE = re.compile(r"[А-Яа-яЁё]")
+_LATIN_RE = re.compile(r"[A-Za-z]")
+_RU_PRICE_TERMS = (
+    (re.compile(r"(\d+(?:[.,]\d+)*)\s*(?:долларов\w*|доллар\w*)(?:\s+сша)?", re.I), r"$\1"),
+    (re.compile(r"(\d+(?:[.,]\d+)*)\s*фунт\w*", re.I), r"£\1"),
+    (re.compile(r"(\d+(?:[.,]\d+)*)\s*евро", re.I), r"€\1"),
+    (re.compile(r"в\s+месяц\w*|ежемесячн\w*|/\s*мес\w*", re.I), " /month "),
+    (re.compile(r"в\s+год\w*|ежегодн\w*", re.I), " /year "),
+    (re.compile(r"единовременн\w*\s+(?:покупк\w*|оплат\w*)|разов\w*\s+(?:покупк\w*|оплат\w*)", re.I),
+     " one-time purchase "),
+    (re.compile(r"подписк\w*", re.I), " subscription "),
+    (re.compile(r"членств\w*", re.I), " membership "),
+    (re.compile(r"стоимост\w*|стоят\b|стоит\b|составляет\b|по\s+цене|цен[аеуы]\b", re.I), " costs "),
+)
+
+
+def _is_cyrillic_text(text: str) -> bool:
+    return len(_CYRILLIC_RE.findall(text)) > len(_LATIN_RE.findall(text))
+
+
+def _cross_language_signal_text(text: str, other: str) -> str:
+    """Текст для извлечения сигналов: русский текст против латинской пары
+    переводится к ценовым терминам. Пары одного языка возвращаются как есть.
+    """
+    if not _is_cyrillic_text(text) or _is_cyrillic_text(other) or not _LATIN_RE.search(other):
+        return text
+    out = text
+    for pattern, repl in _RU_PRICE_TERMS:
+        out = pattern.sub(repl, out)
+    return re.sub(r"\s+", " ", out).strip()
+
+
 def semantic_verifier(statement: str, quote: str) -> str:
     """Проверка смысловой связи утверждения с цитатой.
 
@@ -527,8 +579,10 @@ def semantic_verifier(statement: str, quote: str) -> str:
     if not quote_norm:
         return SEMANTIC_INSUFFICIENT
 
-    q = _signals_of(quote_norm)
-    s = _signals_of(statement_norm)
+    # Кросс-языковой допуск: русский перевод цитаты сравнивается по тем же
+    # ценовым ролям, что и англоязычная пара (см. _cross_language_signal_text).
+    q = _signals_of(_cross_language_signal_text(quote_norm, statement_norm))
+    s = _signals_of(_cross_language_signal_text(statement_norm, quote_norm))
 
     negated_free = _has_any(_NEGATED_FREE_PATTERNS, quote_norm)
     q_free = q["free"]
@@ -655,30 +709,50 @@ def _claim_quote_text(fact: dict) -> str:
     return ""
 
 
+_SAVED_VERDICT_KEYS = ("semanticAssessment", "semantic_verdict")
+# "not_provided" — признак отсутствия вердикта конвейера, а не вердикт.
+_NO_SAVED_VERDICT = {"", "not_provided"}
+
+
+def _saved_semantic_verdict(fact: dict):
+    """Сохранённый вердикт основного конвейера или None, если его не передали."""
+    for key in _SAVED_VERDICT_KEYS:
+        val = str(fact.get(key) or "").strip().lower()
+        if val not in _NO_SAVED_VERDICT:
+            return val
+    return None
+
+
 def _claim_is_admissible(fact: dict) -> bool:
     """Пригодность claim для классификации: доказательная цепочка.
 
-    Требуется все три условия (контракт ценового утверждения):
+    Требуются все три условия (контракт ценового утверждения):
     1. evidenceClass == "fact" — claim прошёл gate проверки цитаты
        (exact/normalized_exact/multi_span; fuzzy не принимается).
-    2. quoteVerified — цитата присутствует (непусто).
-    3. semanticStatus == "entailed" — смысл утверждения следует из
-       цитаты, по проверке semantic_verifier().
+    2. Непустая цитата: _claim_quote_text(fact) берёт excerpt или quote
+       и требует непустую строку после strip().
+    3. Семантический вердикт == "entailed". Источник вердикта:
+       - сохранённый вердикт основного конвейера (поле semanticAssessment
+         или semantic_verdict), если он передан;
+       - локальный semantic_verifier(statement, quote) только как fallback,
+         когда сохранённого вердикта в fact нет.
 
     Точное совпадение цитаты (exact/normalized_exact/multi_span)
     подтверждает только наличие цитаты на странице, НЕ семантическую
     истинность утверждения. Поэтому evidenceClass == "fact" сам по себе
     недостаточен: без семантического подтверждения claim не участвует
-    в классификации цены (не допускается). Claims с
-    evidenceClass "experience"/"inference" или без evidenceClass — не
-    доказательство.
+    в классификации цены. Claims с evidenceClass "experience"/"inference"
+    или без evidenceClass — не доказательство.
     """
     if str(fact.get("evidenceClass") or "").strip() != _EVIDENCE_FACT:
         return False
     quote = _claim_quote_text(fact)
     if not quote:
-        # quoteVerified = False — цитата отсутствует.
+        # Цитата отсутствует (пустые excerpt и quote).
         return False
+    saved = _saved_semantic_verdict(fact)
+    if saved is not None:
+        return saved == SEMANTIC_ENTAILED
     semantic_status = semantic_verifier(
         str(fact.get("statement") or ""), quote
     )
@@ -743,7 +817,12 @@ def _classify_claim(fact: dict) -> dict:
     if _has_any(_NEGATED_PRODUCT_FREE_PATTERNS, text):
         signals["negated_product_free"] = True
 
-    free_hit = _has_any(_FREE_PATTERNS, text)
+    # «Tax-Free Childcare» — льгота на оплату ухода, а не бесплатный продукт:
+    # фраза убирается из проверки free и даёт только scope.
+    free_text = _TAX_FREE_SCHEME_RE.sub(" ", text)
+    if _TAX_FREE_SCHEME_RE.search(text) and not _has_any(_FREE_PATTERNS, free_text):
+        signals["free_scoped"] = True
+    free_hit = _has_any(_FREE_PATTERNS, free_text)
     if free_hit:
         # «free trial» / «пробный период» / «try it free for the first
         # month» — не бесплатность продукта.
@@ -752,7 +831,7 @@ def _classify_claim(fact: dict) -> dict:
             r"|\bfree\s+for\s+(?:the\s+)?(?:first\s+\w+\s+|[0-9]+\s*day)"
             r"|пробн\w*\s+период|пробный\s+период",
             " ",
-            text,
+            free_text,
         )
         if _has_any(_FREE_PATTERNS, rest):
             # Дефект 2: free-сигнал, связанный только с доставкой
@@ -802,8 +881,8 @@ def _classify_claim(fact: dict) -> dict:
                 # Объект, на который направлен free-сигнал, проверяется по
                 # всему тексту claim: whole-продукт берёт приоритет над
                 # scoped (часть продукта).
-                has_whole = _has_any(_WHOLE_PRODUCT_PATTERNS, text)
-                has_scope = _has_any(_SCOPE_PATTERNS, text)
+                has_whole = _has_any(_WHOLE_PRODUCT_PATTERNS, free_text)
+                has_scope = _has_any(_SCOPE_PATTERNS, free_text)
                 if has_whole:
                     signals["free"] = True
                 elif has_scope:

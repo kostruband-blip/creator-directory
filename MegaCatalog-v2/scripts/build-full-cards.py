@@ -36,14 +36,16 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 def _fix_lead(v):
     s = str(v or "")
-    return s.replace("одойдёт ", "Подойдёт ").replace("акие ", "Какие ")
+    # Только начало строки и целое слово: внутренние «такие»/«подойдёт» не трогаем.
+    s = re.sub(r"^одойдёт\b", "Подойдёт", s)
+    return re.sub(r"^акие\b", "Какие", s)
 
 from scripts.paths_cfg import mc_data, mc_dataset, mc_exports, mc_profile, mc_root, mc_site
 from scripts.price_classifier import (
     detect_price, PRICE_LABELS,
     classify_product_type, resolve_item_kind, validate_category_for_profile,
 )
-import html, json, os, pathlib, re, shutil
+import html, json, os, pathlib, re, shutil, sys
 
 # Декларативные вкладки витрины из профиля (storefront.tabs).
 # Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
@@ -580,111 +582,179 @@ def shell(title, body, description=None, canonical=None, og_type="website", lang
             f'<title>{esc(title)}</title>{seo}{fonts}<style>{CSS}</style>{DARK_CSS}</head><body><div class="wrap">{body}</div></body></html>')
 
 import os as _os
-def _load_use_cases(sl):
-    rd = mc_data() / 'research' / sl / 'gemini-runs'
-    if not rd.exists():
-        return {'use_cases': [], 'alternatives': []}
-    runs = sorted(x for x in rd.iterdir() if (x / 'use-cases.json').exists())
-    return json.loads((runs[-1] / 'use-cases.json').read_text(encoding='utf-8')) if runs else {'use_cases': [], 'alternatives': []}
+_CJK_RE = re.compile(r'[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
+_CYR_RE = re.compile(r'[\u0400-\u04FF]')
+USE_CASES_LOADED = 'loaded'
+USE_CASES_MISSING = 'missing'
+USE_CASES_REJECTED_STATUS = 'rejected'
+
+def _load_use_cases_status(sl, run_id):
+    """Вариант B: use-cases.json строго из каталога текущего run_id карточки.
+
+    Возвращает (payload, use_cases_status, use_cases_reason):
+    - loaded   — файл есть, run_id внутри совпадает с run_id карточки;
+    - missing  — файла нет (reason=FILE_MISSING); не ошибка, набор пуст;
+    - rejected — run_id карточки отсутствует/некорректен, файл повреждён,
+                 структура неверна, run_id в файле отсутствует или не совпадает.
+    Fail-closed: при missing и rejected payload = пустой набор.
+    Последний запуск (runs[-1]) чужого run_id не используется.
+    """
+    empty = {'use_cases': [], 'alternatives': []}
+    if not isinstance(run_id, str) or not run_id.strip():
+        reason = f'MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
+    fp = mc_data() / 'research' / sl / 'gemini-runs' / run_id / 'use-cases.json'
+    if not fp.exists():
+        return empty, USE_CASES_MISSING, 'FILE_MISSING'
+    try:
+        payload = json.loads(fp.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        reason = f'CORRUPT_JSON ({type(exc).__name__})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
+    if not isinstance(payload, dict):
+        print(f'USE_CASES_REJECTED {sl}: reason=INVALID_STRUCTURE', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, 'INVALID_STRUCTURE'
+    actual = payload.get('run_id')
+    if not isinstance(actual, str) or not actual:
+        reason = f'MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
+    if actual != run_id:
+        reason = f'RUN_ID_MISMATCH (file={actual} card={run_id})'
+        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+        return empty, USE_CASES_REJECTED_STATUS, reason
+    return payload, USE_CASES_LOADED, 'OK'
+
+def _load_use_cases(sl, run_id):
+    """Обёртка с прежним контрактом: только payload (fail-closed при любом отказе)."""
+    return _load_use_cases_status(sl, run_id)[0]
+
+def _is_verified_use_case(uc):
+    """Шаги выводятся только для подтверждённого сценария без маркеров неполноты."""
+    if uc.get('evidence_status') != 'supported':
+        return False
+    return not any(('_of_' in str(m) or 'step_not_supported' in str(m)) for m in (uc.get('missing_evidence') or []))
+
+def _clean_steps(uc):
+    """Шаги сценария без строк с CJK-символами внутри кириллицы (артефакт модели)."""
+    out = []
+    for st in (uc.get('workflow') or []):
+        t = str(st or '').strip()
+        if not t:
+            continue
+        if _CJK_RE.search(t) and _CYR_RE.search(t):
+            continue
+        out.append(t)
+    return out
 
 cards = []
 for raw in ds.get("items") or []:
-    facts, sources = raw.get("facts") or [], raw.get("sources") or []
-    slug = str(raw.get("slug") or raw.get("id"))
-    name = str(raw.get("name") or raw.get("itemName") or slug)
-    # Ordered stages: (1) product_type -> (2) kind -> (3) price ->
-    # (4) profile category -> (5) card/badges -> (6) pre-render check.
-    _ptype = classify_product_type(raw, facts)["product_type"]
-    _kind = resolve_item_kind(_ptype, raw)
-    price = detect_price(raw, facts)
-    cat = detect_cat(raw)
-    _cat_check = validate_category_for_profile(cat, STOREFRONT_TABS, stage="card")
-    if STOREFRONT_TABS and not _cat_check["valid"]:
-        raise ValueError(f"Category '{cat}' is invalid for active profile '{mc_profile()}' (slug={slug})")
-    lead = clean_lead(raw, facts)
-    ed = raw.get("editorial") or {}
-    off_url = safe_url(raw.get("url") or next((s.get("url") for s in sources if s.get("type") == "official"), ""))
-    caps = [f for f in facts if f.get("category") == "capability"]
-    pr_rows = [f for f in facts if f.get("category") in {"pricing", "limit"}]
-    cavs = [f for f in facts if f.get("category") == "caveat"]
-    pros = ed.get("pros") or [f.get("statement") for f in caps[:3]]
-    cons = ed.get("tradeoffs") or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]]
-    parts = [
-        f'<nav class="mc-crumb"><a href="/ru/">← Все инструменты</a><span class="mc-crumb-sep">›</span><span>{esc(CAT_LBL.get(cat, cat))}</span></nav><main>',
-        f'<div class="badges"><span class="b">{esc(CAT_LBL.get(cat, cat))}</span><span class="b p-{price}">{esc(PRICE_LBL[price])}</span></div>',
-        f'<h1>{esc(name)}</h1><p class="lead">{esc(lead)}</p>',
-    ]
-    if off_url:
-        parts.append(f'<a class="btn" href="{esc(off_url)}" target="_blank" rel="noopener noreferrer">Открыть сайт сервиса →</a>')
-    parts.append(
-        '<div class="cols"><section class="box pros"><h3>Сильные стороны</h3><ul class="clean">'
-        + "".join(f"<li>{esc(x)}</li>" for x in pros)
-        + '</ul></section><section class="box cons"><h3>Ограничения и риски</h3><ul class="clean">'
-        + "".join(f"<li>{esc(x)}</li>" for x in cons)
-        + "</ul></section></div>"
-    )
-    if ed.get("verdict"):
-        parts.append(f'<div class="verdict"><strong>Кому подойдёт:</strong> {esc(_fix_lead(ed["verdict"]))}</div>')
-    _uc_data = _load_use_cases(slug)
-    _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'supported']
-    if _sup_ucs:
-        parts.append('<h2>Какие задачи решает</h2><ul class="clean">' + ''.join(f'<li>{esc(x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
-        parts.append('<h2>Как это помогает</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
-        parts.append('<h2>Как это работает по шагам</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' for x in _sup_ucs))
-    _par_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'partial']
-    if _par_ucs:
-        # Честная пометка: шаги частично подтверждены по документации, но не все
-        # шаги workflow проверены exact_quote — показываем как сценарии, не
-        # гарантию. Используется тот же exp-badge, что и для опыта пользователя.
-        parts.append('<h2>Полезные сценарии</h2><div class="exp-badge">Шаги собраны по документации · не гарантия</div>' + ''.join(
-            f'<h3>{esc(x.get("problem") or "")}</h3>'
-            + (f'<p class="meta">{esc(x.get("target_user") or "")}: {esc(x.get("expected_output") or "")}</p>' if (x.get("target_user") or x.get("expected_output")) else '')
-            + ('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in (x.get('workflow') or [])) + '</ol>' if (x.get('workflow') or []) else '')
-            for x in _par_ucs
-        ))
-    _alts = _uc_data.get('alternatives') or []
-    if _alts:
-        parts.append('<h2>Альтернативы и сравнение</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(a.get("name"))}:</strong> {esc(a.get("note") or "")}</li>' for a in _alts) + '</ul>')
-    if caps:
-        parts.append('<h2>Подтверждённые возможности</h2><ul class="clean">' + "".join(
-            f'<li>{esc(f.get("statement"))} <span class="meta">({esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "official", "источник"))})</span></li>'
-            for f in caps
-        ) + "</ul>")
-    if pr_rows:
-        parts.append("<h2>Тарифы и лимиты</h2><table><thead><tr><th>Тип</th><th>Условие</th><th>Источник</th></tr></thead><tbody>" + "".join(
-            f'<tr><td>{"Лимит" if f.get("category")=="limit" else "Тариф"}</td><td>{esc(f.get("statement"))}</td><td>{esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "pricing", "источник"))}</td></tr>'
-            for f in pr_rows
-        ) + "</tbody></table>")
-    if cavs:
-        parts.append("<h2>Оговорки и отзывы пользователей</h2>")
-        for f in cavs:
-            tp = SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "independent", "отзывы")
-            dt = fact_date(f)
-            u = safe_url(f.get("sourceUrl") or f.get("source_url"))
-            bq = f'<blockquote>{esc(f.get("quote"))}</blockquote>' if f.get("quote") else ""
-            lk = f' · <a href="{esc(u)}" target="_blank" rel="noopener noreferrer">источник</a>' if u else ""
-            # A/B/C: опыт пользователя помечен отдельно от подтверждённого факта (doc §разделение факта и опыта)
-            badge = '<div class="exp-badge">Опыт пользователя · не гарантия</div>' if f.get("evidenceClass") == "experience" else ""
-            parts.append(f'<article class="caveat">{badge}<div>{esc(f.get("statement"))}</div>{bq}<div class="meta">{esc(tp)}{(" · " + esc(dt)) if dt else ""}{lk}</div></article>')
-    if ed.get("faq"):
-        parts.append("<h2>Частые вопросы</h2>" + "".join(f'<details><summary>{esc(x.get("q"))}</summary><p>{esc(x.get("a"))}</p></details>' if isinstance(x, dict) else f'<p class="lead">{esc(x)}</p>' for x in ed["faq"]))
-    parts.append("<h2>Первоисточники и проверка</h2>")
-    if ed.get("disclosure"):
-        parts.append(f'<p class="meta">{esc(ed["disclosure"])}</p>')
-    parts.append('<ul class="clean">' + "".join(
-        f'<li><a href="{esc(safe_url(s.get("url")))}" target="_blank" rel="noopener noreferrer">{esc(s.get("url"))}</a> <span class="meta">({esc(SRC_LBL.get(s.get("type"), s.get("type") or "источник"))})</span></li>'
-        for s in sources if safe_url(s.get("url"))
-    ) + "</ul></main>")
-    d = out_dir / "ru" / "items" / slug
-    d.mkdir(parents=True, exist_ok=True)
-    _origin_ru = _site_origin()
-    _item_desc = (lead[:220] if lead else f"{name} — описание в каталоге MegaCatalog")
-    _item_canon = f"{_origin_ru}/ru/items/{slug}/"
-    (d / "index.html").write_text(
-        shell(f"{name} | MegaCatalog", "".join(parts),
-              description=_item_desc, canonical=_item_canon, og_type="article"),
-        encoding="utf-8")
-    cards.append((slug, name, cat, price, lead, len(facts)))
+    _log_slug = str(raw.get("slug") or raw.get("id") or "?") if isinstance(raw, dict) else "?"
+    # Изоляция карточки: сбой одной карточки (например, категория вне профиля)
+    # не останавливает сборку всей витрины. Причина пишется в лог; файлы уже
+    # опубликованной карточки не удаляются.
+    try:
+        facts, sources = raw.get("facts") or [], raw.get("sources") or []
+        slug = str(raw.get("slug") or raw.get("id"))
+        name = str(raw.get("name") or raw.get("itemName") or slug)
+        # Ordered stages: (1) product_type -> (2) kind -> (3) price ->
+        # (4) profile category -> (5) card/badges -> (6) pre-render check.
+        _ptype = classify_product_type(raw, facts)["product_type"]
+        _kind = resolve_item_kind(_ptype, raw)
+        price = detect_price(raw, facts)
+        cat = detect_cat(raw)
+        _cat_check = validate_category_for_profile(cat, STOREFRONT_TABS, stage="card")
+        if STOREFRONT_TABS and not _cat_check["valid"]:
+            raise ValueError(f"Category '{cat}' is invalid for active profile '{mc_profile()}' (slug={slug})")
+        lead = clean_lead(raw, facts)
+        ed = raw.get("editorial") or {}
+        off_url = safe_url(raw.get("url") or next((s.get("url") for s in sources if s.get("type") == "official"), ""))
+        caps = [f for f in facts if f.get("category") == "capability"]
+        pr_rows = [f for f in facts if f.get("category") in {"pricing", "limit"}]
+        cavs = [f for f in facts if f.get("category") == "caveat"]
+        pros = ed.get("pros") or [f.get("statement") for f in caps[:3]]
+        cons = ed.get("tradeoffs") or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]]
+        parts = [
+            f'<nav class="mc-crumb"><a href="/ru/">← Все инструменты</a><span class="mc-crumb-sep">›</span><span>{esc(CAT_LBL.get(cat, cat))}</span></nav><main>',
+            f'<div class="badges"><span class="b">{esc(CAT_LBL.get(cat, cat))}</span><span class="b p-{price}">{esc(PRICE_LBL[price])}</span></div>',
+            f'<h1>{esc(name)}</h1><p class="lead">{esc(lead)}</p>',
+        ]
+        if off_url:
+            parts.append(f'<a class="btn" href="{esc(off_url)}" target="_blank" rel="noopener noreferrer">Открыть сайт сервиса →</a>')
+        parts.append(
+            '<div class="cols"><section class="box pros"><h3>Сильные стороны</h3><ul class="clean">'
+            + "".join(f"<li>{esc(x)}</li>" for x in pros)
+            + '</ul></section><section class="box cons"><h3>Ограничения и риски</h3><ul class="clean">'
+            + "".join(f"<li>{esc(x)}</li>" for x in cons)
+            + "</ul></section></div>"
+        )
+        if ed.get("verdict"):
+            parts.append(f'<div class="verdict"><strong>Кому подойдёт:</strong> {esc(_fix_lead(ed["verdict"]))}</div>')
+        _uc_data, _uc_status, _uc_reason = _load_use_cases_status(slug, raw.get('runId') or raw.get('run_id'))
+        print(f'USE_CASES_STATUS {slug}: use_cases_status={_uc_status} use_cases_reason={_uc_reason}', file=sys.stderr)
+        _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if _is_verified_use_case(x)]
+        if _sup_ucs:
+            parts.append('<h2>Какие задачи решает</h2><ul class="clean">' + ''.join(f'<li>{esc(x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
+            parts.append('<h2>Как это помогает</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
+            parts.append('<h2>Как это работает по шагам</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in _clean_steps(x)) + '</ol>' for x in _sup_ucs))
+        _par_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'partial']  # шаги НЕ выводятся: не подтверждены
+        if _par_ucs:
+            # Честная пометка: шаги частично подтверждены по документации, но не все
+            # шаги workflow проверены exact_quote — показываем как сценарии, не
+            # гарантию. Используется тот же exp-badge, что и для опыта пользователя.
+            parts.append('<h2>Полезные сценарии</h2><div class="exp-badge">Шаги собраны по документации · не гарантия</div>' + ''.join(
+                f'<h3>{esc(x.get("problem") or "")}</h3>'
+                + (f'<p class="meta">{esc(x.get("target_user") or "")}: {esc(x.get("expected_output") or "")}</p>' if (x.get("target_user") or x.get("expected_output")) else '')
+                for x in _par_ucs
+            ))
+        _alts = _uc_data.get('alternatives') or []
+        if _alts:
+            parts.append('<h2>Альтернативы и сравнение</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(a.get("name"))}:</strong> {esc(a.get("note") or "")}</li>' for a in _alts) + '</ul>')
+        if caps:
+            parts.append('<h2>Подтверждённые возможности</h2><ul class="clean">' + "".join(
+                f'<li>{esc(f.get("statement"))} <span class="meta">({esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "official", "источник"))})</span></li>'
+                for f in caps
+            ) + "</ul>")
+        if pr_rows:
+            parts.append("<h2>Тарифы и лимиты</h2><table><thead><tr><th>Тип</th><th>Условие</th><th>Источник</th></tr></thead><tbody>" + "".join(
+                f'<tr><td>{"Лимит" if f.get("category")=="limit" else "Тариф"}</td><td>{esc(f.get("statement"))}</td><td>{esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "pricing", "источник"))}</td></tr>'
+                for f in pr_rows
+            ) + "</tbody></table>")
+        if cavs:
+            parts.append("<h2>Оговорки и отзывы пользователей</h2>")
+            for f in cavs:
+                tp = SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "independent", "отзывы")
+                dt = fact_date(f)
+                u = safe_url(f.get("sourceUrl") or f.get("source_url"))
+                bq = f'<blockquote>{esc(f.get("quote"))}</blockquote>' if f.get("quote") else ""
+                lk = f' · <a href="{esc(u)}" target="_blank" rel="noopener noreferrer">источник</a>' if u else ""
+                # A/B/C: опыт пользователя помечен отдельно от подтверждённого факта (doc §разделение факта и опыта)
+                badge = '<div class="exp-badge">Опыт пользователя · не гарантия</div>' if f.get("evidenceClass") == "experience" else ""
+                parts.append(f'<article class="caveat">{badge}<div>{esc(f.get("statement"))}</div>{bq}<div class="meta">{esc(tp)}{(" · " + esc(dt)) if dt else ""}{lk}</div></article>')
+        if ed.get("faq"):
+            parts.append("<h2>Частые вопросы</h2>" + "".join(f'<details><summary>{esc(x.get("q"))}</summary><p>{esc(x.get("a"))}</p></details>' if isinstance(x, dict) else f'<p class="lead">{esc(x)}</p>' for x in ed["faq"]))
+        parts.append("<h2>Первоисточники и проверка</h2>")
+        if ed.get("disclosure"):
+            parts.append(f'<p class="meta">{esc(ed["disclosure"])}</p>')
+        parts.append('<ul class="clean">' + "".join(
+            f'<li><a href="{esc(safe_url(s.get("url")))}" target="_blank" rel="noopener noreferrer">{esc(s.get("url"))}</a> <span class="meta">({esc(SRC_LBL.get(s.get("type"), s.get("type") or "источник"))})</span></li>'
+            for s in sources if safe_url(s.get("url"))
+        ) + "</ul></main>")
+        d = out_dir / "ru" / "items" / slug
+        d.mkdir(parents=True, exist_ok=True)
+        _origin_ru = _site_origin()
+        _item_desc = (lead[:220] if lead else f"{name} — описание в каталоге MegaCatalog")
+        _item_canon = f"{_origin_ru}/ru/items/{slug}/"
+        (d / "index.html").write_text(
+            shell(f"{name} | MegaCatalog", "".join(parts),
+                  description=_item_desc, canonical=_item_canon, og_type="article"),
+            encoding="utf-8")
+        cards.append((slug, name, cat, price, lead, len(facts)))
+    except Exception as _card_exc:
+        print(f"CARD_SKIPPED {_log_slug}: {type(_card_exc).__name__}: {_card_exc}", file=sys.stderr)
+        continue
 
 grid = "".join(
     f'<a class="card" href="/ru/items/{esc(sl)}/" data-cat="{esc(ct)}" data-price="{esc(pr)}"><div class="badges"><span class="b">{esc(CAT_LBL.get(ct, ct))}</span><span class="b p-{pr}">{esc(PRICE_LBL[pr])}</span></div>'

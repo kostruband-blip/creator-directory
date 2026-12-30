@@ -1,6 +1,7 @@
 from scripts.paths_cfg import mc_data, mc_root, mc_dataset, mc_site
-import json, os, pathlib, re, shutil, sys, urllib.request
-from datetime import datetime, timezone
+import json, os, pathlib, re, shutil, sys, urllib.error, urllib.request
+from urllib.parse import urlsplit
+from datetime import datetime, timedelta, timezone
 
 # Ключи, которые идентифицируют «понятную» запись при fallback-parse.
 _RECORD_KEYS = ("quote", "statement", "slug", "lead", "use_case_id", "problem", "id", "name")
@@ -401,20 +402,122 @@ def parse_json_diagnosed_strict(raw_text: str) -> dict:
     return diag
 
 def probe_candidate_url(url: str, min_chars: int = 1200, timeout: int = 12) -> tuple[bool, str]:
-    if not re.match(r"^https?://", (url or "").strip(), re.I):
+    """Проверка адреса кандидата: (ok, reason).
+
+    Адрес разбирается через urlsplit: схема http/https и непустой хост.
+    HTTP-статус берётся из HTTPError.code (urlopen бросает исключение на >=400),
+    поэтому причина имеет вид http_<код>. Короткая страница → thin_page_<n>.
+    Сетевые ошибки → fetch_err_<тип>.
+    """
+    raw = (url or "").strip()
+    parts = urlsplit(raw)
+    if parts.scheme.lower() not in ("http", "https"):
         return (False, "invalid_scheme")
+    if not parts.hostname:
+        return (False, "invalid_host")
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        req = urllib.request.Request(raw, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status >= 400:
-                return (False, f"http_{resp.status}")
+            status = getattr(resp, "status", None) or 200
+            if status >= 400:
+                return (False, f"http_{status}")
             body = resp.read(250_000).decode(resp.headers.get_content_charset() or "utf-8", errors="replace")
-        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
-        if len(text) < min_chars:
-            return (False, f"thin_page_{len(text)}")
-        return (True, f"ok_{len(text)}")
+    except urllib.error.HTTPError as exc:
+        return (False, f"http_{exc.code}")
     except Exception as exc:
         return (False, f"fetch_err_{type(exc).__name__}")
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
+    if len(text) < min_chars:
+        return (False, f"thin_page_{len(text)}")
+    return (True, f"ok_{len(text)}")
+
+def http_candidate_kept(ok: bool, reason: str) -> bool:
+    """Оставить HTTP-кандидата в очереди.
+
+    Короткий ответ (thin_page_*), 403, 429 и 5xx не отсеивают кандидата: сайт
+    отвечает по HTTP, а качество контента проверяет пайплайн позже. Отсеиваются
+    невалидный адрес и сетевые ошибки (fetch_err_*).
+    """
+    if ok:
+        return True
+    if reason.startswith("thin_page_") or reason in ("http_403", "http_429"):
+        return True
+    m = re.fullmatch(r"http_(\d{3})", reason or "")
+    return bool(m and 500 <= int(m.group(1)) <= 599)
+
+
+# --- Исключение кандидатов из очереди (enqueue_batch) ---
+# Постоянный набор: сайты, которые не проходят сбор (см. rejected-runs).
+DEFAULT_EXCLUDED_SLUGS = frozenset({"khan-academy-kids", "scratchjr"})
+DEFAULT_REJECTED_COOLDOWN_DAYS = 90
+_REJECTED_RUN_DIR_RE = re.compile(r"^\d{8}-\d{6}Z$")
+
+
+def normalize_slug(value) -> str:
+    return re.sub(r"[^a-z0-9-]+", "-", str(value or "").strip().lower()).strip("-")
+
+
+def excluded_slugs(env=None) -> frozenset:
+    """Постоянный набор исключений + MC_EXCLUDED_SLUGS (через запятую)."""
+    env = os.environ if env is None else env
+    extra = {normalize_slug(x) for x in str(env.get("MC_EXCLUDED_SLUGS") or "").split(",")}
+    return frozenset((DEFAULT_EXCLUDED_SLUGS | extra) - {""})
+
+
+def rejected_cooldown_days(env=None) -> int:
+    env = os.environ if env is None else env
+    raw = str(env.get("MC_REJECTED_COOLDOWN_DAYS") or "").strip()
+    if not raw:
+        return DEFAULT_REJECTED_COOLDOWN_DAYS
+    days = int(raw)  # некорректное значение должно упасть явно
+    if days < 0:
+        raise ValueError("MC_REJECTED_COOLDOWN_DAYS must be >= 0")
+    return days
+
+
+def rejected_cooldown_slugs(data_dir, now=None, cooldown_days=None) -> set:
+    """Slug'и из rejected-runs/<YYYYMMDD-HHMMSSZ>/<slug>, отказанные меньше cooldown назад.
+
+    Каталоги с нераспознанной датой и старые отказы не блокируют.
+    """
+    if cooldown_days is None:
+        cooldown_days = rejected_cooldown_days()
+    now = now or datetime.now(timezone.utc)
+    rej_root = pathlib.Path(data_dir) / "rejected-runs"
+    blocked = set()
+    if not rej_root.is_dir():
+        return blocked
+    window = timedelta(days=cooldown_days)
+    for run_dir in rej_root.iterdir():
+        if not run_dir.is_dir() or not _REJECTED_RUN_DIR_RE.fullmatch(run_dir.name):
+            continue
+        try:
+            failed_at = datetime.strptime(run_dir.name, "%Y%m%d-%H%M%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if now - failed_at >= window:
+            continue
+        for slug_dir in run_dir.iterdir():
+            if slug_dir.is_dir():
+                slug = normalize_slug(slug_dir.name)
+                if slug:
+                    blocked.add(slug)
+    return blocked
+
+
+def blocked_slugs(data_dir, env=None, now=None) -> frozenset:
+    env = os.environ if env is None else env
+    return frozenset(excluded_slugs(env) | rejected_cooldown_slugs(
+        data_dir, now=now, cooldown_days=rejected_cooldown_days(env)))
+
+
+def drop_blocked_items(items, blocked) -> tuple:
+    """Вернуть (оставшиеся, удалённые) элементы очереди/legacy-списка по slug."""
+    kept, dropped = [], []
+    for x in items:
+        (dropped if isinstance(x, dict) and normalize_slug(x.get("slug")) in blocked else kept).append(x)
+    return kept, dropped
+
 
 def _split_queue(raw):
     if isinstance(raw, list):

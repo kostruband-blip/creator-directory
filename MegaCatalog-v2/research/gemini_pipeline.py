@@ -330,6 +330,32 @@ def _resolve_page(pages_by_url: dict, url: str):
     return None
 
 
+def _canonical_source_url(url: str) -> str:
+    try:
+        return canonicalize_url(url)
+    except Exception:
+        return url
+
+
+def _resolve_claim_page_key(url, pages_by_url: dict, page_aliases: dict):
+    """Разрешить source_url claim в ключ принятой страницы.
+
+    Порядок строгий: 1) прямое совпадение; 2) каноническое разрешение
+    через _resolve_page; 3) явный алиас duplicate_url -> accepted_page,
+    который записывается только в ветке duplicate_content при полном
+    совпадении нормализованного текста. Возвращает ключ или None.
+    """
+    if url in pages_by_url:
+        return url
+    resolved = _resolve_page(pages_by_url, url)
+    if resolved is not None:
+        return resolved[0]
+    alias = page_aliases.get(url)
+    if alias is not None and alias in pages_by_url:
+        return alias
+    return None
+
+
 def _is_evidence_match(claim_match_type: str) -> bool:
     """BLOCKER-01: даёт ли тип совпадения доказательность.
 
@@ -945,6 +971,13 @@ def _save_raw_response(raw_text: str, item_id: str, section: str, attempt: int,
         }
 
 
+def _is_claim_list_root(data) -> bool:
+    """Корень-список, где каждый элемент — объект (кандидат в claim).
+    Пустой список тоже подходит: станет {"claims": []} и пойдёт по штатному
+    пути пустого ответа секции (без покрытия секции)."""
+    return isinstance(data, list) and all(isinstance(x, dict) for x in data)
+
+
 def _parse_json_diagnosed_local(raw_text: str) -> dict:
     """FIX-EVIDENCE-01 (Блок A) + Блок 2: строгий разбор JSON-ответа с
     диагностикой и явной структурной валидацией.
@@ -957,7 +990,22 @@ def _parse_json_diagnosed_local(raw_text: str) -> dict:
     секции, claim-поля, вложенные evidence). structure_errors — список
     диагностических записей; пустой = структура валидна.
     """
-    from scripts.pipeline_guards import parse_json_diagnosed_strict
+    from scripts.pipeline_guards import (
+        parse_json_diagnosed,
+        parse_json_diagnosed_strict,
+        validate_structure_result,
+    )
+    diag = parse_json_diagnosed(raw_text)
+    if diag.get("error") is None and _is_claim_list_root(diag.get("data")):
+        # Нормализация корня: список объектов -> {"claims": [...]}. Элементы не
+        # меняются; их поля и цитаты проверяются штатной схемой и exact-quote.
+        data = {"claims": diag["data"]}
+        diag["data"] = data
+        diag["mutations"] = list(diag.get("mutations") or []) + ["root_list_wrapped_as_claims"]
+        diag["structure_errors"] = validate_structure_result(data).errors
+        return diag
+    # Прочие случаи (скаляры, смешанные списки, списки не-объектов, объекты) —
+    # прежний путь без изменений.
     return parse_json_diagnosed_strict(raw_text)
 
 
@@ -1433,22 +1481,33 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             for _,page in entries:
                 page.update(usable=False,content_status="source_conflict",reason="conflicting_canonical_url_versions")
                 page["_report"].update(usable=False,content_status="source_conflict",status="source_conflict",reason=page["reason"])
-    kept, seen = [], set()
+    kept, seen = [], {}
     for page in pages:
         if not page["usable"]:
             rejected.append(page)
             continue
         digest = hashlib.sha256(re.sub(r"\s+"," ",re.sub(r"https?://\S+"," ",page["text"])).strip().encode()).hexdigest()
         if digest in seen:
+            original = seen[digest]
             page.update(usable=False,content_status="duplicate_content",reason="identical_text_as_earlier_page")
             page["_report"].update(usable=False,content_status="duplicate_content",status="duplicate_text",reason=page["reason"])
+            # Явный алиас duplicate_url -> accepted_page: только при полном
+            # совпадении нормализованного текста с принятой usable-страницей
+            # (не по хэшу без URL-токенов). Цитаты потом сверяются с текстом
+            # принятой страницы, а не дубликата.
+            if _normalize_ws(page.get("text") or "") == _normalize_ws(original.get("text") or ""):
+                page["duplicate_of"] = original["url"]
+                aliases = original.setdefault("duplicate_aliases", [])
+                for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
+                    if alias_url and alias_url != original["url"] and alias_url not in aliases:
+                        aliases.append(alias_url)
             rejected.append(page)
         else:
-            seen.add(digest);kept.append(page)
+            seen[digest] = page;kept.append(page)
     def material(page):
         fields=("request_id","parent_request_id","root_request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
                 "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
-                "url_id","discovery_method","discovery_sources","source_sitemap_url","source_origin")
+                "url_id","discovery_method","discovery_sources","source_sitemap_url","source_origin","duplicate_of")
         src_type = _classify_source_type(page.get("url") or page["requested_url"], item.get("url"))
         return {
             "url": page.get("url") or page["requested_url"],
@@ -1467,6 +1526,48 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
                 discovery.update(page["requested_url"],fetch_status=page["content_status"],exclusion_reason=page.get("reason"))
         discovery.finish(stop_reason)
     return kept, materials, results, diagnostics
+
+
+def _status_count_in_jsonl(path: Path, status: str) -> int:
+    """Число записей registry (discovery-urls.jsonl) с заданным fetch_status.
+
+    not_selected не попадает в fetch_results (такие URL не запрашивались из-за
+    бюджета), поэтому считаем его по реестру обнаружения, который пишет finish().
+    """
+    if not path.exists():
+        return 0
+    count = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip() and json.loads(line).get("fetch_status") == status:
+            count += 1
+    return count
+
+
+def _fetch_summary(fetch_results: list, not_selected_count: int = 0) -> dict:
+    """Единая сводка получения для ветки без пригодных страниц и успешной ветки.
+
+    not_fetched_candidates = записи fetch_results (not_fetched, static_asset без
+    raw_http) + not_selected из реестра. attempted_page_urls вычитает только
+    записи, которые реально есть в fetch_results.
+    """
+    not_fetched_in_results = sum(
+        r.get("content_status") in {"not_fetched", "static_asset"} and not r.get("raw_http")
+        for r in fetch_results
+    )
+    return {
+        "total_requests": len(fetch_results),
+        "not_fetched_candidates": not_fetched_in_results + not_selected_count,
+        "not_selected_candidates": not_selected_count,
+        "attempted_page_urls": len(fetch_results) - not_fetched_in_results,
+        "fetched": sum(1 for r in fetch_results if r.get("status") == "fetched"),
+        "failed": sum(1 for r in fetch_results if r.get("status") == "failed"),
+        "duplicate_text": sum(1 for r in fetch_results if r.get("content_status") == "duplicate_content"),
+        "duplicate_url": sum(1 for r in fetch_results if r.get("status") == "duplicate_url"),
+        "soft_404": sum(1 for r in fetch_results if r.get("content_status") == "soft_404"),
+        "generic_shell": sum(1 for r in fetch_results if r.get("content_status") == "generic_shell"),
+        "empty_content": sum(1 for r in fetch_results if r.get("content_status") == "empty_content"),
+        "http_error": sum(1 for r in fetch_results if r.get("content_status") == "http_error"),
+    }
 
 
 def process_one():
@@ -1499,18 +1600,14 @@ def process_one():
         run_id = root.name
         pages, material, fetch_results, fetch_diagnostics = _collect_run_pages(
             item, record, root, run_id)
-        soft_404_count = sum(r.get("content_status") == "soft_404" for r in fetch_results)
-        shell_count = sum(r.get("content_status") == "generic_shell" for r in fetch_results)
-        duplicate_text_count = sum(r.get("content_status") == "duplicate_content" for r in fetch_results)
-        not_fetched_count = sum(r.get("content_status") in {"not_fetched", "static_asset"} and not r.get("raw_http") for r in fetch_results)
+        fetch_summary = _fetch_summary(
+            fetch_results, _status_count_in_jsonl(root / "discovery-urls.jsonl", "not_selected"))
+        duplicate_text_count = fetch_summary["duplicate_text"]
         if not pages:
             # Persist diagnostics even when no model/claim extraction is possible.
             (root / "report.json").write_text(json.dumps({
                 "run_id":run_id, "fetch_results":fetch_results,
-                "fetch_summary": {"total_requests":len(fetch_results), "not_fetched_candidates":not_fetched_count,
-                    "attempted_page_urls":len(fetch_results)-not_fetched_count, "soft_404":soft_404_count,
-                    "fetched":0,"failed":sum(r.get("status")=="failed" for r in fetch_results),
-                    "generic_shell":shell_count,"duplicate_text":duplicate_text_count},
+                "fetch_summary": fetch_summary,
                 "claims_accepted_after_exact_quote_check":0,
                 "status":"no_usable_sources"},ensure_ascii=False,indent=2)+"\n")
             raise RuntimeError("No source pages could be collected")
@@ -1558,6 +1655,8 @@ def process_one():
         ai_result = {"claims": combined_claims}
 
         pages_by_url = {page["url"]: page for page in pages}
+        # Явные алиасы дубликатов (заполняются только веткой duplicate_content).
+        page_aliases = {a: p["url"] for p in pages for a in (p.get("duplicate_aliases") or [])}
         # AUD-05: канонический индекс страниц с detection коллизий.
         canonical_index = _build_canonical_page_index(
             {u: p["text"] for u, p in pages_by_url.items()})
@@ -1621,10 +1720,13 @@ def process_one():
                     "conflicts": _conflicts,
                 })
                 continue
-            if url not in pages_by_url:
+            _resolved_key = _resolve_claim_page_key(url, pages_by_url, page_aliases)
+            if _resolved_key is None:
                 dropped_reasons["url_not_fetched"] += 1
                 _STAGE1_DROPPED.append({"reason": "url_not_fetched", "category": category, "url": url, "statement": claim.get("statement")})
                 continue
+            # Дальше весь путь работает с ключом принятой страницы.
+            url = _resolved_key
 
             # FIX-EVIDENCE-01 (Блок B): несколько самостоятельных фрагментов
             # evidence_spans[]. Разрозненные куски НЕ склеиваются в одну
@@ -1709,7 +1811,7 @@ def process_one():
             folded_quotes = [_fold_text(r["normalized_quote"]) for r in span_records]
             existing_folded = {
                 _fold_text(a["quote"]) for a in accepted
-                if a["source_url"] == url
+                if a.get("source_page_url") == url
             } | {_fold_text(s) for s in snippets_by_url[url]}
             if set(folded_quotes) <= existing_folded:
                 dropped_reasons["duplicate_quote"] += 1
@@ -1761,7 +1863,11 @@ def process_one():
             accepted.append({
                 "category": category,
                 "statement": statement,
-                "source_url": url,
+                "source_url": _canonical_source_url(url),
+                "source_page_url": url,
+                "source_request_id": _pg_obj.get("request_id"),
+                "source_url_id": _pg_obj.get("url_id"),
+                "source_body_sha256": _pg_obj.get("body_sha256"),
                 "source_type": _pg_obj.get("type") or _classify_source_type(url, item.get("url")),
                 "fetched_at": _pg_obj.get("fetched_at") or _mc_dt.now(_mc_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "source_date": _sd,
@@ -1907,19 +2013,7 @@ def process_one():
             "source_diagnostics": fetch_diagnostics,
             "alternative_diagnostics": alternative_diagnostics,
             # Блок B/F: сводка по статусам получения.
-            "fetch_summary": {
-                "total_requests": len(fetch_results),
-                "not_fetched_candidates": not_fetched_count,
-                "attempted_page_urls": len(fetch_results)-not_fetched_count,
-                "fetched": sum(1 for r in fetch_results if r.get("status") == "fetched"),
-                "failed": sum(1 for r in fetch_results if r.get("status") == "failed"),
-                "duplicate_text": duplicate_text_count,
-                "duplicate_url": sum(1 for r in fetch_results if r.get("status") == "duplicate_url"),
-                "soft_404": soft_404_count,
-                "generic_shell": shell_count,
-                "empty_content": sum(1 for r in fetch_results if r.get("content_status") == "empty_content"),
-                "http_error": sum(1 for r in fetch_results if r.get("content_status") == "http_error"),
-            },
+            "fetch_summary": fetch_summary,
             "duplicate_text_pages_skipped": duplicate_text_count,
             "gemini_model": gemini_result.get("model"),
             "gemini_usage": gemini_result.get("response", {}).get(
