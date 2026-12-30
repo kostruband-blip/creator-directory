@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import sys
+import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -1585,10 +1586,50 @@ def _status_count_in_jsonl(path: Path, status: str) -> int:
     if not path.exists():
         return 0
     count = 0
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip() and json.loads(line).get("fetch_status") == status:
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as exc:
+            # Одна битая строка реестра не должна ронять весь запуск:
+            # диагностика в stderr, подсчёт валидных строк продолжается.
+            print(
+                f"REGISTRY_LINE_SKIPPED: {path.name}:{lineno} "
+                f"colno={exc.colno} {exc.msg}",
+                file=sys.stderr,
+            )
+            continue
+        if isinstance(row, dict) and row.get("fetch_status") == status:
             count += 1
     return count
+
+
+def _write_pipeline_error(root: Path, stage: str, exc: BaseException) -> None:
+    """Сохранить диагностику необработанного исключения в каталог текущего запуска."""
+    payload = {
+        "stage": stage,
+        "error_type": type(exc).__name__,
+        "message": str(exc),
+        "traceback": "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)),
+    }
+    if isinstance(exc, json.JSONDecodeError):
+        doc = exc.doc or ""
+        pos = exc.pos or 0
+        payload.update({
+            "input_len": len(doc),
+            "input_sha256": hashlib.sha256(doc.encode("utf-8")).hexdigest(),
+            "lineno": exc.lineno,
+            "colno": exc.colno,
+            "pos": pos,
+            "fragment": doc[max(0, pos - 80): pos + 80],
+        })
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        (root / "pipeline-error.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
 
 
 def _fetch_summary(fetch_results: list, not_selected_count: int = 0) -> dict:
@@ -1627,6 +1668,8 @@ def process_one():
         return 0
 
     cid = item["candidate_id"]
+    root = None
+    stage = "claim"
 
     try:
         record = (
@@ -1646,6 +1689,7 @@ def process_one():
                 / datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
         root.mkdir(parents=True, exist_ok=False)
         run_id = root.name
+        stage = "collect"
         pages, material, fetch_results, fetch_diagnostics = _collect_run_pages(
             item, record, root, run_id)
         fetch_summary = _fetch_summary(
@@ -1660,6 +1704,7 @@ def process_one():
                 "status":"no_usable_sources"},ensure_ascii=False,indent=2)+"\n")
             raise RuntimeError("No source pages could be collected")
 
+        stage = "process"
         pass_specs = [
             ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
@@ -2131,6 +2176,8 @@ def process_one():
             queue.set_status(cid, "failed", error=str(exc))
         except Exception:
             pass
+        if root is not None:
+            _write_pipeline_error(root, stage, exc)
         print("PROCESSING_FAILED: " + repr(exc), file=sys.stderr)
         return 1
 
