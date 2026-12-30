@@ -97,7 +97,7 @@ test("real exporter does not resurrect cached entailed facts when raw source pro
     const write = (name,value) => fs.writeFileSync(path.join(run,name),JSON.stringify(value));
     write("stage4-dossier.json",{item:args.gateInput.item});
     write("evidence-store-bundle.json",{sources,evidence,claims});
-    write("draft-report.json",{slug:"report-item",itemName:"Report Item",runId:"run-1",status:"AUTO_APPROVED",
+    write("draft-report.json",{slug:"report-item",itemName:"Report Item",runId:"run-1",category:"pricing",status:"AUTO_APPROVED",
       indexabilityPassed:true,cardVersion:args.gateInput.cardVersion});
     write("semantic-assessments.json",{assessments:Object.fromEntries(claims.map(c=>[c.id,{verdict:"entailed"}]))});
     const out = path.join(tmp,"exports");
@@ -107,7 +107,8 @@ test("real exporter does not resurrect cached entailed facts when raw source pro
     assert.equal(proc.status,0,proc.stderr);
     const data=JSON.parse(fs.readFileSync(path.join(out,"auto-approved-dataset.json"),"utf8"));
     assert.equal(data.approvedCount,0);
-    assert.deepEqual(data.items[0].facts,[]);
-    assert.equal(data.items[0].publicationStatus.readyForPublication,false);
+    // Без повторно подтверждённых фактов карточка не экспортируется (карантин), факты не воскресают.
+    assert.equal(data.items.length,0);
+    assert.deepEqual(data.quarantined.map(q=>[q.slug,q.reasons]),[["report-item",["no_revalidated_facts"]]]);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });
