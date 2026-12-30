@@ -167,10 +167,6 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
     quarantined.push({ slug: rep.slug, reasons: ["no_revalidated_facts"] });
     continue;
   }
-  if (profileTabs && profileTabs.length > 0 && classification.category_check.valid !== true) {
-    quarantined.push({ slug: rep.slug, reasons: [classification.category_check.reason || `category_not_in_active_profile:${classification.category ?? ""}`] });
-    continue;
-  }
 
   const itemPayload = {
     slug: rep.slug,
