@@ -35,7 +35,7 @@ test("buildStaticSiteFromExportDir verifies export directory before building sit
           ],
           cardVersions: [
             { id: "v1", itemId: "1", locale: "ru", summary: "Сливной насос" },
-            { id: "v1", itemId: "1", locale: "en", summary: "Drain pump" },
+            { id: "v1-en", itemId: "1", locale: "en", summary: "Drain pump" },
           ],
         },
       }),
@@ -60,8 +60,9 @@ test("buildStaticSiteFromExportDir verifies export directory before building sit
       outDir,
       verifyFn: () => ({ ok: true, errors: [] }),
     });
-    assert.deepEqual(built.locales, ["ru", "en"]);
-    assert.equal(built.pageCount, 4);
+    // Контракт: на элемент одна опубликованная версия (publishedVersionId).
+    assert.deepEqual(built.locales, ["ru"]);
+    assert.equal(built.pageCount, 2);
     assert.ok(fs.existsSync(path.join(outDir, "ru", "items", "drain-pump", "index.html")));
     assert.ok(fs.existsSync(path.join(outDir, "sitemap.xml")));
   } finally {

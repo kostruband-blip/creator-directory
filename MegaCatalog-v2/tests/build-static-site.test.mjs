@@ -19,7 +19,7 @@ test("buildAndWriteStaticSite writes deterministic bundle and refuses non-empty 
       ],
       cardVersions: [
         { id: "v1", itemId: "1", locale: "ru", summary: "Описание" },
-        { id: "v1", itemId: "1", locale: "en", summary: "Summary" },
+        { id: "v1-en", itemId: "1", locale: "en", summary: "Summary" },
       ],
     };
 
@@ -29,10 +29,11 @@ test("buildAndWriteStaticSite writes deterministic bundle and refuses non-empty 
       outDir,
     });
 
-    assert.deepEqual(res.locales, ["ru", "en"]);
-    assert.equal(res.pageCount, 4);
+    // Контракт: на элемент одна опубликованная версия (publishedVersionId); en-версия не публикуется.
+    assert.deepEqual(res.locales, ["ru"]);
+    assert.equal(res.pageCount, 2);
     assert.ok(fs.existsSync(path.join(outDir, "ru", "items", "alpha-service", "index.html")));
-    assert.ok(fs.existsSync(path.join(outDir, "en", "items", "alpha-service", "index.html")));
+    assert.equal(fs.existsSync(path.join(outDir, "en", "items", "alpha-service", "index.html")), false);
     assert.ok(fs.existsSync(path.join(outDir, "sitemap.xml")));
     assert.ok(fs.existsSync(path.join(outDir, "manifest.json")));
 
