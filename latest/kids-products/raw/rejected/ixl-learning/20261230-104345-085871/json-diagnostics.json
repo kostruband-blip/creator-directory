@@ -1,0 +1,121 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "ixl-learning",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/capability.attempt-0.txt",
+      "response_hash": "6693d38fe5b37d139b5757e574bed4d03b3b1662fccf33df9407589caa9f3962",
+      "received_at": "2026-12-30T10:45:03Z",
+      "bytes": 4838,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 7
+    },
+    {
+      "item_id": "ixl-learning",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/pricing.attempt-0.txt",
+      "response_hash": "f5c37f76ba48437264361b6827c7774bff9df18f399cafd7c3cd7600ecfb0262",
+      "received_at": "2026-12-30T10:45:47Z",
+      "bytes": 937,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 937 (char 936)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "ixl-learning",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/pricing.attempt-1.txt",
+      "response_hash": "e8e7237eea7b07d046d023a55eb6466a495786b8aec893d1fbb5f15e7604ea94",
+      "received_at": "2026-12-30T10:45:57Z",
+      "bytes": 5923,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 12
+    },
+    {
+      "item_id": "ixl-learning",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/limit.attempt-0.txt",
+      "response_hash": "023d5d7735209c2b6e9da262cbf23aa474052c3f57ca2e07a8545962d0caf7bb",
+      "received_at": "2026-12-30T10:46:10Z",
+      "bytes": 8016,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 13
+    },
+    {
+      "item_id": "ixl-learning",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/audience.attempt-0.txt",
+      "response_hash": "c8629cf82a4a9e4f762e67af1396c282bf98fcd5b189ae6e9248b730b15a6dc4",
+      "received_at": "2026-12-30T10:46:26Z",
+      "bytes": 7501,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 14
+    },
+    {
+      "item_id": "ixl-learning",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/caveat.attempt-0.txt",
+      "response_hash": "cbd6b4f833e99a3dba935ca101b5ef6a6972e39ed3a3795191c43ff056c92199",
+      "received_at": "2026-12-30T10:46:41Z",
+      "bytes": 6614,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 10
+    },
+    {
+      "item_id": "ixl-learning",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/alternative.attempt-0.txt",
+      "response_hash": "87c54331afbc644896c10c0c85947cfe173274f948e1384cceeb0862bb43c972",
+      "received_at": "2026-12-30T10:46:52Z",
+      "bytes": 4409,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 9
+    }
+  ],
+  "sections_failed": {}
+}

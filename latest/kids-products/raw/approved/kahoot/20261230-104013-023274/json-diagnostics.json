@@ -1,0 +1,202 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "kahoot",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/capability.attempt-0.txt",
+      "response_hash": "00e39e2221d9858044321af77b5ef9cefe33bb3f82d4af90af015d9227a6dda0",
+      "received_at": "2026-12-30T10:40:58Z",
+      "bytes": 7285,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 9
+    },
+    {
+      "item_id": "kahoot",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/pricing.attempt-0.txt",
+      "response_hash": "d0e9b6592565d6800dba4deb3c94451a4cbbbac767853ce1af85e625a29d2dfc",
+      "received_at": "2026-12-30T10:41:13Z",
+      "bytes": 4495,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 9
+    },
+    {
+      "item_id": "kahoot",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/limit.attempt-0.txt",
+      "response_hash": "ab2419a26a48f2344f680e43df2e57ed48703daa57004573fd280ae9dfeb13da",
+      "received_at": "2026-12-30T10:41:18Z",
+      "bytes": 6145,
+      "parse_status": "failed",
+      "parse_error": "Expecting value: line 1 column 430 (char 429)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "kahoot",
+      "section": "limit",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/limit.attempt-1.txt",
+      "response_hash": "4f54d6c06310fc24f075e9559643c7f1289daa93fe64aad9bdbe7de7d78cc456",
+      "received_at": "2026-12-30T10:41:33Z",
+      "bytes": 4440,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 10
+    },
+    {
+      "item_id": "kahoot",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/audience.attempt-0.txt",
+      "response_hash": "00e5bde3e3c1d12c821a8502d87a63fcdbf5d0a86ec42dad444a93599c01a603",
+      "received_at": "2026-12-30T10:41:38Z",
+      "bytes": 3948,
+      "parse_status": "failed",
+      "parse_error": "Expecting ':' delimiter: line 1 column 1991 (char 1990)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "kahoot",
+      "section": "audience",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/audience.attempt-1.txt",
+      "response_hash": "f470f9e4af2196b2a79ae4e2c9c52e90c9b12565c438bfbbf86b2bf29de4d990",
+      "received_at": "2026-12-30T10:41:45Z",
+      "bytes": 3460,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 6
+    },
+    {
+      "item_id": "kahoot",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/caveat.attempt-0.txt",
+      "response_hash": "3275e0f83a86ff369201777c5f54ec29ffdf40325c4a0ddc13f854c04a1d46ff",
+      "received_at": "2026-12-30T10:42:33Z",
+      "bytes": 1101,
+      "parse_status": "failed",
+      "parse_error": "Expecting property name enclosed in double quotes: line 1 column 1091 (char 1090)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "kahoot",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/caveat.attempt-1.txt",
+      "response_hash": "5bc55ffedbf0ac9b9e64484ea10c64959ba28584fde1a680da6df461ef0d4b8d",
+      "received_at": "2026-12-30T10:42:46Z",
+      "bytes": 8867,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "kahoot",
+      "section": "caveat",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/caveat.attempt-2.txt",
+      "response_hash": "fd58d424a421bbae9152092193161cfe50c94486038a7b78e20e5449ed3a1841",
+      "received_at": "2026-12-30T10:42:59Z",
+      "bytes": 8365,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 12
+    },
+    {
+      "item_id": "kahoot",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/alternative.attempt-0.txt",
+      "response_hash": "305bbf19a9226f489884c5d9736e8a67369c7cdb5e1cd4fceab2ec5057ffa60d",
+      "received_at": "2026-12-30T10:43:27Z",
+      "bytes": 1166,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1147 (char 1146)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: Unterminated string starting at: line 1 column 1147 (char 1146)"
+  }
+}

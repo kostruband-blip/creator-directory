@@ -269,7 +269,7 @@ class ResearchEngineReworkTests(unittest.TestCase):
             {**valid, "item": item_no_id},
             {**valid, "item": {**valid["item"], "id": "../bad"}},
             {**valid, "item": item_no_name},
-            {**valid, "item": {**valid["item"], "kind": "tool"}},
+            {**valid, "item": {**valid["item"], "kind": "unknown_kind"}},
             {**valid, "candidateClaims": [clm_no_item_id]},
             {**valid, "candidateClaims": [{**clm, "itemId": "item-other"}]},
             {**valid, "sources": [src, {**src, "id": "src-222222222222"}]},
@@ -279,6 +279,10 @@ class ResearchEngineReworkTests(unittest.TestCase):
         for broken in invalid_cases:
             with self.assertRaises(ValueError):
                 export_store_bundle(broken)
+
+        # "tool" — допустимый вид (ALLOWED_ITEM_KINDS, значение по умолчанию в пайплайне).
+        accepted = export_store_bundle({**valid, "item": {**valid["item"], "kind": "tool"}})
+        self.assertEqual(len(accepted["sources"]), 1)
 
 
 class UseCaseSemanticWorkflowTests(unittest.TestCase):

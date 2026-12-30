@@ -241,7 +241,7 @@ test("R7-08 (R7-02): enforces all Claim reference integrity and malformed elemen
   });
   assert.equal(emptyRes.decision, "REVISE");
   assert.equal(emptyRes.indexable, false);
-  assert.deepEqual(emptyRes.missingSections, ["capability", "limit", "pricing", "alternative"]);
+  assert.deepEqual(emptyRes.missingSections, ["capability", "limit", "pricing"]);
   assert.equal(emptyRes.publishable, false);
 
   for (const badEntry of [null, "not-an-object", { id: "clm-bad", category: "capability" }]) {

@@ -247,7 +247,7 @@
   {
     "path": "deploy/batch-request.json",
     "size": 201,
-    "sha256": "3baad6bbed119b23"
+    "sha256": "0b7d09903611d89b"
   },
   {
     "path": "deploy/pull_mega.sh",
@@ -546,8 +546,8 @@
   },
   {
     "path": "research/content_validator.py",
-    "size": 21902,
-    "sha256": "bedd22485214d736"
+    "size": 26655,
+    "sha256": "926db1647fc94cad"
   },
   {
     "path": "research/discovery_safety.py",
@@ -556,8 +556,8 @@
   },
   {
     "path": "research/editorial_writer.py",
-    "size": 12489,
-    "sha256": "653625e868c0ffc5"
+    "size": 13458,
+    "sha256": "364c275d560b91cd"
   },
   {
     "path": "research/gemini_config.py",
@@ -576,8 +576,8 @@
   },
   {
     "path": "research/gemini_pipeline.py",
-    "size": 109201,
-    "sha256": "c26cf2d76b39e495"
+    "size": 112155,
+    "sha256": "2505f1a6e0f7ca4f"
   },
   {
     "path": "research/gemini_state.py",
@@ -606,13 +606,13 @@
   },
   {
     "path": "research/sitemap_discovery.py",
-    "size": 50459,
-    "sha256": "ba104cb12b05bc5a"
+    "size": 51042,
+    "sha256": "9a325ee54dc119bf"
   },
   {
     "path": "research/source_materials.py",
-    "size": 11663,
-    "sha256": "d1e8676399d899d0"
+    "size": 11683,
+    "sha256": "b13556cc0f709b76"
   },
   {
     "path": "research/use_case_agent.py",
@@ -701,8 +701,8 @@
   },
   {
     "path": "scripts/export-approved-dataset.mjs",
-    "size": 10218,
-    "sha256": "104aa7b8f8e77f7c"
+    "size": 10991,
+    "sha256": "82b933250bc13e83"
   },
   {
     "path": "scripts/faq-sanitize.mjs",
@@ -741,13 +741,18 @@
   },
   {
     "path": "scripts/pipeline_guards.py",
-    "size": 29125,
-    "sha256": "adb507e0d707f853"
+    "size": 31406,
+    "sha256": "bd59180a953ee2d1"
   },
   {
     "path": "scripts/price_classifier.py",
     "size": 75803,
     "sha256": "2b91205f467b2c34"
+  },
+  {
+    "path": "scripts/publication-selection.mjs",
+    "size": 1417,
+    "sha256": "cf7af83c96d82494"
   },
   {
     "path": "scripts/publication-status.mjs",
@@ -813,6 +818,11 @@
     "path": "scripts/schema_version.py",
     "size": 16274,
     "sha256": "2dc53a88984969b8"
+  },
+  {
+    "path": "scripts/semantic-verdict.mjs",
+    "size": 4294,
+    "sha256": "831549d0c3418a55"
   },
   {
     "path": "scripts/smoke-posix-adapter.mjs",
@@ -981,8 +991,8 @@
   },
   {
     "path": "src/lib/stage14-site-generator.mjs",
-    "size": 45646,
-    "sha256": "9088d4878ca49a80"
+    "size": 46281,
+    "sha256": "56669e2056555b52"
   },
   {
     "path": "stage14-test-report.txt",
@@ -1006,8 +1016,8 @@
   },
   {
     "path": "tests/build-static-site.test.mjs",
-    "size": 4465,
-    "sha256": "4e207bc6772965a9"
+    "size": 4635,
+    "sha256": "fb7f9e4411565e7d"
   },
   {
     "path": "tests/card-composer.test.mjs",
@@ -1075,9 +1085,14 @@
     "sha256": "224fdde7df6bd610"
   },
   {
+    "path": "tests/publication-selection.test.mjs",
+    "size": 4258,
+    "sha256": "8475fe387034473c"
+  },
+  {
     "path": "tests/publication-status.test.mjs",
-    "size": 7042,
-    "sha256": "cdfe340f0eef1095"
+    "size": 7269,
+    "sha256": "cb897bdf06fd8377"
   },
   {
     "path": "tests/publish-pipeline.test.mjs",
@@ -1401,13 +1416,18 @@
   },
   {
     "path": "tests/release-to-site.test.mjs",
-    "size": 2345,
-    "sha256": "4bc293e7b0863670"
+    "size": 2460,
+    "sha256": "86a20436550c3677"
+  },
+  {
+    "path": "tests/semantic-verdict-export.test.mjs",
+    "size": 7236,
+    "sha256": "ddcdf69107c4b961"
   },
   {
     "path": "tests/seo-reviewer.test.mjs",
-    "size": 9142,
-    "sha256": "883b04c3fa52451f"
+    "size": 9127,
+    "sha256": "814d0b8ed4732466"
   },
   {
     "path": "tests/stage14-posix-adapter-contract.test.mjs",
@@ -1421,8 +1441,13 @@
   },
   {
     "path": "tests/stage14-site-generator.test.mjs",
-    "size": 4136,
-    "sha256": "6043dde16e726a2e"
+    "size": 4149,
+    "sha256": "b1c5faf300192043"
+  },
+  {
+    "path": "tests/test_alternative_no_json_retry.py",
+    "size": 7697,
+    "sha256": "8a5163465fd8cdaf"
   },
   {
     "path": "tests/test_atomic_io.py",
@@ -1460,6 +1485,11 @@
     "sha256": "8f02ae1294d6d43b"
   },
   {
+    "path": "tests/test_classify_page_cache.py",
+    "size": 8157,
+    "sha256": "832f55fe637d316e"
+  },
+  {
     "path": "tests/test_compare_test_failures.py",
     "size": 11156,
     "sha256": "f3dc779c7a21510b"
@@ -1470,9 +1500,14 @@
     "sha256": "9e4ce2e9939249fd"
   },
   {
+    "path": "tests/test_editorial_use_cases_isolation.py",
+    "size": 4904,
+    "sha256": "27070b093c66f954"
+  },
+  {
     "path": "tests/test_enqueue_exclusions.py",
-    "size": 6702,
-    "sha256": "c8b64a09b07372c1"
+    "size": 6691,
+    "sha256": "fbea0658e48cd6f3"
   },
   {
     "path": "tests/test_evidence_excerpts.py",
@@ -1570,9 +1605,19 @@
     "sha256": "230b8e7fbb419cc1"
   },
   {
+    "path": "tests/test_rejected_cooldown_clean_start.py",
+    "size": 6949,
+    "sha256": "4b69770af2fd1a30"
+  },
+  {
     "path": "tests/test_research_engine.py",
-    "size": 24146,
-    "sha256": "5d2123514131e87d"
+    "size": 24437,
+    "sha256": "497680c0b5e6a487"
+  },
+  {
+    "path": "tests/test_robots_fail_closed.py",
+    "size": 3903,
+    "sha256": "acfdd35f412009cf"
   },
   {
     "path": "tests/test_run_id_and_status_contract.py",

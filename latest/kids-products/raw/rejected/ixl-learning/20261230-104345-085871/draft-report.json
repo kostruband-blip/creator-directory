@@ -1,0 +1,360 @@
+{
+  "slug": "ixl-learning",
+  "itemName": "IXL Learning",
+  "runId": "20261230-104345-085871",
+  "evaluatedAt": "2026-12-30T10:48:08Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 1,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 5,
+    "run_id": "20261230-104345-085871"
+  },
+  "publishable": false,
+  "supportedCount": 13,
+  "rejectedCount": 36,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: limit"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: limit",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "IXL Learning — это полезная платформа с учебными материалами для детей, которая помогает подтягивать школьные предметы. Она предлагает семейные и классные подписки с разными вариантами оплаты и набора дисциплин.",
+    "pros": [
+      "Есть выбор между отдельными предметами и комбинированными подписками на математику и английский.",
+      "Для школьных классов доступен бесплатный 30-дневный пробный период.",
+      "На платформе есть полностью переведенный на немецкий язык учебный план по математике, естественным наукам и обществознанию."
+    ],
+    "tradeoffs": [
+      "Школьная лицензия поддерживает до 100 учетных записей студентов — если учеников больше, придется запрашивать индивидуальный расчет стоимости.",
+      "Стоимость и доступные комбинации предметов различаются в зависимости от страны, например, цены отдельно указаны для Ирландии и Индии."
+    ],
+    "verdict": "Сервис подойдет родителям и учителям, которым нужны структурированные материалы по математике, языкам и другим предметам с гибким выбором подписки. Перед оформлением стоит внимательно проверить региональные цены и лимиты по количеству учеников для вашего класса.",
+    "faq": [
+      {
+        "q": "Сколько стоит семейная подписка на математику в Ирландии?",
+        "a": "В Ирландии семейная подписка на раздел «Математика» обойдется в 9,95 евро в месяц."
+      },
+      {
+        "q": "Как можно оплатить школьную лицензию?",
+        "a": "Для оплаты принимаются кредитные карты, чеки и официальные счета на оплату (purchase orders)."
+      },
+      {
+        "q": "Сколько учеников можно подключить по одной школьной лицензии?",
+        "a": "Базовая лицензия для класса поддерживает до 100 учетных записей учащихся."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 13. Подтверждённых шагов сценариев нет. Источников загружено: 12; проверено 2026-12-30.",
+    "claim_verification": {
+      "supported_claims": 13
+    },
+    "run_id": "20261230-104345-085871",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-e53823cd77fe",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Платформа IXL предлагает комплексную учебную программу для учеников с уровня Pre-K до 12 класса по таким предметам, как математика, языковые искусства, естественные науки, обществознание и испанский язык.",
+      "reason": "В отрывке указано «K–12» (от детского сада до 12 класса), в то время как в утверждении упоминается уровень «Pre-K» (дошкольное образование), отсутствующий в тексте."
+    },
+    {
+      "id": "clm-f47ec6498d28",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "На сайте IXL доступно более 20 миллиардов ответов на вопросы и сервисом пользуются более 18 миллионов студентов.",
+      "reason": "В отрывке указано «200 billion» (200 миллиардов), а в утверждении — «20 миллиардов». Кроме того, «questions answered» (отвечено на вопросы) — это показатель активности пользователей, а не количество «доступных ответов»."
+    },
+    {
+      "id": "clm-02ca9c130e57",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Инструменты аналитики и рекомендаций включают в себя функцию Real-Time Diagnostic и систему наград для учащихся.",
+      "reason": "В отрывке функции перечислены как отдельные элементы через разделитель, а в утверждении указано, что аналитика и рекомендации включают в себя диагностику и награды, что является интерпретацией структуры, не подтвержденной текстом."
+    },
+    {
+      "id": "clm-757f778b72c4",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Учебная программа охватывает более 5 000 навыков по математике и английскому языку для уровней от младших классов (junior infants) до шестого года обучения (sixth year).",
+      "reason": "В отрывке не упоминаются конкретные уровни обучения «junior infants» и «sixth year»."
+    },
+    {
+      "id": "clm-659d2d7e5a14",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Бесплатная 30-дневная пробная версия для классных комнат включает неограниченный доступ к адаптивной практике по тысячам навыков, аналитике прогресса и мобильным приложениям.",
+      "reason": "В отрывке не указана длительность пробного периода (30 дней), упомянутая в утверждении."
+    },
+    {
+      "id": "clm-429865467d6b",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "На семейные подписки предоставляется 30-дневная гарантия удовлетворенности сервисом.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-3b13214233ca",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "IXL предлагает региональные версии платформы для США, Австралии, Бразилии, Канады, Испании, Франции, Индии, Ирландии, Латинской Америки, Новой Зеландии, Южной Африки и Великобритании.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-6e3313b80f11",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Стоимость семейной подписки в Ирландии начинается от 9,95 евро в месяц за один предмет (математику или английский язык).",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-85c7efeeed21",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Комбинированная семейная подписка на математику и английский язык в Ирландии стоит 15,95 евро в месяц.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-ddbdbdf1139f",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "В Индии стоимость семейной подписки начинается от 599 рупий в месяц за один предмет.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-ab8750b719d7",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Комбинированная семейная подписка на математику и английский язык в Индии стоит 949 рупий в месяц.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-805f97945e73",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Стоимость годовой лицензии для класса начинается от 199 евро.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-c829ec6bb335",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Ирландская редакция платформы включает более 5000 навыков для изучения.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-00a6ae11f4e1",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Индийская редакция платформы предлагает более 4500 тем для практики.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-00e406979fff",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "IXL предоставляет комплексную учебную программу, охватывающую уровни обучения от детского сада до 12 класса (K–12).",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-6412e168bf6c",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Платформа предназначена для использования как педагогами, так и родителями.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-c0ad0e5c7c19",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Программа включает материалы для детей дошкольного возраста (Pre-K), охватывающие счет предметов, названия букв и рифмы.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-3a18ffd72469",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Ресурс предлагает задания для уровня детского сада (Kindergarten), включая сравнение чисел, изучение названий фигур и звуков букв.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-df0cb7faf5a0",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Сервис предоставляет специализированные ресурсы и планы подписки для семейного использования.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-506deaf0b268",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Продукт ориентирован на использование на уровне отдельных школ и целых школьных округов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-eb2bb8da9ac9",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Платформа подходит для самостоятельного обучения учащихся.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-f550dbb4d93c",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Отдельные разделы программы предназначены специально для учащихся старших классов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-e7ec54742efa",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Для детей на платформе предусмотрены обучающие игры.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-aa14d58a787c",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "В Ирландии программа по математике и английскому языку охватывает учащихся от младших групп детского сада до шестого года обучения в старшей школе.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-2e7cece2afbd",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Система обучения рассчитана на всех учащихся независимо от года их обучения.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-266358a0c950",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Платформа позволяет одаренным учащимся переходить к заданиям более высоких уровней сложности, соответствующих их способностям.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-e788fd5d9af5",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Ресурс предназначен для помощи учащимся, нуждающимся в дополнительной поддержке и коррекционном обучении.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-b89189c1b508",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Аудитория пользователей IXL составляет более 18 миллионов учащихся.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-3fa1a37b8ce6",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Стоимость семейной подписки на платформу начинается от 9,95 евро в месяц.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-51c574c6fc53",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Лицензия для класса рассчитана максимум на 100 учеников; если их число больше, необходимо запрашивать расчет стоимости.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-4526c5332e56",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Сайт IXL использует файлы cookie для обеспечения работы сервиса.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-216dae9edf60",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Программы по естествознанию и обществознанию начинаются с уровня детского сада (Kindergarten), тогда как математика и английский язык доступны с уровня Pre-K.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-54ae36e59225",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Учебный план по испанскому языку включает 140 навыков и охватывает такие темы, как временные выражения и настоящее время правильных глаголов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-a09c79c6c8b4",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Для 12 класса математическая программа разделена на курсы Precalculus (315 навыков) и Calculus (130 навыков).",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-1a49e6dad2b7",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Программа для 10 класса включает специализированные курсы по химии и истории США, содержащие по 93 и 80 навыков соответственно.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-0c76907d65ae",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Платформа предлагает учебные планы по математике, естественным и общественным наукам, переведенные на немецкий язык.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-ixl-learning-1",
+    "itemId": "ixl-learning",
+    "version": 1,
+    "locale": "ru",
+    "summary": "IXL Learning: draft v1 (13 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-e4b9a411f754",
+      "clm-5bfa3933fc89",
+      "clm-7997865e666f",
+      "clm-458acb7f6d76",
+      "clm-a39aabb75236",
+      "clm-7361c4b04275",
+      "clm-80a31a4a3477",
+      "clm-7daec5778209",
+      "clm-f9594bb8c6bf",
+      "clm-c0f14ea93989",
+      "clm-8c1c3e8be1e2",
+      "clm-5289847c2b6e",
+      "clm-e9bc05077c18"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      }
+    ],
+    "createdAt": "2026-12-30T10:48:08Z"
+  }
+}

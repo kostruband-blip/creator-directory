@@ -5,6 +5,8 @@ import { computeExportedContentHash } from "./verify-publication-chain.mjs";
 import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
 import { selectRevalidatedFacts } from "./claim-selection.mjs";
+import { loadCanonicalVerdicts, semanticFactFields } from "./semantic-verdict.mjs";
+import { selectForExport } from "./publication-selection.mjs";
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -94,6 +96,12 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const supportedIds = new Set(rep.cardVersion?.claimIds
     ?? Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
   const publication = reviewSavedPublication(runDir);
+  // Явный контракт режима Publication Gate (MC_REQUIRE_PUBLICATION_GATE=1 требует readyForPublication === true).
+  const selection = selectForExport(rep, publication);
+  if (!selection.accepted) {
+    quarantined.push({ slug: rep.slug, reasons: selection.reasons });
+    continue;
+  }
   // Enforce version ID consistency across draft-report -> Publication Gate -> export.
   const versionId = rep.cardVersion?.id ?? null;
   if (versionId && publication.cardVersionId && publication.cardVersionId !== versionId) {
@@ -113,6 +121,8 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const rawCategory = rep.category ?? rep.cardVersion?.category ?? null;
   const revalidatedIds = new Set((publication.checkedClaims || []).filter(x => x.claim.status === "supported").map(x => x.claim.id));
   // Только claims, повторно проверенные в publication gate и имеющие статус supported.
+  // Сохранённые вердикты текущего run (канонический semantic-assessments.json) — без новой оценки.
+  const canonicalVerdicts = loadCanonicalVerdicts(runDir);
   const facts = selectRevalidatedFacts({ supportedIds, claimMap, revalidatedIds })
     .map((c) => {
       const ev = evMap.get(c.evidenceIds[0]);
@@ -120,7 +130,8 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
       return { id: c.id, category: c.category, statement: c.statement, evidenceClass: c.evidenceClass || "",
         excerpt: ev?.excerpt || "", url: src?.url || "", quote: ev?.excerpt || "", sourceUrl: src?.url || "",
         evidence: c.evidenceIds.map(id => ({ id, sourceId: evMap.get(id)?.sourceId,
-          materialFragments: evMap.get(id)?.material_fragments ?? [] })) };
+          materialFragments: evMap.get(id)?.material_fragments ?? [] })),
+        ...semanticFactFields(c.id, canonicalVerdicts, c.semanticAssessment ?? c.semantic_verdict) };
     });
 
   // Run ordered 6-stage product classification (product_type -> kind -> price -> profile category -> check).

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "request_id": "2026-12-30-kids-4-grow-08",
-  "updated_at": "2026-12-30T08:21:46Z",
+  "request_id": "2026-12-30-kids-4-grow-09",
+  "updated_at": "2026-12-30T10:55:41Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "3JnfFjWHRNnobgGXM7wmzHKVBXnV",
-  "deployment_url": "https://megacatalog-kids-products-9npefko40-kostruband-blip.vercel.app",
+  "deployment_id": "GJrgWcxmMKTg8Pzdgc5szPtq8JqU",
+  "deployment_url": "https://megacatalog-kids-products-dx6t62lt8-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
   "approved_count": 0,
   "approved_slugs": [],
-  "auto_approved_count": 17,
+  "auto_approved_count": 18,
   "auto_approved_slugs": [
     "bark",
     "brainpop",
@@ -20,6 +20,7 @@
     "epic",
     "homer",
     "hooked-on-phonics",
+    "kahoot",
     "lingokids",
     "minecraft-education",
     "mystery-science",
@@ -31,14 +32,20 @@
     "toca-life-world",
     "tynker"
   ],
-  "historical_auto_candidate_count": 17,
-  "awaiting_human_review_count": 17,
+  "historical_auto_candidate_count": 18,
+  "awaiting_human_review_count": 18,
   "published_count": 0,
   "approval_criterion": "current-version Publication Gate APPROVE including Human Review and verified sources",
   "deployment_means_publication_approval": false,
   "last_rejected": [
     {
-      "slug": "outschool",
+      "slug": "code-org",
+      "stage": "collect",
+      "error": "Unterminated string starting at: line 1 column 1083 (char 1082)",
+      "reasons": []
+    },
+    {
+      "slug": "ixl-learning",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
@@ -46,6 +53,12 @@
         "Required section lacks current supported coverage: limit",
         "Latest seo_review decision is REVISE"
       ]
+    },
+    {
+      "slug": "scratch",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
     }
   ],
   "legacy_missing_count": 0,

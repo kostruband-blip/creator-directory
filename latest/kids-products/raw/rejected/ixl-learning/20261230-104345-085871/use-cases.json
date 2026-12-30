@@ -1,0 +1,175 @@
+{
+  "run_id": "20261230-104345-085871",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят дать своему ребенку качественные и интересные занятия дома по математике и английскому языку в своем темпе",
+      "target_user": "Родители и домашние педагоги (families / home educators)",
+      "workflow": [
+        "Перейти на страницу семейного членства и выбрать подходящий пакет (например, по математике и английскому языку)",
+        "Использовать адаптивные интерактивные вопросы и подробные пояснения для освоения материала на нужном уровне сложности",
+        "Следить за прогрессом с помощью актуальной статистики и получать поощрения в виде наград и сертификатов"
+      ],
+      "expected_output": "Ребенок занимается в интерактивной форме, развивает академический потенциал, а родители могут полностью отслеживать его успехи",
+      "required_features": [
+        "Adaptive questions",
+        "Analytics",
+        "Awards",
+        "Interactive questions"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://ie.ixl.com/membership/family/pricing",
+          "source_type": "pricing",
+          "exact_quote": "With IXL, your children will learn at their own pace—IXL's adaptive questions automatically adjust to just the right level of difficulty. A wide variety of question types keeps practice sessions fresh and enables all types of learners to reach their full potential.",
+          "supports": "Адаптивные вопросы и разнообразие типов заданий для самостоятельного темпа обучения",
+          "request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+          "run_id": "20261230-104345-085871",
+          "material_id": "0e8fc2f6064c415b4518a0a125b0f66c12d4d164eada25160f2b5d44fbb57cbe",
+          "body_sha256": "dca9debc40c9fe5240998e9c43f09ca096724c833e85ad2c6b40b3b0fc208ea2",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+            "run_id": "20261230-104345-085871",
+            "attempt_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+            "url": "https://ie.ixl.com/membership/family",
+            "requested_url": "https://ie.ixl.com/membership/family",
+            "final_url": "https://ie.ixl.com/membership/family/pricing",
+            "via": "direct",
+            "transport_url": "https://ie.ixl.com/membership/family/pricing",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Language": "en-IE",
+              "Date": "Wed, 30 Dec 2026 10:44:16 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Language": "en-IE",
+              "Date": "Wed, 30 Dec 2026 10:44:16 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 109795,
+            "sha256": "dca9debc40c9fe5240998e9c43f09ca096724c833e85ad2c6b40b3b0fc208ea2",
+            "body_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/raw-http/20261230-104345-085871-eea6525e9e4b60cb2f3b-e68ee1aa974ba894b2176df270a3d8fc463d-7aa0f8e2b2464f73-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:44:16Z",
+            "elapsed_ms": 873,
+            "error": null,
+            "outcome": "received",
+            "url_id": "06909c464d21297605ff9f27ca06717620d88c024da9968305b0c1bdfbc72dea",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://ie.ixl.com/membership/family/pricing",
+          "source_type": "pricing",
+          "exact_quote": "Unlimited practice in over 5,000 topics\nInteractive questions to cultivate curiosity\nDetailed explanations to teach concepts\nAwards to celebrate hard work\nMobile apps for practice on the go",
+          "supports": "Набор возможностей для семейного обучения (практика по 5000+ темам, объяснения, награды)",
+          "request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+          "run_id": "20261230-104345-085871",
+          "material_id": "0e8fc2f6064c415b4518a0a125b0f66c12d4d164eada25160f2b5d44fbb57cbe",
+          "body_sha256": "dca9debc40c9fe5240998e9c43f09ca096724c833e85ad2c6b40b3b0fc208ea2",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+            "run_id": "20261230-104345-085871",
+            "attempt_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104345-085871:eea6525e9e4b60cb2f3b:e68ee1aa974ba894b2176df270a3d8fc463d1f8e166a8d142891dbecef37b25b:ixl-learning:5",
+            "url": "https://ie.ixl.com/membership/family",
+            "requested_url": "https://ie.ixl.com/membership/family",
+            "final_url": "https://ie.ixl.com/membership/family/pricing",
+            "via": "direct",
+            "transport_url": "https://ie.ixl.com/membership/family/pricing",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Language": "en-IE",
+              "Date": "Wed, 30 Dec 2026 10:44:16 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Language": "en-IE",
+              "Date": "Wed, 30 Dec 2026 10:44:16 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 109795,
+            "sha256": "dca9debc40c9fe5240998e9c43f09ca096724c833e85ad2c6b40b3b0fc208ea2",
+            "body_file": "/var/lib/megacatalog-kids-products/research/ixl-learning/gemini-runs/20261230-104345-085871/raw-http/20261230-104345-085871-eea6525e9e4b60cb2f3b-e68ee1aa974ba894b2176df270a3d8fc463d-7aa0f8e2b2464f73-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:44:16Z",
+            "elapsed_ms": 873,
+            "error": null,
+            "outcome": "received",
+            "url_id": "06909c464d21297605ff9f27ca06717620d88c024da9968305b0c1bdfbc72dea",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Classroom licence",
+        "candidate_name": "Classroom licence",
+        "candidate_url": null,
+        "source_url": "https://ie.ixl.com/membership/school/subscribe",
+        "checked_at": "2026-12-30T10:48:07Z",
+        "quote": "Get immediate access to thousands of interactive skills and real-time analytics. Choose your subjects Maths Jr. Infants–6th year English Jr. Infants–6th year All-access Maths & English Specify total # of students",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

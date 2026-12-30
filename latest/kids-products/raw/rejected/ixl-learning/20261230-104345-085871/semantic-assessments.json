@@ -1,0 +1,207 @@
+{
+  "model": "gemini-3-flash-preview",
+  "counts": {
+    "inconclusive": 5,
+    "entailed": 13
+  },
+  "assessments": {
+    "clm-e53823cd77fe": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке указано «K–12» (от детского сада до 12 класса), в то время как в утверждении упоминается уровень «Pre-K» (дошкольное образование), отсутствующий в тексте."
+    },
+    "clm-f47ec6498d28": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке указано «200 billion» (200 миллиардов), а в утверждении — «20 миллиардов». Кроме того, «questions answered» (отвечено на вопросы) — это показатель активности пользователей, а не количество «доступных ответов»."
+    },
+    "clm-02ca9c130e57": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке функции перечислены как отдельные элементы через разделитель, а в утверждении указано, что аналитика и рекомендации включают в себя диагностику и награды, что является интерпретацией структуры, не подтвержденной текстом."
+    },
+    "clm-e4b9a411f754": {
+      "verdict": "entailed",
+      "reason": "Утверждение полностью соответствует смыслу немецкоязычного текста в отрывке."
+    },
+    "clm-757f778b72c4": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке не упоминаются конкретные уровни обучения «junior infants» и «sixth year»."
+    },
+    "clm-659d2d7e5a14": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке не указана длительность пробного периода (30 дней), упомянутая в утверждении."
+    },
+    "clm-5bfa3933fc89": {
+      "verdict": "entailed",
+      "reason": "Все параметры лицензии (цена, количество аккаунтов, функции) полностью подтверждаются текстом отрывка."
+    },
+    "clm-7997865e666f": {
+      "verdict": "entailed",
+      "reason": "Утверждение о цене и предмете подтверждается текстом и URL-адресом (ie.ixl.com для Ирландии)."
+    },
+    "clm-458acb7f6d76": {
+      "verdict": "entailed",
+      "reason": "Утверждение о цене и предмете подтверждается текстом и URL-адресом (ie.ixl.com для Ирландии)."
+    },
+    "clm-a39aabb75236": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает цену 15,95 евро в месяц за математику и английский язык на ирландском сайте."
+    },
+    "clm-7361c4b04275": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает стоимость подписки на математику в Индии (599 рупий в месяц)."
+    },
+    "clm-80a31a4a3477": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает стоимость подписки на английский язык в Индии (599 рупий в месяц)."
+    },
+    "clm-7daec5778209": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает стоимость комбинированной подписки в Индии (949 рупий в месяц)."
+    },
+    "clm-f9594bb8c6bf": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает начальную стоимость годовой лицензии в 199 евро."
+    },
+    "clm-c0f14ea93989": {
+      "verdict": "entailed",
+      "reason": "Текст прямо указывает, что лицензия для класса включает до 100 учетных записей учащихся."
+    },
+    "clm-8c1c3e8be1e2": {
+      "verdict": "entailed",
+      "reason": "Текст перечисляет кредитные карты, счета на оплату и чеки как способы оплаты."
+    },
+    "clm-5289847c2b6e": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает необходимость запроса предложения при наличии более 100 учащихся."
+    },
+    "clm-e9bc05077c18": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает наличие бесплатного 30-дневного пробного периода для классов."
+    }
+  },
+  "diagnostics": {
+    "clm-429865467d6b": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-3b13214233ca": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-6e3313b80f11": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-85c7efeeed21": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-ddbdbdf1139f": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-ab8750b719d7": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-805f97945e73": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-c829ec6bb335": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-00a6ae11f4e1": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-00e406979fff": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-6412e168bf6c": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-c0ad0e5c7c19": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-3a18ffd72469": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-df0cb7faf5a0": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-506deaf0b268": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-eb2bb8da9ac9": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-f550dbb4d93c": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-e7ec54742efa": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-aa14d58a787c": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-2e7cece2afbd": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-266358a0c950": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-e788fd5d9af5": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-b89189c1b508": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-3fa1a37b8ce6": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-51c574c6fc53": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-4526c5332e56": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-216dae9edf60": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-54ae36e59225": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-a09c79c6c8b4": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-1a49e6dad2b7": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    },
+    "clm-0c76907d65ae": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk"
+    }
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "run_id": "20261230-104013-023274",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учителю нужно быстро проверить, как дети усвоили тему, не превращая это в скучную контрольную, на которую уйдет весь урок.",
+      "target_user": "Учитель в школе",
+      "workflow": [
+        "Загружаете PDF-файл с материалами урока или просто вставляете ссылку на статью в Википедии.",
+        "ИИ-помощник сам вытягивает вопросы и создает из них интерактивный квиз с разными типами ответов.",
+        "Запускаете игру в классе, где ученики соревнуются в реальном времени, а вы в конце получаете подробный отчет, кто и на чем «засыпался»."
+      ],
+      "expected_output": "Интерактивный урок с автоматической проверкой знаний и аналитическим отчетом по каждому ученику.",
+      "required_features": [
+        "PDF-to-kahoot generator (AI-assisted)",
+        "URL-to-kahoot converter (AI-assisted)",
+        "Reports to assess student learning",
+        "Quiz & True/false question type"
+      ],
+      "limitations": [
+        "Бесплатная версия Kahoot! Go ограничена 10 участниками в игре.",
+        "ИИ-генерация из PDF в базовых платных тарифах ограничена файлами до 3 страниц."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot.com/schools/plans/",
+          "source_type": "class A",
+          "exact_quote": "Reports to assess student learning",
+          "supports": "expected_output",
+          "request_id": "20261230-104013-023274:5d08515e988222da319b:7a330e1fd562f5cf9a5435c1bf03083cfc25ee50f5358addbb3d88afc05d35d7:kahoot:4",
+          "run_id": "20261230-104013-023274",
+          "material_id": "72a22a1310f069d40849d281cff73145e32281bd4b0dfd987051db409a86cee2",
+          "body_sha256": "77273a3d6a15b6df7303a7c7b39e57956b5092fe44895a3e9e6ae311c8a773ea",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104013-023274:5d08515e988222da319b:7a330e1fd562f5cf9a5435c1bf03083cfc25ee50f5358addbb3d88afc05d35d7:kahoot:4",
+            "run_id": "20261230-104013-023274",
+            "attempt_id": "20261230-104013-023274:5d08515e988222da319b:7a330e1fd562f5cf9a5435c1bf03083cfc25ee50f5358addbb3d88afc05d35d7:kahoot:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-104013-023274:5d08515e988222da319b:7a330e1fd562f5cf9a5435c1bf03083cfc25ee50f5358addbb3d88afc05d35d7:kahoot:4",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104013-023274:5d08515e988222da319b:7a330e1fd562f5cf9a5435c1bf03083cfc25ee50f5358addbb3d88afc05d35d7:kahoot:4",
+            "url": "https://kahoot.com/schools/plans/",
+            "requested_url": "https://kahoot.com/schools/plans/",
+            "final_url": "https://kahoot.com/schools/plans/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/schools/plans/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "346955",
+              "Date": "Wed, 30 Dec 2026 10:40:23 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "346955",
+              "Date": "Wed, 30 Dec 2026 10:40:23 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 346955,
+            "sha256": "77273a3d6a15b6df7303a7c7b39e57956b5092fe44895a3e9e6ae311c8a773ea",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/raw-http/20261230-104013-023274-5d08515e988222da319b-7a330e1fd562f5cf9a5435c1bf03083cfc25-1e64d82ab5af0013-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:40:24Z",
+            "elapsed_ms": 466,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d5775b75c052960877b73ee0163ee73760df81a409258fa6f8f164490ba893f5",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://kahoot.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 2
+        },
+        {
+          "source_url": "https://kahoot.com/",
+          "source_type": "class B",
+          "exact_quote": "Helps educators create engaging lessons, enables students to study smarter",
+          "supports": "problem",
+          "request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+          "run_id": "20261230-104013-023274",
+          "material_id": "890dcf2410f0bb79c433cc04644134d75aa544f3738fce5202c4b544431feed2",
+          "body_sha256": "68043d95b4dd1a297f982b02b9cbb79b83f5a08378a9615495a2fb31ec3edd00",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+            "run_id": "20261230-104013-023274",
+            "attempt_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+            "url": "https://kahoot.com/",
+            "requested_url": "https://kahoot.com/",
+            "final_url": "https://kahoot.com/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "492225",
+              "Date": "Wed, 30 Dec 2026 10:30:42 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "492225",
+              "Date": "Wed, 30 Dec 2026 10:30:42 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 492225,
+            "sha256": "68043d95b4dd1a297f982b02b9cbb79b83f5a08378a9615495a2fb31ec3edd00",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/raw-http/20261230-104013-023274-5d08515e988222da319b-377055195e8f2ac3d748ecd66f25c3bf6d04-e59a56eb77c83242-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:40:21Z",
+            "elapsed_ms": 35,
+            "error": null,
+            "outcome": "received",
+            "url_id": "3c007a0a217c9049ac50f2f38bcb983e6a03f8adfbdbdb298aa6134c45ba1da8",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Студенту нужно выучить гору материала к экзамену, но обычное чтение конспектов не помогает ничего запомнить.",
+      "target_user": "Студент вуза или колледжа",
+      "workflow": [
+        "Фотографируете свои рукописные конспекты прямо в мобильном приложении Kahoot!.",
+        "Превращаете их в набор флеш-карточек для запоминания или в режим «тест», чтобы тренироваться с закрытыми ответами.",
+        "Создаете учебную группу с однокурсниками, чтобы вместе проходить квизы и соревноваться в лидерборде."
+      ],
+      "expected_output": "Персонализированный учебный план и набор карточек для эффективного запоминания материала.",
+      "required_features": [
+        "Scan handwritten notes to generate kahoots (AI-assisted)",
+        "Flashcards study experience",
+        "Test experience",
+        "Study Groups"
+      ],
+      "limitations": [
+        "Функция сканирования рукописных заметок доступна только в мобильном приложении.",
+        "Режим теста с закрытыми ответами доступен только в плане Kahoot!+ Gold."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot.com/campaign-students-halloween/",
+          "source_type": "class A",
+          "exact_quote": "Challenge yourself with a realistic exam simulation in test experience, where answers stay hidden until the end",
+          "supports": "workflow",
+          "request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+          "run_id": "20261230-104013-023274",
+          "material_id": "e1e3bf690b23d68ffb899769f3ba3d8da4c0798a080966731d2afca485c4d93a",
+          "body_sha256": "9b8f118ddf64447a2f0bed2d4be08e7c89db2b495eda640abb9ca9cd7d33ae8a",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+            "run_id": "20261230-104013-023274",
+            "attempt_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+            "url": "https://kahoot.com/campaign-students-halloween/",
+            "requested_url": "https://kahoot.com/campaign-students-halloween/",
+            "final_url": "https://kahoot.com/campaign-students-halloween/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/campaign-students-halloween/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "99899",
+              "Date": "Wed, 30 Dec 2026 10:40:31 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "99899",
+              "Date": "Wed, 30 Dec 2026 10:40:31 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 99899,
+            "sha256": "9b8f118ddf64447a2f0bed2d4be08e7c89db2b495eda640abb9ca9cd7d33ae8a",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/raw-http/20261230-104013-023274-5d08515e988222da319b-5de4dd458b2136a63ee87d05d38971ac61fb-f33cd65f8cd7d689-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:40:32Z",
+            "elapsed_ms": 1051,
+            "error": null,
+            "outcome": "received",
+            "url_id": "63e2d16b134d4248dbe8a04cc2e1b2898c5c9412150b7cc1e6236f051ac544d0",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://kahoot.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://kahoot.com/campaign-students-halloween/",
+          "source_type": "class B",
+          "exact_quote": "If you are preparing for an exam and you want a smart, more efficient way to study, Kahoot! flashcards and AI tools are a must.",
+          "supports": "problem",
+          "request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+          "run_id": "20261230-104013-023274",
+          "material_id": "e1e3bf690b23d68ffb899769f3ba3d8da4c0798a080966731d2afca485c4d93a",
+          "body_sha256": "9b8f118ddf64447a2f0bed2d4be08e7c89db2b495eda640abb9ca9cd7d33ae8a",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+            "run_id": "20261230-104013-023274",
+            "attempt_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104013-023274:5d08515e988222da319b:5de4dd458b2136a63ee87d05d38971ac61fbcb90df9f08da9c0719f9d14baf3e:kahoot:15",
+            "url": "https://kahoot.com/campaign-students-halloween/",
+            "requested_url": "https://kahoot.com/campaign-students-halloween/",
+            "final_url": "https://kahoot.com/campaign-students-halloween/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/campaign-students-halloween/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "99899",
+              "Date": "Wed, 30 Dec 2026 10:40:31 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "99899",
+              "Date": "Wed, 30 Dec 2026 10:40:31 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 99899,
+            "sha256": "9b8f118ddf64447a2f0bed2d4be08e7c89db2b495eda640abb9ca9cd7d33ae8a",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/raw-http/20261230-104013-023274-5d08515e988222da319b-5de4dd458b2136a63ee87d05d38971ac61fb-f33cd65f8cd7d689-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:40:32Z",
+            "elapsed_ms": 1051,
+            "error": null,
+            "outcome": "received",
+            "url_id": "63e2d16b134d4248dbe8a04cc2e1b2898c5c9412150b7cc1e6236f051ac544d0",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://kahoot.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "На рабочих встречах или тренингах сотрудники часто скучают и не вовлекаются в процесс, из-за чего информация проходит мимо.",
+      "target_user": "HR-менеджер или бизнес-тренер",
+      "workflow": [
+        "Импортируете свою готовую презентацию из PowerPoint или Google Slides в Kahoot!.",
+        "Вставляете между слайдами интерактивные опросы, «мозговые штурмы» или блоки Q&A.",
+        "Проводите встречу, где коллеги ставят реакции слайдам в реальном времени и голосуют за самые важные вопросы прямо со своих телефонов."
+      ],
+      "expected_output": "Интерактивная бизнес-презентация с высоким уровнем вовлеченности и обратной связью от команды.",
+      "required_features": [
+        "Import & sync slides from Canva, PowerPoint, Google Slides, and PDF",
+        "Live slide reactions during presentations",
+        "Live Q&A and upvoting during presentations",
+        "Brainstorm"
+      ],
+      "limitations": [
+        "Функции живого Q&A и «мозгового штурма» требуют платной подписки уровня Silver или Gold.",
+        "Лимит участников в живой сессии зависит от выбранного тарифного плана (от 50 до 800+)."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.50)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot.com/schools/higher-ed/plans/",
+          "source_type": "class A",
+          "exact_quote": "Import and sync slides from your existing presentations (Canva, PowerPoint, Google Slides, and PDF) and instantly generate kahoot questions",
+          "supports": "workflow",
+          "request_id": "20261230-104013-023274:5d08515e988222da319b:f0fc07dade47c60787e97afaa0188ed36b7f5f531a897c6d17495452c75afca6:kahoot:2",
+          "run_id": "20261230-104013-023274",
+          "material_id": "8d880bc72506c1c6f49440cec9894143ed3f23babef3d7a913ca71858e27ba00",
+          "body_sha256": "28e3888828fe4ffd85a9850abd75ad359c6606b805ab4eccdf79f2a563dc421b",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104013-023274:5d08515e988222da319b:f0fc07dade47c60787e97afaa0188ed36b7f5f531a897c6d17495452c75afca6:kahoot:2",
+            "run_id": "20261230-104013-023274",
+            "attempt_id": "20261230-104013-023274:5d08515e988222da319b:f0fc07dade47c60787e97afaa0188ed36b7f5f531a897c6d17495452c75afca6:kahoot:2:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-104013-023274:5d08515e988222da319b:f0fc07dade47c60787e97afaa0188ed36b7f5f531a897c6d17495452c75afca6:kahoot:2",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104013-023274:5d08515e988222da319b:f0fc07dade47c60787e97afaa0188ed36b7f5f531a897c6d17495452c75afca6:kahoot:2",
+            "url": "https://kahoot.com/schools/higher-ed/plans/",
+            "requested_url": "https://kahoot.com/schools/higher-ed/plans/",
+            "final_url": "https://kahoot.com/schools/higher-ed/plans/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/schools/higher-ed/plans/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "324760",
+              "Date": "Wed, 30 Dec 2026 10:40:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "324760",
+              "Date": "Wed, 30 Dec 2026 10:40:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 324760,
+            "sha256": "28e3888828fe4ffd85a9850abd75ad359c6606b805ab4eccdf79f2a563dc421b",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/raw-http/20261230-104013-023274-5d08515e988222da319b-f0fc07dade47c60787e97afaa0188ed36b7f-580d5543fb29d307-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:40:23Z",
+            "elapsed_ms": 357,
+            "error": null,
+            "outcome": "received",
+            "url_id": "a9565d2df2b562288c3ae3e0bb999388c958b21a11c9a5572a2c811fadf94335",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://kahoot.com/",
+          "source_type": "class B",
+          "exact_quote": "Turn presentations, meetings, events, and training into engaging result-driven experiences",
+          "supports": "problem",
+          "request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+          "run_id": "20261230-104013-023274",
+          "material_id": "890dcf2410f0bb79c433cc04644134d75aa544f3738fce5202c4b544431feed2",
+          "body_sha256": "68043d95b4dd1a297f982b02b9cbb79b83f5a08378a9615495a2fb31ec3edd00",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+            "run_id": "20261230-104013-023274",
+            "attempt_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+            "parent_request_id": null,
+            "root_request_id": "20261230-104013-023274:5d08515e988222da319b:377055195e8f2ac3d748ecd66f25c3bf6d04d727aca60ede946b7bffc1b3d28a:kahoot:0",
+            "url": "https://kahoot.com/",
+            "requested_url": "https://kahoot.com/",
+            "final_url": "https://kahoot.com/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "492225",
+              "Date": "Wed, 30 Dec 2026 10:30:42 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "492225",
+              "Date": "Wed, 30 Dec 2026 10:30:42 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 492225,
+            "sha256": "68043d95b4dd1a297f982b02b9cbb79b83f5a08378a9615495a2fb31ec3edd00",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kahoot/gemini-runs/20261230-104013-023274/raw-http/20261230-104013-023274-5d08515e988222da319b-377055195e8f2ac3d748ecd66f25c3bf6d04-e59a56eb77c83242-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T10:40:21Z",
+            "elapsed_ms": 35,
+            "error": null,
+            "outcome": "received",
+            "url_id": "3c007a0a217c9049ac50f2f38bcb983e6a03f8adfbdbdb298aa6134c45ba1da8",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 3,
+    "rejected": [
+      {
+        "name": "Whiteboard.fi",
+        "candidate_name": "Whiteboard.fi",
+        "candidate_url": null,
+        "source_url": "https://kahoot.com/",
+        "checked_at": "2026-12-30T10:47:40Z",
+        "quote": "Whiteboard.fi",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Clever",
+        "candidate_name": "Clever",
+        "candidate_url": null,
+        "source_url": "https://kahoot.com/",
+        "checked_at": "2026-12-30T10:47:48Z",
+        "quote": "Clever",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Actimo",
+        "candidate_name": "Actimo",
+        "candidate_url": null,
+        "source_url": "https://kahoot.com/",
+        "checked_at": "2026-12-30T10:47:55Z",
+        "quote": "Actimo",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

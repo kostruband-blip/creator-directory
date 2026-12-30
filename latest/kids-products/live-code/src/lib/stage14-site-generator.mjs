@@ -13,7 +13,15 @@ const esc = (v) => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(
 const SITE_TITLE = process.env.MC_SITE_TITLE || "MegaCatalog — каталог AI-инструментов";
 export function buildSitemapXmlInMemory(o, rs) { return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://sitemaps.org">' + sortPathsUtf8(rs).map((r) => "<url><loc>" + esc(o + r) + "</loc></url>").join("") + "</urlset>"; }
 export function buildInMemorySiteManifest(site) { const entries = sortPathsUtf8(site.pages.map((p) => p.route)).map((route) => { const page = site.pages.find((p) => p.route === route); const buf = Buffer.from(page.html, "utf8"); return { route, lang: page.lang, byteLength: buf.byteLength, sha256: crypto.createHash("sha256").update(buf).digest("hex") }; }); return { locales: site.locales.slice(), pageCount: entries.length, entries }; }
+const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+function isSafeSlug(slug) {
+  return typeof slug === "string" && SAFE_SLUG.test(slug);
+}
 export function buildStaticSiteInMemory({ origin, items }) {
+  if (typeof origin !== "string" || !origin.startsWith("https://")) {
+    throw new TypeError("origin must be an https:// URL");
+  }
+  items = items.filter((it) => it && isSafeSlug(it.slug));
   const activeLocales = derivePublishedLocales(items.length, items.flatMap((it) => it.locales || []));
   const routeList = sortPathsUtf8(activeLocales.flatMap((loc) => ["/" + loc + "/", ...items.filter((it) => it.locales?.includes(loc)).map((it) => "/" + loc + "/items/" + it.slug + "/")]));
   const knownTargets = new Set(routeList);
@@ -45,16 +53,23 @@ export function buildStaticSiteInMemory({ origin, items }) {
 }
 export function adaptDatasetToSiteItems(dataset) {
   const vs = dataset.cardVersions || dataset.versions || [];
-  return (dataset.items || []).filter((it) => it && !it.synthetic && it.publishedVersionId).map((it) => {
+  const out = [];
+  for (const it of dataset.items || []) {
+    if (!it || it.synthetic || !it.publishedVersionId || !isSafeSlug(it.slug)) continue;
+    // Запись без найденной опубликованной версии отбрасывается.
     const v = vs.find((x) => x.itemId === it.id && x.id === it.publishedVersionId);
-    const loc = v?.locale || it.defaultLocale || "ru";
-    return { id: it.id, slug: it.slug, name: it.name, locales: [loc], summariesByLocale: { [loc]: (CLAIMS[it.id] || {}).capability || v?.summary || "" } };
-  });
+    if (!v) continue;
+    const loc = v.locale || it.defaultLocale || "ru";
+    out.push({ id: it.id, slug: it.slug, name: it.name, locales: [loc], summariesByLocale: { [loc]: (CLAIMS[it.id] || {}).capability || v.summary || "" } });
+  }
+  return out;
 }
 export function buildInMemoryArtifactBundle(origin, site) {
   const b = new Map();
   for (const p of site.pages) b.set(p.route.replace(/^\//, "") + "index.html", Buffer.from(p.html, "utf8"));
   b.set("manifest.json", Buffer.from(JSON.stringify(buildInMemorySiteManifest(site), null, 2), "utf8"));
   b.set("sitemap.xml", Buffer.from(buildSitemapXmlInMemory(origin, site.routes), "utf8"));
-  return b;
+  const sorted = new Map();
+  for (const key of sortPathsUtf8([...b.keys()])) sorted.set(key, b.get(key));
+  return sorted;
 }
