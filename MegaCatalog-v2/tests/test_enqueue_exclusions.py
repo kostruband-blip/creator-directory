@@ -38,9 +38,9 @@ class ExclusionHelpersTest(unittest.TestCase):
         self._reject(91, "old-fail")
         self.assertNotIn("old-fail", pg.rejected_cooldown_slugs(self.data, now=NOW, cooldown_days=90))
 
-    def test_boundary_exactly_90_days_does_not_block(self):
+    def test_boundary_exactly_90_days_blocks(self):
         self._reject(90, "edge-fail")
-        self.assertNotIn("edge-fail", pg.rejected_cooldown_slugs(self.data, now=NOW, cooldown_days=90))
+        self.assertIn("edge-fail", pg.rejected_cooldown_slugs(self.data, now=NOW, cooldown_days=90))
 
     def test_unparseable_run_dir_does_not_block(self):
         d = self.data / "rejected-runs" / "not-a-date" / "weird-fail"
