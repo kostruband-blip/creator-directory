@@ -1,0 +1,803 @@
+[
+  {
+    "url": "https://lingokids.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "12d2f6faa611361f6160b135aeb855ae5c203f904bf55ad274f00dab3152065d",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/robots.txt",
+        "elapsed_ms": 23,
+        "outcome": "received",
+        "request_id": "12d2f6faa611361f6160b135aeb855ae5c203f904bf55ad274f00dab3152065d",
+        "root_request_id": "12d2f6faa611361f6160b135aeb855ae5c203f904bf55ad274f00dab3152065d",
+        "attempt_request_id": "12d2f6faa611361f6160b135aeb855ae5c203f904bf55ad274f00dab3152065d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "db625f696aaede383f287e4b46fcd8e1558492b3f37ef01be437b884393e3fec",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/12d2f6faa611361f6160b135aeb855ae5c203f904bf55ad274f00dab3152065d-5eaedcc1b87475ad-0.body",
+      "bytes": 200,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 1
+  },
+  {
+    "url": "https://lingokids.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "26456178c9eabb77ba7c10fbd64b0678fede8f29024376598a6627e5b99ba657",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/sitemap_index.xml",
+        "elapsed_ms": 944,
+        "outcome": "received",
+        "request_id": "26456178c9eabb77ba7c10fbd64b0678fede8f29024376598a6627e5b99ba657",
+        "root_request_id": "26456178c9eabb77ba7c10fbd64b0678fede8f29024376598a6627e5b99ba657",
+        "attempt_request_id": "26456178c9eabb77ba7c10fbd64b0678fede8f29024376598a6627e5b99ba657",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4eecc3803d553a93fe2d7dead7f5cb261da78716b994d9df4c333054cb1f5f69",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/26456178c9eabb77ba7c10fbd64b0678fede8f29024376598a6627e5b99ba657-f44fcdf2a774b9c8-0.body",
+      "bytes": 2306,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 16
+  },
+  {
+    "url": "https://lingokids.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d78cc21b2cdadb35ebacd3906a7272f7130088dab7c03e9e8f535f5899da8b4c",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://lingokids.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/sitemap_index.xml",
+        "elapsed_ms": 1097,
+        "outcome": "received",
+        "request_id": "d78cc21b2cdadb35ebacd3906a7272f7130088dab7c03e9e8f535f5899da8b4c",
+        "root_request_id": "d78cc21b2cdadb35ebacd3906a7272f7130088dab7c03e9e8f535f5899da8b4c",
+        "attempt_request_id": "d78cc21b2cdadb35ebacd3906a7272f7130088dab7c03e9e8f535f5899da8b4c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4eecc3803d553a93fe2d7dead7f5cb261da78716b994d9df4c333054cb1f5f69",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/d78cc21b2cdadb35ebacd3906a7272f7130088dab7c03e9e8f535f5899da8b4c-2c6c0f525b3ec13a-1.body",
+      "bytes": 2306,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 16
+  },
+  {
+    "url": "https://lingokids.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "8c395e184d8996f851e571a11a05b7c7c062f16931573a2cfe701cae20cd4721",
+    "run_id": "20261230-080748-886959",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "8c395e184d8996f851e571a11a05b7c7c062f16931573a2cfe701cae20cd4721",
+        "root_request_id": "8c395e184d8996f851e571a11a05b7c7c062f16931573a2cfe701cae20cd4721",
+        "attempt_request_id": "8c395e184d8996f851e571a11a05b7c7c062f16931573a2cfe701cae20cd4721",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://lingokids.com/sitemap-index.xml",
+        "received_at": "2026-12-30T08:07:53Z",
+        "elapsed_ms": 2330,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "c9c32552ea3d14c6fffd8a39801d3a428017b7e87ac5127b9ad8eb7eb9f89652",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/8c395e184d8996f851e571a11a05b7c7c062f16931573a2cfe701cae20cd4721-b2ff478d142ca8de-0.body",
+      "bytes": 246219,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://lingokids.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://lingokids.com/post-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f2a781e89851b03be5d3cbcc0040c19f08cd352bc244e481c67485caa6bd5405",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/post-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/post-sitemap.xml",
+        "elapsed_ms": 3587,
+        "outcome": "received",
+        "request_id": "f2a781e89851b03be5d3cbcc0040c19f08cd352bc244e481c67485caa6bd5405",
+        "root_request_id": "f2a781e89851b03be5d3cbcc0040c19f08cd352bc244e481c67485caa6bd5405",
+        "attempt_request_id": "f2a781e89851b03be5d3cbcc0040c19f08cd352bc244e481c67485caa6bd5405",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8bb5a4f9b831de72ac44036ca2893ee6e21cdf7df39a6ddbb2ec3bd9d7ad559c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/f2a781e89851b03be5d3cbcc0040c19f08cd352bc244e481c67485caa6bd5405-843011242fc8d906-0.body",
+      "bytes": 497878,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 797
+  },
+  {
+    "url": "https://lingokids.com/page-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "dc7baf3230ae5a842b05791b241505127d020e648712e8400e2d5039718a0f08",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/page-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/page-sitemap.xml",
+        "elapsed_ms": 2622,
+        "outcome": "received",
+        "request_id": "dc7baf3230ae5a842b05791b241505127d020e648712e8400e2d5039718a0f08",
+        "root_request_id": "dc7baf3230ae5a842b05791b241505127d020e648712e8400e2d5039718a0f08",
+        "attempt_request_id": "dc7baf3230ae5a842b05791b241505127d020e648712e8400e2d5039718a0f08",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "a7ecf0d9396fba59a4fab99b8e1dd7b823796f679fbb26ff2175f74a31f87f67",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/dc7baf3230ae5a842b05791b241505127d020e648712e8400e2d5039718a0f08-152d5a47ed9e4541-0.body",
+      "bytes": 470969,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 231
+  },
+  {
+    "url": "https://lingokids.com/press-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "06ec13c9ae5730452ddbf38c98c4b1c718815dcd4175a5c0d4df2b24e2133bd1",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/press-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/press-sitemap.xml",
+        "elapsed_ms": 1721,
+        "outcome": "received",
+        "request_id": "06ec13c9ae5730452ddbf38c98c4b1c718815dcd4175a5c0d4df2b24e2133bd1",
+        "root_request_id": "06ec13c9ae5730452ddbf38c98c4b1c718815dcd4175a5c0d4df2b24e2133bd1",
+        "attempt_request_id": "06ec13c9ae5730452ddbf38c98c4b1c718815dcd4175a5c0d4df2b24e2133bd1",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0b10d79b75540612f699399498dd70edcb54f39ce0037a33d0a0b8495fcae05a",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/06ec13c9ae5730452ddbf38c98c4b1c718815dcd4175a5c0d4df2b24e2133bd1-37048043b0988047-0.body",
+      "bytes": 52641,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 166
+  },
+  {
+    "url": "https://lingokids.com/email-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "be07a76806dc27cc026b71bb72034df38f903d16c15d38a1b9e289a81a9b60a2",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/email-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/email-sitemap.xml",
+        "elapsed_ms": 1116,
+        "outcome": "received",
+        "request_id": "be07a76806dc27cc026b71bb72034df38f903d16c15d38a1b9e289a81a9b60a2",
+        "root_request_id": "be07a76806dc27cc026b71bb72034df38f903d16c15d38a1b9e289a81a9b60a2",
+        "attempt_request_id": "be07a76806dc27cc026b71bb72034df38f903d16c15d38a1b9e289a81a9b60a2",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f825fc3ddc869b00dc9425537ee107d99b17312c0377fd6a2200964ca651e99f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/be07a76806dc27cc026b71bb72034df38f903d16c15d38a1b9e289a81a9b60a2-efe78f22214fc0a2-0.body",
+      "bytes": 850,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 2
+  },
+  {
+    "url": "https://lingokids.com/printable-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d2f237cafbda86636f3269db33758dcf7aa7fd4fab2246b22037a8753568b00e",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/printable-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/printable-sitemap.xml",
+        "elapsed_ms": 954,
+        "outcome": "received",
+        "request_id": "d2f237cafbda86636f3269db33758dcf7aa7fd4fab2246b22037a8753568b00e",
+        "root_request_id": "d2f237cafbda86636f3269db33758dcf7aa7fd4fab2246b22037a8753568b00e",
+        "attempt_request_id": "d2f237cafbda86636f3269db33758dcf7aa7fd4fab2246b22037a8753568b00e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c97298b35396dccdad4c01dd9aa8eef60fc1d2fdf288daf3cf95d6916f14a2b0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/d2f237cafbda86636f3269db33758dcf7aa7fd4fab2246b22037a8753568b00e-9e51c8f20778f327-0.body",
+      "bytes": 15748,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 61
+  },
+  {
+    "url": "https://lingokids.com/teacher-resources-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "19b9670df6ad2764207bd2d893b5ccb4a43ecab419ad10d6f0687f81f3d449b4",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/teacher-resources-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/teacher-resources-sitemap.xml",
+        "elapsed_ms": 1148,
+        "outcome": "received",
+        "request_id": "19b9670df6ad2764207bd2d893b5ccb4a43ecab419ad10d6f0687f81f3d449b4",
+        "root_request_id": "19b9670df6ad2764207bd2d893b5ccb4a43ecab419ad10d6f0687f81f3d449b4",
+        "attempt_request_id": "19b9670df6ad2764207bd2d893b5ccb4a43ecab419ad10d6f0687f81f3d449b4",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "6b78aaf4d81705640e6448119b511bbca3282ff085a87cb139c23c22ec119d39",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/19b9670df6ad2764207bd2d893b5ccb4a43ecab419ad10d6f0687f81f3d449b4-36069727067f264e-0.body",
+      "bytes": 27384,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 37
+  },
+  {
+    "url": "https://lingokids.com/content-hub-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "4befd502fc6fbde3806667457d8b1f74f9f52ca995448787d83a7066d6d129eb",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/content-hub-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/content-hub-sitemap.xml",
+        "elapsed_ms": 1303,
+        "outcome": "received",
+        "request_id": "4befd502fc6fbde3806667457d8b1f74f9f52ca995448787d83a7066d6d129eb",
+        "root_request_id": "4befd502fc6fbde3806667457d8b1f74f9f52ca995448787d83a7066d6d129eb",
+        "attempt_request_id": "4befd502fc6fbde3806667457d8b1f74f9f52ca995448787d83a7066d6d129eb",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c63a7f631de6d00f317d79ea35df7099c25ed828a17af1d09d14d2aa0ad2c371",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/4befd502fc6fbde3806667457d8b1f74f9f52ca995448787d83a7066d6d129eb-e99d9fa9bc19067b-0.body",
+      "bytes": 21545,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 98
+  },
+  {
+    "url": "https://lingokids.com/content-hub-sitemap2.xml",
+    "resource_kind": "sitemap",
+    "request_id": "eb06501f2f54026838a166c84a32a22c29c4b5625ccbe5cb2978778687bb6a0c",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/content-hub-sitemap2.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/content-hub-sitemap2.xml",
+        "elapsed_ms": 1156,
+        "outcome": "received",
+        "request_id": "eb06501f2f54026838a166c84a32a22c29c4b5625ccbe5cb2978778687bb6a0c",
+        "root_request_id": "eb06501f2f54026838a166c84a32a22c29c4b5625ccbe5cb2978778687bb6a0c",
+        "attempt_request_id": "eb06501f2f54026838a166c84a32a22c29c4b5625ccbe5cb2978778687bb6a0c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "1de09b045b4a9d887e5d26deab05dd93ec1db1e564adb2f1883381417e22652f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/eb06501f2f54026838a166c84a32a22c29c4b5625ccbe5cb2978778687bb6a0c-ca1f78810b2e7e87-0.body",
+      "bytes": 615,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://lingokids.com/category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "94abfd536d09e0c8f42af89e77fb5614c3fa93c21e243aa12d2192bdec5ddffe",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/category-sitemap.xml",
+        "elapsed_ms": 978,
+        "outcome": "received",
+        "request_id": "94abfd536d09e0c8f42af89e77fb5614c3fa93c21e243aa12d2192bdec5ddffe",
+        "root_request_id": "94abfd536d09e0c8f42af89e77fb5614c3fa93c21e243aa12d2192bdec5ddffe",
+        "attempt_request_id": "94abfd536d09e0c8f42af89e77fb5614c3fa93c21e243aa12d2192bdec5ddffe",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "27d3799497799aaf3e2c631cfe3690cdb19ac8cdcd0769edca04053150f43bbc",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/94abfd536d09e0c8f42af89e77fb5614c3fa93c21e243aa12d2192bdec5ddffe-ec676ac4b85020bb-0.body",
+      "bytes": 3338,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 20
+  },
+  {
+    "url": "https://lingokids.com/printable_categories-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "4a6aaa91d4f4287b318ca895d74cdcf112cfc6c1d3a4dfe5575ebbc00e55b4a4",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/printable_categories-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/printable_categories-sitemap.xml",
+        "elapsed_ms": 983,
+        "outcome": "received",
+        "request_id": "4a6aaa91d4f4287b318ca895d74cdcf112cfc6c1d3a4dfe5575ebbc00e55b4a4",
+        "root_request_id": "4a6aaa91d4f4287b318ca895d74cdcf112cfc6c1d3a4dfe5575ebbc00e55b4a4",
+        "attempt_request_id": "4a6aaa91d4f4287b318ca895d74cdcf112cfc6c1d3a4dfe5575ebbc00e55b4a4",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "3f068c4d12ef44ac59bbbffbafb3190ac97f54557e9eb703bd79e481beaa0d43",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/4a6aaa91d4f4287b318ca895d74cdcf112cfc6c1d3a4dfe5575ebbc00e55b4a4-471d27c73f721fa7-0.body",
+      "bytes": 1044,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 3
+  },
+  {
+    "url": "https://lingokids.com/subject-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ab6c7968caaf4c7128b31ff2712a2f64e875863ac016621a4e268c64e09a81d7",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/subject-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/subject-sitemap.xml",
+        "elapsed_ms": 910,
+        "outcome": "received",
+        "request_id": "ab6c7968caaf4c7128b31ff2712a2f64e875863ac016621a4e268c64e09a81d7",
+        "root_request_id": "ab6c7968caaf4c7128b31ff2712a2f64e875863ac016621a4e268c64e09a81d7",
+        "attempt_request_id": "ab6c7968caaf4c7128b31ff2712a2f64e875863ac016621a4e268c64e09a81d7",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "601ebd254ae58415164943e6350792b3ffab57be2d5067a4204d4df8965253d0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/ab6c7968caaf4c7128b31ff2712a2f64e875863ac016621a4e268c64e09a81d7-fe573fd869f8f5b5-0.body",
+      "bytes": 2139,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 13
+  },
+  {
+    "url": "https://lingokids.com/level-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7ca4420e3c6638fd06df6f921ff15b6ac42b2b0aa542368bac50c76b51b57ae8",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/level-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/level-sitemap.xml",
+        "elapsed_ms": 918,
+        "outcome": "received",
+        "request_id": "7ca4420e3c6638fd06df6f921ff15b6ac42b2b0aa542368bac50c76b51b57ae8",
+        "root_request_id": "7ca4420e3c6638fd06df6f921ff15b6ac42b2b0aa542368bac50c76b51b57ae8",
+        "attempt_request_id": "7ca4420e3c6638fd06df6f921ff15b6ac42b2b0aa542368bac50c76b51b57ae8",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "123293f8cb863047b551305ad15285d30c9155f67bd4fd88bbdecf5d10aade70",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/7ca4420e3c6638fd06df6f921ff15b6ac42b2b0aa542368bac50c76b51b57ae8-e726c364e24b7a1f-0.body",
+      "bytes": 848,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 2
+  },
+  {
+    "url": "https://lingokids.com/lesson-topic-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a2df739f61246cf9f5d398e3943fadbf6f76c07b76750ac621a4aa17581a6ffb",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/lesson-topic-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/lesson-topic-sitemap.xml",
+        "elapsed_ms": 916,
+        "outcome": "received",
+        "request_id": "a2df739f61246cf9f5d398e3943fadbf6f76c07b76750ac621a4aa17581a6ffb",
+        "root_request_id": "a2df739f61246cf9f5d398e3943fadbf6f76c07b76750ac621a4aa17581a6ffb",
+        "attempt_request_id": "a2df739f61246cf9f5d398e3943fadbf6f76c07b76750ac621a4aa17581a6ffb",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c1aca49b18c506769c506a3eac3e030c8dfe3aa21c2cd14803bc2235abf6f691",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/a2df739f61246cf9f5d398e3943fadbf6f76c07b76750ac621a4aa17581a6ffb-3037f92b633bae5c-0.body",
+      "bytes": 4561,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 33
+  },
+  {
+    "url": "https://lingokids.com/pillar-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1a9762e930e2b3e59adf13f9d0a4640bb8e74ed30b40bbee6b24605cbf9c2a7d",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/pillar-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/pillar-sitemap.xml",
+        "elapsed_ms": 841,
+        "outcome": "received",
+        "request_id": "1a9762e930e2b3e59adf13f9d0a4640bb8e74ed30b40bbee6b24605cbf9c2a7d",
+        "root_request_id": "1a9762e930e2b3e59adf13f9d0a4640bb8e74ed30b40bbee6b24605cbf9c2a7d",
+        "attempt_request_id": "1a9762e930e2b3e59adf13f9d0a4640bb8e74ed30b40bbee6b24605cbf9c2a7d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7b6e3296ce366f011148aacbff443bef3710b99319a6c87806be946d51ad2e9f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/1a9762e930e2b3e59adf13f9d0a4640bb8e74ed30b40bbee6b24605cbf9c2a7d-864330e113f2afd7-0.body",
+      "bytes": 1787,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12
+  },
+  {
+    "url": "https://lingokids.com/activity-topic-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6d399af7cd0b8e229d6560a6ac903c1fcc09d0e1b6072e7e8a8390f56a038b2a",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/activity-topic-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/activity-topic-sitemap.xml",
+        "elapsed_ms": 966,
+        "outcome": "received",
+        "request_id": "6d399af7cd0b8e229d6560a6ac903c1fcc09d0e1b6072e7e8a8390f56a038b2a",
+        "root_request_id": "6d399af7cd0b8e229d6560a6ac903c1fcc09d0e1b6072e7e8a8390f56a038b2a",
+        "attempt_request_id": "6d399af7cd0b8e229d6560a6ac903c1fcc09d0e1b6072e7e8a8390f56a038b2a",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e5ba97512d41e993016616a04f19f458d1d3289fc1413be97b760cde399cc4a7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/6d399af7cd0b8e229d6560a6ac903c1fcc09d0e1b6072e7e8a8390f56a038b2a-b0c3a9ad0cb639d9-0.body",
+      "bytes": 5653,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 39
+  },
+  {
+    "url": "https://lingokids.com/age-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "399118f890395e78837b56f73fcfb967e0d3223bd89318e5a71904313eb3b60a",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://lingokids.com/age-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://lingokids.com/age-sitemap.xml",
+        "elapsed_ms": 1005,
+        "outcome": "received",
+        "request_id": "399118f890395e78837b56f73fcfb967e0d3223bd89318e5a71904313eb3b60a",
+        "root_request_id": "399118f890395e78837b56f73fcfb967e0d3223bd89318e5a71904313eb3b60a",
+        "attempt_request_id": "399118f890395e78837b56f73fcfb967e0d3223bd89318e5a71904313eb3b60a",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "2ec6595c7e0eff0262baf7f3831c80940f6eb9b011d1b700fe37e76a4a7d6b99",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/399118f890395e78837b56f73fcfb967e0d3223bd89318e5a71904313eb3b60a-59d8ac9c702bcd09-0.body",
+      "bytes": 1801,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://lingokids.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 9
+  },
+  {
+    "url": "https://app.lingokids.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "462551ab52a915d304d922014b4852951e203e1a458c51c73303ba2380486b75",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://app.lingokids.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://app.lingokids.com/robots.txt",
+        "elapsed_ms": 461,
+        "outcome": "received",
+        "request_id": "462551ab52a915d304d922014b4852951e203e1a458c51c73303ba2380486b75",
+        "root_request_id": "462551ab52a915d304d922014b4852951e203e1a458c51c73303ba2380486b75",
+        "attempt_request_id": "462551ab52a915d304d922014b4852951e203e1a458c51c73303ba2380486b75",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "eec27d6de89add5b84458b40c719f52ef54409c9554ad3533836049d14492a64",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/462551ab52a915d304d922014b4852951e203e1a458c51c73303ba2380486b75-5f3c5d8d9d3f001b-0.body",
+      "bytes": 198,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 1
+  },
+  {
+    "url": "https://help.lingokids.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "adb84ea2ea346c78212d0d864a70ef59ae9c6583bfafc70cb2ab3c596addc88b",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://help.lingokids.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://help.lingokids.com/robots.txt",
+        "elapsed_ms": 70,
+        "outcome": "received",
+        "request_id": "adb84ea2ea346c78212d0d864a70ef59ae9c6583bfafc70cb2ab3c596addc88b",
+        "root_request_id": "adb84ea2ea346c78212d0d864a70ef59ae9c6583bfafc70cb2ab3c596addc88b",
+        "attempt_request_id": "adb84ea2ea346c78212d0d864a70ef59ae9c6583bfafc70cb2ab3c596addc88b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "bbf738ff4fac25f39fc0622b0d1a775bc5876a1ccac96b9b41751f581b83cb9d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/adb84ea2ea346c78212d0d864a70ef59ae9c6583bfafc70cb2ab3c596addc88b-89acb7e31451953c-0.body",
+      "bytes": 2444,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 43
+  },
+  {
+    "url": "https://jobs.lingokids.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "2f072cd75d2a76c78b7d5d23324247ed9aee02b2fc508d5bebef47406537a276",
+    "run_id": "20261230-080748-886959",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://jobs.lingokids.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://jobs.lingokids.com/robots.txt",
+        "elapsed_ms": 54,
+        "outcome": "received",
+        "request_id": "2f072cd75d2a76c78b7d5d23324247ed9aee02b2fc508d5bebef47406537a276",
+        "root_request_id": "2f072cd75d2a76c78b7d5d23324247ed9aee02b2fc508d5bebef47406537a276",
+        "attempt_request_id": "2f072cd75d2a76c78b7d5d23324247ed9aee02b2fc508d5bebef47406537a276",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "17309bd448d95e1304c10ee6478061f8eb2c162ce1b0a7d0bf1fdadb0b02724a",
+      "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/2f072cd75d2a76c78b7d5d23324247ed9aee02b2fc508d5bebef47406537a276-516f12df5ce8f70d-0.body",
+      "bytes": 262,
+      "save_error": null
+    },
+    "status": "robots_partial",
+    "robots_state": "partial",
+    "warnings": [
+      "line 10: unknown directive 'content-signal' ignored"
+    ],
+    "unknown_directives": [
+      {
+        "line": 10,
+        "directive": "content-signal"
+      }
+    ],
+    "malformed_lines": [],
+    "recognized_rules_count": 5
+  }
+]

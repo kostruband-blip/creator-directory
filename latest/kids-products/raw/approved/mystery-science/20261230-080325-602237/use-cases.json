@@ -1,0 +1,267 @@
+{
+  "run_id": "20261230-080325-602237",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учителю начальных классов нужно проводить увлекательные и понятные уроки естествознания с практическими занятиями по стандартам NGSS, но тратить минимум времени на долгую подготовку.",
+      "target_user": "учитель начальных классов (elementary teacher)",
+      "workflow": [
+        "Перейти на сайт Mystery Science и выбрать нужную научную тему или класс (например, для 4 класса в разделе адаптаций животных и растений).",
+        "Использовать готовые пошаговые материалы урока и раздаточные задания для практической активности.",
+        "Провести обсуждение явлений (phenomena-driven discussions) и оценить знания с помощью встроенных письменных и трехмерных тестов."
+      ],
+      "expected_output": "Готовый интерактивный урок с практическими заданиями, вовлекающий детей в изучение науки без долгой предварительной подготовки.",
+      "required_features": [
+        "Hands-on science lessons",
+        "Standards-aligned curriculum",
+        "Phenomena-driven instruction"
+      ],
+      "limitations": [
+        "Требуется наличие активной подписки (School Membership или пробного доступа), чтобы материалы не были заблокированы."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.13)",
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.15)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://mysteryscience.com/",
+          "source_type": "official",
+          "exact_quote": "Mystery Science is an innovative, standards-aligned, hands-on curriculum that teaches children how to think like scientists. Our phenomena-driven instruction helps kids to better understand and communicate about the world around them through writing, discussion, and exploration.",
+          "supports": "Подтверждает общую направленность платформы на стандартизированное практическое обучение на основе феноменов.",
+          "request_id": "20261230-080325-602237:c40e63f99b086ea341d7:e1952bb51d61a0747eee2bd663b0a151127de258245bf09ef633a9182dad0054:mystery-science:0",
+          "run_id": "20261230-080325-602237",
+          "material_id": "053cfb23ac77b524a58efdb23f8928dd78623d3ec2fdb60523147f51c0c79a20",
+          "body_sha256": "750c8c49b072046dc90e128954c0641eba0121d8165584d17249152346a19ee8",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080325-602237:c40e63f99b086ea341d7:e1952bb51d61a0747eee2bd663b0a151127de258245bf09ef633a9182dad0054:mystery-science:0",
+            "run_id": "20261230-080325-602237",
+            "attempt_id": "20261230-080325-602237:c40e63f99b086ea341d7:e1952bb51d61a0747eee2bd663b0a151127de258245bf09ef633a9182dad0054:mystery-science:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080325-602237:c40e63f99b086ea341d7:e1952bb51d61a0747eee2bd663b0a151127de258245bf09ef633a9182dad0054:mystery-science:0",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080325-602237:c40e63f99b086ea341d7:e1952bb51d61a0747eee2bd663b0a151127de258245bf09ef633a9182dad0054:mystery-science:0",
+            "url": "https://mysteryscience.com/",
+            "requested_url": "https://mysteryscience.com/",
+            "final_url": "https://mysteryscience.com/",
+            "via": "direct",
+            "transport_url": "https://mysteryscience.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "273330",
+              "ETag": "W/\"750c8c49b072046dc90e128954c0641e\"",
+              "Date": "Wed, 30 Dec 2026 08:03:27 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "273330",
+              "ETag": "W/\"750c8c49b072046dc90e128954c0641e\"",
+              "Date": "Wed, 30 Dec 2026 08:03:27 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 273330,
+            "sha256": "750c8c49b072046dc90e128954c0641eba0121d8165584d17249152346a19ee8",
+            "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/20261230-080325-602237-c40e63f99b086ea341d7-e1952bb51d61a0747eee2bd663b0a151127d-ca992efb5cf99d73-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:03:28Z",
+            "elapsed_ms": 1512,
+            "error": null,
+            "outcome": "received",
+            "url_id": "de2a4cc4d445ab101736f52690d60b6b36bbb63014065ed17066e996dbd1d43c",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://mysteryscience.com/adaptations/animal-plant-adaptations",
+          "source_type": "official",
+          "exact_quote": "In this lesson, students make observations of an underwater animal, a frogfish, in order to collect evidence that its external structures serve specific functions. In the activity, Frogfish Finder , students use their observations to construct an argument that the frogfish’s external and internal structures work together as part of a system to support their growth and survival.",
+          "supports": "Демонстрирует конкретный пример урока и практической активности для учащихся.",
+          "request_id": "20261230-080325-602237:c40e63f99b086ea341d7:35b8616d4c23ca6b61bac256f6bb01c3d2d7e659a71dba43474b79922e5ebb1c:mystery-science:23",
+          "run_id": "20261230-080325-602237",
+          "material_id": "d8842e5a4847dbb526138b493161be58762125b48893e5b8662a23ddfbd5b522",
+          "body_sha256": "7b7e809db0693e80a6d3dcf4478c54d180803e9f00e1340b4de5f6915cb92e30",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080325-602237:c40e63f99b086ea341d7:35b8616d4c23ca6b61bac256f6bb01c3d2d7e659a71dba43474b79922e5ebb1c:mystery-science:23",
+            "run_id": "20261230-080325-602237",
+            "attempt_id": "20261230-080325-602237:c40e63f99b086ea341d7:35b8616d4c23ca6b61bac256f6bb01c3d2d7e659a71dba43474b79922e5ebb1c:mystery-science:23:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080325-602237:c40e63f99b086ea341d7:35b8616d4c23ca6b61bac256f6bb01c3d2d7e659a71dba43474b79922e5ebb1c:mystery-science:23",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080325-602237:c40e63f99b086ea341d7:35b8616d4c23ca6b61bac256f6bb01c3d2d7e659a71dba43474b79922e5ebb1c:mystery-science:23",
+            "url": "https://mysteryscience.com/adaptations/animal-plant-adaptations",
+            "requested_url": "https://mysteryscience.com/adaptations/animal-plant-adaptations",
+            "final_url": "https://mysteryscience.com/adaptations/animal-plant-adaptations",
+            "via": "direct",
+            "transport_url": "https://mysteryscience.com/adaptations/animal-plant-adaptations",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "292665",
+              "ETag": "W/\"7b7e809db0693e80a6d3dcf4478c54d1\"",
+              "Date": "Wed, 30 Dec 2026 08:04:15 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "292665",
+              "ETag": "W/\"7b7e809db0693e80a6d3dcf4478c54d1\"",
+              "Date": "Wed, 30 Dec 2026 08:04:15 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 292665,
+            "sha256": "7b7e809db0693e80a6d3dcf4478c54d180803e9f00e1340b4de5f6915cb92e30",
+            "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/20261230-080325-602237-c40e63f99b086ea341d7-35b8616d4c23ca6b61bac256f6bb01c3d2d7-eaa1ec1a10afca4d-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:04:16Z",
+            "elapsed_ms": 1830,
+            "error": null,
+            "outcome": "received",
+            "url_id": "f9e8499eec16fcb84f798f48472643c9230852a0e382322855b7924e356069ae",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учителю или администратору школы нужно быстро оформить подписку или запросить расценки для класса либо учебного заведения без сложного процесса настройки списков учащихся.",
+      "target_user": "школьный администратор или учитель (School Administrator / Teacher)",
+      "workflow": [
+        "Перейти на страницу прайс-листа и выбрать подходящий тип подписки (например, для школы или бандл с уроками письма).",
+        "Заполнить необходимые данные о школе и контактном лице для создания ценового предложения (quote).",
+        "Оплатить подписку кредитной картой либо отправить заказ на покупку (purchase order) и получить простую ссылку для доступа учителей без необходимости ручного добавления учеников."
+      ],
+      "expected_output": "Оформленное предложение или активированная подписка с готовой ссылкой для доступа преподавателей школы.",
+      "required_features": [
+        "School Memberships",
+        "Pricing & Quote generation",
+        "No student rostering needed"
+      ],
+      "limitations": [
+        "Индивидуальные подписки на один класс не продаются отдельно — доступны только школьные и окружные членства (кроме вариантов для домашнего обучения)."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.26)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://mysteryscience.com/pricing",
+          "source_type": "pricing",
+          "exact_quote": "Getting started is easy—no student rostering or lengthy setup needed! Create a quote. Pay by credit card or submit a purchase order. Share your custom Join Link with your school/district",
+          "supports": "Описывает простой процесс оплаты и распространения доступа без необходимости ведения учеников в системе.",
+          "request_id": "20261230-080325-602237:c40e63f99b086ea341d7:300eb5ac9af5c530f58de063868acdbc35c0ca1eccf87d2327e0b7248e90962a:mystery-science:1",
+          "run_id": "20261230-080325-602237",
+          "material_id": "98984bf8cd2c1f6b8f9ced3bd3aaa676c57876ebae0d903a8378e0085008e9d0",
+          "body_sha256": "881752482d5b1fa2a0d8717a11b1e89f95176ce84f0b26a034510247c09a46ed",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080325-602237:c40e63f99b086ea341d7:300eb5ac9af5c530f58de063868acdbc35c0ca1eccf87d2327e0b7248e90962a:mystery-science:1",
+            "run_id": "20261230-080325-602237",
+            "attempt_id": "20261230-080325-602237:c40e63f99b086ea341d7:300eb5ac9af5c530f58de063868acdbc35c0ca1eccf87d2327e0b7248e90962a:mystery-science:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080325-602237:c40e63f99b086ea341d7:300eb5ac9af5c530f58de063868acdbc35c0ca1eccf87d2327e0b7248e90962a:mystery-science:1",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080325-602237:c40e63f99b086ea341d7:300eb5ac9af5c530f58de063868acdbc35c0ca1eccf87d2327e0b7248e90962a:mystery-science:1",
+            "url": "https://mysteryscience.com/pricing",
+            "requested_url": "https://mysteryscience.com/pricing",
+            "final_url": "https://mysteryscience.com/pricing",
+            "via": "direct",
+            "transport_url": "https://mysteryscience.com/pricing",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "225529",
+              "ETag": "W/\"881752482d5b1fa2a0d8717a11b1e89f\"",
+              "Date": "Wed, 30 Dec 2026 08:03:29 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "225529",
+              "ETag": "W/\"881752482d5b1fa2a0d8717a11b1e89f\"",
+              "Date": "Wed, 30 Dec 2026 08:03:29 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 225529,
+            "sha256": "881752482d5b1fa2a0d8717a11b1e89f95176ce84f0b26a034510247c09a46ed",
+            "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/20261230-080325-602237-c40e63f99b086ea341d7-300eb5ac9af5c530f58de063868acdbc35c0-a4531434f48bf310-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:03:29Z",
+            "elapsed_ms": 1183,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5c8bb39406f8b809a3a7039c902383c196fff3406d52cc73b96c0e617bf100a0",
+            "discovery_method": "profile_path",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Discovery Education / другие поставщики учебных программ",
+        "candidate_name": "Discovery Education / другие поставщики учебных программ",
+        "candidate_url": null,
+        "source_url": "https://mysteryscience.com/pricing",
+        "checked_at": "2026-12-30T08:10:20Z",
+        "quote": "Alternatively, purchase orders and check payments can be mailed to: Mystery Writing / Mystery Science c/o Discovery Education, Inc PO Box 745873 Atlanta, GA 30374-5873",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

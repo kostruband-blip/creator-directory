@@ -1,0 +1,267 @@
+[
+  {
+    "url": "https://mysteryscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "9d60b70def25a241a59b3e1f75e9db93e5eb0078a100d9fc1e66be17fd773745",
+    "run_id": "20261230-080325-602237",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://mysteryscience.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://mysteryscience.com/robots.txt",
+        "elapsed_ms": 295,
+        "outcome": "received",
+        "request_id": "9d60b70def25a241a59b3e1f75e9db93e5eb0078a100d9fc1e66be17fd773745",
+        "root_request_id": "9d60b70def25a241a59b3e1f75e9db93e5eb0078a100d9fc1e66be17fd773745",
+        "attempt_request_id": "9d60b70def25a241a59b3e1f75e9db93e5eb0078a100d9fc1e66be17fd773745",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "04d70e3cb4ab9a298dd363f3d669be0c972421a145fea9987c5265ba910a29e7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/9d60b70def25a241a59b3e1f75e9db93e5eb0078a100d9fc1e66be17fd773745-2a29964a0d3a24ff-0.body",
+      "bytes": 247,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 7
+  },
+  {
+    "url": "http://d1z32ip7v0s3z9.cloudfront.net/sitemaps/science/sitemap.xml.gz",
+    "resource_kind": "sitemap",
+    "status": "excluded_external_host",
+    "source_origin": "https://mysteryscience.com/robots.txt"
+  },
+  {
+    "url": "https://mysteryscience.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "3080fbc0d51a5249e63390f2a5b3ea0e27c6b3051e5dd6833633449eaf54ce77",
+    "run_id": "20261230-080325-602237",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://mysteryscience.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "3080fbc0d51a5249e63390f2a5b3ea0e27c6b3051e5dd6833633449eaf54ce77",
+        "root_request_id": "3080fbc0d51a5249e63390f2a5b3ea0e27c6b3051e5dd6833633449eaf54ce77",
+        "attempt_request_id": "3080fbc0d51a5249e63390f2a5b3ea0e27c6b3051e5dd6833633449eaf54ce77",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-30T08:03:26Z",
+        "elapsed_ms": 291,
+        "error": "UnsafeURL",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/3080fbc0d51a5249e63390f2a5b3ea0e27c6b3051e5dd6833633449eaf54ce77-7a489e8525b28a9d-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://mysteryscience.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://mysteryscience.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6323fda4f1a48081c657118396e74a87066864204cb69fc60d3abf888155bc7c",
+    "run_id": "20261230-080325-602237",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "6323fda4f1a48081c657118396e74a87066864204cb69fc60d3abf888155bc7c",
+        "root_request_id": "6323fda4f1a48081c657118396e74a87066864204cb69fc60d3abf888155bc7c",
+        "attempt_request_id": "6323fda4f1a48081c657118396e74a87066864204cb69fc60d3abf888155bc7c",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://mysteryscience.com/sitemap_index.xml",
+        "received_at": "2026-12-30T08:03:26Z",
+        "elapsed_ms": 294,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/6323fda4f1a48081c657118396e74a87066864204cb69fc60d3abf888155bc7c-2305f86208dd8113-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://mysteryscience.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://mysteryscience.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "b2c2115cde3c751bd5cba801b5ee12436468175c83084294cc945221439a7b8b",
+    "run_id": "20261230-080325-602237",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "b2c2115cde3c751bd5cba801b5ee12436468175c83084294cc945221439a7b8b",
+        "root_request_id": "b2c2115cde3c751bd5cba801b5ee12436468175c83084294cc945221439a7b8b",
+        "attempt_request_id": "b2c2115cde3c751bd5cba801b5ee12436468175c83084294cc945221439a7b8b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://mysteryscience.com/sitemap-index.xml",
+        "received_at": "2026-12-30T08:03:26Z",
+        "elapsed_ms": 293,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/b2c2115cde3c751bd5cba801b5ee12436468175c83084294cc945221439a7b8b-343d5c8f4fd67e0e-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://mysteryscience.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://support.mysteryscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "60e7fc00f6f0d249bc692b61ff872887e6694e05d110799bc0dce176903b91dd",
+    "run_id": "20261230-080325-602237",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://support.mysteryscience.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://support.mysteryscience.com/robots.txt",
+        "elapsed_ms": 224,
+        "outcome": "received",
+        "request_id": "60e7fc00f6f0d249bc692b61ff872887e6694e05d110799bc0dce176903b91dd",
+        "root_request_id": "60e7fc00f6f0d249bc692b61ff872887e6694e05d110799bc0dce176903b91dd",
+        "attempt_request_id": "60e7fc00f6f0d249bc692b61ff872887e6694e05d110799bc0dce176903b91dd",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e031de33bcdc81452171399d8512585a4d03f42284ababc2aff0aaa27b132e56",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/60e7fc00f6f0d249bc692b61ff872887e6694e05d110799bc0dce176903b91dd-a1a98ad1ead51b9f-0.body",
+      "bytes": 2452,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 43
+  },
+  {
+    "url": "https://writing.mysteryscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "c05920f341459647a25fb4985de4006b056f5d4805841599f7fc177ad6058aa7",
+    "run_id": "20261230-080325-602237",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://writing.mysteryscience.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://writing.mysteryscience.com/robots.txt",
+        "elapsed_ms": 323,
+        "outcome": "received",
+        "request_id": "c05920f341459647a25fb4985de4006b056f5d4805841599f7fc177ad6058aa7",
+        "root_request_id": "c05920f341459647a25fb4985de4006b056f5d4805841599f7fc177ad6058aa7",
+        "attempt_request_id": "c05920f341459647a25fb4985de4006b056f5d4805841599f7fc177ad6058aa7",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "24ca80537ce48a886b3bc2937f59945ba6277997063f15af42dbcc9feaec92dd",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/c05920f341459647a25fb4985de4006b056f5d4805841599f7fc177ad6058aa7-1dbcf2a20dc632be-0.body",
+      "bytes": 247,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 7
+  },
+  {
+    "url": "https://cloud.mysteryscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "5e6f03cbc5e0c35984c2b0ff253d8befc44a9624f5ef27a7495f50dd9a45df43",
+    "run_id": "20261230-080325-602237",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://cloud.mysteryscience.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://cloud.mysteryscience.com/robots.txt",
+        "elapsed_ms": 243,
+        "outcome": "received",
+        "request_id": "5e6f03cbc5e0c35984c2b0ff253d8befc44a9624f5ef27a7495f50dd9a45df43",
+        "root_request_id": "5e6f03cbc5e0c35984c2b0ff253d8befc44a9624f5ef27a7495f50dd9a45df43",
+        "attempt_request_id": "5e6f03cbc5e0c35984c2b0ff253d8befc44a9624f5ef27a7495f50dd9a45df43",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5d716fc9e75fd1d9082f6ea0dba3fc85fa1bfb14a4b204d2c436e232cbb52c2f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mystery-science/gemini-runs/20261230-080325-602237/raw-http/5e6f03cbc5e0c35984c2b0ff253d8befc44a9624f5ef27a7495f50dd9a45df43-93c28ee6931f8a11-0.body",
+      "bytes": 204,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  }
+]

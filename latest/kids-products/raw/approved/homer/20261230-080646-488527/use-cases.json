@@ -1,0 +1,473 @@
+{
+  "run_id": "20261230-080646-488527",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят, чтобы обучение было ребенку в радость, а не превращалось в скучную зубрежку, и при этом учитывало его личные увлечения.",
+      "target_user": "Родители детей от 2 до 8 лет",
+      "workflow": [
+        "Рассказать приложению немного о своем ребенке: его возрасте, текущем уровне знаний и интересах (например, космос, динозавры или принцессы).",
+        "Получить индивидуальный план обучения (learning journey), созданный специально под эти параметры.",
+        "Ребенок проходит игровые уроки, которые постепенно усложняются — от распознавания букв до полноценного чтения и письма."
+      ],
+      "expected_output": "Персонализированная программа обучения, которая вовлекает ребенка через его любимые темы и повышает результаты в чтении.",
+      "required_features": [
+        "Personalized Lessons",
+        "Reading pathway",
+        "Interests selection (Space, Sports, Vehicles, Princesses, Dinosaurs, Animals)"
+      ],
+      "limitations": [
+        "В тексте не указано точное количество вопросов в анкете для настройки персонализации."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://learnwithhomer.com/",
+          "source_type": "official",
+          "exact_quote": "You tell us a little about your child, and we’ll come up with a learning journey made just for them! We combine your child’s unique interests with their age and current learning level to create a personalized learning journey they love",
+          "supports": "Class A: Официальное описание процесса персонализации обучения.",
+          "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:4528ef26c50f5aeb7c9e9fab4d1d2b4efe528e5b52c67fe5d1dca70c7b794153:homer:0",
+          "run_id": "20261230-080646-488527",
+          "material_id": "7753b95f7b05ae6297ba63add4ba7bcf01e08e543f4ab38352b4d86c5d053cb5",
+          "body_sha256": "8df82576bc0886e5b3598d73cc0480b66ef746ebab3617792ab1f3c1bf5b7f78",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:4528ef26c50f5aeb7c9e9fab4d1d2b4efe528e5b52c67fe5d1dca70c7b794153:homer:0",
+            "run_id": "20261230-080646-488527",
+            "attempt_id": "20261230-080646-488527:0b4878e1a660bfc2f102:4528ef26c50f5aeb7c9e9fab4d1d2b4efe528e5b52c67fe5d1dca70c7b794153:homer:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:4528ef26c50f5aeb7c9e9fab4d1d2b4efe528e5b52c67fe5d1dca70c7b794153:homer:0",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:4528ef26c50f5aeb7c9e9fab4d1d2b4efe528e5b52c67fe5d1dca70c7b794153:homer:0",
+            "url": "https://learnwithhomer.com/",
+            "requested_url": "https://learnwithhomer.com/",
+            "final_url": "https://learnwithhomer.com/",
+            "via": "direct",
+            "transport_url": "https://learnwithhomer.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "331237",
+              "ETag": "\"zuxrwrxuwi73cl\"",
+              "Date": "Wed, 30 Dec 2026 08:06:49 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "331237",
+              "ETag": "\"zuxrwrxuwi73cl\"",
+              "Date": "Wed, 30 Dec 2026 08:06:49 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 331237,
+            "sha256": "8df82576bc0886e5b3598d73cc0480b66ef746ebab3617792ab1f3c1bf5b7f78",
+            "body_file": "/var/lib/megacatalog-kids-products/research/homer/gemini-runs/20261230-080646-488527/raw-http/20261230-080646-488527-0b4878e1a660bfc2f102-4528ef26c50f5aeb7c9e9fab4d1d2b4efe52-d1bfb782ae27231b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:06:49Z",
+            "elapsed_ms": 388,
+            "error": null,
+            "outcome": "received",
+            "url_id": "f7d5486b838b12bf2e08c19e8440b7e34bb4727bf4892275bb430cfd40ee4e84",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родителям нужно выкроить время на домашние дела или работу, при этом они не хотят, чтобы ребенок просто «залипал» в бессмысленные мультики.",
+      "target_user": "Занятые родители",
+      "workflow": [
+        "Запустить приложение и оставить ребенка играть самостоятельно в безопасной среде без рекламы.",
+        "Ребенок сам выбирает активности (игры, истории или творчество) благодаря простой навигации.",
+        "Родитель занимается своими делами, пока ребенок проходит уроки, разработанные экспертами."
+      ],
+      "expected_output": "Безопасное и полезное времяпрепровождение ребенка без участия взрослого.",
+      "required_features": [
+        "Ad-free",
+        "Safe and Easy for kids to use",
+        "Independent play"
+      ],
+      "limitations": [
+        "Не уточняется, требуется ли интернет-соединение для всех 1000+ активностей."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://learnwithhomer.com/ages",
+          "source_type": "official",
+          "exact_quote": "Whenever I need to get things done, they stay occupied having fun while learning lessons with HOMER.",
+          "supports": "Class B: Пользовательский опыт подтверждает возможность занять ребенка обучением для освобождения времени родителя.",
+          "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:76a13981cc22ceb2474fac4a57c233ccde0d87ddb2e4b55798b0657c9de508a8:homer:6",
+          "run_id": "20261230-080646-488527",
+          "material_id": "041b1db0d1ed1759461de43f5a402ae3527fa6c643aa600767f61217ed876e4a",
+          "body_sha256": "7e37df8b20504e9a3ddf956511d6de1fce4a5263435ab139b5e48de4b1473ae2",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:76a13981cc22ceb2474fac4a57c233ccde0d87ddb2e4b55798b0657c9de508a8:homer:6",
+            "run_id": "20261230-080646-488527",
+            "attempt_id": "20261230-080646-488527:0b4878e1a660bfc2f102:76a13981cc22ceb2474fac4a57c233ccde0d87ddb2e4b55798b0657c9de508a8:homer:6:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:76a13981cc22ceb2474fac4a57c233ccde0d87ddb2e4b55798b0657c9de508a8:homer:6",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:76a13981cc22ceb2474fac4a57c233ccde0d87ddb2e4b55798b0657c9de508a8:homer:6",
+            "url": "https://learnwithhomer.com/ages",
+            "requested_url": "https://learnwithhomer.com/ages",
+            "final_url": "https://learnwithhomer.com/ages",
+            "via": "direct",
+            "transport_url": "https://learnwithhomer.com/ages",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "315533",
+              "ETag": "\"vsbp0iqk6g6r8l\"",
+              "Date": "Wed, 30 Dec 2026 08:06:53 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "315533",
+              "ETag": "\"vsbp0iqk6g6r8l\"",
+              "Date": "Wed, 30 Dec 2026 08:06:53 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 315533,
+            "sha256": "7e37df8b20504e9a3ddf956511d6de1fce4a5263435ab139b5e48de4b1473ae2",
+            "body_file": "/var/lib/megacatalog-kids-products/research/homer/gemini-runs/20261230-080646-488527/raw-http/20261230-080646-488527-0b4878e1a660bfc2f102-76a13981cc22ceb2474fac4a57c233ccde0d-c8152618e9d6957c-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:06:53Z",
+            "elapsed_ms": 590,
+            "error": null,
+            "outcome": "received",
+            "url_id": "7cffa284c4a8fa7bdc254a31f0b32fd32ccf9b5b8cf103f66235bff33dd9828c",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://learnwithhomer.com/about",
+          "source_type": "official",
+          "exact_quote": "Safe and Easy Perfect for independent play",
+          "supports": "Class A: Официальное подтверждение пригодности для самостоятельной игры.",
+          "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:6f772e06bd4b35a9cd563225390a4365b2a6490758b17e90de179cecef112ec9:homer:2",
+          "run_id": "20261230-080646-488527",
+          "material_id": "6b89cd2ec58ae5c0f7e24baec1120fe588f2c847595cf4e596f556affe44fed3",
+          "body_sha256": "4f6e5265f41f0198500428f7b9b4c69bf9c733c1350e67c32ebe7fb89e949f0d",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:6f772e06bd4b35a9cd563225390a4365b2a6490758b17e90de179cecef112ec9:homer:2",
+            "run_id": "20261230-080646-488527",
+            "attempt_id": "20261230-080646-488527:0b4878e1a660bfc2f102:6f772e06bd4b35a9cd563225390a4365b2a6490758b17e90de179cecef112ec9:homer:2:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:6f772e06bd4b35a9cd563225390a4365b2a6490758b17e90de179cecef112ec9:homer:2",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:6f772e06bd4b35a9cd563225390a4365b2a6490758b17e90de179cecef112ec9:homer:2",
+            "url": "https://learnwithhomer.com/about",
+            "requested_url": "https://learnwithhomer.com/about",
+            "final_url": "https://learnwithhomer.com/about",
+            "via": "direct",
+            "transport_url": "https://learnwithhomer.com/about",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "286694",
+              "ETag": "\"czgy504es564z8\"",
+              "Date": "Wed, 30 Dec 2026 08:06:50 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "286694",
+              "ETag": "\"czgy504es564z8\"",
+              "Date": "Wed, 30 Dec 2026 08:06:50 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 286694,
+            "sha256": "4f6e5265f41f0198500428f7b9b4c69bf9c733c1350e67c32ebe7fb89e949f0d",
+            "body_file": "/var/lib/megacatalog-kids-products/research/homer/gemini-runs/20261230-080646-488527/raw-http/20261230-080646-488527-0b4878e1a660bfc2f102-6f772e06bd4b35a9cd563225390a4365b2a6-b756560cc4b7f0e0-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:06:50Z",
+            "elapsed_ms": 503,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ec7c8643973250f1084757b6ec0bf3d77d6955c2a1df54d59691735f76ea37f5",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Нужно найти качественный образовательный подарок, который будет включать и цифровой контент, и реальные предметы для творчества.",
+      "target_user": "Родственники или друзья семьи, ищущие подарок",
+      "workflow": [
+        "Выбрать на сайте подарочную подписку на приложение.",
+        "Добавить к заказу физический набор Activity Kit (например, про буквы или цифры) для занятий офлайн.",
+        "Получатель активирует код из письма и получает коробку с материалами (карточки, пазлы, мелки) по почте."
+      ],
+      "expected_output": "Комплексный подарок: доступ к приложению и физический набор для развития навыков в реальном мире.",
+      "required_features": [
+        "Gift Subscriptions",
+        "Activity Kits",
+        "Redeemable code"
+      ],
+      "limitations": [
+        "Activity Kits доставляются только по США.",
+        "Нет опции праздничной упаковки."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://learnwithhomer.com/gift",
+          "source_type": "official",
+          "exact_quote": "Enhance your digital gift with hands-on learning activities they’ll love! Our exclusive Activity Kits are the perfect complement to the HOMER app",
+          "supports": "Class A: Описание возможности дополнить цифровую подписку физическим набором.",
+          "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+          "run_id": "20261230-080646-488527",
+          "material_id": "1384405edbd08fb9c530f19ee53a75cadd9ad1ff7ddad51dc895682731a39e15",
+          "body_sha256": "8028e3d06063653eb79b7c7734fb7a93cf38eb68151c4a56f8d5e4f914102042",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+            "run_id": "20261230-080646-488527",
+            "attempt_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+            "url": "https://learnwithhomer.com/gift",
+            "requested_url": "https://learnwithhomer.com/gift",
+            "final_url": "https://learnwithhomer.com/gift",
+            "via": "direct",
+            "transport_url": "https://learnwithhomer.com/gift",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "315617",
+              "ETag": "\"fyvm0jw6446rb3\"",
+              "Date": "Wed, 30 Dec 2026 08:06:55 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "315617",
+              "ETag": "\"fyvm0jw6446rb3\"",
+              "Date": "Wed, 30 Dec 2026 08:06:55 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 315617,
+            "sha256": "8028e3d06063653eb79b7c7734fb7a93cf38eb68151c4a56f8d5e4f914102042",
+            "body_file": "/var/lib/megacatalog-kids-products/research/homer/gemini-runs/20261230-080646-488527/raw-http/20261230-080646-488527-0b4878e1a660bfc2f102-b4f675ea56c9a224853c67076560b8ebda46-6c5471d7c357b49a-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:06:55Z",
+            "elapsed_ms": 564,
+            "error": null,
+            "outcome": "received",
+            "url_id": "a7022f21686192ca5d9a082201175f77cc428c69c31e4c5a1c98b7351e0c7ebb",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "В семье несколько детей разного возраста, и родители не хотят покупать отдельную подписку для каждого ребенка.",
+      "target_user": "Многодетные семьи",
+      "workflow": [
+        "Оформить одну подписку на сервис.",
+        "Создать внутри одного аккаунта до 4 отдельных профилей для каждого ребенка.",
+        "Каждый ребенок заходит в свой профиль и видит задания, подходящие именно под его возраст (от тоддлера до школьника)."
+      ],
+      "expected_output": "Экономия семейного бюджета при обеспечении каждого ребенка индивидуальной программой.",
+      "required_features": [
+        "Up to 4 child profiles",
+        "Ages 2-8 coverage"
+      ],
+      "limitations": [
+        "Не указано, могут ли дети играть в приложении одновременно с разных устройств под одной учетной записью."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://learnwithhomer.com/gift",
+          "source_type": "official",
+          "exact_quote": "All subscriptions include up to 4 child profiles, and since the app is designed to grow with each child, your gift can be shared by siblings of different ages.",
+          "supports": "Class A: Подтверждение поддержки нескольких профилей в одной подписке.",
+          "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+          "run_id": "20261230-080646-488527",
+          "material_id": "1384405edbd08fb9c530f19ee53a75cadd9ad1ff7ddad51dc895682731a39e15",
+          "body_sha256": "8028e3d06063653eb79b7c7734fb7a93cf38eb68151c4a56f8d5e4f914102042",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+            "run_id": "20261230-080646-488527",
+            "attempt_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080646-488527:0b4878e1a660bfc2f102:b4f675ea56c9a224853c67076560b8ebda46cbb3058ac71f317469ce7b3e8c1e:homer:9",
+            "url": "https://learnwithhomer.com/gift",
+            "requested_url": "https://learnwithhomer.com/gift",
+            "final_url": "https://learnwithhomer.com/gift",
+            "via": "direct",
+            "transport_url": "https://learnwithhomer.com/gift",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "315617",
+              "ETag": "\"fyvm0jw6446rb3\"",
+              "Date": "Wed, 30 Dec 2026 08:06:55 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "315617",
+              "ETag": "\"fyvm0jw6446rb3\"",
+              "Date": "Wed, 30 Dec 2026 08:06:55 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 315617,
+            "sha256": "8028e3d06063653eb79b7c7734fb7a93cf38eb68151c4a56f8d5e4f914102042",
+            "body_file": "/var/lib/megacatalog-kids-products/research/homer/gemini-runs/20261230-080646-488527/raw-http/20261230-080646-488527-0b4878e1a660bfc2f102-b4f675ea56c9a224853c67076560b8ebda46-6c5471d7c357b49a-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:06:55Z",
+            "elapsed_ms": 564,
+            "error": null,
+            "outcome": "received",
+            "url_id": "a7022f21686192ca5d9a082201175f77cc428c69c31e4c5a1c98b7351e0c7ebb",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 3,
+    "rejected": [
+      {
+        "name": "Learn with Sesame Street",
+        "candidate_name": "Learn with Sesame Street",
+        "candidate_url": null,
+        "source_url": "https://learnwithhomer.com/",
+        "checked_at": "2026-12-30T08:10:57Z",
+        "quote": "HOMER Learn with Sesame Street",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "codeSpark Academy",
+        "candidate_name": "codeSpark Academy",
+        "candidate_url": null,
+        "source_url": "https://learnwithhomer.com/about",
+        "checked_at": "2026-12-30T08:10:58Z",
+        "quote": "Begin builds the skills that matter most... including HOMER, KidPass, codeSpark Academy, and Little Passports",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Little Passports",
+        "candidate_name": "Little Passports",
+        "candidate_url": null,
+        "source_url": "https://learnwithhomer.com/about",
+        "checked_at": "2026-12-30T08:10:58Z",
+        "quote": "With play-based products including HOMER... and Little Passports",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

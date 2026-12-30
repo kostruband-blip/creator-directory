@@ -1,0 +1,484 @@
+{
+  "run_id": "20261230-080748-886959",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок капризничает и не хочет прибираться в своей комнате, а родитель хочет превратить скучную рутину в полезное изучение английского.",
+      "target_user": "Родители детей в возрасте от 2 до 8 лет",
+      "workflow": [
+        "Родитель включает в приложении «Clean Up Song», чтобы создать веселую атмосферу и мотивировать ребенка.",
+        "Во время уборки родитель дает команды на английском, используя предлоги, например, просит положить мишку «on the bed» или одежду «in the wardrobe».",
+        "После физической уборки ребенок закрепляет тему в приложении Lingokids, играя в интерактивные игры или просматривая уроки в разделе, посвященном спальне."
+      ],
+      "expected_output": "Чистая комната и освоение ребенком новых английских слов (предлогов и названий предметов) через игру.",
+      "required_features": [
+        "Clean Up Song",
+        "Interactive English games",
+        "Bedroom topic section"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.06)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+          "source_type": "official",
+          "exact_quote": "Make room cleaning a musical experience by introducing the “Clean Up Song.” This catchy tune not only motivates your child to tidy up with enthusiasm but also provides a fun atmosphere.",
+          "supports": "Использование песен для мотивации к уборке.",
+          "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+          "run_id": "20261230-080748-886959",
+          "material_id": "c13d1de41f353d73ceb7abca41efba9cf1f7a2d746df2e87bccc2b269ecd18c3",
+          "body_sha256": "efb6b62633a5f3d54d69f89d2fff052e51808e4ca602d654fe2271a06cdea3ad",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+            "run_id": "20261230-080748-886959",
+            "attempt_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+            "url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "requested_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "final_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "via": "direct",
+            "transport_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:20 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:20 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:20 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:20 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 306979,
+            "sha256": "efb6b62633a5f3d54d69f89d2fff052e51808e4ca602d654fe2271a06cdea3ad",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/20261230-080748-886959-eab0ae4ce9ae3548b128-28c7681af1789ffd5a35900ccf2b21f29c1a-3de0f72024145d30-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:08:21Z",
+            "elapsed_ms": 2222,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d5bbcbac42bee040c17a5f39d31825058585f85a59e7932e39db970b512d7b78",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://lingokids.com/post-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+          "source_type": "official",
+          "exact_quote": "Turn room cleaning into a language lesson by giving instructions using prepositions. Direct your child to place the teddy bear on the bed or the clothes in the wardrobe.",
+          "supports": "Обучение английским предлогам в процессе уборки.",
+          "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+          "run_id": "20261230-080748-886959",
+          "material_id": "c13d1de41f353d73ceb7abca41efba9cf1f7a2d746df2e87bccc2b269ecd18c3",
+          "body_sha256": "efb6b62633a5f3d54d69f89d2fff052e51808e4ca602d654fe2271a06cdea3ad",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+            "run_id": "20261230-080748-886959",
+            "attempt_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:28c7681af1789ffd5a35900ccf2b21f29c1af7b99e5e1f84df875641788a91d8:lingokids:3",
+            "url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "requested_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "final_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "via": "direct",
+            "transport_url": "https://lingokids.com/cleaning-up-activities-that-support-english-language-learning",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:20 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:20 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:20 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:20 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 306979,
+            "sha256": "efb6b62633a5f3d54d69f89d2fff052e51808e4ca602d654fe2271a06cdea3ad",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/20261230-080748-886959-eab0ae4ce9ae3548b128-28c7681af1789ffd5a35900ccf2b21f29c1a-3de0f72024145d30-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:08:21Z",
+            "elapsed_ms": 2222,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d5bbcbac42bee040c17a5f39d31825058585f85a59e7932e39db970b512d7b78",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://lingokids.com/post-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель ищет безопасную замену YouTube, где ребенок не наткнется на рекламу или неподходящий контент, пока взрослые заняты своими делами.",
+      "target_user": "Родители, практикующие «экранное время без чувства вины»",
+      "workflow": [
+        "Родитель скачивает приложение и выбирает подходящий режим: игры в «Play», шоу в «Theater» или уроки в «Lessons».",
+        "Ребенок самостоятельно пользуется приложением, защищенным родительским контролем (parental gate), не видя рекламы даже в бесплатной версии.",
+        "Родитель позже проверяет успехи ребенка в специальном центре прогресса (Progress Center)."
+      ],
+      "expected_output": "Безопасное и полезное развлечение ребенка без постороннего вмешательства и рекламы.",
+      "required_features": [
+        "No ads (even on free plan)",
+        "Parental gate",
+        "Progress Center",
+        "Hand-picked catalog"
+      ],
+      "limitations": [
+        "Progress Center доступен только в подписке Plus."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.07)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://lingokids.com/",
+          "source_type": "user experience",
+          "exact_quote": "Must-have app for every parent, guilt-free screen time for my kids. 5 stars all the way!",
+          "supports": "Положительный опыт использования для безопасного досуга.",
+          "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:ebf075d135dd9d25347982f340325b045789d6f380b4d4d964c5c62baaff63a4:lingokids:0",
+          "run_id": "20261230-080748-886959",
+          "material_id": "ab096ecf5781d48fe800532e3877e4a1a5b597427a98be76c750dc474fb125fe",
+          "body_sha256": "b5ecb19b9031ea40b8d418808b2499a09e2091df870b179083d39fa0707884de",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:ebf075d135dd9d25347982f340325b045789d6f380b4d4d964c5c62baaff63a4:lingokids:0",
+            "run_id": "20261230-080748-886959",
+            "attempt_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:ebf075d135dd9d25347982f340325b045789d6f380b4d4d964c5c62baaff63a4:lingokids:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:ebf075d135dd9d25347982f340325b045789d6f380b4d4d964c5c62baaff63a4:lingokids:0",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:ebf075d135dd9d25347982f340325b045789d6f380b4d4d964c5c62baaff63a4:lingokids:0",
+            "url": "https://lingokids.com/",
+            "requested_url": "https://lingokids.com/",
+            "final_url": "https://lingokids.com/",
+            "via": "direct",
+            "transport_url": "https://lingokids.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 07:57:34 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:15 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 07:57:34 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:15 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 568934,
+            "sha256": "b5ecb19b9031ea40b8d418808b2499a09e2091df870b179083d39fa0707884de",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/20261230-080748-886959-eab0ae4ce9ae3548b128-ebf075d135dd9d25347982f340325b045789-8584b5c24d416984-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:08:15Z",
+            "elapsed_ms": 51,
+            "error": null,
+            "outcome": "received",
+            "url_id": "f5864a8bbf52b18521bf0e6db5d9fb68c6db8382d84bcc5ce1fa8699e07b6b01",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+          "source_type": "official",
+          "exact_quote": "Lingokids has no ads on the free plan or on Plus. YouTube Kids is free with limited ads",
+          "supports": "Отсутствие рекламы на любом тарифном плане.",
+          "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+          "run_id": "20261230-080748-886959",
+          "material_id": "b06af426e6ae976ae9d0d3197eb7dd665b09e1c4e365f2059da1ed383c003f03",
+          "body_sha256": "e854fbabb894a7099f48da7261259ed6d766d850be07d75a7b7eb7e1b5bdcc44",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+            "run_id": "20261230-080748-886959",
+            "attempt_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+            "url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "requested_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "final_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "via": "direct",
+            "transport_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:22 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:23 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:22 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:23 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 401072,
+            "sha256": "e854fbabb894a7099f48da7261259ed6d766d850be07d75a7b7eb7e1b5bdcc44",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/20261230-080748-886959-eab0ae4ce9ae3548b128-caa7098d2dd3da5f0ac65f229ee09ccab787-bf2a4ba0ac370fa1-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:08:23Z",
+            "elapsed_ms": 2332,
+            "error": null,
+            "outcome": "received",
+            "url_id": "99fc81d09a07cd1ecf100d2f8d4a246696f50baf1e3d6a1d4d235801653d196c",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://lingokids.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Нужно занять ребенка в долгой поездке на машине или в самолете, где нет стабильного доступа к интернету.",
+      "target_user": "Путешествующие семьи",
+      "workflow": [
+        "Перед поездкой родитель, имея подписку Plus, заходит в приложение и скачивает любимые игры, песни и шоу ребенка.",
+        "В дороге приложение переключается в офлайн-режим, показывая только загруженный контент.",
+        "Ребенок играет и учится без необходимости подключения к сети."
+      ],
+      "expected_output": "Спокойный ребенок в дороге, занятый образовательным контентом без интернета.",
+      "required_features": [
+        "Offline mode",
+        "Downloads",
+        "Lingokids Plus subscription"
+      ],
+      "limitations": [
+        "Офлайн-режим недоступен в бесплатной версии Basic."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+          "source_type": "official",
+          "exact_quote": "Download games, songs and shows while you’re online, then your kid can play anywhere, from the car to the plane. Offline mode only shows what’s already downloaded",
+          "supports": "Наличие офлайн-режима для поездок.",
+          "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+          "run_id": "20261230-080748-886959",
+          "material_id": "b06af426e6ae976ae9d0d3197eb7dd665b09e1c4e365f2059da1ed383c003f03",
+          "body_sha256": "e854fbabb894a7099f48da7261259ed6d766d850be07d75a7b7eb7e1b5bdcc44",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+            "run_id": "20261230-080748-886959",
+            "attempt_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:caa7098d2dd3da5f0ac65f229ee09ccab78773665ffc2a707d27ec496f5136bd:lingokids:4",
+            "url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "requested_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "final_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "via": "direct",
+            "transport_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:22 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:23 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:22 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:23 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 401072,
+            "sha256": "e854fbabb894a7099f48da7261259ed6d766d850be07d75a7b7eb7e1b5bdcc44",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/20261230-080748-886959-eab0ae4ce9ae3548b128-caa7098d2dd3da5f0ac65f229ee09ccab787-bf2a4ba0ac370fa1-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:08:23Z",
+            "elapsed_ms": 2332,
+            "error": null,
+            "outcome": "received",
+            "url_id": "99fc81d09a07cd1ecf100d2f8d4a246696f50baf1e3d6a1d4d235801653d196c",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://lingokids.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "Ребенку с СДВГ (TDAH) трудно сосредоточиться на стандартных обучающих материалах, и родитель ищет адаптированные активности.",
+      "target_user": "Родители нейроотличных детей",
+      "workflow": [
+        "Родитель заходит в раздел «Parents' Playground» на сайте или в приложении.",
+        "Выбирает специально подобранные стимулирующие активности и игры, поддерживающие детей с СДВГ.",
+        "Ребенок занимается через метод Playlearning™, который сочетает обучение с активным вовлечением, помогая удерживать внимание."
+      ],
+      "expected_output": "Улучшение концентрации и вовлеченности ребенка в процесс обучения через адаптированные игровые механики.",
+      "required_features": [
+        "Parents' Playground",
+        "ADHD-supportive activities",
+        "Playlearning™ method"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://lingokids.com/es/parents-playground",
+          "source_type": "official",
+          "exact_quote": "Sumérgete en actividades divertidas y estimulantes que apoyan a los niños con TDAH.",
+          "supports": "Наличие контента для детей с СДВГ.",
+          "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:047fc44c40eca1d137fc9e1698c80aa5443ad49fea6b275ccddaa9e6151d9b95:lingokids:16",
+          "run_id": "20261230-080748-886959",
+          "material_id": "20598d7c6aef8708cb50006d069d6112b5786006500fb87a2204630d11b60b6c",
+          "body_sha256": "5961bbfb108c2d1d23814c898f4d36d5f942bcee4062d0119a4e2fa4a7a87e28",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:047fc44c40eca1d137fc9e1698c80aa5443ad49fea6b275ccddaa9e6151d9b95:lingokids:16",
+            "run_id": "20261230-080748-886959",
+            "attempt_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:047fc44c40eca1d137fc9e1698c80aa5443ad49fea6b275ccddaa9e6151d9b95:lingokids:16:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:047fc44c40eca1d137fc9e1698c80aa5443ad49fea6b275ccddaa9e6151d9b95:lingokids:16",
+            "parent_request_id": null,
+            "root_request_id": "20261230-080748-886959:eab0ae4ce9ae3548b128:047fc44c40eca1d137fc9e1698c80aa5443ad49fea6b275ccddaa9e6151d9b95:lingokids:16",
+            "url": "https://lingokids.com/es/parents-playground",
+            "requested_url": "https://lingokids.com/es/parents-playground",
+            "final_url": "https://lingokids.com/es/parents-playground",
+            "via": "direct",
+            "transport_url": "https://lingokids.com/es/parents-playground",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:43 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:43 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 08:08:43 GMT",
+              "Date": "Wed, 30 Dec 2026 08:08:43 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 401826,
+            "sha256": "5961bbfb108c2d1d23814c898f4d36d5f942bcee4062d0119a4e2fa4a7a87e28",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lingokids/gemini-runs/20261230-080748-886959/raw-http/20261230-080748-886959-eab0ae4ce9ae3548b128-047fc44c40eca1d137fc9e1698c80aa5443a-6e56959965a883ef-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T08:08:44Z",
+            "elapsed_ms": 2604,
+            "error": null,
+            "outcome": "received",
+            "url_id": "9a0d0d54c548e5c25eb9cada2b4f700d8ed71be8adc6c4f948443e0b0c81c012",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://lingokids.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "YouTube Kids",
+        "candidate_name": "YouTube Kids",
+        "candidate_url": null,
+        "source_url": "https://lingokids.com/compare/lingokids-vs-youtube-kids",
+        "checked_at": "2026-12-30T08:11:15Z",
+        "quote": "YouTube Kids is a free video app with limited ads... YouTube Kids says it uses automated systems to filter videos from YouTube.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

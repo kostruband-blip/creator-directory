@@ -1,0 +1,2892 @@
+{
+  "schema_version": 1,
+  "run_id": "20261230-080646-488527",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://learnwithhomer.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://learnwithhomer.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://learnwithhomer.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://learnwithhomer.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://learnwithhomer.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://learnwithhomer.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "5b10e3875ca87e594f0a9651f175b8815e88094a79339b880aee08be0163cff1",
+      "normalized_url": "https://beginlearning.com/careers",
+      "requested_url": "https://beginlearning.com/careers",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "careers",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.082951+00:00",
+          "discovery_seq": 22,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062620+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213638+00:00",
+          "discovery_seq": 81,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894495+00:00",
+          "discovery_seq": 109,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658590+00:00",
+          "discovery_seq": 136,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764044+00:00",
+          "discovery_seq": 161,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607517+00:00",
+          "discovery_seq": 195,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002032+00:00",
+          "discovery_seq": 238,
+          "requested_url": "https://beginlearning.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722695+00:00",
+          "discovery_seq": 264,
+          "requested_url": "https://beginlearning.com/careers"
+        }
+      ]
+    },
+    {
+      "url_id": "a08ca13b66ec853bd5ef79c30d096beef7d2a3a06b594d9ed40a298ffe7cd2fb",
+      "normalized_url": "https://homerlearning.kustomer.help/",
+      "requested_url": "https://homerlearning.kustomer.help",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.083390+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062829+00:00",
+          "discovery_seq": 54,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213846+00:00",
+          "discovery_seq": 84,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894790+00:00",
+          "discovery_seq": 112,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658788+00:00",
+          "discovery_seq": 139,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764365+00:00",
+          "discovery_seq": 164,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607805+00:00",
+          "discovery_seq": 198,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002346+00:00",
+          "discovery_seq": 241,
+          "requested_url": "https://homerlearning.kustomer.help"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722916+00:00",
+          "discovery_seq": 267,
+          "requested_url": "https://homerlearning.kustomer.help"
+        }
+      ]
+    },
+    {
+      "url_id": "f7d5486b838b12bf2e08c19e8440b7e34bb4727bf4892275bb430cfd40ee4e84",
+      "normalized_url": "https://learnwithhomer.com/",
+      "requested_url": "https://learnwithhomer.com",
+      "final_url": "https://learnwithhomer.com/",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://learnwithhomer.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:46.510507+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://learnwithhomer.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.080712+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.080919+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.061283+00:00",
+          "discovery_seq": 38,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.061391+00:00",
+          "discovery_seq": 39,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.212454+00:00",
+          "discovery_seq": 67,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.212560+00:00",
+          "discovery_seq": 68,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.893460+00:00",
+          "discovery_seq": 97,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.893567+00:00",
+          "discovery_seq": 98,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.657524+00:00",
+          "discovery_seq": 125,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.657626+00:00",
+          "discovery_seq": 126,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763249+00:00",
+          "discovery_seq": 152,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763415+00:00",
+          "discovery_seq": 153,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.605707+00:00",
+          "discovery_seq": 177,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.605824+00:00",
+          "discovery_seq": 178,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/v2/onboarding/default",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:58.741726+00:00",
+          "discovery_seq": 211,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/redeem/default/0",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.051787+00:00",
+          "discovery_seq": 214,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/redeem/default/0",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.051904+00:00",
+          "discovery_seq": 215,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.000479+00:00",
+          "discovery_seq": 223,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.000612+00:00",
+          "discovery_seq": 224,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.721791+00:00",
+          "discovery_seq": 254,
+          "requested_url": "https://learnwithhomer.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.721903+00:00",
+          "discovery_seq": 255,
+          "requested_url": "https://learnwithhomer.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "ec7c8643973250f1084757b6ec0bf3d77d6955c2a1df54d59691735f76ea37f5",
+      "normalized_url": "https://learnwithhomer.com/about",
+      "requested_url": "https://learnwithhomer.com/about",
+      "final_url": "https://learnwithhomer.com/about",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.082789+00:00",
+          "discovery_seq": 21,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062553+00:00",
+          "discovery_seq": 50,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213570+00:00",
+          "discovery_seq": 80,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894422+00:00",
+          "discovery_seq": 108,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658515+00:00",
+          "discovery_seq": 135,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763976+00:00",
+          "discovery_seq": 160,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607443+00:00",
+          "discovery_seq": 194,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001963+00:00",
+          "discovery_seq": 237,
+          "requested_url": "https://learnwithhomer.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722613+00:00",
+          "discovery_seq": 263,
+          "requested_url": "https://learnwithhomer.com/about"
+        }
+      ]
+    },
+    {
+      "url_id": "7cffa284c4a8fa7bdc254a31f0b32fd32ccf9b5b8cf103f66235bff33dd9828c",
+      "normalized_url": "https://learnwithhomer.com/ages",
+      "requested_url": "https://learnwithhomer.com/ages",
+      "final_url": "https://learnwithhomer.com/ages",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.081719+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.082487+00:00",
+          "discovery_seq": 18,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062326+00:00",
+          "discovery_seq": 47,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.212949+00:00",
+          "discovery_seq": 72,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213358+00:00",
+          "discovery_seq": 77,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894126+00:00",
+          "discovery_seq": 105,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658257+00:00",
+          "discovery_seq": 132,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763761+00:00",
+          "discovery_seq": 157,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606461+00:00",
+          "discovery_seq": 184,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607237+00:00",
+          "discovery_seq": 191,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001438+00:00",
+          "discovery_seq": 230,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001747+00:00",
+          "discovery_seq": 234,
+          "requested_url": "https://learnwithhomer.com/ages"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722362+00:00",
+          "discovery_seq": 260,
+          "requested_url": "https://learnwithhomer.com/ages"
+        }
+      ]
+    },
+    {
+      "url_id": "ee0bec12a55606440099a40c34b3740467356ce98c7f575c0fa336f2502ee5d9",
+      "normalized_url": "https://learnwithhomer.com/buzz/press",
+      "requested_url": "https://learnwithhomer.com/buzz/press",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "news",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.083220+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062761+00:00",
+          "discovery_seq": 53,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213780+00:00",
+          "discovery_seq": 83,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894702+00:00",
+          "discovery_seq": 111,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658723+00:00",
+          "discovery_seq": 138,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764282+00:00",
+          "discovery_seq": 163,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607714+00:00",
+          "discovery_seq": 197,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002200+00:00",
+          "discovery_seq": 240,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722841+00:00",
+          "discovery_seq": 266,
+          "requested_url": "https://learnwithhomer.com/buzz/press"
+        }
+      ]
+    },
+    {
+      "url_id": "6b42ec79c20cd7dcb87a2fc447c704888e19ccc20365aa2337d9ed0cf86e6186",
+      "normalized_url": "https://learnwithhomer.com/categories",
+      "requested_url": "https://learnwithhomer.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://learnwithhomer.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:49.592505+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://learnwithhomer.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "0c050bafd1bd0b526ea0e69aec39bdffe23d3d880cdefff1ed1c24562e6ba935",
+      "normalized_url": "https://learnwithhomer.com/collections",
+      "requested_url": "https://learnwithhomer.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://learnwithhomer.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:49.592034+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://learnwithhomer.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "82dd823c17cbdb9e133fe4f9e0e4ffc61f4c94178ae51102a76a16e8d9d1d6a0",
+      "normalized_url": "https://learnwithhomer.com/delivery",
+      "requested_url": "https://learnwithhomer.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://learnwithhomer.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:49.592701+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://learnwithhomer.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "384b3293906c58e95a4e79b1e51234977ab58faa9f59960f4c18b5eda30ee13a",
+      "normalized_url": "https://learnwithhomer.com/faq",
+      "requested_url": "https://learnwithhomer.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://learnwithhomer.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:49.593343+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://learnwithhomer.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "45a471ef3d72d2bc3c9818fd0f3316de9c502b01e2dd876a425a58baf74da056",
+      "normalized_url": "https://learnwithhomer.com/forgot-password",
+      "requested_url": "https://learnwithhomer.com/forgot-password",
+      "final_url": "https://learnwithhomer.com/forgot-password",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/signin",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.710418+00:00",
+          "discovery_seq": 219,
+          "requested_url": "https://learnwithhomer.com/forgot-password"
+        }
+      ]
+    },
+    {
+      "url_id": "a7022f21686192ca5d9a082201175f77cc428c69c31e4c5a1c98b7351e0c7ebb",
+      "normalized_url": "https://learnwithhomer.com/gift",
+      "requested_url": "https://learnwithhomer.com/gift",
+      "final_url": "https://learnwithhomer.com/gift",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.083862+00:00",
+          "discovery_seq": 28,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063037+00:00",
+          "discovery_seq": 57,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214061+00:00",
+          "discovery_seq": 87,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895014+00:00",
+          "discovery_seq": 115,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659035+00:00",
+          "discovery_seq": 142,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764585+00:00",
+          "discovery_seq": 167,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608029+00:00",
+          "discovery_seq": 201,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002603+00:00",
+          "discovery_seq": 244,
+          "requested_url": "https://learnwithhomer.com/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723157+00:00",
+          "discovery_seq": 270,
+          "requested_url": "https://learnwithhomer.com/gift"
+        }
+      ]
+    },
+    {
+      "url_id": "ed55ad48413d6d5d577c311a75b670c1df212917342e90f6166ba7d9ac2e8928",
+      "normalized_url": "https://learnwithhomer.com/homer-affiliate-program",
+      "requested_url": "https://learnwithhomer.com/homer-affiliate-program",
+      "final_url": "https://learnwithhomer.com/homer-affiliate-program",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.083698+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062967+00:00",
+          "discovery_seq": 56,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213985+00:00",
+          "discovery_seq": 86,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894946+00:00",
+          "discovery_seq": 114,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658928+00:00",
+          "discovery_seq": 141,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764511+00:00",
+          "discovery_seq": 166,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607957+00:00",
+          "discovery_seq": 200,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002526+00:00",
+          "discovery_seq": 243,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723070+00:00",
+          "discovery_seq": 269,
+          "requested_url": "https://learnwithhomer.com/homer-affiliate-program"
+        }
+      ]
+    },
+    {
+      "url_id": "928c9f1eb3201ed46f14fdb5000ddcb41e43d5361801a78127e926f09aaacd48",
+      "normalized_url": "https://learnwithhomer.com/homer-blog",
+      "requested_url": "https://learnwithhomer.com/homer-blog",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "blog",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.081024+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.083117+00:00",
+          "discovery_seq": 23,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.061471+00:00",
+          "discovery_seq": 40,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062689+00:00",
+          "discovery_seq": 52,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.212645+00:00",
+          "discovery_seq": 69,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213711+00:00",
+          "discovery_seq": 82,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.893651+00:00",
+          "discovery_seq": 99,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894567+00:00",
+          "discovery_seq": 110,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.657706+00:00",
+          "discovery_seq": 127,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658657+00:00",
+          "discovery_seq": 137,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763512+00:00",
+          "discovery_seq": 154,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764180+00:00",
+          "discovery_seq": 162,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.605905+00:00",
+          "discovery_seq": 179,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607588+00:00",
+          "discovery_seq": 196,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/redeem/default/0",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.051989+00:00",
+          "discovery_seq": 216,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.000699+00:00",
+          "discovery_seq": 225,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002097+00:00",
+          "discovery_seq": 239,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.721984+00:00",
+          "discovery_seq": 256,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722771+00:00",
+          "discovery_seq": 265,
+          "requested_url": "https://learnwithhomer.com/homer-blog"
+        }
+      ]
+    },
+    {
+      "url_id": "f22eccee491c073ef70bf3d5e9bdc136616b6b7505d635277950d8a4ec84b245",
+      "normalized_url": "https://learnwithhomer.com/learn-and-grow",
+      "requested_url": "https://learnwithhomer.com/learn-and-grow",
+      "final_url": "https://learnwithhomer.com/learn-and-grow",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.082120+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062132+00:00",
+          "discovery_seq": 45,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213194+00:00",
+          "discovery_seq": 75,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.893960+00:00",
+          "discovery_seq": 103,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658069+00:00",
+          "discovery_seq": 130,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763605+00:00",
+          "discovery_seq": 155,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607065+00:00",
+          "discovery_seq": 189,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001600+00:00",
+          "discovery_seq": 232,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722183+00:00",
+          "discovery_seq": 258,
+          "requested_url": "https://learnwithhomer.com/learn-and-grow"
+        }
+      ]
+    },
+    {
+      "url_id": "7c31f4629de618904703ab640d025b4ef845b02ef049dd256d063f1fa6eba387",
+      "normalized_url": "https://learnwithhomer.com/onboarding",
+      "requested_url": "https://learnwithhomer.com/onboarding",
+      "final_url": "https://learnwithhomer.com/v2/onboarding/default",
+      "redirect_chain": [
+        {
+          "from": "https://learnwithhomer.com/onboarding",
+          "to": "https://learnwithhomer.com/v2/onboarding/default"
+        }
+      ],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.081307+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.081876+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062056+00:00",
+          "discovery_seq": 44,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.212779+00:00",
+          "discovery_seq": 70,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213024+00:00",
+          "discovery_seq": 73,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.893887+00:00",
+          "discovery_seq": 102,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.605990+00:00",
+          "discovery_seq": 180,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606063+00:00",
+          "discovery_seq": 181,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606907+00:00",
+          "discovery_seq": 187,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/signin",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.710657+00:00",
+          "discovery_seq": 220,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.000782+00:00",
+          "discovery_seq": 226,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001337+00:00",
+          "discovery_seq": 229,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722077+00:00",
+          "discovery_seq": 257,
+          "requested_url": "https://learnwithhomer.com/onboarding"
+        }
+      ]
+    },
+    {
+      "url_id": "24113732506ef52b94f7741e5d1c6059f41d0da08d0ef1e4b99721d6d967f9d9",
+      "normalized_url": "https://learnwithhomer.com/onboarding/annual",
+      "requested_url": "https://learnwithhomer.com/onboarding/annual",
+      "final_url": "https://learnwithhomer.com/v2/onboarding/default",
+      "redirect_chain": [
+        {
+          "from": "https://learnwithhomer.com/onboarding/annual",
+          "to": "https://learnwithhomer.com/v2/onboarding/default"
+        }
+      ],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606546+00:00",
+          "discovery_seq": 185,
+          "requested_url": "https://learnwithhomer.com/onboarding/annual"
+        }
+      ]
+    },
+    {
+      "url_id": "e70f742297cc75ad14d484007a5d3fe5e1ce97448dcc9ade181b65d9fbf9d320",
+      "normalized_url": "https://learnwithhomer.com/onboarding/monthly",
+      "requested_url": "https://learnwithhomer.com/onboarding/monthly",
+      "final_url": "https://learnwithhomer.com/v2/onboarding/default",
+      "redirect_chain": [
+        {
+          "from": "https://learnwithhomer.com/onboarding/monthly",
+          "to": "https://learnwithhomer.com/v2/onboarding/default"
+        }
+      ],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606727+00:00",
+          "discovery_seq": 186,
+          "requested_url": "https://learnwithhomer.com/onboarding/monthly"
+        }
+      ]
+    },
+    {
+      "url_id": "cf2275bd342e57b6fee0a7ac79156f2a227e2e0ad41239801d52f6dcd148808f",
+      "normalized_url": "https://learnwithhomer.com/payment",
+      "requested_url": "https://learnwithhomer.com/payment",
+      "final_url": "https://learnwithhomer.com/",
+      "redirect_chain": [
+        {
+          "from": "https://learnwithhomer.com/payment",
+          "to": "https://learnwithhomer.com/"
+        }
+      ],
+      "classification": "help_center",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://learnwithhomer.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:49.592874+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://learnwithhomer.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "cec8b7356f511c9dee8f86196fa09158e2d2dce27ea0c71518f5c51ef582b65c",
+      "normalized_url": "https://learnwithhomer.com/pricing",
+      "requested_url": "https://learnwithhomer.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://learnwithhomer.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:49.593526+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://learnwithhomer.com/pricing"
+        }
+      ]
+    },
+    {
+      "url_id": "83c6319a3d2fc2f109b64395fb71d132aadb55ead71005d8bcfef27a4489c52a",
+      "normalized_url": "https://learnwithhomer.com/redeem",
+      "requested_url": "https://learnwithhomer.com/redeem",
+      "final_url": "https://learnwithhomer.com/redeem/default/0",
+      "redirect_chain": [
+        {
+          "from": "https://learnwithhomer.com/redeem",
+          "to": "https://learnwithhomer.com/redeem/default/0"
+        }
+      ],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.084007+00:00",
+          "discovery_seq": 29,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063111+00:00",
+          "discovery_seq": 58,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214128+00:00",
+          "discovery_seq": 88,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895089+00:00",
+          "discovery_seq": 116,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659117+00:00",
+          "discovery_seq": 143,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764654+00:00",
+          "discovery_seq": 168,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608100+00:00",
+          "discovery_seq": 202,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002676+00:00",
+          "discovery_seq": 245,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723251+00:00",
+          "discovery_seq": 271,
+          "requested_url": "https://learnwithhomer.com/redeem"
+        }
+      ]
+    },
+    {
+      "url_id": "33d5476d1a6329b79bbd40a197a9190151b802413615b611c364f2f83fcd81bf",
+      "normalized_url": "https://learnwithhomer.com/signin",
+      "requested_url": "https://learnwithhomer.com/signin",
+      "final_url": "https://learnwithhomer.com/signin",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.083551+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062896+00:00",
+          "discovery_seq": 55,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213910+00:00",
+          "discovery_seq": 85,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894871+00:00",
+          "discovery_seq": 113,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658858+00:00",
+          "discovery_seq": 140,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764440+00:00",
+          "discovery_seq": 165,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607887+00:00",
+          "discovery_seq": 199,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002441+00:00",
+          "discovery_seq": 242,
+          "requested_url": "https://learnwithhomer.com/signin"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722995+00:00",
+          "discovery_seq": 268,
+          "requested_url": "https://learnwithhomer.com/signin"
+        }
+      ]
+    },
+    {
+      "url_id": "b0b4be65db80ab2bcf3d7ba7a9e52a9e8c1212e6100a4dd946c831e410a8ed71",
+      "normalized_url": "https://learnwithhomer.com/subjects",
+      "requested_url": "https://learnwithhomer.com/subjects",
+      "final_url": "https://learnwithhomer.com/subjects",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.081530+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.082555+00:00",
+          "discovery_seq": 19,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062411+00:00",
+          "discovery_seq": 48,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.212869+00:00",
+          "discovery_seq": 71,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213431+00:00",
+          "discovery_seq": 78,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894252+00:00",
+          "discovery_seq": 106,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658338+00:00",
+          "discovery_seq": 133,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763834+00:00",
+          "discovery_seq": 158,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607310+00:00",
+          "discovery_seq": 192,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001822+00:00",
+          "discovery_seq": 235,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722458+00:00",
+          "discovery_seq": 261,
+          "requested_url": "https://learnwithhomer.com/subjects"
+        }
+      ]
+    },
+    {
+      "url_id": "80d298b21e74f06cacec9b22cb6c7cfb66d6616feb3b185a597676ff8a0c504a",
+      "normalized_url": "https://learnwithhomer.com/v2/onboarding/gift",
+      "requested_url": "https://learnwithhomer.com/v2/onboarding/gift",
+      "final_url": "https://learnwithhomer.com/v2/onboarding/gift",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.657782+00:00",
+          "discovery_seq": 128,
+          "requested_url": "https://learnwithhomer.com/v2/onboarding/gift"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.657984+00:00",
+          "discovery_seq": 129,
+          "requested_url": "https://learnwithhomer.com/v2/onboarding/gift"
+        }
+      ]
+    },
+    {
+      "url_id": "226033e3f8de82e390cfda104481725a5f546691e6570ab685b8e63c693738d3",
+      "normalized_url": "https://learnwithhomer.com/why-choose-homer",
+      "requested_url": "https://learnwithhomer.com/why-choose-homer",
+      "final_url": "https://learnwithhomer.com/why-choose-homer",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.081954+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.061788+00:00",
+          "discovery_seq": 42,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213097+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606992+00:00",
+          "discovery_seq": 188,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001521+00:00",
+          "discovery_seq": 231,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer"
+        }
+      ]
+    },
+    {
+      "url_id": "6bd844ddd06d3574d31ad1a3159e2f71785974860326faa3d6c270349ebca122",
+      "normalized_url": "https://learnwithhomer.com/why-choose-homer/",
+      "requested_url": "https://learnwithhomer.com/why-choose-homer/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.082625+00:00",
+          "discovery_seq": 20,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062489+00:00",
+          "discovery_seq": 49,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213500+00:00",
+          "discovery_seq": 79,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894347+00:00",
+          "discovery_seq": 107,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658433+00:00",
+          "discovery_seq": 134,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763907+00:00",
+          "discovery_seq": 159,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607378+00:00",
+          "discovery_seq": 193,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001891+00:00",
+          "discovery_seq": 236,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722540+00:00",
+          "discovery_seq": 262,
+          "requested_url": "https://learnwithhomer.com/why-choose-homer/"
+        }
+      ]
+    },
+    {
+      "url_id": "a10a5daa41722127f325be8aae551075111b1980702948dbf133a55493f1cd51",
+      "normalized_url": "https://static.learnwithhomer.com/deployedassets/63b70ba/static/pdf/Efficacy%20Study%20HOMER.pdf",
+      "requested_url": "https://static.learnwithhomer.com/deployedassets/63b70ba/static/pdf/Efficacy%20Study%20HOMER.pdf",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001112+00:00",
+          "discovery_seq": 228,
+          "requested_url": "https://static.learnwithhomer.com/deployedassets/63b70ba/static/pdf/Efficacy%20Study%20HOMER.pdf"
+        }
+      ]
+    },
+    {
+      "url_id": "7e9934c2e555389930186aa926a1e7abae1496ca7aa57b768052af7b885a9291",
+      "normalized_url": "https://static.learnwithhomer.com/deployedassets/63b70ba/static/pdf/Research%20Behind%20HOMER.pdf",
+      "requested_url": "https://static.learnwithhomer.com/deployedassets/63b70ba/static/pdf/Research%20Behind%20HOMER.pdf",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.000872+00:00",
+          "discovery_seq": 227,
+          "requested_url": "https://static.learnwithhomer.com/deployedassets/63b70ba/static/pdf/Research%20Behind%20HOMER.pdf"
+        }
+      ]
+    },
+    {
+      "url_id": "4091fa79a63c11d3f705751b4db15f82c4c7afc371deb0a3a638e7971fa5a50d",
+      "normalized_url": "https://twitter.com/LearnWithHomer",
+      "requested_url": "https://twitter.com/LearnWithHomer",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.084860+00:00",
+          "discovery_seq": 34,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063522+00:00",
+          "discovery_seq": 63,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214503+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895495+00:00",
+          "discovery_seq": 121,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659526+00:00",
+          "discovery_seq": 148,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764995+00:00",
+          "discovery_seq": 173,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608535+00:00",
+          "discovery_seq": 207,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.003047+00:00",
+          "discovery_seq": 250,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723629+00:00",
+          "discovery_seq": 276,
+          "requested_url": "https://twitter.com/LearnWithHomer"
+        }
+      ]
+    },
+    {
+      "url_id": "09759c00b6a787dfc62c735e1d0468e95e4ff16da6f5b2383b892b5cb2858835",
+      "normalized_url": "https://www.beginlearning.com/",
+      "requested_url": "https://www.beginlearning.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.061874+00:00",
+          "discovery_seq": 43,
+          "requested_url": "https://www.beginlearning.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "d112c3bda176b38317896a593d526036645d807f7ab3e56c2d26ea6f578ddae8",
+      "normalized_url": "https://www.beginlearning.com/privacy-policy/",
+      "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.085384+00:00",
+          "discovery_seq": 37,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063733+00:00",
+          "discovery_seq": 66,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214729+00:00",
+          "discovery_seq": 96,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895713+00:00",
+          "discovery_seq": 124,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659746+00:00",
+          "discovery_seq": 151,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.765249+00:00",
+          "discovery_seq": 176,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608754+00:00",
+          "discovery_seq": 210,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/v2/onboarding/default",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:58.741928+00:00",
+          "discovery_seq": 213,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/redeem/default/0",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.052234+00:00",
+          "discovery_seq": 218,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/signin",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.710841+00:00",
+          "discovery_seq": 222,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.003300+00:00",
+          "discovery_seq": 253,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723856+00:00",
+          "discovery_seq": 279,
+          "requested_url": "https://www.beginlearning.com/privacy-policy/#homer-section"
+        }
+      ]
+    },
+    {
+      "url_id": "ee7937c8fe37df3bda3f6ea61d033d537ab91ce81ddca1e8701d1c3cf735f5e6",
+      "normalized_url": "https://www.beginlearning.com/sesame-digital/pdp",
+      "requested_url": "https://www.beginlearning.com/sesame-digital/pdp",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.082317+00:00",
+          "discovery_seq": 17,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.062250+00:00",
+          "discovery_seq": 46,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.213283+00:00",
+          "discovery_seq": 76,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.894058+00:00",
+          "discovery_seq": 104,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.658173+00:00",
+          "discovery_seq": 131,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.763683+00:00",
+          "discovery_seq": 156,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.607154+00:00",
+          "discovery_seq": 190,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.001673+00:00",
+          "discovery_seq": 233,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.722282+00:00",
+          "discovery_seq": 259,
+          "requested_url": "https://www.beginlearning.com/sesame-digital/pdp"
+        }
+      ]
+    },
+    {
+      "url_id": "e8b34d60859104407be25e03c1c5cd89bfcb88cf2931eed0e96f61a9fb8b0946",
+      "normalized_url": "https://www.beginlearning.com/terms-of-use/",
+      "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.085199+00:00",
+          "discovery_seq": 36,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063664+00:00",
+          "discovery_seq": 65,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214655+00:00",
+          "discovery_seq": 95,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895639+00:00",
+          "discovery_seq": 123,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659671+00:00",
+          "discovery_seq": 150,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.765159+00:00",
+          "discovery_seq": 175,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608681+00:00",
+          "discovery_seq": 209,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/v2/onboarding/default",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:58.741845+00:00",
+          "discovery_seq": 212,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/redeem/default/0",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.052086+00:00",
+          "discovery_seq": 217,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/signin",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:01.710751+00:00",
+          "discovery_seq": 221,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.003223+00:00",
+          "discovery_seq": 252,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723778+00:00",
+          "discovery_seq": 278,
+          "requested_url": "https://www.beginlearning.com/terms-of-use/#homer-section"
+        }
+      ]
+    },
+    {
+      "url_id": "cfec015973c97c839843702fdd10612d540c56fbb2162c497f226eaa4e84e895",
+      "normalized_url": "https://www.facebook.com/learnwithhomer",
+      "requested_url": "https://www.facebook.com/learnwithhomer",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.084710+00:00",
+          "discovery_seq": 33,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063452+00:00",
+          "discovery_seq": 62,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214430+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895427+00:00",
+          "discovery_seq": 120,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659458+00:00",
+          "discovery_seq": 147,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764926+00:00",
+          "discovery_seq": 172,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608465+00:00",
+          "discovery_seq": 206,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002969+00:00",
+          "discovery_seq": 249,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723555+00:00",
+          "discovery_seq": 275,
+          "requested_url": "https://www.facebook.com/learnwithhomer"
+        }
+      ]
+    },
+    {
+      "url_id": "696ac2ae173078734000b01d66631abe51ac516803d197f615c68046bc54f489",
+      "normalized_url": "https://www.instagram.com/learnwithhomer/",
+      "requested_url": "https://www.instagram.com/learnwithhomer/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.084553+00:00",
+          "discovery_seq": 32,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063380+00:00",
+          "discovery_seq": 61,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214364+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895359+00:00",
+          "discovery_seq": 119,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659382+00:00",
+          "discovery_seq": 146,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764861+00:00",
+          "discovery_seq": 171,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608396+00:00",
+          "discovery_seq": 205,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002887+00:00",
+          "discovery_seq": 248,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723486+00:00",
+          "discovery_seq": 274,
+          "requested_url": "https://www.instagram.com/learnwithhomer/"
+        }
+      ]
+    },
+    {
+      "url_id": "a65a9e02534e2490cd5057b1027973d5b6e409dd058db27a5bc2ddf87867eacb",
+      "normalized_url": "https://www.kidsafeseal.com/",
+      "requested_url": "https://www.kidsafeseal.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606247+00:00",
+          "discovery_seq": 183,
+          "requested_url": "https://www.kidsafeseal.com"
+        }
+      ]
+    },
+    {
+      "url_id": "63b510b01f3e61e58b180c67fb9e57fab70211b268cbd3ce3a0424af925d58b6",
+      "normalized_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html",
+      "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.085006+00:00",
+          "discovery_seq": 35,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063595+00:00",
+          "discovery_seq": 64,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214573+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895566+00:00",
+          "discovery_seq": 122,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659601+00:00",
+          "discovery_seq": 149,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.765070+00:00",
+          "discovery_seq": 174,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.606158+00:00",
+          "discovery_seq": 182,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608604+00:00",
+          "discovery_seq": 208,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.003120+00:00",
+          "discovery_seq": 251,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723705+00:00",
+          "discovery_seq": 277,
+          "requested_url": "https://www.kidsafeseal.com/certifiedproducts/homer_learnandgrow_app.html"
+        }
+      ]
+    },
+    {
+      "url_id": "2bd06fb296a4793cc3104fed4a73e4e9f863eb26b70ce177fea738a29ba8afeb",
+      "normalized_url": "https://www.learnwithhomer.com/homer-blog/activities/",
+      "requested_url": "https://www.learnwithhomer.com/homer-blog/activities/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "blog",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.061550+00:00",
+          "discovery_seq": 41,
+          "requested_url": "https://www.learnwithhomer.com/homer-blog/activities/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.893729+00:00",
+          "discovery_seq": 100,
+          "requested_url": "https://www.learnwithhomer.com/homer-blog/activities/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.893810+00:00",
+          "discovery_seq": 101,
+          "requested_url": "https://www.learnwithhomer.com/homer-blog/activities/"
+        }
+      ]
+    },
+    {
+      "url_id": "6ffb3f7f1f4dcf6f6c5c718b2306ea52c9b877cfb7494e492292be7fee88c53e",
+      "normalized_url": "https://www.pinterest.com/LearnWithHomer/",
+      "requested_url": "https://www.pinterest.com/LearnWithHomer/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.084390+00:00",
+          "discovery_seq": 31,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063301+00:00",
+          "discovery_seq": 60,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214297+00:00",
+          "discovery_seq": 90,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895287+00:00",
+          "discovery_seq": 118,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659307+00:00",
+          "discovery_seq": 145,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764793+00:00",
+          "discovery_seq": 170,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608313+00:00",
+          "discovery_seq": 204,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002820+00:00",
+          "discovery_seq": 247,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723409+00:00",
+          "discovery_seq": 273,
+          "requested_url": "https://www.pinterest.com/LearnWithHomer/"
+        }
+      ]
+    },
+    {
+      "url_id": "49624b033f40be50adf27d5bead5f3363e416081cd0a1418346e322a68eabec9",
+      "normalized_url": "https://www.youtube.com/user/speakaboos",
+      "requested_url": "https://www.youtube.com/user/speakaboos",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:50.084218+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:51.063214+00:00",
+          "discovery_seq": 59,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.214224+00:00",
+          "discovery_seq": 89,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/ages",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:53.895198+00:00",
+          "discovery_seq": 117,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/gift",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:55.659221+00:00",
+          "discovery_seq": 144,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/homer-affiliate-program",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:56.764727+00:00",
+          "discovery_seq": 169,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/learn-and-grow",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:06:57.608226+00:00",
+          "discovery_seq": 203,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/subjects",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.002751+00:00",
+          "discovery_seq": 246,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://learnwithhomer.com/why-choose-homer",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T08:07:03.723332+00:00",
+          "discovery_seq": 272,
+          "requested_url": "https://www.youtube.com/user/speakaboos"
+        }
+      ]
+    }
+  ]
+}
