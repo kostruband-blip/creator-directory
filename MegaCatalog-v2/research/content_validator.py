@@ -22,7 +22,12 @@
                     HTTP-кода целевого URL, если он определён.
 """
 
+import hashlib
+import json
+import os
 import re
+import uuid
+from pathlib import Path
 
 # Статусы содержимого.
 VALID_CONTENT = "valid_content"
@@ -449,3 +454,107 @@ def classify_fetch_failure(error) -> dict:
         "usable": False,
         "reason": "connection_timeout" if isinstance(error, str) and error.lower().startswith("connection timeout") else type(error).__name__,
     }
+
+
+# --- Межпроцессный кэш classify_page() в каталоге текущего запуска ---
+#
+# Кэш лежит в <run_dir>/classify-cache/<key>.json. Ключ — SHA-256 от:
+#   (а) канонической JSON-сериализации фактического аргумента page (sort_keys=True,
+#       без нормализации текста, без URL/пути/mtime);
+#   (б) CLASSIFIER_VERSION;
+#   (в) канонической JSON-сериализации параметров, влияющих на классификацию.
+# Файл пишется во временный файл в том же каталоге и атомарно заменяется os.replace.
+# Повреждённый, неполный или несовместимый файл — промах. Любая ошибка кэша не
+# влияет на результат: возвращается обычный classify_page().
+#
+# Версию CLASSIFIER_VERSION нужно поднимать при любом изменении логики classify_page().
+
+CLASSIFIER_VERSION = "classify_page-v1"
+CACHE_FORMAT_VERSION = 1
+CACHE_DIR_NAME = "classify-cache"
+_CACHE_REQUIRED_KEYS = ("content_status", "target_http_status", "proxy_http_status", "usable", "reason")
+
+
+def _canonical_sha256(obj) -> str:
+    data = json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+
+def _classify_cache_key(page: dict, params) -> str:
+    arg_sha = _canonical_sha256(page)
+    params_sha = _canonical_sha256(params if params is not None else {})
+    return hashlib.sha256(
+        f"{CLASSIFIER_VERSION}\n{arg_sha}\n{params_sha}".encode("utf-8")
+    ).hexdigest()
+
+
+def _valid_cached_result(entry, key: str):
+    """Результат из записи кэша, если формат, версия, ключ и поля корректны; иначе None."""
+    if not isinstance(entry, dict):
+        return None
+    if (entry.get("format") != CACHE_FORMAT_VERSION
+            or entry.get("classifier_version") != CLASSIFIER_VERSION
+            or entry.get("key") != key):
+        return None
+    result = entry.get("result")
+    if not isinstance(result, dict) or any(k not in result for k in _CACHE_REQUIRED_KEYS):
+        return None
+    if not isinstance(result["usable"], bool) or not isinstance(result["content_status"], str):
+        return None
+    return result
+
+
+def _read_classify_cache(path: Path, key: str):
+    try:
+        entry = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return _valid_cached_result(entry, key)
+
+
+def _write_classify_cache(cache_dir: Path, path: Path, key: str, result: dict) -> None:
+    tmp = cache_dir / f".{key}.{uuid.uuid4().hex}.tmp"
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        payload = json.dumps({
+            "format": CACHE_FORMAT_VERSION,
+            "classifier_version": CLASSIFIER_VERSION,
+            "key": key,
+            "result": result,
+        }, ensure_ascii=False, sort_keys=True)
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+        os.replace(tmp, path)
+    except OSError:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+
+
+def classify_page_cached(page: dict, run_dir, *, params=None, classify=None) -> dict:
+    """classify_page() с межпроцессным кэшем в каталоге запуска run_dir.
+
+    classify — необязательная подмена классификатора (для тестов); по умолчанию
+    используется classify_page. Ошибки кэша (чтение, запись, ключ) не прерывают
+    классификацию: возвращается результат обычного классификатора.
+    """
+    classify = classify or classify_page
+    if run_dir is None:
+        return classify(page)
+    try:
+        key = _classify_cache_key(page, params)
+        cache_dir = Path(run_dir) / CACHE_DIR_NAME
+        path = cache_dir / f"{key}.json"
+        hit = _read_classify_cache(path, key)
+    except Exception:  # кэш не должен ломать исследование
+        cache_dir, path, key, hit = None, None, None, None
+    if hit is not None:
+        return hit
+    result = classify(page)
+    if key is not None:
+        try:
+            _write_classify_cache(cache_dir, path, key, result)
+        except Exception:  # ошибка записи не меняет результат
+            pass
+    return result
