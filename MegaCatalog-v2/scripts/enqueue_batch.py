@@ -2,6 +2,7 @@ from scripts.paths_cfg import mc_data, mc_root
 import hashlib, json, os, pathlib, re
 from datetime import datetime, timezone
 from research.gemini_dispatcher import generate_content
+from scripts import discovery_topics as dt
 from scripts.pipeline_guards import (
     blocked_slugs, drop_blocked_items, http_candidate_kept, normalize_slug,
     parse_json_resilient, probe_candidate_url,
@@ -52,6 +53,13 @@ if _lt_path.exists():
     _lt_pick = [m for m in (_lt_raw.get("missing") or [])
                 if normalize_slug(m.get("slug")) not in _blocked
                 and m.get("slug") not in existing and str(m.get("name") or "").strip().lower() not in existing][:max(n * 3, n + 4)]
+
+# Пул поисковых подтем рядом с очередью. Для запуска берём следующую активную подтему;
+# если активных нет, используем MC_TOPIC (прежнее поведение).
+topics_path = qp.parent / "discovery-topics.json"
+topic_pool = dt.load_pool(topics_path)
+_topic_idx = dt.pick_next(topic_pool["items"])
+topic_text = os.environ.get("MC_TOPIC", "") if _topic_idx is None else topic_pool["items"][_topic_idx]["topic"]
 
 # Счётчики ENQUEUE_STATS: каждый рассмотренный кандидат попадает ровно в один класс.
 stats = {"generated": 0, "added": 0, "skipped_existing": 0, "skipped_blocked": 0,
@@ -133,7 +141,7 @@ def _parse_items(text):
 
 def _suggest_prompt(count, exclusions):
     return (
-        f"Suggest {max(count * 3, count + 4)} real, distinct tools for: {os.environ['MC_TOPIC']}. "
+        f"Suggest {max(count * 3, count + 4)} real, distinct tools for: {topic_text}. "
         f"Exclude all of these: {sorted(exclusions)}. "
         'Return JSON array only: [{"name":"...","slug":"lowercase-hyphen","url":"https://..."}]'
     )
@@ -219,6 +227,25 @@ if _lt_path.exists() and _lt_pick:
 
 qp.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
 print("BATCH QUEUED:", added)
+# --- Обновление пула подтем по итогам запуска и не более одного расширения.
+if _topic_idx is not None:
+    _item = topic_pool["items"][_topic_idx]
+    _status = dt.record_run(_item, stats["generated"], stats["added"])
+    print("DISCOVERY_TOPIC:", json.dumps({"topic": _item["topic"], "status": _status,
+          "runs": _item["runs"], "added": stats["added"], "generated": stats["generated"]}, ensure_ascii=False))
+if dt.active_count(topic_pool["items"]) < dt.MIN_ACTIVE:
+    try:
+        _res = generate_content(dt.expansion_prompt([it["topic"] for it in topic_pool["items"]], dt.EXPAND_MAX),
+                                temperature=0.5, max_output_tokens=1024, system_instruction="Return valid JSON array only.")
+        _cands = dt.extract_candidates(parse_json_resilient(_res["text"]))
+        _room = dt.TOPICS_CAP - dt.active_count(topic_pool["items"])
+        _new = dt.filter_expansion(topic_pool["items"], _cands, _room)
+        topic_pool["items"].extend(dt.new_item(t) for t in _new)
+        print("DISCOVERY_TOPICS_EXPANDED:", len(_new))
+    except Exception as _exc:
+        print("DISCOVERY_TOPICS_EXPAND_FAILED:", type(_exc).__name__)
+dt.save_pool(topics_path, topic_pool)
+
 _enqueue_stats = {
     "requested": n,
     "generated": stats["generated"],

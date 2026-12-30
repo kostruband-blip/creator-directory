@@ -37,6 +37,19 @@ def safe_target(value):
     return _CONTROL_RE.sub("", result)
 
 
+def unsafe_error_detail(error):
+    """Санитизированный текст UnsafeURL для архива (None для остальных исключений).
+
+    Каждый http(s)-URL внутри текста заменяется на scheme://host[:port]/path
+    (без userinfo, query и fragment), управляющие символы удаляются.
+    """
+    if not isinstance(error, UnsafeURL):
+        return None
+    text = _CONTROL_RE.sub("", str(error))
+    text = re.sub(r"https?://[^\s]+", lambda m: safe_target(m.group(0)) or "<url>", text)
+    return text or None
+
+
 def _unsafe(code, value=None):
     """UnsafeURL с подкодом отказа и санитизированной целью (политика не меняется)."""
     target = safe_target(value) if value is not None else ""
