@@ -1528,6 +1528,48 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
     return kept, materials, results, diagnostics
 
 
+def _status_count_in_jsonl(path: Path, status: str) -> int:
+    """Число записей registry (discovery-urls.jsonl) с заданным fetch_status.
+
+    not_selected не попадает в fetch_results (такие URL не запрашивались из-за
+    бюджета), поэтому считаем его по реестру обнаружения, который пишет finish().
+    """
+    if not path.exists():
+        return 0
+    count = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip() and json.loads(line).get("fetch_status") == status:
+            count += 1
+    return count
+
+
+def _fetch_summary(fetch_results: list, not_selected_count: int = 0) -> dict:
+    """Единая сводка получения для ветки без пригодных страниц и успешной ветки.
+
+    not_fetched_candidates = записи fetch_results (not_fetched, static_asset без
+    raw_http) + not_selected из реестра. attempted_page_urls вычитает только
+    записи, которые реально есть в fetch_results.
+    """
+    not_fetched_in_results = sum(
+        r.get("content_status") in {"not_fetched", "static_asset"} and not r.get("raw_http")
+        for r in fetch_results
+    )
+    return {
+        "total_requests": len(fetch_results),
+        "not_fetched_candidates": not_fetched_in_results + not_selected_count,
+        "not_selected_candidates": not_selected_count,
+        "attempted_page_urls": len(fetch_results) - not_fetched_in_results,
+        "fetched": sum(1 for r in fetch_results if r.get("status") == "fetched"),
+        "failed": sum(1 for r in fetch_results if r.get("status") == "failed"),
+        "duplicate_text": sum(1 for r in fetch_results if r.get("content_status") == "duplicate_content"),
+        "duplicate_url": sum(1 for r in fetch_results if r.get("status") == "duplicate_url"),
+        "soft_404": sum(1 for r in fetch_results if r.get("content_status") == "soft_404"),
+        "generic_shell": sum(1 for r in fetch_results if r.get("content_status") == "generic_shell"),
+        "empty_content": sum(1 for r in fetch_results if r.get("content_status") == "empty_content"),
+        "http_error": sum(1 for r in fetch_results if r.get("content_status") == "http_error"),
+    }
+
+
 def process_one():
     queue = CandidateQueue()
     item = queue.claim_next()
@@ -1558,18 +1600,14 @@ def process_one():
         run_id = root.name
         pages, material, fetch_results, fetch_diagnostics = _collect_run_pages(
             item, record, root, run_id)
-        soft_404_count = sum(r.get("content_status") == "soft_404" for r in fetch_results)
-        shell_count = sum(r.get("content_status") == "generic_shell" for r in fetch_results)
-        duplicate_text_count = sum(r.get("content_status") == "duplicate_content" for r in fetch_results)
-        not_fetched_count = sum(r.get("content_status") in {"not_fetched", "static_asset"} and not r.get("raw_http") for r in fetch_results)
+        fetch_summary = _fetch_summary(
+            fetch_results, _status_count_in_jsonl(root / "discovery-urls.jsonl", "not_selected"))
+        duplicate_text_count = fetch_summary["duplicate_text"]
         if not pages:
             # Persist diagnostics even when no model/claim extraction is possible.
             (root / "report.json").write_text(json.dumps({
                 "run_id":run_id, "fetch_results":fetch_results,
-                "fetch_summary": {"total_requests":len(fetch_results), "not_fetched_candidates":not_fetched_count,
-                    "attempted_page_urls":len(fetch_results)-not_fetched_count, "soft_404":soft_404_count,
-                    "fetched":0,"failed":sum(r.get("status")=="failed" for r in fetch_results),
-                    "generic_shell":shell_count,"duplicate_text":duplicate_text_count},
+                "fetch_summary": fetch_summary,
                 "claims_accepted_after_exact_quote_check":0,
                 "status":"no_usable_sources"},ensure_ascii=False,indent=2)+"\n")
             raise RuntimeError("No source pages could be collected")
@@ -1975,19 +2013,7 @@ def process_one():
             "source_diagnostics": fetch_diagnostics,
             "alternative_diagnostics": alternative_diagnostics,
             # Блок B/F: сводка по статусам получения.
-            "fetch_summary": {
-                "total_requests": len(fetch_results),
-                "not_fetched_candidates": not_fetched_count,
-                "attempted_page_urls": len(fetch_results)-not_fetched_count,
-                "fetched": sum(1 for r in fetch_results if r.get("status") == "fetched"),
-                "failed": sum(1 for r in fetch_results if r.get("status") == "failed"),
-                "duplicate_text": duplicate_text_count,
-                "duplicate_url": sum(1 for r in fetch_results if r.get("status") == "duplicate_url"),
-                "soft_404": soft_404_count,
-                "generic_shell": shell_count,
-                "empty_content": sum(1 for r in fetch_results if r.get("content_status") == "empty_content"),
-                "http_error": sum(1 for r in fetch_results if r.get("content_status") == "http_error"),
-            },
+            "fetch_summary": fetch_summary,
             "duplicate_text_pages_skipped": duplicate_text_count,
             "gemini_model": gemini_result.get("model"),
             "gemini_usage": gemini_result.get("response", {}).get(

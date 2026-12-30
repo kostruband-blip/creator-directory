@@ -38,7 +38,6 @@ const qg = await load("quality-gate");
 
 const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 const today = nowIso.slice(0, 10);
-const reviewAfter = "2027-01-19";
 
 const entries = [];
 for (const slug of slugs) {

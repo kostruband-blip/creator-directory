@@ -349,7 +349,11 @@ def classify_page(page: dict) -> dict:
         proxy_title = re.search(r"^Title:[ \t]*(.+)$",raw.split("Markdown Content:",1)[0],re.M)
         if proxy_title:title = proxy_title.group(1)
     block = re.compile(r"(?:verify (?:that )?you are (?:a )?human|just a moment|access denied|captcha|checking your browser)", re.I)
-    if block.search(title) or block.match(body_for_check) or re.search(r"cf-chl-|challenge-platform", str(page.get("html") or ""), re.I):
+    # Явные фразы проверки (в заголовке или в начале текста) блокируют страницу
+    # любой длины. HTML-маркер cf-chl-/challenge-platform встречается и на обычных
+    # страницах за Cloudflare, поэтому блокирует только страницу без содержательного текста.
+    html_marker = bool(re.search(r"cf-chl-|challenge-platform", str(page.get("html") or ""), re.I))
+    if block.search(title) or block.match(body_for_check) or (html_marker and not substantive):
         return {"content_status": HTTP_ERROR, "target_http_status": target_status,
                 "proxy_http_status": proxy_status, "usable": False,
                 "reason": "challenge_or_access_denied"}

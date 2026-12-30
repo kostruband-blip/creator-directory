@@ -1,0 +1,579 @@
+[
+  {
+    "url": "https://www.getepic.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "b357f9a4cb6073028e357ba17d6e999fbef098172418a281863f9ac41ba00c95",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/robots.txt",
+        "elapsed_ms": 330,
+        "outcome": "received",
+        "request_id": "b357f9a4cb6073028e357ba17d6e999fbef098172418a281863f9ac41ba00c95",
+        "root_request_id": "b357f9a4cb6073028e357ba17d6e999fbef098172418a281863f9ac41ba00c95",
+        "attempt_request_id": "b357f9a4cb6073028e357ba17d6e999fbef098172418a281863f9ac41ba00c95",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0978e83b01435222f98b295243dd23c8299c248ba90f1c7b0a0f17d62a4ec925",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/b357f9a4cb6073028e357ba17d6e999fbef098172418a281863f9ac41ba00c95-8a9dded105c143b8-0.body",
+      "bytes": 1452,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 16
+  },
+  {
+    "url": "https://www.getepic.com/impaste.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a8c384399203a41297cc93f28176a5459baae9a82e50899c770def64b27b9b9e",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste.xml",
+        "elapsed_ms": 309,
+        "outcome": "received",
+        "request_id": "a8c384399203a41297cc93f28176a5459baae9a82e50899c770def64b27b9b9e",
+        "root_request_id": "a8c384399203a41297cc93f28176a5459baae9a82e50899c770def64b27b9b9e",
+        "attempt_request_id": "a8c384399203a41297cc93f28176a5459baae9a82e50899c770def64b27b9b9e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c7fcbe62bdba4420b541661683c4ae54afd925d3636662d6f3630d7d873fc7e8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/a8c384399203a41297cc93f28176a5459baae9a82e50899c770def64b27b9b9e-628af0cc11e522b9-0.body",
+      "bytes": 1002,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 10
+  },
+  {
+    "url": "https://www.getepic.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1dd7c9d2af4f49e40b0e9ec294d5166c58a2401c3157e21d44d1c74cc2484c30",
+    "run_id": "20261230-074907-913185",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "1dd7c9d2af4f49e40b0e9ec294d5166c58a2401c3157e21d44d1c74cc2484c30",
+        "root_request_id": "1dd7c9d2af4f49e40b0e9ec294d5166c58a2401c3157e21d44d1c74cc2484c30",
+        "attempt_request_id": "1dd7c9d2af4f49e40b0e9ec294d5166c58a2401c3157e21d44d1c74cc2484c30",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.getepic.com/sitemap.xml",
+        "received_at": "2026-12-30T07:49:08Z",
+        "elapsed_ms": 240,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "5e1e73d7eb9c632cd44a183651c7103d13a90830ce6bb45a0889a143451f97a8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/1dd7c9d2af4f49e40b0e9ec294d5166c58a2401c3157e21d44d1c74cc2484c30-2b085a8d81d8560b-0.body",
+      "bytes": 179,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.getepic.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.getepic.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "af16e5882bbefded71b7a862111741312305d5db95b3ec74394d52700444c604",
+    "run_id": "20261230-074907-913185",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "af16e5882bbefded71b7a862111741312305d5db95b3ec74394d52700444c604",
+        "root_request_id": "af16e5882bbefded71b7a862111741312305d5db95b3ec74394d52700444c604",
+        "attempt_request_id": "af16e5882bbefded71b7a862111741312305d5db95b3ec74394d52700444c604",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.getepic.com/sitemap_index.xml",
+        "received_at": "2026-12-30T07:49:09Z",
+        "elapsed_ms": 249,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "5e1e73d7eb9c632cd44a183651c7103d13a90830ce6bb45a0889a143451f97a8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/af16e5882bbefded71b7a862111741312305d5db95b3ec74394d52700444c604-8f438cef59be00e9-0.body",
+      "bytes": 179,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.getepic.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.getepic.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e5747962b441b255f5630a256a42a612415bfb98eb0a7f06f36738dde3b7be94",
+    "run_id": "20261230-074907-913185",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "e5747962b441b255f5630a256a42a612415bfb98eb0a7f06f36738dde3b7be94",
+        "root_request_id": "e5747962b441b255f5630a256a42a612415bfb98eb0a7f06f36738dde3b7be94",
+        "attempt_request_id": "e5747962b441b255f5630a256a42a612415bfb98eb0a7f06f36738dde3b7be94",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.getepic.com/sitemap-index.xml",
+        "received_at": "2026-12-30T07:49:09Z",
+        "elapsed_ms": 132,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "5e1e73d7eb9c632cd44a183651c7103d13a90830ce6bb45a0889a143451f97a8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/e5747962b441b255f5630a256a42a612415bfb98eb0a7f06f36738dde3b7be94-00688791b062ef89-0.body",
+      "bytes": 179,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.getepic.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.getepic.com/impaste_audiobook_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d89731818b37c2d6e0b10a66819f8869fc37e92b61a830c604d531ea727940cc",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_audiobook_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_audiobook_index-1.xml",
+        "elapsed_ms": 310,
+        "outcome": "received",
+        "request_id": "d89731818b37c2d6e0b10a66819f8869fc37e92b61a830c604d531ea727940cc",
+        "root_request_id": "d89731818b37c2d6e0b10a66819f8869fc37e92b61a830c604d531ea727940cc",
+        "attempt_request_id": "d89731818b37c2d6e0b10a66819f8869fc37e92b61a830c604d531ea727940cc",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7ad0a846a1cb3e42415802b7b23b558e6bbb1df6bb7c60cfb803b1c44086a87d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/d89731818b37c2d6e0b10a66819f8869fc37e92b61a830c604d531ea727940cc-242a53ea4244b06b-0.body",
+      "bytes": 158726,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1582
+  },
+  {
+    "url": "https://www.getepic.com/impaste_book_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "defa12056cd975dafa6527ea273bc3eb54c7e04d7b5e5426d354bb931c50efdb",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_book_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_book_index-1.xml",
+        "elapsed_ms": 756,
+        "outcome": "received",
+        "request_id": "defa12056cd975dafa6527ea273bc3eb54c7e04d7b5e5426d354bb931c50efdb",
+        "root_request_id": "defa12056cd975dafa6527ea273bc3eb54c7e04d7b5e5426d354bb931c50efdb",
+        "attempt_request_id": "defa12056cd975dafa6527ea273bc3eb54c7e04d7b5e5426d354bb931c50efdb",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0328525c47f59a4c4071d3b57f9ada476e0d0c8f56afec8a0d08acc2a77dde12",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/defa12056cd975dafa6527ea273bc3eb54c7e04d7b5e5426d354bb931c50efdb-9db96210be16e41b-0.body",
+      "bytes": 3990704,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 43213
+  },
+  {
+    "url": "https://www.getepic.com/impaste_book_preview_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "caf28e0b5e69cc0a2d008ac692287628e214ba1b8620b36a9719472b9cd1fbef",
+    "run_id": "20261230-074907-913185",
+    "error": "RuntimeError",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_book_preview_index-1.xml",
+        "content_type": "application/xml",
+        "charset": "utf-8",
+        "received_at": "2026-12-30T07:49:22Z",
+        "body_truncated": true,
+        "via": "direct",
+        "request_id": "caf28e0b5e69cc0a2d008ac692287628e214ba1b8620b36a9719472b9cd1fbef",
+        "root_request_id": "caf28e0b5e69cc0a2d008ac692287628e214ba1b8620b36a9719472b9cd1fbef",
+        "attempt_request_id": "caf28e0b5e69cc0a2d008ac692287628e214ba1b8620b36a9719472b9cd1fbef",
+        "parent_request_id": null,
+        "elapsed_ms": 723,
+        "error": "CollectionResponseError",
+        "outcome": "response_rejected"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "80798162c4f22bf043862b16fb68d035f6bb6c534fbac98d87002ca6dc1a6d03",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/caf28e0b5e69cc0a2d008ac692287628e214ba1b8620b36a9719472b9cd1fbef-21e50885b75258ff-0.body",
+      "bytes": 4000001,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://www.getepic.com/impaste_book_preview_index-2.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f9595f40560363cbffd73c0ea41bed8baeca27a82121c20523c8ad28eee41be6",
+    "run_id": "20261230-074907-913185",
+    "error": "RuntimeError",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_book_preview_index-2.xml",
+        "content_type": "application/xml",
+        "charset": "utf-8",
+        "received_at": "2026-12-30T07:49:23Z",
+        "body_truncated": true,
+        "via": "direct",
+        "request_id": "f9595f40560363cbffd73c0ea41bed8baeca27a82121c20523c8ad28eee41be6",
+        "root_request_id": "f9595f40560363cbffd73c0ea41bed8baeca27a82121c20523c8ad28eee41be6",
+        "attempt_request_id": "f9595f40560363cbffd73c0ea41bed8baeca27a82121c20523c8ad28eee41be6",
+        "parent_request_id": null,
+        "elapsed_ms": 757,
+        "error": "CollectionResponseError",
+        "outcome": "response_rejected"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "d35a8e3606ed69ee4048e952b2437c729e9051900f0cb8af8ae5661140d78b32",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/f9595f40560363cbffd73c0ea41bed8baeca27a82121c20523c8ad28eee41be6-44f6eebc5b2a04a1-0.body",
+      "bytes": 4000001,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://www.getepic.com/impaste_collection_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a3bddf672ca422a7935a3430590eb920ca0d51ef96f8750f315d9e5ef064304d",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_collection_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_collection_index-1.xml",
+        "elapsed_ms": 429,
+        "outcome": "received",
+        "request_id": "a3bddf672ca422a7935a3430590eb920ca0d51ef96f8750f315d9e5ef064304d",
+        "root_request_id": "a3bddf672ca422a7935a3430590eb920ca0d51ef96f8750f315d9e5ef064304d",
+        "attempt_request_id": "a3bddf672ca422a7935a3430590eb920ca0d51ef96f8750f315d9e5ef064304d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "252409bde86129e5bb6a06c2ddc161c5b005f61fb9e4e7d4bec04a19ba28a75b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/a3bddf672ca422a7935a3430590eb920ca0d51ef96f8750f315d9e5ef064304d-8fe6f6bb3fd55bd1-0.body",
+      "bytes": 2662270,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 31837
+  },
+  {
+    "url": "https://www.getepic.com/impaste_explore_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0c5d104039d2d553d93199b5f5d4c6c21ebc4513bed462f27654de1ce26571e0",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_explore_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_explore_index-1.xml",
+        "elapsed_ms": 403,
+        "outcome": "received",
+        "request_id": "0c5d104039d2d553d93199b5f5d4c6c21ebc4513bed462f27654de1ce26571e0",
+        "root_request_id": "0c5d104039d2d553d93199b5f5d4c6c21ebc4513bed462f27654de1ce26571e0",
+        "attempt_request_id": "0c5d104039d2d553d93199b5f5d4c6c21ebc4513bed462f27654de1ce26571e0",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4ff0444d297d590582f6880b1e93ff2c7eabc45ae70cd9a96e25719515ff5092",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/0c5d104039d2d553d93199b5f5d4c6c21ebc4513bed462f27654de1ce26571e0-7049b94fce63844a-0.body",
+      "bytes": 623832,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 7562
+  },
+  {
+    "url": "https://www.getepic.com/impaste_misc_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ac8551ff4b0ceb0e9143905c264f0d62966f7a2c93678c6102349fd05a48bca6",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_misc_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_misc_index-1.xml",
+        "elapsed_ms": 300,
+        "outcome": "received",
+        "request_id": "ac8551ff4b0ceb0e9143905c264f0d62966f7a2c93678c6102349fd05a48bca6",
+        "root_request_id": "ac8551ff4b0ceb0e9143905c264f0d62966f7a2c93678c6102349fd05a48bca6",
+        "attempt_request_id": "ac8551ff4b0ceb0e9143905c264f0d62966f7a2c93678c6102349fd05a48bca6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5b12162cf1b8df88ad4acfc7916dcc2c99cc90674b462c59dc15d6f93b9b383f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/ac8551ff4b0ceb0e9143905c264f0d62966f7a2c93678c6102349fd05a48bca6-6f17c31581bdfedb-0.body",
+      "bytes": 1343,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 20
+  },
+  {
+    "url": "https://www.getepic.com/impaste_tag_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "64512714b0999a7b35facc96ac121ab36fac41efdd4302fad352d788eb12811f",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_tag_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_tag_index-1.xml",
+        "elapsed_ms": 300,
+        "outcome": "received",
+        "request_id": "64512714b0999a7b35facc96ac121ab36fac41efdd4302fad352d788eb12811f",
+        "root_request_id": "64512714b0999a7b35facc96ac121ab36fac41efdd4302fad352d788eb12811f",
+        "attempt_request_id": "64512714b0999a7b35facc96ac121ab36fac41efdd4302fad352d788eb12811f",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ca3156e1379f645ad3325519bb32e5ccbbd5f90e10da0314c9b35f3c75789157",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/64512714b0999a7b35facc96ac121ab36fac41efdd4302fad352d788eb12811f-5fd8279790b0991e-0.body",
+      "bytes": 426,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 5
+  },
+  {
+    "url": "https://www.getepic.com/impaste_topic_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d52ec2b152a9f3513f2ae3dd3a8cc7851665b645bf9e190d4930f5ad8e130ee6",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_topic_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_topic_index-1.xml",
+        "elapsed_ms": 197,
+        "outcome": "received",
+        "request_id": "d52ec2b152a9f3513f2ae3dd3a8cc7851665b645bf9e190d4930f5ad8e130ee6",
+        "root_request_id": "d52ec2b152a9f3513f2ae3dd3a8cc7851665b645bf9e190d4930f5ad8e130ee6",
+        "attempt_request_id": "d52ec2b152a9f3513f2ae3dd3a8cc7851665b645bf9e190d4930f5ad8e130ee6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "3564c138ea2bb45c71d45b94122853dccd23ea0d9cc514983d57f5337dd41d0e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/d52ec2b152a9f3513f2ae3dd3a8cc7851665b645bf9e190d4930f5ad8e130ee6-2f4f381f17c63261-0.body",
+      "bytes": 70794,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 661
+  },
+  {
+    "url": "https://www.getepic.com/impaste_video_index-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e97d7ce74622b26a39fa617468a12220cfea61035da75697d6445cc326048a15",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/impaste_video_index-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/impaste_video_index-1.xml",
+        "elapsed_ms": 315,
+        "outcome": "received",
+        "request_id": "e97d7ce74622b26a39fa617468a12220cfea61035da75697d6445cc326048a15",
+        "root_request_id": "e97d7ce74622b26a39fa617468a12220cfea61035da75697d6445cc326048a15",
+        "attempt_request_id": "e97d7ce74622b26a39fa617468a12220cfea61035da75697d6445cc326048a15",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "6011f2af1bb8279f6a3d1aa5abebfaebc8fe00ebe9a7dc7d2a1674891d3e022c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/e97d7ce74622b26a39fa617468a12220cfea61035da75697d6445cc326048a15-edda6b8e912c7f52-0.body",
+      "bytes": 480233,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.getepic.com/impaste.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 4846
+  },
+  {
+    "url": "http://www.getepic.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "8c3ff3c6fad56a52d30b8715563d9eabd3af72ddeeef35279f8df9f62182abd7",
+    "run_id": "20261230-074907-913185",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.getepic.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "http://www.getepic.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.getepic.com/robots.txt",
+        "elapsed_ms": 239,
+        "outcome": "received",
+        "request_id": "8c3ff3c6fad56a52d30b8715563d9eabd3af72ddeeef35279f8df9f62182abd7",
+        "root_request_id": "8c3ff3c6fad56a52d30b8715563d9eabd3af72ddeeef35279f8df9f62182abd7",
+        "attempt_request_id": "8c3ff3c6fad56a52d30b8715563d9eabd3af72ddeeef35279f8df9f62182abd7",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0978e83b01435222f98b295243dd23c8299c248ba90f1c7b0a0f17d62a4ec925",
+      "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/8c3ff3c6fad56a52d30b8715563d9eabd3af72ddeeef35279f8df9f62182abd7-b13a9b8c6899b23a-1.body",
+      "bytes": 1452,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 16
+  }
+]

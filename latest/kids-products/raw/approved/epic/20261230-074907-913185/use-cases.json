@@ -1,0 +1,145 @@
+{
+  "run_id": "20261230-074907-913185",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет занять ребенка чтением или просмотром безопасных материалов и следить за его успепхами на платформе",
+      "target_user": "Родитель",
+      "workflow": [
+        "Войти в родительский кабинет с помощью панели управления (Parent Dashboard)",
+        "Управлять профилями детей и настроить до четырех персонализированных профилей",
+        "Проверять прогресс чтения, включая информацию о том, что читает ребенок и как долго",
+        "Загружать книги для чтения в офлайн-режиме"
+      ],
+      "expected_output": "Контроль процесса чтения ребенка, просмотр еженедельных обновлений и безопасный доступ к библиотеке",
+      "required_features": [
+        "Parent Dashboard",
+        "Kid profiles",
+        "Progress tracking",
+        "Offline reading"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Педагог хочет использовать цифровую библиотеку на уроке или во время учебного дня без затрат для школы",
+      "target_user": "Преподаватель",
+      "workflow": [
+        "Зарегистрироваться на платформе как преподаватель (Free for Educators)",
+        "Использовать бесплатный доступ к библиотеке в течение школьного дня",
+        "Назначать книги ученикам и отслеживать их прогресс с помощью инструментов для учителей"
+      ],
+      "expected_output": "Бесплатный доступ к материалам в классе и инструменты для организации чтения учеников",
+      "required_features": [
+        "Epic School",
+        "Teacher tools",
+        "Progress tracking"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.40)",
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.getepic.com/plans",
+          "source_type": "pricing",
+          "exact_quote": "Used by millions of educators and students for free during the school day, Epic School is helping to expand access to books for kids everywhere.",
+          "supports": "Подтверждает бесплатное использование Epic School преподавателями и учениками в течение учебного дня",
+          "request_id": "20261230-074907-913185:a6565a4620367b9c430f:007c8e3ae1ef5eb76452677b62f608edc64e6d4ae2570098d2216bc9b3564174:epic:1",
+          "run_id": "20261230-074907-913185",
+          "material_id": "5da56ff5e762d7909b40c2b936631dbbec016f42ea24535eb47820eea5a2b4a7",
+          "body_sha256": "9b8905ebdb3e3ea01cf248eeebe55b7a65a805c2076cec75a8aeb8c58812fa37",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-074907-913185:a6565a4620367b9c430f:007c8e3ae1ef5eb76452677b62f608edc64e6d4ae2570098d2216bc9b3564174:epic:1",
+            "run_id": "20261230-074907-913185",
+            "attempt_id": "20261230-074907-913185:a6565a4620367b9c430f:007c8e3ae1ef5eb76452677b62f608edc64e6d4ae2570098d2216bc9b3564174:epic:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-074907-913185:a6565a4620367b9c430f:007c8e3ae1ef5eb76452677b62f608edc64e6d4ae2570098d2216bc9b3564174:epic:1",
+            "parent_request_id": null,
+            "root_request_id": "20261230-074907-913185:a6565a4620367b9c430f:007c8e3ae1ef5eb76452677b62f608edc64e6d4ae2570098d2216bc9b3564174:epic:1",
+            "url": "https://www.getepic.com/plans",
+            "requested_url": "https://www.getepic.com/plans",
+            "final_url": "https://www.getepic.com/plans",
+            "via": "direct",
+            "transport_url": "https://www.getepic.com/plans",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "89109",
+              "Last-Modified": "Tue, 29 Dec 2026 23:50:32 GMT",
+              "ETag": "W/\"15c15-1a2c4367221\"",
+              "Date": "Wed, 30 Dec 2026 07:49:43 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "89109",
+              "Last-Modified": "Tue, 29 Dec 2026 23:50:32 GMT",
+              "ETag": "W/\"15c15-1a2c4367221\"",
+              "Date": "Wed, 30 Dec 2026 07:49:43 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 89109,
+            "sha256": "9b8905ebdb3e3ea01cf248eeebe55b7a65a805c2076cec75a8aeb8c58812fa37",
+            "body_file": "/var/lib/megacatalog-kids-products/research/epic/gemini-runs/20261230-074907-913185/raw-http/20261230-074907-913185-a6565a4620367b9c430f-007c8e3ae1ef5eb76452677b62f608edc64e-b880ab9e8d607939-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T07:49:43Z",
+            "elapsed_ms": 424,
+            "error": null,
+            "outcome": "received",
+            "url_id": "54cc0d9541f9705652124a95936e4fc62c418648e9fed5a0eedb80865dd0d26f",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.getepic.com/impaste_misc_index-1.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Печатные книги и традиционные библиотеки",
+        "candidate_name": "Печатные книги и традиционные библиотеки",
+        "candidate_url": null,
+        "source_url": "https://www.getepic.com/",
+        "checked_at": "2026-12-30T07:53:13Z",
+        "quote": "World’s leading digital library for kids Inspire a lifetime of reading and discovery with over 40,000 high-quality books and videos.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

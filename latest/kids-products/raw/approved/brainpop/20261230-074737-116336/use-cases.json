@@ -1,0 +1,190 @@
+{
+  "run_id": "20261230-074737-116336",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учителю нужно использовать образовательные материалы платформы на уроках для подачи новой темы, повторения перед тестами или мотивации учеников.",
+      "target_user": "Учитель или преподаватель",
+      "workflow": [
+        "Использовать гибкие инструменты платформы в зависимости от потребностей урока",
+        "Применять учебные материалы, такие как фильмы, cuestionarios, hojas de trabajo, lecturas relacionadas, organizadores gráficos и vocabulario diariamente como material instructivo"
+      ],
+      "expected_output": "Разнообразные сценарии проведения занятий и вовлечение учеников с помощью обучающих ресурсов.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://maestros.brainpop.com/faq/apoyo-para-brainpop-maestros/",
+          "source_type": "official",
+          "exact_quote": "Nuestra experiencia a lo largo de varios países es que los educadores usan BrainPOP de diversas maneras: para presentar temas nuevos, para repasar antes de exámenes, para motivar a los alumnos, para ofrecer un panorama general del contenido y como parte integral del aprendizaje basado en libros de texto.",
+          "supports": "Показывает, как именно преподаватели используют материалы в классе.",
+          "request_id": "20261230-074737-116336:8a61a14f25a042d8174a:2dcd7f51f2a0babf5233eb1eaaab776bff45c4a9263af607afba63e8e9bc2445:brainpop:8",
+          "run_id": "20261230-074737-116336",
+          "material_id": "2a6261c6648359db28481da22f1d6be8a0e350a687a1fd6dd35b4f805244f289",
+          "body_sha256": "902f9bc3db4e7eae77882198ec574173414f729561aec7d07ed4cc2aa4051925",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-074737-116336:8a61a14f25a042d8174a:2dcd7f51f2a0babf5233eb1eaaab776bff45c4a9263af607afba63e8e9bc2445:brainpop:8",
+            "run_id": "20261230-074737-116336",
+            "attempt_id": "20261230-074737-116336:8a61a14f25a042d8174a:2dcd7f51f2a0babf5233eb1eaaab776bff45c4a9263af607afba63e8e9bc2445:brainpop:8:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-074737-116336:8a61a14f25a042d8174a:2dcd7f51f2a0babf5233eb1eaaab776bff45c4a9263af607afba63e8e9bc2445:brainpop:8",
+            "parent_request_id": null,
+            "root_request_id": "20261230-074737-116336:8a61a14f25a042d8174a:2dcd7f51f2a0babf5233eb1eaaab776bff45c4a9263af607afba63e8e9bc2445:brainpop:8",
+            "url": "https://maestros.brainpop.com/faq/apoyo-para-brainpop-maestros/",
+            "requested_url": "https://maestros.brainpop.com/faq/apoyo-para-brainpop-maestros/",
+            "final_url": "https://maestros.brainpop.com/faq/apoyo-para-brainpop-maestros/",
+            "via": "direct",
+            "transport_url": "https://maestros.brainpop.com/faq/apoyo-para-brainpop-maestros/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 07:48:01 GMT",
+              "Date": "Wed, 30 Dec 2026 07:48:01 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 07:48:01 GMT",
+              "Date": "Wed, 30 Dec 2026 07:48:01 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 60318,
+            "sha256": "902f9bc3db4e7eae77882198ec574173414f729561aec7d07ed4cc2aa4051925",
+            "body_file": "/var/lib/megacatalog-kids-products/research/brainpop/gemini-runs/20261230-074737-116336/raw-http/20261230-074737-116336-8a61a14f25a042d8174a-2dcd7f51f2a0babf5233eb1eaaab776bff45-07d9abb7131958dc-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T07:48:01Z",
+            "elapsed_ms": 448,
+            "error": null,
+            "outcome": "received",
+            "url_id": "616602d0a5c69078e12c2e005262917d0d4f173b591dda78e4621fc308b852f5",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://maestros.brainpop.com/faq-page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Пользователь хочет настроить автоматический вход на платформу без необходимости вручную вводить учетные данные при каждом посещении.",
+      "target_user": "Учитель или ученик",
+      "workflow": [
+        "Ввести имя пользователя и пароль своей подписки в специальном разделе генерации входа",
+        "Скопировать сгенерированный URL и добавить его в избранное своего браузера",
+        "Открывать сохраненную вкладку для автоматического входа при каждом посещении сайта"
+      ],
+      "expected_output": "Быстрый доступ к ресурсам платформы за счет автоматической авторизации по закладке.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://maestros.brainpop.com/faq/apoyo-suscripciones/",
+          "source_type": "official",
+          "exact_quote": "Ingresa el nombre de usuario y contraseña de tu suscripción en la parte de abajo y después copia el URL que se generó. Después añade como favorito el URL, o URLs, y habrás iniciado sesión de manera automática cada vez que visitas el sitio.",
+          "supports": "Описывает шаги для настройки автоматического входа в систему.",
+          "request_id": "20261230-074737-116336:8a61a14f25a042d8174a:fb0d67112156b337ee849818c57b9387871238bfeeb315672946c65ab5e9b1a3:brainpop:9",
+          "run_id": "20261230-074737-116336",
+          "material_id": "22fcd74960e2dba435b39e16992a7caee11814b54169f54462e8de6cd4ede86b",
+          "body_sha256": "1b2532447373d65150de9fc102a11db0b9b1f063973c7faf9dc0d5759324ef74",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-074737-116336:8a61a14f25a042d8174a:fb0d67112156b337ee849818c57b9387871238bfeeb315672946c65ab5e9b1a3:brainpop:9",
+            "run_id": "20261230-074737-116336",
+            "attempt_id": "20261230-074737-116336:8a61a14f25a042d8174a:fb0d67112156b337ee849818c57b9387871238bfeeb315672946c65ab5e9b1a3:brainpop:9:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-074737-116336:8a61a14f25a042d8174a:fb0d67112156b337ee849818c57b9387871238bfeeb315672946c65ab5e9b1a3:brainpop:9",
+            "parent_request_id": null,
+            "root_request_id": "20261230-074737-116336:8a61a14f25a042d8174a:fb0d67112156b337ee849818c57b9387871238bfeeb315672946c65ab5e9b1a3:brainpop:9",
+            "url": "https://maestros.brainpop.com/faq/apoyo-suscripciones/",
+            "requested_url": "https://maestros.brainpop.com/faq/apoyo-suscripciones/",
+            "final_url": "https://maestros.brainpop.com/faq/apoyo-suscripciones/",
+            "via": "direct",
+            "transport_url": "https://maestros.brainpop.com/faq/apoyo-suscripciones/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 07:48:01 GMT",
+              "Date": "Wed, 30 Dec 2026 07:48:01 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 07:48:01 GMT",
+              "Date": "Wed, 30 Dec 2026 07:48:01 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 71998,
+            "sha256": "1b2532447373d65150de9fc102a11db0b9b1f063973c7faf9dc0d5759324ef74",
+            "body_file": "/var/lib/megacatalog-kids-products/research/brainpop/gemini-runs/20261230-074737-116336/raw-http/20261230-074737-116336-8a61a14f25a042d8174a-fb0d67112156b337ee849818c57b93878712-26e95953773c841e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T07:48:01Z",
+            "elapsed_ms": 495,
+            "error": null,
+            "outcome": "received",
+            "url_id": "26bae2f3e66371be30e52b6fe746afbdb9b79daf47d5ccfc8c3092f4ea536971",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://maestros.brainpop.com/faq-page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Связь со службой поддержки по электронной почте",
+        "candidate_name": "Связь со службой поддержки по электронной почте",
+        "candidate_url": null,
+        "source_url": "https://maestros.brainpop.com/faq/ayuda-para-maestros/",
+        "checked_at": "2026-12-30T07:53:06Z",
+        "quote": "Por favor escríbenos a hola@brainpop.com haciendo la petición e incluye tu nombre de usuario, contraseña y dirección electrónica actuales.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
