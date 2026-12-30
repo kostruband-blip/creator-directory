@@ -21,6 +21,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
+from research.discovery_safety import unsafe_error_detail
+
 from discovery.candidate_queue import CandidateQueue
 from research.research_engine import (
     build_dossier, canonicalize_url, export_store_bundle, write_dossier,
@@ -140,6 +142,8 @@ def append_daily_http_index(daily_dir: Path, record: dict) -> dict:
         "headers": filtered_headers(record.get("headers") or record.get("response_headers")),
         "error": record.get("error"),
     }
+    if record.get("error_detail"):
+        row["error_detail"] = record["error_detail"]
     append_jsonl_line(daily_path / "index.jsonl", row, strict=True)
     return row
 
@@ -217,6 +221,7 @@ def _write_raw_http(root: Path, request_id: str, page: dict,
             bytes=len(body), sha256=digest, body_file=str(path.resolve()),
             body_representation="response_bytes" if exact_bytes else "legacy_utf8_text",
             received_at=attempt.get("received_at") or utc_now(),
+            **({"error_detail": attempt["error_detail"]} if attempt.get("error_detail") else {}),
             elapsed_ms=attempt.get("elapsed_ms"), error=attempt.get("error"),
             outcome=attempt.get("outcome") or outcome,
             url_id=page.get("url_id"), discovery_method=page.get("discovery_method"),
@@ -447,7 +452,8 @@ def fetch_page(url: str, *args, **kwargs):
             "content_type":response_page.get("content_type",next((v for k,v in error_headers.items() if k.lower()=="content-type"),None)),
             "final_url":response_page.get("final_url",getattr(error, "url", None)) if target_status is not None else None,
             "received_at": utc_now(), "elapsed_ms": round((time.monotonic()-started)*1000),
-            "error": type(error).__name__, "outcome": "response_rejected" if response_page else ("http_error" if target_status else "connection_error")})
+            "error": type(error).__name__, "outcome": "response_rejected" if response_page else ("http_error" if target_status else "connection_error"),
+            **({"error_detail": unsafe_error_detail(error)} if unsafe_error_detail(error) else {})})
         attempts.append({k:v for k,v in attempt_pages[-1].items() if k not in ("raw_bytes", "response_headers")})
     if direct_only:
         failed = RuntimeError("direct_fetch_failed")
@@ -479,7 +485,8 @@ def fetch_page(url: str, *args, **kwargs):
             "body_truncated":response_page.get("body_truncated",len(body)>MAX_BYTES),
             "response_headers":response_page.get("response_headers",filtered_headers(getattr(error,"headers",None))),
             "error":type(error).__name__, "elapsed_ms":round((time.monotonic()-started)*1000),
-            "outcome":"http_error" if proxy_status else "connection_error"})
+            "outcome":"http_error" if proxy_status else "connection_error",
+            **({"error_detail": unsafe_error_detail(error)} if unsafe_error_detail(error) else {})})
         attempts.append({k:v for k,v in attempt_pages[-1].items() if k not in ("raw_bytes", "response_headers")})
         failed = RuntimeError("fetch failed: " + type(error).__name__ + "; target_http_status=" + str(target_status))
         failed.code = target_status
