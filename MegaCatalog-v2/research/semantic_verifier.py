@@ -216,6 +216,70 @@ def _finalize_diagnostics(pending: list, assessments: dict, diagnostics: dict) -
     return diagnostics, diag_counts
 
 
+# Размер группы одного дозапроса для утверждений, по которым батч не вернул вердикт.
+RETRY_GROUP_SIZE = 5
+
+
+def _json_parses(raw_text) -> bool:
+    """Диагностика первопричины: парсится ли ответ модели как JSON (после снятия ```).
+
+    Разбор ответа не меняется: _parse_results по-прежнему возвращает {} при ошибке.
+    """
+    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", (raw_text or "").strip())
+    if not raw:
+        return False
+    try:
+        json.loads(raw)
+    except json.JSONDecodeError:
+        return False
+    return True
+
+
+def _retry_missing_verdicts(missing: list, ev_map: dict) -> tuple[dict, str | None, dict]:
+    """Ровно один уровень дозапроса для пропущенных в батче claim.
+
+    Пропущенные claim отправляются группами по <= RETRY_GROUP_SIZE; в промпт
+    явно вписан список требуемых claim_id. Возвращаются: вердикты только по
+    запрошенным id, модель и retry_causes для id без вердикта
+    (retry_exception:<Тип> | retry_json_decode_error | retry_missing_id).
+    Сбой или неполный ответ дозапроса не запускает второй уровень: claim
+    остаются без вердикта (fail-closed, фиктивных entailed нет).
+    """
+    got: dict = {}
+    causes: dict = {}
+    model = None
+    for start in range(0, len(missing), RETRY_GROUP_SIZE):
+        group = missing[start : start + RETRY_GROUP_SIZE]
+        ids = [c["id"] for c in group]
+        rows = [_row_for(c, ev_map) for c in group]
+        prompt = (
+            build_verify_prompt(rows)
+            + "\nRequired claim ids: return exactly one result for each of these ids: "
+            + json.dumps(ids, ensure_ascii=False)
+        )
+        try:
+            res = generate_content(
+                prompt,
+                temperature=0.0,
+                max_output_tokens=4096,
+                system_instruction="Return valid JSON only.",
+            )
+        except Exception as exc:
+            for cid in ids:
+                causes[cid] = f"retry_exception:{type(exc).__name__}"
+            continue
+        model = res.get("model") or model
+        raw = res.get("text", "")
+        parsed = _parse_results(raw)
+        fallback_cause = "retry_missing_id" if _json_parses(raw) else "retry_json_decode_error"
+        for cid in ids:
+            if cid in parsed:
+                got[cid] = parsed[cid]
+            else:
+                causes[cid] = fallback_cause
+    return got, model, causes
+
+
 def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
     # AUD-09: schema gate до использования содержимого.
@@ -285,18 +349,33 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             )
             continue
         model_used = res.get("model") or model_used
-        by_id = _parse_results(res.get("text", ""))
+        raw_text = res.get("text", "")
+        by_id = _parse_results(raw_text)
+        batch_json_ok = _json_parses(raw_text)
+
+        # Батч без вердикта для части claim (включая битый JSON -> {}):
+        # ровно один уровень дозапроса только для пропущенных, если в чанке
+        # больше одного claim. Ответ дозапроса второго уровня не запускает.
+        missing = [c for c in chunk if c["id"] not in by_id]
+        retry_causes = {}
+        if missing and len(chunk) > 1:
+            retry_by_id, retry_model, retry_causes = _retry_missing_verdicts(missing, ev_map)
+            by_id = {**by_id, **retry_by_id}
+            model_used = retry_model or model_used
 
         chunk_ok = 0
         for c in chunk:
             rec = by_id.get(c["id"])
             if rec is None:
-                # В этом чанке этот claim не вернулся — пропускаем (остаётся pending
-                # для следующего запуска / попытки). Не ставим fabricated verdict.
-                diagnostics[c["id"]] = {
+                # Не ставим fabricated verdict; первопричина сохраняется отдельно.
+                diag = {
                     "status": "assessment_failed",
                     "reason": "no_verdict_in_chunk",
+                    "initial_cause": "missing_id_in_chunk" if batch_json_ok else "json_decode_error",
                 }
+                if c["id"] in retry_causes:
+                    diag["retry_cause"] = retry_causes[c["id"]]
+                diagnostics[c["id"]] = diag
                 continue
             assessments[c["id"]] = _assess_one(c, rec, ev_map)
             verdict = assessments[c["id"]]["verdict"]
