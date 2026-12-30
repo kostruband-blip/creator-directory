@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "item_id": "tubespanner",
+  "catalog": "creators",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2026-12-30T08:40:46Z",
+  "checked_at": "2026-12-30T08:46:52Z",
+  "sources": [],
+  "claims": [],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-30T08:40:46Z",
+      "pages": [
+        {
+          "url": "https://www.tubespanner.com",
+          "kind": "home",
+          "status": 200,
+          "read": false,
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "blocked": [
+        {
+          "url": "https://www.tubespanner.com",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "mismatches": [],
+      "unconfirmed": [
+        "name",
+        "url",
+        "purpose",
+        "pricing.type"
+      ],
+      "claims": []
+    },
+    "controller": {
+      "item_id": "tubespanner",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-30T08:46:52Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:4f53cda18c2b:fdc1611deb9a:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "no_evidence",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "no sources in the Evidence Record",
+          "action": "research the card (no sources yet)"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "research the card (no sources yet)"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2026-12-30T08:40:46Z",
+          "sources": 0,
+          "claims": 0,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/tubespanner.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-30T08:40:46Z",
+      "event": "created",
+      "target": "tubespanner"
+    },
+    {
+      "at": "2026-12-30T08:40:46Z",
+      "event": "status_changed",
+      "target": "tubespanner",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:46:52Z",
+      "event": "quality_decision",
+      "target": "tubespanner",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): no_evidence"
+    }
+  ]
+}

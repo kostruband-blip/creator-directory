@@ -1,0 +1,1517 @@
+{
+  "schema_version": "1.0",
+  "item_id": "feedhive",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2026-12-30T08:40:24Z",
+  "checked_at": "2026-12-30T08:46:52Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.feedhive.com",
+      "title": "FeedHive | Let Your AI Agent Run Your Social Media",
+      "type": "official_website",
+      "retrieved_at": "2026-12-30T08:40:24Z",
+      "last_checked_at": "2026-12-30T08:40:24Z",
+      "http_status": 200,
+      "final_url": "https://www.feedhive.com",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "FeedHive | Let Your AI Agent Run Your Social Media"
+        },
+        {
+          "id": "s2",
+          "text": "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say."
+        },
+        {
+          "id": "s3",
+          "text": "… Copy Run it once and your OpenClaw agent can use FeedHive. $ npx @feedhive/cli posts list Copy Use the CLI, call the REST API with an API key, or connect any MCP client to mcp.feedhive.com. Add FeedHive to ChatGPT Official plugin in ChatGPT Install …"
+        }
+      ],
+      "content_sha256": "0ee6463414c80f3529051bdc4af01d215c7b1b9a8c9854b23380d073d3f95635"
+    },
+    {
+      "id": "src-002",
+      "url": "https://www.feedhive.com/pricing",
+      "title": "FeedHive Pricing: Creator, Brand, Business and Agency Plans",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-30T08:40:24Z",
+      "last_checked_at": "2026-12-30T08:40:24Z",
+      "http_status": 200,
+      "final_url": "https://www.feedhive.com/pricing",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Bio generator AI Slop Detector All free tools → Multi-channel Free trial Weekly content planning AI credits included © 2026 FeedHive. All rights reserved. Privacy Terms Cookie preferences English"
+        },
+        {
+          "id": "s2",
+          "text": "… 2K / month 10K / month 100K / month Advanced First-comment Variables Agentic OpenClaw skill Claude Code setup CLI access REST API Others Social inbox Share posts with unique links Comparing FeedHive with another tool? FeedHive vs Buffer FeedHive vs …"
+        },
+        {
+          "id": "s3",
+          "text": "… 7-day free trial Save up to 30% with yearly Monthly Yearly Creator Best for individual content creators and solopreneurs. $15 /month Billed $180 annually Get started Included features 4 social accounts All supported platforms 2.5K AI credits per month 500 …"
+        },
+        {
+          "id": "s4",
+          "text": "… a plan that keeps publishing simple today and scales into approvals, automation, and more AI credits as your team grows. 7-day free trial Save up to 30% with yearly Monthly Yearly Creator Best for individual content creators and solopreneurs. $15 /month …"
+        }
+      ],
+      "content_sha256": "64895efaefdb382bcd2308a14420588c0eef7fdfb9aa4202d91395f9ca4bc37d"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "api",
+      "value": true,
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "medium",
+      "notes": "an API is named on the official site"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "FeedHive",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.paid_from",
+      "value": "$15 /month",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.trial",
+      "value": "7-day free trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s4"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "publisher",
+      "value": "FeedHive",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "purpose",
+      "value": "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "url",
+      "value": "https://www.feedhive.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-30T08:40:24Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2026-12-30T08:40:48Z",
+    "profile": "creators",
+    "model_version": "gemini-helium",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "95c2fac7f678a91586c56c9ca58fa6fd5a7772596b536effd3a535b84f0a287b",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "FeedHive is a social media tool designed for an AI agent to plan, write, and schedule posts while you retain final approval.",
+          "claims": [
+            "claim-002",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Individual content creators and solopreneurs.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Planning, writing, and scheduling social media posts using an AI agent.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "According to the official site, managing posts via CLI access, a REST API, or an MCP client.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Integration with AI agents to plan, write, and schedule posts while reserving final say for the user.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "According to the official site, it provides CLI access, a REST API with an API key, and MCP client connectivity.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "According to the pricing page, FeedHive is a paid service starting at $15 per month billed annually, and includes a 7-day free trial.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Allows an AI agent to write and schedule posts while keeping final control with the user.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "According to the pricing page, it is a paid-only service.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "When you want an AI agent to handle social media post creation and scheduling while maintaining final approval.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "when_alternative": []
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "FeedHive — это инструмент для социальных сетей, предназначенный для того, чтобы ИИ-агент планировал, писал и ставил публикации в расписание, при этом вы сохраняете окончательное утверждение.",
+          "claims": [
+            "claim-002",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Индивидуальные создатели контента и соло-предприниматели.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Планирование, написание и постановка в расписание публикаций в социальных сетях с помощью ИИ-агента.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "По данным официального сайта, управление публикациями через доступ к CLI, REST API или MCP-клиент.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Интеграция с ИИ-агентами для планирования, написания и постановки публикаций в расписание с сохранением последнего слова за пользователем.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "По данным официального сайта, сервис предоставляет доступ к CLI, REST API с API-ключом и подключение MCP-клиента.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Согласно странице с ценами, FeedHive является платным сервисом стоимостью от $15 в месяц при ежегодной оплате и включает 7-дневный бесплатный пробный период.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Позволяет ИИ-агенту писать и ставить публикации в расписание, оставляя окончательный контроль за пользователем.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Согласно странице с ценами, это только платный сервис.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Когда вы хотите, чтобы ИИ-агент занимался созданием и постановкой в расписание публикаций в социальных сетях с сохранением за вами окончательного утверждения.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "when_alternative": []
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "FeedHive — це інструмент для соціальних мереж, розроблений для того, щоб ШІ-агент планував, писав і додавав публікації до розкладу, тоді як ви зберігаєте остаточне затвердження.",
+          "claims": [
+            "claim-002",
+            "claim-007"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Індивідуальні творці контенту та соло-підприємці.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Планування, написання та додавання до розкладу публікацій у соціальних мережах за допомогою ШІ-агента.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Згідно з офіційним сайтом, керування публікаціями через доступ до CLI, REST API або MCP-клієнт.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Інтеграція із ШІ-агентами для планування, написання та додавання публікацій до розкладу зі збереженням останнього слова за користувачем.",
+            "claims": [
+              "claim-007"
+            ]
+          },
+          {
+            "text": "Згідно з офіційним сайтом, сервіс надає доступ до CLI, REST API з API-ключем і підключення MCP-клієнта.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Згідно зі сторінкою з цінами, FeedHive є платним сервісом вартістю від $15 на місяць при щорічній оплаті та включає 7-денний безкоштовний пробний період.",
+          "claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Дозволяє ШІ-агенту писати та додавати публікації до розкладу, залишаючи остаточний контроль за користувачем.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Згідно зі сторінкою з цінами, це лише платний сервіс.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Коли ви хочете, щоб ШІ-агент займався створенням і додаванням до розкладу публікацій у соціальних мережах зі збереженням за вами остаточного затвердження.",
+            "claims": [
+              "claim-007"
+            ]
+          }
+        ],
+        "when_alternative": []
+      }
+    },
+    "alternatives": [
+      "buffer"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: pricing.free_plan, audience, features, platforms",
+      "partially verified (hedged in the text): api, pricing.paid_from, pricing.type, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005",
+      "claim-007"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2026-12-30T08:46:42Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.1-flash-lite",
+      "writer_model_version": "gemini-helium",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "95c2fac7f678a91586c56c9ca58fa6fd5a7772596b536effd3a535b84f0a287b",
+      "summary": {
+        "verified": 2,
+        "partially_verified": 7,
+        "unverified": 1,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 10
+      },
+      "critical_errors": [
+        {
+          "id": "limitations.1",
+          "kind": "unsupported",
+          "text": "limitations.1: While there are paid plans, the provided quotes do not explicitly state that there is no free version available (e.g., free tools are mentioned in src-002#s1)."
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "limitations.1: remove it or leave the field empty ('not established') until a source confirms it; a new text version is checked again"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "FeedHive is a social media tool designed for an AI agent to plan, write, and schedule posts while you retain final approval.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-007"
+          ],
+          "values": [
+            "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say.",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms the AI agent's role in planning, writing, and scheduling with user approval.",
+          "rule_notes": [
+            "a price is fully verified only by a pricing page or a store listing"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "Individual content creators and solopreneurs.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "$15 /month",
+            "paid"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com/pricing"
+          ],
+          "evidence_quote": "Best for individual content creators and solopreneurs.",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page explicitly identifies this target audience.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Planning, writing, and scheduling social media posts using an AI agent.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "it plans, writes and schedules your posts",
+          "checker_verdict": "supported",
+          "explanation": "The quote directly supports these three core use cases.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.2",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "According to the official site, managing posts via CLI access, a REST API, or an MCP client.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "Use the CLI, call the REST API with an API key, or connect any MCP client",
+          "checker_verdict": "supported",
+          "explanation": "The quote lists these specific methods for managing posts.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "Integration with AI agents to plan, write, and schedule posts while reserving final say for the user.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say.",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms AI agent integration and the user's final say.",
+          "rule_notes": [
+            "a price is fully verified only by a pricing page or a store listing"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the official site, it provides CLI access, a REST API with an API key, and MCP client connectivity.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-001#s3"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "Use the CLI, call the REST API with an API key, or connect any MCP client to mcp.feedhive.com.",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms CLI, REST API with key, and MCP client connectivity.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "According to the pricing page, FeedHive is a paid service starting at $15 per month billed annually, and includes a 7-day free trial.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-004",
+            "claim-005"
+          ],
+          "values": [
+            "$15 /month",
+            "paid"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com/pricing"
+          ],
+          "evidence_quote": "$15 /month Billed $180 annually ... 7-day free trial",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page confirms the $15/month billed annually and the 7-day free trial.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Allows an AI agent to write and schedule posts while keeping final control with the user.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "it plans, writes and schedules your posts. You have the final say.",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms AI-driven scheduling and user control.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.1",
+          "section": "limitations",
+          "lang": "en",
+          "text": "According to the pricing page, it is a paid-only service.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "While there are paid plans, the provided quotes do not explicitly state that there is no free version available (e.g., free tools are mentioned in src-002#s1).",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.1",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "When you want an AI agent to handle social media post creation and scheduling while maintaining final approval.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-007"
+          ],
+          "writer_claims": [
+            "claim-007"
+          ],
+          "values": [
+            "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say.",
+          "checker_verdict": "supported",
+          "explanation": "The quote aligns with the scenario described.",
+          "rule_notes": [
+            "an educational statement is at most partially verified by the product's own pages"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "paid",
+          "evidence_values": [
+            "paid"
+          ],
+          "claim_ids": [
+            "claim-005"
+          ],
+          "status": "PARTIALLY_VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "FeedHive is an AI-powered social media management platform designed for scheduling and automating video and post distribution.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002",
+            "claim-007",
+            "claim-008"
+          ],
+          "writer_claims": [],
+          "values": [
+            "FeedHive",
+            "https://www.feedhive.com",
+            "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say."
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://www.feedhive.com"
+          ],
+          "evidence_quote": "FeedHive | Let Your AI Agent Run Your Social Media",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quotes support AI-powered social media management, but do not explicitly mention 'video and post distribution'.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "It offers content recycling, intelligent post scheduling, and performance analytics to scale online reach.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "The provided quotes do not mention 'content recycling' or 'performance analytics'.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 1,
+        "unverified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2026-12-30T08:46:52Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "95c2fac7f678a91586c56c9ca58fa6fd5a7772596b536effd3a535b84f0a287b",
+      "fact_check_version": 1,
+      "review_key": "1:95c2fac7f678a915:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 8.8,
+          "explanation": "closest card: SocialPilot, 12% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 10 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 9.4,
+          "explanation": "159 words, 8 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 10.0,
+          "explanation": "answers 6 of 6 questions of a visitor",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 2 of 10 statements verified, 7 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: limitations.1: While there are paid plans, the provided quotes do not explicitly"
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.8,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: limitations.1: While there are paid plans, the provided quotes do not explicitly"
+        }
+      ],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more",
+        "fix the Fact Checker's critical errors first"
+      ],
+      "similar_cards": [
+        {
+          "id": "socialpilot",
+          "name": "SocialPilot",
+          "similarity": 0.12,
+          "compared_with": "published description"
+        },
+        {
+          "id": "buzzsumo",
+          "name": "BuzzSumo",
+          "similarity": 0.065,
+          "compared_with": "text"
+        },
+        {
+          "id": "flux",
+          "name": "FLUX (Black Forest Labs)",
+          "similarity": 0.059,
+          "compared_with": "published description"
+        },
+        {
+          "id": "pexels",
+          "name": "Pexels",
+          "similarity": 0.056,
+          "compared_with": "published description"
+        },
+        {
+          "id": "sprout-social",
+          "name": "Sprout Social",
+          "similarity": 0.037,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/feedhive/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/feedhive/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/feedhive/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-30T08:40:24Z",
+      "pages": [
+        {
+          "url": "https://www.feedhive.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.feedhive.com/pricing",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ]
+    },
+    "controller": {
+      "item_id": "feedhive",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-30T08:46:52Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REVISE",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:95c2fac7f678:4d3e2cef9d6e:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 79,
+        "parts": {
+          "facts": 55,
+          "value": 80,
+          "editing": 100,
+          "originality": 88,
+          "technical": 100,
+          "structure": 94
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "fact_errors",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "limitations.1: While there are paid plans, the provided quotes do not explicitly state that there is no free version available (e.g., free tools are mentioned in src-002#s1).",
+          "action": "a new text version without the unsupported / wrong statements"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "a new text version without the unsupported / wrong statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2026-12-30T08:40:24Z",
+          "sources": 2,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-helium",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.1-flash-lite",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/feedhive.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {
+        "requested": true,
+        "attempt": 1,
+        "for_version": 1,
+        "fact_base_sha256": "95c2fac7f678a91586c56c9ca58fa6fd5a7772596b536effd3a535b84f0a287b",
+        "requested_at": "2026-12-30T08:46:52Z",
+        "problems": [
+          "fact_errors: limitations.1: While there are paid plans, the provided quotes do not explicitly state that there is no free version available (e.g., free tools are mentioned in src-002#s1).",
+          "fix the Fact Checker's critical errors first"
+        ]
+      },
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "created",
+      "target": "feedhive"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.feedhive.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://www.feedhive.com/pricing",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "api",
+        "value": true,
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "FeedHive",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$15 /month",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.trial",
+        "value": "7-day free trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "publisher",
+        "value": "FeedHive",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "purpose",
+        "value": "The social media tool your AI agent can run. Connect ChatGPT or Claude, and it plans, writes and schedules your posts. You have the final say.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "url",
+        "value": "https://www.feedhive.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:24Z",
+      "event": "status_changed",
+      "target": "feedhive",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:48Z",
+      "event": "enrichment_saved",
+      "target": "feedhive",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-helium",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-30T08:40:48Z",
+      "event": "status_changed",
+      "target": "feedhive",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-30T08:46:42Z",
+      "event": "fact_check_saved",
+      "target": "feedhive",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2026-12-30T08:46:52Z",
+      "event": "seo_review_saved",
+      "target": "feedhive",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2026-12-30T08:46:52Z",
+      "event": "quality_decision",
+      "target": "feedhive",
+      "new": {
+        "decision": "REVISE",
+        "score": 79
+      },
+      "reason": "Quality Controller (quality-1): fact_errors"
+    }
+  ]
+}

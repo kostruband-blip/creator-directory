@@ -1,0 +1,574 @@
+{
+  "schema_version": "1.0",
+  "item_id": "kits-ai",
+  "catalog": "creators",
+  "status": "enrichment_review",
+  "publication": "published",
+  "created_at": "2026-12-30T08:40:30Z",
+  "checked_at": "2026-12-30T08:46:52Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.kits.ai",
+      "title": "Kits AI - Studio-quality AI music tools",
+      "type": "official_website",
+      "retrieved_at": "2026-12-30T08:40:30Z",
+      "last_checked_at": "2026-12-30T08:40:30Z",
+      "http_status": 200,
+      "final_url": "https://www.kits.ai",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Kits AI - Studio-quality AI music tools"
+        },
+        {
+          "id": "s2",
+          "text": "Kits streamlines and improves producer workflows with AI audio tools built for music. Clone AI voice generators. Sing in any style. Play any instrument. 100% royalty-free."
+        }
+      ],
+      "content_sha256": "3390d664b9c0e66be8625cdd92d704f9affce1c9fd89aa68847aaea9d9495700"
+    },
+    {
+      "id": "src-002",
+      "url": "https://www.kits.ai/pricing",
+      "title": "Pricing - Kits.AI",
+      "type": "official_pricing",
+      "retrieved_at": "2026-12-30T08:40:30Z",
+      "last_checked_at": "2026-12-30T08:40:30Z",
+      "http_status": 200,
+      "final_url": "https://www.kits.ai/pricing",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Start free and upgrade to unlock more features. Billing cycle Monthly Annual (Up to 47% off) Free Try your first AI Voice $0 per month Get started Usage limits 15 conversion minutes 0 voice slots 0 download minutes Features Voice designer/blender Kits …"
+        },
+        {
+          "id": "s2",
+          "text": "… 0 voice slots 0 download minutes Features Voice designer/blender Kits generative vocals Starter Try your first AI Voice $10 per month Get started Usage limits 60 conversion minutes 2 voice slots 15 download minutes Features Everything on Free Professional …"
+        }
+      ],
+      "content_sha256": "40722a17ffbd56036f72eeebb8edac02e5277ebffb589109987b42f08e64c769"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "Kits.ai",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-30T08:40:30Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "pricing.free_plan",
+      "value": true,
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-30T08:40:30Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.paid_from",
+      "value": "$10 per month",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2026-12-30T08:40:30Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.type",
+      "value": "freemium",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s1"
+      ],
+      "checked_at": "2026-12-30T08:40:30Z",
+      "confidence": "high",
+      "notes": "a free plan and paid prices on the same page"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "purpose",
+      "value": "Kits streamlines and improves producer workflows with AI audio tools built for music. Clone AI voice generators. Sing in any style. Play any instrument. 100% royalty-free.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2026-12-30T08:40:30Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "url",
+      "value": "https://www.kits.ai",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2026-12-30T08:40:30Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enrichment_review",
+    "created_at": "2026-12-30T08:46:12Z",
+    "profile": "creators",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "e26dd1ed1164e06761b43c0df798cd713e1c99adfa8fd651387a4a52e0b3729a",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Kits.ai provides AI audio tools for music to streamline and improve producer workflows.",
+          "claims": [
+            "claim-001",
+            "claim-005"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Producers looking for AI audio tools built for music.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Cloning AI voice generators.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Singing in any style.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Playing any instrument.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Voice designer/blender and Kits generative vocals.",
+            "claims": [
+              "claim-002",
+              "claim-003"
+            ]
+          },
+          {
+            "text": "Free tier with 15 conversion minutes, 0 voice slots, and 0 download minutes.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Starter tier offering 60 conversion minutes, 2 voice slots, and 15 download minutes.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "The service is freemium with a $0 per month Free plan. According to the pricing page, paid options start at $10 per month.",
+          "claims": [
+            "claim-002",
+            "claim-003",
+            "claim-004"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "The tools are 100% royalty-free.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "Offers a Free plan at $0 per month to try the first AI voice.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "According to the pricing page, paid options start at $10 per month.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "The Free plan includes 0 voice slots and 0 download minutes.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "You want to streamline and improve producer workflows with AI audio tools built for music.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "You want tools that are 100% royalty-free.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "You require a free plan that includes voice slots and download minutes.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "You need a higher number of conversion minutes without upgrading from the free tier.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [
+      "elevenlabs",
+      "cartesia",
+      "cosyvoice"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: audience, features, platforms",
+      "partially verified (hedged in the text): pricing.paid_from"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-005"
+    ],
+    "problems": [
+      "advantages.1 (en): says free, but cites no free-plan / free-price fact",
+      "when_to_choose.2 (en): says free, but cites no free-plan / free-price fact"
+    ],
+    "previous": []
+  },
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2026-12-30T08:40:30Z",
+      "pages": [
+        {
+          "url": "https://www.kits.ai",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.kits.ai/pricing",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006"
+      ]
+    },
+    "controller": {
+      "item_id": "kits-ai",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2026-12-30T08:46:52Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REVISE",
+      "may_publish": false,
+      "decision_key": "enrichment_review:1:enrichment_review:None:None:e26dd1ed1164:03495156363c:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "B",
+          "kind": "enrichment_review",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "advantages.1 (en): says free, but cites no free-plan / free-price fact; when_to_choose.2 (en): says free, but cites no free-plan / free-price fact",
+          "action": "write the text again with the checks' remarks"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "write the text again with the checks' remarks"
+      ],
+      "components": {
+        "research": {
+          "status": "enrichment_review",
+          "engine": "research-1",
+          "at": "2026-12-30T08:40:30Z",
+          "sources": 2,
+          "claims": 6,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enrichment_review",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.5-flash-lite",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/kits-ai.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {
+        "requested": true,
+        "attempt": 1,
+        "for_version": 1,
+        "fact_base_sha256": "e26dd1ed1164e06761b43c0df798cd713e1c99adfa8fd651387a4a52e0b3729a",
+        "requested_at": "2026-12-30T08:46:52Z",
+        "problems": [
+          "enrichment_review: advantages.1 (en): says free, but cites no free-plan / free-price fact; when_to_choose.2 (en): says free, but cites no free-plan / free-price fact"
+        ]
+      },
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "created",
+      "target": "kits-ai"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.kits.ai",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://www.kits.ai/pricing",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "Kits.ai",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "pricing.free_plan",
+        "value": true,
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$10 per month",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.type",
+        "value": "freemium",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "purpose",
+        "value": "Kits streamlines and improves producer workflows with AI audio tools built for music. Clone AI voice generators. Sing in any style. Play any instrument. 100% royalty-free.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "url",
+        "value": "https://www.kits.ai",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:40:30Z",
+      "event": "status_changed",
+      "target": "kits-ai",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2026-12-30T08:46:12Z",
+      "event": "enrichment_saved",
+      "target": "kits-ai",
+      "new": {
+        "version": 1,
+        "status": "enrichment_review"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2026-12-30T08:46:12Z",
+      "event": "status_changed",
+      "target": "kits-ai",
+      "old": "researched",
+      "new": "enrichment_review",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2026-12-30T08:46:52Z",
+      "event": "quality_decision",
+      "target": "kits-ai",
+      "new": {
+        "decision": "REVISE",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): enrichment_review"
+    }
+  ]
+}

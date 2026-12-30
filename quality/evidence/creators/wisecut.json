@@ -5,7 +5,7 @@
   "status": "enriched",
   "publication": "published",
   "created_at": "2026-12-27T08:42:55Z",
-  "checked_at": "2026-12-27T08:50:18Z",
+  "checked_at": "2026-12-30T08:46:52Z",
   "sources": [
     {
       "id": "src-001",
@@ -1504,12 +1504,12 @@
       "item_id": "wisecut",
       "catalog": "creators",
       "pipeline_version": "quality-1",
-      "checked_at": "2026-12-27T08:50:18Z",
+      "checked_at": "2026-12-30T08:46:52Z",
       "mode": "observe",
       "enforced": false,
       "decision": "REVISE",
       "may_publish": false,
-      "decision_key": "enriched:1:enriched:1:1:aa02fd23fa8d:bb68e9434789:0",
+      "decision_key": "enriched:1:enriched:1:1:aa02fd23fa8d:bb68e9434789:1",
       "enrichment_version": 1,
       "score": {
         "total": 77,
@@ -1599,7 +1599,33 @@
           "fix the Fact Checker's critical errors first"
         ]
       },
-      "previous": []
+      "previous": [
+        {
+          "decision": "REVISE",
+          "checked_at": "2026-12-27T08:50:18Z",
+          "score": {
+            "total": 77,
+            "parts": {
+              "facts": 46,
+              "value": 80,
+              "editing": 100,
+              "originality": 92,
+              "technical": 100,
+              "structure": 94
+            },
+            "weights": {
+              "facts": 30,
+              "value": 25,
+              "editing": 15,
+              "originality": 15,
+              "technical": 10,
+              "structure": 5
+            },
+            "complete": true
+          },
+          "enrichment_version": 1
+        }
+      ]
     }
   },
   "history": [
@@ -1769,6 +1795,19 @@
       "at": "2026-12-27T08:50:18Z",
       "event": "quality_decision",
       "target": "wisecut",
+      "new": {
+        "decision": "REVISE",
+        "score": 77
+      },
+      "reason": "Quality Controller (quality-1): fact_errors"
+    },
+    {
+      "at": "2026-12-30T08:46:52Z",
+      "event": "quality_decision",
+      "target": "wisecut",
+      "old": {
+        "decision": "REVISE"
+      },
       "new": {
         "decision": "REVISE",
         "score": 77
