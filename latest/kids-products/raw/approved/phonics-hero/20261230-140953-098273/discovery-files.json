@@ -1,0 +1,319 @@
+[
+  {
+    "url": "https://phonicshero.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "c66e46ea7961cbb4012638d8368d2691065aad958470cc464db546d66b1b2305",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/robots.txt",
+        "elapsed_ms": 513,
+        "outcome": "received",
+        "request_id": "c66e46ea7961cbb4012638d8368d2691065aad958470cc464db546d66b1b2305",
+        "root_request_id": "c66e46ea7961cbb4012638d8368d2691065aad958470cc464db546d66b1b2305",
+        "attempt_request_id": "c66e46ea7961cbb4012638d8368d2691065aad958470cc464db546d66b1b2305",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7546b8fb338ef655c52caa8956bd866572f09dc45608539c4b92c58bd3eb4497",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/c66e46ea7961cbb4012638d8368d2691065aad958470cc464db546d66b1b2305-818ed693f42cee64-0.body",
+      "bytes": 384,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 8
+  },
+  {
+    "url": "https://phonicshero.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e2bafdc50187407e385f908098e4b4eeb6ac6f94920d7bef26152e0f2998e27d",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/sitemap_index.xml",
+        "elapsed_ms": 714,
+        "outcome": "received",
+        "request_id": "e2bafdc50187407e385f908098e4b4eeb6ac6f94920d7bef26152e0f2998e27d",
+        "root_request_id": "e2bafdc50187407e385f908098e4b4eeb6ac6f94920d7bef26152e0f2998e27d",
+        "attempt_request_id": "e2bafdc50187407e385f908098e4b4eeb6ac6f94920d7bef26152e0f2998e27d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "66c4440eb8c53b0240efbf68144ed930f4fabe660c405b2414823d1961d011d7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/e2bafdc50187407e385f908098e4b4eeb6ac6f94920d7bef26152e0f2998e27d-3baef70a032cee0e-0.body",
+      "bytes": 934,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://phonicshero.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 5
+  },
+  {
+    "url": "https://phonicshero.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "744a0311c2b09f99825f9e58a76ad59f8a4a1405053d7068c484d0eea3d2314c",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://phonicshero.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/sitemap_index.xml",
+        "elapsed_ms": 1400,
+        "outcome": "received",
+        "request_id": "744a0311c2b09f99825f9e58a76ad59f8a4a1405053d7068c484d0eea3d2314c",
+        "root_request_id": "744a0311c2b09f99825f9e58a76ad59f8a4a1405053d7068c484d0eea3d2314c",
+        "attempt_request_id": "744a0311c2b09f99825f9e58a76ad59f8a4a1405053d7068c484d0eea3d2314c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "66c4440eb8c53b0240efbf68144ed930f4fabe660c405b2414823d1961d011d7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/744a0311c2b09f99825f9e58a76ad59f8a4a1405053d7068c484d0eea3d2314c-271f435b830b35ec-1.body",
+      "bytes": 934,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://phonicshero.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 5
+  },
+  {
+    "url": "https://phonicshero.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1748db3d0c4fec5a3798a1f931ebdb6cbe7bcd41815cedddb559c9299dbce52e",
+    "run_id": "20261230-140953-098273",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "1748db3d0c4fec5a3798a1f931ebdb6cbe7bcd41815cedddb559c9299dbce52e",
+        "root_request_id": "1748db3d0c4fec5a3798a1f931ebdb6cbe7bcd41815cedddb559c9299dbce52e",
+        "attempt_request_id": "1748db3d0c4fec5a3798a1f931ebdb6cbe7bcd41815cedddb559c9299dbce52e",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://phonicshero.com/sitemap-index.xml",
+        "received_at": "2026-12-30T14:09:56Z",
+        "elapsed_ms": 896,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "dbb13969784912553eb2543e3b616791299c13d7ce8aa2d629778c6120163387",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/1748db3d0c4fec5a3798a1f931ebdb6cbe7bcd41815cedddb559c9299dbce52e-7622ff3e75ff50d2-0.body",
+      "bytes": 42007,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://phonicshero.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://phonicshero.com/post-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f46b0f80b1798dc1c7dbbc476b6e78b033a7e74fa0ea6551f393db9fbcdeca3c",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/post-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/post-sitemap.xml",
+        "elapsed_ms": 1125,
+        "outcome": "received",
+        "request_id": "f46b0f80b1798dc1c7dbbc476b6e78b033a7e74fa0ea6551f393db9fbcdeca3c",
+        "root_request_id": "f46b0f80b1798dc1c7dbbc476b6e78b033a7e74fa0ea6551f393db9fbcdeca3c",
+        "attempt_request_id": "f46b0f80b1798dc1c7dbbc476b6e78b033a7e74fa0ea6551f393db9fbcdeca3c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "709c288d4f54b92a969d65c1b1a54e57b9d8b80f2fd3b0b5cc36d1f8793f590f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/f46b0f80b1798dc1c7dbbc476b6e78b033a7e74fa0ea6551f393db9fbcdeca3c-910102ffff3729cf-0.body",
+      "bytes": 85695,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://phonicshero.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 60
+  },
+  {
+    "url": "https://phonicshero.com/page-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "4220dc2d17b63b146b1039967302e84c348dc4caa630e6859989de2016dc6d03",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/page-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/page-sitemap.xml",
+        "elapsed_ms": 1084,
+        "outcome": "received",
+        "request_id": "4220dc2d17b63b146b1039967302e84c348dc4caa630e6859989de2016dc6d03",
+        "root_request_id": "4220dc2d17b63b146b1039967302e84c348dc4caa630e6859989de2016dc6d03",
+        "attempt_request_id": "4220dc2d17b63b146b1039967302e84c348dc4caa630e6859989de2016dc6d03",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0ea00ee4dc4affdb912f6444404cdebb593c8e7fa1efb7eea136e41dc080072c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/4220dc2d17b63b146b1039967302e84c348dc4caa630e6859989de2016dc6d03-761a518ed06f0341-0.body",
+      "bytes": 63187,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://phonicshero.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 69
+  },
+  {
+    "url": "https://phonicshero.com/epkb_post_type_1-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "51fad25334b629035c853c143e6f2a0445b7c8268d213a85a461ae385abda04e",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/epkb_post_type_1-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/epkb_post_type_1-sitemap.xml",
+        "elapsed_ms": 830,
+        "outcome": "received",
+        "request_id": "51fad25334b629035c853c143e6f2a0445b7c8268d213a85a461ae385abda04e",
+        "root_request_id": "51fad25334b629035c853c143e6f2a0445b7c8268d213a85a461ae385abda04e",
+        "attempt_request_id": "51fad25334b629035c853c143e6f2a0445b7c8268d213a85a461ae385abda04e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "fe14d2eb7cfc836162f6698259164b610f37127153def9313c5090cd2cbb88fb",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/51fad25334b629035c853c143e6f2a0445b7c8268d213a85a461ae385abda04e-91f27d707a73236e-0.body",
+      "bytes": 23560,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://phonicshero.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 42
+  },
+  {
+    "url": "https://phonicshero.com/epkb_post_type_3-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7b8529ad1f6c0eb873d2ffd87a183677c9edb37143a13594f546963ac34c71f5",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/epkb_post_type_3-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/epkb_post_type_3-sitemap.xml",
+        "elapsed_ms": 772,
+        "outcome": "received",
+        "request_id": "7b8529ad1f6c0eb873d2ffd87a183677c9edb37143a13594f546963ac34c71f5",
+        "root_request_id": "7b8529ad1f6c0eb873d2ffd87a183677c9edb37143a13594f546963ac34c71f5",
+        "attempt_request_id": "7b8529ad1f6c0eb873d2ffd87a183677c9edb37143a13594f546963ac34c71f5",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "9020341aa66bcc36f9beb2bab57eb95c08998da5e67afbc1420ee1f84697511c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/7b8529ad1f6c0eb873d2ffd87a183677c9edb37143a13594f546963ac34c71f5-e693fdfc7eb3a6c5-0.body",
+      "bytes": 6974,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://phonicshero.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 21
+  },
+  {
+    "url": "https://phonicshero.com/epkb_post_type_4-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a0c23800d78bab398a7542ad409f906ce893d113ef3d04c634a32747c1558031",
+    "run_id": "20261230-140953-098273",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://phonicshero.com/epkb_post_type_4-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://phonicshero.com/epkb_post_type_4-sitemap.xml",
+        "elapsed_ms": 1008,
+        "outcome": "received",
+        "request_id": "a0c23800d78bab398a7542ad409f906ce893d113ef3d04c634a32747c1558031",
+        "root_request_id": "a0c23800d78bab398a7542ad409f906ce893d113ef3d04c634a32747c1558031",
+        "attempt_request_id": "a0c23800d78bab398a7542ad409f906ce893d113ef3d04c634a32747c1558031",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "14cc61b6b13b7fc60f306c72fa92ae573800767002ae8ce5ddfd3237bc6840cc",
+      "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/a0c23800d78bab398a7542ad409f906ce893d113ef3d04c634a32747c1558031-ed3a1864db01f566-0.body",
+      "bytes": 8701,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://phonicshero.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 18
+  }
+]

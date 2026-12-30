@@ -1,0 +1,185 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "starfall-abcs",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/capability.attempt-0.txt",
+      "response_hash": "3627f56b5a33b52784516d4ba42de45d0a8b20810100901810dd3f2b6d3b6c9f",
+      "received_at": "2026-12-30T14:08:48Z",
+      "bytes": 6166,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "starfall-abcs",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/pricing.attempt-0.txt",
+      "response_hash": "fc1de811c2e42718c26c3c2092d7018fa048bf0dc080ea7f35f46f59d5daf875",
+      "received_at": "2026-12-30T14:09:04Z",
+      "bytes": 2371,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 4
+    },
+    {
+      "item_id": "starfall-abcs",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/limit.attempt-0.txt",
+      "response_hash": "f814dd08bcd1b76afb8dc93adbc1b68c1f79f49dbca9d9bf27ecad837603e34e",
+      "received_at": "2026-12-30T14:09:14Z",
+      "bytes": 3717,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 6
+    },
+    {
+      "item_id": "starfall-abcs",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/audience.attempt-0.txt",
+      "response_hash": "a002214b93c855b150e3ada65194bda3034bcaeee0bfc2a53619a2c5b7d746c4",
+      "received_at": "2026-12-30T14:09:19Z",
+      "bytes": 1070,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 2
+    },
+    {
+      "item_id": "starfall-abcs",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/caveat.attempt-0.txt",
+      "response_hash": "66c9e8d81084210de41ab44cb49f832544e588020adee537aad1682d9d7dd824",
+      "received_at": "2026-12-30T14:09:24Z",
+      "bytes": 3801,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "starfall-abcs",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/caveat.attempt-1.txt",
+      "response_hash": "9c3434382bc4671030c52557b7713fa2a662f69ecf2f37fabb31a249edb63f06",
+      "received_at": "2026-12-30T14:09:30Z",
+      "bytes": 3043,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 3
+    },
+    {
+      "item_id": "starfall-abcs",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/alternative.attempt-0.txt",
+      "response_hash": "e0a362ebc4b8c09570c7ec38dc0a6f98a27a1856d344e61de69284597a204223",
+      "received_at": "2026-12-30T14:09:41Z",
+      "bytes": 6721,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

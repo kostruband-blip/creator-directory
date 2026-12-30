@@ -1,0 +1,214 @@
+{
+  "run_id": "20261230-140823-599214",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "ребенку нужно освоить алфавит, а родителю или учителю — найти подходящие интерактивные материалы для обучения",
+      "target_user": "родитель, учитель, ребенок",
+      "workflow": [
+        "Зайти на главную страницу Starfall",
+        "Выбрать раздел 'ABCs' в блоке '1 ABCs'",
+        "Использовать интерактивные игры, фильмы и песни для изучения букв"
+      ],
+      "expected_output": "ребенок осваивает алфавит через интерактивные игры и мультимедиа",
+      "required_features": [
+        "интерактивные игры",
+        "обучающие фильмы",
+        "песни"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_type": "official",
+          "exact_quote": "1 ABCs Master the ABCs with interactive games, movies, and songs. Begin Step 1",
+          "supports": "описание функционала раздела ABCs",
+          "request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:3637389206fcc615d1478bd6e375d805572c723a20841972a1dad34acf55123c:starfall-abcs:11",
+          "run_id": "20261230-140823-599214",
+          "material_id": "521710f7f5e1adad26dd55eb4c69460bd240b46047156a4eb17a6ccc1f04c724",
+          "body_sha256": "f835d6741200f4ef374e55b269dc0022f44e87f073bf25477e891eccaaa9e5eb",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:3637389206fcc615d1478bd6e375d805572c723a20841972a1dad34acf55123c:starfall-abcs:11",
+            "run_id": "20261230-140823-599214",
+            "attempt_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:3637389206fcc615d1478bd6e375d805572c723a20841972a1dad34acf55123c:starfall-abcs:11:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:3637389206fcc615d1478bd6e375d805572c723a20841972a1dad34acf55123c:starfall-abcs:11",
+            "parent_request_id": null,
+            "root_request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:3637389206fcc615d1478bd6e375d805572c723a20841972a1dad34acf55123c:starfall-abcs:11",
+            "url": "https://www.starfall.com/h/index.php?mg=m",
+            "requested_url": "https://www.starfall.com/h/index.php?mg=m",
+            "final_url": "https://www.starfall.com/h/index.php?mg=m",
+            "via": "direct",
+            "transport_url": "https://www.starfall.com/h/index.php?mg=m",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Wed, 30 Dec 2026 14:08:34 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Wed, 30 Dec 2026 14:08:34 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 75136,
+            "sha256": "f835d6741200f4ef374e55b269dc0022f44e87f073bf25477e891eccaaa9e5eb",
+            "body_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/raw-http/20261230-140823-599214-6d8efac76e6dbd2cc4e2-3637389206fcc615d1478bd6e375d805572c-c3b682e07d1fe437-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T14:08:34Z",
+            "elapsed_ms": 760,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b2030b4d26ae5d8d1ec735ff14c4616f3b2e66a204ec3049de0c60cd75aea48e",
+            "discovery_method": "html_link_from_unusable_page",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "учителю или родителю нужны дополнительные печатные материалы для закрепления навыков чтения",
+      "target_user": "учитель, родитель",
+      "workflow": [
+        "Перейти в 'Parent-Teacher Center'",
+        "Выбрать категорию 'Worksheets'",
+        "Выбрать нужные рабочие листы (Ready-Made или Customizable)",
+        "Распечатать материалы для использования в классе или дома"
+      ],
+      "expected_output": "получение печатных рабочих листов для обучения",
+      "required_features": [
+        "Ready-Made Worksheets",
+        "Customizable Worksheets"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.75)",
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://teach.starfall.com/",
+          "source_type": "official",
+          "exact_quote": "Here at the Starfall Parent-Teacher Center is where you can print worksheets and use other tools for the classroom or at home.",
+          "supports": "возможность печати рабочих листов для обучения",
+          "request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall-abcs:15",
+          "run_id": "20261230-140823-599214",
+          "material_id": "fd5aacbd8905f6d37e7edd42e5b6491a64b2e028a53d7874e42eb59dc8fb61ca",
+          "body_sha256": "b6f932c6d46d38405011544dcb6b215edb344f41cbbec4612ea663404ecfdbfe",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall-abcs:15",
+            "run_id": "20261230-140823-599214",
+            "attempt_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall-abcs:15:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall-abcs:15",
+            "parent_request_id": null,
+            "root_request_id": "20261230-140823-599214:6d8efac76e6dbd2cc4e2:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall-abcs:15",
+            "url": "https://teach.starfall.com/",
+            "requested_url": "https://teach.starfall.com/",
+            "final_url": "https://teach.starfall.com/",
+            "via": "direct",
+            "transport_url": "https://teach.starfall.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Wed, 30 Dec 2026 14:08:38 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Wed, 30 Dec 2026 14:08:38 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 38169,
+            "sha256": "b6f932c6d46d38405011544dcb6b215edb344f41cbbec4612ea663404ecfdbfe",
+            "body_file": "/var/lib/megacatalog-kids-products/research/starfall-abcs/gemini-runs/20261230-140823-599214/raw-http/20261230-140823-599214-6d8efac76e6dbd2cc4e2-9529a330de9d573416528a355cfe9028778c-97db7faceea16ca0-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T14:08:38Z",
+            "elapsed_ms": 618,
+            "error": null,
+            "outcome": "received",
+            "url_id": "800a80597f36148360c29b71b9718c4655541d229a7d2c52b84df417195699ec",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Home Membership",
+        "candidate_name": "Home Membership",
+        "candidate_url": null,
+        "source_url": "https://secure.starfall.com/lv/ways-to-join?ref=gi2026",
+        "checked_at": "2026-12-30T14:21:31Z",
+        "quote": "Full access at home Over 700 activities, games, and books",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Educator Membership",
+        "candidate_name": "Educator Membership",
+        "candidate_url": null,
+        "source_url": "https://secure.starfall.com/lv/ways-to-join?ref=gi2026",
+        "checked_at": "2026-12-30T14:21:31Z",
+        "quote": "Full access for educators and students Over 700 activities, games, and books",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

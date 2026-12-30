@@ -1,0 +1,260 @@
+{
+  "run_id": "20261230-140953-098273",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет помочь ребенку 4-7 лет выучить звуки букв, научиться читать и писать слова через веселые игры в привычном акценте.",
+      "target_user": "Родители детей в возрасте 4–7 лет",
+      "workflow": [
+        "Начните с 7-дневной бесплатной пробной версии без требования данных кредитной карты.",
+        "Пройдите с ребенком тест для определения уровня (Placement Test), чтобы подобрать подходящий этап обучения, или начните с первого уровня.",
+        "Позвольте ребенку играть в короткие увлекательные игры, в которых он слышит звуки в нужном акценте (австралийском, британском или американском) и спасает друзей от злодея."
+      ],
+      "expected_output": "Ребенок осваивает звуки, научится соединять их для чтения слов, предложений и правописания, а также повышает свою уверенность в чтении.",
+      "required_features": [
+        "850+ интерактивных игр для обучения чтению и правописанию",
+        "Тест для определения уровня",
+        "Выбор акцентов (австралийский, английский, американский)"
+      ],
+      "limitations": [
+        "Полные отчеты об успеваемости доступны при входе на веб-сайте, а не внутри мобильного приложения."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.36)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://phonicshero.com/",
+          "source_type": "official",
+          "exact_quote": "Phonics Hero is a complete phonics program for ages 4–7 (Prep, Kindy or Reception to Year 2). Your child learns letter sounds and blends them to read words and sentences, then uses them to spell, one short, quirky game at a time.",
+          "supports": "Описание программы и процесса обучения через короткие игры.",
+          "request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+          "run_id": "20261230-140953-098273",
+          "material_id": "987073bb124a72a05ba7c5a4282c58cc162bd20c3d2db92126c1a8f2a8b1c31b",
+          "body_sha256": "78ce31e5bc893871f6c87a5f6f2b38777f1bb701f429acd46b9d14a133e48655",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+            "run_id": "20261230-140953-098273",
+            "attempt_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+            "parent_request_id": null,
+            "root_request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+            "url": "https://phonicshero.com/",
+            "requested_url": "https://phonicshero.com/",
+            "final_url": "https://phonicshero.com/",
+            "via": "direct",
+            "transport_url": "https://phonicshero.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 13:49:44 GMT",
+              "Date": "Wed, 30 Dec 2026 14:10:02 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 13:49:44 GMT",
+              "Date": "Wed, 30 Dec 2026 14:10:02 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 106687,
+            "sha256": "78ce31e5bc893871f6c87a5f6f2b38777f1bb701f429acd46b9d14a133e48655",
+            "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/20261230-140953-098273-792f3b77dd11a2112fad-e352a346e5aeb97f5f8651c67e9d2079bc17-a1fa59459d52a9b1-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T14:10:02Z",
+            "elapsed_ms": 1041,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b9cc479d195f3461dcae89074fe31af44714d7b690ef56c4f53f2c30dd0d4369",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://phonicshero.com/",
+          "source_type": "official",
+          "exact_quote": "A placement test helps find the right level, even for older children catching up.",
+          "supports": "Использование теста для определения уровня.",
+          "request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+          "run_id": "20261230-140953-098273",
+          "material_id": "987073bb124a72a05ba7c5a4282c58cc162bd20c3d2db92126c1a8f2a8b1c31b",
+          "body_sha256": "78ce31e5bc893871f6c87a5f6f2b38777f1bb701f429acd46b9d14a133e48655",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+            "run_id": "20261230-140953-098273",
+            "attempt_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+            "parent_request_id": null,
+            "root_request_id": "20261230-140953-098273:792f3b77dd11a2112fad:e352a346e5aeb97f5f8651c67e9d2079bc17dca60fcd6fad438325976436b7ed:phonics-hero:0",
+            "url": "https://phonicshero.com/",
+            "requested_url": "https://phonicshero.com/",
+            "final_url": "https://phonicshero.com/",
+            "via": "direct",
+            "transport_url": "https://phonicshero.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 13:49:44 GMT",
+              "Date": "Wed, 30 Dec 2026 14:10:02 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 13:49:44 GMT",
+              "Date": "Wed, 30 Dec 2026 14:10:02 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 106687,
+            "sha256": "78ce31e5bc893871f6c87a5f6f2b38777f1bb701f429acd46b9d14a133e48655",
+            "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/20261230-140953-098273-792f3b77dd11a2112fad-e352a346e5aeb97f5f8651c67e9d2079bc17-a1fa59459d52a9b1-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T14:10:02Z",
+            "elapsed_ms": 1041,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b9cc479d195f3461dcae89074fe31af44714d7b690ef56c4f53f2c30dd0d4369",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учителю начальных классов нужны готовые цифровые ресурсы и уроки по системе синтетического фонетического чтения без необходимости тратить часы на подготовку.",
+      "target_user": "Учителя и преподаватели",
+      "workflow": [
+        "Создайте бесплатный учительский аккаунт на платформе без ввода платежных реквизитов.",
+        "Используйте бесплатные классные игры на интерактивной доске или приобретите подписку на готовые уроки без предварительной подготовки (No-Prep Phonics Lessons).",
+        "Настройте индивидуальные детские аккаунты для самостоятельной практики учеников и отслеживайте их прогресс с помощью встроенных живых отчетов."
+      ],
+      "expected_output": "Учитель получает структурированные планы уроков и инструменты для ежедневного мониторинга успеваемости учеников без необходимости самостоятельной подготовки материалов.",
+      "required_features": [
+        "Бесплатные классные игры для интерактивной доски",
+        "Интерактивные уроки без предварительной подготовки",
+        "Индивидуальные детские аккаунты",
+        "Отчеты об успеваемости в реальном времени"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://phonicshero.com/for-teachers/",
+          "source_type": "official",
+          "exact_quote": "Never resource another phonics lesson! Our interactive Phonics Lessons make teaching every skill — from sounds to sentences — effortless and engaging.",
+          "supports": "Готовые уроки по фонетике для учителей без необходимости подготовки.",
+          "request_id": "20261230-140953-098273:792f3b77dd11a2112fad:afaca4f4d342b22ed1f8431d7e159edaf48f3152ae571e673ab08b8e36a8496b:phonics-hero:8",
+          "run_id": "20261230-140953-098273",
+          "material_id": "d3a8b8fd856cdb897a809fefc2ea16831243fcd7b1b7115696beb7ffae5d2f50",
+          "body_sha256": "dd5ab573d0e29896ce9c234ba5b03c510d88fe3748eb543f0a1a7c3390ea302c",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261230-140953-098273:792f3b77dd11a2112fad:afaca4f4d342b22ed1f8431d7e159edaf48f3152ae571e673ab08b8e36a8496b:phonics-hero:8",
+            "run_id": "20261230-140953-098273",
+            "attempt_id": "20261230-140953-098273:792f3b77dd11a2112fad:afaca4f4d342b22ed1f8431d7e159edaf48f3152ae571e673ab08b8e36a8496b:phonics-hero:8:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261230-140953-098273:792f3b77dd11a2112fad:afaca4f4d342b22ed1f8431d7e159edaf48f3152ae571e673ab08b8e36a8496b:phonics-hero:8",
+            "parent_request_id": null,
+            "root_request_id": "20261230-140953-098273:792f3b77dd11a2112fad:afaca4f4d342b22ed1f8431d7e159edaf48f3152ae571e673ab08b8e36a8496b:phonics-hero:8",
+            "url": "https://phonicshero.com/for-teachers/",
+            "requested_url": "https://phonicshero.com/for-teachers/",
+            "final_url": "https://phonicshero.com/for-teachers/",
+            "via": "direct",
+            "transport_url": "https://phonicshero.com/for-teachers/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 13:49:40 GMT",
+              "Date": "Wed, 30 Dec 2026 14:10:10 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Last-Modified": "Wed, 30 Dec 2026 13:49:40 GMT",
+              "Date": "Wed, 30 Dec 2026 14:10:10 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 87853,
+            "sha256": "dd5ab573d0e29896ce9c234ba5b03c510d88fe3748eb543f0a1a7c3390ea302c",
+            "body_file": "/var/lib/megacatalog-kids-products/research/phonics-hero/gemini-runs/20261230-140953-098273/raw-http/20261230-140953-098273-792f3b77dd11a2112fad-afaca4f4d342b22ed1f8431d7e159edaf48f-a10bc65de0ab561e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-30T14:10:10Z",
+            "elapsed_ms": 902,
+            "error": null,
+            "outcome": "received",
+            "url_id": "28a3cbff611c33bc979a4862c38d9035a28ead51470e1165bfb6932d46380d78",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://phonicshero.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Starfall",
+        "candidate_name": "Starfall",
+        "candidate_url": null,
+        "source_url": "https://phonicshero.com/for-teachers/case-study-usa/",
+        "checked_at": "2026-12-30T14:21:49Z",
+        "quote": "The students were given the choice between Starfall and Phonics Hero. Phonics Hero was always the favourite.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

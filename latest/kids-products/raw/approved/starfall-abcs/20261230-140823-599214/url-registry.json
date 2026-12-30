@@ -1,0 +1,1832 @@
+{
+  "schema_version": 1,
+  "run_id": "20261230-140823-599214",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [],
+    "uncovered_categories": [
+      "alternative",
+      "audience",
+      "capability",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.starfall.com/h/abcs/about",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.starfall.com/h/abcs/about-us",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.starfall.com/h/abcs/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.starfall.com/h/abcs/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.starfall.com/h/abcs/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.starfall.com/h/abcs/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.starfall.com/h/abcs/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.starfall.com/h/abcs/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "d7d1656b2003c51eff350ddd16fe452b5488f185716711debb16813bbe6e5deb",
+      "normalized_url": "http://help.starfall.com/",
+      "requested_url": "http://help.starfall.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.009564+00:00",
+          "discovery_seq": 70,
+          "requested_url": "http://help.starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013411+00:00",
+          "discovery_seq": 90,
+          "requested_url": "http://help.starfall.com"
+        }
+      ]
+    },
+    {
+      "url_id": "a0aef6d88fd0cb48d2c195e2c346e1d1d775daeb98670fd9d20db60a0252efb3",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.009749+00:00",
+          "discovery_seq": 71,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013510+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact"
+        }
+      ]
+    },
+    {
+      "url_id": "8232805cddf7562bab6bc32840da6cbfbfa36d8f61540f37979d5a9da3d76ca4",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.008861+00:00",
+          "discovery_seq": 66,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings"
+        }
+      ]
+    },
+    {
+      "url_id": "d03802e621dfab1ddc866c6d623934127decc22128dd79809b4eeb4dd939592a",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.007802+00:00",
+          "discovery_seq": 60,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.010048+00:00",
+          "discovery_seq": 73,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store"
+        }
+      ]
+    },
+    {
+      "url_id": "14fc3813865b39b742666f8620629723b34eb72cdb7fa3a66ecc2fb7c8e33716",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.007555+00:00",
+          "discovery_seq": 59,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.009930+00:00",
+          "discovery_seq": 72,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013169+00:00",
+          "discovery_seq": 87,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        }
+      ]
+    },
+    {
+      "url_id": "45d30e10697fd229da2c4e9aceff2f9dc2c55b15893f5e61600005c11b631889",
+      "normalized_url": "https://secure.starfall.com/lv/ways-to-join?ref=gi2026",
+      "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=gi2026",
+      "final_url": "https://secure.starfall.com/lv/ways-to-join?ref=gi2026",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.868748+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=gi2026"
+        }
+      ]
+    },
+    {
+      "url_id": "1d2feec09df3666be6ca89882aaf9e3359f15b667e0aab1ed1e3a47897484fa6",
+      "normalized_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026",
+      "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026",
+      "final_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.012810+00:00",
+          "discovery_seq": 84,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.012978+00:00",
+          "discovery_seq": 85,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026"
+        }
+      ]
+    },
+    {
+      "url_id": "91ea1ef43051c0c003471fe2d8b9fd5d36cb4d43fb86a3e699c4b08afc4e13f4",
+      "normalized_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1",
+      "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1",
+      "final_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.008245+00:00",
+          "discovery_seq": 62,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1"
+        }
+      ]
+    },
+    {
+      "url_id": "7069b345c99e3fa5d3f9d242d5c6d1286128e3f30c0b65f40185818eca1bee47",
+      "normalized_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2",
+      "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2",
+      "final_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.008573+00:00",
+          "discovery_seq": 64,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2"
+        }
+      ]
+    },
+    {
+      "url_id": "6e4630af8a89ff0caaacadc4017f48a835ee82f102f3ebe23fa03152fc993872",
+      "normalized_url": "https://secure.starfall.com/memb/login1.php?signin=1",
+      "requested_url": "https://secure.starfall.com/memb/login1.php?signin=1",
+      "final_url": "https://secure.starfall.com/memb/login1.php?signin=1",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.868974+00:00",
+          "discovery_seq": 52,
+          "requested_url": "https://secure.starfall.com/memb/login1.php?signin=1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.008463+00:00",
+          "discovery_seq": 63,
+          "requested_url": "https://secure.starfall.com/memb/login1.php?signin=1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.008753+00:00",
+          "discovery_seq": 65,
+          "requested_url": "https://secure.starfall.com/memb/login1.php?signin=1"
+        }
+      ]
+    },
+    {
+      "url_id": "2ff9281029ed47f8a850edd19a43002ec269e5b0028abdde5b317035ab11b4d3",
+      "normalized_url": "https://starfall.com/h/accessibility.php",
+      "requested_url": "https://starfall.com/h/accessibility.php",
+      "final_url": "https://www.starfall.com/h/accessibility.php",
+      "redirect_chain": [
+        {
+          "from": "https://starfall.com/h/accessibility.php",
+          "to": "https://www.starfall.com/h/accessibility.php"
+        }
+      ],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.009028+00:00",
+          "discovery_seq": 67,
+          "requested_url": "https://starfall.com/h/accessibility.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013264+00:00",
+          "discovery_seq": 88,
+          "requested_url": "https://starfall.com/h/accessibility.php"
+        }
+      ]
+    },
+    {
+      "url_id": "800a80597f36148360c29b71b9718c4655541d229a7d2c52b84df417195699ec",
+      "normalized_url": "https://teach.starfall.com/",
+      "requested_url": "https://teach.starfall.com",
+      "final_url": "https://teach.starfall.com/",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.007983+00:00",
+          "discovery_seq": 61,
+          "requested_url": "https://teach.starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.010133+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://teach.starfall.com"
+        }
+      ]
+    },
+    {
+      "url_id": "086bd10661e1e7da53667f7c9b40d2d4e2470c6bf3bfdbb5948b50395d907c8c",
+      "normalized_url": "https://teach.starfall.com/about",
+      "requested_url": "https://teach.starfall.com/about",
+      "final_url": "https://teach.starfall.com/about",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.009226+00:00",
+          "discovery_seq": 68,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013055+00:00",
+          "discovery_seq": 86,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013341+00:00",
+          "discovery_seq": 89,
+          "requested_url": "https://teach.starfall.com/about"
+        }
+      ]
+    },
+    {
+      "url_id": "2e09d5c3df5dc5c1be1d6ff5f3809eb673e0be0feff7f07305a2f6c8f80643ca",
+      "normalized_url": "https://teach.starfall.com/privacy",
+      "requested_url": "https://teach.starfall.com/privacy",
+      "final_url": "https://teach.starfall.com/privacy",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.009404+00:00",
+          "discovery_seq": 69,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013764+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013830+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://teach.starfall.com/privacy"
+        }
+      ]
+    },
+    {
+      "url_id": "9da9173bb9904807b37b259ae168f5c982fc18dfe9368b5d50580feb571eb2b4",
+      "normalized_url": "https://teach.starfall.com/terms",
+      "requested_url": "https://teach.starfall.com/terms",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.013586+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://teach.starfall.com/terms"
+        }
+      ]
+    },
+    {
+      "url_id": "e8ac04de81d615742b4c385667098155cd6b4a8374a548bdcaaf6b7f91e92ca4",
+      "normalized_url": "https://www.starfall.com/h/abcs/",
+      "requested_url": "https://www.starfall.com/h/abcs/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_41",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:23.636247+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.starfall.com/h/abcs/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.011241+00:00",
+          "discovery_seq": 80,
+          "requested_url": "https://www.starfall.com/h/abcs/"
+        }
+      ]
+    },
+    {
+      "url_id": "39d08d48a5bbbabbdd9fb301fdeed8fd1e562f8d9ed8f10f328d59cd52249f39",
+      "normalized_url": "https://www.starfall.com/h/abcs/about",
+      "requested_url": "https://www.starfall.com/h/abcs/about",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "soft_404",
+      "exclusion_reason": "soft_404_content",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.958480+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.starfall.com/h/abcs/about"
+        }
+      ]
+    },
+    {
+      "url_id": "d7331d4517ff00fa52f513ccc434be7182f50a37f10d8848c1728d2e1a96657f",
+      "normalized_url": "https://www.starfall.com/h/abcs/about-us",
+      "requested_url": "https://www.starfall.com/h/abcs/about-us",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.958884+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.starfall.com/h/abcs/about-us"
+        }
+      ]
+    },
+    {
+      "url_id": "2ffbdc6c08a4b8bbe6cafbc6640b7ba9f36dce5178692bdad9fdd0f8a044a3c3",
+      "normalized_url": "https://www.starfall.com/h/abcs/categories",
+      "requested_url": "https://www.starfall.com/h/abcs/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.959444+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.starfall.com/h/abcs/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "e030f30eea89768ff76a97e0ab42b2e26410954d40d32f2c3c8ce648880757b2",
+      "normalized_url": "https://www.starfall.com/h/abcs/collections",
+      "requested_url": "https://www.starfall.com/h/abcs/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.959239+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.starfall.com/h/abcs/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "faa2fa095190d29fe3f66c4e80362e8489e2e2264f469e598d50ca3cca7597cb",
+      "normalized_url": "https://www.starfall.com/h/abcs/delivery",
+      "requested_url": "https://www.starfall.com/h/abcs/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.959668+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.starfall.com/h/abcs/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "a1525dd86ba184bb8b9950e5dc50e690240ea3f1639759cf82eac3fe021e4084",
+      "normalized_url": "https://www.starfall.com/h/abcs/faq",
+      "requested_url": "https://www.starfall.com/h/abcs/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "soft_404",
+      "exclusion_reason": "soft_404_content",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.960361+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://www.starfall.com/h/abcs/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "75accac74571943ba687fdd6d2a2d3768488521aa0a13e0bcafdc8167d17cccf",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-a/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-a/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.588908+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-a/"
+        }
+      ]
+    },
+    {
+      "url_id": "aa2ba07d10c67a1b8c4c5d107a49f2b90df71d13322e40961dfafd151a941f38",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-b/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-b/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.589129+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-b/"
+        }
+      ]
+    },
+    {
+      "url_id": "564f18b436b06d1cdc739754c57c996e650c8a676ea8fa5984c6e898578a55a0",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-c/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-c/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.589335+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-c/"
+        }
+      ]
+    },
+    {
+      "url_id": "adecc5d139d251a8d7d1ec72a180ad9ca6d4e8051b76c04e147d7ffa642270a0",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-d/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-d/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.589531+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-d/"
+        }
+      ]
+    },
+    {
+      "url_id": "5c7a34eb8de39c81d45be1c13bfff7bdc503301eacdcac0e1d08f4e1c2b7f5df",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-e/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-e/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.589863+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-e/"
+        }
+      ]
+    },
+    {
+      "url_id": "b21f3c9d0c44fe0842c761299bd520ae16ddbc061fc3842e8d3399e366c5cc7f",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-f/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-f/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.590015+00:00",
+          "discovery_seq": 17,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-f/"
+        }
+      ]
+    },
+    {
+      "url_id": "d0bfdf2f98eb924b5b5834597718b138463ab123a0f75ad2f893ea288c8b66b8",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-g/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-g/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.590188+00:00",
+          "discovery_seq": 18,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-g/"
+        }
+      ]
+    },
+    {
+      "url_id": "a41c855c321e5afc813354315bf92e7519a59b6c077e36a238b297c0280bda67",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-h/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-h/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.590355+00:00",
+          "discovery_seq": 19,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-h/"
+        }
+      ]
+    },
+    {
+      "url_id": "126468be9cdedb1769e56be214cea1513db83d4df6b6a4f92f539adf0b196176",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-i/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-i/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.590673+00:00",
+          "discovery_seq": 21,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-i/"
+        }
+      ]
+    },
+    {
+      "url_id": "aa3a2b84de9d8a1fc087a4bb83643d6d023b1ff4943c0d003ea48e07698a283f",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-j/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-j/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.590835+00:00",
+          "discovery_seq": 22,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-j/"
+        }
+      ]
+    },
+    {
+      "url_id": "f9d5b54bdd53e4e383dfe853f2e181fa49c3945472f4fd7274327c8a3535c3a5",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-k/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-k/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.590991+00:00",
+          "discovery_seq": 23,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-k/"
+        }
+      ]
+    },
+    {
+      "url_id": "a00359dd254871613edc4748569e1dc1ebb17e4e6261785a9479e78cd6f08288",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-l/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-l/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.591153+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-l/"
+        }
+      ]
+    },
+    {
+      "url_id": "8c0492028d6428723e5c14dbe1dca6ad68a26b6305f6eb7efd8fac1098e43052",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-m/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-m/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.591319+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-m/"
+        }
+      ]
+    },
+    {
+      "url_id": "26efd4052f8028858297e1de4cce347f5cbac49de0aae940317bd2ffa496cd14",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-n/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-n/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.591473+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-n/"
+        }
+      ]
+    },
+    {
+      "url_id": "5d3855a63466f05bef469c9c2d1d7d62163d9d9ba4fe6a1454ffaabe875723b7",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-o/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-o/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.591624+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-o/"
+        }
+      ]
+    },
+    {
+      "url_id": "18fb45bfb38fedff33fdc990fa3a3d35da980ef43e7966dcbd0a25b1e023b45a",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-p/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-p/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.591770+00:00",
+          "discovery_seq": 28,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-p/"
+        }
+      ]
+    },
+    {
+      "url_id": "9f3ed61404ec81292bfb873ae519f2d40b26ad27c83cf9b50aa0dd7e4c97dcfc",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-q/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-q/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.591919+00:00",
+          "discovery_seq": 29,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-q/"
+        }
+      ]
+    },
+    {
+      "url_id": "34a14d5de3d39205f71c2284942fdda0223e39db97c4bcf8d30b7469cc152c04",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-r/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-r/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.592071+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-r/"
+        }
+      ]
+    },
+    {
+      "url_id": "f25b3f3cb77950ef0b8b5d1208ba77466e4bb51bc0d60e53caff96f2ef6de033",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-s/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-s/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.592297+00:00",
+          "discovery_seq": 31,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-s/"
+        }
+      ]
+    },
+    {
+      "url_id": "ca63ebafc56be9e29d94b1d56596049d1c79d0e51e659a00146a80d8b095cb88",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-t/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-t/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.592462+00:00",
+          "discovery_seq": 32,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-t/"
+        }
+      ]
+    },
+    {
+      "url_id": "907f5d9359a75002e4e54a8f11b6c2b5d9c565f1079ae6bbba94b33079e192e6",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-u/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-u/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.592610+00:00",
+          "discovery_seq": 33,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-u/"
+        }
+      ]
+    },
+    {
+      "url_id": "b6296cea200a7a2ac2bd6d3c038555eeb8dbaa24ecfdee8822d11328ba06ae0b",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-v/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-v/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.592764+00:00",
+          "discovery_seq": 34,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-v/"
+        }
+      ]
+    },
+    {
+      "url_id": "00aed292516c99dac2a441a8d48593b9eefb6366a8b5ec134bdcc9b339c224c9",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-w/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-w/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.592910+00:00",
+          "discovery_seq": 35,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-w/"
+        }
+      ]
+    },
+    {
+      "url_id": "e0dccbe88de50a11167105cdf339b54e17bbff7f006198975cf63217e4196eb3",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-x/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-x/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.593052+00:00",
+          "discovery_seq": 36,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-x/"
+        }
+      ]
+    },
+    {
+      "url_id": "0286178aeca5d8ae62148e8935a2461a80e37e6d6d2f9f83cc003b904f5d9ab6",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-y/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-y/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.593221+00:00",
+          "discovery_seq": 37,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-y/"
+        }
+      ]
+    },
+    {
+      "url_id": "2a5ca9e7b34529f3f54de80a5522b7203a0658d7988ef012699e61279ba98700",
+      "normalized_url": "https://www.starfall.com/h/abcs/letter-z/",
+      "requested_url": "https://www.starfall.com/h/abcs/letter-z/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.593382+00:00",
+          "discovery_seq": 38,
+          "requested_url": "https://www.starfall.com/h/abcs/letter-z/"
+        }
+      ]
+    },
+    {
+      "url_id": "a94df86507c1dd91456009edac5e18390a97054f06303017ed4c051360657bba",
+      "normalized_url": "https://www.starfall.com/h/abcs/payment",
+      "requested_url": "https://www.starfall.com/h/abcs/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.959850+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.starfall.com/h/abcs/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "daff13118464e363983b4bab2ff21d32742bd180992828f25e6d1cbad667d0a7",
+      "normalized_url": "https://www.starfall.com/h/abcs/pricing",
+      "requested_url": "https://www.starfall.com/h/abcs/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "soft_404",
+      "exclusion_reason": "soft_404_content",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h/abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:25.960555+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://www.starfall.com/h/abcs/pricing"
+        }
+      ]
+    },
+    {
+      "url_id": "aca8ccf92cc25cb60fbc6acffb9f222342e2d40455cc31a19073c6653e4e5745",
+      "normalized_url": "https://www.starfall.com/h/abcs/sign-abcs/",
+      "requested_url": "https://www.starfall.com/h/abcs/sign-abcs/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.594091+00:00",
+          "discovery_seq": 43,
+          "requested_url": "https://www.starfall.com/h/abcs/sign-abcs/"
+        }
+      ]
+    },
+    {
+      "url_id": "a410c7f51dee8f1864ac4798e4c3816666e38172cb9c3eb70dea1d616ba23602",
+      "normalized_url": "https://www.starfall.com/h/abcs/song/",
+      "requested_url": "https://www.starfall.com/h/abcs/song/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.593755+00:00",
+          "discovery_seq": 41,
+          "requested_url": "https://www.starfall.com/h/abcs/song/"
+        }
+      ]
+    },
+    {
+      "url_id": "fa6303420996023560eb7533856a80ad223891b5b5151b739d74bab28fc0da74",
+      "normalized_url": "https://www.starfall.com/h/abcs/vfs224126198/",
+      "requested_url": "https://www.starfall.com/h/abcs/vfs224126198/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.593922+00:00",
+          "discovery_seq": 42,
+          "requested_url": "https://www.starfall.com/h/abcs/vfs224126198/"
+        }
+      ]
+    },
+    {
+      "url_id": "c05ca15e05210e6c1cb5c4464af414af5f49e7683baea101889c3912e42a3584",
+      "normalized_url": "https://www.starfall.com/h/abcs/vfs224132994/",
+      "requested_url": "https://www.starfall.com/h/abcs/vfs224132994/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.594281+00:00",
+          "discovery_seq": 44,
+          "requested_url": "https://www.starfall.com/h/abcs/vfs224132994/"
+        }
+      ]
+    },
+    {
+      "url_id": "48ea14076ebbf11391d235341329f629b8771c7eeeed2a8154b71ccd0f7ea49d",
+      "normalized_url": "https://www.starfall.com/h/abcs/vfs224133137/",
+      "requested_url": "https://www.starfall.com/h/abcs/vfs224133137/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.594449+00:00",
+          "discovery_seq": 45,
+          "requested_url": "https://www.starfall.com/h/abcs/vfs224133137/"
+        }
+      ]
+    },
+    {
+      "url_id": "c1f0f6177a7afa1255c31b3b13d18e1d7ace384ff2a266b6e02187e9faf85bce",
+      "normalized_url": "https://www.starfall.com/h/abcs/vfs224133580/",
+      "requested_url": "https://www.starfall.com/h/abcs/vfs224133580/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.594606+00:00",
+          "discovery_seq": 46,
+          "requested_url": "https://www.starfall.com/h/abcs/vfs224133580/"
+        }
+      ]
+    },
+    {
+      "url_id": "d0dceb625749a7d9d76827b9f06714bea54634a35da4bc44c6565336a738a15b",
+      "normalized_url": "https://www.starfall.com/h/abcs/vfs224136143/",
+      "requested_url": "https://www.starfall.com/h/abcs/vfs224136143/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.594761+00:00",
+          "discovery_seq": 47,
+          "requested_url": "https://www.starfall.com/h/abcs/vfs224136143/"
+        }
+      ]
+    },
+    {
+      "url_id": "3bb8b93ec00e6294d829cc1be45182f836d6d5e8163daff02a737aee553d4e45",
+      "normalized_url": "https://www.starfall.com/h/abcs/vfs224136459/",
+      "requested_url": "https://www.starfall.com/h/abcs/vfs224136459/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.594918+00:00",
+          "discovery_seq": 48,
+          "requested_url": "https://www.starfall.com/h/abcs/vfs224136459/"
+        }
+      ]
+    },
+    {
+      "url_id": "b5e88a86ad1eb1fac7f2a77966ad3c24d32508d754d77b9143f80635022d7f33",
+      "normalized_url": "https://www.starfall.com/h/abcs?mg=m",
+      "requested_url": "https://www.starfall.com/h/abcs?mg=m",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_41",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.868532+00:00",
+          "discovery_seq": 50,
+          "requested_url": "https://www.starfall.com/h/abcs?mg=m"
+        }
+      ]
+    },
+    {
+      "url_id": "10f2e117113065fd5316a793518e4b947148bc0dfd3de71792be71c02b9eb82f",
+      "normalized_url": "https://www.starfall.com/h/accessibility.php",
+      "requested_url": "https://www.starfall.com/h/accessibility.php",
+      "final_url": "https://www.starfall.com/h/accessibility.php",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.010924+00:00",
+          "discovery_seq": 78,
+          "requested_url": "https://www.starfall.com/h/accessibility.php"
+        }
+      ]
+    },
+    {
+      "url_id": "049ad1a48c1b16608b8b983ddce11ecf830a11f90b4533f1c62cdc3c6d838721",
+      "normalized_url": "https://www.starfall.com/h/colors/?sn=abcs",
+      "requested_url": "https://www.starfall.com/h/colors/?sn=abcs",
+      "final_url": "https://www.starfall.com/h/colors/?sn=abcs",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.589709+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://www.starfall.com/h/colors/?sn=abcs"
+        },
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.593539+00:00",
+          "discovery_seq": 39,
+          "requested_url": "https://www.starfall.com/h/colors/?sn=abcs"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.868413+00:00",
+          "discovery_seq": 49,
+          "requested_url": "https://www.starfall.com/h/colors/?sn=abcs#main"
+        }
+      ]
+    },
+    {
+      "url_id": "e3702518f92d4aaef23e53a4bba36366672e63a2d0b13e3df611e895685de6e8",
+      "normalized_url": "https://www.starfall.com/h/colors/rainbow/",
+      "requested_url": "https://www.starfall.com/h/colors/rainbow/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_38",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.869544+00:00",
+          "discovery_seq": 55,
+          "requested_url": "https://www.starfall.com/h/colors/rainbow/"
+        }
+      ]
+    },
+    {
+      "url_id": "13d7161991d58581704e3e21b132f2698823a554f9489d21bf5e4cf133bb3530",
+      "normalized_url": "https://www.starfall.com/h/colors/red/",
+      "requested_url": "https://www.starfall.com/h/colors/red/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_60",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.869384+00:00",
+          "discovery_seq": 54,
+          "requested_url": "https://www.starfall.com/h/colors/red/"
+        }
+      ]
+    },
+    {
+      "url_id": "b05f22946f6c15e0bd65846f254b2ba9f37c23e31d5b8850c2a60da1f8d78b6e",
+      "normalized_url": "https://www.starfall.com/h/creative-corner/mixpaint/?sn=colors",
+      "requested_url": "https://www.starfall.com/h/creative-corner/mixpaint/?sn=colors",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_69",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.869182+00:00",
+          "discovery_seq": 53,
+          "requested_url": "https://www.starfall.com/h/creative-corner/mixpaint/?sn=colors"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/colors/?sn=abcs",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:29.869699+00:00",
+          "discovery_seq": 56,
+          "requested_url": "https://www.starfall.com/h/creative-corner/mixpaint/?sn=colors"
+        }
+      ]
+    },
+    {
+      "url_id": "4dd636ee4da54865ff2a4630bde587910602a6241bc99620944247a87d3a098c",
+      "normalized_url": "https://www.starfall.com/h/fun-to-read/",
+      "requested_url": "https://www.starfall.com/h/fun-to-read/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.011804+00:00",
+          "discovery_seq": 82,
+          "requested_url": "https://www.starfall.com/h/fun-to-read/"
+        }
+      ]
+    },
+    {
+      "url_id": "dced0257eff8ce14b7060eadb9c8477a0f69cb5c0a58458564317d55104d6651",
+      "normalized_url": "https://www.starfall.com/h/im-reading/",
+      "requested_url": "https://www.starfall.com/h/im-reading/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.012371+00:00",
+          "discovery_seq": 83,
+          "requested_url": "https://www.starfall.com/h/im-reading/"
+        }
+      ]
+    },
+    {
+      "url_id": "e4f4f5a765af2cfbe588879b2abb9c99343c0ed37c8536fde99a08df429d3c3f",
+      "normalized_url": "https://www.starfall.com/h/index-grades123.php",
+      "requested_url": "https://www.starfall.com/h/index-grades123.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.010421+00:00",
+          "discovery_seq": 76,
+          "requested_url": "https://www.starfall.com/h/index-grades123.php"
+        }
+      ]
+    },
+    {
+      "url_id": "cfade77fe8e2b2b0b677c43183125a60780d5d7f5d5775aa7fff7d61a1fd7749",
+      "normalized_url": "https://www.starfall.com/h/index-grades45.php",
+      "requested_url": "https://www.starfall.com/h/index-grades45.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.010583+00:00",
+          "discovery_seq": 77,
+          "requested_url": "https://www.starfall.com/h/index-grades45.php"
+        }
+      ]
+    },
+    {
+      "url_id": "b0a81c0624804cb2bd29689ad295fbae167559a76d23253aeb9606798116d079",
+      "normalized_url": "https://www.starfall.com/h/index-kindergarten.php",
+      "requested_url": "https://www.starfall.com/h/index-kindergarten.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.010237+00:00",
+          "discovery_seq": 75,
+          "requested_url": "https://www.starfall.com/h/index-kindergarten.php"
+        }
+      ]
+    },
+    {
+      "url_id": "a1df92d3bca7f74e8d00e9a365c51bc53a4ec0687ee956ec3bf128b4197af504",
+      "normalized_url": "https://www.starfall.com/h/index.php",
+      "requested_url": "https://www.starfall.com/h/index.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.007086+00:00",
+          "discovery_seq": 58,
+          "requested_url": "https://www.starfall.com/h/index.php"
+        }
+      ]
+    },
+    {
+      "url_id": "b2030b4d26ae5d8d1ec735ff14c4616f3b2e66a204ec3049de0c60cd75aea48e",
+      "normalized_url": "https://www.starfall.com/h/index.php?mg=m",
+      "requested_url": "https://www.starfall.com/h/index.php?mg=m",
+      "final_url": "https://www.starfall.com/h/index.php?mg=m",
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.588557+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://www.starfall.com/h/index.php?mg=m"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.006978+00:00",
+          "discovery_seq": 57,
+          "requested_url": "https://www.starfall.com/h/index.php?mg=m#main"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.011122+00:00",
+          "discovery_seq": 79,
+          "requested_url": "https://www.starfall.com/h/index.php?mg=m#mission"
+        }
+      ]
+    },
+    {
+      "url_id": "522227246363ca90bef5bbc77358de606c6c6c9f9233229694fa2c44fc983628",
+      "normalized_url": "https://www.starfall.com/h/learn-to-read/",
+      "requested_url": "https://www.starfall.com/h/learn-to-read/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/index.php?mg=m",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:35.011364+00:00",
+          "discovery_seq": 81,
+          "requested_url": "https://www.starfall.com/h/learn-to-read/"
+        }
+      ]
+    },
+    {
+      "url_id": "81c795028160e7a57b6fd2a152010577315a0aa5b714632d08c90b9117eb6333",
+      "normalized_url": "https://www.starfall.com/h/mathsongs/?sn=abcs",
+      "requested_url": "https://www.starfall.com/h/mathsongs/?sn=abcs",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.590518+00:00",
+          "discovery_seq": 20,
+          "requested_url": "https://www.starfall.com/h/mathsongs/?sn=abcs"
+        },
+        {
+          "discovery_method": "html_link_from_unusable_page",
+          "discovery_source_url": "https://www.starfall.com/h/abcs/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-30T14:08:26.593668+00:00",
+          "discovery_seq": 40,
+          "requested_url": "https://www.starfall.com/h/mathsongs/?sn=abcs"
+        }
+      ]
+    }
+  ]
+}
