@@ -6,6 +6,7 @@ import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
 import { selectRevalidatedFacts } from "./claim-selection.mjs";
 import { loadCanonicalVerdicts, semanticFactFields } from "./semantic-verdict.mjs";
+import { selectForExport } from "./publication-selection.mjs";
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -95,6 +96,12 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const supportedIds = new Set(rep.cardVersion?.claimIds
     ?? Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
   const publication = reviewSavedPublication(runDir);
+  // Явный контракт режима Publication Gate (MC_REQUIRE_PUBLICATION_GATE=1 требует readyForPublication === true).
+  const selection = selectForExport(rep, publication);
+  if (!selection.accepted) {
+    quarantined.push({ slug: rep.slug, reasons: selection.reasons });
+    continue;
+  }
   // Enforce version ID consistency across draft-report -> Publication Gate -> export.
   const versionId = rep.cardVersion?.id ?? null;
   if (versionId && publication.cardVersionId && publication.cardVersionId !== versionId) {

@@ -554,7 +554,6 @@ def prepare_clean_start(now=None) -> dict:
         for child in sorted(rej_root.iterdir()):
             if not child.is_dir():
                 print(f"REJECTED_RUN_KEPT: not_directory {child.name}")
-                kept += 1
                 continue
             if not _REJECTED_RUN_DIR_RE.fullmatch(child.name):
                 print(f"REJECTED_RUN_KEPT: invalid_name {child.name}")
@@ -583,16 +582,21 @@ def prepare_clean_start(now=None) -> dict:
         shutil.copy2(qp, qp.with_suffix(".json.bak"))
         raw = json.loads(qp.read_text(encoding="utf-8"))
         xs, key = _split_queue(raw)
-        kept = [x for x in xs if x.get("status") not in {"failed", "processing"}]
-        removed_stale = len(xs) - len(kept)
+        queue_kept = [x for x in xs if x.get("status") not in {"failed", "processing"}]
+        removed_stale = len(xs) - len(queue_kept)
         if key is None:
-            raw = kept
+            raw = queue_kept
         else:
-            raw[key] = kept
+            raw[key] = queue_kept
         qp.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
+        queue_kept = []
 
-    res = {"archive_wiped": wiped, "archive_kept": kept, "stale_queue_removed": removed_stale}
-    print("CLEAN_START_OK:", json.dumps(res, ensure_ascii=False))
+    # archive_kept — число сохранённых каталогов rejected-runs (int); queue_kept — оставшиеся записи очереди.
+    res = {"archive_wiped": wiped, "archive_kept": kept, "queue_kept": queue_kept,
+           "stale_queue_removed": removed_stale}
+    summary = {k: (len(v) if k == "queue_kept" else v) for k, v in res.items()}
+    print("CLEAN_START_OK:", json.dumps(summary, ensure_ascii=False))
     return res
 
 def archive_rejected_after_run() -> dict:

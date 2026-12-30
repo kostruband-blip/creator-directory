@@ -1,6 +1,7 @@
 """prepare_clean_start() + blocked_slugs(): карантин rejected-runs по возрасту каталога (UTC)."""
 import contextlib
 import io
+import json
 import os
 import pathlib
 import tempfile
@@ -33,6 +34,11 @@ class CleanStartCooldownTest(unittest.TestCase):
         d = self.data / "rejected-runs" / dir_name / slug
         d.mkdir(parents=True, exist_ok=True)
         return d.parent
+
+    def _write_queue(self, entries):
+        qdir = self.data / "discovery"
+        qdir.mkdir(parents=True, exist_ok=True)
+        (qdir / "queue.json").write_text(json.dumps(entries, ensure_ascii=False), encoding="utf-8")
 
     def _clean(self):
         buf = io.StringIO()
@@ -107,6 +113,61 @@ class CleanStartCooldownTest(unittest.TestCase):
         self.assertTrue(run.exists())
         self.assertEqual(res["archive_wiped"], 0)
         self.assertIn("REJECTED_RUN_KEPT: delete_failed", out)
+
+
+    def test_archive_kept_is_int_and_counts_saved_dirs(self):
+        self._mk(_run_dir_name(10), "t-fail")
+        self._mk(_run_dir_name(90), "n-fail")
+        self._mk(_run_dir_name(91), "o-fail")
+        res, _ = self._clean()
+        self.assertIsInstance(res["archive_kept"], int)
+        self.assertIsInstance(res["archive_wiped"], int)
+        self.assertEqual(res["archive_kept"], 2)
+        self.assertEqual(res["archive_wiped"], 1)
+
+    def test_one_wiped_three_kept_with_queue_present(self):
+        self._mk(_run_dir_name(10), "a-fail")
+        self._mk(_run_dir_name(90), "b-fail")
+        bad = self.data / "rejected-runs" / "not-a-date"
+        (bad / "weird-fail").mkdir(parents=True)
+        self._mk(_run_dir_name(91), "c-fail")
+        self._write_queue([{"slug": "q1", "status": "ok"}])
+        res, _ = self._clean()
+        self.assertIsInstance(res["archive_kept"], int)
+        self.assertEqual(res["archive_wiped"], 1)
+        self.assertEqual(res["archive_kept"], 3)
+
+    def test_deleting_old_archive_does_not_increase_archive_kept(self):
+        self._mk(_run_dir_name(91), "only-old-fail")
+        res, _ = self._clean()
+        self.assertEqual(res["archive_wiped"], 1)
+        self.assertEqual(res["archive_kept"], 0)
+
+    def test_failed_delete_does_not_increase_archive_wiped(self):
+        run = self._mk(_run_dir_name(91), "stuck2-fail")
+        with mock.patch.object(pg.shutil, "rmtree", side_effect=OSError("busy")):
+            res, _ = self._clean()
+        self.assertTrue(run.exists())
+        self.assertEqual(res["archive_wiped"], 0)
+        self.assertEqual(res["archive_kept"], 1)
+
+    def test_queue_kept_is_list_of_remaining_entries(self):
+        self._mk(_run_dir_name(10), "keep-fail")
+        self._write_queue([
+            {"slug": "alpha", "status": "ok"},
+            {"slug": "beta", "status": "failed"},
+            {"slug": "gamma", "status": "processing"},
+            {"slug": "delta", "status": "pending"},
+        ])
+        res, out = self._clean()
+        self.assertIsInstance(res["archive_kept"], int)
+        self.assertEqual(res["archive_kept"], 1)
+        self.assertIsInstance(res["queue_kept"], list)
+        self.assertEqual([x["slug"] for x in res["queue_kept"]], ["alpha", "delta"])
+        self.assertEqual(res["stale_queue_removed"], 2)
+        self.assertIn('"queue_kept": 2', out)
+        saved = json.loads((self.data / "discovery" / "queue.json").read_text(encoding="utf-8"))
+        self.assertEqual([x["slug"] for x in saved], ["alpha", "delta"])
 
 
 if __name__ == "__main__":
