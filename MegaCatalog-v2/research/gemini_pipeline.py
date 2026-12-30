@@ -866,7 +866,10 @@ def _build_section_diagnostics(pass_specs, raw_log, json_diag, section_failures,
             "attempts": len(attempts),
             "attempt_indices": sorted({d.get("attempt") for d in attempts}),
             "empty_claims": empty_claims,
-            "claims_returned": sum(len(d.get("parsed_claims") or []) for d in attempts),
+            # Число элементов распарсенного claims до фильтрации; попытки без
+            # распарсенного массива не учитываются и не домысливаются.
+            "claims_returned": sum(d["claims_returned"] for d in attempts if d.get("claims_returned") is not None),
+            "claims_returned_unknown_attempts": sum(1 for d in attempts if d.get("claims_returned") is None),
             "claims_accepted": len(section_claims),
             "exact_accepted": exact_count,
             "fuzzy_only": fuzzy_count,
@@ -931,6 +934,37 @@ from scripts.pipeline_guards import parse_json_resilient as _mc_parse_json
 # JSON-декодирования ответа модели. Используется существующая бесплатная
 # карусель gemini_dispatcher.py — без платного резервного API.
 MAX_JSON_RETRIES = 2
+
+# Необязательные секции, для которых JSON/структурные ошибки не повторяются:
+# одна попытка, затем фиксируемый пропуск секции (см. process_one). Транспортные
+# ошибки (HTTP 429/503, таймауты) обрабатывает gemini_dispatcher и это не касается.
+NO_JSON_RETRY_SECTIONS = frozenset({"alternative"})
+
+
+def _json_attempts_for(cat: str) -> int:
+    """Общее число запросов секции при JSON/структурных ошибках."""
+    return 1 if cat in NO_JSON_RETRY_SECTIONS else MAX_JSON_RETRIES + 1
+
+
+def _raw_claims_count(parsed):
+    """Длина распарсенного массива claims ДО фильтрации; None, если массива нет."""
+    if isinstance(parsed, dict) and isinstance(parsed.get("claims"), list):
+        return len(parsed["claims"])
+    return None
+
+
+def _structure_retry_note(structure_errors) -> str:
+    """Повтор после structure_validation_failed: только ошибки текущего ответа."""
+    lines = "\n".join(
+        f"- {e.get('path')}: {e.get('reason')}" for e in structure_errors
+    )
+    return (
+        "\n\nYour previous response failed schema validation with these errors:\n"
+        f"{lines}\n"
+        "Return a JSON object {\"claims\": [...]} in which every element of claims "
+        "has all required fields: statement, category, source_url, quote. "
+        "Fix only the listed problems; return strictly valid JSON only."
+    )
 
 
 def _save_raw_response(raw_text: str, item_id: str, section: str, attempt: int,
@@ -1043,13 +1077,17 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
     pr = _ask_pass_prompt(cat, foc, name, mat)
 
     last_error = None
-    for attempt in range(MAX_JSON_RETRIES + 1):
+    last_structure_errors: list = []
+    for attempt in range(_json_attempts_for(cat)):
         note = ""
         if attempt > 0 and last_error is not None:
-            note = (
-                "\n\nYour previous response could not be parsed as valid JSON "
-                f"({last_error}). Return strictly valid JSON only."
-            )
+            if last_structure_errors:
+                note = _structure_retry_note(last_structure_errors)
+            else:
+                note = (
+                    "\n\nYour previous response could not be parsed as valid JSON "
+                    f"({last_error}). Return strictly valid JSON only."
+                )
         res = generate_content(pr + note, temperature=0.1, max_output_tokens=8192, system_instruction="Return valid JSON only.")
         raw_text = res.get("text", "") or ""
 
@@ -1069,6 +1107,7 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
         # преобразования, а не всегда пустую диагностику.
         parsed_diag = _parse_json_diagnosed_local(raw_text)
         structure_errors = parsed_diag.get("structure_errors") or []
+        raw_count = _raw_claims_count(parsed_diag.get("data")) if parsed_diag["error"] is None else None
         if parsed_diag["error"] is None and not structure_errors:
             parsed = parsed_diag["data"]
             cl = _mc_flatten_claims(parsed)
@@ -1078,7 +1117,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                                       "recovered": parsed_diag["recovered"],
                                       "fence_stripped": parsed_diag["fence_stripped"],
                                       "mutations": parsed_diag["mutations"],
-                                      "structure_errors": []})
+                                      "structure_errors": [],
+                                      "claims_returned": raw_count})
             if not cl:
                 # Существующее поведение: пустой claims — одна попытка с
                 # явной заметкой. Не фабрикует данные.
@@ -1094,6 +1134,7 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                 }
                 parsed2_diag = _parse_json_diagnosed_local(res2.get("text", "") or "")
                 structure2 = parsed2_diag.get("structure_errors") or []
+                raw_count2 = _raw_claims_count(parsed2_diag.get("data")) if parsed2_diag["error"] is None else None
                 if parsed2_diag["error"] is None and not structure2:
                     p2 = parsed2_diag["data"]
                     cl2 = _mc_flatten_claims(p2)
@@ -1105,7 +1146,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                                               "recovered": parsed2_diag["recovered"],
                                               "fence_stripped": parsed2_diag["fence_stripped"],
                                               "mutations": parsed2_diag["mutations"],
-                                              "empty_claims": not cl2})
+                                              "empty_claims": not cl2,
+                                              "claims_returned": raw_count2})
                     if cl2:
                         out = {"claims": cl2}
                         out, res = p2, res2
@@ -1124,7 +1166,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                                               "recovered": parsed2_diag["recovered"],
                                               "fence_stripped": parsed2_diag["fence_stripped"],
                                               "mutations": parsed2_diag["mutations"],
-                                              "structure_errors": structure2})
+                                              "structure_errors": structure2,
+                                              "claims_returned": raw_count2})
             sample_u = cl[0].get("source_url") if cl else None
             print(f"  PASS done '{cat}': raw={len(cl)} sample_url={sample_u}", flush=True)
             return out, res
@@ -1138,22 +1181,27 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                     for e in structure_errors[:5]
                 )
             )
+            last_structure_errors = structure_errors
         else:
             last_error = parsed_diag["error"]
+            last_structure_errors = []
         _STAGE1_JSON_DIAG.append({**diag, "parse_status": "failed", "parse_error": last_error,
                                   "recovered": parsed_diag["recovered"],
                                   "fence_stripped": parsed_diag["fence_stripped"],
                                   "mutations": parsed_diag["mutations"],
-                                  "structure_errors": structure_errors})
+                                  "structure_errors": structure_errors,
+                                  "claims_returned": raw_count})
         print(f"  PASS json parse failed (attempt {attempt}) '{cat}': {last_error}", flush=True)
 
     # Все попытки истощились: изоляция сбоя только этой секции — результаты
     # уже обработанных секций не теряются (обрабатывается вызывателем).
-    # Потеря обязательной секции/структуры — не успешная карточка.
+    # Потеря обязательной секции/структуры — не успешная карточка; необязательная
+    # секция alternative пропускается вызывателем без падения кандидата.
     _STAGE1_SECTION_FAILURES[cat] = f"json_parse_or_structure_failure: {last_error}"
+    retries = _json_attempts_for(cat) - 1
     raise RuntimeError(
         f"JSON parse/structure failed for section '{cat}' "
-        f"after {MAX_JSON_RETRIES} retries: {last_error}"
+        f"after {retries} retries: {last_error}"
     )
 
 
