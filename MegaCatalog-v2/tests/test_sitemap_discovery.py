@@ -16,7 +16,7 @@ from email.message import Message
 
 from research import automatic_pipeline as ap, gemini_pipeline as gp
 from research.discovery_safety import NetworkPolicy, UnsafeURL, normalize_url, guarded_open
-from research.sitemap_discovery import BRANCH_PREFIX_QUOTA, Discovery, Robots, classify, settings, sitemap_entries, record_claim_coverage
+from research.sitemap_discovery import BRANCH_PREFIX_QUOTA, Discovery, Robots, branch_prefix, classify, settings, sitemap_entries, record_claim_coverage
 
 BASE = "https://product.example"
 PUBLIC = [(socket.AF_INET,socket.SOCK_STREAM,6,"",("93.184.215.14",443))]
@@ -497,3 +497,52 @@ class IntegrationTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+class BranchLocaleQuotaTests(unittest.TestCase):
+    """branch_prefix(): ведущая локаль не разделяет квоту ветки; внутренние сегменты не трогаются."""
+
+    def test_leading_locale_is_stripped_case_and_region_insensitive(self):
+        base = "https://www.roblox.com"
+        self.assertEqual(branch_prefix(base + "/ar/premium/membership"), "www.roblox.com/premium")
+        self.assertEqual(branch_prefix(base + "/de/premium/membership"), "www.roblox.com/premium")
+        self.assertEqual(branch_prefix(base + "/EN-US/premium/membership"), "www.roblox.com/premium")
+        self.assertEqual(branch_prefix(base + "/pt-br/premium/membership"), "www.roblox.com/premium")
+        self.assertEqual(branch_prefix(base + "/zh_cn/premium/membership"), "www.roblox.com/premium")
+        self.assertEqual(branch_prefix(base + "/es-419/premium/membership"), "www.roblox.com/premium")
+
+    def test_arbitrary_two_letter_segments_are_not_locales(self):
+        base = "https://site.example"
+        self.assertEqual(branch_prefix(base + "/ai/premium/membership"), "site.example/ai/premium")
+        self.assertEqual(branch_prefix(base + "/go/premium/membership"), "site.example/go/premium")
+        self.assertEqual(branch_prefix(base + "/tv/premium/membership"), "site.example/tv/premium")
+
+    def test_internal_locale_segment_is_kept(self):
+        self.assertEqual(branch_prefix("https://site.example/product/en/download"), "site.example/product/en")
+
+    def test_empty_remainder_returns_root_key(self):
+        self.assertEqual(branch_prefix("https://site.example/"), "/")
+        self.assertEqual(branch_prefix("https://site.example/en"), "/")
+        self.assertEqual(branch_prefix("https://site.example/EN-us"), "/")
+
+    def test_locale_branches_share_one_quota(self):
+        urls = [
+            "https://www.roblox.com/ar/premium/membership",
+            "https://www.roblox.com/de/premium/membership",
+            "https://www.roblox.com/EN-US/premium/membership",
+            "https://www.roblox.com/pt-br/premium/membership",
+        ]
+        self.assertEqual(BRANCH_PREFIX_QUOTA, 3)
+        d = Discovery(Path(tempfile.mkdtemp()), "locale-quota", "https://www.roblox.com/",
+                      {"discovery": {}}, fetch=lambda url, **kw: {"target_http_status": 404}, resolver=lambda *a, **k: PUBLIC)
+        for url in urls:
+            d.add(url, "html_internal_link", "https://www.roblox.com/")
+        attempted = set()
+        for _ in range(10):
+            url = d.next_url(attempted)
+            if not url:
+                break
+            attempted.add(url)
+        selected = [u for u in urls if u in attempted]
+        self.assertEqual(len(selected), BRANCH_PREFIX_QUOTA)
+        self.assertEqual(len(attempted & set(urls)), BRANCH_PREFIX_QUOTA)
