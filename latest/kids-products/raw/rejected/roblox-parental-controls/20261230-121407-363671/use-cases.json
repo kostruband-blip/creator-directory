@@ -1,0 +1,53 @@
+{
+  "run_id": "20261230-121407-363671",
+  "evidence_status": "insufficient",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет узнать больше о возможностях платформы и найти специализированные разделы для управления детским опытом и безопасности.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Зайти на официальную страницу загрузки и сервиса Roblox.",
+        "Найти в нижней части сайта (в футере) специализированный раздел для родителей.",
+        "Перейти по ссылке для получения дополнительной информации о функциях контроля."
+      ],
+      "expected_output": "Переход к информационной поддержке и разделам для родителей на платформе.",
+      "required_features": [],
+      "limitations": [
+        "На текущей странице представлены только общие ссылки, отсутствуют детальные шаги настройки самих родительских контролей."
+      ],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Использование официальной справочной службы (Hilfe)",
+        "candidate_name": "Использование официальной справочной службы (Hilfe)",
+        "candidate_url": null,
+        "source_url": "https://www.roblox.com/de/download",
+        "checked_at": "2026-12-30T12:15:37Z",
+        "quote": "Hilfe",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

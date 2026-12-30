@@ -649,6 +649,37 @@ def _clean_steps(uc):
         out.append(t)
     return out
 
+# Готовые поля из approved-dataset (экспорт уже прошёл стадии классификации).
+# Значение используется как есть ТОЛЬКО если оно валидно; иначе — прямой fallback.
+
+def _ready_price(raw):
+    v = raw.get("price")
+    return v if isinstance(v, str) and v in PRICE_LABELS else None
+
+def _ready_product_type(raw):
+    v = raw.get("product_type")
+    allowed = {"physical_product", "ai_service", "digital_app", "unknown"}
+    return v if isinstance(v, str) and v in allowed else None
+
+def _ready_category(raw):
+    v = raw.get("category")
+    if not isinstance(v, str) or not v or v != v.strip() or v != v.lower():
+        return None
+    if STOREFRONT_TABS and v not in {t["key"] for t in STOREFRONT_TABS}:
+        return None
+    return v
+
+def _resolve_card_stage_fields(raw, facts):
+    """Этапы 1–3 и категория: готовое валидное поле или прямой fallback.
+
+    kind всегда вычисляется через resolve_item_kind от итогового product_type.
+    """
+    _ptype = _ready_product_type(raw) or classify_product_type(raw, facts)["product_type"]
+    _kind = resolve_item_kind(_ptype, raw)
+    price = _ready_price(raw) or detect_price(raw, facts)
+    cat = _ready_category(raw) or detect_cat(raw)
+    return {"product_type": _ptype, "kind": _kind, "price": price, "category": cat}
+
 cards = []
 for raw in ds.get("items") or []:
     _log_slug = str(raw.get("slug") or raw.get("id") or "?") if isinstance(raw, dict) else "?"
@@ -661,10 +692,8 @@ for raw in ds.get("items") or []:
         name = str(raw.get("name") or raw.get("itemName") or slug)
         # Ordered stages: (1) product_type -> (2) kind -> (3) price ->
         # (4) profile category -> (5) card/badges -> (6) pre-render check.
-        _ptype = classify_product_type(raw, facts)["product_type"]
-        _kind = resolve_item_kind(_ptype, raw)
-        price = detect_price(raw, facts)
-        cat = detect_cat(raw)
+        _stage = _resolve_card_stage_fields(raw, facts)
+        _ptype, _kind, price, cat = _stage["product_type"], _stage["kind"], _stage["price"], _stage["category"]
         _cat_check = validate_category_for_profile(cat, STOREFRONT_TABS, stage="card")
         if STOREFRONT_TABS and not _cat_check["valid"]:
             raise ValueError(f"Category '{cat}' is invalid for active profile '{mc_profile()}' (slug={slug})")
