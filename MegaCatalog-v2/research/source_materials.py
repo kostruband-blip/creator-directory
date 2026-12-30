@@ -24,7 +24,7 @@ def _key(url):
 
 def load_run_materials(run_dir):
     from research.automatic_pipeline import TextExtractor
-    from research.content_validator import classify_page
+    from research.content_validator import classify_page_cached
     root = Path(run_dir).resolve()
     path = root / "source-materials.json"
     try:
@@ -133,7 +133,7 @@ def load_run_materials(run_dir):
                     page["text"] = page["text"][:12000]
                 if page["text"] != material.get("text"):
                     raise ValueError("material_text_does_not_match_archived_body")
-                check = classify_page(page)
+                check = classify_page_cached(page, root)
                 if not check["usable"]:
                     raise ValueError(check["reason"])
                 if material.get("usable") is False:
