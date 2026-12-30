@@ -533,6 +533,10 @@ class Discovery:
                 else:
                     state = parser.parse_status
                     robots_state = parser.parse_status
+                # Любая повреждённая строка делает файл malformed (fail-closed),
+                # даже если часть правил распознана.
+                if parser.malformed_lines:
+                    state = robots_state = "malformed"
                 if parser.sitemap_overflow:
                     self.event("robots_sitemap_directive_limit")
         info["status"] = "robots_"+state
@@ -552,7 +556,11 @@ class Discovery:
         p = urlsplit(normalize_url(url))
         origin = p.scheme+"://"+p.netloc
         parser, state = self.load_robots(origin)
-        if parser is not None and state in {"parsed", "partial", "unknown_directives", "malformed"}:
+        # Fail-closed: повреждённый robots.txt не считается полностью разобранным,
+        # даже если часть правил распознана. parser.allowed() не вызывается.
+        if state == "malformed":
+            return False
+        if parser is not None and state in {"parsed", "partial", "unknown_directives"}:
             return parser.allowed(url)
         return state == "missing_no_rules"
 
