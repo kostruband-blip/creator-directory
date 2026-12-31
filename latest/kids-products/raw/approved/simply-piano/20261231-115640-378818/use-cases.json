@@ -1,0 +1,178 @@
+{
+  "run_id": "20261231-115640-378818",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят найти увлекательный и интерактивный способ обучения ребенка игре на фортепиано прямо дома, но с безопасной средой без посторонних контактов.",
+      "target_user": "Родители детей",
+      "workflow": [
+        "Настроить профиль ребенка в приложении с указанием возраста или года рождения",
+        "Использовать интерактивные уроки и известные песни для регулярной практики",
+        "Отслеживать прогресс ребенка по небольшим достижениям и этапам"
+      ],
+      "expected_output": "Ребенок осваивает базовые навыки игры на фортепиано в увлекательной игровой форме под контролем родителей в безопасной среде.",
+      "required_features": [
+        "Множественные профили",
+        "Интерактивная обратная связь",
+        "Каталог песен"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.hellosimply.com/family/piano-for-kids",
+          "source_type": "official",
+          "exact_quote": "Simply Piano is completely ad-free, with no interactions with strangers. Your child can practice independently, and you can hide songs that don't feel right for your home.",
+          "supports": "Безопасная и изолированная среда для обучения ребенка",
+          "request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+          "run_id": "20261231-115640-378818",
+          "material_id": "6c55b757076d716e1afac8465c4eb2cc5aaa5f8aad00974501a36318c658fb2c",
+          "body_sha256": "da069f029dd814715afa557272dd3a6505aba9aa31b6d2694e5458318e97a3f4",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+            "run_id": "20261231-115640-378818",
+            "attempt_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+            "parent_request_id": null,
+            "root_request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+            "url": "https://www.hellosimply.com/family/piano-for-kids",
+            "requested_url": "https://www.hellosimply.com/family/piano-for-kids",
+            "final_url": "https://www.hellosimply.com/family/piano-for-kids",
+            "via": "direct",
+            "transport_url": "https://www.hellosimply.com/family/piano-for-kids",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "143837",
+              "ETag": "\"rvzo7nn13632wf\"",
+              "Date": "Thu, 31 Dec 2026 11:56:43 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "143837",
+              "ETag": "\"rvzo7nn13632wf\"",
+              "Date": "Thu, 31 Dec 2026 11:56:43 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 143837,
+            "sha256": "da069f029dd814715afa557272dd3a6505aba9aa31b6d2694e5458318e97a3f4",
+            "body_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/raw-http/20261231-115640-378818-eaa4d4528d750c8abf0d-3aa44fdb6e9ed4e65d9f06d00192fa5acf99-8c3b1995dc19121d-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:56:43Z",
+            "elapsed_ms": 168,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ebe5429837e2ea633d1a42ac9cb660d59957c5cd1641636424959942496b162f",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.hellosimply.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.hellosimply.com/family/piano-for-kids",
+          "source_type": "official",
+          "exact_quote": "5 profiles and 4 learning apps make Simply Piano a perfect fit for families. Each family member gets a personalized space to practice and progress at their own speed.",
+          "supports": "Создание нескольких профилей для членов семьи",
+          "request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+          "run_id": "20261231-115640-378818",
+          "material_id": "6c55b757076d716e1afac8465c4eb2cc5aaa5f8aad00974501a36318c658fb2c",
+          "body_sha256": "da069f029dd814715afa557272dd3a6505aba9aa31b6d2694e5458318e97a3f4",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+            "run_id": "20261231-115640-378818",
+            "attempt_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+            "parent_request_id": null,
+            "root_request_id": "20261231-115640-378818:eaa4d4528d750c8abf0d:3aa44fdb6e9ed4e65d9f06d00192fa5acf997eece36dd8e03857b0a18b44a268:simply-piano:6",
+            "url": "https://www.hellosimply.com/family/piano-for-kids",
+            "requested_url": "https://www.hellosimply.com/family/piano-for-kids",
+            "final_url": "https://www.hellosimply.com/family/piano-for-kids",
+            "via": "direct",
+            "transport_url": "https://www.hellosimply.com/family/piano-for-kids",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "143837",
+              "ETag": "\"rvzo7nn13632wf\"",
+              "Date": "Thu, 31 Dec 2026 11:56:43 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "143837",
+              "ETag": "\"rvzo7nn13632wf\"",
+              "Date": "Thu, 31 Dec 2026 11:56:43 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 143837,
+            "sha256": "da069f029dd814715afa557272dd3a6505aba9aa31b6d2694e5458318e97a3f4",
+            "body_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/raw-http/20261231-115640-378818-eaa4d4528d750c8abf0d-3aa44fdb6e9ed4e65d9f06d00192fa5acf99-8c3b1995dc19121d-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:56:43Z",
+            "elapsed_ms": 168,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ebe5429837e2ea633d1a42ac9cb660d59957c5cd1641636424959942496b162f",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.hellosimply.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Самостоятельные занятия по печатным материалам",
+        "candidate_name": "Самостоятельные занятия по печатным материалам",
+        "candidate_url": null,
+        "source_url": "https://www.hellosimply.com/family/piano-for-kids",
+        "checked_at": "2026-12-31T11:59:36Z",
+        "quote": "Our free music printables help families create short, playful practice sessions at home.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

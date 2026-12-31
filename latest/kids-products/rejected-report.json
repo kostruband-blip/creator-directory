@@ -1,12 +1,6 @@
 [
   {
-    "slug": "blockly",
-    "stage": "collect",
-    "error": "No source pages could be collected",
-    "reasons": []
-  },
-  {
-    "slug": "codemonkey",
+    "slug": "lego-education-spike-prime",
     "stage": "quality_gate",
     "error": null,
     "reasons": [
@@ -14,5 +8,41 @@
       "Required section lacks current supported coverage: pricing",
       "Latest seo_review decision is REVISE"
     ]
+  },
+  {
+    "slug": "lego-mindstorms-ev3",
+    "stage": "quality_gate",
+    "error": null,
+    "reasons": [
+      "CardVersion contains no linked factual Claims",
+      "Required sections lacking supported Claim coverage: capability, limit, pricing",
+      "Required section lacks current supported coverage: capability",
+      "Required section lacks current supported coverage: limit",
+      "Required section lacks current supported coverage: pricing",
+      "Latest seo_review decision is REVISE",
+      "ungrounded_numbers:3,10"
+    ]
+  },
+  {
+    "slug": "sphero-bolt",
+    "stage": "quality_gate",
+    "error": null,
+    "reasons": [
+      "Required sections lacking supported Claim coverage: limit",
+      "Required section lacks current supported coverage: limit",
+      "Latest seo_review decision is REVISE"
+    ]
+  },
+  {
+    "slug": "vex-go",
+    "stage": "collect",
+    "error": "No source pages could be collected",
+    "reasons": []
+  },
+  {
+    "slug": "vex-iq",
+    "stage": "collect",
+    "error": "No source pages could be collected",
+    "reasons": []
   }
 ]

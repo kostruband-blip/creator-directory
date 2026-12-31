@@ -1,0 +1,104 @@
+{
+  "run_id": "20261231-115501-000444",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Начинающий или опытный музыкант хочет научиться играть на музыкальном инструменте в удобном темпе прямо из дома.",
+      "target_user": "Новичок или опытный музыкант",
+      "workflow": [
+        "Скачайте приложение на свое устройство (поддерживаются iOS, Android, macOS и Windows).",
+        "Используйте реальный инструмент — акустическую или электрическую гитару, бас, укулеле или пианино.",
+        "Следуйте пошаговым планам уроков, созданным реальными преподавателями музыки.",
+        "Играйте под интерактивные туториалы и получайте мгновенную обратную связь от приложения по точности и таймингу."
+      ],
+      "expected_output": "Пользователь учится играть на инструменте, отслеживает свой прогресс и получает мгновенную обратную связь по точности исполнения.",
+      "required_features": [
+        "интерактивные туториалы",
+        "планы уроков",
+        "отслеживание прогресса и целей",
+        "технология прослушивания и обратной связи"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.70)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://yousician.com/",
+          "source_type": "official",
+          "exact_quote": "Learn to play music at home, at your own pace Yousician makes learning to play an instrument fun and easy, no matter your skill level. Follow lesson plans created by real music teachers, learn fast with interactive tutorials, and stay motivated with goals and progress tracking. Our award-winning technology listens to you play and gives instant feedback on your accuracy and timing.",
+          "supports": "Описывает процесс обучения дома, следование планам уроков от реальных учителей, интерактивные туториалы, отслеживание прогресса и мгновенную обратную связь по точности и таймингу.",
+          "request_id": "20261231-115501-000444:a58761cf237c80ad7fb6:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician:0",
+          "run_id": "20261231-115501-000444",
+          "material_id": "1a4065d194df1d4ad61b9d5c3108856e1debf4d253be39a2be032a6927767531",
+          "body_sha256": "5f9a266c414be212a588d11a3749ca187c423ecefd17d08c7483e021e1ea41b4",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-115501-000444:a58761cf237c80ad7fb6:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician:0",
+            "run_id": "20261231-115501-000444",
+            "attempt_id": "20261231-115501-000444:a58761cf237c80ad7fb6:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-115501-000444:a58761cf237c80ad7fb6:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-115501-000444:a58761cf237c80ad7fb6:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician:0",
+            "url": "https://yousician.com/",
+            "requested_url": "https://yousician.com/",
+            "final_url": "https://yousician.com/",
+            "via": "direct",
+            "transport_url": "https://yousician.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "201721",
+              "ETag": "\"ipu72uog4k4blf\"",
+              "Date": "Thu, 31 Dec 2026 11:19:24 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "201721",
+              "ETag": "\"ipu72uog4k4blf\"",
+              "Date": "Thu, 31 Dec 2026 11:19:24 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 201721,
+            "sha256": "5f9a266c414be212a588d11a3749ca187c423ecefd17d08c7483e021e1ea41b4",
+            "body_file": "/var/lib/megacatalog-kids-products/research/yousician/gemini-runs/20261231-115501-000444/raw-http/20261231-115501-000444-a58761cf237c80ad7fb6-de45ff48013b63c893fd602b31a6ab99e2a8-cdec91abc4470da0-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:55:06Z",
+            "elapsed_ms": 26,
+            "error": null,
+            "outcome": "received",
+            "url_id": "aa2f2f08b900c85324449bf9708e50a095e5addf0c76a4c7d8fe632e9c906bc0",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

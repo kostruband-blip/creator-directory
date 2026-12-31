@@ -1,0 +1,116 @@
+{
+  "slug": "storytel",
+  "itemName": "Storytel",
+  "runId": "20261231-104303-334942",
+  "evaluatedAt": "2026-12-31T15:11:24Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 3,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 11,
+    "run_id": "20261231-104303-334942"
+  },
+  "publishable": false,
+  "supportedCount": 11,
+  "rejectedCount": 1,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 12,
+  "semantic_verifier_ran": false,
+  "semantic_entailed_count": 11,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Storytel — это удобное приложение с огромной библиотекой аудиокниг и текстов, которое отлично выручает всю семью. Здесь можно безопасно запустить ребенка в детский режим или спокойно слушать истории самому в дороге.",
+    "pros": [
+      "В детском режиме показываются только книги для детей",
+      "Книги можно скачивать заранее, чтобы слушать без интернета",
+      "Интересная функция Story Scan находит книгу прямо по фото ее обложки"
+    ],
+    "tradeoffs": [
+      "В базовом тарифе за 8,90 € в месяц доступно всего 20 часов, то есть придется следить за временем прослушивания в течение месяца",
+      "На базовом тарифе используется только один аккаунт, так что слушать одновременно с кем-то еще не получится"
+    ],
+    "verdict": "Сервис здорово выручит любителей аудиокниг, но если планируете слушать очень много всей семьей, лучше сразу прикинуть подходящий тариф по часам.",
+    "faq": [
+      {
+        "q": "Сколько вообще стоит подписка и какие есть варианты?",
+        "a": "Есть план Basic за 8,90 € в месяц с лимитом в 20 часов, а тариф Unlimited стоит 18,90 € в месяц и дает полный безлимит без ограничений по времени."
+      },
+      {
+        "q": "Как сделать так, чтобы ребенок не наткнулся на что-то лишнее?",
+        "a": "Для этого в приложении предусмотрен специальный детский режим, где отображаются исключительно детские книги."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 11. Подтверждённых шагов сценариев нет. Источников загружено: 17; проверено 2026-12-31.",
+    "claim_verification": {
+      "supported_claims": 11
+    },
+    "run_id": "20261231-104303-334942",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-2179e995a903",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Storytel предлагает более 600 000 аудиокниг и электронных книг для выбора.",
+      "reason": "missing_numbers_in_excerpt:600000"
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-storytel-1",
+    "itemId": "storytel",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Storytel: draft v1 (11 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-f72b4c68d3d5",
+      "clm-6529c62d24e5",
+      "clm-6321198fd8fc",
+      "clm-f4f57717bf7c",
+      "clm-d025b76d7a19",
+      "clm-284efa1382d3",
+      "clm-8c8488a76168",
+      "clm-22b9a8d10a5d",
+      "clm-52c286d1b67a",
+      "clm-616bd4e9628d",
+      "clm-7e8dbdbda781"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-31T15:11:24Z"
+  }
+}

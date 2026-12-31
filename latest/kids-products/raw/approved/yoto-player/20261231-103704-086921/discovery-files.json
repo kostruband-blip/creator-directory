@@ -1,0 +1,148 @@
+[
+  {
+    "url": "https://us.yotoplay.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "eca3f931b22aeee4ad0ec7e6cc553e989e1a32fbae2ff0befa119fb2a606af8b",
+    "run_id": "20261231-103704-086921",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://us.yotoplay.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://us.yotoplay.com/robots.txt",
+        "elapsed_ms": 217,
+        "outcome": "received",
+        "request_id": "eca3f931b22aeee4ad0ec7e6cc553e989e1a32fbae2ff0befa119fb2a606af8b",
+        "root_request_id": "eca3f931b22aeee4ad0ec7e6cc553e989e1a32fbae2ff0befa119fb2a606af8b",
+        "attempt_request_id": "eca3f931b22aeee4ad0ec7e6cc553e989e1a32fbae2ff0befa119fb2a606af8b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "3f412f673af1b62934589329417eedd8503f9679054605266e729736ccbbbcc8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/yoto-player/gemini-runs/20261231-103704-086921/raw-http/eca3f931b22aeee4ad0ec7e6cc553e989e1a32fbae2ff0befa119fb2a606af8b-1c852144b41338c7-0.body",
+      "bytes": 407,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 13
+  },
+  {
+    "url": "https://us.yotoplay.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "018cfddee63d001a915f72c8ec31080a6f068d8f3ed736951891386b8fd7560b",
+    "run_id": "20261231-103704-086921",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://us.yotoplay.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://us.yotoplay.com/sitemap.xml",
+        "elapsed_ms": 230,
+        "outcome": "received",
+        "request_id": "018cfddee63d001a915f72c8ec31080a6f068d8f3ed736951891386b8fd7560b",
+        "root_request_id": "018cfddee63d001a915f72c8ec31080a6f068d8f3ed736951891386b8fd7560b",
+        "attempt_request_id": "018cfddee63d001a915f72c8ec31080a6f068d8f3ed736951891386b8fd7560b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0549264a6dd5d62dfc71056449988fceb481642505721402d1f1a5c53a3f8770",
+      "body_file": "/var/lib/megacatalog-kids-products/research/yoto-player/gemini-runs/20261231-103704-086921/raw-http/018cfddee63d001a915f72c8ec31080a6f068d8f3ed736951891386b8fd7560b-d59a680ea7194919-0.body",
+      "bytes": 18242,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://us.yotoplay.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 101
+  },
+  {
+    "url": "https://us.yotoplay.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f637716457d703263ed373cff49f506b0e9c14dd4485790f39deebb3365e4c83",
+    "run_id": "20261231-103704-086921",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "f637716457d703263ed373cff49f506b0e9c14dd4485790f39deebb3365e4c83",
+        "root_request_id": "f637716457d703263ed373cff49f506b0e9c14dd4485790f39deebb3365e4c83",
+        "attempt_request_id": "f637716457d703263ed373cff49f506b0e9c14dd4485790f39deebb3365e4c83",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://us.yotoplay.com/sitemap_index.xml",
+        "received_at": "2026-12-31T10:37:04Z",
+        "elapsed_ms": 202,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e557420f1a420c9f35171905aa3a107bc112363bc198cc06f34428fd88916060",
+      "body_file": "/var/lib/megacatalog-kids-products/research/yoto-player/gemini-runs/20261231-103704-086921/raw-http/f637716457d703263ed373cff49f506b0e9c14dd4485790f39deebb3365e4c83-7024931335bc725b-0.body",
+      "bytes": 180654,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://us.yotoplay.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://us.yotoplay.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "091a841f5a723acefa1585517b5f7683eef0279611317d138ed57af1f4bfc287",
+    "run_id": "20261231-103704-086921",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "091a841f5a723acefa1585517b5f7683eef0279611317d138ed57af1f4bfc287",
+        "root_request_id": "091a841f5a723acefa1585517b5f7683eef0279611317d138ed57af1f4bfc287",
+        "attempt_request_id": "091a841f5a723acefa1585517b5f7683eef0279611317d138ed57af1f4bfc287",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://us.yotoplay.com/sitemap-index.xml",
+        "received_at": "2026-12-31T10:37:05Z",
+        "elapsed_ms": 365,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e557420f1a420c9f35171905aa3a107bc112363bc198cc06f34428fd88916060",
+      "body_file": "/var/lib/megacatalog-kids-products/research/yoto-player/gemini-runs/20261231-103704-086921/raw-http/091a841f5a723acefa1585517b5f7683eef0279611317d138ed57af1f4bfc287-7d6e5649a721106a-0.body",
+      "bytes": 180654,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://us.yotoplay.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]

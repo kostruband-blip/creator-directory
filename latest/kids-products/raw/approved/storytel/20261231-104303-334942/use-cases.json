@@ -1,0 +1,290 @@
+{
+  "run_id": "20261231-104303-334942",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет оградить ребенка от взрослого контента и предоставить ему безопасное пространство с детскими книгами.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Перейти в специальный детский режим в приложении.",
+        "Использовать отдельное книжное полку и детские рекомендации для ребенка."
+      ],
+      "expected_output": "Ребенок видит исключительно детские книги в безопасном пространстве.",
+      "required_features": [
+        "Kindermodus"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.storytel.com/de",
+          "source_type": "official",
+          "exact_quote": "Im Kindermodus werden ausschließlich Kinderbücher angezeigt, sodass die Kleinen einen eigenen, sicheren Raum zum Entdecken haben.",
+          "supports": "Отображение исключительно детских книг в безопасном пространстве в детском режиме.",
+          "request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+          "run_id": "20261231-104303-334942",
+          "material_id": "a60990387f5f83428fe17b1a174faf27813058f88af71154d2d4c4f8be9e3ed0",
+          "body_sha256": "e8a536af77d2933e38d800f460e2364974ca42dd33ff1f9544b8b2c50a43736e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "run_id": "20261231-104303-334942",
+            "attempt_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "url": "https://www.storytel.com/",
+            "requested_url": "https://www.storytel.com/",
+            "final_url": "https://www.storytel.com/de",
+            "via": "direct",
+            "transport_url": "https://www.storytel.com/de",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "533464",
+              "Date": "Wed, 30 Dec 2026 23:16:28 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "533464",
+              "Date": "Wed, 30 Dec 2026 23:16:28 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 533464,
+            "sha256": "e8a536af77d2933e38d800f460e2364974ca42dd33ff1f9544b8b2c50a43736e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/storytel/gemini-runs/20261231-104303-334942/raw-http/20261231-104303-334942-d5a4c9dd5e5b87f67f62-fac2d3a6272877e49271ab9404e690206945-25abd50cc3f5032a-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:43:06Z",
+            "elapsed_ms": 119,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5dcdbed055c8348e51429a8911834ef18fe682202a01b9044e2207b33bbd9f0d",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Пользователь увидел интересную книгу в реальной жизни и хочет быстро найти её аудиоверсию, не вводя название вручную.",
+      "target_user": "Любитель книг и аудиокниг",
+      "workflow": [
+        "Открыть поиск в приложении и нажать на иконку камеры.",
+        "Сфотографировать обложку книги или выбрать снимок из галереи.",
+        "Перейти к найденному в каталоге изданию."
+      ],
+      "expected_output": "Мгновенный поиск книги в каталоге по фотографии обложки.",
+      "required_features": [
+        "Story Scan"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.storytel.com/de",
+          "source_type": "official",
+          "exact_quote": "Fotografiere einfach das Buchcover, um nach dem Hörbuch in der App zu suchen.",
+          "supports": "Поиск аудиокниги в приложении путем фотографирования обложки печатной книги.",
+          "request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+          "run_id": "20261231-104303-334942",
+          "material_id": "a60990387f5f83428fe17b1a174faf27813058f88af71154d2d4c4f8be9e3ed0",
+          "body_sha256": "e8a536af77d2933e38d800f460e2364974ca42dd33ff1f9544b8b2c50a43736e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "run_id": "20261231-104303-334942",
+            "attempt_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "url": "https://www.storytel.com/",
+            "requested_url": "https://www.storytel.com/",
+            "final_url": "https://www.storytel.com/de",
+            "via": "direct",
+            "transport_url": "https://www.storytel.com/de",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "533464",
+              "Date": "Wed, 30 Dec 2026 23:16:28 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "533464",
+              "Date": "Wed, 30 Dec 2026 23:16:28 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 533464,
+            "sha256": "e8a536af77d2933e38d800f460e2364974ca42dd33ff1f9544b8b2c50a43736e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/storytel/gemini-runs/20261231-104303-334942/raw-http/20261231-104303-334942-d5a4c9dd5e5b87f67f62-fac2d3a6272877e49271ab9404e690206945-25abd50cc3f5032a-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:43:06Z",
+            "elapsed_ms": 119,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5dcdbed055c8348e51429a8911834ef18fe682202a01b9044e2207b33bbd9f0d",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Пользователь собирается в дорогу или в место без интернета и хочет слушать любимые истории без подключения к сети.",
+      "target_user": "Путешественник или пользователь в дороге",
+      "workflow": [
+        "Выбрать нужную книгу или аудиокнигу в каталоге.",
+        "Загрузить контент в память устройства с помощью автономного режима."
+      ],
+      "expected_output": "Доступность книг и аудиокниг для прослушивания без интернета.",
+      "required_features": [
+        "Offline Modus"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.storytel.com/de",
+          "source_type": "official",
+          "exact_quote": "Lade Titel herunter mit dem Offline Modus",
+          "supports": "Скачивание и прослушивание контента оффлайн.",
+          "request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+          "run_id": "20261231-104303-334942",
+          "material_id": "a60990387f5f83428fe17b1a174faf27813058f88af71154d2d4c4f8be9e3ed0",
+          "body_sha256": "e8a536af77d2933e38d800f460e2364974ca42dd33ff1f9544b8b2c50a43736e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "run_id": "20261231-104303-334942",
+            "attempt_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-104303-334942:d5a4c9dd5e5b87f67f62:fac2d3a6272877e49271ab9404e690206945172717091c869b0cd280412fc098:storytel:0",
+            "url": "https://www.storytel.com/",
+            "requested_url": "https://www.storytel.com/",
+            "final_url": "https://www.storytel.com/de",
+            "via": "direct",
+            "transport_url": "https://www.storytel.com/de",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "533464",
+              "Date": "Wed, 30 Dec 2026 23:16:28 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "533464",
+              "Date": "Wed, 30 Dec 2026 23:16:28 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 533464,
+            "sha256": "e8a536af77d2933e38d800f460e2364974ca42dd33ff1f9544b8b2c50a43736e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/storytel/gemini-runs/20261231-104303-334942/raw-http/20261231-104303-334942-d5a4c9dd5e5b87f67f62-fac2d3a6272877e49271ab9404e690206945-25abd50cc3f5032a-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:43:06Z",
+            "elapsed_ms": 119,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5dcdbed055c8348e51429a8911834ef18fe682202a01b9044e2207b33bbd9f0d",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Storytel Basic",
+        "candidate_name": "Storytel Basic",
+        "candidate_url": null,
+        "source_url": "https://www.storytel.com/de",
+        "checked_at": "2026-12-31T10:44:33Z",
+        "quote": "Für alle, die gelegentlich hören und lesen. 8.90 € /Monat 1 Konto 20 Stunden/pro Monat Jederzeit kündbar Abo-Upgrade jederzeit möglich",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Storytel Unlimited",
+        "candidate_name": "Storytel Unlimited",
+        "candidate_url": null,
+        "source_url": "https://www.storytel.com/de",
+        "checked_at": "2026-12-31T10:44:34Z",
+        "quote": "Für alle, die unbegrenzt hören und lesen möchten. 18.90 € /Monat Spare 50%! 1 Konto Ohne Stundenlimit Jederzeit kündbar",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-074127-290180",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [],
+    "uncovered_categories": [
+      "alternative",
+      "audience",
+      "capability",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.vexrobotics.com/go/about",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.vexrobotics.com/go/about-us",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.vexrobotics.com/go/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.vexrobotics.com/go/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.vexrobotics.com/go/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.vexrobotics.com/go/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.vexrobotics.com/go/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.vexrobotics.com/go/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "b5ca829f6fb9b9e9a4f8942ee1933e05082c011a6ac862387029afd589137ee9",
+      "normalized_url": "https://www.vexrobotics.com/go",
+      "requested_url": "https://www.vexrobotics.com/go",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.320212+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.vexrobotics.com/go"
+        }
+      ]
+    },
+    {
+      "url_id": "7439fa01e27eea118aa3a7120999969de743fa5d0ef14fc717f4ca86d45994dd",
+      "normalized_url": "https://www.vexrobotics.com/go/about",
+      "requested_url": "https://www.vexrobotics.com/go/about",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.533242+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.vexrobotics.com/go/about"
+        }
+      ]
+    },
+    {
+      "url_id": "ae62c3e187fbc1487a933ed64dfcb8cdc70c74f78c0aa1c41dfccd252bd3140c",
+      "normalized_url": "https://www.vexrobotics.com/go/about-us",
+      "requested_url": "https://www.vexrobotics.com/go/about-us",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.533657+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.vexrobotics.com/go/about-us"
+        }
+      ]
+    },
+    {
+      "url_id": "53829b5a391d363041587f36d393bba69f17fc7107f1824042121bc74de3fa84",
+      "normalized_url": "https://www.vexrobotics.com/go/categories",
+      "requested_url": "https://www.vexrobotics.com/go/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.534123+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.vexrobotics.com/go/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "3945cbfd3d39327cb431b983b41715ea4180a5e03ea25fb5d9af4adc200ed3c0",
+      "normalized_url": "https://www.vexrobotics.com/go/collections",
+      "requested_url": "https://www.vexrobotics.com/go/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.533950+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.vexrobotics.com/go/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "e9a40bd5f2d5ea8cb89a435f604c6d95f7ad566522ed3189a407ba064f313980",
+      "normalized_url": "https://www.vexrobotics.com/go/delivery",
+      "requested_url": "https://www.vexrobotics.com/go/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.534386+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.vexrobotics.com/go/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "dd85933ab7bf6f2409d4804b103686942b5841fdff5689157b8a59c7db5c011f",
+      "normalized_url": "https://www.vexrobotics.com/go/faq",
+      "requested_url": "https://www.vexrobotics.com/go/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.534965+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://www.vexrobotics.com/go/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "b30982a29c226323e90722dea55cfff163493b9e9c34d0469b77a128414929ec",
+      "normalized_url": "https://www.vexrobotics.com/go/payment",
+      "requested_url": "https://www.vexrobotics.com/go/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.534565+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.vexrobotics.com/go/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "b86789cbb5f47961bbc72dc5ae11bdecd6126c35e20c6273411b57b9f529061c",
+      "normalized_url": "https://www.vexrobotics.com/go/pricing",
+      "requested_url": "https://www.vexrobotics.com/go/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.vexrobotics.com/go",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T07:41:27.535132+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://www.vexrobotics.com/go/pricing"
+        }
+      ]
+    }
+  ]
+}

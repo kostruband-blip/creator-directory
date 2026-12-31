@@ -1,0 +1,224 @@
+{
+  "run_id": "20261231-103848-303570",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят настроить засыпание ребенка, чтобы плеер вовремя выключался и плавно убаюкивал малыша",
+      "target_user": "Родители детей от 1 года",
+      "workflow": [
+        "Откройте приложение tonies® app на телефоне",
+        "Выберите настройки таймера сна (Sleep Timer with Light)"
+      ],
+      "expected_output": "Плеер автоматически выключится в заданное время с плавным затуханием звука и подсветки",
+      "required_features": [
+        "Sleep Timer with Light",
+        "Co-Pilot with the App"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.71)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+          "source_type": "official",
+          "exact_quote": "The Sleep Timer with Light lets you choose when the Toniebox powers down, gently fading out the sound and glow to help your little snoozer drift off peacefully.",
+          "supports": "Функция таймера сна с подсветкой для плавного засыпания",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+          "run_id": "20261231-103848-303570",
+          "material_id": "9a76b289e0170ed0806ff0d7b47b959ecb3c706bc90150fe333a9c3366554241",
+          "body_sha256": "39cb465f2074369da88b425bbf46792892e828be62139b6771c216286ad35933",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+            "run_id": "20261231-103848-303570",
+            "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+            "parent_request_id": null,
+            "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+            "url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+            "requested_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+            "final_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+            "via": "direct",
+            "transport_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "ETag": "W/\"sfr:computation:v2:7fb4b4804678b73011b3ac0f3f3970c974799978543b4d83477b567b4d39dbf0:62b1a0a3e6f38515e1ba729bee211379\"",
+              "Date": "Thu, 31 Dec 2026 10:38:53 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "ETag": "W/\"sfr:computation:v2:7fb4b4804678b73011b3ac0f3f3970c974799978543b4d83477b567b4d39dbf0:62b1a0a3e6f38515e1ba729bee211379\"",
+              "Date": "Thu, 31 Dec 2026 10:38:53 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 1307996,
+            "sha256": "39cb465f2074369da88b425bbf46792892e828be62139b6771c216286ad35933",
+            "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-effae7a5c6f2fdb6edc7abef08385367745b-155f493d7594a5d7-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:38:53Z",
+            "elapsed_ms": 434,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ca8bd80a4e4fd89827ebbf7ed76a996b225d43c8ef1550942496b53d73ac173e",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 3
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Ребенок хочет самостоятельно играть в безопасные интеллектуальные игры без экранов и рекламы",
+      "target_user": "Дети от 5 лет и старше",
+      "workflow": [
+        "Поместите игровой диск Tonieplay на верхнюю часть Toniebox 2 и сожмите ушко, чтобы включить устройство",
+        "Добавьте контроллер Tonieplay в центр светового кольца и нажмите кнопку Play",
+        "Возьмите карточку и коснитесь ею контроллера Tonieplay, чтобы ответить на вопрос и сделать ход"
+      ],
+      "expected_output": "Увлекательный игровой процесс с викторинами и заданиями без использования экранов",
+      "required_features": [
+        "Tonieplay Games",
+        "Tonieplay Controller",
+        "Dynamic Light Ring"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Ребенок хочет постепенно открывать новые части новогодней истории каждый день в декабре",
+      "target_user": "Дети от 3 лет и старше",
+      "workflow": [
+        "Убедитесь, что Toniebox подключен к сети Wi-Fi",
+        "Помещайте фигурку Tonie на плеер каждый день, начиная с 1 декабря"
+      ],
+      "expected_output": "Ежедневная разблокировка новой главы новогодней истории вплоть до Сочельника",
+      "required_features": [
+        "Wi-Fi Connectivity",
+        "Daily Chapter Unlocking"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+          "source_type": "official",
+          "exact_quote": "Place your Tonie on the Toniebox each day starting December 1st. A new chapter will unlock daily through Christmas Eve. Make sure your Toniebox is connected to WiFi so each chapter can download automatically.",
+          "supports": "Правила использования адвент-календаря с ежедневной загрузкой глав",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+          "run_id": "20261231-103848-303570",
+          "material_id": "9f3899fde625078fc8bcb1d7e06b09b7fb0aa5ae87fc3fffb80332ab923cdfd0",
+          "body_sha256": "70422bccb1a8644bdbc52ff6b83219438786b017a5f074ea677d880ff95532a8",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+            "run_id": "20261231-103848-303570",
+            "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+            "parent_request_id": null,
+            "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+            "url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+            "requested_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+            "final_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+            "via": "direct",
+            "transport_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "ETag": "W/\"sfr:computation:v2:f35d3269e98486e3a31d32f81145020f09b9d370be31a997931ca2f9c5c81760:62b1a0a3e6f38515e1ba729bee211379\"",
+              "Date": "Thu, 31 Dec 2026 10:38:52 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "ETag": "W/\"sfr:computation:v2:f35d3269e98486e3a31d32f81145020f09b9d370be31a997931ca2f9c5c81760:62b1a0a3e6f38515e1ba729bee211379\"",
+              "Date": "Thu, 31 Dec 2026 10:38:52 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 1294431,
+            "sha256": "70422bccb1a8644bdbc52ff6b83219438786b017a5f074ea677d880ff95532a8",
+            "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-242445a71460f69b8fa7b865d14c81d67c37-fb653054c1eb7676-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:38:52Z",
+            "elapsed_ms": 624,
+            "error": null,
+            "outcome": "received",
+            "url_id": "55f269dd1bc9b38de31f13a7cb7531f5366759abc531c485c3ac35ef292439aa",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 2
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Toniebox Lite / Original Toniebox",
+        "candidate_name": "Toniebox Lite / Original Toniebox",
+        "candidate_url": null,
+        "source_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+        "checked_at": "2026-12-31T10:44:24Z",
+        "quote": "All Tonies will work on Toniebox 1 and Toniebox 2, but Tonieplay Games will only work on Toniebox 2.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

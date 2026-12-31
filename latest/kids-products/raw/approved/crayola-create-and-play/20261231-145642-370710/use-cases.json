@@ -1,0 +1,95 @@
+{
+  "run_id": "20261231-145642-370710",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители, учителя или дети хотят найти распечатанные раскраски для домашних занятий или уроков без использования экрана.",
+      "target_user": "Родитель, педагог или ребёнок",
+      "workflow": [
+        "Открыть сайт Crayola и перейти на страницу бесплатных раскрасок (Free Coloring Pages).",
+        "Выбрать подходящую тему или персонажа из каталога раскрасок.",
+        "Скачать и распечатать выбранную раскраску для занятий дома или в классе."
+      ],
+      "expected_output": "Получает готовую к печати раскраску для творческих занятий без экрана.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.30)",
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.crayola.com/create-and-play",
+          "source_type": "official",
+          "exact_quote": "Easy to download and print, they're perfect for at-home activities, classroom fun, or screen-free play.",
+          "supports": "Подтверждает назначение бесплатных раскрасок для домашних и классных занятий без экрана, а также их доступность для скачивания и печати.",
+          "request_id": "20261231-145642-370710:bf4aadc3cf654de8bc0f:6c31122875d847c1b92234ad89f2e8ca6fc95efe39049251630936de9260a6ec:crayola-create-and-play:0",
+          "run_id": "20261231-145642-370710",
+          "material_id": "0a9bd1ba2f2b645f3c465d55514e074ca818f643db33909e0010c4f5b79c66d4",
+          "body_sha256": "fe4e6b42b6b1c71175a104db994d9243c256736f7d35d6a6b56c5b4e13bae57e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-145642-370710:bf4aadc3cf654de8bc0f:6c31122875d847c1b92234ad89f2e8ca6fc95efe39049251630936de9260a6ec:crayola-create-and-play:0",
+            "run_id": "20261231-145642-370710",
+            "attempt_id": "20261231-145642-370710:bf4aadc3cf654de8bc0f:6c31122875d847c1b92234ad89f2e8ca6fc95efe39049251630936de9260a6ec:crayola-create-and-play:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-145642-370710:bf4aadc3cf654de8bc0f:6c31122875d847c1b92234ad89f2e8ca6fc95efe39049251630936de9260a6ec:crayola-create-and-play:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-145642-370710:bf4aadc3cf654de8bc0f:6c31122875d847c1b92234ad89f2e8ca6fc95efe39049251630936de9260a6ec:crayola-create-and-play:0",
+            "url": "https://www.crayola.com/create-and-play",
+            "requested_url": "https://www.crayola.com/create-and-play",
+            "final_url": "https://www.crayola.com/create-and-play",
+            "via": "direct",
+            "transport_url": "https://www.crayola.com/create-and-play",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Thu, 31 Dec 2026 14:54:10 GMT",
+              "Date": "Thu, 31 Dec 2026 14:56:46 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Thu, 31 Dec 2026 14:54:10 GMT",
+              "Date": "Thu, 31 Dec 2026 14:56:46 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 383821,
+            "sha256": "fe4e6b42b6b1c71175a104db994d9243c256736f7d35d6a6b56c5b4e13bae57e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/crayola-create-and-play/gemini-runs/20261231-145642-370710/raw-http/20261231-145642-370710-bf4aadc3cf654de8bc0f-6c31122875d847c1b92234ad89f2e8ca6fc9-4dbec60cb47d30b7-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T14:56:46Z",
+            "elapsed_ms": 91,
+            "error": null,
+            "outcome": "received",
+            "url_id": "989422f0bc083ffcb83e4598288f4d7a8d8410156c94b014db55043ae9a1192f",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

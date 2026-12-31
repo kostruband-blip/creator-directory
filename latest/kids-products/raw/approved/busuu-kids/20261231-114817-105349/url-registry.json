@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-114817-105349",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.busuu.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.busuu.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.busuu.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.busuu.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.busuu.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.busuu.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "84a599f925ab2ee9e95eb8d51379a45b3fb77f1632b78fd4c5aa1ab87bda979c",
+      "normalized_url": "https://www.busuu.com/",
+      "requested_url": "https://www.busuu.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.busuu.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:48:17.133230+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.busuu.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "bc5635c2af79dc106afb0e7a8adf6db1693e97212db84f9dce8951fde0532b93",
+      "normalized_url": "https://www.busuu.com/categories",
+      "requested_url": "https://www.busuu.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.busuu.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:48:37.262969+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.busuu.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "61367d009805ac81ae59a245a277d3faed110467fa623039d02d5210cfbd38a4",
+      "normalized_url": "https://www.busuu.com/collections",
+      "requested_url": "https://www.busuu.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.busuu.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:48:37.262596+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.busuu.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "3e182bcf048b8d6b699c5675c68cd87bc118b80eac32c3a868ce5163efce81eb",
+      "normalized_url": "https://www.busuu.com/delivery",
+      "requested_url": "https://www.busuu.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.busuu.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:48:37.263171+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.busuu.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "1ddb0277e0c3b7e2a0055d427bfdc57df2aaddcb516e841ac4095b83ad2aefc9",
+      "normalized_url": "https://www.busuu.com/faq",
+      "requested_url": "https://www.busuu.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.busuu.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:48:37.263792+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.busuu.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "eafb46ebc21131af79b23649dbbc8afd6e6a72801f241f27d71a0bcadc897bb5",
+      "normalized_url": "https://www.busuu.com/payment",
+      "requested_url": "https://www.busuu.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.busuu.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:48:37.263362+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.busuu.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "5a295bac79e8a4dedd05384c61ae5f860ceff6e2d631e2cd5b6ee7b6601c3959",
+      "normalized_url": "https://www.busuu.com/pricing",
+      "requested_url": "https://www.busuu.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.busuu.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:48:37.263958+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.busuu.com/pricing"
+        }
+      ]
+    }
+  ]
+}

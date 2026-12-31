@@ -1,0 +1,201 @@
+{
+  "run_id": "20261231-114837-378280",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Хочу изучать иностранный язык по реальным интересным видео с интерактивными субтитрами, чтобы понимать живую речь, а не скучные учебники.",
+      "target_user": "Самостоятельный изучающий языки (Regular user)",
+      "workflow": [
+        "Войдите в аккаунт через веб-сайт или мобильные приложения для iOS/Android.",
+        "Выберите нужное видео из библиотеки аутентичного контента или используйте интеграцию с Netflix и YouTube через специальный плеер с интерактивными субтитрами.",
+        "Нажмите на любое незнакомое слово в субтитрах, чтобы увидеть его подробное определение, примеры и подсказки.",
+        "Добавьте слова в свой список для изучения, а затем закрепите их с помощью мощного движка обучения (learning engine) на базе карточек и викторин."
+      ],
+      "expected_output": "Развитие навыков восприятия речи на слух, пополнение словарного запаса и возможность переходить от понимания к уверенному построению предложений.",
+      "required_features": [
+        "Видео-плеер с интерактивными субтитрами",
+        "Интеллектуальная система повторения (SRS)",
+        "Словарь с примерами и озвучкой"
+      ],
+      "limitations": [
+        "Сами видеоролики нельзя скачать для просмотра оффлайн из-за правил YouTube Terms of Service, доступен только стриминг."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.27)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.fluentu.com/",
+          "source_type": "official",
+          "exact_quote": "Netflix and YouTube videos become language lessons Watch with our custom video player Master with our learning engine No Netflix? No problem. Curated authentic video library for all levels Thousands of learner friendly videos (especially beginners)",
+          "supports": "Поясняет возможность обучения по видео из библиотеки или сторонних сервисов с помощью кастомного плеера.",
+          "request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:fea67eb54b479997eeaa5709e712ee34bb2b2269056caed2042de0ba72e350c2:fluentu-kids:0",
+          "run_id": "20261231-114837-378280",
+          "material_id": "200e1286ab9e54b6f5e3018f069f87865603003f5e53ff2a29b147d42bb46f00",
+          "body_sha256": "cc05318e15358b1e43a6cb0dd28205508fbc36aae03f4ffb004539b9d1f43406",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:fea67eb54b479997eeaa5709e712ee34bb2b2269056caed2042de0ba72e350c2:fluentu-kids:0",
+            "run_id": "20261231-114837-378280",
+            "attempt_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:fea67eb54b479997eeaa5709e712ee34bb2b2269056caed2042de0ba72e350c2:fluentu-kids:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:fea67eb54b479997eeaa5709e712ee34bb2b2269056caed2042de0ba72e350c2:fluentu-kids:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:fea67eb54b479997eeaa5709e712ee34bb2b2269056caed2042de0ba72e350c2:fluentu-kids:0",
+            "url": "https://www.fluentu.com/",
+            "requested_url": "https://www.fluentu.com/",
+            "final_url": "https://www.fluentu.com/",
+            "via": "direct",
+            "transport_url": "https://www.fluentu.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:48:50 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:48:50 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 150055,
+            "sha256": "cc05318e15358b1e43a6cb0dd28205508fbc36aae03f4ffb004539b9d1f43406",
+            "body_file": "/var/lib/megacatalog-kids-products/research/fluentu-kids/gemini-runs/20261231-114837-378280/raw-http/20261231-114837-378280-85f671b4eb1e2b3ee9d4-fea67eb54b479997eeaa5709e712ee34bb2b-bea4e363dffa9d07-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:48:50Z",
+            "elapsed_ms": 70,
+            "error": null,
+            "outcome": "received",
+            "url_id": "0b0335b39b41d2e46e77a54163d8a57f2d3ddce3b92ded075fbe901410bbea28",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Преподаватель или организатор домашнего обучения хочет эффективно обучать группу студентов и отслеживать их успехи.",
+      "target_user": "Учитель или организатор домашних/групповых занятий (Teacher)",
+      "workflow": [
+        "Зарегистрируйте аккаунт преподавателя (Teacher Account), который позволяет создавать и управлять учетными записями учеников.",
+        "Создайте класс и назначьте нужный язык для обучения.",
+        "Используйте встроенные инструменты глубокого отслеживания и оценки (in-depth tracking and assessment tools) для мониторинга прогресса учеников."
+      ],
+      "expected_output": "Организованный учебный процесс для группы с возможностью контроля успеваемости каждого студента.",
+      "required_features": [
+        "Учетная запись преподавателя (Teacher Account)",
+        "Инструменты аналитики и отслеживания прогресса класса"
+      ],
+      "limitations": [
+        "Классные языки и уровень сложности нельзя изменить после создания — нужно создавать новый класс под другие параметры."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.38)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.fluentu.com/help/account-types/",
+          "source_type": "docs",
+          "exact_quote": "A Teacher Account is for teachers who are using FluentU to teach their class. Each teacher account can create and manage student accounts. A teacher account has in-depth tracking and assessment tools that can be used with the student accounts.",
+          "supports": "Подтверждает функции учительского аккаунта по управлению учениками и отслеживанию прогресса.",
+          "request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:9ebcbaa3c02e4b875aa97ec9378ade24cec2c5fb381e71ae1105c4596dcdbf22:fluentu-kids:4",
+          "run_id": "20261231-114837-378280",
+          "material_id": "2ae178b28cbc704bd442476168a842d0e4973a30f4013eda366ac2440f6eb260",
+          "body_sha256": "083ecdc8e33aa806b9e031d0d6197065953d1b3035138c0c8353889c207bcedc",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:9ebcbaa3c02e4b875aa97ec9378ade24cec2c5fb381e71ae1105c4596dcdbf22:fluentu-kids:4",
+            "run_id": "20261231-114837-378280",
+            "attempt_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:9ebcbaa3c02e4b875aa97ec9378ade24cec2c5fb381e71ae1105c4596dcdbf22:fluentu-kids:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:9ebcbaa3c02e4b875aa97ec9378ade24cec2c5fb381e71ae1105c4596dcdbf22:fluentu-kids:4",
+            "parent_request_id": null,
+            "root_request_id": "20261231-114837-378280:85f671b4eb1e2b3ee9d4:9ebcbaa3c02e4b875aa97ec9378ade24cec2c5fb381e71ae1105c4596dcdbf22:fluentu-kids:4",
+            "url": "https://www.fluentu.com/help/account-types/",
+            "requested_url": "https://www.fluentu.com/help/account-types/",
+            "final_url": "https://www.fluentu.com/help/account-types/",
+            "via": "direct",
+            "transport_url": "https://www.fluentu.com/help/account-types/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:48:51 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:48:51 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 23494,
+            "sha256": "083ecdc8e33aa806b9e031d0d6197065953d1b3035138c0c8353889c207bcedc",
+            "body_file": "/var/lib/megacatalog-kids-products/research/fluentu-kids/gemini-runs/20261231-114837-378280/raw-http/20261231-114837-378280-85f671b4eb1e2b3ee9d4-9ebcbaa3c02e4b875aa97ec9378ade24cec2-f9f1d02d3b16b0e3-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:48:51Z",
+            "elapsed_ms": 88,
+            "error": null,
+            "outcome": "received",
+            "url_id": "37a3da7a3663a177ddeccca8be6415f086dc3e463f5f9286199ca7126edf7c4d",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Скачивание аудио и транскриптов",
+        "candidate_name": "Скачивание аудио и транскриптов",
+        "candidate_url": null,
+        "source_url": "https://www.fluentu.com/help/can-i-download-the-videos-to-study-offline/",
+        "checked_at": "2026-12-31T11:51:41Z",
+        "quote": "You can download the following using the app: the audios for watching and learning the video's Quiz mode a PDF of the transcript of each video",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

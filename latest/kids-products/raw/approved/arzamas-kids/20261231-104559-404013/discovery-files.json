@@ -1,0 +1,200 @@
+[
+  {
+    "url": "https://arzamas.academy/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "0ccf2b3231b9f3356fba3db7b674ae677b37bafe082d100e5317292406200a72",
+    "run_id": "20261231-104559-404013",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://arzamas.academy/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://arzamas.academy/robots.txt",
+        "elapsed_ms": 351,
+        "outcome": "received",
+        "request_id": "0ccf2b3231b9f3356fba3db7b674ae677b37bafe082d100e5317292406200a72",
+        "root_request_id": "0ccf2b3231b9f3356fba3db7b674ae677b37bafe082d100e5317292406200a72",
+        "attempt_request_id": "0ccf2b3231b9f3356fba3db7b674ae677b37bafe082d100e5317292406200a72",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "dc3fba4698686875763af97f0f5996078b35e8173dc5a1bd42caecb4fb9472b9",
+      "body_file": "/var/lib/megacatalog-kids-products/research/arzamas-kids/gemini-runs/20261231-104559-404013/raw-http/0ccf2b3231b9f3356fba3db7b674ae677b37bafe082d100e5317292406200a72-88c4c335f771f0d4-0.body",
+      "bytes": 702,
+      "save_error": null
+    },
+    "status": "robots_partial",
+    "robots_state": "partial",
+    "warnings": [
+      "line 30: unknown directive 'clean-param' ignored",
+      "line 31: unknown directive 'clean-param' ignored"
+    ],
+    "unknown_directives": [
+      {
+        "line": 30,
+        "directive": "clean-param"
+      },
+      {
+        "line": 31,
+        "directive": "clean-param"
+      }
+    ],
+    "malformed_lines": [],
+    "recognized_rules_count": 17
+  },
+  {
+    "url": "https://arzamas.academy/shared/sitemap.xml.gz",
+    "resource_kind": "sitemap",
+    "request_id": "0b1daa41b425a2c82a29c0604748426a95fabc0dd320b38539fbd14a285a8009",
+    "run_id": "20261231-104559-404013",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://arzamas.academy/shared/sitemap.xml.gz",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://arzamas.academy/shared/sitemap.xml.gz",
+        "elapsed_ms": 416,
+        "outcome": "received",
+        "request_id": "0b1daa41b425a2c82a29c0604748426a95fabc0dd320b38539fbd14a285a8009",
+        "root_request_id": "0b1daa41b425a2c82a29c0604748426a95fabc0dd320b38539fbd14a285a8009",
+        "attempt_request_id": "0b1daa41b425a2c82a29c0604748426a95fabc0dd320b38539fbd14a285a8009",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d0576af21351621bb5bab84655e567359cbc562767715ab51c30fc19dc399861",
+      "body_file": "/var/lib/megacatalog-kids-products/research/arzamas-kids/gemini-runs/20261231-104559-404013/raw-http/0b1daa41b425a2c82a29c0604748426a95fabc0dd320b38539fbd14a285a8009-57cbdaef2ba03866-0.body",
+      "bytes": 53804,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://arzamas.academy/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 11454
+  },
+  {
+    "url": "https://arzamas.academy/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c534617e5a44ad3e6fe7de925785d987d72014c01f7075b6ec2e75a45eea66c7",
+    "run_id": "20261231-104559-404013",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "c534617e5a44ad3e6fe7de925785d987d72014c01f7075b6ec2e75a45eea66c7",
+        "root_request_id": "c534617e5a44ad3e6fe7de925785d987d72014c01f7075b6ec2e75a45eea66c7",
+        "attempt_request_id": "c534617e5a44ad3e6fe7de925785d987d72014c01f7075b6ec2e75a45eea66c7",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://arzamas.academy/sitemap.xml",
+        "received_at": "2026-12-31T10:46:03Z",
+        "elapsed_ms": 332,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/arzamas-kids/gemini-runs/20261231-104559-404013/raw-http/c534617e5a44ad3e6fe7de925785d987d72014c01f7075b6ec2e75a45eea66c7-f8a11186934301f4-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://arzamas.academy",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://arzamas.academy/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1afe2649800f2d6b2c349f96afdba524718a7db14988a535072376a0ed751bd8",
+    "run_id": "20261231-104559-404013",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "1afe2649800f2d6b2c349f96afdba524718a7db14988a535072376a0ed751bd8",
+        "root_request_id": "1afe2649800f2d6b2c349f96afdba524718a7db14988a535072376a0ed751bd8",
+        "attempt_request_id": "1afe2649800f2d6b2c349f96afdba524718a7db14988a535072376a0ed751bd8",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://arzamas.academy/sitemap_index.xml",
+        "received_at": "2026-12-31T10:46:03Z",
+        "elapsed_ms": 348,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/arzamas-kids/gemini-runs/20261231-104559-404013/raw-http/1afe2649800f2d6b2c349f96afdba524718a7db14988a535072376a0ed751bd8-13b263851bd9c2fe-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://arzamas.academy",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://arzamas.academy/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c997e522836414e9a521e569a46dd55020b888948de58910044eaf4d8d663581",
+    "run_id": "20261231-104559-404013",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "c997e522836414e9a521e569a46dd55020b888948de58910044eaf4d8d663581",
+        "root_request_id": "c997e522836414e9a521e569a46dd55020b888948de58910044eaf4d8d663581",
+        "attempt_request_id": "c997e522836414e9a521e569a46dd55020b888948de58910044eaf4d8d663581",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://arzamas.academy/sitemap-index.xml",
+        "received_at": "2026-12-31T10:46:03Z",
+        "elapsed_ms": 327,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/arzamas-kids/gemini-runs/20261231-104559-404013/raw-http/c997e522836414e9a521e569a46dd55020b888948de58910044eaf4d8d663581-747b02db418b83b1-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://arzamas.academy",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]

@@ -186,23 +186,21 @@ class DuplicateAliasPipelineTests(unittest.TestCase):
         self.assertTrue(_url_not_fetched(out["dropped"], UNKNOWN))
         self.assertEqual(_url_not_fetched(out["dropped"], DUPLICATE), [])
 
-    def test_alias_not_recorded_when_text_differs_beyond_urls(self):
-        # Хэш без URL-токенов совпадает, но нормализованный текст — нет:
-        # дубликат остаётся duplicate_content, алиас НЕ записывается.
+    def test_page_kept_when_text_differs_beyond_urls(self):
+        # Предварительный хэш без URL-токенов совпадает, но полный нормализованный
+        # текст — нет: по правилу дедупликации страница НЕ отклоняется как дубликат,
+        # сохраняется и не получает алиаса.
         # Берём ALIAS_ONLY: у него другой канонический адрес, поэтому текст
         # не попадает в conflicting_canonical_url_versions и доходит до дедупликации.
-        # Различие только в URL-токене: хэш без URL совпадает, текст — нет.
         dup_text = TEXT + " https://tracker.example/p.gif"
         claims = [
             {"category": "pricing", "statement": "Подписка Bark стоит 14 долларов в месяц.",
              "source_url": ALIAS_ONLY, "quote": PRICING_QUOTE},
         ]
         out = self.h.run(claims, extra_urls=[ALIAS_ONLY], texts={ALIAS_ONLY: dup_text})
-        dup = [r for r in out["rejected"] if r.get("url") == ALIAS_ONLY]
-        self.assertEqual(dup[0]["content_status"], "duplicate_content")
-        self.assertIsNone(dup[0].get("duplicate_of"))
-        self.assertTrue(_url_not_fetched(out["dropped"], ALIAS_ONLY))
-        self.assertEqual(out["report"]["claims_accepted_after_exact_quote_check"], 0)
+        self.assertEqual([r for r in out["rejected"] if r.get("url") == ALIAS_ONLY], [])
+        self.assertEqual(_url_not_fetched(out["dropped"], ALIAS_ONLY), [])
+        self.assertEqual(out["report"]["claims_accepted_after_exact_quote_check"], 1)
 
 if __name__ == "__main__":
     unittest.main()

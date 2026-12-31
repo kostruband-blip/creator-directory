@@ -1,0 +1,409 @@
+[
+  {
+    "url": "https://procreate.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "eaa3640678d8566c16708191c5823bcb781528369b0cfacd5f7cc0094890f999",
+    "run_id": "20261231-145410-402699",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "eaa3640678d8566c16708191c5823bcb781528369b0cfacd5f7cc0094890f999",
+        "root_request_id": "eaa3640678d8566c16708191c5823bcb781528369b0cfacd5f7cc0094890f999",
+        "attempt_request_id": "eaa3640678d8566c16708191c5823bcb781528369b0cfacd5f7cc0094890f999",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html;charset=utf-8",
+        "final_url": "https://procreate.com/robots.txt",
+        "received_at": "2026-12-31T14:54:10Z",
+        "elapsed_ms": 238,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "11d616a539b6047adb5760a79e321f291512db5e97f18ceb550408940026a2f0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/eaa3640678d8566c16708191c5823bcb781528369b0cfacd5f7cc0094890f999-3625b00963818405-0.body",
+      "bytes": 29470,
+      "save_error": null
+    },
+    "status": "robots_missing_no_rules",
+    "robots_state": "missing_no_rules"
+  },
+  {
+    "url": "https://procreate.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0a3d816fbbb047b1a8d16500d808c2c37d523fdec84f54f95d879b6f8816be4e",
+    "run_id": "20261231-145410-402699",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://procreate.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 307,
+        "final_url": "https://procreate.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://procreate.com/sitemap_index.xml",
+        "elapsed_ms": 282,
+        "outcome": "received",
+        "request_id": "0a3d816fbbb047b1a8d16500d808c2c37d523fdec84f54f95d879b6f8816be4e",
+        "root_request_id": "0a3d816fbbb047b1a8d16500d808c2c37d523fdec84f54f95d879b6f8816be4e",
+        "attempt_request_id": "0a3d816fbbb047b1a8d16500d808c2c37d523fdec84f54f95d879b6f8816be4e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "99502453b8a540c0521925639548e9c4512eb60327ceacee2ec672c6b9c6fc0c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/0a3d816fbbb047b1a8d16500d808c2c37d523fdec84f54f95d879b6f8816be4e-cc60e4c45d6b12dc-1.body",
+      "bytes": 550,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://procreate.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 3
+  },
+  {
+    "url": "https://procreate.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "5d6ba3025541ce9c2b9ccb23833e9d9ca3c51ad936c559e04e18b07ac8b187ea",
+    "run_id": "20261231-145410-402699",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://procreate.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://procreate.com/sitemap_index.xml",
+        "elapsed_ms": 252,
+        "outcome": "received",
+        "request_id": "5d6ba3025541ce9c2b9ccb23833e9d9ca3c51ad936c559e04e18b07ac8b187ea",
+        "root_request_id": "5d6ba3025541ce9c2b9ccb23833e9d9ca3c51ad936c559e04e18b07ac8b187ea",
+        "attempt_request_id": "5d6ba3025541ce9c2b9ccb23833e9d9ca3c51ad936c559e04e18b07ac8b187ea",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "54efc6e32bb8d1c71ffe081d0f38546101cc8d35f8c8100470bc97a7c2686136",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/5d6ba3025541ce9c2b9ccb23833e9d9ca3c51ad936c559e04e18b07ac8b187ea-d5a31844fb6af383-0.body",
+      "bytes": 550,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://procreate.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 3
+  },
+  {
+    "url": "https://procreate.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "bd9417e0df019a970dfcaee453741bce7ad2366c5fab8e9b83b1b77092fe5158",
+    "run_id": "20261231-145410-402699",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "bd9417e0df019a970dfcaee453741bce7ad2366c5fab8e9b83b1b77092fe5158",
+        "root_request_id": "bd9417e0df019a970dfcaee453741bce7ad2366c5fab8e9b83b1b77092fe5158",
+        "attempt_request_id": "bd9417e0df019a970dfcaee453741bce7ad2366c5fab8e9b83b1b77092fe5158",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html;charset=utf-8",
+        "final_url": "https://procreate.com/sitemap-index.xml",
+        "received_at": "2026-12-31T14:54:11Z",
+        "elapsed_ms": 206,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "c437c361ed47ad868e528abc7bc3b080c13e895ca3d3b85cc341af38ae5de5c9",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/bd9417e0df019a970dfcaee453741bce7ad2366c5fab8e9b83b1b77092fe5158-599f3e56e8555a45-0.body",
+      "bytes": 29484,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://procreate.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://procreate.com/__sitemap__/en-US.xml",
+    "resource_kind": "sitemap",
+    "request_id": "5094f1150a7e68da05c1e893367049fe97eccd49813ddf2e28973d5f938de545",
+    "run_id": "20261231-145410-402699",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://procreate.com/__sitemap__/en-US.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://procreate.com/__sitemap__/en-US.xml",
+        "elapsed_ms": 141,
+        "outcome": "received",
+        "request_id": "5094f1150a7e68da05c1e893367049fe97eccd49813ddf2e28973d5f938de545",
+        "root_request_id": "5094f1150a7e68da05c1e893367049fe97eccd49813ddf2e28973d5f938de545",
+        "attempt_request_id": "5094f1150a7e68da05c1e893367049fe97eccd49813ddf2e28973d5f938de545",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "63ca6e4a7e77ba17bfec5a4c58f20f75283b3b03f58eb917d35f5507bc489904",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/5094f1150a7e68da05c1e893367049fe97eccd49813ddf2e28973d5f938de545-c853b9fd76077f86-0.body",
+      "bytes": 8650,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://procreate.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 21
+  },
+  {
+    "url": "https://procreate.com/__sitemap__/ja.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e2fc8f6674e610e84c530bb8e3e6b3e1faef10774ceeea48d976ee2832a3f0f9",
+    "run_id": "20261231-145410-402699",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://procreate.com/__sitemap__/ja.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://procreate.com/__sitemap__/ja.xml",
+        "elapsed_ms": 137,
+        "outcome": "received",
+        "request_id": "e2fc8f6674e610e84c530bb8e3e6b3e1faef10774ceeea48d976ee2832a3f0f9",
+        "root_request_id": "e2fc8f6674e610e84c530bb8e3e6b3e1faef10774ceeea48d976ee2832a3f0f9",
+        "attempt_request_id": "e2fc8f6674e610e84c530bb8e3e6b3e1faef10774ceeea48d976ee2832a3f0f9",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "1b7bf4eb1176143f747b8d0856fe5f219e5a866c3187f34622a230356a486a9b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/e2fc8f6674e610e84c530bb8e3e6b3e1faef10774ceeea48d976ee2832a3f0f9-e05ed8942dc14394-0.body",
+      "bytes": 5773,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://procreate.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 11
+  },
+  {
+    "url": "https://procreate.com/__sitemap__/zh-CN.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7cccc36b766502b94977eea5fbbd2a0e2b6534241cfe07158d2ccc8fdb97558d",
+    "run_id": "20261231-145410-402699",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+        "elapsed_ms": 141,
+        "outcome": "received",
+        "request_id": "7cccc36b766502b94977eea5fbbd2a0e2b6534241cfe07158d2ccc8fdb97558d",
+        "root_request_id": "7cccc36b766502b94977eea5fbbd2a0e2b6534241cfe07158d2ccc8fdb97558d",
+        "attempt_request_id": "7cccc36b766502b94977eea5fbbd2a0e2b6534241cfe07158d2ccc8fdb97558d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d90f91b643590481f72da4ce0f17151fccca8db69d7c91a062b03eced099eeb8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/7cccc36b766502b94977eea5fbbd2a0e2b6534241cfe07158d2ccc8fdb97558d-e51babadbdf11ce4-0.body",
+      "bytes": 5773,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://procreate.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 11
+  },
+  {
+    "url": "https://education.procreate.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "276f60736481f93ff4b14d3add3ab18ce8e503624fd3d79ef7f1c594e85ecf68",
+    "run_id": "20261231-145410-402699",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://education.procreate.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://education.procreate.com/robots.txt",
+        "elapsed_ms": 620,
+        "outcome": "received",
+        "request_id": "276f60736481f93ff4b14d3add3ab18ce8e503624fd3d79ef7f1c594e85ecf68",
+        "root_request_id": "276f60736481f93ff4b14d3add3ab18ce8e503624fd3d79ef7f1c594e85ecf68",
+        "attempt_request_id": "276f60736481f93ff4b14d3add3ab18ce8e503624fd3d79ef7f1c594e85ecf68",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/276f60736481f93ff4b14d3add3ab18ce8e503624fd3d79ef7f1c594e85ecf68-c3b16d000c015f43-0.body",
+      "bytes": 24,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "http://procreate.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "9d0be6bf6da95842173a9478c6a4e550583acc1f1198421f823fd53af307c26c",
+    "run_id": "20261231-145410-402699",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "http://procreate.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "9d0be6bf6da95842173a9478c6a4e550583acc1f1198421f823fd53af307c26c",
+        "root_request_id": "9d0be6bf6da95842173a9478c6a4e550583acc1f1198421f823fd53af307c26c",
+        "attempt_request_id": "9d0be6bf6da95842173a9478c6a4e550583acc1f1198421f823fd53af307c26c",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html;charset=utf-8",
+        "final_url": "https://procreate.com/robots.txt",
+        "received_at": "2026-12-31T14:54:14Z",
+        "elapsed_ms": 214,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "11d616a539b6047adb5760a79e321f291512db5e97f18ceb550408940026a2f0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/9d0be6bf6da95842173a9478c6a4e550583acc1f1198421f823fd53af307c26c-3d60745c873b1776-1.body",
+      "bytes": 29470,
+      "save_error": null
+    },
+    "status": "robots_missing_no_rules",
+    "robots_state": "missing_no_rules"
+  },
+  {
+    "url": "https://help.procreate.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "10dc3b34d13fd15d6c6dda1a1ab7a55b817e9801611267359d8275f7c2dfae05",
+    "run_id": "20261231-145410-402699",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://help.procreate.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "10dc3b34d13fd15d6c6dda1a1ab7a55b817e9801611267359d8275f7c2dfae05",
+        "root_request_id": "10dc3b34d13fd15d6c6dda1a1ab7a55b817e9801611267359d8275f7c2dfae05",
+        "attempt_request_id": "10dc3b34d13fd15d6c6dda1a1ab7a55b817e9801611267359d8275f7c2dfae05",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T14:54:19Z",
+        "elapsed_ms": 153,
+        "error": "UnsafeURL",
+        "outcome": "connection_error",
+        "error_detail": "host_not_allowed: https://d1tq2834awssza.cloudfront.net/74e301d6-53d3-416c-9336-f6238ac0f398/robots.txt"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/10dc3b34d13fd15d6c6dda1a1ab7a55b817e9801611267359d8275f7c2dfae05-a798b9411cb3deca-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "network_error",
+    "warnings": [
+      "robots fetch error: RuntimeError"
+    ]
+  },
+  {
+    "url": "https://folio.procreate.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "8ca5a27a1a4686c03dba86c202f3f06088f9d05046b19011d14c57d8573d9624",
+    "run_id": "20261231-145410-402699",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://folio.procreate.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://folio.procreate.com/robots.txt",
+        "elapsed_ms": 305,
+        "outcome": "received",
+        "request_id": "8ca5a27a1a4686c03dba86c202f3f06088f9d05046b19011d14c57d8573d9624",
+        "root_request_id": "8ca5a27a1a4686c03dba86c202f3f06088f9d05046b19011d14c57d8573d9624",
+        "attempt_request_id": "8ca5a27a1a4686c03dba86c202f3f06088f9d05046b19011d14c57d8573d9624",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d2dd12d02743189e11afdfd476b938f716603332de054d8f1c93de3ababfc97b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/procreate-pocket/gemini-runs/20261231-145410-402699/raw-http/8ca5a27a1a4686c03dba86c202f3f06088f9d05046b19011d14c57d8573d9624-48ca521f4eb1b449-0.body",
+      "bytes": 86,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  }
+]

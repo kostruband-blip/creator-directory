@@ -1,0 +1,115 @@
+{
+  "run_id": "20261231-114018-118694",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет ограничить устройство одной задачей с помощью функции Guided Access для контроля внимания.",
+      "target_user": "Родитель или преподаватель",
+      "workflow": [
+        "Открыть настройки доступности устройства",
+        "Найти и настроить параметры Guided Access для управления вниманием"
+      ],
+      "expected_output": "Устройство заблокировано в рамках одного приложения для предотвращения отвлечений",
+      "required_features": [
+        "guided-access"
+      ],
+      "limitations": [
+        "Детальная пошаговая инструкция настройки Guided Access отсутствует на загруженных страницах"
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.57)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.apple.com/accessibility/features/",
+          "source_type": "official",
+          "exact_quote": "guided-access",
+          "supports": "Подтверждает наличие функции Guided Access для управления вниманием в категории когнитивных возможностей устройства",
+          "request_id": "20261231-114018-118694:c42909901120ade7d68f:0b72117b001e3427149d46a7091cb944d86fac26935dcfd4387230619e653544:apple-ipad-10th-gen-guided-access:9",
+          "run_id": "20261231-114018-118694",
+          "material_id": "c0693c343af744e2be9a572bb0c4f1e0c293654585221a8762b0f9085beba902",
+          "body_sha256": "51d8a6bcd9d622d3ce8948cf20ea20bada0305f49b96ed0aede65f21ff5288aa",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-114018-118694:c42909901120ade7d68f:0b72117b001e3427149d46a7091cb944d86fac26935dcfd4387230619e653544:apple-ipad-10th-gen-guided-access:9",
+            "run_id": "20261231-114018-118694",
+            "attempt_id": "20261231-114018-118694:c42909901120ade7d68f:0b72117b001e3427149d46a7091cb944d86fac26935dcfd4387230619e653544:apple-ipad-10th-gen-guided-access:9:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-114018-118694:c42909901120ade7d68f:0b72117b001e3427149d46a7091cb944d86fac26935dcfd4387230619e653544:apple-ipad-10th-gen-guided-access:9",
+            "parent_request_id": null,
+            "root_request_id": "20261231-114018-118694:c42909901120ade7d68f:0b72117b001e3427149d46a7091cb944d86fac26935dcfd4387230619e653544:apple-ipad-10th-gen-guided-access:9",
+            "url": "https://www.apple.com/accessibility/features/",
+            "requested_url": "https://www.apple.com/accessibility/features/",
+            "final_url": "https://www.apple.com/accessibility/features/",
+            "via": "direct",
+            "transport_url": "https://www.apple.com/accessibility/features/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "678307",
+              "Date": "Thu, 31 Dec 2026 11:40:30 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "678307",
+              "Date": "Thu, 31 Dec 2026 11:40:30 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 678307,
+            "sha256": "51d8a6bcd9d622d3ce8948cf20ea20bada0305f49b96ed0aede65f21ff5288aa",
+            "body_file": "/var/lib/megacatalog-kids-products/research/apple-ipad-10th-gen-guided-access/gemini-runs/20261231-114018-118694/raw-http/20261231-114018-118694-c42909901120ade7d68f-0b72117b001e3427149d46a7091cb944d86f-96c2f4f244f0a68e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:40:30Z",
+            "elapsed_ms": 141,
+            "error": null,
+            "outcome": "received",
+            "url_id": "326f2baf85dde3f41379278fe52a7498ad8ba971b9e9f8d7cfb5eccf308a8c6f",
+            "discovery_method": "standard_sitemap",
+            "source_sitemap_url": "https://www.apple.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Assistive Access",
+        "candidate_name": "Assistive Access",
+        "candidate_url": null,
+        "source_url": "https://www.apple.com/accessibility/features/",
+        "checked_at": "2026-12-31T11:45:33Z",
+        "quote": "assistive-access",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

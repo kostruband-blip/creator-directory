@@ -1,0 +1,128 @@
+{
+  "run_id": "20261231-150949-184156",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Занятый и уставший родитель хочет найти интересные и полезные творческие занятия для ребенка дома, когда сложно придумать что-то самостоятельно.",
+      "target_user": "Родители детей в возрасте от 3 до 6 лет",
+      "workflow": [
+        "Оформить ежемесячную подписку на Koala Crate или выбрать конкретный набор",
+        "Получить ежемесячный набор с развивающими игрушками, поделками и сюжетной книжкой",
+        "Сесть вместе с ребенком, чтобы собрать поделку и почитать историю вместе с героями"
+      ],
+      "expected_output": "Ребенок увлеченно играет и развивает навыки через творчество, а родитель получает готовый и качественный досуг без лишних хлопот.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.kiwico.com/koala",
+          "source_type": "official",
+          "exact_quote": "Being a busy and tired parent, sometimes it's hard to get creative. The crates give our family the perfect starting point to dive into fun, creativity, and learning.",
+          "supports": "Помогает занятым родителям легко находить интересные идеи для творчества и обучения.",
+          "request_id": "20261231-150949-184156:9a6752b9bb01cb0a707a:04884ab36078250cfdb459aa5b45efbd427e640d6d96672ab38640ba0c8f2f0e:kiwico-koala-crate:0",
+          "run_id": "20261231-150949-184156",
+          "material_id": "5d8b8f01651714fa3ad8c0b51b142b584e71d1d649d8ee602a05c26c5718ce1f",
+          "body_sha256": "84be574e7603711e714cd38bbcc8fa526185e937a8f769dd963969a1149fcc51",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150949-184156:9a6752b9bb01cb0a707a:04884ab36078250cfdb459aa5b45efbd427e640d6d96672ab38640ba0c8f2f0e:kiwico-koala-crate:0",
+            "run_id": "20261231-150949-184156",
+            "attempt_id": "20261231-150949-184156:9a6752b9bb01cb0a707a:04884ab36078250cfdb459aa5b45efbd427e640d6d96672ab38640ba0c8f2f0e:kiwico-koala-crate:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150949-184156:9a6752b9bb01cb0a707a:04884ab36078250cfdb459aa5b45efbd427e640d6d96672ab38640ba0c8f2f0e:kiwico-koala-crate:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150949-184156:9a6752b9bb01cb0a707a:04884ab36078250cfdb459aa5b45efbd427e640d6d96672ab38640ba0c8f2f0e:kiwico-koala-crate:0",
+            "url": "https://www.kiwico.com/koala",
+            "requested_url": "https://www.kiwico.com/koala",
+            "final_url": "https://www.kiwico.com/koala",
+            "via": "direct",
+            "transport_url": "https://www.kiwico.com/koala",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 15:09:56 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 15:09:56 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 282897,
+            "sha256": "84be574e7603711e714cd38bbcc8fa526185e937a8f769dd963969a1149fcc51",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kiwico-koala-crate/gemini-runs/20261231-150949-184156/raw-http/20261231-150949-184156-9a6752b9bb01cb0a707a-04884ab36078250cfdb459aa5b45efbd427e-5a9c35dfb2a0daa5-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:09:56Z",
+            "elapsed_ms": 854,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ccecf7c449a8b698b03949f644259b6fed3a4a35f1c801990c5c3853fa59185a",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Explore & Discover (0–36 months)",
+        "candidate_name": "Explore & Discover (0–36 months)",
+        "candidate_url": null,
+        "source_url": "https://www.kiwico.com/koala",
+        "checked_at": "2026-12-31T15:11:20Z",
+        "quote": "0–36 months Explore & Discover",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Science, Art & More (Ages 6–9)",
+        "candidate_name": "Science, Art & More (Ages 6–9)",
+        "candidate_url": null,
+        "source_url": "https://www.kiwico.com/koala",
+        "checked_at": "2026-12-31T15:11:22Z",
+        "quote": "Ages 6–9 Science, Art & More",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

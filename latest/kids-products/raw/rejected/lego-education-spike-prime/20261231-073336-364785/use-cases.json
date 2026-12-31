@@ -1,0 +1,236 @@
+{
+  "run_id": "20261231-073336-364785",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учитель хочет вовлечь учеников среднего звена в практическое решение задач по физике и робототехнике, чтобы они научились выделять проблемы и разрабатывать критерии их решения.",
+      "target_user": "Преподаватель естественных наук и робототехники в средней школе (классы 6-8)",
+      "workflow": [
+        "Прочтите материалы для студента в приложении LEGO® Education SPIKE™ и спланируйте урок с помощью вводных материалов",
+        "Используйте идеи для обсуждения и покажите видео, чтобы вовлечь учеников в беседу о поведении животных и определении возможных проблем",
+        "Попросите учеников поработать в парах, собрать модель собаки Кики, запустить первый пакет программ и описать происходящее",
+        "Дайте ученикам минуту на составление списка возможных проблем, которые могут возникнуть у Кики с новыми звуками"
+      ],
+      "expected_output": "Ученики учатся определять проблемы на основе наблюдений, формулировать критерии и использовать программное обеспечение SPIKE для моделирования ситуаций.",
+      "required_features": [
+        "Цветной датчик",
+        "Интеллектуальный хаб",
+        "Приложение SPIKE",
+        "Модель собаки Кики"
+      ],
+      "limitations": [
+        "Занятие требует физического набора SPIKE Prime и установленного приложения."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+          "source_type": "docs",
+          "exact_quote": "1. الإعداد اقرأ مواد الطالب في تطبيق SPIKE™ من LEGO® Education. عند الضرورة، خطط لدرس مستعينًا بمواد \"الشروع في العمل\" الموجودة في التطبيق. وسيساعد ذلك على إلمام الطلاب بمجموعة SPIKE™ Prime من LEGO® Education.",
+          "supports": "Описывает этап подготовки учителя и учеников к работе с набором и приложением.",
+          "request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+          "run_id": "20261231-073336-364785",
+          "material_id": "babfbd60c37aa1dc641784f32f44d8c30c998a73987dfe8fd3be32766a040989",
+          "body_sha256": "22585c0d7c2ec8e59f4eb2b6e686231cdc9f4a74ce3eb1bb3074ff21b252c632",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "run_id": "20261231-073336-364785",
+            "attempt_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "parent_request_id": null,
+            "root_request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "requested_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "final_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "via": "direct",
+            "transport_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "ETag": "\"db9d0f116749a99a297229d7f1ae8fc7-ssl\"",
+              "Date": "Thu, 31 Dec 2026 07:33:45 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "ETag": "\"db9d0f116749a99a297229d7f1ae8fc7-ssl\"",
+              "Date": "Thu, 31 Dec 2026 07:33:45 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 104460,
+            "sha256": "22585c0d7c2ec8e59f4eb2b6e686231cdc9f4a74ce3eb1bb3074ff21b252c632",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lego-education-spike-prime/gemini-runs/20261231-073336-364785/raw-http/20261231-073336-364785-a71d9287ae38445ca364-ba14ee94c9616aa8d512ad22b2f54155dc37-ea0fa413e590513b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T07:33:45Z",
+            "elapsed_ms": 299,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ba974150766c1d3321a92c650d25d0c9546ed5586652dc995d728a380f4f3378",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://education.lego.com/sitemap/sitemap-0.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+          "source_type": "docs",
+          "exact_quote": "2. المشاركة (5 دقائق) استعن بالأفكار الموجودة في قسم إثارة مناقشة أدناه لإشراك طلابك في نقاش متعلق بهذا الدرس. استعن بمقطع الفيديو لشرح الدرس.",
+          "supports": "Шаг вовлечения учеников через обсуждение и демонстрацию видео.",
+          "request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+          "run_id": "20261231-073336-364785",
+          "material_id": "babfbd60c37aa1dc641784f32f44d8c30c998a73987dfe8fd3be32766a040989",
+          "body_sha256": "22585c0d7c2ec8e59f4eb2b6e686231cdc9f4a74ce3eb1bb3074ff21b252c632",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "run_id": "20261231-073336-364785",
+            "attempt_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "parent_request_id": null,
+            "root_request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "requested_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "final_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "via": "direct",
+            "transport_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "ETag": "\"db9d0f116749a99a297229d7f1ae8fc7-ssl\"",
+              "Date": "Thu, 31 Dec 2026 07:33:45 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "ETag": "\"db9d0f116749a99a297229d7f1ae8fc7-ssl\"",
+              "Date": "Thu, 31 Dec 2026 07:33:45 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 104460,
+            "sha256": "22585c0d7c2ec8e59f4eb2b6e686231cdc9f4a74ce3eb1bb3074ff21b252c632",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lego-education-spike-prime/gemini-runs/20261231-073336-364785/raw-http/20261231-073336-364785-a71d9287ae38445ca364-ba14ee94c9616aa8d512ad22b2f54155dc37-ea0fa413e590513b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T07:33:45Z",
+            "elapsed_ms": 299,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ba974150766c1d3321a92c650d25d0c9546ed5586652dc995d728a380f4f3378",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://education.lego.com/sitemap/sitemap-0.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+          "source_type": "docs",
+          "exact_quote": "3. الاستكشاف (20 دقيقة) حث الطلاب على العمل في أزواجٍ لبناء نموذج الكلبة كيكي. اطلب منهم تشغيل حزمة البرمجة الأولى ووصف ما يعتقدون أنه يحدث. اطلب منهم تشغيل حزمة البرمجة الثانية. امنحهم دقيقة واحدة لإعداد قائمة بجميع المشاكل المحتملة التي يمكن أن تواجه كيكي مع الأصوات الجديدة.",
+          "supports": "Этап исследования, сборки модели в парах и анализа поведения программы.",
+          "request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+          "run_id": "20261231-073336-364785",
+          "material_id": "babfbd60c37aa1dc641784f32f44d8c30c998a73987dfe8fd3be32766a040989",
+          "body_sha256": "22585c0d7c2ec8e59f4eb2b6e686231cdc9f4a74ce3eb1bb3074ff21b252c632",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "run_id": "20261231-073336-364785",
+            "attempt_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "parent_request_id": null,
+            "root_request_id": "20261231-073336-364785:a71d9287ae38445ca364:ba14ee94c9616aa8d512ad22b2f54155dc37d009426f9ac09ced696af1828ff2:lego-education-spike-prime:5",
+            "url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "requested_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "final_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "via": "direct",
+            "transport_url": "https://education.lego.com/ar-ae/lessons/prime-invention-squad/help/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "ETag": "\"db9d0f116749a99a297229d7f1ae8fc7-ssl\"",
+              "Date": "Thu, 31 Dec 2026 07:33:45 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "ETag": "\"db9d0f116749a99a297229d7f1ae8fc7-ssl\"",
+              "Date": "Thu, 31 Dec 2026 07:33:45 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 104460,
+            "sha256": "22585c0d7c2ec8e59f4eb2b6e686231cdc9f4a74ce3eb1bb3074ff21b252c632",
+            "body_file": "/var/lib/megacatalog-kids-products/research/lego-education-spike-prime/gemini-runs/20261231-073336-364785/raw-http/20261231-073336-364785-a71d9287ae38445ca364-ba14ee94c9616aa8d512ad22b2f54155dc37-ea0fa413e590513b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T07:33:45Z",
+            "elapsed_ms": 299,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ba974150766c1d3321a92c650d25d0c9546ed5586652dc995d728a380f4f3378",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://education.lego.com/sitemap/sitemap-0.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "LEGO® Education BricQ Motion Prime",
+        "candidate_name": "LEGO® Education BricQ Motion Prime",
+        "candidate_url": null,
+        "source_url": "https://education.lego.com/ar-ae/products/lego-education-bricq-motion-prime/45400/",
+        "checked_at": "2026-12-31T07:43:39Z",
+        "quote": "The LEGO® Education BricQ Motion Prime Set engages students in grades 6-8 in the exploration of physical science within a sports context. Part of the LEGO® Learning System, BricQ Motion helps foster an understanding of forces, motion, and interactions by providing easy hands-on learning experiences without the need for technology.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

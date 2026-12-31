@@ -1,30 +1,36 @@
 {
   "schema_version": 1,
-  "request_id": "2026-12-30-kids-4-grow-11",
-  "updated_at": "2026-12-31T02:35:44Z",
+  "request_id": "2026-12-31-kids-4-verify-p1c",
+  "updated_at": "2026-12-31T15:22:58Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "EVUuM4mvwaHrcmnjLUAQMUQw3sJr",
-  "deployment_url": "https://megacatalog-kids-products-db7r3lb99-kostruband-blip.vercel.app",
+  "deployment_id": "BWmeaesipEf8wfCf1uKhwWM9b55Q",
+  "deployment_url": "https://megacatalog-kids-products-fj8u1npkv-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
   "approved_count": 0,
   "approved_slugs": [],
-  "auto_approved_count": 24,
+  "auto_approved_count": 35,
   "auto_approved_slugs": [
+    "adobe-fresco",
+    "arzamas-kids",
     "bark",
     "brainpop",
     "busy-bees",
     "curious-universe",
     "epic",
+    "gus-on-the-go",
     "homer",
     "hooked-on-phonics",
     "hopscotch",
     "kahoot",
+    "kiwico-eureka-crate",
+    "kiwico-koala-crate",
     "kodable",
     "lingokids",
     "mathletics",
+    "mel-science-chemistry",
     "minecraft-education",
     "moose-math",
     "mystery-science",
@@ -33,25 +39,24 @@
     "prodigy-math",
     "roblox",
     "sago-mini-world",
+    "simply-piano",
     "starfall",
     "starfall-abcs",
     "toca-life-world",
-    "tynker"
+    "toniebox",
+    "tux-paint",
+    "tynker",
+    "yoto-player",
+    "yousician"
   ],
-  "historical_auto_candidate_count": 24,
-  "awaiting_human_review_count": 24,
+  "historical_auto_candidate_count": 35,
+  "awaiting_human_review_count": 35,
   "published_count": 0,
   "approval_criterion": "current-version Publication Gate APPROVE including Human Review and verified sources",
   "deployment_means_publication_approval": false,
   "last_rejected": [
     {
-      "slug": "blockly",
-      "stage": "collect",
-      "error": "No source pages could be collected",
-      "reasons": []
-    },
-    {
-      "slug": "codemonkey",
+      "slug": "lego-education-spike-prime",
       "stage": "quality_gate",
       "error": null,
       "reasons": [
@@ -59,6 +64,42 @@
         "Required section lacks current supported coverage: pricing",
         "Latest seo_review decision is REVISE"
       ]
+    },
+    {
+      "slug": "lego-mindstorms-ev3",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "CardVersion contains no linked factual Claims",
+        "Required sections lacking supported Claim coverage: capability, limit, pricing",
+        "Required section lacks current supported coverage: capability",
+        "Required section lacks current supported coverage: limit",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE",
+        "ungrounded_numbers:3,10"
+      ]
+    },
+    {
+      "slug": "sphero-bolt",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: limit",
+        "Required section lacks current supported coverage: limit",
+        "Latest seo_review decision is REVISE"
+      ]
+    },
+    {
+      "slug": "vex-go",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
+    },
+    {
+      "slug": "vex-iq",
+      "stage": "collect",
+      "error": "No source pages could be collected",
+      "reasons": []
     }
   ],
   "legacy_missing_count": 0,

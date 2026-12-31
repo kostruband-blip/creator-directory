@@ -1,0 +1,172 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/capability.attempt-0.txt",
+      "response_hash": "c0d863c531046193e2c09c7d8fc4e66e623388372114c2a6718bc315706b83e7",
+      "received_at": "2026-12-31T15:06:42Z",
+      "bytes": 6754,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 7
+    },
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/pricing.attempt-0.txt",
+      "response_hash": "5f08a1765c4d439a29bdac9417d45039143a795572aa7d477f926ff3478727f9",
+      "received_at": "2026-12-31T15:06:45Z",
+      "bytes": 2482,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/limit.attempt-0.txt",
+      "response_hash": "9f760f3eac2e98f0fc81d21a510427c028f3cdc1db2710a6964bc418785942b2",
+      "received_at": "2026-12-31T15:06:53Z",
+      "bytes": 4586,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/audience.attempt-0.txt",
+      "response_hash": "07f7615134f06410088dc92787cfb38caf96da9693b4ad994b67c3ca54cbce41",
+      "received_at": "2026-12-31T15:07:24Z",
+      "bytes": 8778,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 15
+    },
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/caveat.attempt-0.txt",
+      "response_hash": "7c0e0f4c413f50d70e5c844aea50d983ff99b2c90c26bfeb9ca923f89a6a351a",
+      "received_at": "2026-12-31T15:07:44Z",
+      "bytes": 9576,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/caveat.attempt-1.txt",
+      "response_hash": "895d1893d305ea95a8433720c67ab638b2acaaecf17777d7e846fcee03e3403a",
+      "received_at": "2026-12-31T15:08:12Z",
+      "bytes": 1144,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1091 (char 1090)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "caveat",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/caveat.attempt-2.txt",
+      "response_hash": "df931a12b744c1322716095205c2a6705e5e0c03c685a72fab838c2a0bdcd279",
+      "received_at": "2026-12-31T15:08:26Z",
+      "bytes": 9904,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 13
+    },
+    {
+      "item_id": "mel-science-chemistry",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/alternative.attempt-0.txt",
+      "response_hash": "66d75c2a471bd44936d0e3d0ec900213c4c56cf815b2a9c9ef1203436b6cdc4a",
+      "received_at": "2026-12-31T15:08:55Z",
+      "bytes": 6558,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 6489 (char 6488)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: Unterminated string starting at: line 1 column 6489 (char 6488)"
+  }
+}

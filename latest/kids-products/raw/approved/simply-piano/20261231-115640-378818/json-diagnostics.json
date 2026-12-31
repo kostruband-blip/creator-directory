@@ -1,0 +1,141 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "simply-piano",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/capability.attempt-0.txt",
+      "response_hash": "ed1c5fcafa98589c0205ce4fe1fa3d90f147895b156fb8f786b05cb27f811055",
+      "received_at": "2026-12-31T11:56:52Z",
+      "bytes": 3962,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 6
+    },
+    {
+      "item_id": "simply-piano",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/pricing.attempt-0.txt",
+      "response_hash": "3874259b03f259e4aef8750b018008aa3a1bcda33a25aff0a8bf0a299c279324",
+      "received_at": "2026-12-31T11:56:56Z",
+      "bytes": 14,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 0
+    },
+    {
+      "item_id": "simply-piano",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/pricing.attempt-1.txt",
+      "response_hash": "6b34ff04f3f2c54e379b67d6568b814fd75b3dc3fe56573b207ce8d539c5b031",
+      "received_at": "2026-12-31T11:57:10Z",
+      "bytes": 629,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "empty_claims": false,
+      "claims_returned": 1
+    },
+    {
+      "item_id": "simply-piano",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/limit.attempt-0.txt",
+      "response_hash": "03ca30ce0ad64701f7f6d3bb08ba787be56ba1d0da050ed6f34c74643b17e542",
+      "received_at": "2026-12-31T11:57:53Z",
+      "bytes": 1170,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1170 (char 1169)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "simply-piano",
+      "section": "limit",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/limit.attempt-1.txt",
+      "response_hash": "c7e18737049bd0b235e453ca0a15031d0a8dea05c5471a3113ddd4b2d0c3ed79",
+      "received_at": "2026-12-31T11:58:19Z",
+      "bytes": 11315,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 15
+    },
+    {
+      "item_id": "simply-piano",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/audience.attempt-0.txt",
+      "response_hash": "e7f1a558703f414c744e22d2a073d5e9681f60633cea8a196c4c7bf6f3a17ba0",
+      "received_at": "2026-12-31T11:58:32Z",
+      "bytes": 8130,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 14
+    },
+    {
+      "item_id": "simply-piano",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/caveat.attempt-0.txt",
+      "response_hash": "cfe4213134a76f4fcca8c43f5e02409e28b6411cd471ca14603baf25d8b687df",
+      "received_at": "2026-12-31T11:58:55Z",
+      "bytes": 10304,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 14
+    },
+    {
+      "item_id": "simply-piano",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/alternative.attempt-0.txt",
+      "response_hash": "4e44ac3e0f2f25713e9865b4a59606ac7d75f270fc527af20de5e65df24a64f9",
+      "received_at": "2026-12-31T11:59:24Z",
+      "bytes": 1268,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1259 (char 1258)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: Unterminated string starting at: line 1 column 1259 (char 1258)"
+  }
+}

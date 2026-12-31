@@ -321,117 +321,6 @@ def _seo_head_block(title, description, canonical, og_type="website", images=Non
     return "\n".join(parts)
 
 
-# Декларативные вкладки витрины из профиля (storefront.tabs).
-# Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
-# в profiles/*.json ключами, ключевыми словами и переводами ru/uk/en, без
-# изменения контрактов фактов.
-def _load_storefront_tabs():
-    prof_id = mc_profile()
-    prof_path = mc_root() / "profiles" / f"{prof_id}.json"
-    if not prof_path.exists():
-        return []
-    try:
-        prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
-    except Exception:
-        return []
-    tabs = (prof.get("storefront") or {}).get("tabs") or []
-    out = []
-    for t in tabs:
-        if not isinstance(t, dict) or not t.get("key"):
-            continue
-        out.append({
-            "key": str(t.get("key")).strip(),
-            "label_ru": str(t.get("label_ru") or t["key"]).strip(),
-            "label_uk": str(t.get("label_uk") or t.get("label_ru") or t["key"]).strip(),
-            "label_en": str(t.get("label_en") or t.get("label_ru") or t["key"]).strip(),
-            "keywords": [str(k).lower() for k in (t.get("keywords") or []) if str(k).strip()],
-        })
-    return out
-
-STOREFRONT_TABS = _load_storefront_tabs()
-
-# Заголовок каталога — декларативно из профиля (storefront.title), чтобы
-# при дублировании каталога на новую тематику название переносилось автоматически
-# (иначе каждый каталог назывался бы "MegaCatalog — каталог AI-инструментов").
-# Структура: {"ru": "...", "uk": "...", "en": "..."}; дефолт — AI-инструментов.
-_DEFAULT_TITLES = {
-    "ru": "MegaCatalog — каталог AI-инструментов",
-    "uk": "MegaCatalog — каталог AI-інструментів",
-    "en": "MegaCatalog — AI Tools Directory",
-}
-
-def _apply_title_dict(merged, title):
-    """Слияние заголовка из dict {"ru","uk","en"} или простой строки."""
-    if isinstance(title, dict):
-        for lang in ("ru", "uk", "en"):
-            v = str(title.get(lang) or "").strip()
-            if v:
-                merged[lang] = v
-    elif isinstance(title, str) and title.strip():
-        # Одна строка — применяем для всех языков; i18n-хук потом
-        # переведёт её в uk/en и сохранит в i18n-cache.json.
-        for lang in ("ru", "uk", "en"):
-            merged[lang] = title.strip()
-    return merged
-
-
-def _load_catalog_title():
-    # Приоритет: MC_SITE_TITLE (env) > $MC_DATA/site.json > профиль > дефолт.
-    # Так для каждого каталога достаточно одной строки MC_SITE_TITLE="..."
-    # в .env (или в заявке batch-request*.json), и заголовок не «залипает»
-    # на "MegaCatalog — каталог AI-інструментів" из шаблона.
-    merged = dict(_DEFAULT_TITLES)
-    import os
-    env_title = (os.environ.get("MC_SITE_TITLE") or "").strip()
-    if env_title:
-        try:
-            parsed = json.loads(env_title)
-            merged = _apply_title_dict(merged, parsed)
-        except Exception:
-            merged = _apply_title_dict(merged, env_title)
-        # D.4: защита от потери заглавной «Д» (первого символа). Если после
-        # слияния заголовок RU остался пустым (например, dict без ru-ключа
-        # или потеря символа при round-trip), принудительно возвращаем
-        # исходный MC_SITE_TITLE как заголовок RU, не теряя «Д».
-        if not (merged.get("ru") or "").strip():
-            if isinstance(parsed, dict):
-                _fallback = str(parsed.get("ru") or "").strip()
-            else:
-                _fallback = env_title.strip()
-            if _fallback:
-                merged["ru"] = _fallback
-        # MC_SITE_TITLE — наивысший приоритет: не перезаписываем профилем/дефолтом.
-        return merged
-    site_title = None
-    if not env_title:
-        try:
-            site_p = mc_data() / "site.json"
-            if site_p.exists():
-                sj = json.loads(site_p.read_text(encoding="utf-8-sig"))
-                title = sj.get("title") if isinstance(sj, dict) else None
-                merged = _apply_title_dict(merged, title)
-                site_title = title
-        except Exception:
-            pass
-    # Профиль применяется только если env и site.json не задали заголовок.
-    if not env_title and not site_title:
-        prof_id = mc_profile()
-        prof_path = mc_root() / "profiles" / f"{prof_id}.json"
-        if prof_path.exists():
-            try:
-                prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
-                title = (prof.get("storefront") or {}).get("title")
-                if isinstance(title, dict):
-                    merged = _apply_title_dict(merged, title)
-            except Exception:
-                pass
-    return merged
-
-CATALOG_TITLE = _load_catalog_title()
-
-def _catalog_title(lang):
-    return CATALOG_TITLE.get(lang) or _DEFAULT_TITLES.get(lang, "MegaCatalog")
-
 root = mc_root()
 ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
 # AUD-09: schema gate на approved-dataset до использования.
@@ -587,6 +476,20 @@ _CYR_RE = re.compile(r'[\u0400-\u04FF]')
 USE_CASES_LOADED = 'loaded'
 USE_CASES_MISSING = 'missing'
 USE_CASES_REJECTED_STATUS = 'rejected'
+# Диагностика отказов use-cases (не публикуется на сайт): reason и file_run_id каждого
+# USE_CASES_REJECTED. Правило публикации не зависит от этого списка.
+USE_CASES_DIAGNOSTICS = []
+
+def _reject_use_cases(sl, run_id, reason, file_run_id=None):
+    print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+    USE_CASES_DIAGNOSTICS.append({
+        'slug': sl,
+        'card_run_id': run_id if isinstance(run_id, str) else None,
+        'file_run_id': file_run_id,
+        'use_cases_status': USE_CASES_REJECTED_STATUS,
+        'reason': reason,
+    })
+    return {'use_cases': [], 'alternatives': []}, USE_CASES_REJECTED_STATUS, reason
 
 def _load_use_cases_status(sl, run_id):
     """Вариант B: use-cases.json строго из каталога текущего run_id карточки.
@@ -601,30 +504,21 @@ def _load_use_cases_status(sl, run_id):
     """
     empty = {'use_cases': [], 'alternatives': []}
     if not isinstance(run_id, str) or not run_id.strip():
-        reason = f'MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})')
     fp = mc_data() / 'research' / sl / 'gemini-runs' / run_id / 'use-cases.json'
     if not fp.exists():
         return empty, USE_CASES_MISSING, 'FILE_MISSING'
     try:
         payload = json.loads(fp.read_text(encoding='utf-8'))
     except (OSError, ValueError) as exc:
-        reason = f'CORRUPT_JSON ({type(exc).__name__})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'CORRUPT_JSON ({type(exc).__name__})')
     if not isinstance(payload, dict):
-        print(f'USE_CASES_REJECTED {sl}: reason=INVALID_STRUCTURE', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, 'INVALID_STRUCTURE'
+        return _reject_use_cases(sl, run_id, 'INVALID_STRUCTURE')
     actual = payload.get('run_id')
     if not isinstance(actual, str) or not actual:
-        reason = f'MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})', file_run_id=actual)
     if actual != run_id:
-        reason = f'RUN_ID_MISMATCH (file={actual} card={run_id})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'RUN_ID_MISMATCH (file={actual} card={run_id})', file_run_id=actual)
     return payload, USE_CASES_LOADED, 'OK'
 
 def _load_use_cases(sl, run_id):
@@ -784,6 +678,14 @@ for raw in ds.get("items") or []:
     except Exception as _card_exc:
         print(f"CARD_SKIPPED {_log_slug}: {type(_card_exc).__name__}: {_card_exc}", file=sys.stderr)
         continue
+
+# Запись диагностики отказов use-cases рядом с экспортом (не в публичный site/).
+try:
+    _uc_diag_p = mc_exports() / 'use-cases-diagnostics.json'
+    _uc_diag_p.parent.mkdir(parents=True, exist_ok=True)
+    _uc_diag_p.write_text(json.dumps({'rejected': USE_CASES_DIAGNOSTICS}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+except OSError as _diag_exc:
+    print(f'USE_CASES_DIAGNOSTICS_WRITE_FAILED: {type(_diag_exc).__name__}: {_diag_exc}', file=sys.stderr)
 
 grid = "".join(
     f'<a class="card" href="/ru/items/{esc(sl)}/" data-cat="{esc(ct)}" data-price="{esc(pr)}"><div class="badges"><span class="b">{esc(CAT_LBL.get(ct, ct))}</span><span class="b p-{pr}">{esc(PRICE_LBL[pr])}</span></div>'

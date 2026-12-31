@@ -1,0 +1,200 @@
+{
+  "run_id": "20261231-114659-729125",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет помочь ребенку освоить базовые навыки чтения и выучить алфавит с помощью интерактивных игр.",
+      "target_user": "Родитель или домашний пользователь",
+      "workflow": [
+        "Открыть сайт платформы Starfall и перейти к программе обучения чтению.",
+        "Выбрать первый шаг для освоения алфавита через интерактивные игры, фильмы и песни.",
+        "Перейти к следующему шагу для развития навыков фонетики с использованием слов, состоящих из согласных-гласных-согласных (cvc), слов для визуального запоминания и групп гласных."
+      ],
+      "expected_output": "Ребенок осваивает алфавит, развивает навыки фонетики, беглости и понимания прочитанного в игровой форме.",
+      "required_features": [
+        "Interactive games",
+        "Movies and songs",
+        "Learn-to-Read program"
+      ],
+      "limitations": [
+        "Бесплатный доступ покрывает базовые уровни программы, а полный доступ к материалам для всех классов требует оформления членства."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.38)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.07)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.starfall.com/h/",
+          "source_type": "official",
+          "exact_quote": "Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension. Free for every child, forever. 1 ABCs Master the ABCs with interactive games, movies, and songs. Begin Step 1 2 Learn to Read Develop phonics skills through the use of cvc words, sight words, and vowel teams. Begin Step 2",
+          "supports": "Описывает первые два шага программы обучения чтению, включая ABC и развитие фонетики.",
+          "request_id": "20261231-114659-729125:48a96e7079d41305d83e:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall:0",
+          "run_id": "20261231-114659-729125",
+          "material_id": "99793431dc27d7950b87de1288e62de459e1f94dc67386aff9b5da9be8a266a3",
+          "body_sha256": "f835d6741200f4ef374e55b269dc0022f44e87f073bf25477e891eccaaa9e5eb",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-114659-729125:48a96e7079d41305d83e:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall:0",
+            "run_id": "20261231-114659-729125",
+            "attempt_id": "20261231-114659-729125:48a96e7079d41305d83e:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261231-114659-729125:48a96e7079d41305d83e:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-114659-729125:48a96e7079d41305d83e:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall:0",
+            "url": "https://www.starfall.com/",
+            "requested_url": "https://www.starfall.com/",
+            "final_url": "https://www.starfall.com/h/",
+            "via": "direct",
+            "transport_url": "https://www.starfall.com/h/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:47:02 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:47:02 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 75136,
+            "sha256": "f835d6741200f4ef374e55b269dc0022f44e87f073bf25477e891eccaaa9e5eb",
+            "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/20261231-114659-729125-48a96e7079d41305d83e-397928fe15abd7f402c671a6bc2ec5e3b393-df9ed0cbf1d28122-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:47:03Z",
+            "elapsed_ms": 1177,
+            "error": null,
+            "outcome": "received",
+            "url_id": "cf0b9f028567c5b3b18429b5a4a758aa61ebc374fe6531ad91f280cc897b122b",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учитель начальных классов ищет проверенные учебные материалы и рабочие листы для проведения занятий в классе.",
+      "target_user": "Учитель / Преподаватель",
+      "workflow": [
+        "Зайти в родительско-учительский центр Starfall (Parent-Teacher Center).",
+        "Воспользоваться инструментами поиска для подбора готовых или настраиваемых рабочих листов (Worksheets).",
+        "Распечатать или загрузить материалы для использования на уроке в классе."
+      ],
+      "expected_output": "Преподаватель получает готовые дидактические материалы и рабочие листы для интеграции в учебный процесс.",
+      "required_features": [
+        "Worksheets",
+        "Customizable Worksheets",
+        "Ready-Made Worksheets"
+      ],
+      "limitations": [
+        "Материалы Parent-Teacher Center предназначены для некоммерческого использования дома или в классе."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.50)",
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://teach.starfall.com/",
+          "source_type": "official",
+          "exact_quote": "Here at the Starfall Parent-Teacher Center is where you can print worksheets and use other tools for the classroom or at home. While Starfall.com is for kids, the Parent-Teacher Center is a companion site that provides resources to help you teach in ways that differ from interactive activities and games.",
+          "supports": "Подтверждает назначение Parent-Teacher Center как источника печатных материалов и рабочих листов для учителей и родителей.",
+          "request_id": "20261231-114659-729125:48a96e7079d41305d83e:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall:7",
+          "run_id": "20261231-114659-729125",
+          "material_id": "3a447fdd8fd2a87db74e772914a5a9b0f798da08cf4a41bddac99bdaddcff6f2",
+          "body_sha256": "b6f932c6d46d38405011544dcb6b215edb344f41cbbec4612ea663404ecfdbfe",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-114659-729125:48a96e7079d41305d83e:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall:7",
+            "run_id": "20261231-114659-729125",
+            "attempt_id": "20261231-114659-729125:48a96e7079d41305d83e:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall:7:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-114659-729125:48a96e7079d41305d83e:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall:7",
+            "parent_request_id": null,
+            "root_request_id": "20261231-114659-729125:48a96e7079d41305d83e:9529a330de9d573416528a355cfe9028778ce20db0689352a90da52c1919eccd:starfall:7",
+            "url": "https://teach.starfall.com/",
+            "requested_url": "https://teach.starfall.com/",
+            "final_url": "https://teach.starfall.com/",
+            "via": "direct",
+            "transport_url": "https://teach.starfall.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:47:10 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 11:47:10 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 38169,
+            "sha256": "b6f932c6d46d38405011544dcb6b215edb344f41cbbec4612ea663404ecfdbfe",
+            "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/20261231-114659-729125-48a96e7079d41305d83e-9529a330de9d573416528a355cfe9028778c-a852b4cc3eae4603-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T11:47:10Z",
+            "elapsed_ms": 620,
+            "error": null,
+            "outcome": "received",
+            "url_id": "1ca844cdf669c19a7d56b981e45e38f636f04b323b90aa877b7c0461a798fea8",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Classroom Membership",
+        "candidate_name": "Classroom Membership",
+        "candidate_url": null,
+        "source_url": "https://teach.starfall.com/terms",
+        "checked_at": "2026-12-31T11:51:33Z",
+        "quote": "Serves one teacher and their students for one year on all classroom computers and mobile devices. Group Access feature provides separate sign in for enrolled students.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

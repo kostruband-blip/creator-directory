@@ -1,0 +1,58 @@
+{
+  "run_id": "20261231-150441-971690",
+  "evidence_status": "insufficient",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Подросток увлекается конструированием и инженерным делом, а родители ищут для него увлекательный проект на несколько дней, который не просто займет время, но и позволит создать полезную вещь.",
+      "target_user": "подростки и взрослые в возрасте от 12 до 100 лет, а также их родители",
+      "workflow": [
+        "Оформить подписку или заказать набор Eureka Crate, выбрав подходящую тему, например, с проектом лазерного динамика, пинбольного автомата или фонаря.",
+        "Получить коробку со всеми необходимыми материалами, инструкциями, способами игры и бонусными заданиями для сборки полезного устройства.",
+        "Собрать проект своими руками, изучая сопутствующие научные и инженерные концепции в течение нескольких дней."
+      ],
+      "expected_output": "Готовое полезное и функциональное устройство (например, собственный фонарь, пинбольный автомат или динамик), а также новые знания по инженерии и STEM.",
+      "required_features": [
+        "Ежемесячная доставка инженерных наборов",
+        "Инструкции и бонусные задания в комплекте",
+        "Все необходимые материалы для сборки в коробке"
+      ],
+      "limitations": [
+        "Требуется наличие оформленной подписки или заказа"
+      ],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Покупка в подарок с индивидуальным выбором даты старта",
+        "candidate_name": "Покупка в подарок с индивидуальным выбором даты старта",
+        "candidate_url": null,
+        "source_url": "https://www.kiwico.com/holiday-shipping-schedule-faq",
+        "checked_at": "2026-12-31T15:09:08Z",
+        "quote": "Can I choose the start date of my subscription? Of course! Whether you’re planning in advance or giving a gift, you can start a subscription and choose the month you would like to start receiving deliveries.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

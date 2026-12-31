@@ -1,0 +1,105 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "toniebox",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/capability.attempt-0.txt",
+      "response_hash": "75a575c0e6e7c95a6c6a52d32e2315fccf686440f0fd60a0ebe57c2b9f0eaf53",
+      "received_at": "2026-12-31T10:39:33Z",
+      "bytes": 13896,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 16
+    },
+    {
+      "item_id": "toniebox",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/pricing.attempt-0.txt",
+      "response_hash": "5f0922856a406b28e273a3afd120155837e92a2ab0d53af33fb71bb91368284b",
+      "received_at": "2026-12-31T10:39:36Z",
+      "bytes": 1786,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 3
+    },
+    {
+      "item_id": "toniebox",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/limit.attempt-0.txt",
+      "response_hash": "76dad1f4c4f93c8848ff8b86b1b25c0f61a420d18c68516569da7aa081f4da6d",
+      "received_at": "2026-12-31T10:39:48Z",
+      "bytes": 4408,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 4
+    },
+    {
+      "item_id": "toniebox",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/audience.attempt-0.txt",
+      "response_hash": "c91e446de0805f8d007e7ce48bdac303e6754af5f20023cdd8a7218f4a179aa7",
+      "received_at": "2026-12-31T10:40:00Z",
+      "bytes": 5617,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 7
+    },
+    {
+      "item_id": "toniebox",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/caveat.attempt-0.txt",
+      "response_hash": "67c29267642bf4dd2617d8deceef4db192d712fead54935c1577aadc77b8e3e6",
+      "received_at": "2026-12-31T10:40:05Z",
+      "bytes": 3907,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "toniebox",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/alternative.attempt-0.txt",
+      "response_hash": "3e0ba842cc97798011de7c65943723e2071825373cf5163e7c45df34e1cfcbcd",
+      "received_at": "2026-12-31T10:40:47Z",
+      "bytes": 1096,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1091 (char 1090)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: Unterminated string starting at: line 1 column 1091 (char 1090)"
+  }
+}

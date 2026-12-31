@@ -1,0 +1,57 @@
+{
+  "run_id": "20261231-104559-404013",
+  "evidence_status": "insufficient",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители и дети хотят проводить время вместе увлекательно и с пользой, чтобы лучше понимать друг друга.",
+      "target_user": "Родители с детьми",
+      "workflow": [
+        "Открыть детское приложение «Гусьгусь».",
+        "Выбрать интересные подкасты, лекции, сказки или колыбельные.",
+        "Слушать материалы вместе, чтобы развлекаться и лучше понимать друг друга."
+      ],
+      "expected_output": "Совместный досуг детей и родителей, наполненный интересными знаниями и способствующий их лучшему взаимопониманию.",
+      "required_features": [
+        "Подкасты",
+        "Лекции",
+        "Сказки",
+        "Колыбельные"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Радио Arzamas",
+        "candidate_name": "Радио Arzamas",
+        "candidate_url": null,
+        "source_url": "https://arzamas.academy/about",
+        "checked_at": "2026-12-31T10:47:33Z",
+        "quote": "Наши курсы и подкасты удобнее слушать в приложении «Радио Arzamas»: добавляйте понравившиеся треки в избранное и скачивайте их, чтобы слушать без связи дома, на берегу моря и в космосе.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

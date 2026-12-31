@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-114127-908314",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [],
+    "uncovered_categories": [
+      "alternative",
+      "audience",
+      "capability",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://families.google.com/familylink/about",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://families.google.com/familylink/about-us",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://families.google.com/familylink/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://families.google.com/familylink/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://families.google.com/familylink/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://families.google.com/familylink/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://families.google.com/familylink/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://families.google.com/familylink/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "837fa41fb53c5a46ae41b7cf82f51b4c09071500ea6f8e0e02d574d392f4163d",
+      "normalized_url": "https://families.google.com/familylink/",
+      "requested_url": "https://families.google.com/familylink/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_25",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://families.google.com/familylink/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:27.938400+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://families.google.com/familylink/"
+        }
+      ]
+    },
+    {
+      "url_id": "0403a792e7678ccae4e7de38ce410b938f23ad11b6709235f81b15f45ec0848a",
+      "normalized_url": "https://families.google.com/familylink/about",
+      "requested_url": "https://families.google.com/familylink/about",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.233440+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://families.google.com/familylink/about"
+        }
+      ]
+    },
+    {
+      "url_id": "c1bcd4800f00f0157970ed80a97026115efa4fe8c012a0bb3d250ac72b8b0616",
+      "normalized_url": "https://families.google.com/familylink/about-us",
+      "requested_url": "https://families.google.com/familylink/about-us",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.233875+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://families.google.com/familylink/about-us"
+        }
+      ]
+    },
+    {
+      "url_id": "9a6c0fc45400fa7f363b8bc2f1a4de65e14a431db65eaed6e27db78792a2606f",
+      "normalized_url": "https://families.google.com/familylink/categories",
+      "requested_url": "https://families.google.com/familylink/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.234428+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://families.google.com/familylink/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "42c07014458bfc886dc892e828446781b8f8e4b1eb322a13c466549956aaa4b1",
+      "normalized_url": "https://families.google.com/familylink/collections",
+      "requested_url": "https://families.google.com/familylink/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.234224+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://families.google.com/familylink/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "3aa5629bc2e52fd77b073c9f035c860992437393248361a3cec09ea2aa7f8dc8",
+      "normalized_url": "https://families.google.com/familylink/delivery",
+      "requested_url": "https://families.google.com/familylink/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.234653+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://families.google.com/familylink/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "bd31405c233c2b23f32d4d712bfd5b68e338656e7919071c8602735367a43b3f",
+      "normalized_url": "https://families.google.com/familylink/faq",
+      "requested_url": "https://families.google.com/familylink/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_24",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.235283+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://families.google.com/familylink/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "1cf1808233a60f312bd757d78f7d9bb4185e7b8512ff2d69950af53d3f43f0a6",
+      "normalized_url": "https://families.google.com/familylink/payment",
+      "requested_url": "https://families.google.com/familylink/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.234835+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://families.google.com/familylink/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "a29521ec91761d1326feef8ecc894c9c7d26cfdc9185d54df9bc0072af148354",
+      "normalized_url": "https://families.google.com/familylink/pricing",
+      "requested_url": "https://families.google.com/familylink/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://families.google.com/familylink",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T11:41:28.235466+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://families.google.com/familylink/pricing"
+        }
+      ]
+    }
+  ]
+}

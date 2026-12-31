@@ -1,0 +1,173 @@
+{
+  "run_id": "20261231-150606-057030",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет проводить с ребенком дома увлекательные и безопасные уроки химии, которые заменят скучные школьные инструкции и помогут разобраться в сложных темах.",
+      "target_user": "Родители детей от 10 лет и домашние учителя (homeschooling)",
+      "workflow": [
+        "Оформите подписку на наборы по химии и получите стартовый домашний набор лаборатории с колбами, макролинзой и VR-гарнитурой.",
+        "Используйте мобильное приложение для просмотра интерактивных инструкций и видеогайдов к ежемесячно доставляемым экспериментам.",
+        "Погружайтесь в виртуальную реальность с помощью приложений для изучения молекул и проведения опытов в VR."
+      ],
+      "expected_output": "Ребенок получает безопасные наборы для химических опытов на дому, развивает интерес к науке, а родитель — удобные визуальные инструкции в приложении и готовый домашний набор лаборатории.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://melscience.com/US-en/chemistry/",
+          "source_type": "official",
+          "exact_quote": "With the first kit, your kids will receive their own home lab. It has everything from a flask to a macro lens and VR headset. This home lab will be the pride of every young scientist.",
+          "supports": "Получение стартового набора лаборатории с колбой, макролинзой и VR-гарнитурой с первым заказом",
+          "request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+          "run_id": "20261231-150606-057030",
+          "material_id": "f9aa81d51b4a3827419c5e5067447bd9a588722991bbb9b93b627bfcb9aa4dab",
+          "body_sha256": "9077cd611bcfd73f5faa793118a3f1f53ec343f105bf8a4c0b6fa1675f67200e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+            "run_id": "20261231-150606-057030",
+            "attempt_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+            "url": "https://melscience.com/US-en/chemistry/",
+            "requested_url": "https://melscience.com/US-en/chemistry/",
+            "final_url": "https://melscience.com/US-en/chemistry/",
+            "via": "direct",
+            "transport_url": "https://melscience.com/US-en/chemistry/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "171788",
+              "Content-Language": "en",
+              "Date": "Thu, 31 Dec 2026 15:06:07 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "171788",
+              "Content-Language": "en",
+              "Date": "Thu, 31 Dec 2026 15:06:07 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 171788,
+            "sha256": "9077cd611bcfd73f5faa793118a3f1f53ec343f105bf8a4c0b6fa1675f67200e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/raw-http/20261231-150606-057030-17fd08ce93a57ca156d9-5569abee2dc98b100d6282825c0af2050ee8-e717238271e3c849-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:06:07Z",
+            "elapsed_ms": 228,
+            "error": null,
+            "outcome": "received",
+            "url_id": "eb05d41f0cffd9b6d1206369401af99228f234e1932f718cd2a77e5544b8e036",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://melscience.com/US-en/chemistry/",
+          "source_type": "official",
+          "exact_quote": "Video guides No more boring instructions — let the app lead your kids through hands-on kits with interactive instructions. Virtual reality experiences When immersed in virtual reality, science is so real your kids can almost touch it.",
+          "supports": "Использование приложения и VR для интерактивного сопровождения экспериментов",
+          "request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+          "run_id": "20261231-150606-057030",
+          "material_id": "f9aa81d51b4a3827419c5e5067447bd9a588722991bbb9b93b627bfcb9aa4dab",
+          "body_sha256": "9077cd611bcfd73f5faa793118a3f1f53ec343f105bf8a4c0b6fa1675f67200e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+            "run_id": "20261231-150606-057030",
+            "attempt_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150606-057030:17fd08ce93a57ca156d9:5569abee2dc98b100d6282825c0af2050ee87b164c48f8adc8fc85488da22028:mel-science-chemistry:0",
+            "url": "https://melscience.com/US-en/chemistry/",
+            "requested_url": "https://melscience.com/US-en/chemistry/",
+            "final_url": "https://melscience.com/US-en/chemistry/",
+            "via": "direct",
+            "transport_url": "https://melscience.com/US-en/chemistry/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "171788",
+              "Content-Language": "en",
+              "Date": "Thu, 31 Dec 2026 15:06:07 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "171788",
+              "Content-Language": "en",
+              "Date": "Thu, 31 Dec 2026 15:06:07 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 171788,
+            "sha256": "9077cd611bcfd73f5faa793118a3f1f53ec343f105bf8a4c0b6fa1675f67200e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-chemistry/gemini-runs/20261231-150606-057030/raw-http/20261231-150606-057030-17fd08ce93a57ca156d9-5569abee2dc98b100d6282825c0af2050ee8-e717238271e3c849-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:06:07Z",
+            "elapsed_ms": 228,
+            "error": null,
+            "outcome": "received",
+            "url_id": "eb05d41f0cffd9b6d1206369401af99228f234e1932f718cd2a77e5544b8e036",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "MEL STEM Bundle / MEL Physics Bundle",
+        "candidate_name": "MEL STEM Bundle / MEL Physics Bundle",
+        "candidate_url": null,
+        "source_url": "https://education.melscience.com/products/mel-physics-bundle",
+        "checked_at": "2026-12-31T15:09:14Z",
+        "quote": "Ages 5–9+ • Choose 3 or 6 MEL STEM boxes... Ages 8–14+ • Choose 3 or 6 MEL Physics boxes",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

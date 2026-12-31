@@ -1,0 +1,182 @@
+[
+  {
+    "url": "https://www.gusonthego.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "664af4eaa5901cc91d8661acdb7d466b42232ba631e12ebbd2a4d90aad298366",
+    "run_id": "20261231-114958-877352",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.gusonthego.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.gusonthego.com/robots.txt",
+        "elapsed_ms": 357,
+        "outcome": "received",
+        "request_id": "664af4eaa5901cc91d8661acdb7d466b42232ba631e12ebbd2a4d90aad298366",
+        "root_request_id": "664af4eaa5901cc91d8661acdb7d466b42232ba631e12ebbd2a4d90aad298366",
+        "attempt_request_id": "664af4eaa5901cc91d8661acdb7d466b42232ba631e12ebbd2a4d90aad298366",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "210a895cfc86b26932bc7033e5f6af74b37fa2fe38219406af166aaef7836d34",
+      "body_file": "/var/lib/megacatalog-kids-products/research/gus-on-the-go/gemini-runs/20261231-114958-877352/raw-http/664af4eaa5901cc91d8661acdb7d466b42232ba631e12ebbd2a4d90aad298366-c2cc6d202b2d4c2a-0.body",
+      "bytes": 395,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://www.gusonthego.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1f71b623d425a2acaa0d4008e4ae39f9a7ebfe38f3d2c5613b7e3c3736224952",
+    "run_id": "20261231-114958-877352",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.gusonthego.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.gusonthego.com/sitemap.xml",
+        "elapsed_ms": 532,
+        "outcome": "received",
+        "request_id": "1f71b623d425a2acaa0d4008e4ae39f9a7ebfe38f3d2c5613b7e3c3736224952",
+        "root_request_id": "1f71b623d425a2acaa0d4008e4ae39f9a7ebfe38f3d2c5613b7e3c3736224952",
+        "attempt_request_id": "1f71b623d425a2acaa0d4008e4ae39f9a7ebfe38f3d2c5613b7e3c3736224952",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "3c08df51e8858ee3dcd42268244a597b2d260b10339a8a362228896fccf8cb31",
+      "body_file": "/var/lib/megacatalog-kids-products/research/gus-on-the-go/gemini-runs/20261231-114958-877352/raw-http/1f71b623d425a2acaa0d4008e4ae39f9a7ebfe38f3d2c5613b7e3c3736224952-d25bda0b8cb5f3d0-0.body",
+      "bytes": 46368,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.gusonthego.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 206
+  },
+  {
+    "url": "https://www.gusonthego.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "560bc320f64bb6788e25dabcc124fca5b465f49291a73d17ca9f0d3222886d23",
+    "run_id": "20261231-114958-877352",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "560bc320f64bb6788e25dabcc124fca5b465f49291a73d17ca9f0d3222886d23",
+        "root_request_id": "560bc320f64bb6788e25dabcc124fca5b465f49291a73d17ca9f0d3222886d23",
+        "attempt_request_id": "560bc320f64bb6788e25dabcc124fca5b465f49291a73d17ca9f0d3222886d23",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.gusonthego.com/sitemap_index.xml",
+        "received_at": "2026-12-31T11:50:01Z",
+        "elapsed_ms": 1246,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "63fee69e742f13fa27ad01cbb7c27cf59b68490e7f44deb4b0a27f1a50668bd9",
+      "body_file": "/var/lib/megacatalog-kids-products/research/gus-on-the-go/gemini-runs/20261231-114958-877352/raw-http/560bc320f64bb6788e25dabcc124fca5b465f49291a73d17ca9f0d3222886d23-a0c07355824b3571-0.body",
+      "bytes": 22473,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.gusonthego.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.gusonthego.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c6cfe63e8fc2b9246530aae6069ed85eca724070ee88a54360f6575c5f68536d",
+    "run_id": "20261231-114958-877352",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "c6cfe63e8fc2b9246530aae6069ed85eca724070ee88a54360f6575c5f68536d",
+        "root_request_id": "c6cfe63e8fc2b9246530aae6069ed85eca724070ee88a54360f6575c5f68536d",
+        "attempt_request_id": "c6cfe63e8fc2b9246530aae6069ed85eca724070ee88a54360f6575c5f68536d",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.gusonthego.com/sitemap-index.xml",
+        "received_at": "2026-12-31T11:50:02Z",
+        "elapsed_ms": 1172,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "63fee69e742f13fa27ad01cbb7c27cf59b68490e7f44deb4b0a27f1a50668bd9",
+      "body_file": "/var/lib/megacatalog-kids-products/research/gus-on-the-go/gemini-runs/20261231-114958-877352/raw-http/c6cfe63e8fc2b9246530aae6069ed85eca724070ee88a54360f6575c5f68536d-113f9306a9544af6-0.body",
+      "bytes": 22473,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.gusonthego.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "http://www.gusonthego.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "f02366bd1816a6a709c866b66020f1503b58e3d583cc720197df8b9a2276ed8b",
+    "run_id": "20261231-114958-877352",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "http://www.gusonthego.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "http://www.gusonthego.com/robots.txt",
+        "elapsed_ms": 177,
+        "outcome": "received",
+        "request_id": "f02366bd1816a6a709c866b66020f1503b58e3d583cc720197df8b9a2276ed8b",
+        "root_request_id": "f02366bd1816a6a709c866b66020f1503b58e3d583cc720197df8b9a2276ed8b",
+        "attempt_request_id": "f02366bd1816a6a709c866b66020f1503b58e3d583cc720197df8b9a2276ed8b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "210a895cfc86b26932bc7033e5f6af74b37fa2fe38219406af166aaef7836d34",
+      "body_file": "/var/lib/megacatalog-kids-products/research/gus-on-the-go/gemini-runs/20261231-114958-877352/raw-http/f02366bd1816a6a709c866b66020f1503b58e3d583cc720197df8b9a2276ed8b-3e6d5c5fe7f1b093-0.body",
+      "bytes": 395,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  }
+]

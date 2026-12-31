@@ -1,0 +1,255 @@
+{
+  "run_id": "20261231-103704-086921",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок хочет быстро получить доступ к любимым аудиоисториям или песням без поиска физических карточек.",
+      "target_user": "дети и родители",
+      "workflow": [
+        "Настройте любимые плейлисты для дневного и ночного режимов в Yoto App, добавив до 20 аудиозаписей в каждый.",
+        "Поверните зеленую кнопку (Green Button), чтобы просмотреть названия и обложки на дисплее устройства.",
+        "Нажмите на зеленую кнопку, чтобы запустить выбранную аудиозапись на проигрывателе."
+      ],
+      "expected_output": "Быстрый доступ к любимым трекам, подкастам или радиостанциям в один поворот и нажатие без использования карточек.",
+      "required_features": [
+        "Green Button",
+        "Yoto App"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://us.yotoplay.com/",
+          "source_type": "official",
+          "exact_quote": "The Green Button gives kids quick access to their favorite audio, no Yoto Card needed. Just twist to browse and press to play. There are two playlists: one for daytime and one for nighttime, each holding up to 20 titles.",
+          "supports": "Описывает работу зеленой кнопки для быстрого доступа к плейлистам без карточек.",
+          "request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+          "run_id": "20261231-103704-086921",
+          "material_id": "d588b8e35f3f0185ccac277fbdc4487146a20b0f6ed52fa5eb5fb4541d7969fe",
+          "body_sha256": "c09c66a0b620884cb4fbc7bf3b80e02a3bdb98cc5b51cfcc95263090733798b5",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "run_id": "20261231-103704-086921",
+            "attempt_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "url": "https://us.yotoplay.com/",
+            "requested_url": "https://us.yotoplay.com/",
+            "final_url": "https://us.yotoplay.com/",
+            "via": "direct",
+            "transport_url": "https://us.yotoplay.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "\"z2jt9gd18n7vld\"",
+              "Date": "Thu, 31 Dec 2026 10:37:05 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "\"z2jt9gd18n7vld\"",
+              "Date": "Thu, 31 Dec 2026 10:37:05 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 367695,
+            "sha256": "c09c66a0b620884cb4fbc7bf3b80e02a3bdb98cc5b51cfcc95263090733798b5",
+            "body_file": "/var/lib/megacatalog-kids-products/research/yoto-player/gemini-runs/20261231-103704-086921/raw-http/20261231-103704-086921-cc2d42c50d33a778dac7-2492609a2bcba66fa58dc795097aaf891003-060c1cf4b77694e9-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:37:05Z",
+            "elapsed_ms": 473,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d411f5849be6077f712ad26ad70d62c17ec6630ca501299298d4c0e342bffeca",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родителям нужно помочь ребенку спокойно подготовиться ко сну и вовремя проснуться утром с помощью световых и звуковых сигналов.",
+      "target_user": "родители",
+      "workflow": [
+        "Настройте функции ночника и звуков для сна в приложении Yoto App.",
+        "Используйте полнопанельный ночник (full-panel night light) и расслабляющие звуки, чтобы помочь ребенку уснуть.",
+        "Настройте дневные и ночные режимы отображения цифровых часов, которые работают как сигнал готовности ко сну или пробуждения (okay-to-wake cue)."
+      ],
+      "expected_output": "Комфортное засыпание под успокаивающие звуки и легкое пробуждение по утренним световым сигналам устройства.",
+      "required_features": [
+        "Full-panel night light",
+        "Sleep sounds",
+        "Digital clock and okay-to-wake cues"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.31)",
+        "step_not_supported:claim_id_not_bound(lexical=0.29)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://us.yotoplay.com/",
+          "source_type": "official",
+          "exact_quote": "Its full-panel night light creates a soothing glow, while the stereo sound is great for music, getting immersed in a story or settling down with sleep sounds.",
+          "supports": "Подтверждает наличие ночника и звуков для сна.",
+          "request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+          "run_id": "20261231-103704-086921",
+          "material_id": "d588b8e35f3f0185ccac277fbdc4487146a20b0f6ed52fa5eb5fb4541d7969fe",
+          "body_sha256": "c09c66a0b620884cb4fbc7bf3b80e02a3bdb98cc5b51cfcc95263090733798b5",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "run_id": "20261231-103704-086921",
+            "attempt_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "url": "https://us.yotoplay.com/",
+            "requested_url": "https://us.yotoplay.com/",
+            "final_url": "https://us.yotoplay.com/",
+            "via": "direct",
+            "transport_url": "https://us.yotoplay.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "\"z2jt9gd18n7vld\"",
+              "Date": "Thu, 31 Dec 2026 10:37:05 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "\"z2jt9gd18n7vld\"",
+              "Date": "Thu, 31 Dec 2026 10:37:05 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 367695,
+            "sha256": "c09c66a0b620884cb4fbc7bf3b80e02a3bdb98cc5b51cfcc95263090733798b5",
+            "body_file": "/var/lib/megacatalog-kids-products/research/yoto-player/gemini-runs/20261231-103704-086921/raw-http/20261231-103704-086921-cc2d42c50d33a778dac7-2492609a2bcba66fa58dc795097aaf891003-060c1cf4b77694e9-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:37:05Z",
+            "elapsed_ms": 473,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d411f5849be6077f712ad26ad70d62c17ec6630ca501299298d4c0e342bffeca",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://us.yotoplay.com/",
+          "source_type": "official",
+          "exact_quote": "When audio isn't playing, the display also works as a digital clock, with customizable day and night settings that can help with family routines – including acting as an okay-to-wake cue.",
+          "supports": "Подтверждает функцию цифровых часов и сигналов okay-to-wake.",
+          "request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+          "run_id": "20261231-103704-086921",
+          "material_id": "d588b8e35f3f0185ccac277fbdc4487146a20b0f6ed52fa5eb5fb4541d7969fe",
+          "body_sha256": "c09c66a0b620884cb4fbc7bf3b80e02a3bdb98cc5b51cfcc95263090733798b5",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "run_id": "20261231-103704-086921",
+            "attempt_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-103704-086921:cc2d42c50d33a778dac7:2492609a2bcba66fa58dc795097aaf8910032d505de60667f0061fbb1e80a748:yoto-player:0",
+            "url": "https://us.yotoplay.com/",
+            "requested_url": "https://us.yotoplay.com/",
+            "final_url": "https://us.yotoplay.com/",
+            "via": "direct",
+            "transport_url": "https://us.yotoplay.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "\"z2jt9gd18n7vld\"",
+              "Date": "Thu, 31 Dec 2026 10:37:05 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "\"z2jt9gd18n7vld\"",
+              "Date": "Thu, 31 Dec 2026 10:37:05 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 367695,
+            "sha256": "c09c66a0b620884cb4fbc7bf3b80e02a3bdb98cc5b51cfcc95263090733798b5",
+            "body_file": "/var/lib/megacatalog-kids-products/research/yoto-player/gemini-runs/20261231-103704-086921/raw-http/20261231-103704-086921-cc2d42c50d33a778dac7-2492609a2bcba66fa58dc795097aaf891003-060c1cf4b77694e9-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:37:05Z",
+            "elapsed_ms": 473,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d411f5849be6077f712ad26ad70d62c17ec6630ca501299298d4c0e342bffeca",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Yoto Mini 4th Gen",
+        "candidate_name": "Yoto Mini 4th Gen",
+        "candidate_url": null,
+        "source_url": "https://us.yotoplay.com/",
+        "checked_at": "2026-12-31T10:44:08Z",
+        "quote": "Yoto Mini 4th Gen is the smaller, portable option, perfect for travel and adventures. It shares many of the same great Yoto features as Player, including the new Green Button... with an IP67 water- and dust-resistant design that's ready for the rough-and-tumble of childhood.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

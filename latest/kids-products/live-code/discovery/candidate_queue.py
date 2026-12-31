@@ -204,12 +204,15 @@ class CandidateQueue:
             items = self._read()["items"]
             return [x for x in items if status is None or x.get("status") == status]
 
-    def claim_next(self):
+    def claim_next(self, candidate_id=None):
+        """Claim the first queued item, or exactly ``candidate_id`` when given."""
         with self._lock():
             # AUD-01: восстановление карантина до выбора кандидата.
             self._reconcile_quarantine_locked()
             data = self._read()
             for item in data["items"]:
+                if candidate_id is not None and item.get("candidate_id") != candidate_id:
+                    continue
                 if item.get("status") == "queued":
                     item["status"] = "processing"
                     item["attempts"] = int(item.get("attempts", 0)) + 1

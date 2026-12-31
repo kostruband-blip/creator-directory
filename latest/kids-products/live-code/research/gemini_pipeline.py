@@ -15,7 +15,8 @@ from urllib.parse import urljoin, urlparse
 from discovery.candidate_queue import CandidateQueue
 from discovery.discovery_collector import collect_one
 from research.automatic_pipeline import (
-    app_data_root, fetch_page, safe_filename, utc_now
+    app_data_root, fetch_page, safe_filename, host_not_allowed_diagnostics,
+    stop_reason_code, utc_now,
 )
 from research.gemini_dispatcher import generate_content
 from research.research_engine import (
@@ -1044,6 +1045,14 @@ def _parse_json_diagnosed_local(raw_text: str) -> dict:
     return parse_json_diagnosed_strict(raw_text)
 
 
+LIMIT_SCOPE_RULE = (
+    "For category='limit' count an age range, a required external device or operating system, "
+    "or a part missing from the box as a limit ONLY when the verbatim quote directly links it to "
+    "the ability to use the product. Ordinary specifications, sizes, or features without such an "
+    "impact are NOT limits and must not be extracted as limit claims. "
+)
+
+
 def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
     """BLOCKER-02/ISSUE-07: промпт запроса — evidence_spans[].
 
@@ -1054,7 +1063,8 @@ def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
     """
     return (
         f"Maximize factual recall for category='{cat}' ({foc}) about {name}: "
-        "extract every distinct fact separately (aim for 8-15 items if present). "
+        + (LIMIT_SCOPE_RULE if cat == "limit" else "")
+        + "extract every distinct fact separately (aim for 8-15 items if present). "
         "Write statement in Russian (1-2 calm sentences stating ONLY what is directly supported by quote, "
         "keeping all numbers, conditions, and examples; no marketing hype or first-person testing). "
         "Extract EVERY distinct verifiable fact with NO upper limit (one atomic fact per item). Take quote as 1-3 exact continuous sentences copied verbatim from a single paragraph. "
@@ -1443,8 +1453,10 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         if discovery:
             base.update(discovery.metadata(url))
             if not discovery.allowed(url):
-                discovery.update(url, fetch_status="robots_blocked_or_unknown", exclusion_reason="robots_blocked_or_unknown")
-                results.append({**base,"status":"robots_blocked_or_unknown","content_status":"not_fetched","reason":"robots_blocked_or_unknown"})
+                # Код причины: blocked_by_unknown_robots (robots.txt недоступен) или прежний robots_blocked_or_unknown.
+                code = discovery.robots_block_code(url)
+                discovery.update(url, fetch_status=code, exclusion_reason=code)
+                results.append({**base,"status":code,"content_status":"not_fetched","reason":code})
                 # A denied URL does not consume the HTML request budget.
                 index -= 1
                 continue
@@ -1463,6 +1475,11 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         except Exception as error:
             info = classify_fetch_failure(error)
             failed_page = getattr(error,"page",{})
+            # host_not_allowed: диагностика в полях строки Discovery (reason, requested_url,
+            # final_url, redirect_chain, error_detail); URL санитизированы.
+            host_failure = host_not_allowed_diagnostics(url, failed_page)
+            if host_failure:
+                info.update(host_failure)
             rid = getattr(error,"request_id",rid)
             archive = write_raw_http(root,rid,{**base,**failed_page,**info},"fetch_failed",run_id)
             results.append({**base,**info,"request_id":rid,"status":"failed","raw_http":archive})
@@ -1536,23 +1553,26 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             rejected.append(page)
             continue
         digest = hashlib.sha256(re.sub(r"\s+"," ",re.sub(r"https?://\S+"," ",page["text"])).strip().encode()).hexdigest()
-        if digest in seen:
-            original = seen[digest]
+        # Группа = все принятые страницы с одним предварительным SHA-256. Отказ
+        # только при полном совпадении _normalize_ws(text) с одной из них; иначе
+        # страница сохраняется и входит в группу (C == B при A != B → дубликат B).
+        group = seen.setdefault(digest, [])
+        full_text = _normalize_ws(page.get("text") or "")
+        original = next((p for p in group if _normalize_ws(p.get("text") or "") == full_text), None)
+        if original is not None:
             page.update(usable=False,content_status="duplicate_content",reason="identical_text_as_earlier_page")
             page["_report"].update(usable=False,content_status="duplicate_content",status="duplicate_text",reason=page["reason"])
-            # Явный алиас duplicate_url -> accepted_page: только при полном
-            # совпадении нормализованного текста с принятой usable-страницей
-            # (не по хэшу без URL-токенов). Цитаты потом сверяются с текстом
-            # принятой страницы, а не дубликата.
-            if _normalize_ws(page.get("text") or "") == _normalize_ws(original.get("text") or ""):
-                page["duplicate_of"] = original["url"]
-                aliases = original.setdefault("duplicate_aliases", [])
-                for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
-                    if alias_url and alias_url != original["url"] and alias_url not in aliases:
-                        aliases.append(alias_url)
+            # Явный алиас duplicate_url -> accepted_page: только на совпавшую
+            # принятую страницу при полном совпадении нормализованного текста.
+            # Цитаты потом сверяются с текстом принятой страницы, а не дубликата.
+            page["duplicate_of"] = original["url"]
+            aliases = original.setdefault("duplicate_aliases", [])
+            for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
+                if alias_url and alias_url != original["url"] and alias_url not in aliases:
+                    aliases.append(alias_url)
             rejected.append(page)
         else:
-            seen[digest] = page;kept.append(page)
+            group.append(page);kept.append(page)
     def material(page):
         fields=("request_id","parent_request_id","root_request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
                 "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
@@ -1659,11 +1679,14 @@ def _fetch_summary(fetch_results: list, not_selected_count: int = 0) -> dict:
     }
 
 
-def process_one():
+def process_one(candidate_id: str | None = None):
     queue = CandidateQueue()
-    item = queue.claim_next()
+    item = queue.claim_next() if candidate_id is None else queue.claim_next(candidate_id=candidate_id)
 
     if item is None:
+        if candidate_id:
+            print(f"CANDIDATE_NOT_QUEUED: {candidate_id}")
+            return 3
         print("QUEUE_EMPTY")
         return 0
 
@@ -1697,18 +1720,21 @@ def process_one():
         duplicate_text_count = fetch_summary["duplicate_text"]
         if not pages:
             # Persist diagnostics even when no model/claim extraction is possible.
+            stop = stop_reason_code(fetch_results)
             (root / "report.json").write_text(json.dumps({
                 "run_id":run_id, "fetch_results":fetch_results,
                 "fetch_summary": fetch_summary,
                 "claims_accepted_after_exact_quote_check":0,
                 "status":"no_usable_sources"},ensure_ascii=False,indent=2)+"\n")
+            if stop:
+                raise RuntimeError(stop)
             raise RuntimeError("No source pages could be collected")
 
         stage = "process"
         pass_specs = [
             ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
-            ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats"),
+            ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats; count an age range, a required external device/OS, or a missing-in-box part as a limit ONLY when the verbatim quote directly ties it to being able to use the product (ordinary specifications without such impact are not limits)"),
             ("caveat", {"pricing", "docs", "official", "independent", "community"}, "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews"),
             ("alternative", {"independent", "community"}, "any competing or similar product mentioned under Suggested companies, People also looked at, or in reviews (rating optional if absent)"),
         ]
@@ -2195,10 +2221,12 @@ def main():
     discover_parser.add_argument("--source", required=True)
     discover_parser.add_argument("--id", required=True)
 
-    sub.add_parser(
+    p_one = sub.add_parser(
         "process-one",
         help="Process one queued candidate through Gemini and Stage 4"
     )
+    p_one.add_argument("--candidate-id", default=None,
+                       help="claim exactly this queued candidate (batch waves)")
     sub.add_parser("stats", help="Show candidate queue statistics")
 
     args = parser.parse_args()
@@ -2209,7 +2237,7 @@ def main():
         return 0
 
     if args.command == "process-one":
-        return process_one()
+        return process_one(args.candidate_id)
 
     if args.command == "stats":
         print(json.dumps(

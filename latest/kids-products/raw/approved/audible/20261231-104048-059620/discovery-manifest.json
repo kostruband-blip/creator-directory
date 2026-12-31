@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-104048-059620",
+  "files": [
+    "discovery-files.json",
+    "url-registry.json",
+    "discovery-coverage.json",
+    "discovery-config.json",
+    "discovery-urls.jsonl",
+    "discovery-origins.jsonl",
+    "discovery-events.jsonl"
+  ],
+  "robots": [
+    {
+      "url": "https://www.audible.com/robots.txt",
+      "status": "robots_parsed",
+      "request_id": "156128ade152b3df14bf2bead9aff6c1948a480bfcc25c597ea981fb55a633f8",
+      "raw_http": {
+        "sha256": "518c8a217741f293ffc332dfcf374b0c840e8eb280bb9ce2dd2cbeba63e225e2",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/156128ade152b3df14bf2bead9aff6c1948a480bfcc25c597ea981fb55a633f8-6f0115fdc6c03ee5-0.body",
+        "bytes": 22311,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://help.audible.com/robots.txt",
+      "status": "robots_unknown",
+      "request_id": "e6c37c157450c54d1cf1f564b19127809f36c84d38123d4d6c0c835ded4b5ac6",
+      "raw_http": {
+        "sha256": "65510d0b909fcbb08def9485d64f3e9cf74dbdfda797fc3c8ec8c4ff174e8d87",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/e6c37c157450c54d1cf1f564b19127809f36c84d38123d4d6c0c835ded4b5ac6-49d6ea994334ce13-0.body",
+        "bytes": 2054,
+        "save_error": null
+      }
+    }
+  ],
+  "sitemaps": [
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap_index.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 337,
+      "request_id": "62bed1d1e6cd609bcb9f2d8714619b4d599597f364364711c8504f1afce988c8",
+      "raw_http": {
+        "sha256": "c346e730a4703004b2da9807a49900616c11a0878ad4716fe990cd294c640be0",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/62bed1d1e6cd609bcb9f2d8714619b4d599597f364364711c8504f1afce988c8-b715a38be48a6c5c-0.body",
+        "bytes": 41463,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/author_sitemap_index.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 63,
+      "request_id": "bba918c4657b6c34f7e55e70aa422b4f0899f5df665b7b573d080eda4a9bb6bd",
+      "raw_http": {
+        "sha256": "ef727b46a027eae7516634b4674bda7919c8f9a21946b80f9d491ee71df5a7ee",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/bba918c4657b6c34f7e55e70aa422b4f0899f5df665b7b573d080eda4a9bb6bd-17d666d23f442262-0.body",
+        "bytes": 8365,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/narrator_sitemap_index.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 30,
+      "request_id": "063209b6eb1150e4d67b327bff80c7058c01f4cbd36708ad9c1c6d3bb30285a6",
+      "raw_http": {
+        "sha256": "389604d349a0ab6879f63ef0204b3a29d64d1288d9a46f83261ea8a2ff0be7e5",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/063209b6eb1150e4d67b327bff80c7058c01f4cbd36708ad9c1c6d3bb30285a6-2651653c08aa7343-0.body",
+        "bytes": 4102,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/series_sitemap_index.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 13,
+      "request_id": "390c006e23d3c4e8a60b60299799557585a3853dbd3bcf41b5a4653e217b1e3d",
+      "raw_http": {
+        "sha256": "8cfc7517ba2a42b02156b5c8d08d0c7f420f0b2daf92e3dcd542564c7f09af8c",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/390c006e23d3c4e8a60b60299799557585a3853dbd3bcf41b5a4653e217b1e3d-2e182b39b9c32dc6-0.body",
+        "bytes": 1815,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/recentlyLaunchedProductDetail_sitemap_index.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 1,
+      "request_id": "da5c2877e66e9bd19cce2221f4993226a8ce1182162f498d20a608e780342ba4",
+      "raw_http": {
+        "sha256": "dfa380a72372635452ac29057c07de8bdf9ea5b1483dc69d108f7093ad2ae203",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/da5c2877e66e9bd19cce2221f4993226a8ce1182162f498d20a608e780342ba4-6ed2b97b5842f734-0.body",
+        "bytes": 273,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/worldtree-cat-pages.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 1020,
+      "request_id": "e774e06575e2a0b4f56f9d043dcc48a6be35b31aabbdaf89970b89a8130952f7",
+      "raw_http": {
+        "sha256": "0b14fffbab719806bb59d713769b9c9b4011f088625d26b6bd6db7e419a6c5e3",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/e774e06575e2a0b4f56f9d043dcc48a6be35b31aabbdaf89970b89a8130952f7-c863938ded80d12d-0.body",
+        "bytes": 150909,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://help.audible.com/s/sitemap.xml",
+      "status": "robots_blocked_or_unknown",
+      "discovery_method": null,
+      "entries": 0,
+      "request_id": null,
+      "raw_http": null
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/topic_sitemap_index.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 4,
+      "request_id": "da9ea1d0547f615bc7382cc624d1c664ad780f74442e9798c832f3f67e0885eb",
+      "raw_http": {
+        "sha256": "38759207c024df40184388e25fff220f8db03ab5fba11fe41a180aecf82e4bd1",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/da9ea1d0547f615bc7382cc624d1c664ad780f74442e9798c832f3f67e0885eb-1e62379c1f584bdc-0.body",
+        "bytes": 637,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemap.xml",
+      "status": "unavailable",
+      "discovery_method": "standard_sitemap",
+      "entries": 0,
+      "request_id": "0f07a4cbfc577e5fff4bd708c25dae0f9dc40b0a8a1309de4b3467cd490e82d2",
+      "raw_http": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/0f07a4cbfc577e5fff4bd708c25dae0f9dc40b0a8a1309de4b3467cd490e82d2-702e63fda5937089-1.body",
+        "bytes": 0,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemap_index.xml",
+      "status": "unavailable",
+      "discovery_method": "standard_sitemap",
+      "entries": 0,
+      "request_id": "2d5b5845ba4526636f1e809c53e1e7a6e1a2e98517689da59c30cc4b9e8405d6",
+      "raw_http": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/2d5b5845ba4526636f1e809c53e1e7a6e1a2e98517689da59c30cc4b9e8405d6-327878bfd19033c9-1.body",
+        "bytes": 0,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemap-index.xml",
+      "status": "unavailable",
+      "discovery_method": "standard_sitemap",
+      "entries": 0,
+      "request_id": "b1afaf2929e79f198c0b4e8651a5b7defd5e9a756c4aa369d65144349abeb137",
+      "raw_http": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/b1afaf2929e79f198c0b4e8651a5b7defd5e9a756c4aa369d65144349abeb137-0c8590b568c7789e-1.body",
+        "bytes": 0,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap1.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7008,
+      "request_id": "e4948fdce535779625f4330428050cbad55dd3f46f497eeb1b47b1c7b975b590",
+      "raw_http": {
+        "sha256": "1b3a9c3674660ad5608782d10c23948e411b6c4194a9c88e1a6ca1de80672808",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/e4948fdce535779625f4330428050cbad55dd3f46f497eeb1b47b1c7b975b590-d58269116fa03946-0.body",
+        "bytes": 1013989,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap2.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7009,
+      "request_id": "85c0ca7c7abb8ebb34e8235c5e1e99e54a6fcb33d85a27d8a1440d0c30201dee",
+      "raw_http": {
+        "sha256": "e51b2a7f46b8865a64f2bca4024055b0a4ffb7548ee65a3dd63d6b98f8680957",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/85c0ca7c7abb8ebb34e8235c5e1e99e54a6fcb33d85a27d8a1440d0c30201dee-76be58401a33cdbd-0.body",
+        "bytes": 1015021,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap3.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7008,
+      "request_id": "1bb9c13e4a5962ed83365942febf5a6ebc075e27eae45833eefb53046abd1076",
+      "raw_http": {
+        "sha256": "cf81ca5b63d6690302bf3c8b9b62d2568eb2afa403233483e2e69ffbadd111e2",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/1bb9c13e4a5962ed83365942febf5a6ebc075e27eae45833eefb53046abd1076-922aae09533130f2-0.body",
+        "bytes": 997058,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap4.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7007,
+      "request_id": "703adf3ed6ad416fe7630b7265da4484da97359bb30ca753f41b11bb9383f8e4",
+      "raw_http": {
+        "sha256": "e42dd929c08c5bb03541ecfbca970f8a60099855b6d0f9051ad1bad4d61e8d16",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/703adf3ed6ad416fe7630b7265da4484da97359bb30ca753f41b11bb9383f8e4-51dbd3a6972789eb-0.body",
+        "bytes": 1003729,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap5.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7007,
+      "request_id": "f2108fa3beecbc001146b18501f7656c76c29cb9b645c3be334541c37185bd9d",
+      "raw_http": {
+        "sha256": "0a04fd28f4e711cc5042654d330acba91fb84dc405d69f0f04e0f7180f82b36a",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/f2108fa3beecbc001146b18501f7656c76c29cb9b645c3be334541c37185bd9d-9466e817c1393ae9-0.body",
+        "bytes": 1009803,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap6.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7007,
+      "request_id": "44a3e09d6132db4c205537ea51701e9cf1f97afd69d99a6e6e64b9662226d11f",
+      "raw_http": {
+        "sha256": "fb6f8e2f729c628b0c183f4c2194c68bde062c12f6f62e0bfc8301879999d9e7",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/44a3e09d6132db4c205537ea51701e9cf1f97afd69d99a6e6e64b9662226d11f-5560c17ff3ca6f4b-0.body",
+        "bytes": 1013677,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap7.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7007,
+      "request_id": "398334047decca3ecabf87b5d350a62421815ad3d66065c9ea62103b81e2011b",
+      "raw_http": {
+        "sha256": "6196dc00810dd11f0b56dbc9955ec7eb6939143514f9a0cfca4be38952d85471",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/398334047decca3ecabf87b5d350a62421815ad3d66065c9ea62103b81e2011b-925000a5957baa43-0.body",
+        "bytes": 1007291,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap8.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7007,
+      "request_id": "c7a7e3a360577be71d196d216c635bf88e4854472f8c53c8ff7732a18a9d76a3",
+      "raw_http": {
+        "sha256": "a6f4a8927c71c86e2f834d497fdd4fe00cef3bb61b8731105bef81146b9a6c04",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/c7a7e3a360577be71d196d216c635bf88e4854472f8c53c8ff7732a18a9d76a3-4b1b6282a4279b51-0.body",
+        "bytes": 1024424,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap9.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7008,
+      "request_id": "0bf4af682a9791016b4ee3fda3d967506dbf11e165dfeba27520008baf36a127",
+      "raw_http": {
+        "sha256": "8129c284b4d918848e69d7f00406ca63a4c104f2c52d38e74454c995eec49969",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/0bf4af682a9791016b4ee3fda3d967506dbf11e165dfeba27520008baf36a127-54d930571c2b3a2a-0.body",
+        "bytes": 1018695,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap10.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7007,
+      "request_id": "284bf61d59d5c3f59f810fe5cb9164196c59614f8df8074ac2636c1216d24a8f",
+      "raw_http": {
+        "sha256": "9a83e429c393f99f7edb222282c1c0e60eb2de6f83a568cb9ec8f0e7ff373a73",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/284bf61d59d5c3f59f810fe5cb9164196c59614f8df8074ac2636c1216d24a8f-955c959f28deade0-0.body",
+        "bytes": 997139,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap11.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7009,
+      "request_id": "a9184b62820acadfdb17f4db62448e67b28d21f6815aaee326ec6150c6ea954d",
+      "raw_http": {
+        "sha256": "d56d15b1566f8a16164b6c2d40582fd0c5810ee60da9311047dd794a8e9f5d78",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/a9184b62820acadfdb17f4db62448e67b28d21f6815aaee326ec6150c6ea954d-ddf15497f00580c0-0.body",
+        "bytes": 1006028,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap12.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7008,
+      "request_id": "21b0f12ba8144bbbfd5a8428a6729b17698243954a48c2be75ac698154213795",
+      "raw_http": {
+        "sha256": "0d3f0fdf7b60127d154313182ee50ef0400669ad99be698594ca52c8e896e599",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/21b0f12ba8144bbbfd5a8428a6729b17698243954a48c2be75ac698154213795-798d84f781043b58-0.body",
+        "bytes": 1005240,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap13.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7010,
+      "request_id": "ac483071a19add2ad59683c232fad826fde4010ae4b5c4364e1c438c3825367b",
+      "raw_http": {
+        "sha256": "155976a3b1fa4939de26de8a4b3b6c10be109ac376218b7f68961d4704d6d253",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/ac483071a19add2ad59683c232fad826fde4010ae4b5c4364e1c438c3825367b-87230c6d05e41725-0.body",
+        "bytes": 1017978,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap14.xml.gz",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7010,
+      "request_id": "91a01476e5e24814426b3b0cd7651316ffd886c9ce16af632e9318a7e54f254c",
+      "raw_http": {
+        "sha256": "1c2cec7b72f60231b4a7728e8703096c3b89c96e9a9fdb452889e00e7feee29d",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/91a01476e5e24814426b3b0cd7651316ffd886c9ce16af632e9318a7e54f254c-2e928d902337fdcd-0.body",
+        "bytes": 1007979,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap15.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 867,
+      "request_id": "3752f58111e5eb531dd9244dc109e95c681f6a862f8a6cc45c9228f4801be023",
+      "raw_http": {
+        "sha256": "d9a0b09f46af37bbd64b26960b6c853f14d43a9ed78b3aa7aa1bf35062945544",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/3752f58111e5eb531dd9244dc109e95c681f6a862f8a6cc45c9228f4801be023-4f048799b1c08af8-0.body",
+        "bytes": 1017563,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap16.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "16d26715fed595319c7a249d086e5c4f4fc97c8439013cc6ca15e517fbdd3715",
+      "raw_http": {
+        "sha256": "8ad42efb032ffbcd761402b80e6bf19b1bfd8bb1bbda5ae19bbfd71ff0c3e35b",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/16d26715fed595319c7a249d086e5c4f4fc97c8439013cc6ca15e517fbdd3715-a5e776b04125487b-0.body",
+        "bytes": 1012341,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap17.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "6721b06d6eba0034515012c8cd4c7412a4abb269f8610f9439e7c15bfb0f94a2",
+      "raw_http": {
+        "sha256": "c3f87572d2f56972952acfe398ab7c1c75bb36901d0c5df9456065a696bf203c",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/6721b06d6eba0034515012c8cd4c7412a4abb269f8610f9439e7c15bfb0f94a2-c9331ba04bbc307a-0.body",
+        "bytes": 1008733,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap18.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "74108eb396f7a03613e333b1502e335f18b89185db7754917e8f60482fbd6fe1",
+      "raw_http": {
+        "sha256": "24662e0c77742e4f52021da51135e6472d60e4460aa0c9f98495a93bc4519967",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/74108eb396f7a03613e333b1502e335f18b89185db7754917e8f60482fbd6fe1-07d14a3e859ef9d6-0.body",
+        "bytes": 1002378,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap19.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "a52131ea841c5ae30eb5446273e7e074f90d517839afc42566ecf528c970d067",
+      "raw_http": {
+        "sha256": "83bff640024347dee042c298850ba8d4d067516961920f608310ff2cd4d73557",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/a52131ea841c5ae30eb5446273e7e074f90d517839afc42566ecf528c970d067-ac137172086d4bc8-0.body",
+        "bytes": 1013334,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap20.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "54203884d096b19352eba274eeb9949cf1da07d2b5c78a6166c6abdab183e9f7",
+      "raw_http": {
+        "sha256": "76f45285a24e3d8b91926883e9699ac0640e0a66a0b30f59b98613e3101cced0",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/54203884d096b19352eba274eeb9949cf1da07d2b5c78a6166c6abdab183e9f7-6e14942836f03f27-0.body",
+        "bytes": 996749,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap21.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "3967a63a36921f74ff7a5323302be51c22e3144906d75d0b68be2ccfaf751a9a",
+      "raw_http": {
+        "sha256": "f6e14b5eb7925fb27be42cbd14cb58d40fe06fdfc8b76b38785da5c6d53cd656",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/3967a63a36921f74ff7a5323302be51c22e3144906d75d0b68be2ccfaf751a9a-990fc0fc91937d5f-0.body",
+        "bytes": 1008592,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.audible.com/sitemaps/productDetail_sitemap22.xml.gz",
+      "status": "partial_registry_limit",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "e8fc277bf8a2893b02b3a896086c9949f39f44b6c9d8107b098e6727f7eb2a0c",
+      "raw_http": {
+        "sha256": "26eeedfbcaef086c5bc2424f42a853a03a95c744712c35dd1b7100452449c53d",
+        "body_file": "/var/lib/megacatalog-kids-products/research/audible/gemini-runs/20261231-104048-059620/raw-http/e8fc277bf8a2893b02b3a896086c9949f39f44b6c9d8107b098e6727f7eb2a0c-e24517fd96179426-0.body",
+        "bytes": 1003093,
+        "save_error": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "run_id": "20261231-150049-383836",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Художнику нужно быстро и аккуратно закрасить элементы иллюстрации, не выходя за контуры и не пачкая соседние детали.",
+      "target_user": "Цифровой художник или иллюстратор",
+      "workflow": [
+        "Открыть нужный проект в приложении Adobe Fresco.",
+        "Включить функцию Paint Inside, чтобы ограничить нанесение цвета закрашиваемой областью.",
+        "Аккуратно закрасить необходимые элементы, сохраняя чистоту линий внутри замкнутых контуров."
+      ],
+      "expected_output": "Аккуратная иллюстрация без выходов краски за пределы линий рисунка",
+      "required_features": [
+        "Paint Inside"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+          "source_type": "official",
+          "exact_quote": "Keep illustrations neat with Paint Inside, which constrains color to enclosed areas of your drawing.",
+          "supports": "Позволяет удерживать цвет внутри замкнутых областей рисунка.",
+          "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+          "run_id": "20261231-150049-383836",
+          "material_id": "a67874ea34d90e104a81a0303643a4219e40975473691483135dbeb8d22990e0",
+          "body_sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "run_id": "20261231-150049-383836",
+            "attempt_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "requested_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "final_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "via": "direct",
+            "transport_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 27263,
+            "sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+            "body_file": "/var/lib/megacatalog-kids-products/research/adobe-fresco/gemini-runs/20261231-150049-383836/raw-http/20261231-150049-383836-7e9749e1d9e02aa7f6f6-d961a8af49afdfb05fee42f0948a809663bc-9ef4e3738563ffca-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:01:04Z",
+            "elapsed_ms": 70,
+            "error": null,
+            "outcome": "received",
+            "url_id": "341418a51eec764ffae7cd27eb8c44cb9d43e9c0bddccf5a9432376d224d2c9d",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Создание симметричных узоров, орнаментов и элементов дизайна вручную отнимает слишком много времени и требует идеальной точности.",
+      "target_user": "Дизайнер или иллюстратор",
+      "workflow": [
+        "Создать или открыть документ в приложении Adobe Fresco.",
+        "Включить функцию Symmetry, при которой каждое движение кисти начинает зеркально отображаться на противоположной стороне.",
+        "Нарисовать форму или элемент, получая идеально сбалансированный симметричный результат."
+      ],
+      "expected_output": "Точные, симметрично сбалансированные формы и узоры",
+      "required_features": [
+        "Symmetry"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+          "source_type": "official",
+          "exact_quote": "With Symmetry enabled, each stroke you make is mirrored on the opposite side for precisely balanced shapes, patterns, and more.",
+          "supports": "Зеркальное отображение каждого штриха для идеальной симметрии.",
+          "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+          "run_id": "20261231-150049-383836",
+          "material_id": "a67874ea34d90e104a81a0303643a4219e40975473691483135dbeb8d22990e0",
+          "body_sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "run_id": "20261231-150049-383836",
+            "attempt_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "requested_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "final_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "via": "direct",
+            "transport_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 27263,
+            "sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+            "body_file": "/var/lib/megacatalog-kids-products/research/adobe-fresco/gemini-runs/20261231-150049-383836/raw-http/20261231-150049-383836-7e9749e1d9e02aa7f6f6-d961a8af49afdfb05fee42f0948a809663bc-9ef4e3738563ffca-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:01:04Z",
+            "elapsed_ms": 70,
+            "error": null,
+            "outcome": "received",
+            "url_id": "341418a51eec764ffae7cd27eb8c44cb9d43e9c0bddccf5a9432376d224d2c9d",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Набросок перегружен лишними пересекающимися линиями и штрихами, от которых нужно быстро избавиться.",
+      "target_user": "Художник-иллюстратор",
+      "workflow": [
+        "Выделить векторный рисунок с пересекающимися линиями в приложении Adobe Fresco.",
+        "Провести пальцем или стилусом поверх ненужных перекрывающихся сегментов, используя функцию векторной обрезки (vector trimming).",
+        "Получить чистый рисунок без лишних пересечений."
+      ],
+      "expected_output": "Очищенный от лишних линий векторный рисунок",
+      "required_features": [
+        "vector trimming"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.31)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+          "source_type": "official",
+          "exact_quote": "Easily tidy up overlapping lines by swiping over unwanted segments to remove them with vector trimming.",
+          "supports": "Удаление ненужных перекрывающихся линий с помощью смахивания.",
+          "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+          "run_id": "20261231-150049-383836",
+          "material_id": "a67874ea34d90e104a81a0303643a4219e40975473691483135dbeb8d22990e0",
+          "body_sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "run_id": "20261231-150049-383836",
+            "attempt_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "requested_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "final_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "via": "direct",
+            "transport_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 27263,
+            "sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+            "body_file": "/var/lib/megacatalog-kids-products/research/adobe-fresco/gemini-runs/20261231-150049-383836/raw-http/20261231-150049-383836-7e9749e1d9e02aa7f6f6-d961a8af49afdfb05fee42f0948a809663bc-9ef4e3738563ffca-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:01:04Z",
+            "elapsed_ms": 70,
+            "error": null,
+            "outcome": "received",
+            "url_id": "341418a51eec764ffae7cd27eb8c44cb9d43e9c0bddccf5a9432376d224d2c9d",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "Нужно оживить статичную иллюстрацию простыми анимационными эффектами (например, чтобы элементы качались или подпрыгивали) без долгой покадровой отрисовки.",
+      "target_user": "Аниматор или создатель контента",
+      "workflow": [
+        "Открыть готовую иллюстрацию в Adobe Fresco.",
+        "Выбрать нужные элементы и применить к ним предустановки движения (motion presets) в один тап.",
+        "Посмотреть полученный анимационный эффект, заставляющий объекты двигаться."
+      ],
+      "expected_output": "Анимированное изображение с движущимися элементами",
+      "required_features": [
+        "motion presets"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.44)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+          "source_type": "official",
+          "exact_quote": "Apply one-tap motion presets to your drawings to make them bob, bounce, spin, and more.",
+          "supports": "Применение готовых пресетов движения в один тап.",
+          "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+          "run_id": "20261231-150049-383836",
+          "material_id": "a67874ea34d90e104a81a0303643a4219e40975473691483135dbeb8d22990e0",
+          "body_sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "run_id": "20261231-150049-383836",
+            "attempt_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:d961a8af49afdfb05fee42f0948a809663bc634a3b81945b2916900b364c5a63:adobe-fresco:13",
+            "url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "requested_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "final_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "via": "direct",
+            "transport_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/features",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "27263",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 27263,
+            "sha256": "f5a04c82961671d0982d5ef8f100aa77b44c6f37b078c8545ea939e8d8cf6599",
+            "body_file": "/var/lib/megacatalog-kids-products/research/adobe-fresco/gemini-runs/20261231-150049-383836/raw-http/20261231-150049-383836-7e9749e1d9e02aa7f6f6-d961a8af49afdfb05fee42f0948a809663bc-9ef4e3738563ffca-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:01:04Z",
+            "elapsed_ms": 70,
+            "error": null,
+            "outcome": "received",
+            "url_id": "341418a51eec764ffae7cd27eb8c44cb9d43e9c0bddccf5a9432376d224d2c9d",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-5",
+      "problem": "Нужно добавить в приложение собственные уникальные кисти или новые кисти из библиотеки Adobe для расширения творческих возможностей.",
+      "target_user": "Цифровой художник",
+      "workflow": [
+        "Открыть панель пиксельных кистей (pixel brushes panel) в интерфейсе Adobe Fresco.",
+        "Нажать кнопку «Добавить кисти» (Add Brushes) в нижней части панели.",
+        "Выбрать пункт загрузки новых наборов из Adobe или импорта файлов с устройства."
+      ],
+      "expected_output": "Новые кисти успешно добавлены в рабочую среду программы",
+      "required_features": [
+        "Add Brushes"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.80)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/faq",
+          "source_type": "official",
+          "exact_quote": "To add brushes in Fresco, open the pixel brushes panel and select Add Brushes at the bottom of the panel. Select Discover new brushes to add brush packs from Adobe, and select Import from files to add other brushes.",
+          "supports": "Пошаговый процесс добавления новых кистей через панель пиксельных кистей.",
+          "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:c4916644c5aa3faa9a11a30fceefd35dd93f444ebea3f43db3d9d04601a34886:adobe-fresco:1",
+          "run_id": "20261231-150049-383836",
+          "material_id": "3dd513e8fded43743cc90f9a7df38a8b4f289f8e29866c9b9f167dd7df4f01e3",
+          "body_sha256": "8be23e139227b5de164bedc5369c12fbae8a4cabb848ead68244c34346f40401",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:c4916644c5aa3faa9a11a30fceefd35dd93f444ebea3f43db3d9d04601a34886:adobe-fresco:1",
+            "run_id": "20261231-150049-383836",
+            "attempt_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:c4916644c5aa3faa9a11a30fceefd35dd93f444ebea3f43db3d9d04601a34886:adobe-fresco:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:c4916644c5aa3faa9a11a30fceefd35dd93f444ebea3f43db3d9d04601a34886:adobe-fresco:1",
+            "parent_request_id": null,
+            "root_request_id": "20261231-150049-383836:7e9749e1d9e02aa7f6f6:c4916644c5aa3faa9a11a30fceefd35dd93f444ebea3f43db3d9d04601a34886:adobe-fresco:1",
+            "url": "https://www.adobe.com/cc-shared/fragments/products/fresco/faq",
+            "requested_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/faq",
+            "final_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/faq",
+            "via": "direct",
+            "transport_url": "https://www.adobe.com/cc-shared/fragments/products/fresco/faq",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "23482",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:03 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "23482",
+              "Last-Modified": "Thu, 24 Dec 2026 06:49:54 GMT",
+              "Date": "Thu, 31 Dec 2026 15:01:03 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 23482,
+            "sha256": "8be23e139227b5de164bedc5369c12fbae8a4cabb848ead68244c34346f40401",
+            "body_file": "/var/lib/megacatalog-kids-products/research/adobe-fresco/gemini-runs/20261231-150049-383836/raw-http/20261231-150049-383836-7e9749e1d9e02aa7f6f6-c4916644c5aa3faa9a11a30fceefd35dd93f-ea8eb3e9a7876155-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T15:01:03Z",
+            "elapsed_ms": 65,
+            "error": null,
+            "outcome": "received",
+            "url_id": "32758c86bbd9c8749ad539726524ca814ccb5c0cd0f5e56f1ac5ec80f563fdcb",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

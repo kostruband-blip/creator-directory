@@ -1,0 +1,182 @@
+[
+  {
+    "url": "https://www.hellosimply.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "656bed1ba8a18dc1837159ee63bc3ca15eeee4259373b6b6c8aaf601375fed4c",
+    "run_id": "20261231-115640-378818",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.hellosimply.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.hellosimply.com/robots.txt",
+        "elapsed_ms": 348,
+        "outcome": "received",
+        "request_id": "656bed1ba8a18dc1837159ee63bc3ca15eeee4259373b6b6c8aaf601375fed4c",
+        "root_request_id": "656bed1ba8a18dc1837159ee63bc3ca15eeee4259373b6b6c8aaf601375fed4c",
+        "attempt_request_id": "656bed1ba8a18dc1837159ee63bc3ca15eeee4259373b6b6c8aaf601375fed4c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ff58ea63490d68018eb88ab49379daa1013e8d0996bc9134cff7064fb5fbef67",
+      "body_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/raw-http/656bed1ba8a18dc1837159ee63bc3ca15eeee4259373b6b6c8aaf601375fed4c-e650edec0a38460f-0.body",
+      "bytes": 403,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://www.hellosimply.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f7f6db41c4d2bd0cbdbf6ae800dcc9a4d7bc4e7d24171f80530ae881c1095f5d",
+    "run_id": "20261231-115640-378818",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.hellosimply.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.hellosimply.com/sitemap.xml",
+        "elapsed_ms": 532,
+        "outcome": "received",
+        "request_id": "f7f6db41c4d2bd0cbdbf6ae800dcc9a4d7bc4e7d24171f80530ae881c1095f5d",
+        "root_request_id": "f7f6db41c4d2bd0cbdbf6ae800dcc9a4d7bc4e7d24171f80530ae881c1095f5d",
+        "attempt_request_id": "f7f6db41c4d2bd0cbdbf6ae800dcc9a4d7bc4e7d24171f80530ae881c1095f5d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "85c2d3d09078ddb834fa5532925e2b95976153284626b3099d0c793bf3d9038d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/raw-http/f7f6db41c4d2bd0cbdbf6ae800dcc9a4d7bc4e7d24171f80530ae881c1095f5d-28c06c2eae86d77a-0.body",
+      "bytes": 13931,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.hellosimply.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 114
+  },
+  {
+    "url": "https://www.hellosimply.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "955f19f48c66dd84592673519b5d8196935e6a9361829c02792e26ffc6b192f8",
+    "run_id": "20261231-115640-378818",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "955f19f48c66dd84592673519b5d8196935e6a9361829c02792e26ffc6b192f8",
+        "root_request_id": "955f19f48c66dd84592673519b5d8196935e6a9361829c02792e26ffc6b192f8",
+        "attempt_request_id": "955f19f48c66dd84592673519b5d8196935e6a9361829c02792e26ffc6b192f8",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.hellosimply.com/sitemap_index.xml",
+        "received_at": "2026-12-31T11:56:41Z",
+        "elapsed_ms": 169,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "837991814187d97eac9db581a71cbf16edcce33a52ac8e231ccfe3c78c9fa575",
+      "body_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/raw-http/955f19f48c66dd84592673519b5d8196935e6a9361829c02792e26ffc6b192f8-5c7a26c771af67a5-0.body",
+      "bytes": 28306,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.hellosimply.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.hellosimply.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "48aecfd92b0d971c5f85a438cd0c91340d18bc49ddfb3f043200a0d6de07dc5b",
+    "run_id": "20261231-115640-378818",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "48aecfd92b0d971c5f85a438cd0c91340d18bc49ddfb3f043200a0d6de07dc5b",
+        "root_request_id": "48aecfd92b0d971c5f85a438cd0c91340d18bc49ddfb3f043200a0d6de07dc5b",
+        "attempt_request_id": "48aecfd92b0d971c5f85a438cd0c91340d18bc49ddfb3f043200a0d6de07dc5b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.hellosimply.com/sitemap-index.xml",
+        "received_at": "2026-12-31T11:56:41Z",
+        "elapsed_ms": 156,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "837991814187d97eac9db581a71cbf16edcce33a52ac8e231ccfe3c78c9fa575",
+      "body_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/raw-http/48aecfd92b0d971c5f85a438cd0c91340d18bc49ddfb3f043200a0d6de07dc5b-aad3a4cccd28bb38-0.body",
+      "bytes": 28306,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.hellosimply.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://piano-help.hellosimply.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "3d6abdca3587918b47bf0ec32da5abc8c4bbe659aa1a16bd06af64d5523457a7",
+    "run_id": "20261231-115640-378818",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://piano-help.hellosimply.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://piano-help.hellosimply.com/robots.txt",
+        "elapsed_ms": 310,
+        "outcome": "received",
+        "request_id": "3d6abdca3587918b47bf0ec32da5abc8c4bbe659aa1a16bd06af64d5523457a7",
+        "root_request_id": "3d6abdca3587918b47bf0ec32da5abc8c4bbe659aa1a16bd06af64d5523457a7",
+        "attempt_request_id": "3d6abdca3587918b47bf0ec32da5abc8c4bbe659aa1a16bd06af64d5523457a7",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4bb44007af1400ea90d7a64fd0d6cc2c4d5972410dc898e402ec2bcbf3c684fd",
+      "body_file": "/var/lib/megacatalog-kids-products/research/simply-piano/gemini-runs/20261231-115640-378818/raw-http/3d6abdca3587918b47bf0ec32da5abc8c4bbe659aa1a16bd06af64d5523457a7-871e61bfb5a3891c-0.body",
+      "bytes": 167,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 3
+  }
+]

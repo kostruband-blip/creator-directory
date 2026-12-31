@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://chevostik.ru/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "dd17bccb9e045710e1e3df19037bd7c718dfffe7eccf0b3d279b3c3d0cf4fda1",
+    "run_id": "20261231-104724-720319",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://chevostik.ru/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://chevostik.ru/robots.txt",
+        "elapsed_ms": 225,
+        "outcome": "received",
+        "request_id": "dd17bccb9e045710e1e3df19037bd7c718dfffe7eccf0b3d279b3c3d0cf4fda1",
+        "root_request_id": "dd17bccb9e045710e1e3df19037bd7c718dfffe7eccf0b3d279b3c3d0cf4fda1",
+        "attempt_request_id": "dd17bccb9e045710e1e3df19037bd7c718dfffe7eccf0b3d279b3c3d0cf4fda1",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "75e078557d48526e0f9c5c1e64bf805f93c352b5d71536814fbab5c2a9332249",
+      "body_file": "/var/lib/megacatalog-kids-products/research/chevestik/gemini-runs/20261231-104724-720319/raw-http/dd17bccb9e045710e1e3df19037bd7c718dfffe7eccf0b3d279b3c3d0cf4fda1-2af21b70c6f59a07-0.body",
+      "bytes": 69340,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "malformed",
+    "warnings": [
+      "robots response looks like HTML or block page"
+    ]
+  },
+  {
+    "url": "https://chevostik.ru/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://chevostik.ru"
+  },
+  {
+    "url": "https://chevostik.ru/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://chevostik.ru"
+  },
+  {
+    "url": "https://chevostik.ru/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://chevostik.ru"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "model": "gemini-3-flash-preview",
+  "counts": {
+    "entailed": 7,
+    "inconclusive": 3
+  },
+  "assessments": {
+    "clm-604af846c20f": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что коллекция предназначена для преподавателей, родителей и художников."
+    },
+    "clm-563336a21b53": {
+      "verdict": "entailed",
+      "reason": "Утверждение полностью соответствует тексту отрывка."
+    },
+    "clm-8aa625cc7c6e": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке нет упоминания об использовании маркеров именно в «сопутствующих продуктах»."
+    },
+    "clm-c2b4eeae4484": {
+      "verdict": "inconclusive",
+      "reason": "В данном отрывке не упоминается «защитная подложка»."
+    },
+    "clm-6c6ea7c8569d": {
+      "verdict": "entailed",
+      "reason": "Утверждение соответствует рекомендации в тексте по сохранению работ."
+    },
+    "clm-292af5a0d2b5": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что пятна на подложке — это нормально и они не мешают использованию."
+    },
+    "clm-f1e40b2de3a0": {
+      "verdict": "inconclusive",
+      "reason": "В тексте не указано, что маркер эффективен «только» с влажными чернилами."
+    },
+    "clm-0ca1bf1d7a3f": {
+      "verdict": "entailed",
+      "reason": "Утверждение полностью соответствует тексту отрывка."
+    },
+    "clm-c59a6aa221bb": {
+      "verdict": "entailed",
+      "reason": "Все части утверждения подтверждаются текстом отрывка."
+    },
+    "clm-5cf11f8c26e4": {
+      "verdict": "entailed",
+      "reason": "Выдержка подтверждает, что маркеры смываются с кожи и большинства видов одежды, подлежащей стирке."
+    }
+  },
+  "diagnostics": {
+    "clm-914f813334aa": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-8a3a21572c58": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-08f055efd7ec": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-7dd099006cfc": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-bc6b0820e30d": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-f2cfe547eecf": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-36f61e3c773e": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-fc9b68acee66": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-e0fbbfb59e7c": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    }
+  }
+}

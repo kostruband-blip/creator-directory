@@ -1,0 +1,2351 @@
+{
+  "candidate_id": "3752f393cc1cefae2875",
+  "item_id": "toniebox",
+  "item_name": "Toniebox",
+  "fetched_at": "2026-12-31T10:40:47Z",
+  "run_id": "20261231-103848-303570",
+  "fetch_results": [
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0",
+      "url": "https://us.tonies.com/",
+      "requested_url": "https://us.tonies.com/",
+      "final_url": null,
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": false,
+      "url_id": "21136ec2831ea7cf553e60214ee44991d53fdd62ef52db425104d2f015145ee8",
+      "discovery_method": "initial_url",
+      "source_sitemap_url": null,
+      "source_origin": "https://us.tonies.com/",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://us.tonies.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:38:48.331181+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://us.tonies.com/"
+        },
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.094315+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://us.tonies.com/"
+        }
+      ],
+      "content_status": "fetch_failed",
+      "reason": "RuntimeError",
+      "status": "failed",
+      "raw_http": {
+        "schema_version": 1,
+        "kind": "raw-http",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0:0",
+        "attempt_index": 0,
+        "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0",
+        "url": "https://us.tonies.com/",
+        "requested_url": "https://us.tonies.com/",
+        "final_url": "https://us.tonies.com/",
+        "via": "direct",
+        "transport_url": "https://us.tonies.com/",
+        "fallback_reason": null,
+        "http_status": 200,
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_type": "text/html",
+        "charset": "utf-8",
+        "headers": {
+          "Date": "Thu, 31 Dec 2026 10:38:50 GMT",
+          "Content-Type": "text/html; charset=utf-8",
+          "etag": "W/\"sfr:computation:v2:b75abf01453e0d22f5518a312ea45a4092012cb203ed4432930bd40058070f26:62b1a0a3e6f38515e1ba729bee211379\"",
+          "content-language": "en-US"
+        },
+        "response_headers": {
+          "Date": "Thu, 31 Dec 2026 10:38:50 GMT",
+          "Content-Type": "text/html; charset=utf-8",
+          "etag": "W/\"sfr:computation:v2:b75abf01453e0d22f5518a312ea45a4092012cb203ed4432930bd40058070f26:62b1a0a3e6f38515e1ba729bee211379\"",
+          "content-language": "en-US"
+        },
+        "body_truncated": true,
+        "bytes": 1500001,
+        "sha256": "e17ddbbe5e42d8a4c84fb39d3b8b11534692bc1ec192ec7f713094b56750caa5",
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-30e0424d31e9e71bda62484c2e6f9bd599b9-3df76ed5f0a78f79-0.body",
+        "body_representation": "response_bytes",
+        "received_at": "2026-12-31T10:38:50Z",
+        "elapsed_ms": 473,
+        "error": "CollectionResponseError",
+        "outcome": "response_rejected",
+        "url_id": "21136ec2831ea7cf553e60214ee44991d53fdd62ef52db425104d2f015145ee8",
+        "discovery_method": "initial_url",
+        "source_sitemap_url": null,
+        "content_status": "fetch_failed",
+        "usable": false,
+        "reason": "RuntimeError",
+        "daily_index_path": "/var/lib/megacatalog-kids-products/raw-http/2026-12-31/index.jsonl",
+        "daily_index_saved": true,
+        "attempt_records": [
+          {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0",
+            "run_id": "20261231-103848-303570",
+            "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:30e0424d31e9e71bda62484c2e6f9bd599b9b4051e021fbca5b699a72254ca31:toniebox:0",
+            "url": "https://us.tonies.com/",
+            "requested_url": "https://us.tonies.com/",
+            "final_url": "https://us.tonies.com/",
+            "via": "direct",
+            "transport_url": "https://us.tonies.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Date": "Thu, 31 Dec 2026 10:38:50 GMT",
+              "Content-Type": "text/html; charset=utf-8",
+              "etag": "W/\"sfr:computation:v2:b75abf01453e0d22f5518a312ea45a4092012cb203ed4432930bd40058070f26:62b1a0a3e6f38515e1ba729bee211379\"",
+              "content-language": "en-US"
+            },
+            "response_headers": {
+              "Date": "Thu, 31 Dec 2026 10:38:50 GMT",
+              "Content-Type": "text/html; charset=utf-8",
+              "etag": "W/\"sfr:computation:v2:b75abf01453e0d22f5518a312ea45a4092012cb203ed4432930bd40058070f26:62b1a0a3e6f38515e1ba729bee211379\"",
+              "content-language": "en-US"
+            },
+            "body_truncated": true,
+            "bytes": 1500001,
+            "sha256": "e17ddbbe5e42d8a4c84fb39d3b8b11534692bc1ec192ec7f713094b56750caa5",
+            "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-30e0424d31e9e71bda62484c2e6f9bd599b9-3df76ed5f0a78f79-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T10:38:50Z",
+            "elapsed_ms": 473,
+            "error": "CollectionResponseError",
+            "outcome": "response_rejected",
+            "url_id": "21136ec2831ea7cf553e60214ee44991d53fdd62ef52db425104d2f015145ee8",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "fetch_failed",
+            "usable": false,
+            "reason": "RuntimeError",
+            "daily_index_path": "/var/lib/megacatalog-kids-products/raw-http/2026-12-31/index.jsonl",
+            "daily_index_saved": true
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+      "url": "https://us.tonies.com/products/advent-calendar-gingerbread",
+      "requested_url": "https://us.tonies.com/products/advent-calendar-gingerbread",
+      "final_url": "https://us.tonies.com/products/advent-calendar-gingerbread",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "9580b99bc76f8fab3d26113e7b466bf3f868b9545d8d1e7c152b83c9011c2e52",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.126386+00:00",
+          "discovery_seq": 162,
+          "requested_url": "https://us.tonies.com/products/advent-calendar-gingerbread"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/advent-calendar-gingerbread",
+          "elapsed_ms": 479,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 5850,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1:0",
+        "sha256": "945eb80a6a2e745d0b1c2a1efe3ff416e76ee9808640d533800d2411341c5b0a",
+        "bytes": 1231959,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3-bee198e392bc20bd-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "f88a36962085fd3653ed08dbb9aa935293d51e281b1675e8163e24cee491f378",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "9580b99bc76f8fab3d26113e7b466bf3f868b9545d8d1e7c152b83c9011c2e52",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.126386+00:00",
+            "discovery_seq": 162,
+            "requested_url": "https://us.tonies.com/products/advent-calendar-gingerbread"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:8acbfc1aa0db5fbdac4a7bfd89c4eb4970b3c88179441c4008cea24f2e72c075:toniebox:1",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/advent-calendar-gingerbread",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+      "url": "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds",
+      "requested_url": "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds",
+      "final_url": "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "b659555a74bed19a185fad7b7f85220d748f19eb129050e872eafff1068ba7cf",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.159044+00:00",
+          "discovery_seq": 314,
+          "requested_url": "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds",
+          "elapsed_ms": 445,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 9348,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2:0",
+        "sha256": "58309e67b994cb36a199a5e1cd05e53ee03c6390bdd8789ee51334ab2005fc10",
+        "bytes": 1285819,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-7cd82431f20fdcd27066a3236a8602dbe944-8a6753902a6ce44f-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "5f1e62fc1da65848f0eda799c0cfd03d9241916175547e2873ea847bd88925b6",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "b659555a74bed19a185fad7b7f85220d748f19eb129050e872eafff1068ba7cf",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.159044+00:00",
+            "discovery_seq": 314,
+            "requested_url": "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7cd82431f20fdcd27066a3236a8602dbe944faa6bebe20dcb78f29ddfc5ce85c:toniebox:2",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+      "url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+      "requested_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+      "final_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "55f269dd1bc9b38de31f13a7cb7531f5366759abc531c485c3ac35ef292439aa",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.226960+00:00",
+          "discovery_seq": 609,
+          "requested_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+          "elapsed_ms": 624,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 11450,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3:0",
+        "sha256": "70422bccb1a8644bdbc52ff6b83219438786b017a5f074ea677d880ff95532a8",
+        "bytes": 1294431,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-242445a71460f69b8fa7b865d14c81d67c37-fb653054c1eb7676-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "9f3899fde625078fc8bcb1d7e06b09b7fb0aa5ae87fc3fffb80332ab923cdfd0",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "55f269dd1bc9b38de31f13a7cb7531f5366759abc531c485c3ac35ef292439aa",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.226960+00:00",
+            "discovery_seq": 609,
+            "requested_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:242445a71460f69b8fa7b865d14c81d67c3796bd2ee7e5113696c57a3e9623b7:toniebox:3",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+      "url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+      "requested_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+      "final_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "ca8bd80a4e4fd89827ebbf7ed76a996b225d43c8ef1550942496b53d73ac173e",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.198562+00:00",
+          "discovery_seq": 494,
+          "requested_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+          "elapsed_ms": 434,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 15139,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4:0",
+        "sha256": "39cb465f2074369da88b425bbf46792892e828be62139b6771c216286ad35933",
+        "bytes": 1307996,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-effae7a5c6f2fdb6edc7abef08385367745b-155f493d7594a5d7-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "9a76b289e0170ed0806ff0d7b47b959ecb3c706bc90150fe333a9c3366554241",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "ca8bd80a4e4fd89827ebbf7ed76a996b225d43c8ef1550942496b53d73ac173e",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.198562+00:00",
+            "discovery_seq": 494,
+            "requested_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:effae7a5c6f2fdb6edc7abef08385367745bf5bb495c66eb683da03f3a41d1c6:toniebox:4",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+      "url": "https://us.tonies.com/products/age-3-4-paw-patrol-set",
+      "requested_url": "https://us.tonies.com/products/age-3-4-paw-patrol-set",
+      "final_url": "https://us.tonies.com/products/age-3-4-paw-patrol-set",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "3ecb7c8a74a45ccbb687cba8413363da12f1e5cdb50a6a4fafb578c84a7a0468",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.198076+00:00",
+          "discovery_seq": 492,
+          "requested_url": "https://us.tonies.com/products/age-3-4-paw-patrol-set"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/age-3-4-paw-patrol-set",
+          "elapsed_ms": 364,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 15107,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5:0",
+        "sha256": "98b68ee9921909d02d4c85d743aa6c28dd0e60d9a85b4702269db2c92b8a5ed6",
+        "bytes": 1302725,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-db4d3ba6291a27e12b4a47148785e2dac851-84314aacf5420696-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "bc8d6652f175485eda097daa50d65117f8377d8beb4f29f70b024dff2bd55bfb",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "3ecb7c8a74a45ccbb687cba8413363da12f1e5cdb50a6a4fafb578c84a7a0468",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.198076+00:00",
+            "discovery_seq": 492,
+            "requested_url": "https://us.tonies.com/products/age-3-4-paw-patrol-set"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:db4d3ba6291a27e12b4a47148785e2dac8510d03a1a93d1e94ab06cb7e752f00:toniebox:5",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/age-3-4-paw-patrol-set",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+      "url": "https://us.tonies.com/products/age-3-4-sesame-street-set",
+      "requested_url": "https://us.tonies.com/products/age-3-4-sesame-street-set",
+      "final_url": "https://us.tonies.com/products/age-3-4-sesame-street-set",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "8e3a2782ad27d04fc792b8e712c20c7841d8ace08c011da878a2ea72cd19ec9c",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.198349+00:00",
+          "discovery_seq": 493,
+          "requested_url": "https://us.tonies.com/products/age-3-4-sesame-street-set"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/age-3-4-sesame-street-set",
+          "elapsed_ms": 1106,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 15582,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6:0",
+        "sha256": "e2fb9f8b37354a2e0e5f6db22cdf577b60f4a45f904938a4fcd474154813e4dd",
+        "bytes": 1320973,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-e93b813f38eb9b75c25b364f7b36faac55e3-384fbeab5ac8c8df-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "bffa877a130c3fdc57e4aa738e7cf87368935545e2497f8b05258fe85f628436",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "8e3a2782ad27d04fc792b8e712c20c7841d8ace08c011da878a2ea72cd19ec9c",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.198349+00:00",
+            "discovery_seq": 493,
+            "requested_url": "https://us.tonies.com/products/age-3-4-sesame-street-set"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:e93b813f38eb9b75c25b364f7b36faac55e36675351bf15abc8663aeef9fa737:toniebox:6",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/age-3-4-sesame-street-set",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+      "url": "https://us.tonies.com/products/age-5-6-disney-princess-set",
+      "requested_url": "https://us.tonies.com/products/age-5-6-disney-princess-set",
+      "final_url": "https://us.tonies.com/products/age-5-6-disney-princess-set",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "c738c2cce104f2f3c88264d8ef8a1350b34322a9af7579f407ea8531cd078d13",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.197314+00:00",
+          "discovery_seq": 490,
+          "requested_url": "https://us.tonies.com/products/age-5-6-disney-princess-set"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/age-5-6-disney-princess-set",
+          "elapsed_ms": 705,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 16603,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7:0",
+        "sha256": "a144a57d7333f6fb01ae0d71d77f11b46c08f7661b627b31c7079376f433931e",
+        "bytes": 1365641,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-7751a192cd9f3937a4fd7a5d727396d4c9b3-463572596099a663-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "632a604e73aeeaa48b5caad2f2f71c2bffe4fde5a4d5fce04ad069f5ccc3aa3d",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "c738c2cce104f2f3c88264d8ef8a1350b34322a9af7579f407ea8531cd078d13",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.197314+00:00",
+            "discovery_seq": 490,
+            "requested_url": "https://us.tonies.com/products/age-5-6-disney-princess-set"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:7751a192cd9f3937a4fd7a5d727396d4c9b3f673432d6b62657d212f1facca57:toniebox:7",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/age-5-6-disney-princess-set",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+      "url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+      "requested_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+      "final_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "6a0209b0b672a201f7ea9cd819983843b9ca11d34abcd1c0fa1645ee48fa216e",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.197090+00:00",
+          "discovery_seq": 489,
+          "requested_url": "https://us.tonies.com/products/age-7-8-national-geographic-set"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+          "elapsed_ms": 408,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 16600,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8:0",
+        "sha256": "137076f5db4d683affddeef70857cd35654b5f70cd32251c8d80cde7da90f4b0",
+        "bytes": 1351519,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-4be0cdfb672cf4fa2936f019850ab5c276ec-e804798f362465b8-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "5617438928a24d82758666e58a3f05cad3efdedb70b072aedbccf1df2df94599",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "6a0209b0b672a201f7ea9cd819983843b9ca11d34abcd1c0fa1645ee48fa216e",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.197090+00:00",
+            "discovery_seq": 489,
+            "requested_url": "https://us.tonies.com/products/age-7-8-national-geographic-set"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4be0cdfb672cf4fa2936f019850ab5c276ece4bca0819f814735c8a588e1d72b:toniebox:8",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+      "url": "https://us.tonies.com/products/alejandro-the-armadillo-tonie",
+      "requested_url": "https://us.tonies.com/products/alejandro-the-armadillo-tonie",
+      "final_url": "https://us.tonies.com/products/alejandro-the-armadillo-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "dbab748f54f879219a2572cd19b44ddacd7b282338e08486df51b151cf914441",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.151483+00:00",
+          "discovery_seq": 278,
+          "requested_url": "https://us.tonies.com/products/alejandro-the-armadillo-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/alejandro-the-armadillo-tonie",
+          "elapsed_ms": 466,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 12089,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9:0",
+        "sha256": "8560819e4972c01a1b7621188543b4afc9a0642893790b00228a5e5431078cf8",
+        "bytes": 1317718,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-a732ef7005847882eec51e51951fcc4e61b4-5679ebf7ee9f8e3b-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "f7ee514c688c615e216dfaf5c4c14e589eca6a3ba2387fe88853bcd2afc4feef",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "dbab748f54f879219a2572cd19b44ddacd7b282338e08486df51b151cf914441",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.151483+00:00",
+            "discovery_seq": 278,
+            "requested_url": "https://us.tonies.com/products/alejandro-the-armadillo-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a732ef7005847882eec51e51951fcc4e61b403d04ab030bfe536eec594d21f6a:toniebox:9",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/alejandro-the-armadillo-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+      "url": "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie",
+      "requested_url": "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie",
+      "final_url": "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "dfa8ea758e708a101eac4a939768edb2395cde50f3d546030eb55626c29b1c33",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.168038+00:00",
+          "discovery_seq": 356,
+          "requested_url": "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie",
+          "elapsed_ms": 363,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 8601,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10:0",
+        "sha256": "1cb3b1b88e38ccee15cbb4b3e1f1170999f20e53929124177cf525650177116a",
+        "bytes": 1299225,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-9b79c4a25015b1946780d0b324485f44eb33-69d77168d204f78e-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "c3e44d476b31767a765994a6d74a0833be022996c2424b5affa1e3f56392e674",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "dfa8ea758e708a101eac4a939768edb2395cde50f3d546030eb55626c29b1c33",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.168038+00:00",
+            "discovery_seq": 356,
+            "requested_url": "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:9b79c4a25015b1946780d0b324485f44eb33548f645ad2259a914e9b1ab04101:toniebox:10",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+      "url": "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie",
+      "requested_url": "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie",
+      "final_url": "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "a740a77e8c5288c9974107b293239245776c1d694742e0428590d9e71daed3ed",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.207285+00:00",
+          "discovery_seq": 535,
+          "requested_url": "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie",
+          "elapsed_ms": 759,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 9537,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11:0",
+        "sha256": "81ba109d1015a0f76705b2a0e678c6546571449dcfdbc2ebab45cd712d7d447e",
+        "bytes": 1290296,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-3c78c284553cf5be965cca56fc2b1070d1f7-53acf1e45e19ee78-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "ea6e1fa13f4084af282124577cfde7679407b21290ebff281a8d2e212b70cbbf",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "a740a77e8c5288c9974107b293239245776c1d694742e0428590d9e71daed3ed",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.207285+00:00",
+            "discovery_seq": 535,
+            "requested_url": "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:3c78c284553cf5be965cca56fc2b1070d1f7023eb7fbf8ec98dff0891f675815:toniebox:11",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+      "url": "https://us.tonies.com/products/ally-and-the-alebrije-tonie",
+      "requested_url": "https://us.tonies.com/products/ally-and-the-alebrije-tonie",
+      "final_url": "https://us.tonies.com/products/ally-and-the-alebrije-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "e8d3a385396584c544bb3a4890a0c87fc210da85e1bc294859a8ab5602057767",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.230425+00:00",
+          "discovery_seq": 622,
+          "requested_url": "https://us.tonies.com/products/ally-and-the-alebrije-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/ally-and-the-alebrije-tonie",
+          "elapsed_ms": 1020,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 11438,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12:0",
+        "sha256": "c96fbd33b2219f8e9377a0517a5f9fa9e345cf59066db02747d13131dfced0b4",
+        "bytes": 1298874,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-da47d0f3be096d56961dd3d94b3cff9b79ab-1e8f8d3090e6d390-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "5f02af5bb37ded51627191d6e48cbd71f12688e1d7f8f1ca8869843ed15701c1",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "e8d3a385396584c544bb3a4890a0c87fc210da85e1bc294859a8ab5602057767",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.230425+00:00",
+            "discovery_seq": 622,
+            "requested_url": "https://us.tonies.com/products/ally-and-the-alebrije-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:da47d0f3be096d56961dd3d94b3cff9b79abfc72a624c33744243359cb7b38d0:toniebox:12",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/ally-and-the-alebrije-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+      "url": "https://us.tonies.com/products/alma-tonie",
+      "requested_url": "https://us.tonies.com/products/alma-tonie",
+      "final_url": "https://us.tonies.com/products/alma-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "3f315f4360b8661a46b55753403e24584c6e354701223d74e606ec016564842f",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.153281+00:00",
+          "discovery_seq": 287,
+          "requested_url": "https://us.tonies.com/products/alma-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/alma-tonie",
+          "elapsed_ms": 662,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 11243,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13:0",
+        "sha256": "829ed537031ed7fe4b2038693d20fb7574dcc66eed99661b5bb6fd82d87316e8",
+        "bytes": 1293022,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-1a0a3415f9483fc5f915a4ad42ff30ae8282-464601c029ee86a6-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "78c618e6fb366ebc9be45f72566788cf1b1d313bdcf51cb5ff640bcfc0aa7dc7",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "3f315f4360b8661a46b55753403e24584c6e354701223d74e606ec016564842f",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.153281+00:00",
+            "discovery_seq": 287,
+            "requested_url": "https://us.tonies.com/products/alma-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1a0a3415f9483fc5f915a4ad42ff30ae82829e08f3d16646e2afe2f977e8a9db:toniebox:13",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/alma-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+      "url": "https://us.tonies.com/products/amazon-rainforest-tonie",
+      "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie",
+      "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "b1a06f957f513e7b161cfd303d9aca82b5b70364d89167201bf6108f77ddb1c7",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.160315+00:00",
+          "discovery_seq": 320,
+          "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie",
+          "elapsed_ms": 678,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 9616,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14:0",
+        "sha256": "32e8680e6f3d6ae7ed3c62cadbc63236329ec530ab9f8d45c7e909a3957c1f38",
+        "bytes": 1298919,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-61be7e1d0a631d4f3101ad8c68324141f9ed-d3402031aa8abed9-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "8a3f6e1ae552c63502bdb8c242b0cb2281a26264f91d5d55038a8891a9b5ac74",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "b1a06f957f513e7b161cfd303d9aca82b5b70364d89167201bf6108f77ddb1c7",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.160315+00:00",
+            "discovery_seq": 320,
+            "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:61be7e1d0a631d4f3101ad8c68324141f9eddcf6aa5d49aecebb8c5a8db23081:toniebox:14",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+      "url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+      "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+      "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": false,
+      "url_id": "24c09332447be8dc5328cc556bd110fb1599cf8cf726cba59896090a1ba68ff2",
+      "discovery_method": "html_internal_link",
+      "source_sitemap_url": null,
+      "source_origin": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+      "depth": 1,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:38:58.335834+00:00",
+          "discovery_seq": 2357,
+          "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:38:58.336908+00:00",
+          "discovery_seq": 2364,
+          "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+      "content_status": "duplicate_content",
+      "reason": "identical_text_as_earlier_page",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+          "elapsed_ms": 392,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 9616,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15:0",
+        "sha256": "c6da1966b12daee55e891a9652ed1652741a0944cd14f71e3d33f28f60f80ed5",
+        "bytes": 1298965,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-6716077dfb7f184ca1b787658f110c9f3fb8-3734085a540cb670-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "4f6c6ddc55ed454fd0e600d360462f89fb3830e879f6134e157fc57b9a43edc0",
+      "status": "duplicate_text",
+      "provenance": {
+        "url_id": "24c09332447be8dc5328cc556bd110fb1599cf8cf726cba59896090a1ba68ff2",
+        "source_type": "official",
+        "discovery_method": "html_internal_link",
+        "discovery_sources": [
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T10:38:58.335834+00:00",
+            "discovery_seq": 2357,
+            "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T10:38:58.336908+00:00",
+            "discovery_seq": 2364,
+            "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+          }
+        ],
+        "source_sitemap_url": null,
+        "source_origin": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+      "url": "https://us.tonies.com/products/angelina-ballerina-tonie",
+      "requested_url": "https://us.tonies.com/products/angelina-ballerina-tonie",
+      "final_url": "https://us.tonies.com/products/angelina-ballerina-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "bf097ac08df45a3e10e512e94aa42a09304b1eca10d400f035bccb8158478510",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.131861+00:00",
+          "discovery_seq": 187,
+          "requested_url": "https://us.tonies.com/products/angelina-ballerina-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/angelina-ballerina-tonie",
+          "elapsed_ms": 480,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 8608,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16:0",
+        "sha256": "dda33a98c9a293cae36b982843e69aa06d232e348470a6601dccbbd56ae2afab",
+        "bytes": 1296662,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-a2ab3611e6c7e1dd387084d5dd553a040b74-f7a9aada90ad4817-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "663ffabf9fc158097ee3d32cac2433af7f1a27207404cd14b1b7412a7b45a0d0",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "bf097ac08df45a3e10e512e94aa42a09304b1eca10d400f035bccb8158478510",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.131861+00:00",
+            "discovery_seq": 187,
+            "requested_url": "https://us.tonies.com/products/angelina-ballerina-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a2ab3611e6c7e1dd387084d5dd553a040b74b99a9174c39969ca515a0dfb6586:toniebox:16",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/angelina-ballerina-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+      "url": "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie",
+      "requested_url": "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie",
+      "final_url": "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "63e4fb03feab770b5753a870c4e1dc70fd2b3abdec0b20853ed0f54114f74628",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.166662+00:00",
+          "discovery_seq": 349,
+          "requested_url": "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie",
+          "elapsed_ms": 414,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 9112,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17:0",
+        "sha256": "d27bb3ece7f99a0ff8431e1295cfaa2a5515b8ef729f649c0c50e7a78d41a098",
+        "bytes": 1292102,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-a3cb7c230c08ec8270bd49374e9ac6ed916b-1b84c29756691dac-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "7e36a7793437892512898b6e7a03374e6a318ee858aa48fd1531a22176cffa5c",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "63e4fb03feab770b5753a870c4e1dc70fd2b3abdec0b20853ed0f54114f74628",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.166662+00:00",
+            "discovery_seq": 349,
+            "requested_url": "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:a3cb7c230c08ec8270bd49374e9ac6ed916ba6858a3c71e4831119bb16a15441:toniebox:17",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+      "url": "https://us.tonies.com/products/animal-songs-tonie",
+      "requested_url": "https://us.tonies.com/products/animal-songs-tonie",
+      "final_url": "https://us.tonies.com/products/animal-songs-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "4e849b4fbd7bf38224c026f8b964b6c43473668e3ff66f96e79fee189e4d793e",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.104104+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://us.tonies.com/products/animal-songs-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/animal-songs-tonie",
+          "elapsed_ms": 362,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 8428,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18:0",
+        "sha256": "32cc7bc00c19d58ab679e99bb752de5e8425809ed111a7dd545ea575132b02c4",
+        "bytes": 1290862,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-4a665ed0d3687a824a72c7c8c1405b9e3b90-4285c986dfe1017e-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "f3cd6cea3c3c0ec6cc24984160298abe28ae40b856948b58873c226bc3e89652",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "4e849b4fbd7bf38224c026f8b964b6c43473668e3ff66f96e79fee189e4d793e",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.104104+00:00",
+            "discovery_seq": 51,
+            "requested_url": "https://us.tonies.com/products/animal-songs-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:4a665ed0d3687a824a72c7c8c1405b9e3b90ce031d76e9922aef07bd1c694ed4:toniebox:18",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/animal-songs-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+      "url": "https://us.tonies.com/products/animal-world-precious-pets",
+      "requested_url": "https://us.tonies.com/products/animal-world-precious-pets",
+      "final_url": "https://us.tonies.com/products/animal-world-precious-pets",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "0de21652df84454d4c8bd836b19d5e8fc40b22428b6642e075a700c3f88197d8",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.164110+00:00",
+          "discovery_seq": 337,
+          "requested_url": "https://us.tonies.com/products/animal-world-precious-pets"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/animal-world-precious-pets",
+          "elapsed_ms": 434,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 11533,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19:0",
+        "sha256": "38a729038215ce2a596881f0e72a68ee7d0c9759a4438970e777473cfccd02ea",
+        "bytes": 1318227,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-dd7d972d65a73b7555cd1bfeed2d3f30da22-dbd6451cfd31d847-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "7c7f070c3e74d736fd9dc8bc98fdc13d96f76ca1503cdbcc0362b6823aa33136",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "0de21652df84454d4c8bd836b19d5e8fc40b22428b6642e075a700c3f88197d8",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.164110+00:00",
+            "discovery_seq": 337,
+            "requested_url": "https://us.tonies.com/products/animal-world-precious-pets"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:dd7d972d65a73b7555cd1bfeed2d3f30da22d826b523e15a3d5cb2c51658d422:toniebox:19",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/animal-world-precious-pets",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+      "url": "https://us.tonies.com/products/animal-world-wild-survivors",
+      "requested_url": "https://us.tonies.com/products/animal-world-wild-survivors",
+      "final_url": "https://us.tonies.com/products/animal-world-wild-survivors",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "505e84c47831ba87cfe941431d0d0f2712f89240e9a6fff22a99fd53eeb3f712",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.164370+00:00",
+          "discovery_seq": 338,
+          "requested_url": "https://us.tonies.com/products/animal-world-wild-survivors"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/animal-world-wild-survivors",
+          "elapsed_ms": 416,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 12401,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20:0",
+        "sha256": "22fceed580e2875678143b83323902d3632b45e8453e8f8f458a1a94c47ffe82",
+        "bytes": 1321653,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-1fedee507d811eefa268494cc0a63796bf60-7124679b683d5508-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "d45542a35c7e12c457d584c948d196a442907dd2e6dbf5ab05bd86e9f21f671b",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "505e84c47831ba87cfe941431d0d0f2712f89240e9a6fff22a99fd53eeb3f712",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.164370+00:00",
+            "discovery_seq": 338,
+            "requested_url": "https://us.tonies.com/products/animal-world-wild-survivors"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:1fedee507d811eefa268494cc0a63796bf607b4b26864e2707a54851bd52f14f:toniebox:20",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/animal-world-wild-survivors",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+      "url": "https://us.tonies.com/products/annie-oakley-tonie",
+      "requested_url": "https://us.tonies.com/products/annie-oakley-tonie",
+      "final_url": "https://us.tonies.com/products/annie-oakley-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "a45018313d8ef472300d2142d2f1884bf56351fca6936f0ba2fc87fbbf969ffd",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.121949+00:00",
+          "discovery_seq": 139,
+          "requested_url": "https://us.tonies.com/products/annie-oakley-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/annie-oakley-tonie",
+          "elapsed_ms": 366,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 9014,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21:0",
+        "sha256": "d079a387eaf2e4fdf090f8042d161c800bbbbef40d9c96d7073112fd767d57f1",
+        "bytes": 1290904,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-5bc21c5443c24aa09fd206a86d0521f5f09a-1f7aca879c94eeae-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "7aaa4211eb3180494995a96d2fd0250aad8c122a33c3b00348d0dd4d4a192878",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "a45018313d8ef472300d2142d2f1884bf56351fca6936f0ba2fc87fbbf969ffd",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.121949+00:00",
+            "discovery_seq": 139,
+            "requested_url": "https://us.tonies.com/products/annie-oakley-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:5bc21c5443c24aa09fd206a86d0521f5f09abbbde63e4a0c02a8eef30685c752:toniebox:21",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/annie-oakley-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+      "url": "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies",
+      "requested_url": "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies",
+      "final_url": "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "3198fcecf53e94912a1553df3aea224330445d7a9573766eb18a4df6832733d8",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.229930+00:00",
+          "discovery_seq": 620,
+          "requested_url": "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies",
+          "elapsed_ms": 407,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 11202,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22:0",
+        "sha256": "0c3c0e70fc442cab7550379ed268815b04dc406c78b86bce4ba788e8b5024614",
+        "bytes": 1330704,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-72f34f105ed0623db261c93a017be6feba45-dd6889a9c4a70dcc-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "cda2ee0abecf205607bf2565239e0660d215ca62c63645710d763b91f70bef1f",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "3198fcecf53e94912a1553df3aea224330445d7a9573766eb18a4df6832733d8",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.229930+00:00",
+            "discovery_seq": 620,
+            "requested_url": "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:72f34f105ed0623db261c93a017be6feba4561c24da85e43a2afc683f9ca2e8f:toniebox:22",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-103848-303570",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+      "url": "https://us.tonies.com/products/arthur-tonie",
+      "requested_url": "https://us.tonies.com/products/arthur-tonie",
+      "final_url": "https://us.tonies.com/products/arthur-tonie",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "976bb84ecd8095b85081bcb2d0efadc9e554a8d048ba808fddd6fc8ca1d407c8",
+      "discovery_method": "sitemap_index",
+      "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+          "discovered_at": "2026-12-31T10:38:49.115111+00:00",
+          "discovery_seq": 105,
+          "requested_url": "https://us.tonies.com/products/arthur-tonie"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/arthur-tonie",
+          "elapsed_ms": 410,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 9142,
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23:0",
+        "sha256": "163d1be6fca270a19aac3467fcec3d405d1f77b8befc636025f89f18349b59bb",
+        "bytes": 1295818,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-6b2f09572ddeff99bfeae222d82145776575-4bfbcfd843b58ed4-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "material_id": "7206ff50956e9cae05aba70fc96568c762ff5751158932490d7b20f94977349a",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "976bb84ecd8095b85081bcb2d0efadc9e554a8d048ba808fddd6fc8ca1d407c8",
+        "source_type": "official",
+        "discovery_method": "sitemap_index",
+        "discovery_sources": [
+          {
+            "discovery_method": "sitemap_index",
+            "discovery_source_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+            "discovered_at": "2026-12-31T10:38:49.115111+00:00",
+            "discovery_seq": 105,
+            "requested_url": "https://us.tonies.com/products/arthur-tonie"
+          }
+        ],
+        "source_sitemap_url": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "source_origin": "https://us.tonies.com/sitemap_products_1.xml?from=5439113101463&to=15500863078551",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6b2f09572ddeff99bfeae222d821457765759f1f98f9321d9149c303517653f4:toniebox:23",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/arthur-tonie",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    }
+  ],
+  "source_diagnostics": [
+    {
+      "url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+      "text": "National Geographic Kids: Amazon Rainforest Tonie – tonies® Accessibility Statement Skip to main content New adventures are coming soon! Pre-order now Sign In Tonies Shop All Tonies New Arrivals Best Sellers Classic Tonies Cuddle Tonies My First Tonies Creative Tonies Pocket Tonies Book Tonies Night Light Tonies tonies® Sets Browse Tonies Gifting Age Ages 1-2 Ages 3-4 Ages 5-6 Ages 7-8 Genre Story Time Sing & Dance Adventure Mindfulness Learn Sleep Brand tonies® Originals Bluey Pokémon Disney Pixar PBS Kids Dreamworks National Geographic Kids PAW Patrol Peppa Pig Author Dr. Seuss Julia Donaldson Roald Dahl Buy 4 Tonies, Get 1 Free Shop All Tonies Tonieboxes Discover the Tonieboxes How it Works Toniebox 2 Toniebox Lite Discover the Tonieboxes Shop Toniebox Lite Discover the Tonieboxes Tonieplay Bundle & Save Accessories Shop All Accessories Toniebox Essentials Organizers & Storage Headphones Toniebox 2 Sleeves Toniebox Lite Covers Night Lights Charger All Accessories New Accessories Headphones Shop All Accessories Shop All Shop All Products Shop by Category Tonieboxes Tonieplay Classic Tonies Cuddle Tonies My First Tonies Creative Tonies Pocket Tonies Book Tonies Night Light Tonies Accessories Bundle & Save Subscribe All Products Gift Cards Shop Tonieplay Bundle & Save Shop All Products Sign In English English English Your Cart Your cart is empty Add your favorite items to your cart. Shop Now Skip carousel You may also like You may also like Add Pre-Order Out of Stock Notify Me Discount () - Order Subtotal $0.00 Proceed to Checkout Taxes and shipping calculated at checkout Skip carousel Secondary Tonies Tonieboxes Tonieplay Bundle & Save Accessories Shop All Homepage Classic Tonies Listen & Learn National Geographic Kids: Amazon Rainforest Tonie Playing Amazon Rainforest | 360 rotation image National Geographic Kids: Amazon Rainforest Tonie Age 6+ Regular price $19.99 Playing Amazon Rainforest | 360 rotation image Join Dr. Gabby Salazar and Dr. Maria Fadiman on a Journey from Riverbanks to Rainforest Canopy and Beyond! Audio Sample :00 :00 Successfully Added! Add To Cart Subscribe & Save More Ways to Buy Amazon Rainforest FREE Shipping: Free standard shipping on orders over $45 (excluding gift cards). WARNING: CHOKING HAZARD - small parts. Not for children under 36 months of age. All Tonies contain magnets. Please keep them away from medical components such as defibrillators, shunts, or pacemakers as well as from products sensitive to magnets such as magnetic data carriers, credit cards, or computers. Shop Pay: 4 interest-free payments. Available for orders above $35. Learn More Amazon Rainforest Regular price $19.99 Successfully Added! Add To Cart Learn with National Geographic Kids: Amazon Rainforest Tonie Features Age 6+ 60-90 min Learn Animals Education & Learning Nature English Only Tracklist Tracklist The Adventure Begins Trekking the Forest Floor Did You Hear That? Into the Understory The Canopy Friends in the Canopy The Emergent Layer Watching the Sunset Tracklist The Adventure Begins Trekking the Forest Floor Did You Hear That? Into the Understory The Canopy Friends in the Canopy The Emergent Layer Watching the Sunset Description Description With millions of species of plants and animals, the Amazon rainforest is the place to find some of the most interesting things in the world. Join Dr. Gabby Salazar and Dr. Maria Fadiman as they travel along the river, across the forest floor, up through the understory and the canopy, and finally, to the emergent layer. Along the way, keep your ears peeled for chirps, growls, squawks, and roars as you encounter the many animals that live there. Spiders the size of your feet? Got ‘em. Adorable capybaras? Check. Wait, are those fire ants? Watch out! Toniebox sold separately. © 2024 National Geographic Partners, LLC ℗ 2024 National Geographic Partners, LLC All rights reserved. NATIONAL GEOGRAPHIC KIDS and Yellow Border Design are trademarks of National Geographic Society, and under license. Description With millions of species of plants and animals, the Amazon rainforest is the place to find some of the most interesting things in the world. Join Dr. Gabby Salazar and Dr. Maria Fadiman as they travel along the river, across the forest floor, up through the understory and the canopy, and finally, to the emergent layer. Along the way, keep your ears peeled for chirps, growls, squawks, and roars as you encounter the many animals that live there. Spiders the size of your feet? Got ‘em. Adorable capybaras? Check. Wait, are those fire ants? Watch out! Toniebox sold separately. © 2024 National Geographic Partners, LLC ℗ 2024 National Geographic Partners, LLC All rights reserved. NATIONAL GEOGRAPHIC KIDS and Yellow Border Design are trademarks of National Geographic Society, and under license. This Tonie Teaches This Tonie Teaches Plants and Animals of The Rainforest How Animals Avoid Predators Ecosystems and How They Work This Tonie Teaches Plants and Animals of The Rainforest How Animals Avoid Predators Ecosystems and How They Work Included in the Box Included in the Box (1) Classic Tonie Included in the Box (1) Classic Tonie Running Time Running Time 1h 10 min Running Time 1h 10 min Keep Exploring Tonies for Early Readers (Age 5-6) tonies® Originals Pocket Tonies for Fun Learning Tonieplay Games Tonies Focused on Learning Designed for Ages 5-6 Tonies That Get Kids Ages 5-6 Moving Go on Audio Adventures for Ages 5-6 Maximize Your Toniebox 2 Get to Know the Toniebox 2 Build Your Tonies Collection Creative Tonies for Custom Storytelling Top-Selling Tonies Tonieplay Games Shop All Accessories Start a Tonies Subscription Tonies by Interest Singing & Dancing Tonies Educational & Learning Focused Tonies Exciting Audio Adventure Stories Fairy Tales & Classics Animals & Nature Tonies Bedtime Stories for Kids Encourage Healthy Independence and Growth Teaching Mindfulness Making Learning Fun Explore Different Languages Create Screen-Free Bedtime Routines Skip carousel You May Also Like You May Also Like Add Pre-Order Out of Stock Notify Me FAQs Got questions? We've got answers. How often do you release new characters? Our collection of Tonies is always growing. To be the first to hear about new Tonie releases, sign up for our email list. We have a lot of exciting new content releasing all year long! What languages do you offer? Currently, our US content includes Tonies in English , Spanish , English & Spanish as well as multiple languages . How long are the stories on the Tonies? The length of a Tonie varies, ranging from 15-30 minutes up to over 90 minutes, depending on the content. How many characters do you need to get started? You only need one Classic Tonie, Creative-Tonie, My First Tonie, Book Tonie, Cuddle Tonie or Pocket Tonie to get started with the Toniebox . But when it comes to storytime, the more, the merrier! Bundle a Toniebox with three Tonies or Tonieplay games and get 10% off, add more Tonies to your bundle and save up to 15%. Why are some Tonies different prices? Tonie prices may vary based on runtime and content type. Release Date: January 03, 2025 Production Credits: Narrated by Dr. Gabby Salazar and Dr. Maria Fadiman Written by Emily Everhart © 2024 National Geographic Partners, LLC ℗ 2024 National Geographic Partners, LLC All rights reserved. NATIONAL GEOGRAPHIC KIDS and Yellow Border Design are trademarks of National Geographic Society, and under license. Get notified when your items are back in stock! Get notified when your Tonie is back in stock! Get Notified By clicking \"Get Notified\", you agree to our Terms of Service , acknowledge our Privacy Policy , and agree that we may send you updates about this product and other tonies® products and services. You need to create an account to save wishlist items. Create an account Login Sign up and get 10% off your first order! Your Email Phone Number (optional) Please enter a valid 10-digit phone number Subscribe Now *Discount offers valid for US residents only. By clicking “Subscribe now”, I agree to the tonies® Terms of Service and acknowledge the Data Protection Policy . I also agree to receive recurring automated marketing messages from Tonies US by email or text messages at the email or phone number provided. Messages may be sent via an automated system. Message and data rates may apply; consent is not a condition of any purchase and can be withdrawn at any time. For text messages, Reply STOP to cancel, HELP for help. Where will listening take you? About About How it Works About Us Careers Press Beyond the Box Blog tonies® Education tonies® Events Everyday Heroes Discount Accessibility Investor Relations Code of Conduct Cookie Preferences Info Info Search Track Your Order Manage Pre-Orders Contact Us Help Code Returns Device Recycling Support 100 Day Happiness Guarantee Recall and Safety Refer-a-Friend Affiliate Program Sign Up Sales Shop Shop Bundle & Save Subscribe Toniebox Tonieplay Classic Tonies Cuddle Tonies Creative Tonies Book Tonies Pocket Tonies My First Tonies Night Light Tonies Accessories Gift Cards Gift Registry Find tonies® in Store Account Account Shop Account mytonies Privacy Terms of Use Sustainability CA UK DE FR AU EU All rights reserved - tonies® ©2026 The content published on this website/in this application is protected by copyright and may not be used to develop, train and/or enrich any AI systems, in particular generative AI systems. Use of the content for text and data mining is expressly reserved and therefore prohibited. Tonies US, Inc. 3000 El Camino Real Building 4, Suite 200 Palo Alto, CA 94306 USA :00 :00",
+      "source_type": "official",
+      "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+      "parent_request_id": null,
+      "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+      "run_id": "20261231-103848-303570",
+      "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+      "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content",
+      "usable": false,
+      "reason": "identical_text_as_earlier_page",
+      "content_type": "text/html",
+      "raw_http": {
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+        "run_id": "20261231-103848-303570",
+        "attempt_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15:0",
+        "sha256": "c6da1966b12daee55e891a9652ed1652741a0944cd14f71e3d33f28f60f80ed5",
+        "bytes": 1298965,
+        "body_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/20261231-103848-303570-3752f393cc1cefae2875-6716077dfb7f184ca1b787658f110c9f3fb8-3734085a540cb670-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570/raw-http/index.jsonl"
+      },
+      "body_sha256": "c6da1966b12daee55e891a9652ed1652741a0944cd14f71e3d33f28f60f80ed5",
+      "material_id": "4f6c6ddc55ed454fd0e600d360462f89fb3830e879f6134e157fc57b9a43edc0",
+      "via": "direct",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+          "elapsed_ms": 392,
+          "outcome": "received",
+          "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+          "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+          "attempt_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+          "parent_request_id": null
+        }
+      ],
+      "url_id": "24c09332447be8dc5328cc556bd110fb1599cf8cf726cba59896090a1ba68ff2",
+      "discovery_method": "html_internal_link",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:38:58.335834+00:00",
+          "discovery_seq": 2357,
+          "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:38:58.336908+00:00",
+          "discovery_seq": 2364,
+          "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+      "duplicate_of": "https://us.tonies.com/products/amazon-rainforest-tonie",
+      "provenance": {
+        "url_id": "24c09332447be8dc5328cc556bd110fb1599cf8cf726cba59896090a1ba68ff2",
+        "source_type": "official",
+        "discovery_method": "html_internal_link",
+        "discovery_sources": [
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T10:38:58.335834+00:00",
+            "discovery_seq": 2357,
+            "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T10:38:58.336908+00:00",
+            "discovery_seq": 2364,
+            "requested_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879"
+          }
+        ],
+        "source_sitemap_url": null,
+        "source_origin": "https://us.tonies.com/products/age-7-8-national-geographic-set",
+        "request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+        "parent_request_id": null,
+        "root_request_id": "20261231-103848-303570:3752f393cc1cefae2875:6716077dfb7f184ca1b787658f110c9f3fb8848afe3bc57ff3286c8b035bb3cf:toniebox:15",
+        "run_id": "20261231-103848-303570",
+        "final_url": "https://us.tonies.com/products/amazon-rainforest-tonie?variant=44765940809879",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "duplicate_content"
+      }
+    }
+  ],
+  "alternative_diagnostics": [],
+  "fetch_summary": {
+    "total_requests": 24,
+    "not_fetched_candidates": 939,
+    "not_selected_candidates": 939,
+    "attempted_page_urls": 24,
+    "fetched": 22,
+    "failed": 1,
+    "duplicate_text": 1,
+    "duplicate_url": 0,
+    "soft_404": 0,
+    "generic_shell": 0,
+    "empty_content": 0,
+    "http_error": 0
+  },
+  "duplicate_text_pages_skipped": 1,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 110409,
+    "candidatesTokenCount": 1071,
+    "totalTokenCount": 111480,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 110409
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 35,
+  "claims_accepted_after_exact_quote_check": 30,
+  "claims_linked_to_evidence": 30,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 33,
+  "quote_match_fuzzy": 1,
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: Unterminated string starting at: line 1 column 1091 (char 1090)"
+  },
+  "section_diagnostics": [
+    {
+      "section": "capability",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 16,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 15,
+      "exact_accepted": 15,
+      "fuzzy_only": 0,
+      "semantic_assessed": 15,
+      "sources_used": [
+        "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+        "https://us.tonies.com/products/age-3-4-paw-patrol-set",
+        "https://us.tonies.com/products/age-3-4-sesame-street-set",
+        "https://us.tonies.com/products/age-5-6-disney-princess-set",
+        "https://us.tonies.com/products/alejandro-the-armadillo-tonie",
+        "https://us.tonies.com/products/alices-adventures-in-wonderland-tonie",
+        "https://us.tonies.com/products/all-star-animals-the-golden-whistle-soccer-tonie",
+        "https://us.tonies.com/products/ally-and-the-alebrije-tonie",
+        "https://us.tonies.com/products/alma-tonie",
+        "https://us.tonies.com/products/amazon-rainforest-tonie",
+        "https://us.tonies.com/products/angelina-ballerina-tonie",
+        "https://us.tonies.com/products/animal-adventures-barry-buddy-swansea-jack-tonie",
+        "https://us.tonies.com/products/animal-world-precious-pets",
+        "https://us.tonies.com/products/animal-world-wild-survivors",
+        "https://us.tonies.com/products/around-the-world-in-100-words-pocket-tonies"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "pricing",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 3,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 3,
+      "exact_accepted": 3,
+      "fuzzy_only": 0,
+      "semantic_assessed": 3,
+      "sources_used": [
+        "https://us.tonies.com/products/advent-calendar-gingerbread",
+        "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "limit",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 4,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 2,
+      "exact_accepted": 2,
+      "fuzzy_only": 0,
+      "semantic_assessed": 2,
+      "sources_used": [
+        "https://us.tonies.com/products/advent-calendar-tonie-hollys-christmas-adventure"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "audience",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 7,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 7,
+      "exact_accepted": 7,
+      "fuzzy_only": 0,
+      "semantic_assessed": 7,
+      "sources_used": [
+        "https://us.tonies.com/products/advent-calendar-gingerbread",
+        "https://us.tonies.com/products/age-1-2-sleepy-friends-set",
+        "https://us.tonies.com/products/age-5-6-disney-princess-set",
+        "https://us.tonies.com/products/age-7-8-national-geographic-set",
+        "https://us.tonies.com/products/alejandro-the-armadillo-tonie",
+        "https://us.tonies.com/products/gift-subscription-of-2-monthly-tonies-for-5-6-year-olds"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "caveat",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 5,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 3,
+      "exact_accepted": 3,
+      "fuzzy_only": 0,
+      "semantic_assessed": 3,
+      "sources_used": [
+        "https://us.tonies.com/products/age-1-2-sleepy-friends-set"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "alternative",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 0,
+      "claims_returned_unknown_attempts": 1,
+      "claims_accepted": 0,
+      "exact_accepted": 0,
+      "fuzzy_only": 0,
+      "semantic_assessed": 0,
+      "sources_used": [],
+      "reasons": [
+        "JSON parse/structure failed for section 'alternative' after 0 retries: Unterminated string starting at: line 1 column 1091 (char 1090)",
+        "json_parse_failure"
+      ]
+    }
+  ],
+  "json_parse_failures": 1,
+  "processing_failures": 1,
+  "quote_match_types": {
+    "exact": 33,
+    "normalized_exact": 0,
+    "exact_fold": 0,
+    "multi_span": 1,
+    "fuzzy": 1,
+    "not_found": 0
+  },
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 0,
+    "quote_fuzzy_not_evidence": 1,
+    "duplicate_quote": 4,
+    "invalid_source_url": 0,
+    "source_url_conflict": 0
+  },
+  "evidence_count": 34,
+  "missing_sections": [
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/toniebox/gemini-runs/20261231-103848-303570"
+}

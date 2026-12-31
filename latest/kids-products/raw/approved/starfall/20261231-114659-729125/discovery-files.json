@@ -1,0 +1,334 @@
+[
+  {
+    "url": "https://www.starfall.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "a5586c99f95a655e0f8b3ac35e91b37e593903f88908f7507e54bc975872d01d",
+    "run_id": "20261231-114659-729125",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.starfall.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.starfall.com/robots.txt",
+        "elapsed_ms": 457,
+        "outcome": "received",
+        "request_id": "a5586c99f95a655e0f8b3ac35e91b37e593903f88908f7507e54bc975872d01d",
+        "root_request_id": "a5586c99f95a655e0f8b3ac35e91b37e593903f88908f7507e54bc975872d01d",
+        "attempt_request_id": "a5586c99f95a655e0f8b3ac35e91b37e593903f88908f7507e54bc975872d01d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "eca611235cc1fb97d2775c2e4df7bf63ae00a34734d7c4d2febaebdab8ddf8cc",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/a5586c99f95a655e0f8b3ac35e91b37e593903f88908f7507e54bc975872d01d-5ae01ecee322790f-0.body",
+      "bytes": 80,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 1
+  },
+  {
+    "url": "https://www.starfall.com/sitemap.txt",
+    "resource_kind": "sitemap",
+    "request_id": "0f9ab5cffdaa5bb438f5e3e9037689357aa8d03bd9490a4934710d2532fe0b0b",
+    "run_id": "20261231-114659-729125",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.starfall.com/sitemap.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.starfall.com/sitemap.txt",
+        "elapsed_ms": 448,
+        "outcome": "received",
+        "request_id": "0f9ab5cffdaa5bb438f5e3e9037689357aa8d03bd9490a4934710d2532fe0b0b",
+        "root_request_id": "0f9ab5cffdaa5bb438f5e3e9037689357aa8d03bd9490a4934710d2532fe0b0b",
+        "attempt_request_id": "0f9ab5cffdaa5bb438f5e3e9037689357aa8d03bd9490a4934710d2532fe0b0b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c34443381324e5a4aec53c48e8f2c294500734e08dff3d9c8c10374ebffafed2",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/0f9ab5cffdaa5bb438f5e3e9037689357aa8d03bd9490a4934710d2532fe0b0b-6f2422680e61bc20-0.body",
+      "bytes": 8110,
+      "save_error": null
+    },
+    "status": "invalid_or_unsafe_xml_partial_results_retained",
+    "source_origin": "https://www.starfall.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.starfall.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "86ba994368dda48516acb8f238da9c158ba884bd85d7693e1a20d63da15b1d54",
+    "run_id": "20261231-114659-729125",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "86ba994368dda48516acb8f238da9c158ba884bd85d7693e1a20d63da15b1d54",
+        "root_request_id": "86ba994368dda48516acb8f238da9c158ba884bd85d7693e1a20d63da15b1d54",
+        "attempt_request_id": "86ba994368dda48516acb8f238da9c158ba884bd85d7693e1a20d63da15b1d54",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html",
+        "final_url": "https://www.starfall.com/sitemap.xml",
+        "received_at": "2026-12-31T11:47:01Z",
+        "elapsed_ms": 445,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "4e620442247094e3da398d0cf44ffc55172bf098e8dacfddc3e0959bcb7102f8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/86ba994368dda48516acb8f238da9c158ba884bd85d7693e1a20d63da15b1d54-cc6aa7132bbc43a3-0.body",
+      "bytes": 1802,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.starfall.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.starfall.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "5da322ad0aad65ecfe98a28a16fae2c116f12b5df9c29fd2bdb851624d8b0920",
+    "run_id": "20261231-114659-729125",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "5da322ad0aad65ecfe98a28a16fae2c116f12b5df9c29fd2bdb851624d8b0920",
+        "root_request_id": "5da322ad0aad65ecfe98a28a16fae2c116f12b5df9c29fd2bdb851624d8b0920",
+        "attempt_request_id": "5da322ad0aad65ecfe98a28a16fae2c116f12b5df9c29fd2bdb851624d8b0920",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html",
+        "final_url": "https://www.starfall.com/sitemap_index.xml",
+        "received_at": "2026-12-31T11:47:01Z",
+        "elapsed_ms": 445,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "4e620442247094e3da398d0cf44ffc55172bf098e8dacfddc3e0959bcb7102f8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/5da322ad0aad65ecfe98a28a16fae2c116f12b5df9c29fd2bdb851624d8b0920-10d9d0ada96f5001-0.body",
+      "bytes": 1802,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.starfall.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.starfall.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "917d6904fccb256c4b68b6951464039b16a292c9a5d42035417d3923c989a09b",
+    "run_id": "20261231-114659-729125",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "917d6904fccb256c4b68b6951464039b16a292c9a5d42035417d3923c989a09b",
+        "root_request_id": "917d6904fccb256c4b68b6951464039b16a292c9a5d42035417d3923c989a09b",
+        "attempt_request_id": "917d6904fccb256c4b68b6951464039b16a292c9a5d42035417d3923c989a09b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html",
+        "final_url": "https://www.starfall.com/sitemap-index.xml",
+        "received_at": "2026-12-31T11:47:02Z",
+        "elapsed_ms": 455,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "4e620442247094e3da398d0cf44ffc55172bf098e8dacfddc3e0959bcb7102f8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/917d6904fccb256c4b68b6951464039b16a292c9a5d42035417d3923c989a09b-7b5524f3c837b253-0.body",
+      "bytes": 1802,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.starfall.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://teach.starfall.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "7c71c1cf2a34b21475070a5afdf5f37938ac78daaea4ecdf9ac167683cfed576",
+    "run_id": "20261231-114659-729125",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://teach.starfall.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://teach.starfall.com/robots.txt",
+        "elapsed_ms": 623,
+        "outcome": "received",
+        "request_id": "7c71c1cf2a34b21475070a5afdf5f37938ac78daaea4ecdf9ac167683cfed576",
+        "root_request_id": "7c71c1cf2a34b21475070a5afdf5f37938ac78daaea4ecdf9ac167683cfed576",
+        "attempt_request_id": "7c71c1cf2a34b21475070a5afdf5f37938ac78daaea4ecdf9ac167683cfed576",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/7c71c1cf2a34b21475070a5afdf5f37938ac78daaea4ecdf9ac167683cfed576-126e7555ea55d94f-0.body",
+      "bytes": 24,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "http://help.starfall.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "0048ce92007ec3dcb203657e9719a1bd4106d75372a7d498f5ac05fb2c70cd77",
+    "run_id": "20261231-114659-729125",
+    "error": "RuntimeError",
+    "target_http_status": 308,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 308,
+        "request_id": "0048ce92007ec3dcb203657e9719a1bd4106d75372a7d498f5ac05fb2c70cd77",
+        "root_request_id": "0048ce92007ec3dcb203657e9719a1bd4106d75372a7d498f5ac05fb2c70cd77",
+        "attempt_request_id": "0048ce92007ec3dcb203657e9719a1bd4106d75372a7d498f5ac05fb2c70cd77",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/plain",
+        "final_url": "http://help.starfall.com/robots.txt",
+        "received_at": "2026-12-31T11:47:05Z",
+        "elapsed_ms": 175,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "cd23991b4e02a17e5a224a1f8265c5a187ab366b40b8f8a14608371feb8f6e25",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/0048ce92007ec3dcb203657e9719a1bd4106d75372a7d498f5ac05fb2c70cd77-62aaccb4c9e4e6b1-0.body",
+      "bytes": 14,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "network_error",
+    "warnings": [
+      "robots fetch error: RuntimeError"
+    ]
+  },
+  {
+    "url": "https://starfall.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "f5daa9c84a2846765e4bcaa7993fc89a41b69f58f92e7886401ac44007a5fcaa",
+    "run_id": "20261231-114659-729125",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.starfall.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://starfall.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.starfall.com/robots.txt",
+        "elapsed_ms": 996,
+        "outcome": "received",
+        "request_id": "f5daa9c84a2846765e4bcaa7993fc89a41b69f58f92e7886401ac44007a5fcaa",
+        "root_request_id": "f5daa9c84a2846765e4bcaa7993fc89a41b69f58f92e7886401ac44007a5fcaa",
+        "attempt_request_id": "f5daa9c84a2846765e4bcaa7993fc89a41b69f58f92e7886401ac44007a5fcaa",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "eca611235cc1fb97d2775c2e4df7bf63ae00a34734d7c4d2febaebdab8ddf8cc",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/f5daa9c84a2846765e4bcaa7993fc89a41b69f58f92e7886401ac44007a5fcaa-634e1d1907539102-1.body",
+      "bytes": 80,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 1
+  },
+  {
+    "url": "https://secure.starfall.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "dd0b37b348efd9aadf673b8d6460dc5b97ee9a9d12307e2578d6912516af8de6",
+    "run_id": "20261231-114659-729125",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://secure.starfall.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://secure.starfall.com/robots.txt",
+        "elapsed_ms": 591,
+        "outcome": "received",
+        "request_id": "dd0b37b348efd9aadf673b8d6460dc5b97ee9a9d12307e2578d6912516af8de6",
+        "root_request_id": "dd0b37b348efd9aadf673b8d6460dc5b97ee9a9d12307e2578d6912516af8de6",
+        "attempt_request_id": "dd0b37b348efd9aadf673b8d6460dc5b97ee9a9d12307e2578d6912516af8de6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f1ffe1cf2b04d78e2ed663766b51385847b68f919f3f2898eb17ec5506634d20",
+      "body_file": "/var/lib/megacatalog-kids-products/research/starfall/gemini-runs/20261231-114659-729125/raw-http/dd0b37b348efd9aadf673b8d6460dc5b97ee9a9d12307e2578d6912516af8de6-712fc34788aba18a-0.body",
+      "bytes": 1838,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 63
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "url": "https://www.vexrobotics.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "e9f9362a5a18c5f1e5ce7fd888d310acb122244c6f9475a24752d596cfbfbbf3",
+    "run_id": "20261231-074127-290180",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.vexrobotics.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.vexrobotics.com/robots.txt",
+        "elapsed_ms": 32,
+        "outcome": "received",
+        "request_id": "e9f9362a5a18c5f1e5ce7fd888d310acb122244c6f9475a24752d596cfbfbbf3",
+        "root_request_id": "e9f9362a5a18c5f1e5ce7fd888d310acb122244c6f9475a24752d596cfbfbbf3",
+        "attempt_request_id": "e9f9362a5a18c5f1e5ce7fd888d310acb122244c6f9475a24752d596cfbfbbf3",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "201ef9530da1df7f7a3c2b0fa8a01df133872399ecada84e0d4a96222222cc16",
+      "body_file": "/var/lib/megacatalog-kids-products/research/vex-go/gemini-runs/20261231-074127-290180/raw-http/e9f9362a5a18c5f1e5ce7fd888d310acb122244c6f9475a24752d596cfbfbbf3-3afb07d78d8b9185-0.body",
+      "bytes": 491,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 19
+  },
+  {
+    "url": "https://www.vexrobotics.com/media/sitemap/vexrobotics_sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1f0c4ad0fd989ff153c7da3587f1ef7afcd22900beba8c8f47cb789cf0278881",
+    "run_id": "20261231-074127-290180",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "1f0c4ad0fd989ff153c7da3587f1ef7afcd22900beba8c8f47cb789cf0278881",
+        "root_request_id": "1f0c4ad0fd989ff153c7da3587f1ef7afcd22900beba8c8f47cb789cf0278881",
+        "attempt_request_id": "1f0c4ad0fd989ff153c7da3587f1ef7afcd22900beba8c8f47cb789cf0278881",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.vexrobotics.com/media/sitemap/vexrobotics_sitemap.xml",
+        "received_at": "2026-12-31T07:41:27Z",
+        "elapsed_ms": 40,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "2d6a54302b4f08df7c4684e90fff0afd902e7e53d646c9ef6c3a2c162c105fa0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/vex-go/gemini-runs/20261231-074127-290180/raw-http/1f0c4ad0fd989ff153c7da3587f1ef7afcd22900beba8c8f47cb789cf0278881-38a2d7526b2e1816-0.body",
+      "bytes": 5366,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.vexrobotics.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.vexrobotics.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "99a7d2a277ebf7c820f6543e7449516aac2575cb8a0bfff491b68edd198d5acf",
+    "run_id": "20261231-074127-290180",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "99a7d2a277ebf7c820f6543e7449516aac2575cb8a0bfff491b68edd198d5acf",
+        "root_request_id": "99a7d2a277ebf7c820f6543e7449516aac2575cb8a0bfff491b68edd198d5acf",
+        "attempt_request_id": "99a7d2a277ebf7c820f6543e7449516aac2575cb8a0bfff491b68edd198d5acf",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.vexrobotics.com/sitemap.xml",
+        "received_at": "2026-12-31T07:41:27Z",
+        "elapsed_ms": 36,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "18ffd572214571dca7b68e6f870127a8472803e900113bfcb84b79ef0024462f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/vex-go/gemini-runs/20261231-074127-290180/raw-http/99a7d2a277ebf7c820f6543e7449516aac2575cb8a0bfff491b68edd198d5acf-0436c674ea06bbf1-0.body",
+      "bytes": 5274,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.vexrobotics.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.vexrobotics.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "be3ff30d64b5218b9920121b6283514e704d885b160c5a26c505e0f0b92e14f0",
+    "run_id": "20261231-074127-290180",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "be3ff30d64b5218b9920121b6283514e704d885b160c5a26c505e0f0b92e14f0",
+        "root_request_id": "be3ff30d64b5218b9920121b6283514e704d885b160c5a26c505e0f0b92e14f0",
+        "attempt_request_id": "be3ff30d64b5218b9920121b6283514e704d885b160c5a26c505e0f0b92e14f0",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.vexrobotics.com/sitemap_index.xml",
+        "received_at": "2026-12-31T07:41:27Z",
+        "elapsed_ms": 21,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "21d8bbfee6f9dad9abcb0886b0f9b0fb08c4a9034cc782e0fe367e24a03a8634",
+      "body_file": "/var/lib/megacatalog-kids-products/research/vex-go/gemini-runs/20261231-074127-290180/raw-http/be3ff30d64b5218b9920121b6283514e704d885b160c5a26c505e0f0b92e14f0-1f05734405729869-0.body",
+      "bytes": 5300,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.vexrobotics.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.vexrobotics.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0e806646b58a361ceb9d07b5fd6605d33eeeea0d8a27895868f2318be5c49a9c",
+    "run_id": "20261231-074127-290180",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "0e806646b58a361ceb9d07b5fd6605d33eeeea0d8a27895868f2318be5c49a9c",
+        "root_request_id": "0e806646b58a361ceb9d07b5fd6605d33eeeea0d8a27895868f2318be5c49a9c",
+        "attempt_request_id": "0e806646b58a361ceb9d07b5fd6605d33eeeea0d8a27895868f2318be5c49a9c",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.vexrobotics.com/sitemap-index.xml",
+        "received_at": "2026-12-31T07:41:27Z",
+        "elapsed_ms": 24,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "ab2a998d9d5b2e4c0d7ebc99a01dee25bd60fac0b88c2f13885bdd3cbcb3b6d5",
+      "body_file": "/var/lib/megacatalog-kids-products/research/vex-go/gemini-runs/20261231-074127-290180/raw-http/0e806646b58a361ceb9d07b5fd6605d33eeeea0d8a27895868f2318be5c49a9c-7eec3f6b4931c7c3-0.body",
+      "bytes": 5292,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.vexrobotics.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]

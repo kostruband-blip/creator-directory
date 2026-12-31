@@ -1,0 +1,257 @@
+{
+  "run_id": "20261231-145519-425482",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок хочет порисовать на компьютере, но стандартные графические редакторы слишком сложные и требуют понимания файлов и размеров в пикселях.",
+      "target_user": "Дети от 3 до 12 лет",
+      "workflow": [
+        "Запустить бесплатную программу Tux Paint на компьютере или планшете",
+        "Получить чистый холст фиксированного размера и набор простых инструментов для рисования с забавными звуковыми эффектами",
+        "Использовать подсказки поддерживающего мультяшного маскота — пингвина Такса"
+      ],
+      "expected_output": "Созданный рисунок с использованием кистей, штампов и спецэффектов без необходимости разбираться в структуре файловой системы ОС",
+      "required_features": [
+        "Simple Interface",
+        "Drawing Tools",
+        "Rubber stamp",
+        "Entertaining Interface"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://tuxpaint.org/",
+          "source_type": "official",
+          "exact_quote": "Tux Paint is a free, award-winning drawing program for children ages 3 to 12 (for example, preschool and K-6). Tux Paint is used in schools around the world as a computer literacy drawing activity. It combines an easy-to-use interface, fun sound effects, and an encouraging cartoon mascot who guides children as they use the program. Kids are presented with a blank canvas and a variety of drawing tools to help them be creative.",
+          "supports": "Описывает целевую аудиторию, назначение программы, наличие маскота, звуковых эффектов и холста с инструментами.",
+          "request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+          "run_id": "20261231-145519-425482",
+          "material_id": "146ac9591bef0dd1832f0b554e6b5168d5e783168435e1fd05cbb4c04d38e031",
+          "body_sha256": "2b6b9ecd2a5f21dd17623d4afef90899f483c4cbee0cf02ce29de5056b2b0197",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+            "run_id": "20261231-145519-425482",
+            "attempt_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+            "url": "https://www.tuxpaint.org/",
+            "requested_url": "https://www.tuxpaint.org/",
+            "final_url": "https://tuxpaint.org/",
+            "via": "direct",
+            "transport_url": "https://tuxpaint.org/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en-us",
+              "Date": "Thu, 31 Dec 2026 14:55:26 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en-us",
+              "Date": "Thu, 31 Dec 2026 14:55:26 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 15382,
+            "sha256": "2b6b9ecd2a5f21dd17623d4afef90899f483c4cbee0cf02ce29de5056b2b0197",
+            "body_file": "/var/lib/megacatalog-kids-products/research/tux-paint/gemini-runs/20261231-145519-425482/raw-http/20261231-145519-425482-b7fdeb31d961b52aff0d-fd4b3aa8b98f19c850d7e12d6ada747c04b2-0c2afa5516854bb8-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T14:55:26Z",
+            "elapsed_ms": 1045,
+            "error": null,
+            "outcome": "received",
+            "url_id": "8a382ed2672584d4196ee94712309eced103cfb5142ec8e7541fb09c95b1d476",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учителю нужно установить безопасную и бесплатную программу для рисования на все школьные компьютеры без долгого ожидания бюджета и согласования закупок.",
+      "target_user": "Преподаватели и школы",
+      "workflow": [
+        "Скачать программу Tux Paint бесплатно, так как она распространяется без затрат и рекламы",
+        "Установить приложение на все школьные компьютеры без ограничений",
+        "Использовать программу для проведения занятий по компьютерной грамотности"
+      ],
+      "expected_output": "Готовая к использованию образовательная среда для рисования на всех ПК учебного заведения",
+      "required_features": [
+        "Multi-Platform",
+        "Parental and Teacher Controls"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://tuxpaint.org/",
+          "source_type": "official",
+          "exact_quote": "Because Tux Paint is free of cost and its use is not restricted in any way, a school can use it today , without waiting for procurement or a budget!",
+          "supports": "Описывает возможность использования в школах без ожидания бюджета и закупок.",
+          "request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+          "run_id": "20261231-145519-425482",
+          "material_id": "146ac9591bef0dd1832f0b554e6b5168d5e783168435e1fd05cbb4c04d38e031",
+          "body_sha256": "2b6b9ecd2a5f21dd17623d4afef90899f483c4cbee0cf02ce29de5056b2b0197",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+            "run_id": "20261231-145519-425482",
+            "attempt_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:fd4b3aa8b98f19c850d7e12d6ada747c04b2b3609f87fe848738e425d35f0ace:tux-paint:0",
+            "url": "https://www.tuxpaint.org/",
+            "requested_url": "https://www.tuxpaint.org/",
+            "final_url": "https://tuxpaint.org/",
+            "via": "direct",
+            "transport_url": "https://tuxpaint.org/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en-us",
+              "Date": "Thu, 31 Dec 2026 14:55:26 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en-us",
+              "Date": "Thu, 31 Dec 2026 14:55:26 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 15382,
+            "sha256": "2b6b9ecd2a5f21dd17623d4afef90899f483c4cbee0cf02ce29de5056b2b0197",
+            "body_file": "/var/lib/megacatalog-kids-products/research/tux-paint/gemini-runs/20261231-145519-425482/raw-http/20261231-145519-425482-b7fdeb31d961b52aff0d-fd4b3aa8b98f19c850d7e12d6ada747c04b2-0c2afa5516854bb8-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T14:55:26Z",
+            "elapsed_ms": 1045,
+            "error": null,
+            "outcome": "received",
+            "url_id": "8a382ed2672584d4196ee94712309eced103cfb5142ec8e7541fb09c95b1d476",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://tuxpaint.org/download/",
+          "source_type": "official",
+          "exact_quote": "This means you may download it and install it on as many machines as you wish, copy it for friends and family, and give it to your local schools.",
+          "supports": "Подтверждает свободную установку на любое количество машин.",
+          "request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:beaab84bfaf06d0933469e2121411772cfa837344c5cad8ea3bd3b368304dc6a:tux-paint:7",
+          "run_id": "20261231-145519-425482",
+          "material_id": "f9a594debab70cef77cea5e71b7cb25a99b6f0d7d9d56ef068d8061556b34427",
+          "body_sha256": "d9533b20691b90afe2469439bddd6165cfd485024ed081371b8d02d163c6b61b",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:beaab84bfaf06d0933469e2121411772cfa837344c5cad8ea3bd3b368304dc6a:tux-paint:7",
+            "run_id": "20261231-145519-425482",
+            "attempt_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:beaab84bfaf06d0933469e2121411772cfa837344c5cad8ea3bd3b368304dc6a:tux-paint:7:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:beaab84bfaf06d0933469e2121411772cfa837344c5cad8ea3bd3b368304dc6a:tux-paint:7",
+            "parent_request_id": null,
+            "root_request_id": "20261231-145519-425482:b7fdeb31d961b52aff0d:beaab84bfaf06d0933469e2121411772cfa837344c5cad8ea3bd3b368304dc6a:tux-paint:7",
+            "url": "https://tuxpaint.org/download/",
+            "requested_url": "https://tuxpaint.org/download/",
+            "final_url": "https://tuxpaint.org/download/",
+            "via": "direct",
+            "transport_url": "https://tuxpaint.org/download/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en-us",
+              "Date": "Thu, 31 Dec 2026 14:55:32 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en-us",
+              "Date": "Thu, 31 Dec 2026 14:55:32 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 17934,
+            "sha256": "d9533b20691b90afe2469439bddd6165cfd485024ed081371b8d02d163c6b61b",
+            "body_file": "/var/lib/megacatalog-kids-products/research/tux-paint/gemini-runs/20261231-145519-425482/raw-http/20261231-145519-425482-b7fdeb31d961b52aff0d-beaab84bfaf06d0933469e2121411772cfa8-4a74a29c2c6a7b42-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T14:55:32Z",
+            "elapsed_ms": 618,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ea1c1c79e44ba3c5808d2733cdc0cbb1ef18479bf187c2e6ca210c63415e9bf1",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "KidPix",
+        "candidate_name": "KidPix",
+        "candidate_url": null,
+        "source_url": "https://tuxpaint.org/download/linux-flatpak/",
+        "checked_at": "2026-12-31T15:02:13Z",
+        "quote": "Previously we have been using Kid Pix (a commercial option) but are now finding that Tux Paint is superior in so many ways.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

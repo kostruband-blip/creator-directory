@@ -1,0 +1,187 @@
+[
+  {
+    "url": "https://www.crayola.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "61f0abdaee9f75476f21216eea9b60526ccf7c404daeab9869cfd79f37eb5530",
+    "run_id": "20261231-145642-370710",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.crayola.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.crayola.com/robots.txt",
+        "elapsed_ms": 34,
+        "outcome": "received",
+        "request_id": "61f0abdaee9f75476f21216eea9b60526ccf7c404daeab9869cfd79f37eb5530",
+        "root_request_id": "61f0abdaee9f75476f21216eea9b60526ccf7c404daeab9869cfd79f37eb5530",
+        "attempt_request_id": "61f0abdaee9f75476f21216eea9b60526ccf7c404daeab9869cfd79f37eb5530",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "54569169dd640f16368dfac27be859c173b808837bf42cc0507f9ce46bc65816",
+      "body_file": "/var/lib/megacatalog-kids-products/research/crayola-create-and-play/gemini-runs/20261231-145642-370710/raw-http/61f0abdaee9f75476f21216eea9b60526ccf7c404daeab9869cfd79f37eb5530-5877fd9d00e110c5-0.body",
+      "bytes": 141,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 2
+  },
+  {
+    "url": "https://www.crayola.com/sitemap/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ec5a33a37bc8d323758761b586149d1b385d110a77de1cb67affc37285425f02",
+    "run_id": "20261231-145642-370710",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.crayola.com/sitemap/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.crayola.com/sitemap/sitemap.xml",
+        "elapsed_ms": 288,
+        "outcome": "received",
+        "request_id": "ec5a33a37bc8d323758761b586149d1b385d110a77de1cb67affc37285425f02",
+        "root_request_id": "ec5a33a37bc8d323758761b586149d1b385d110a77de1cb67affc37285425f02",
+        "attempt_request_id": "ec5a33a37bc8d323758761b586149d1b385d110a77de1cb67affc37285425f02",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0bf368ca3b4f6ddc53537e50ba2f097fc29adeb8ed0bb7dce91d0792264f7eb6",
+      "body_file": "/var/lib/megacatalog-kids-products/research/crayola-create-and-play/gemini-runs/20261231-145642-370710/raw-http/ec5a33a37bc8d323758761b586149d1b385d110a77de1cb67affc37285425f02-6905036eebf10671-0.body",
+      "bytes": 1857282,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.crayola.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 5426
+  },
+  {
+    "url": "https://www.crayola.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c38b6a8207361e6486514b8777450f7df2509ab943b63ba8a3ddb3bc0354d20b",
+    "run_id": "20261231-145642-370710",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "c38b6a8207361e6486514b8777450f7df2509ab943b63ba8a3ddb3bc0354d20b",
+        "root_request_id": "c38b6a8207361e6486514b8777450f7df2509ab943b63ba8a3ddb3bc0354d20b",
+        "attempt_request_id": "c38b6a8207361e6486514b8777450f7df2509ab943b63ba8a3ddb3bc0354d20b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.crayola.com/sitemap.xml",
+        "received_at": "2026-12-31T14:56:44Z",
+        "elapsed_ms": 621,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "635793939c013038f699c2b3ba8b123bd73d2c118012ac8760263ccac02cc8a5",
+      "body_file": "/var/lib/megacatalog-kids-products/research/crayola-create-and-play/gemini-runs/20261231-145642-370710/raw-http/c38b6a8207361e6486514b8777450f7df2509ab943b63ba8a3ddb3bc0354d20b-b0fd9c7d6ecd1789-0.body",
+      "bytes": 108944,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.crayola.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.crayola.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "abcb2814cb986a136546a64b78aac403e23e1848f2ba23a8efaff769f20f1417",
+    "run_id": "20261231-145642-370710",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "abcb2814cb986a136546a64b78aac403e23e1848f2ba23a8efaff769f20f1417",
+        "root_request_id": "abcb2814cb986a136546a64b78aac403e23e1848f2ba23a8efaff769f20f1417",
+        "attempt_request_id": "abcb2814cb986a136546a64b78aac403e23e1848f2ba23a8efaff769f20f1417",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.crayola.com/sitemap_index.xml",
+        "received_at": "2026-12-31T14:56:45Z",
+        "elapsed_ms": 665,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "63b868bf08cd7e43daf05933218bbd17ce31fcd18cb2929605ce529e239b2464",
+      "body_file": "/var/lib/megacatalog-kids-products/research/crayola-create-and-play/gemini-runs/20261231-145642-370710/raw-http/abcb2814cb986a136546a64b78aac403e23e1848f2ba23a8efaff769f20f1417-f17ea04317f10abb-0.body",
+      "bytes": 108944,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.crayola.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.crayola.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e315a46b2f579da0c75177852fcb8d0af37a041a9c311e491b46e71088e422e8",
+    "run_id": "20261231-145642-370710",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "e315a46b2f579da0c75177852fcb8d0af37a041a9c311e491b46e71088e422e8",
+        "root_request_id": "e315a46b2f579da0c75177852fcb8d0af37a041a9c311e491b46e71088e422e8",
+        "attempt_request_id": "e315a46b2f579da0c75177852fcb8d0af37a041a9c311e491b46e71088e422e8",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.crayola.com/sitemap-index.xml",
+        "received_at": "2026-12-31T14:56:46Z",
+        "elapsed_ms": 688,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "200d9439ee3c9840aa57ce865e61db8cc41cb773f1210b8b1cec7471c170b222",
+      "body_file": "/var/lib/megacatalog-kids-products/research/crayola-create-and-play/gemini-runs/20261231-145642-370710/raw-http/e315a46b2f579da0c75177852fcb8d0af37a041a9c311e491b46e71088e422e8-2173375a94f54805-0.body",
+      "bytes": 108944,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.crayola.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]

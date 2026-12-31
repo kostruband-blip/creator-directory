@@ -4,6 +4,7 @@ import re
 import sys
 from pathlib import Path
 from research.gemini_dispatcher import generate_content
+from scripts.atomic_io import atomic_replace
 
 ALLOWED = {"entailed", "inconclusive", "contradicted"}
 
@@ -77,7 +78,21 @@ def _parse_results(raw_text):
     except json.JSONDecodeError:
         return {}
     items = parsed if isinstance(parsed, list) else (parsed.get("results") or [] if isinstance(parsed, dict) else [])
-    by_id = {r["id"]: r for r in items if isinstance(r, dict) and r.get("id")}
+    by_id: dict = {}
+    ambiguous: set = set()
+    for r in items:
+        if not isinstance(r, dict) or not r.get("id"):
+            continue
+        rid = r["id"]
+        if rid in by_id:
+            if _canon(by_id[rid]) != _canon(r):
+                ambiguous.add(rid)
+            continue
+        by_id[rid] = r
+    # Неоднозначный ответ (разные результаты для одного id) не выбирается ни первым,
+    # ни последним: id остаётся без вердикта и уходит в дозапрос (fail-closed).
+    for rid in ambiguous:
+        by_id.pop(rid, None)
     return by_id
 
 
@@ -162,21 +177,22 @@ def _read_existing(run_dir: Path) -> dict:
 
 
 def _save(out_path: Path, model, counts, assessments, diagnostics=None):
-    out_path.write_text(
-        json.dumps(
-            {
-                "model": model,
-                "counts": counts,
-                "assessments": assessments,
-                # FIX-EVIDENCE-01 (Блок C): диагностические статусы и их
-                # счётчики — отдельно от контракта ClaimStatus.
-                "diagnostics": diagnostics or {},
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    """Атомарная запись штатным scripts.atomic_io.atomic_replace (tmp -> fsync -> os.replace).
+
+    При ошибке записи исключение поднимается до os.replace: на диске остаётся прежний
+    файл целиком (старые вердикты и история), частичного JSON не возникает.
+    """
+    payload = {
+        "model": model,
+        "counts": counts,
+        "assessments": assessments,
+        # FIX-EVIDENCE-01 (Блок C): диагностические статусы и их
+        # счётчики — отдельно от контракта ClaimStatus.
+        "diagnostics": diagnostics or {},
+    }
+    data = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+    if not atomic_replace(out_path, data):
+        print(f"SEMANTIC_SAVE_DURABILITY_UNCONFIRMED file={out_path.name}", flush=True)
 
 
 def build_verify_prompt(rows: list) -> str:
@@ -214,6 +230,72 @@ def _finalize_diagnostics(pending: list, assessments: dict, diagnostics: dict) -
     for d in diagnostics.values():
         diag_counts[d["status"]] = diag_counts.get(d["status"], 0) + 1
     return diagnostics, diag_counts
+
+
+# Поле записи claim, в котором хранятся предыдущие неуспешные попытки (формат записи Discovery attempts).
+ATTEMPT_KEY = "attempts"
+# Причина для claim, у которого конфликтуют повторы в bundle и нет валидного вердикта.
+CONFLICT_REASON = "conflicting_duplicate_claim"
+
+
+def _canon(rec) -> str:
+    return json.dumps(rec, ensure_ascii=False, sort_keys=True)
+
+
+def _valid_verdict(rec) -> bool:
+    """Итоговый вердикт по контракту: dict, verdict из ALLOWED и строковый reason.
+
+    assessment_failed и прочие диагностические статусы валидным итогом не считаются.
+    """
+    return isinstance(rec, dict) and rec.get("verdict") in ALLOWED and isinstance(rec.get("reason"), str)
+
+
+def _history_from(prior) -> list:
+    """Попытки, переносимые из записи prior: её прежняя история и сама неуспешная запись."""
+    if not isinstance(prior, dict):
+        return []
+    history = list(prior.get(ATTEMPT_KEY) or [])
+    if prior.get("status") == "assessment_failed":
+        history.append({k: v for k, v in prior.items() if k != ATTEMPT_KEY})
+    return history
+
+
+def _attach(rec: dict, prior) -> dict:
+    """Добавляет историю попыток в запись claim; актуальные поля rec не меняются."""
+    history = list(rec.get(ATTEMPT_KEY) or []) + _history_from(prior)
+    return {**rec, ATTEMPT_KEY: history} if history else rec
+
+
+def _unique_claims(claims: list) -> tuple[list, int, set]:
+    """Один claim на claim_id. Возвращает (claim, число повторов, id с конфликтом).
+
+    Одинаковые повторы не создают новых записей и не учитываются дважды. Повторы с
+    различающимся содержимым не выбираются произвольно: их id помечаются конфликтом.
+    """
+    by_id: dict = {}
+    order: list = []
+    conflicts: set = set()
+    repeats = 0
+    for c in claims:
+        cid = c["id"]
+        if cid not in by_id:
+            by_id[cid] = c
+            order.append(cid)
+            continue
+        repeats += 1
+        if _canon(by_id[cid]) != _canon(c):
+            conflicts.add(cid)
+    return [by_id[i] for i in order], repeats, conflicts
+
+
+def _counts_of(assessments: dict, ids: list) -> dict:
+    """counts пересчитываются из валидных вердиктов текущих уникальных claim (без накопления)."""
+    counts: dict = {}
+    for cid in ids:
+        rec = assessments.get(cid)
+        if _valid_verdict(rec):
+            counts[rec["verdict"]] = counts.get(rec["verdict"], 0) + 1
+    return counts
 
 
 # Размер группы одного дозапроса для утверждений, по которым батч не вернул вердикт.
@@ -285,7 +367,9 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # AUD-09: schema gate до использования содержимого.
     from scripts.schema_version import validate_artifact_version
     validate_artifact_version(bundle, "evidence-store")
-    claims = bundle.get("claims") or []
+    claims, repeats, conflicts = _unique_claims(bundle.get("claims") or [])
+    ids = [c["id"] for c in claims]
+    claim_ids = set(ids)
     from research.source_materials import trusted_claim_ids
     trusted, source_diagnostics = trusted_claim_ids(bundle, run_dir)
     if any(c["id"] not in trusted for c in claims):
@@ -297,22 +381,46 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     out_path = run_dir / "semantic-assessments.json"
     if force:
         # Принудительный пересчёт: не читать старые вердикты.
-        # diagnostics ключ обязателен (BLOCKER-04: ранее force=True
-        # падал на отсутствующем ключе state["diagnostics"]).
         state = {"model": None, "counts": {}, "assessments": {}, "diagnostics": {}}
     else:
         state = _read_existing(run_dir)
 
-    assessments = state["assessments"]
-    counts = dict(state["counts"])
-    diagnostics = dict(state["diagnostics"])
-    pending = [c for c in claims if c["id"] not in assessments]
+    # Нормализация состояния: сохраняются только валидные вердикты текущих claim;
+    # чужие claim_id (нет в bundle) отбрасываются и в assessments, и в diagnostics.
+    raw_assessments = state["assessments"]
+    assessments = {cid: raw_assessments[cid] for cid in ids if _valid_verdict(raw_assessments.get(cid))}
+    foreign_dropped = len([k for k in raw_assessments if k not in claim_ids])
+    diagnostics = {k: v for k, v in state["diagnostics"].items() if k in claim_ids}
+    normalized = foreign_dropped > 0 or len(diagnostics) != len(state["diagnostics"])
+    for cid in ids:
+        if cid in assessments and cid in diagnostics:
+            # Неуспешная запись при валидном вердикте переносится в историю попыток.
+            assessments[cid] = _attach(assessments[cid], diagnostics.pop(cid))
+            normalized = True
+    for cid in ids:
+        if cid not in conflicts or cid in assessments:
+            continue  # валидный вердикт при конфликте повторов остаётся нетронутым
+        prior = diagnostics.get(cid)
+        if isinstance(prior, dict) and prior.get("reason") == CONFLICT_REASON:
+            continue  # та же причина уже записана: новую попытку не добавляем
+        diagnostics[cid] = _attach({"status": "assessment_failed", "reason": CONFLICT_REASON}, prior)
+        normalized = True
+
+    counts = _counts_of(assessments, ids)
+    if counts != state["counts"]:
+        normalized = True
     model_used = state["model"]
+    # Конфликтующие повторы без валидного вердикта в модель не отправляются.
+    pending = [c for c in claims if c["id"] not in assessments and c["id"] not in conflicts]
+    summary = (f"dropped_foreign={foreign_dropped} duplicate_claims={repeats} "
+               f"conflicting_claims={len(conflicts)}")
 
     if not pending:
+        if normalized:
+            _save(out_path, model_used, counts, assessments, diagnostics)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): all claims already assessed "
-            f"({len(assessments)}) -> {out_path.name}",
+            f"({len(assessments)}) {summary} -> {out_path.name}",
             flush=True,
         )
         return out_path
@@ -336,11 +444,13 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             # claim чанка отмечены assessment_failed (диагностика, не
             # ClaimStatus), остальные чанки продолжаются.
             for c in chunk:
-                diagnostics[c["id"]] = {
-                    "status": "assessment_failed",
-                    "reason": f"chunk_error:{type(exc).__name__}:{str(exc)[:200]}",
-                }
-            _save(out_path, model_used, counts, assessments, diagnostics)
+                cid = c["id"]
+                diagnostics[cid] = _attach(
+                    {"status": "assessment_failed",
+                     "reason": f"chunk_error:{type(exc).__name__}:{str(exc)[:200]}"},
+                    diagnostics.get(cid),
+                )
+            _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics)
             print(
                 f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
                 f"{start // CHUNK_SIZE + 1} error {type(exc).__name__} — "
@@ -365,25 +475,26 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
 
         chunk_ok = 0
         for c in chunk:
-            rec = by_id.get(c["id"])
+            cid = c["id"]
+            rec = by_id.get(cid)
             if rec is None:
                 # Не ставим fabricated verdict; первопричина сохраняется отдельно.
+                # Предыдущие попытки этой записи сохраняются, новая добавляется.
                 diag = {
                     "status": "assessment_failed",
                     "reason": "no_verdict_in_chunk",
                     "initial_cause": "missing_id_in_chunk" if batch_json_ok else "json_decode_error",
                 }
-                if c["id"] in retry_causes:
-                    diag["retry_cause"] = retry_causes[c["id"]]
-                diagnostics[c["id"]] = diag
+                if cid in retry_causes:
+                    diag["retry_cause"] = retry_causes[cid]
+                diagnostics[cid] = _attach(diag, diagnostics.get(cid))
                 continue
-            assessments[c["id"]] = _assess_one(c, rec, ev_map)
-            verdict = assessments[c["id"]]["verdict"]
-            counts[verdict] = counts.get(verdict, 0) + 1
+            # Успешный результат становится актуальным; прежний assessment_failed — в историю.
+            assessments[cid] = _attach(_assess_one(c, rec, ev_map), diagnostics.pop(cid, None))
             chunk_ok += 1
 
         # Сохраняем после каждого успешного чанка (добор при повторе).
-        _save(out_path, model_used, counts, assessments, diagnostics)
+        _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
             f"{start // CHUNK_SIZE + 1} ({len(chunk)} claims, {chunk_ok} assessed) "
@@ -394,11 +505,12 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # FIX-EVIDENCE-01 (Блок C): claim, которые не дошли до оценки в этом
     # прогоне, получают диагностический статус not_assessed.
     diagnostics, diag_counts = _finalize_diagnostics(pending, assessments, diagnostics)
+    counts = _counts_of(assessments, ids)
     _save(out_path, model_used, counts, assessments, diagnostics)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
         f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "
-        f"-> {out_path.name}",
+        f"{summary} -> {out_path.name}",
         flush=True,
     )
     return out_path

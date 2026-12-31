@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-104724-720319",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://chevostik.ru/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://chevostik.ru/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://chevostik.ru/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://chevostik.ru/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://chevostik.ru/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://chevostik.ru/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "6d3e01fa44fe1d753da5cadce250cbdbf1f062c1e72d86208794b643610db294",
+      "normalized_url": "https://chevostik.ru/",
+      "requested_url": "https://chevostik.ru",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://chevostik.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:47:24.747219+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://chevostik.ru"
+        }
+      ]
+    },
+    {
+      "url_id": "f6d3788a4c873e6a2ce6a30a35e3e570b0724dbe8b09dea3e48e2f0bbb5665c7",
+      "normalized_url": "https://chevostik.ru/categories",
+      "requested_url": "https://chevostik.ru/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://chevostik.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:47:25.004685+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://chevostik.ru/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "978a9ff799baee000ebbd0e3b9a5e60edd95edfce58a4eecc0342aec1e6e281c",
+      "normalized_url": "https://chevostik.ru/collections",
+      "requested_url": "https://chevostik.ru/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://chevostik.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:47:25.004292+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://chevostik.ru/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "5f0b2a34668ab21bd0ee022f7102bd262774de9980dbbf60db28dc6b3281bb59",
+      "normalized_url": "https://chevostik.ru/delivery",
+      "requested_url": "https://chevostik.ru/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://chevostik.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:47:25.004877+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://chevostik.ru/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "5ac46db2f4fe1a141fc525c78bb6d355198c7371f4c6eabbe2744548d87a3402",
+      "normalized_url": "https://chevostik.ru/faq",
+      "requested_url": "https://chevostik.ru/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://chevostik.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:47:25.005487+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://chevostik.ru/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "d1d52acec8fe13a5ba35c10c6c0f7faf0c79e7180f1c9ac7c23126f8d82d3b8d",
+      "normalized_url": "https://chevostik.ru/payment",
+      "requested_url": "https://chevostik.ru/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://chevostik.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:47:25.005050+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://chevostik.ru/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "1bc72efa8bd9a834f8b7324c0e7c1466770999965ae012ff20105bd844921491",
+      "normalized_url": "https://chevostik.ru/pricing",
+      "requested_url": "https://chevostik.ru/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://chevostik.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T10:47:25.005705+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://chevostik.ru/pricing"
+        }
+      ]
+    }
+  ]
+}
