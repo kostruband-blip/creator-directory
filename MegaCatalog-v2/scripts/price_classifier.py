@@ -103,10 +103,18 @@ _TAX_FREE_SCHEME_RE = re.compile(r"\btax[- ]free\s+child\s*care\b", re.I)
 #   - бесплатный возврат;
 #   - беспроцентная рассрочка и финансирование.
 # Регистр и пунктуация/дефисы/пробелы между словами допускаются.
+# Английские модификаторы доставки между «free» и «shipping/delivery»:
+# география (U.S., US, UK, mainland) и класс (standard, express, next day).
+# Один фрагмент используется и в исключении ниже, и в guard
+# «only_shipping_free» — иначе «Free U.S. shipping» проходит мимо исключения.
+_EN_SHIPPING_MODIFIERS = (
+    r"(?:(?:u\.\s?s\.|us|uk|mainland|standard|express|next[\s-]day"
+    r"|international|worldwide|domestic)[\s-]+)*"
+)
 _NON_PRICE_FREE_RE = re.compile(
     "|".join((
         # Бесплатная доставка (англ.)
-        r"\bfree[\s-]+(?:standard[\s-]+|express[\s-]+)?(?:shipping|delivery)\b",
+        r"\bfree[\s-]+" + _EN_SHIPPING_MODIFIERS + r"(?:shipping|delivery)\b",
         r"\b(?:shipping|delivery)[\s-]+is[\s-]+free\b",
         # Бесплатная доставка (рус.)
         r"\bбесплатная[\s-]+доставка\b",
@@ -911,7 +919,7 @@ def _classify_claim(fact: dict) -> dict:
             # («free shipping», «free express shipping», «free delivery»,
             # «бесплатная доставка») — не подтверждает бесплатный продукт.
             rest_no_shipping = re.sub(
-                r"\bfree\s+(?:express\s+|next[- ]day\s+|standard\s+|uk\s+mainland\s+|mainland\s+uk\s+)?(?:shipping|delivery)\b"
+                r"\bfree[\s-]+" + _EN_SHIPPING_MODIFIERS + r"(?:shipping|delivery)\b"
                 r"|(?:shipping|delivery)\s+(?:is\s+)?free\b"
                 r"|бесплатн\w*\s+(?:экспресс[- ])?доставка|доставка\s+(?:бесплатн\w*|free)",
                 " ",
