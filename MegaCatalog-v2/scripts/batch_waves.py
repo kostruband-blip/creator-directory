@@ -183,6 +183,12 @@ def classify_report(report, latest_run_id, run_started_at, decide=node_decide):
         return "failed", "report_stale_run"
     if run_started_at and str(report.get("evaluatedAt") or "") < run_started_at:
         return "failed", "report_stale_time"
+    # Сбой генерации редактора (неразобранный ответ и т.п.): структурированное поле
+    # из draft-report.json, без разбора лога. Кандидат не одобряется и не архивируется
+    # как REJECT; ложного semanticVerifierFailed здесь нет.
+    if report.get("editorial_status") == "generation_failed":
+        code = str(report.get("editorial_error_code") or "EDITORIAL_WRITER_FAILED")[:80]
+        return "unresolved", "editorial_generation_failed:" + code
     svf = report.get("semanticVerifierFailed") is True
     if svf:
         return "unresolved", "semantic_verifier_failed"
@@ -193,6 +199,11 @@ def classify_report(report, latest_run_id, run_started_at, decide=node_decide):
         "semanticVerifierFailed": False,
     })
     if verdict.get("autoApproved") is True:
+        # Одобрение требует валидного Editorial: отсутствующее поле не считается успехом.
+        ed_status = report.get("editorial_status")
+        if ed_status != "ok":
+            reason = "editorial_status_missing" if ed_status is None else "editorial_status_not_ok:" + str(ed_status)[:40]
+            return "unresolved", reason
         if report.get("status") == "AUTO_APPROVED":
             return "auto_approved", "decideApproval"
         return "unresolved", "decision_mismatch"

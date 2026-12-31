@@ -23,7 +23,7 @@ def approve_report(slug, run_id):
     return {
         "slug": slug, "runId": run_id, "evaluatedAt": _now(), "status": "AUTO_APPROVED",
         "seoDecision": "APPROVE", "qualityGateDecision": "APPROVE", "indexabilityPassed": True,
-        "semanticVerifierFailed": False, "publishable": True,
+        "semanticVerifierFailed": False, "publishable": True, "editorial_status": "ok",
     }
 
 
@@ -345,6 +345,103 @@ class BatchWaveTests(unittest.TestCase):
     def test_cli_validate_rejects_bad_config_with_code_2(self):
         self.assertEqual(bw._cli(["validate", "--target", "5"], env={"MC_TARGET_APPROVED": "0"}), 2)
         self.assertEqual(bw._cli(["validate", "--target", "5"], env={}), 0)
+
+
+class EditorialGenerationAndSemanticStatusTests(unittest.TestCase):
+    """Сбой генерации редактора (editorial_status) и состояния смысловой проверки
+    различаются явно: ложного semanticVerifierFailed и auto_approved быть не должно."""
+
+    RUN = "20261231-000000-000001"
+
+    def _report(self, **extra):
+        base = {"slug": "x1", "runId": self.RUN, "evaluatedAt": _now(), "status": "QUARANTINED",
+                "seoDecision": None, "qualityGateDecision": None, "indexabilityPassed": False}
+        base.update(extra)
+        return base
+
+    def _classify(self, report):
+        return bw.classify_report(report, self.RUN, None, decide=lambda _x: {"autoApproved": False})
+
+    def test_editorial_json_decode_error_is_unresolved_with_structured_reason(self):
+        r = self._report(editorial_status="generation_failed", editorial_error_code="EDITORIAL_JSON_DECODE_ERROR",
+                         semanticVerifierFailed=False)
+        self.assertEqual(self._classify(r), ("unresolved", "editorial_generation_failed:EDITORIAL_JSON_DECODE_ERROR"))
+
+    def test_editorial_failure_never_auto_approved_even_if_gates_pass(self):
+        def approve(_x):
+            return {"autoApproved": True}
+        r = self._report(editorial_status="generation_failed", editorial_error_code="EDITORIAL_JSON_DECODE_ERROR",
+                         seoDecision="APPROVE", qualityGateDecision="APPROVE", indexabilityPassed=True)
+        state, _ = bw.classify_report(r, self.RUN, None, decide=approve)
+        self.assertEqual(state, "unresolved")
+
+    def test_editorial_failure_is_not_marked_as_semantic_failure(self):
+        r = self._report(editorial_status="generation_failed", editorial_error_code="EDITORIAL_WRITER_FAILED",
+                         semanticVerifierFailed=False)
+        state, reason = self._classify(r)
+        self.assertEqual(state, "unresolved")
+        self.assertNotIn("semantic", reason)
+
+    def test_editorial_failure_is_not_archived_as_reject(self):
+        r = self._report(editorial_status="generation_failed", editorial_error_code="EDITORIAL_JSON_DECODE_ERROR",
+                         seoDecision="REJECT", qualityGateDecision="REJECT")
+        state, _ = self._classify(r)
+        self.assertEqual(state, "unresolved")
+
+    def test_not_required_semantic_status_is_not_a_semantic_failure(self):
+        r = self._report(semantic_status="not_required", semanticVerifierFailed=False)
+        state, reason = self._classify(r)
+        self.assertNotEqual(reason, "semantic_verifier_failed")
+
+    def test_real_verifier_technical_failure_still_unresolved_as_semantic(self):
+        r = self._report(semantic_status="verifier_technical_failure", semanticVerifierFailed=True)
+        self.assertEqual(self._classify(r), ("unresolved", "semantic_verifier_failed"))
+
+    def test_legacy_report_without_new_fields_keeps_old_behaviour(self):
+        self.assertEqual(self._classify(self._report(semanticVerifierFailed=True)),
+                         ("unresolved", "semantic_verifier_failed"))
+        self.assertEqual(self._classify(self._report()), ("unresolved", "revise_or_quarantined"))
+
+    def test_ok_editorial_status_does_not_block_normal_classification(self):
+        r = self._report(editorial_status="ok", editorial_error_code=None, semantic_status="verified")
+        self.assertEqual(self._classify(r), ("unresolved", "revise_or_quarantined"))
+
+
+class EditorialFieldRequiredForApprovalTests(unittest.TestCase):
+    """Отсутствующее поле Editorial не считается успехом: одобрения без editorial_status == ok нет."""
+
+    RUN = "20261231-000000-000001"
+
+    def _classify(self, report):
+        return bw.classify_report(report, self.RUN, None, decide=lambda _x: {"autoApproved": True})
+
+    def _passing(self, **extra):
+        r = {"slug": "x1", "runId": self.RUN, "evaluatedAt": _now(), "status": "AUTO_APPROVED",
+             "seoDecision": "APPROVE", "qualityGateDecision": "APPROVE", "indexabilityPassed": True,
+             "semanticVerifierFailed": False}
+        r.update(extra)
+        return r
+
+    def test_missing_editorial_status_is_not_approved(self):
+        self.assertEqual(self._classify(self._passing()), ("unresolved", "editorial_status_missing"))
+
+    def test_editorial_status_not_ok_is_not_approved(self):
+        state, reason = self._classify(self._passing(editorial_status="generation_failed"))
+        self.assertEqual(state, "unresolved")
+        self.assertTrue(reason.startswith("editorial_generation_failed") or reason.startswith("editorial_status_not_ok"))
+
+    def test_editorial_status_ok_allows_approval(self):
+        self.assertEqual(self._classify(self._passing(editorial_status="ok")), ("auto_approved", "decideApproval"))
+
+    def test_generation_failed_report_shape_is_unresolved_not_semantic(self):
+        r = self._passing(status="QUARANTINED", editorial_status="generation_failed",
+                          editorial_error_code="EDITORIAL_JSON_DECODE_ERROR", semanticVerifierFailed=False,
+                          semantic_status="verified", publishable=False)
+        r.pop("seoDecision"); r.pop("qualityGateDecision")
+        state, reason = self._classify(r)
+        self.assertEqual(state, "unresolved")
+        self.assertEqual(reason, "editorial_generation_failed:EDITORIAL_JSON_DECODE_ERROR")
+        self.assertNotIn("semantic", reason)
 
 
 if __name__ == "__main__":
