@@ -397,49 +397,58 @@ def _jina_fallback(target_url: str, request_id: str = "") -> str:
     return re.sub(r"\s+", " ", _jina_fallback_raw(target_url, request_id=request_id)).strip()
 
 
-def sanitized_redirect_chain(page) -> list:
-    """Цепочка URL попыток без userinfo, query, fragment и управляющих символов.
+# Коды причин остановки сбора, которые видны в существующем поле reason строк fetch_results.
+STOP_REASON_CODES = ("blocked_by_unknown_robots", "host_not_allowed")
 
-    Источник — page["_attempt_pages"] (final_url попыток и цель из error_detail
-    вида «host_not_allowed: <URL>»). Соседние дубликаты схлопываются.
+
+def host_not_allowed_diagnostics(requested_url, page) -> dict | None:
+    """Диагностика отказа host_not_allowed в полях строки Discovery.
+
+    Источник — page["attempts"] (существующий формат попыток): переходы outcome == "redirect"
+    в порядке выполнения и запись отказа с error_detail «host_not_allowed: <URL>».
+    redirect_chain содержит только фактически наблюдавшиеся переходы; при их отсутствии [].
+    Отказанная цель добавляется в конец цепочки только если переход был выполнен.
+    Если какой-либо элемент цепочки нельзя безопасно санитизировать, ключ redirect_chain
+    не добавляется, а отказ остаётся в error_detail без подстановки адреса.
+    Возвращает None, если отказа host_not_allowed нет.
     """
     from research.discovery_safety import safe_target
-    chain = []
-    for attempt in (page or {}).get("_attempt_pages") or []:
-        detail = str(attempt.get("error_detail") or "")
-        found = re.findall(r"https?://\S+", detail)
-        for raw in [attempt.get("final_url"), *found]:
-            clean = safe_target(raw) if raw else ""
-            if clean and (not chain or chain[-1] != clean):
-                chain.append(clean)
-    return chain
-
-
-def structured_fetch_failure(page) -> dict | None:
-    """Структурированная причина host_not_allowed для строки fetch_results.
-
-    Возвращает None, если в попытках нет отказа host_not_allowed (политика не меняется).
-    """
-    from research.discovery_safety import safe_target
-    attempts = (page or {}).get("_attempt_pages") or []
-    if not any(str(a.get("error_detail") or "").startswith("host_not_allowed:") for a in attempts):
+    attempts = (page or {}).get("attempts") or []
+    failing_index = next(
+        (i for i, a in enumerate(attempts)
+         if isinstance(a, dict) and str(a.get("error_detail") or "").startswith("host_not_allowed:")),
+        None,
+    )
+    if failing_index is None:
         return None
-    return {
-        "reason": "host_not_allowed",
-        "source_url": safe_target((page or {}).get("requested_url") or ""),
-        "redirect_chain": sanitized_redirect_chain(page),
-    }
+    failing = attempts[failing_index]
+    detail = failing["error_detail"]
+    source = safe_target(requested_url or "") or "<url>"
+    diag = {"reason": "host_not_allowed", "requested_url": source, "url": source,
+            "final_url": None, "error_detail": detail}
+    hops = [a.get("final_url") for a in attempts[:failing_index]
+            if isinstance(a, dict) and a.get("outcome") == "redirect"]
+    refused = re.findall(r"https?://\S+", detail)
+    raw_chain = hops + refused[:1] if hops and refused else []
+    chain = []
+    for raw in raw_chain:
+        clean = safe_target(raw) if isinstance(raw, str) else ""
+        if not clean:
+            return diag  # безопасная цепочка не формируется: без выдуманного адреса
+        chain.append(clean)
+    diag["redirect_chain"] = chain
+    diag["final_url"] = chain[-1] if chain else source
+    return diag
 
 
-def structured_stop_reason(fetch_results) -> dict | None:
-    """Первая структурированная причина остановки сбора (для report.json и исключения)."""
+def stop_reason_code(fetch_results) -> str | None:
+    """Первая структурированная причина остановки из поля reason строк fetch_results.
+
+    None означает общий случай без пригодных страниц (прежнее поведение).
+    """
     for row in fetch_results or []:
-        code = row.get("reason")
-        if code == "blocked_by_unknown_robots":
-            return {"code": code, "source_url": row.get("source_url") or row.get("url"), "redirect_chain": []}
-        if code == "host_not_allowed":
-            return {"code": code, "source_url": row.get("source_url"),
-                    "redirect_chain": list(row.get("redirect_chain") or [])}
+        if row.get("reason") in STOP_REASON_CODES:
+            return row["reason"]
     return None
 
 

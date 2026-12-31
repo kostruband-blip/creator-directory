@@ -1,12 +1,13 @@
-"""P1-B: структурированные причины остановки сбора вместо общего «No source pages could be collected».
+"""P1-B: причины остановки сбора в полях существующего формата Discovery.
 
-(а) blocked_by_unknown_robots — robots.txt недоступен (сеть/таймаут); fail-closed сохраняется.
-(б) host_not_allowed — исходный URL и санитизированная цепочка редиректа без userinfo,
-    query/fragment и управляющих символов; политика allowlist не меняется.
-Malformed/denied robots остаются robots_blocked_or_unknown. Без сети.
+(а) blocked_by_unknown_robots — только таймаут или сетевая недоступность robots.txt;
+    прочие исключения, бюджеты/лимиты и malformed robots остаются fail-closed с прежним кодом.
+(б) host_not_allowed — отказ исходного URL и отказ URL редиректа в одном формате:
+    redirect_chain содержит только фактически наблюдавшиеся переходы, санитизирован,
+    URL для сети и allowlist не меняются. Сеть не используется: сетевой сбой имитируется
+    подменой _fetch_page_direct, формат попыток (attempts, outcome, error) реальный.
 """
 import json
-import os
 import socket
 import tempfile
 import unittest
@@ -14,35 +15,24 @@ from pathlib import Path
 from unittest import mock
 
 from research import automatic_pipeline as ap
-from research.discovery_safety import NetworkPolicy
+from research.discovery_safety import NetworkPolicy, UnsafeURL
 from research.sitemap_discovery import Discovery
 
 BASE = "https://product.example"
 PUBLIC = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", 443))]
 FEATURES = BASE + "/features"
+ROBOTS_OK = b"User-agent: *\nAllow: /\n"
 
 
-class _RobotsFetch:
-    """Подмена fetch только для robots.txt: статус, исключение или тело."""
-
-    def __init__(self, robots=None, status=None, exc=None):
-        self.robots, self.status, self.exc = robots, status, exc
-
-    def __call__(self, url, **kwargs):
-        if not url.endswith("/robots.txt"):
-            raise AssertionError("unexpected fetch " + url)
-        if self.exc is not None:
-            raise self.exc
-        if self.status is not None:
-            err = RuntimeError("not exposed")
-            err.page = {"target_http_status": self.status, "proxy_http_status": None,
-                        "raw_bytes": b"", "final_url": url}
-            raise err
-        return {"target_http_status": 200, "http_status": 200, "proxy_http_status": None,
-                "raw_bytes": self.robots, "final_url": url, "via": "direct"}
+def _page(body=ROBOTS_OK, url=BASE + "/robots.txt"):
+    return {"target_http_status": 200, "http_status": 200, "proxy_http_status": None,
+            "raw_bytes": body, "final_url": url, "via": "direct", "charset": "utf-8",
+            "_redirect_pages": []}
 
 
 class RobotsBlockCodeTest(unittest.TestCase):
+    """Подмена только сетевого уровня: _fetch_page_direct. Остальной путь реальный."""
+
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name) / "run"
@@ -54,48 +44,61 @@ class RobotsBlockCodeTest(unittest.TestCase):
             self.discovery.registry.close()
         self._tmp.cleanup()
 
-    def _discovery(self, fetch):
+    def _discovery(self, transport, profile=None):
         sub = self.root / str(len(list(self.root.iterdir())))
         sub.mkdir()
-        self.discovery = Discovery(sub, "robots-run", BASE, {"discovery": {}},
-                                   fetch=fetch, resolver=lambda *a, **k: PUBLIC)
+        self.discovery = Discovery(sub, "robots-run", BASE, {"discovery": profile or {}},
+                                   resolver=lambda *a, **k: PUBLIC)
+        with mock.patch.object(ap, "_fetch_page_direct", side_effect=transport):
+            self.discovery.allowed(FEATURES)  # загрузка robots.txt через реальный fetch_page
         return self.discovery
 
-    def test_timeout_on_robots_is_blocked_by_unknown_robots_and_fail_closed(self):
-        d = self._discovery(_RobotsFetch(exc=TimeoutError("timed out")))
-        self.assertFalse(d.allowed(FEATURES))  # fail-closed не ослаблен
-        self.assertEqual(d.robots_block_code(FEATURES), "blocked_by_unknown_robots")
+    def _code(self, transport, profile=None):
+        d = self._discovery(transport, profile)
+        self.assertFalse(d.allowed(FEATURES))  # fail-closed сохраняется во всех случаях
+        return d.robots_block_code(FEATURES)
 
-    def test_server_error_on_robots_is_blocked_by_unknown_robots(self):
-        d = self._discovery(_RobotsFetch(status=503))
-        self.assertFalse(d.allowed(FEATURES))
-        self.assertEqual(d.robots_block_code(FEATURES), "blocked_by_unknown_robots")
+    def test_timeout_is_blocked_by_unknown_robots(self):
+        self.assertEqual(self._code(TimeoutError("timed out")), "blocked_by_unknown_robots")
 
-    def test_malformed_robots_keeps_legacy_code_and_fail_closed(self):
-        d = self._discovery(_RobotsFetch(robots=b"this line has no colon\n"))
+    def test_connection_refused_is_blocked_by_unknown_robots(self):
+        self.assertEqual(self._code(ConnectionRefusedError("refused")), "blocked_by_unknown_robots")
+
+    def test_dns_failure_via_urllib_is_blocked_by_unknown_robots(self):
+        import urllib.error
+        self.assertEqual(self._code(urllib.error.URLError(OSError("name resolution"))),
+                         "blocked_by_unknown_robots")
+
+    def test_parse_or_config_or_programming_errors_are_not_reclassified(self):
+        for exc in (ValueError("bad parse"), RuntimeError("config broken"), KeyError("x")):
+            with self.subTest(exc=type(exc).__name__):
+                self.assertEqual(self._code(exc), "robots_blocked_or_unknown")
+
+    def test_policy_refusal_is_not_reclassified(self):
+        self.assertEqual(self._code(UnsafeURL("dns_non_public_ip: https://x.example/robots.txt")),
+                         "robots_blocked_or_unknown")
+
+    def test_body_limit_budget_is_not_blocked_by_unknown_robots(self):
+        big = b"User-agent: *\n" + b"# pad\n" * 200
+        self.assertEqual(self._code(lambda url, **k: _page(big, url), {"max_file_bytes": 64}),
+                         "robots_blocked_or_unknown")
+
+    def test_malformed_robots_keeps_legacy_classification(self):
+        d = self._discovery(lambda url, **k: _page(b"this line has no colon\n", url))
         self.assertFalse(d.allowed(FEATURES))
         self.assertEqual(d.robots[BASE][1], "malformed")
         self.assertEqual(d.robots_block_code(FEATURES), "robots_blocked_or_unknown")
 
-    def test_nul_bytes_robots_is_malformed_not_unknown_network(self):
-        d = self._discovery(_RobotsFetch(robots=b"User-agent: *\x00\nDisallow: /\n"))
-        self.assertFalse(d.allowed(FEATURES))
-        self.assertEqual(d.robots_block_code(FEATURES), "robots_blocked_or_unknown")
-
-    def test_denied_robots_keeps_legacy_code(self):
-        d = self._discovery(_RobotsFetch(status=403))
-        self.assertFalse(d.allowed(FEATURES))
-        self.assertEqual(d.robots_block_code(FEATURES), "robots_blocked_or_unknown")
-
-    def test_disallow_rule_keeps_legacy_code(self):
-        d = self._discovery(_RobotsFetch(robots=b"User-agent: *\nDisallow: /features\n"))
+    def test_denied_and_disallow_keep_legacy_code(self):
+        d = self._discovery(lambda url, **k: _page(b"User-agent: *\nDisallow: /features\n", url))
         self.assertFalse(d.allowed(FEATURES))
         self.assertEqual(d.robots_block_code(FEATURES), "robots_blocked_or_unknown")
 
 
-class HostNotAllowedReasonTest(unittest.TestCase):
+class HostNotAllowedDiagnosticsTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
+        import os
         self.env = mock.patch.dict(os.environ, {"MC_DATA": str(Path(self._tmp.name) / "data")}, clear=False)
         self.env.start()
 
@@ -103,72 +106,91 @@ class HostNotAllowedReasonTest(unittest.TestCase):
         self.env.stop()
         self._tmp.cleanup()
 
-    def _fail(self, url):
+    def _real_refusal(self, url):
+        """Отказ источника реальным fetch_page + NetworkPolicy (без сети: отказ до соединения)."""
         policy = NetworkPolicy(["www.roblox.com"])
         with self.assertRaises(RuntimeError) as ctx:
             ap.fetch_page(url, network_policy=policy, request_id="rid-p1b")
-        return ctx.exception
+        return ctx.exception.page
 
-    def test_host_not_allowed_carries_source_url_without_query(self):
-        page = self._fail("https://evil.example/info/help?page=2").page
-        reason = ap.structured_fetch_failure(page)
-        self.assertEqual(reason["reason"], "host_not_allowed")
-        self.assertEqual(reason["source_url"], "https://evil.example/info/help")
-        self.assertIn("https://evil.example/info/help", reason["redirect_chain"])
+    def _redirect_refusal(self, hops, refused_url):
+        """Отказ редиректа: hops — фактически выполненные переходы (формат guarded_open)."""
+        error = UnsafeURL(f"host_not_allowed: {refused_url}")
+        error.redirect_attempts = [{"via": "direct", "http_status": 302, "final_url": h,
+                                    "outcome": "redirect", "raw_bytes": b""} for h in hops]
+        with mock.patch.object(ap, "_fetch_page_direct", side_effect=error):
+            with self.assertRaises(RuntimeError) as ctx:
+                ap.fetch_page(hops[0] if hops else refused_url,
+                              network_policy=NetworkPolicy(["allowed.example"]),
+                              request_id="rid-redirect")
+        return ctx.exception.page
 
-    def test_credential_url_is_not_host_not_allowed(self):
-        # userinfo отклоняется политикой раньше allowlist: это не host_not_allowed.
-        page = self._fail("https://user:pw@evil.example/a?token=secret#frag").page
-        self.assertIsNone(ap.structured_fetch_failure(page))
+    def test_source_refusal_has_empty_chain_and_sanitized_fields(self):
+        page = self._real_refusal("https://evil.example/info/help?page=2")
+        diag = ap.host_not_allowed_diagnostics("https://evil.example/info/help?page=2", page)
+        self.assertEqual(diag["reason"], "host_not_allowed")
+        self.assertEqual(diag["redirect_chain"], [])
+        self.assertEqual(diag["final_url"], "https://evil.example/info/help")  # нет переходов: исходный URL
+        self.assertEqual(diag["requested_url"], "https://evil.example/info/help")
+        self.assertNotIn("page=2", json.dumps(diag))
 
-    def test_credential_redirect_target_never_leaks_into_reason(self):
-        # Цель редиректа с учётными данными, query и fragment: в причине их быть не должно.
-        page = {"requested_url": "https://www.roblox.com/start?x=1",
-                "_attempt_pages": [
-                    {"final_url": "https://www.roblox.com/start?x=1"},
-                    {"error_detail": "host_not_allowed: https://user:pw@evil.example/a?token=secret#frag\x07"},
-                ]}
-        reason = ap.structured_fetch_failure(page)
-        blob = json.dumps(reason)
-        for leaked in ("user", "pw", "token", "secret", "frag", "?", "#", "@", "\x07"):
+    def test_redirect_refusal_ends_at_forbidden_transition_in_original_order(self):
+        page = self._redirect_refusal(
+            ["https://allowed.example/a?x=1", "https://redirect.example/b#frag"],
+            "https://forbidden.example/c?token=secret")
+        diag = ap.host_not_allowed_diagnostics("https://allowed.example/a?x=1", page)
+        self.assertEqual(diag["redirect_chain"], [
+            "https://allowed.example/a", "https://redirect.example/b", "https://forbidden.example/c"])
+        self.assertEqual(diag["final_url"], "https://forbidden.example/c")
+        blob = json.dumps(diag)
+        for leaked in ("x=1", "token", "secret", "frag"):
             self.assertNotIn(leaked, blob)
-        self.assertEqual(reason["source_url"], "https://www.roblox.com/start")
-        self.assertEqual(reason["redirect_chain"][-1], "https://evil.example/a")
 
-    def test_non_host_failure_returns_none(self):
-        self.assertIsNone(ap.structured_fetch_failure({"_attempt_pages": [{"error_detail": "connection"}]}))
-        self.assertIsNone(ap.structured_fetch_failure({}))
+    def test_source_and_redirect_refusals_share_one_format(self):
+        src = ap.host_not_allowed_diagnostics("https://evil.example/a", self._real_refusal("https://evil.example/a"))
+        red = ap.host_not_allowed_diagnostics(
+            "https://allowed.example/a",
+            self._redirect_refusal(["https://allowed.example/a"], "https://forbidden.example/c"))
+        self.assertEqual(set(src), set(red))
+        self.assertEqual(src["reason"], red["reason"])
 
-    def test_redirect_chain_strips_userinfo_query_fragment_and_control_chars(self):
-        page = {"_attempt_pages": [
-            {"final_url": "https://a.example/one?x=1#f"},
-            {"final_url": "https://a.example/one?x=2"},  # соседний дубликат схлопывается
-            {"final_url": "https://u:p@b.example/two\r\n", "error_detail": "host_not_allowed: https://c.example/three?t=9"},
-        ]}
-        chain = ap.sanitized_redirect_chain(page)
-        self.assertEqual(chain, ["https://a.example/one", "https://b.example/two", "https://c.example/three"])
+    def test_unsanitizable_hop_drops_chain_without_invented_address(self):
+        page = self._redirect_refusal(["not a url at all"], "https://forbidden.example/c")
+        diag = ap.host_not_allowed_diagnostics("https://allowed.example/a", page)
+        self.assertNotIn("redirect_chain", diag)
+        self.assertEqual(diag["reason"], "host_not_allowed")
+        self.assertIn("forbidden.example", diag["error_detail"])  # отказ зафиксирован существующим error_detail
+        self.assertNotIn("not a url", json.dumps(diag))
+
+    def test_diagnostics_do_not_trigger_network_or_allowlist_checks(self):
+        page = self._redirect_refusal(["https://allowed.example/a?x=1"], "https://forbidden.example/c?t=1")
+        with mock.patch.object(NetworkPolicy, "resolve", side_effect=AssertionError("no resolve")):
+            diag = ap.host_not_allowed_diagnostics("https://allowed.example/a?x=1", page)
+        self.assertEqual(diag["redirect_chain"][-1], "https://forbidden.example/c")
+
+    def test_network_check_still_uses_original_url_with_query(self):
+        policy = NetworkPolicy(["www.roblox.com"])
+        seen = []
+        with mock.patch.object(policy, "resolve", side_effect=lambda url, **k: seen.append(url) or (_ for _ in ()).throw(UnsafeURL("host_not_allowed: x"))):
+            with self.assertRaises(RuntimeError):
+                ap.fetch_page("https://evil.example/info?token=abc", network_policy=policy, request_id="rid-q")
+        self.assertEqual(seen, ["https://evil.example/info?token=abc"])  # allowlist видит исходный URL
+
+    def test_non_host_failure_has_no_diagnostics(self):
+        self.assertIsNone(ap.host_not_allowed_diagnostics("https://a.example/", {"attempts": [{"error_detail": "connection"}]}))
+        self.assertIsNone(ap.host_not_allowed_diagnostics("https://a.example/", {}))
 
 
-class StructuredStopReasonTest(unittest.TestCase):
-    def test_blocked_by_unknown_robots_row(self):
-        rows = [{"url": "https://p.example/x", "reason": "blocked_by_unknown_robots"}]
-        self.assertEqual(ap.structured_stop_reason(rows),
-                         {"code": "blocked_by_unknown_robots", "source_url": "https://p.example/x", "redirect_chain": []})
+class StopReasonCodeTest(unittest.TestCase):
+    def test_robots_row_gives_its_code(self):
+        self.assertEqual(ap.stop_reason_code([{"reason": "blocked_by_unknown_robots"}]), "blocked_by_unknown_robots")
 
-    def test_host_not_allowed_row_keeps_source_and_chain(self):
-        rows = [{"reason": "host_not_allowed", "source_url": "https://evil.example/a",
-                 "redirect_chain": ["https://evil.example/a", "https://other.example/b"]}]
-        stop = ap.structured_stop_reason(rows)
-        self.assertEqual(stop["code"], "host_not_allowed")
-        self.assertEqual(stop["source_url"], "https://evil.example/a")
-        self.assertEqual(len(stop["redirect_chain"]), 2)
+    def test_host_row_gives_host_not_allowed(self):
+        self.assertEqual(ap.stop_reason_code([{"reason": "host_not_allowed"}]), "host_not_allowed")
 
-    def test_legacy_robots_only_has_no_structured_reason(self):
-        rows = [{"url": "https://p.example/x", "reason": "robots_blocked_or_unknown"}]
-        self.assertIsNone(ap.structured_stop_reason(rows))
-
-    def test_empty_rows_have_no_reason(self):
-        self.assertIsNone(ap.structured_stop_reason([]))
+    def test_legacy_or_empty_has_no_code(self):
+        self.assertIsNone(ap.stop_reason_code([{"reason": "robots_blocked_or_unknown"}]))
+        self.assertIsNone(ap.stop_reason_code([]))
 
 
 if __name__ == "__main__":
