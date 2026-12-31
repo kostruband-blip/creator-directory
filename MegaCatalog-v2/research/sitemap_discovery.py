@@ -51,6 +51,7 @@ DEFAULTS = {
     "official_hosts": [], "category_priorities": {}, "model_batch_size": 20,
     "max_model_batches": 0, "html_links": True, "max_elapsed_seconds": 180,
     "standard_sitemaps": True, "profile_paths": True, "input_urls": True,
+    "homepage_fallback": True,
     "request_timeout_seconds": 20, "max_parallel_requests": 1, "max_robots_origins": 8,
 }
 CAPS = {"max_sitemaps": 100, "max_sitemap_depth": 8, "max_file_bytes": 8_000_000,
@@ -376,6 +377,8 @@ class Discovery:
         self.events = (root / "discovery-events.jsonl").open("x", encoding="utf-8")
         self.seen_files = set()
         self.map_attempts = 0
+        # HTTP-статусы реально выполненных запросов sitemap (None — сетевая ошибка/без ответа).
+        self.sitemap_http_codes = []
         self.checked = {c:[] for c in CATEGORIES}
         self.model_batches = 0
         self.stop_reason = None
@@ -491,6 +494,10 @@ class Discovery:
         page.update(requested_url=url,run_id=self.run_id,request_id=rid,usable=False,content_status="discovery_resource")
         archive = write_raw_http(self.root, rid, page, "discovery_resource", self.run_id)
         status.update({k:page.get(k) for k in ("target_http_status", "proxy_http_status", "final_url", "attempts", "charset")})
+        if kind == "sitemap":
+            # HTTP-ошибки приходят из fetch_page как исключение с page["target_http_status"];
+            # сетевые ошибки без статуса дают None и fallback не запускают.
+            self.sitemap_http_codes.append(page.get("target_http_status"))
         status["raw_http"] = {k:archive.get(k) for k in ("sha256", "body_file", "bytes", "save_error")}
         data = page.get("raw_bytes", b"")
         if archive.get("save_error"):
@@ -723,7 +730,44 @@ class Discovery:
                 info["status"] = "invalid_or_unsafe_xml_partial_results_retained"
         if index < len(queue):
             self.event("sitemap_count_budget_exhausted", pending=len(queue)-index)
+        self._homepage_fallback(origin)
         self.registry.commit()
+
+    def _homepage_fallback(self, origin):
+        """Резервный старт по главной странице и внутренним ссылкам того же хоста.
+
+        Запускается ТОЛЬКО если: включён флаг; robots.txt разрешает стартовый URL;
+        была хотя бы одна реальная попытка запроса sitemap; все фактически
+        запрошенные sitemap завершились именно HTTP 403 или 404. Пустой список
+        sitemap, невозможность получить их URL, 5xx, сетевые ошибки, битый XML и
+        запреты robots fallback не запускают. Ссылки проходят общие проверки
+        add()/observe()/robots/редиректов/бюджетов; внешние хосты отбрасываются.
+        """
+        if not self.config["homepage_fallback"]:
+            return
+        codes = list(self.sitemap_http_codes)
+        if not codes or any(c not in (403, 404) for c in codes):
+            self.event("homepage_fallback_not_triggered", sitemap_codes=codes)
+            return
+        start = normalize_url(origin + "/")
+        if not self.allowed(start):
+            self.event("homepage_fallback_robots_blocked", url=start)
+            return
+        self.event("homepage_fallback_started", url=start, sitemap_codes=codes)
+        data, info = self.resource(start, "homepage_fallback")
+        if not data:
+            return
+        final = info.get("final_url") or start
+        if urlsplit(final).hostname not in self.map_hosts:
+            self.event("homepage_fallback_redirect_excluded", url=final)
+            return
+        parser = HTMLMetadata(self.config["max_links_per_page"])
+        parser.feed(data.decode("utf-8", errors="replace"))
+        for link in parser.links:
+            absolute = urljoin(final, link["href"])
+            if urlsplit(absolute).hostname != self.host:
+                continue
+            self.add(absolute, "homepage_fallback", final, metadata={"anchor": link["anchor"]}, depth=1)
 
     def next_url(self, attempted, expanded=False):
         if time.monotonic() >= self.deadline:

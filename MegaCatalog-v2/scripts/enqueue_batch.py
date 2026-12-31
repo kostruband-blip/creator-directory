@@ -97,6 +97,11 @@ def _consider(item, from_refill=False, probed=None):
     if not (name and slug and url.startswith("http")):
         stats["skipped_invalid"] += 1
         return False
+    if dt.official_discontinuation(item):
+        # Снятие с производства — только по прямому официальному заявлению (см. dt).
+        print("SKIP_DISCONTINUED:", slug, item.get("discontinuation_source_url"))
+        stats["skipped_invalid"] += 1
+        return False
     keys = _keys(slug, name)
     if keys & queue_keys:
         stats["skipped_existing"] += 1
@@ -143,7 +148,13 @@ def _suggest_prompt(count, exclusions):
     return (
         f"Suggest {max(count * 3, count + 4)} real, distinct tools for: {topic_text}. "
         f"Exclude all of these: {sorted(exclusions)}. "
-        'Return JSON array only: [{"name":"...","slug":"lowercase-hyphen","url":"https://..."}]'
+        "Prefer products that are currently sold and have an open official help center or "
+        "technical specifications (put that official https URL in help_or_specs_url). "
+        "Mark a product discontinued ONLY with a direct official statement: set discontinued=true "
+        "and give that statement's https URL in discontinuation_source_url. A missing price or "
+        "catalog listing is NOT a discontinuation. "
+        'Return JSON array only: [{"name":"...","slug":"lowercase-hyphen","url":"https://...",'
+        '"help_or_specs_url":"https://... or null","discontinued":false,"discontinuation_source_url":null}]'
     )
 
 
@@ -179,7 +190,8 @@ if need_gemini or not _lt_pick:
             _s = re.sub(r"[^a-z0-9-]+", "-", str(it.get("slug", "")).strip().lower()).strip("-")
             _n = str(it.get("name", "")).strip().lower()
             step_names.update(x for x in (_s, _n) if x)
-    for it in first_items:
+    # Stable sort: действующие продукты с открытой справкой/спецификациями — первыми.
+    for it in sorted(first_items, key=dt.priority_key):
         _consider(it)
         if added >= n:
             break

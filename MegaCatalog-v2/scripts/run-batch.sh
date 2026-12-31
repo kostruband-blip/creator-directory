@@ -80,38 +80,17 @@ COUNT="${2:-5}"
 # editorial.json для уже кэшированных карточек). Пробрасываются в
 # run-draft-pipeline.mjs.
 EXTRA_FLAGS="${3:-}"
+# [0.1.20] Проверка конфигурации волн до старта: MC_TARGET_APPROVED, MC_MAX_WAVES,
+# MC_MAX_CANDIDATES — положительные целые; иначе выход с кодом 2 без запуска конвейера.
+"$PY" -u -m scripts.batch_waves validate --target "$COUNT" || exit $?
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" clean
-MC_TOPIC="$TOPIC" MC_COUNT="$COUNT" "$PY" -u "$MC_ROOT/scripts/enqueue_batch.py"
-NEW_SLUGS=$("$PY" -c 'import json, os, pathlib; d=json.loads((pathlib.Path(os.environ["MC_DATA"])/"discovery"/"queue.json").read_text(encoding="utf-8")); xs=d if isinstance(d,list) else (d.get("items") or d.get("queue") or d.get("candidates") or []); print(" ".join(str(x.get("slug","")).strip() for x in xs if x.get("status")=="queued" and x.get("slug")))')
-for _ in $(seq 1 "$COUNT"); do
-  nice -n 15 ionice -c 3 "$PY" -u -m research.gemini_pipeline process-one || true
-done
-if [ -n "${NEW_SLUGS:-}" ]; then
-  # Execution и research — раздельные статусы (schema_version 2), см. research/use_case_status.py.
-  # Сбой одной карточки не останавливает остальные: код выхода фиксируется, цикл продолжается.
-  UC_STATUS_FILE="$MC_DATA/use-case-stage-status.json"
-  "$PY" -u -m research.use_case_status init "$UC_STATUS_FILE" $NEW_SLUGS || echo "USE_CASE_STATUS_INIT_FAILED" >&2
-  for uc_slug in $NEW_SLUGS; do
-    # stdout агента сохраняем, чтобы извлечь точный run_id (строка UC_RUN_ID=...).
-    if uc_out="$(nice -n 15 "$PY" -u -m research.use_case_agent "$uc_slug")"; then
-      uc_rc=0
-    else
-      uc_rc=$?
-      echo "USE_CASE_FAILED $uc_slug: use_case_agent exited with code $uc_rc" >&2
-    fi
-    printf '%s\n' "$uc_out"
-    uc_run_id="$(printf '%s\n' "$uc_out" | "$PY" -u -m research.use_case_status extract-run-id)"
-    "$PY" -u -m research.use_case_status record "$UC_STATUS_FILE" "$uc_slug" "$uc_rc" "$uc_run_id" \
-      || echo "USE_CASE_STATUS_WRITE_FAILED $uc_slug" >&2
-  done
-fi
-node "$MC_ROOT/scripts/run-draft-pipeline.mjs" ${EXTRA_FLAGS:-}
-node "$MC_ROOT/scripts/export-approved-dataset.mjs"
-# Предложения новых вкладок витрины: запуск только при >= 8 новых одобренных
-# карточек (черновик, без переименования существующих вкладок).
-nice -n 15 "$PY" -u "$MC_ROOT/scripts/suggest_tabs.py" || true
-"$PY" -u "$MC_ROOT/scripts/build-full-cards.py"
-"$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" archive
+export MC_TOPIC="$TOPIC"
+export MC_DRAFT_FLAGS="$EXTRA_FLAGS"
+# Волны: добор -> process-one только для новых slug -> run-draft только для них ->
+# учёт отчётов -> архив окончательных REJECT. При критической ошибке — ненулевой код
+# (set -e завершит скрипт до выкладки). При штатной остановке экспорт, сборка и
+# suggest_tabs выполняются внутри оркестратора ровно один раз.
+"$PY" -u -m scripts.batch_waves run --target "$COUNT"
 SITE="$MC_EXPORTS_DIR/site-live"
 printf '{"cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/","destination":"/ru/","permanent":false}]}\n' > "$SITE/vercel.json"
 
