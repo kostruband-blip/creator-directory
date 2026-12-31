@@ -1,12 +1,13 @@
-from scripts.paths_cfg import mc_data, mc_root
-import hashlib, json, os, pathlib, re
+from scripts.paths_cfg import mc_data, mc_root, mc_dataset
+import hashlib, json, os, pathlib, sys
 from datetime import datetime, timezone
 from research.gemini_dispatcher import generate_content
 from scripts import discovery_topics as dt
 from scripts.pipeline_guards import (
-    blocked_slugs, drop_blocked_items, http_candidate_kept, normalize_slug,
+    blocked_slugs, drop_blocked_items, http_candidate_kept,
     parse_json_resilient, probe_candidate_url,
 )
+from scripts.approved_dataset import ApprovedDatasetError, canon_slug, is_strict_update, load_approved_slugs
 
 qp = mc_data() / "discovery" / "queue.json"
 qp.parent.mkdir(parents=True, exist_ok=True)
@@ -37,22 +38,31 @@ if _xs_key is None:
 _blocked = blocked_slugs(mc_data())
 xs, _dropped_q = drop_blocked_items(xs, _blocked)
 if _dropped_q:
-    print("QUEUE_EXCLUDED:", sorted({normalize_slug(x.get("slug")) for x in _dropped_q}))
+    print("QUEUE_EXCLUDED:", sorted({canon_slug(x.get("slug")) for x in _dropped_q}))
 raw[_xs_key] = xs
 
 # Ключи текущей очереди (slug и имя в нижнем регистре). Фиксированы на время запуска:
 # кандидаты, добавленные в этом запуске, проверяются как дубликаты, а не как «в очереди».
-queue_keys = {(x.get("slug") or "").lower() for x in xs} | {(x.get("name") or "").strip().lower() for x in xs}
+# Датасет одобренных карточек. Ошибка файла завершает шаг явно (до любой записи), пустым набором не подменяем.
+try:
+    dataset_slugs = load_approved_slugs(mc_dataset())
+except ApprovedDatasetError as _exc:
+    print(f"ENQUEUE_DATASET_INVALID: {_exc}", file=sys.stderr)
+    raise SystemExit(2)
+# Все сравнения — по каноническому slug (штатный normalize_slug); пустые и нестроковые отбрасываются.
+_blocked_c = frozenset(canon_slug(x) for x in _blocked) - {""}
+queue_keys = ({canon_slug(x.get("slug")) for x in xs if isinstance(x, dict)}
+              | {canon_slug(x.get("name")) for x in xs if isinstance(x, dict)}) - {""}
 # Общий набор исключений: очередь + блок-лист (постоянные исключения и карантин rejected-runs).
-existing = set(queue_keys) | set(_blocked)
+existing = set(queue_keys) | set(_blocked_c)
 n = int(os.environ["MC_COUNT"])
 _lt_path = mc_data() / "discovery" / "legacy-targets.json"
 _lt_pick = []
 if _lt_path.exists():
     _lt_raw = json.loads(_lt_path.read_text(encoding="utf-8"))
     _lt_pick = [m for m in (_lt_raw.get("missing") or [])
-                if normalize_slug(m.get("slug")) not in _blocked
-                and m.get("slug") not in existing and str(m.get("name") or "").strip().lower() not in existing][:max(n * 3, n + 4)]
+                if canon_slug(m.get("slug")) not in _blocked_c
+                and canon_slug(m.get("slug")) not in existing and canon_slug(m.get("name")) not in existing][:max(n * 3, n + 4)]
 
 # Пул поисковых подтем рядом с очередью. Для запуска берём следующую активную подтему;
 # если активных нет, используем MC_TOPIC (прежнее поведение).
@@ -74,7 +84,7 @@ probe_failed = set()
 
 
 def _keys(slug, name):
-    return {slug, name.lower()}
+    return {k for k in (canon_slug(slug), canon_slug(name)) if k}
 
 
 def _consider(item, from_refill=False, probed=None):
@@ -92,7 +102,7 @@ def _consider(item, from_refill=False, probed=None):
         stats["skipped_invalid"] += 1
         return False
     name = str(item.get("name", "")).strip()
-    slug = re.sub(r"[^a-z0-9-]+", "-", str(item.get("slug", "")).strip().lower()).strip("-")
+    slug = canon_slug(item.get("slug"))
     url = str(item.get("url", "")).strip()
     if not (name and slug and url.startswith("http")):
         stats["skipped_invalid"] += 1
@@ -103,10 +113,11 @@ def _consider(item, from_refill=False, probed=None):
         stats["skipped_invalid"] += 1
         return False
     keys = _keys(slug, name)
-    if keys & queue_keys:
+    # Существующий в датасете slug повторно добавляется только при строгом operation == "update".
+    if (keys & queue_keys) or (slug in dataset_slugs and not is_strict_update(item)):
         stats["skipped_existing"] += 1
         return False
-    if normalize_slug(slug) in _blocked:
+    if slug in _blocked_c:
         stats["skipped_blocked"] += 1
         return False
     if keys & seen:
@@ -161,7 +172,7 @@ def _suggest_prompt(count, exclusions):
 # --- Шаг 1a: прямой поворот legacy-записей с готовым url (проба без вызова модели).
 need_gemini = []
 for _m in _lt_pick:
-    _slug = re.sub(r"[^a-z0-9-]+", "-", str(_m.get("slug") or "").strip().lower()).strip("-")
+    _slug = canon_slug(_m.get("slug"))
     _name = str(_m.get("name") or "").strip()
     _url = str(_m.get("url") or "").strip()
     if _url.startswith("http"):
@@ -187,8 +198,8 @@ if need_gemini or not _lt_pick:
     first_items = _parse_items(res["text"])
     for it in first_items:
         if isinstance(it, dict):
-            _s = re.sub(r"[^a-z0-9-]+", "-", str(it.get("slug", "")).strip().lower()).strip("-")
-            _n = str(it.get("name", "")).strip().lower()
+            _s = canon_slug(it.get("slug"))
+            _n = canon_slug(it.get("name"))
             step_names.update(x for x in (_s, _n) if x)
     # Stable sort: действующие продукты с открытой справкой/спецификациями — первыми.
     for it in sorted(first_items, key=dt.priority_key):
@@ -214,15 +225,17 @@ if added < n:
 if _lt_path.exists() and _lt_pick:
     _lt_cur = json.loads(_lt_path.read_text(encoding="utf-8"))
     _att = _lt_cur.setdefault("attempted", [])
-    _queued_now = {(x.get("slug") or "").lower() for x in xs} | {(x.get("name") or "").strip().lower() for x in xs}
+    _queued_now = ({canon_slug(x.get("slug")) for x in xs if isinstance(x, dict)}
+                   | {canon_slug(x.get("name")) for x in xs if isinstance(x, dict)}) - {""}
     _pick_keys = set()
     for _m in _lt_pick:
-        _pick_keys.add(str(_m.get("slug") or "").lower())
-        _pick_keys.add(str(_m.get("name") or "").strip().lower())
+        _pick_keys.add(canon_slug(_m.get("slug")))
+        _pick_keys.add(canon_slug(_m.get("name")))
+    _pick_keys -= {""}
     _keep = []
     for _m in _lt_cur.get("missing") or []:
-        _sk = str(_m.get("slug") or "").lower()
-        _nm = str(_m.get("name") or "").strip().lower()
+        _sk = canon_slug(_m.get("slug"))
+        _nm = canon_slug(_m.get("name"))
         if _sk in _pick_keys or _nm in _pick_keys:
             if _sk in _queued_now or _nm in _queued_now:
                 _att.append(_m)

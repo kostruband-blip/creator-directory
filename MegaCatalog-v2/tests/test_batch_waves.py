@@ -5,6 +5,7 @@
 очередь (queue.json), архив rejected-runs и решение decideApproval (node) — реальные.
 """
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -442,6 +443,92 @@ class EditorialFieldRequiredForApprovalTests(unittest.TestCase):
         self.assertEqual(state, "unresolved")
         self.assertEqual(reason, "editorial_generation_failed:EDITORIAL_JSON_DECODE_ERROR")
         self.assertNotIn("semantic", reason)
+
+
+class AutoApprovalTallyTests(unittest.TestCase):
+    """Учёт реальных событий auto_approved текущего запуска относительно снимка датасета."""
+
+    def test_three_wave_regression_starfall_yousician_gus(self):
+        # Снимок датасета (до первой волны): starfall и gus-on-the-go уже были одобрены ранее.
+        tally = bw.AutoApprovalTally({"starfall", "gus-on-the-go"})
+        # wave 1: starfall (был в снимке -> updated), yousician (нет -> new)
+        tally.record("starfall"); tally.record("yousician")
+        # wave 2: повтор тех же событий не меняет счётчики
+        tally.record("starfall"); tally.record("yousician")
+        # wave 3: gus-on-the-go (был в снимке -> updated)
+        tally.record("gus-on-the-go")
+        self.assertEqual(tally.new_slugs(), ["yousician"])
+        self.assertEqual(tally.updated_slugs(), ["starfall", "gus-on-the-go"])
+        self.assertFalse(set(tally.new_slugs()) & set(tally.updated_slugs()))
+
+    def test_unparticipating_old_cards_are_not_counted(self):
+        tally = bw.AutoApprovalTally({"old-card", "starfall"})
+        tally.record("starfall")
+        self.assertEqual(tally.updated_slugs(), ["starfall"])
+        self.assertEqual(tally.new_slugs(), [])
+        self.assertNotIn("old-card", tally.updated_slugs())
+
+    def test_duplicate_events_are_counted_once_in_first_appearance_order(self):
+        tally = bw.AutoApprovalTally(set())
+        for slug in ["zeta", "alpha", "zeta", "mid", "alpha"]:
+            tally.record(slug)
+        self.assertEqual(tally.new_slugs(), ["zeta", "alpha", "mid"])
+
+    def test_canonical_comparison_against_snapshot(self):
+        tally = bw.AutoApprovalTally({"  StarFall "})
+        tally.record("STARFALL")
+        tally.record("")
+        tally.record(None)
+        self.assertEqual(tally.updated_slugs(), ["starfall"])
+        self.assertEqual(tally.new_slugs(), [])
+
+
+class BatchSnapshotRunTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.data = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_run_batch_counts_new_and_updated_with_snapshot(self):
+        scenario = {"starfall": lambda rid: approve_report("starfall", rid),
+                    "yousician": lambda rid: approve_report("yousician", rid),
+                    "gus-on-the-go": lambda rid: approve_report("gus-on-the-go", rid)}
+        runner = FakeRunner(self.data, [["starfall", "yousician"], ["gus-on-the-go"]], scenario)
+        registry = bw.RunRegistry(self.data / "runs" / "t" / "registry.json")
+        summary = bw.run_batch({"target": 3, "max_waves": 3, "max_candidates": 10}, runner, registry,
+                               log=lambda _m: None, baseline_slugs={"starfall", "gus-on-the-go", "old-card"})
+        self.assertEqual(summary["new_auto_approved_slugs"], ["yousician"])
+        self.assertEqual(summary["updated_auto_approved_slugs"], ["starfall", "gus-on-the-go"])
+        self.assertEqual(summary["new_auto_approved"], 1)
+        self.assertEqual(summary["updated_auto_approved"], 2)
+        self.assertNotIn("old-card", summary["updated_auto_approved_slugs"])
+
+    def test_cli_dataset_snapshot_failure_stops_before_first_wave(self):
+        exports = self.data / "exports"
+        exports.mkdir()
+        (exports / "auto-approved-dataset.json").write_text("{broken", encoding="utf-8")
+        env = {"MC_DATA": str(self.data), "MC_EXPORTS_DIR": str(exports), "MC_RUN_ID": "20261231-000000"}
+        with mock.patch.dict(os.environ, env, clear=False), \
+             mock.patch.object(bw, "run_batch") as run, \
+             mock.patch("sys.stderr"):
+            rc = bw._cli(["run", "--target", "1"], env=env)
+        self.assertEqual(rc, 1)
+        run.assert_not_called()
+
+    def test_cli_passes_snapshot_to_run_batch(self):
+        exports = self.data / "exports"
+        exports.mkdir()
+        (exports / "auto-approved-dataset.json").write_text(
+            json.dumps({"items": [{"slug": " StarFall "}], "quarantined": []}), encoding="utf-8")
+        env = {"MC_DATA": str(self.data), "MC_EXPORTS_DIR": str(exports), "MC_RUN_ID": "20261231-000000"}
+        with mock.patch.dict(os.environ, env, clear=False), \
+             mock.patch.object(bw, "run_batch", return_value={}) as run, \
+             mock.patch.object(bw, "SubprocessRunner"):
+            rc = bw._cli(["run", "--target", "1"], env=env)
+        self.assertEqual(rc, 0)
+        self.assertEqual(run.call_args.kwargs["baseline_slugs"], frozenset({"starfall"}))
 
 
 if __name__ == "__main__":

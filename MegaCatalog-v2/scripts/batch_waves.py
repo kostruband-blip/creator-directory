@@ -34,6 +34,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from scripts.approved_dataset import ApprovedDatasetError, canon_slug, load_approved_slugs
+from scripts.paths_cfg import mc_dataset
+
 STATES = ("queued", "processing", "auto_approved", "rejected", "unresolved", "failed")
 TERMINAL = frozenset({"auto_approved", "rejected", "unresolved", "failed"})
 ATTEMPT_STATES = frozenset({"processing", "auto_approved", "rejected", "unresolved", "failed"})
@@ -254,16 +257,50 @@ class ArchiveError(CriticalStageError):
     """Ошибка архивации — критическая: запуск не продолжается."""
 
 
+# ---------------------------------------------------------------- учёт одобрений
+
+class AutoApprovalTally:
+    """Учёт реальных событий auto_approved текущего запуска относительно снимка датасета.
+
+    record(slug) вызывается только для кандидата, который в ЭТОМ запуске получил auto_approved
+    (карточки, одобренные до запуска, и старые отчёты сюда не попадают). Дедупликация по
+    каноническому slug. Порядок — первое появление события (не порядок обхода set).
+    new: slug отсутствовал в снимке датасета; updated: slug был в снимке и повторно
+    получил auto_approved в этом запуске (содержимое карточки этим не утверждается).
+    """
+
+    def __init__(self, baseline_slugs=frozenset()):
+        self._baseline = frozenset(canon_slug(s) for s in baseline_slugs) - {""}
+        self._new = {}
+        self._updated = {}
+
+    def record(self, slug):
+        key = canon_slug(slug)
+        if not key or key in self._new or key in self._updated:
+            return False
+        (self._updated if key in self._baseline else self._new)[key] = True
+        return True
+
+    def new_slugs(self):
+        return list(self._new)
+
+    def updated_slugs(self):
+        return list(self._updated)
+
+
 # ---------------------------------------------------------------- цикл волн
 
 def run_batch(config, runner, registry, *, refill=True, decide=node_decide,
-              now=None, log=print):
-    """Выполняет волны; возвращает сводку. CriticalStageError пробрасывается наружу."""
+              now=None, log=print, baseline_slugs=frozenset()):
+    """Выполняет волны; возвращает сводку. CriticalStageError пробрасывается наружу.
+
+    baseline_slugs: снимок канонических slug датасета, сделанный ДО первой волны и не меняемый.
+    """
     now = now or (lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     target, max_waves, max_candidates = config["target"], config["max_waves"], config["max_candidates"]
     wave = 0
     stop = None
-    new_auto = []
+    tally = AutoApprovalTally(baseline_slugs)
     try:
         while True:
             auto = len(registry.slugs_in("auto_approved"))
@@ -312,7 +349,7 @@ def run_batch(config, runner, registry, *, refill=True, decide=node_decide,
                                          on_archived=runner.drop_from_queue)
                     registry.finish(slug, state, why)
                     if state == "auto_approved":
-                        new_auto.append(slug)
+                        tally.record(slug)
                     log(f"WAVE_RESULT {wave + 1}: {slug} {state} ({why})")
             wave += 1
             log(f"WAVE_DONE {wave}: auto_approved_total={len(registry.slugs_in('auto_approved'))} "
@@ -320,19 +357,19 @@ def run_batch(config, runner, registry, *, refill=True, decide=node_decide,
     except CriticalStageError as exc:
         stop = "processing_error"
         log(f"PROCESSING_ERROR: {exc}")
-        summary = _summary(config, registry, stop, wave, new_auto, critical=str(exc))
+        summary = _summary(config, registry, stop, wave, tally, critical=str(exc))
         log("BATCH_SUMMARY: " + json.dumps(summary, ensure_ascii=False))
         raise
 
     # Штатная остановка: финал выполняется ровно один раз.
     runner.finalize()
-    summary = _summary(config, registry, stop, wave, new_auto, critical=None)
+    summary = _summary(config, registry, stop, wave, tally, critical=None)
     summary["finalized"] = True
     log("BATCH_SUMMARY: " + json.dumps(summary, ensure_ascii=False))
     return summary
 
 
-def _summary(config, registry, stop, wave, new_auto, critical):
+def _summary(config, registry, stop, wave, tally, critical):
     return {
         "stop_reason": stop,
         "waves": wave,
@@ -340,8 +377,10 @@ def _summary(config, registry, stop, wave, new_auto, critical):
         "max_waves": config["max_waves"],
         "max_candidates": config["max_candidates"],
         "attempts": registry.attempts,
-        "new_auto_approved": len(new_auto),
-        "new_auto_approved_slugs": sorted(new_auto),
+        "new_auto_approved": len(tally.new_slugs()),
+        "new_auto_approved_slugs": tally.new_slugs(),
+        "updated_auto_approved": len(tally.updated_slugs()),
+        "updated_auto_approved_slugs": tally.updated_slugs(),
         "rejected": registry.slugs_in("rejected"),
         "unresolved": registry.slugs_in("unresolved"),
         "failed": registry.slugs_in("failed"),
@@ -497,11 +536,17 @@ def _cli(argv, env=None):
         print(f"CONFIG_ERROR: invalid MC_RUN_ID {run_id!r}", file=sys.stderr)
         return 2
     registry = RunRegistry(data / "runs" / run_id / "registry.json")
+    # Снимок датасета — один раз до первой волны; ошибка файла останавливает запуск до волн.
+    try:
+        baseline = load_approved_slugs(mc_dataset())
+    except ApprovedDatasetError as exc:
+        print(f"BATCH_FAILED: dataset snapshot: {exc}", file=sys.stderr)
+        return 1
     draft_flags = (env.get("MC_DRAFT_FLAGS") or "").split()
     runner = SubprocessRunner(data, draft_flags=draft_flags)
     refill = (env.get("MC_REFILL") or "1") != "0"
     try:
-        run_batch(config, runner, registry, refill=refill)
+        run_batch(config, runner, registry, refill=refill, baseline_slugs=baseline)
     except CriticalStageError as exc:
         print(f"BATCH_FAILED: {exc}", file=sys.stderr)
         return 1
