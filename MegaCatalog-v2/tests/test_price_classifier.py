@@ -1180,5 +1180,60 @@ class TrustedTierSignatureTests(unittest.TestCase):
                          _trusted_price_tier(facts))
 
 
+class TemporaryTrialClassificationTests(unittest.TestCase):
+    """Временный пробный доступ (срок 7/14/30 дней) не даёт free.
+
+    Удаляется только конструкция «бесплатность + срок [+ слово о пробном
+    периоде]»; самостоятельные бесплатные тарифы и подписки сохраняются.
+    """
+
+    def _classify(self, statement):
+        return classify_price([claim("f1", statement)])
+
+    def test_temporary_trial_only_is_unknown(self):
+        for statement in (
+            "Start a free 7-day trial of the full product.",
+            "Get a 14-day free trial.",
+            "Try it free for 30 days.",
+            "Free for 14 days, no card needed.",
+            "Бесплатный 7-дневный пробный период.",
+            "Пробный период 14 дней бесплатно.",
+            "Бесплатно на 30 дней.",
+        ):
+            with self.subTest(statement=statement):
+                self.assertEqual(self._classify(statement), "unknown")
+
+    def test_trial_with_paid_subscription_is_paid(self):
+        self.assertEqual(self._classify(
+            "Premium subscription costs $9.99 per month. "
+            "Start a free 7-day trial."), "paid")
+        self.assertEqual(self._classify(
+            "Подписка стоит 9.99 долларов в месяц. "
+            "Бесплатный 14-дневный пробный период."), "paid")
+
+    def test_free_tariff_with_trial_and_paid_subscription_is_freemium(self):
+        self.assertEqual(self._classify(
+            "Free plan for one child. Subscription costs $9.99 per month. "
+            "Start a free 7-day trial."), "freemium")
+        self.assertEqual(self._classify(
+            "Бесплатный тариф для одного ребенка. "
+            "Подписка стоит 9.99 долларов в месяц. "
+            "Бесплатный 14-дневный пробный период."), "freemium")
+
+    def test_standalone_free_plan_without_trial_is_free(self):
+        self.assertEqual(self._classify("The basic plan is free forever."), "free")
+        self.assertEqual(self._classify("Базовый тариф бесплатный навсегда."), "free")
+
+    def test_free_base_plan_sentence_survives_adjacent_trial(self):
+        # Соседнее самостоятельное предложение о бесплатном базовом плане
+        # не удаляется вместе с пробным сроком.
+        self.assertEqual(self._classify(
+            "The basic plan is free forever and includes a 7-day free trial "
+            "of Premium."), "free")
+        self.assertEqual(self._classify(
+            "Бесплатный базовый план без ограничений. "
+            "Бесплатный 7-дневный пробный период Premium."), "free")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -101,6 +101,37 @@ _TRIAL_PATTERNS = (
     re.compile(r"пробн", re.I),
 )
 
+# Временный бесплатный доступ с числом и единицей срока (7/14/30 дней и т.п.).
+# Такие конструкции удаляются из анализа free ТОЛЬКО целиком (вместе со
+# сроком); соседние самостоятельные предложения о бесплатном базовом плане
+# в том же утверждении остаются и по-прежнему дают free.
+_DUR_EN = r"\d+\s*-?\s*(?:days?|weeks?|months?)"
+_DUR_RU = r"\d+(?:[.,]\d+)*\s*-?\s*(?:дн\w*|недел\w*|месяц\w*)"
+_TEMP_FREE_ACCESS_PATTERNS = (
+    # бесплатность -> срок -> слово о пробном периоде: «free 7-day trial»
+    re.compile(rf"\bfree\s+{_DUR_EN}\s+trial(?:\s+period)?\b", re.I),
+    # срок -> бесплатность -> слово о пробном периоде: «7-day free trial»
+    re.compile(rf"\b{_DUR_EN}\s+free\s+(?:trial|access|period)\b", re.I),
+    # слово о пробном периоде -> срок: «free trial for 14 days»
+    re.compile(rf"\bfree\s+trial\s+(?:for|of|lasts?)?\s*{_DUR_EN}", re.I),
+    # бесплатность -> срок без слова о пробном периоде: «free for 30 days»
+    re.compile(rf"\bfree\s+(?:for|during)\s+(?:the\s+first\s+)?{_DUR_EN}", re.I),
+    re.compile(rf"\bfree\s+{_DUR_EN}", re.I),
+    # русские: бесплатность -> срок -> пробный период (с дефисом и без)
+    re.compile(
+        rf"бесплатн\w*\s+(?:{_DUR_RU}[- ]?)?пробн\w*\s+период\w*(?:\s+{_DUR_RU})?",
+        re.I),
+    # русские: срок -> бесплатный -> пробный период («7-дневный бесплатный пробный период»)
+    re.compile(rf"{_DUR_RU}[- ]?\s*бесплатн\w*\s+пробн\w*\s+период\w*", re.I),
+    # русские: пробный период + предлог срока («пробный период на 14 дней»)
+    re.compile(
+        rf"пробн\w*\s+период\w*\s+(?:на\s+|в\s+течение\s+|длительностью\s+)?{_DUR_RU}"
+        rf"(?:\s+бесплатн\w*)?",
+        re.I),
+    # русские: бесплатно + срок без слова о пробном периоде («бесплатно на 7 дней»)
+    re.compile(rf"бесплатн\w*\s+(?:на\s+|в\s+течение\s+|для\s+)?{_DUR_RU}", re.I),
+)
+
 # Whole-product-объекты: упоминание таких объектов с free-сигналом
 # подтверждает бесплатность ВЕСЬМУ продукту/доступу (включая тариф/план —
 # «бесплатный тариф/план» — это бесплатный доступ к продукту).
@@ -814,12 +845,17 @@ def _classify_claim(fact: dict) -> dict:
     if free_hit:
         # «free trial» / «пробный период» / «try it free for the first
         # month» — не бесплатность продукта.
+        # Временный бесплатный доступ со сроком удаляется целиком до
+        # остальных правил (см. _TEMP_FREE_ACCESS_PATTERNS).
+        temp_stripped = free_text
+        for _pat in _TEMP_FREE_ACCESS_PATTERNS:
+            temp_stripped = _pat.sub(" ", temp_stripped)
         rest = re.sub(
             r"\bfree\s+trial\b|\btry\s+it\s+free\b"
             r"|\bfree\s+for\s+(?:the\s+)?(?:first\s+\w+\s+|[0-9]+\s*day)"
             r"|пробн\w*\s+период|пробный\s+период",
             " ",
-            free_text,
+            temp_stripped,
         )
         if _has_any(_FREE_PATTERNS, rest):
             # Дефект 2: free-сигнал, связанный только с доставкой
