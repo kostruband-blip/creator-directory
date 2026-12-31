@@ -1,0 +1,170 @@
+{
+  "run_id": "20261231-022730-493506",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Создание своей собственной игры или анимации без предварительного опыта программирования",
+      "target_user": "дети и начинающие создатели",
+      "workflow": [
+        "Выбрать версию редактора Hopscotch (для веб-браузеров или установить приложение на iPad/iPhone)",
+        "Использовать обучающие материалы и пошаговые видеоуроки в режиме обучения (learning mode), чтобы создать игру с нуля",
+        "Создавать проекты, анимировать персонажей и добавлять собственные творения в сообщество"
+      ],
+      "expected_output": "Готовая игра или анимация, созданная с помощью визуальных блоков кодирования",
+      "required_features": [
+        "Coding Editor",
+        "Play-along video tutorials",
+        "Publishing projects"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.31)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.gethopscotch.com/parents",
+          "source_type": "official",
+          "exact_quote": "In Hopscotch learning mode, our play-along video tutorials can teach your kids to make Crossy Road, PokemonGo, and more starting from scratch. As your kid becomes a better programmer, Hopscotch will challenge them to create increasingly advanced games and apps.",
+          "supports": "Описывает режим обучения и процесс создания игр с нуля по шагам видеоуроков",
+          "request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:edae182c4413f4e67b8e2f3caaa6eac2128a42beca18953f4f6aec0755fdc7e4:hopscotch:4",
+          "run_id": "20261231-022730-493506",
+          "material_id": "b805b71bc71f18afe8cf617b6df560eaf5e829a9f1b5198ac5a25c201cc6e699",
+          "body_sha256": "a9a527ba4775e6bd2ba64d5fcefc0a9d8af5227d5b126a7bc4c91b50db72094f",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:edae182c4413f4e67b8e2f3caaa6eac2128a42beca18953f4f6aec0755fdc7e4:hopscotch:4",
+            "run_id": "20261231-022730-493506",
+            "attempt_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:edae182c4413f4e67b8e2f3caaa6eac2128a42beca18953f4f6aec0755fdc7e4:hopscotch:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:edae182c4413f4e67b8e2f3caaa6eac2128a42beca18953f4f6aec0755fdc7e4:hopscotch:4",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:edae182c4413f4e67b8e2f3caaa6eac2128a42beca18953f4f6aec0755fdc7e4:hopscotch:4",
+            "url": "https://www.gethopscotch.com/parents",
+            "requested_url": "https://www.gethopscotch.com/parents",
+            "final_url": "https://www.gethopscotch.com/parents",
+            "via": "direct",
+            "transport_url": "https://www.gethopscotch.com/parents",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 02:27:32 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 02:27:32 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 70640,
+            "sha256": "a9a527ba4775e6bd2ba64d5fcefc0a9d8af5227d5b126a7bc4c91b50db72094f",
+            "body_file": "/var/lib/megacatalog-kids-products/research/hopscotch/gemini-runs/20261231-022730-493506/raw-http/20261231-022730-493506-95aa4887e6f3e1e24b4c-edae182c4413f4e67b8e2f3caaa6eac2128a-2af4ac5275dfe66d-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:27:32Z",
+            "elapsed_ms": 235,
+            "error": null,
+            "outcome": "received",
+            "url_id": "115d015efac1b8a9b5874bda75f16789f3df0023e167e929d175adc7bef01643",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.gethopscotch.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.gethopscotch.com/about",
+          "source_type": "official",
+          "exact_quote": "Make games, animations, art, and stories. No coding needed. Hopscotch is a space on the internet to make your own worlds and share them with your friends. A programming website and app where you don't need to know how to program. Available on laptops, tablets, and phones.",
+          "supports": "Подтверждает отсутствие необходимости знания языков программирования и доступность на разных устройствах",
+          "request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:ce085482b6c36bd5bb79080c325fcf7e5b347afcccad0156becb38f54090bd59:hopscotch:3",
+          "run_id": "20261231-022730-493506",
+          "material_id": "6458f54c5fd6fb5a8606a40498aab3d689eb4f2bc4a248ac870835cffde66ac7",
+          "body_sha256": "f69d5afa626961c3844744813d3bbba77ce07baaa556c20d137b6e5878298c46",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:ce085482b6c36bd5bb79080c325fcf7e5b347afcccad0156becb38f54090bd59:hopscotch:3",
+            "run_id": "20261231-022730-493506",
+            "attempt_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:ce085482b6c36bd5bb79080c325fcf7e5b347afcccad0156becb38f54090bd59:hopscotch:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:ce085482b6c36bd5bb79080c325fcf7e5b347afcccad0156becb38f54090bd59:hopscotch:3",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022730-493506:95aa4887e6f3e1e24b4c:ce085482b6c36bd5bb79080c325fcf7e5b347afcccad0156becb38f54090bd59:hopscotch:3",
+            "url": "https://www.gethopscotch.com/about",
+            "requested_url": "https://www.gethopscotch.com/about",
+            "final_url": "https://www.gethopscotch.com/about",
+            "via": "direct",
+            "transport_url": "https://www.gethopscotch.com/about",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 02:27:32 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 02:27:32 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 69952,
+            "sha256": "f69d5afa626961c3844744813d3bbba77ce07baaa556c20d137b6e5878298c46",
+            "body_file": "/var/lib/megacatalog-kids-products/research/hopscotch/gemini-runs/20261231-022730-493506/raw-http/20261231-022730-493506-95aa4887e6f3e1e24b4c-ce085482b6c36bd5bb79080c325fcf7e5b34-6978ba8e5e0cff5d-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:27:32Z",
+            "elapsed_ms": 180,
+            "error": null,
+            "outcome": "received",
+            "url_id": "582321dbb7fdfb6d6611e0d686996e93db2070c2f032054ec891af8ac2513903",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.gethopscotch.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Scratch Jr",
+        "candidate_name": "Scratch Jr",
+        "candidate_url": null,
+        "source_url": "https://www.gethopscotch.com/introductory-lesson-plans",
+        "checked_at": "2026-12-31T02:30:15Z",
+        "quote": "Scratch Jr to Hopscotch Transition Guide",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

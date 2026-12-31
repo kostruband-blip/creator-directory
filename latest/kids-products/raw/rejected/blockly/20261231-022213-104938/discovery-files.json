@@ -1,0 +1,499 @@
+[
+  {
+    "url": "https://developers.google.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "de67c784b2a9a813da2634686b0af720ac2d50facc14978c332a90ac96ce85e3",
+    "run_id": "20261231-022213-104938",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://developers.google.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://developers.google.com/robots.txt",
+        "elapsed_ms": 209,
+        "outcome": "received",
+        "request_id": "de67c784b2a9a813da2634686b0af720ac2d50facc14978c332a90ac96ce85e3",
+        "root_request_id": "de67c784b2a9a813da2634686b0af720ac2d50facc14978c332a90ac96ce85e3",
+        "attempt_request_id": "de67c784b2a9a813da2634686b0af720ac2d50facc14978c332a90ac96ce85e3",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "169a788d82e6ec84ffb5bf5a0eabef6bf97a7766cb94ef473c7022901d596239",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/de67c784b2a9a813da2634686b0af720ac2d50facc14978c332a90ac96ce85e3-1bd10eb9aad59725-0.body",
+      "bytes": 117,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 2
+  },
+  {
+    "url": "https://developers.google.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a790ff5a2d62c858cb88a8c7726a4aa1860ca70c846017f2b4126b88320ee65a",
+    "run_id": "20261231-022213-104938",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://developers.google.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://developers.google.com/sitemap.xml",
+        "elapsed_ms": 714,
+        "outcome": "received",
+        "request_id": "a790ff5a2d62c858cb88a8c7726a4aa1860ca70c846017f2b4126b88320ee65a",
+        "root_request_id": "a790ff5a2d62c858cb88a8c7726a4aa1860ca70c846017f2b4126b88320ee65a",
+        "attempt_request_id": "a790ff5a2d62c858cb88a8c7726a4aa1860ca70c846017f2b4126b88320ee65a",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "35014be86a0ea5ba8f0e7b8d16cb773da2867fe8711834e5110fd0c6cbbee6d6",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/a790ff5a2d62c858cb88a8c7726a4aa1860ca70c846017f2b4126b88320ee65a-af5d2bc8e1a16f49-0.body",
+      "bytes": 5753,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://developers.google.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 40
+  },
+  {
+    "url": "https://developers.google.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "05ced09566112d2b377fc9093acb83d23028c04753d33bb65bc719b445e5bab7",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "05ced09566112d2b377fc9093acb83d23028c04753d33bb65bc719b445e5bab7",
+        "root_request_id": "05ced09566112d2b377fc9093acb83d23028c04753d33bb65bc719b445e5bab7",
+        "attempt_request_id": "05ced09566112d2b377fc9093acb83d23028c04753d33bb65bc719b445e5bab7",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://developers.google.com/sitemap_index.xml",
+        "received_at": "2026-12-31T02:22:14Z",
+        "elapsed_ms": 273,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "fbd487256921ebc2b6aa9231206b65f56b583ec5b50832ff5064c2eedc73dd90",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/05ced09566112d2b377fc9093acb83d23028c04753d33bb65bc719b445e5bab7-2fa18bcc282c92dc-0.body",
+      "bytes": 47684,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "83d8828265b5e9bc05782d58060b0477d7df54eeee085c061efac594c069f909",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "83d8828265b5e9bc05782d58060b0477d7df54eeee085c061efac594c069f909",
+        "root_request_id": "83d8828265b5e9bc05782d58060b0477d7df54eeee085c061efac594c069f909",
+        "attempt_request_id": "83d8828265b5e9bc05782d58060b0477d7df54eeee085c061efac594c069f909",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://developers.google.com/sitemap-index.xml",
+        "received_at": "2026-12-31T02:22:14Z",
+        "elapsed_ms": 444,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "31f9df970e5bcce76bd0a9f9bd1bde99d10cce4986611a8c50057c83b9c83796",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/83d8828265b5e9bc05782d58060b0477d7df54eeee085c061efac594c069f909-12345ea53eceb33c-0.body",
+      "bytes": 47680,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_28_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "71819ec2b5ab0ebe70e02309ee3661c57ea223e71cdae46c1d2a4545a9ddba83",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "71819ec2b5ab0ebe70e02309ee3661c57ea223e71cdae46c1d2a4545a9ddba83",
+        "root_request_id": "71819ec2b5ab0ebe70e02309ee3661c57ea223e71cdae46c1d2a4545a9ddba83",
+        "attempt_request_id": "71819ec2b5ab0ebe70e02309ee3661c57ea223e71cdae46c1d2a4545a9ddba83",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:22:34Z",
+        "elapsed_ms": 20113,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/71819ec2b5ab0ebe70e02309ee3661c57ea223e71cdae46c1d2a4545a9ddba83-6349f25363de60a3-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_27_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "671cd7061e1e6aae5e28c13e5c9c451f9f8b86be41eeb43f8a19b1f05712d48f",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "671cd7061e1e6aae5e28c13e5c9c451f9f8b86be41eeb43f8a19b1f05712d48f",
+        "root_request_id": "671cd7061e1e6aae5e28c13e5c9c451f9f8b86be41eeb43f8a19b1f05712d48f",
+        "attempt_request_id": "671cd7061e1e6aae5e28c13e5c9c451f9f8b86be41eeb43f8a19b1f05712d48f",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:22:55Z",
+        "elapsed_ms": 20116,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/671cd7061e1e6aae5e28c13e5c9c451f9f8b86be41eeb43f8a19b1f05712d48f-a470958c838d87ba-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_2_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "3cbfd265d07ee3dfcd0b34a2cfd2992c7898879d4e7f9fba5e8fa7641e2f620d",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "3cbfd265d07ee3dfcd0b34a2cfd2992c7898879d4e7f9fba5e8fa7641e2f620d",
+        "root_request_id": "3cbfd265d07ee3dfcd0b34a2cfd2992c7898879d4e7f9fba5e8fa7641e2f620d",
+        "attempt_request_id": "3cbfd265d07ee3dfcd0b34a2cfd2992c7898879d4e7f9fba5e8fa7641e2f620d",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:23:15Z",
+        "elapsed_ms": 20115,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/3cbfd265d07ee3dfcd0b34a2cfd2992c7898879d4e7f9fba5e8fa7641e2f620d-d444789504332ef4-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_1_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c455995bd3b65b0fa8927e1266f576ded3e913a6aeffb52c1513763b0aa951ee",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": 500,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 500,
+        "request_id": "c455995bd3b65b0fa8927e1266f576ded3e913a6aeffb52c1513763b0aa951ee",
+        "root_request_id": "c455995bd3b65b0fa8927e1266f576ded3e913a6aeffb52c1513763b0aa951ee",
+        "attempt_request_id": "c455995bd3b65b0fa8927e1266f576ded3e913a6aeffb52c1513763b0aa951ee",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html",
+        "final_url": "https://developers.google.com/sitemap_1_of_40.xml",
+        "received_at": "2026-12-31T02:23:33Z",
+        "elapsed_ms": 17921,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/c455995bd3b65b0fa8927e1266f576ded3e913a6aeffb52c1513763b0aa951ee-6c56e36279123edc-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_25_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ac1630015e9ccc859db25117d8be894b056784ec45a8cf4502e3a7390d1367b8",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "ac1630015e9ccc859db25117d8be894b056784ec45a8cf4502e3a7390d1367b8",
+        "root_request_id": "ac1630015e9ccc859db25117d8be894b056784ec45a8cf4502e3a7390d1367b8",
+        "attempt_request_id": "ac1630015e9ccc859db25117d8be894b056784ec45a8cf4502e3a7390d1367b8",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:23:53Z",
+        "elapsed_ms": 20112,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/ac1630015e9ccc859db25117d8be894b056784ec45a8cf4502e3a7390d1367b8-09b1d24a70437b7c-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_6_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ff15f71ffc7250b69dce1367c629c997dd083a3f04130d53e356aa8b4d54bb8b",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "ff15f71ffc7250b69dce1367c629c997dd083a3f04130d53e356aa8b4d54bb8b",
+        "root_request_id": "ff15f71ffc7250b69dce1367c629c997dd083a3f04130d53e356aa8b4d54bb8b",
+        "attempt_request_id": "ff15f71ffc7250b69dce1367c629c997dd083a3f04130d53e356aa8b4d54bb8b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:24:13Z",
+        "elapsed_ms": 20078,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/ff15f71ffc7250b69dce1367c629c997dd083a3f04130d53e356aa8b4d54bb8b-5b2ee89999847681-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_12_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "57d1ff5a1cb2df0019b4a63070aa24241cff3ff08cd1f627c4032a4628323166",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "57d1ff5a1cb2df0019b4a63070aa24241cff3ff08cd1f627c4032a4628323166",
+        "root_request_id": "57d1ff5a1cb2df0019b4a63070aa24241cff3ff08cd1f627c4032a4628323166",
+        "attempt_request_id": "57d1ff5a1cb2df0019b4a63070aa24241cff3ff08cd1f627c4032a4628323166",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:24:33Z",
+        "elapsed_ms": 20116,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/57d1ff5a1cb2df0019b4a63070aa24241cff3ff08cd1f627c4032a4628323166-25cd7bafd1c82137-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_21_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "847122e84fb4858d8e465c3c24a018137813f6b780ae168aaa6277b1b33ba10f",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "847122e84fb4858d8e465c3c24a018137813f6b780ae168aaa6277b1b33ba10f",
+        "root_request_id": "847122e84fb4858d8e465c3c24a018137813f6b780ae168aaa6277b1b33ba10f",
+        "attempt_request_id": "847122e84fb4858d8e465c3c24a018137813f6b780ae168aaa6277b1b33ba10f",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:24:53Z",
+        "elapsed_ms": 20117,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/847122e84fb4858d8e465c3c24a018137813f6b780ae168aaa6277b1b33ba10f-3eaead5940864fa1-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://developers.google.com/sitemap_34_of_40.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7a88eb04ffc13ae5d4cb24ab7822d6be51e9951c7eb4582fd1b968e23f896a87",
+    "run_id": "20261231-022213-104938",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "7a88eb04ffc13ae5d4cb24ab7822d6be51e9951c7eb4582fd1b968e23f896a87",
+        "root_request_id": "7a88eb04ffc13ae5d4cb24ab7822d6be51e9951c7eb4582fd1b968e23f896a87",
+        "attempt_request_id": "7a88eb04ffc13ae5d4cb24ab7822d6be51e9951c7eb4582fd1b968e23f896a87",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2026-12-31T02:25:13Z",
+        "elapsed_ms": 20102,
+        "error": "TimeoutError",
+        "outcome": "connection_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/blockly/gemini-runs/20261231-022213-104938/raw-http/7a88eb04ffc13ae5d4cb24ab7822d6be51e9951c7eb4582fd1b968e23f896a87-ad98d0374c8079ed-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://developers.google.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  }
+]

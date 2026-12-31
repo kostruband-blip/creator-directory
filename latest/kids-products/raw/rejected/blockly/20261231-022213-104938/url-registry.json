@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-022213-104938",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [],
+    "uncovered_categories": [
+      "alternative",
+      "audience",
+      "capability",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://developers.google.com/blockly/about",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://developers.google.com/blockly/about-us",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://developers.google.com/blockly/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://developers.google.com/blockly/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://developers.google.com/blockly/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://developers.google.com/blockly/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://developers.google.com/blockly/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://developers.google.com/blockly/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "712466f82f3009c8fbc4635e6cf7e31292fda17a66d2162b67b9d43fa7b13841",
+      "normalized_url": "https://developers.google.com/blockly",
+      "requested_url": "https://developers.google.com/blockly",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:22:13.132854+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://developers.google.com/blockly"
+        }
+      ]
+    },
+    {
+      "url_id": "a06366f3576f0364e7fcaa42705663d8ffe349ff6e1ded4d4b759e21de82a798",
+      "normalized_url": "https://developers.google.com/blockly/about",
+      "requested_url": "https://developers.google.com/blockly/about",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.703041+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://developers.google.com/blockly/about"
+        }
+      ]
+    },
+    {
+      "url_id": "409ac77da5b63bc5313a3be6c25131bfdb50c64dc0928b4e81ca91d209ea0233",
+      "normalized_url": "https://developers.google.com/blockly/about-us",
+      "requested_url": "https://developers.google.com/blockly/about-us",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.703542+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://developers.google.com/blockly/about-us"
+        }
+      ]
+    },
+    {
+      "url_id": "d769654cd14ed2810ec7c3830988c51fb06b38d56db6402984dd5f349899d012",
+      "normalized_url": "https://developers.google.com/blockly/categories",
+      "requested_url": "https://developers.google.com/blockly/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.704050+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://developers.google.com/blockly/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "9e0b96a2dd777ac2ed2fe20b8f77c84a2fcd359231697ad9c85d88af721492ab",
+      "normalized_url": "https://developers.google.com/blockly/collections",
+      "requested_url": "https://developers.google.com/blockly/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.703850+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://developers.google.com/blockly/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "a36cdd6ee142b12cfe541718a734c33289b5b328f0309c0ae27b207487aa99a9",
+      "normalized_url": "https://developers.google.com/blockly/delivery",
+      "requested_url": "https://developers.google.com/blockly/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.704398+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://developers.google.com/blockly/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "2c2cea1aac50250034ea6f6422719ea838b9c23a77fea16b574cec2d67df330f",
+      "normalized_url": "https://developers.google.com/blockly/faq",
+      "requested_url": "https://developers.google.com/blockly/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.705011+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://developers.google.com/blockly/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "38a5eef388982b3a346c2a1ac8f3f37147710feb74c1e61eb27aee8da7e6a8a2",
+      "normalized_url": "https://developers.google.com/blockly/payment",
+      "requested_url": "https://developers.google.com/blockly/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.704588+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://developers.google.com/blockly/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "986506f49b2fbd3b0cd2a7d91f16cc2ecd80e16084cc30c7e3bbab36441e3613",
+      "normalized_url": "https://developers.google.com/blockly/pricing",
+      "requested_url": "https://developers.google.com/blockly/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "discovery_wall_time_budget_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://developers.google.com/blockly",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T02:25:13.705220+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://developers.google.com/blockly/pricing"
+        }
+      ]
+    }
+  ]
+}

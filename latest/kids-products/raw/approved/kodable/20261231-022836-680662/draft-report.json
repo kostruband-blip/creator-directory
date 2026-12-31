@@ -1,0 +1,154 @@
+{
+  "slug": "kodable",
+  "itemName": "Kodable",
+  "runId": "20261231-022836-680662",
+  "evaluatedAt": "2026-12-31T02:30:24Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "content_quality_status": "complete",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 2,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 9,
+    "run_id": "20261231-022836-680662"
+  },
+  "publishable": true,
+  "supportedCount": 22,
+  "rejectedCount": 6,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "Kodable — это детская обучающая платформа с курсами по кодингу, STEM, цифровой грамотности и набору текста для ребят от 4 до 10 лет. Она помогает детям осваивать полезные цифровые навыки в игровой форме прямо на планшете или компьютере.",
+    "pros": [
+      "Подходит малышам с 4 лет, даже тем, кто еще не умеет читать, благодаря визуальным командам.",
+      "Включает направления от базового кодинга до объектно-ориентированного программирования на JavaScript и обучения печати.",
+      "Семейная подписка позволяет создать до 4 детских профилей."
+    ],
+    "tradeoffs": [
+      "Часть материалов работает только на iPad и iPhone через App Store, а другие части — только через веб-браузер, поэтому для разных занятий могут потребоваться разные устройства.",
+      "Сам сайт и панель управления рассчитаны на взрослых старше 18 лет, поэтому все настройки на платформе придется делать родителям.",
+      "Премиум-контент будет оставаться заблокированным до оформления школьной подписки."
+    ],
+    "verdict": "Сервис отлично подойдет родителям, которые хотят познакомить ребенка с программированием и цифровыми технологиями с самого раннего возраста. При выборе подписки стоит учитывать возраст ребенка и то, на каких устройствах ему будет удобнее заниматься.",
+    "faq": [
+      {
+        "q": "Сколько стоит родительская подписка и есть ли пробный период?",
+        "a": "Ежемесячная подписка стоит 24.99 долларов США в месяц, а годовая обойдется в 119.99 долларов США в год с учетом скидки. Оба варианта включают бесплатный 7-дневный пробный период, а отменить подписку можно в любое время."
+      },
+      {
+        "q": "На какой возраст рассчитаны занятия?",
+        "a": "Платформа создана для детей от 4 до 10 лет, причем начинать заниматься с визуальными командами можно уже в детском саду, когда ребенок еще не умеет читать."
+      },
+      {
+        "q": "Сколько детей смогут заниматься по одной семейной подписке?",
+        "a": "Подписка на план Kodable Pro для семей рассчитана на создание до 4 детских профилей."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 22. Подтверждённых шагов сценариев нет. Источников загружено: 16; проверено 2026-12-31.",
+    "claim_verification": {
+      "supported_claims": 22
+    },
+    "run_id": "20261231-022836-680662",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-007abb007a54",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Раздел Kodable Basics предназначен для детей от 4 лет и старше и использует визуальные команды перетаскивания без необходимости чтения.",
+      "reason": "missing_numbers_in_excerpt:4"
+    },
+    {
+      "id": "clm-4d08a4b6f7d8",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Раздел Kodable Creator предназначен для учеников со 2-го класса и старше, позволяя им проектировать собственные игры и изучать язык JavaScript.",
+      "reason": "В выдержке не упоминается изучение языка JavaScript для модуля Creator, хотя возраст и общее описание совпадают."
+    },
+    {
+      "id": "clm-f0d40cd240c2",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Курс по цифровой гражданственности (Digital Citizenship) охватывает учащихся с уровня K по 5-й и обучает основам интернет-безопасности.",
+      "reason": "Выдержка подтверждает возрастную категорию и название курса, но не содержит формулировки про обучение 'основам интернет-безопасности'."
+    },
+    {
+      "id": "clm-b52f311d2888",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Платформа поддерживает работу на устройствах iPad, iPhone, а также через веб-браузеры на компьютерах и Chromebook.",
+      "reason": "В выдержке упоминаются iPad, iPhone и веб, но устройство Chromebook напрямую не названо (хотя может подразумеваться под 'any computer')."
+    },
+    {
+      "id": "clm-970fda6ad873",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Школьный план Premium ограничен количеством учащихся до 250 человек и временем доступа с 7 утра до 4 часов водного времени.",
+      "reason": "В утверждении упоминается время до '4 часов водного времени', что искажает оригинал (4 PM)."
+    },
+    {
+      "id": "clm-71d4db172a63",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Некоторые курсы Tynker являются платными, поэтому рекомендуется проверить доступность контента перед планированием учебного модуля.",
+      "reason": "В отрывке упоминаются платные курсы, но ничего не сказано конкретно про Tynker."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-kodable-1",
+    "itemId": "kodable",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Kodable: draft v1 (22 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-ae435106f035",
+      "clm-24b7d933ac4a",
+      "clm-82ea452be450",
+      "clm-dfc6d2a30162",
+      "clm-c36d1501fac8",
+      "clm-8fa3714a33d5",
+      "clm-e71edad34bb9",
+      "clm-2b14344fe06a",
+      "clm-5631ae1e37d0",
+      "clm-1cde2a07d128",
+      "clm-6a2bddbbb8b5",
+      "clm-642da353b63b",
+      "clm-34889d92a3ae",
+      "clm-296ce3b2beb4",
+      "clm-c8b24a02ee99",
+      "clm-0f75a08efff4",
+      "clm-8a07eef1282d",
+      "clm-3793ef287c5a",
+      "clm-d202f27db105",
+      "clm-1d40ec421772",
+      "clm-9fe0e1ad37c3",
+      "clm-784111a6978a"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2026-12-31T02:30:24Z"
+  }
+}

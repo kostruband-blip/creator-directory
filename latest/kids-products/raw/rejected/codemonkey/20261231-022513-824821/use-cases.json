@@ -1,0 +1,252 @@
+{
+  "run_id": "20261231-022513-824821",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок хочет научиться программировать с нуля, но традиционный синтаксис кажется слишком сложным и скучным.",
+      "target_user": "Дети и подростки от 5 до 14 лет",
+      "workflow": [
+        "Открыть игровую среду и выбрать подходящий курс, например, вводное приложение для дошкольников или текстовую игру для старших детей.",
+        "Подумать над решением задачи и перетащить или написать необходимые блоки команд в специальной области кодирования.",
+        "Нажать кнопку «Воспроизвести» (Play) или «Запустить», чтобы проверить выполнение кода и собрать бананы или дойти до цели."
+      ],
+      "expected_output": "Успешное прохождение игровых уровней, сбор бананов, получение звездной оценки и овладение реальными языками программирования, такими как CoffeeScript и Python.",
+      "required_features": [
+        "Геймифицированная среда",
+        "Блочное и текстовое программирование",
+        "Автоматическая проверка кода"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.codemonkey.com/",
+          "source_type": "official",
+          "exact_quote": "Children and teenagers learn block-based and text-based coding through an engaging game-like environment.",
+          "supports": "Обучение детей и подростков через геймифицированную среду.",
+          "request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+          "run_id": "20261231-022513-824821",
+          "material_id": "3a569d7704dceb247475994177242f6f73d6cfe9a3924b0cfacac80727926cf5",
+          "body_sha256": "2b98f9a02a9a9ba25cfc45664f261d3e7a0bd6c27aeb3efc45a23ab1f7e21713",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+            "run_id": "20261231-022513-824821",
+            "attempt_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+            "url": "https://www.codemonkey.com/",
+            "requested_url": "https://www.codemonkey.com/",
+            "final_url": "https://www.codemonkey.com/",
+            "via": "direct",
+            "transport_url": "https://www.codemonkey.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:25:17 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:25:17 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 590444,
+            "sha256": "2b98f9a02a9a9ba25cfc45664f261d3e7a0bd6c27aeb3efc45a23ab1f7e21713",
+            "body_file": "/var/lib/megacatalog-kids-products/research/codemonkey/gemini-runs/20261231-022513-824821/raw-http/20261231-022513-824821-22316168e7ee1597a25b-560813220d64256c4626b9c6ad4887bc6e39-2574e8f594c3c385-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:25:17Z",
+            "elapsed_ms": 112,
+            "error": null,
+            "outcome": "received",
+            "url_id": "49078ab5b27a8a842698c933126a1655900ed10b734c592d5ba95b853a06a674",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.codemonkey.com/",
+          "source_type": "official",
+          "exact_quote": "CodeMonkey is an AWARD-WINNING online platform that teaches kids real coding languages like CoffeeScript and Python.",
+          "supports": "Изучение реальных языков программирования.",
+          "request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+          "run_id": "20261231-022513-824821",
+          "material_id": "3a569d7704dceb247475994177242f6f73d6cfe9a3924b0cfacac80727926cf5",
+          "body_sha256": "2b98f9a02a9a9ba25cfc45664f261d3e7a0bd6c27aeb3efc45a23ab1f7e21713",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+            "run_id": "20261231-022513-824821",
+            "attempt_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022513-824821:22316168e7ee1597a25b:560813220d64256c4626b9c6ad4887bc6e39e9aa91a1e3fc1249f95ed262ffa2:codemonkey:0",
+            "url": "https://www.codemonkey.com/",
+            "requested_url": "https://www.codemonkey.com/",
+            "final_url": "https://www.codemonkey.com/",
+            "via": "direct",
+            "transport_url": "https://www.codemonkey.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:25:17 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:25:17 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 590444,
+            "sha256": "2b98f9a02a9a9ba25cfc45664f261d3e7a0bd6c27aeb3efc45a23ab1f7e21713",
+            "body_file": "/var/lib/megacatalog-kids-products/research/codemonkey/gemini-runs/20261231-022513-824821/raw-http/20261231-022513-824821-22316168e7ee1597a25b-560813220d64256c4626b9c6ad4887bc6e39-2574e8f594c3c385-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:25:17Z",
+            "elapsed_ms": 112,
+            "error": null,
+            "outcome": "received",
+            "url_id": "49078ab5b27a8a842698c933126a1655900ed10b734c592d5ba95b853a06a674",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учителю нужно легко и без предварительного опыта в информатике проводить уроки программирования для класса.",
+      "target_user": "Школьные учителя и преподаватели",
+      "workflow": [
+        "Зарегистрировать класс и создать учетные записи для индивидуальных учеников через панель управления учителя.",
+        "Использовать готовые планы уроков, видеоуроки и подробные материалы учебной программы пошагово.",
+        "Отслеживать прогресс учащихся в режиме реального времени и использовать готовые ответы к заданиям для проверки."
+      ],
+      "expected_output": "Проведенные без стресса уроки информатики, автоматизированная проверка заданий и полный контроль над успеваемостью класса через специальную панель управления.",
+      "required_features": [
+        "Панель управления классом",
+        "Планы уроков",
+        "Автоматическое оценивание",
+        "Готовые решения для заданий"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.codemonkey.com/faq/",
+          "source_type": "official",
+          "exact_quote": "We provide a unique curriculum that accompanies the teaching process step-by-step, and also a teacher’s dashboard where you can keep track of your students progress in real time, as well as see the actual code they wrote. We also provide a cheat-sheet so you’ll have the solutions to all challenges.",
+          "supports": "Инструменты для учителей: пошаговая учебная программа, панель управления и ответы на задачи.",
+          "request_id": "20261231-022513-824821:22316168e7ee1597a25b:47dd82580781c882544d4821049e69a9b2aaf87ada67c77c0153ff5bee05a626:codemonkey:6",
+          "run_id": "20261231-022513-824821",
+          "material_id": "09818bf4ed7adde9a1c5b866e9a7fdfe5099a66f53bdf1810b3504f4a028f9bd",
+          "body_sha256": "b0e7acc4de3bcdc34feaa7312b26b1c87fa2f4017ed48571dd626790883ef4e0",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022513-824821:22316168e7ee1597a25b:47dd82580781c882544d4821049e69a9b2aaf87ada67c77c0153ff5bee05a626:codemonkey:6",
+            "run_id": "20261231-022513-824821",
+            "attempt_id": "20261231-022513-824821:22316168e7ee1597a25b:47dd82580781c882544d4821049e69a9b2aaf87ada67c77c0153ff5bee05a626:codemonkey:6:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022513-824821:22316168e7ee1597a25b:47dd82580781c882544d4821049e69a9b2aaf87ada67c77c0153ff5bee05a626:codemonkey:6",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022513-824821:22316168e7ee1597a25b:47dd82580781c882544d4821049e69a9b2aaf87ada67c77c0153ff5bee05a626:codemonkey:6",
+            "url": "https://www.codemonkey.com/faq/",
+            "requested_url": "https://www.codemonkey.com/faq/",
+            "final_url": "https://www.codemonkey.com/faq/",
+            "via": "direct",
+            "transport_url": "https://www.codemonkey.com/faq/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:25:23 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:25:23 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 422786,
+            "sha256": "b0e7acc4de3bcdc34feaa7312b26b1c87fa2f4017ed48571dd626790883ef4e0",
+            "body_file": "/var/lib/megacatalog-kids-products/research/codemonkey/gemini-runs/20261231-022513-824821/raw-http/20261231-022513-824821-22316168e7ee1597a25b-47dd82580781c882544d4821049e69a9b2aa-3a329fb37a21ca2c-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:25:23Z",
+            "elapsed_ms": 401,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5d3d9deee4ce9ccd7ae91b94ad3ad32cd007e8aa7b444cf623abc9aef3e3a5c2",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.codemonkey.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Blockly / Scratch",
+        "candidate_name": "Blockly / Scratch",
+        "candidate_url": null,
+        "source_url": "https://www.codemonkey.com/",
+        "checked_at": "2026-12-31T02:30:04Z",
+        "quote": "For beginners, block-based languages like Blockly or Scratch are ideal because they help children grasp fundamental logic without worrying about syntax.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

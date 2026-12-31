@@ -1,0 +1,181 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "kodable",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/capability.attempt-0.txt",
+      "response_hash": "8272ba7851c1f0a09f152d5c2925205b125bc836904958899ce0434257b2ee50",
+      "received_at": "2026-12-31T02:28:57Z",
+      "bytes": 5990,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "kodable",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/pricing.attempt-0.txt",
+      "response_hash": "e0bdeb4084723c61a99457d9f9e43ba3893535bd158bd75509271f42c6ad3bce",
+      "received_at": "2026-12-31T02:29:12Z",
+      "bytes": 3082,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 6
+    },
+    {
+      "item_id": "kodable",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/limit.attempt-0.txt",
+      "response_hash": "b524293aa927716251005c98b482208394daa12e1d2ea98481d4b9f39ed35ee3",
+      "received_at": "2026-12-31T02:29:24Z",
+      "bytes": 4440,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "kodable",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/audience.attempt-0.txt",
+      "response_hash": "d6e971f416cee3e2ff589c1f8d657f88f7565c2c0cf7aaaff48a939b2ed2e4c1",
+      "received_at": "2026-12-31T02:29:34Z",
+      "bytes": 4677,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "kodable",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/caveat.attempt-0.txt",
+      "response_hash": "dd5b46f823bb14796894dfef3bab055e0c6f267003937bf1124caa52cc66d870",
+      "received_at": "2026-12-31T02:29:41Z",
+      "bytes": 3209,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "kodable",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/caveat.attempt-1.txt",
+      "response_hash": "c42b141365537dcab60c9c18b788636d224fdca972eaa61d60bb8aae08f865ca",
+      "received_at": "2026-12-31T02:29:48Z",
+      "bytes": 3960,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "kodable",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/alternative.attempt-0.txt",
+      "response_hash": "6dd1ce9478100e079b88d180d9247dd1a36092b21d2a3c1e6d80ef2246da4aed",
+      "received_at": "2026-12-31T02:29:56Z",
+      "bytes": 4860,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

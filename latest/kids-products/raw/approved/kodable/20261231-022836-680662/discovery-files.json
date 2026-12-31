@@ -1,0 +1,324 @@
+[
+  {
+    "url": "https://www.kodable.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "000ed0b3dbc95b793b6aec2b6338f9b25a57d222085bca477e578fdc04b1c1c9",
+    "run_id": "20261231-022836-680662",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.kodable.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.kodable.com/robots.txt",
+        "elapsed_ms": 598,
+        "outcome": "received",
+        "request_id": "000ed0b3dbc95b793b6aec2b6338f9b25a57d222085bca477e578fdc04b1c1c9",
+        "root_request_id": "000ed0b3dbc95b793b6aec2b6338f9b25a57d222085bca477e578fdc04b1c1c9",
+        "attempt_request_id": "000ed0b3dbc95b793b6aec2b6338f9b25a57d222085bca477e578fdc04b1c1c9",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4e97c24e24b5f4df4cd3dd543f0d7307980378975c915cf64e2e7c8e5e08030e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/000ed0b3dbc95b793b6aec2b6338f9b25a57d222085bca477e578fdc04b1c1c9-5ec1c4cf221f934c-0.body",
+      "bytes": 44,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://www.kodable.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "40fa59a22846528a54359a8c2be1352a56345383f09c2385686e04a4f5016d3b",
+    "run_id": "20261231-022836-680662",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.kodable.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.kodable.com/sitemap.xml",
+        "elapsed_ms": 590,
+        "outcome": "received",
+        "request_id": "40fa59a22846528a54359a8c2be1352a56345383f09c2385686e04a4f5016d3b",
+        "root_request_id": "40fa59a22846528a54359a8c2be1352a56345383f09c2385686e04a4f5016d3b",
+        "attempt_request_id": "40fa59a22846528a54359a8c2be1352a56345383f09c2385686e04a4f5016d3b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "38674c7c919b9a8667531accdd02dddf26fa08b2f86a4bf61231b388b66b58b2",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/40fa59a22846528a54359a8c2be1352a56345383f09c2385686e04a4f5016d3b-993df6863c6a3747-0.body",
+      "bytes": 40840,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.kodable.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 362
+  },
+  {
+    "url": "https://www.kodable.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "93472ddd67b98bab3db92d92498de64c7211a23516d114e2a37d1256a81cfa78",
+    "run_id": "20261231-022836-680662",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "93472ddd67b98bab3db92d92498de64c7211a23516d114e2a37d1256a81cfa78",
+        "root_request_id": "93472ddd67b98bab3db92d92498de64c7211a23516d114e2a37d1256a81cfa78",
+        "attempt_request_id": "93472ddd67b98bab3db92d92498de64c7211a23516d114e2a37d1256a81cfa78",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.kodable.com/sitemap_index.xml",
+        "received_at": "2026-12-31T02:28:38Z",
+        "elapsed_ms": 504,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "0d5590860cb9c8e7022da1302fa9052c3845fa0c64ec55614fed9064c8823236",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/93472ddd67b98bab3db92d92498de64c7211a23516d114e2a37d1256a81cfa78-ff92a102b366c5c5-0.body",
+      "bytes": 16010,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.kodable.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.kodable.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1c24954a485545a09116c485d54b7eac8b9b09d5fa5376339ff05e7200903bab",
+    "run_id": "20261231-022836-680662",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "1c24954a485545a09116c485d54b7eac8b9b09d5fa5376339ff05e7200903bab",
+        "root_request_id": "1c24954a485545a09116c485d54b7eac8b9b09d5fa5376339ff05e7200903bab",
+        "attempt_request_id": "1c24954a485545a09116c485d54b7eac8b9b09d5fa5376339ff05e7200903bab",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.kodable.com/sitemap-index.xml",
+        "received_at": "2026-12-31T02:28:39Z",
+        "elapsed_ms": 490,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "0d5590860cb9c8e7022da1302fa9052c3845fa0c64ec55614fed9064c8823236",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/1c24954a485545a09116c485d54b7eac8b9b09d5fa5376339ff05e7200903bab-eb0062e3bd1e5d3b-0.body",
+      "bytes": 16010,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.kodable.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://support.kodable.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "cbbdd02da2e6422da1cf0bb829eee9d61c2c0d2c0fb58942c83734f511f06032",
+    "run_id": "20261231-022836-680662",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://support.kodable.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://support.kodable.com/robots.txt",
+        "elapsed_ms": 637,
+        "outcome": "received",
+        "request_id": "cbbdd02da2e6422da1cf0bb829eee9d61c2c0d2c0fb58942c83734f511f06032",
+        "root_request_id": "cbbdd02da2e6422da1cf0bb829eee9d61c2c0d2c0fb58942c83734f511f06032",
+        "attempt_request_id": "cbbdd02da2e6422da1cf0bb829eee9d61c2c0d2c0fb58942c83734f511f06032",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "77d8e6ddffcc8a11ae3a8b7e71429914d729066c1df9e005812ab1dbeb93f9db",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/cbbdd02da2e6422da1cf0bb829eee9d61c2c0d2c0fb58942c83734f511f06032-4ddf4dd341f565de-0.body",
+      "bytes": 90,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 2
+  },
+  {
+    "url": "https://dashboard.kodable.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "d2b718b52da37603b5ef57f54955b5e5dfa4abef1ec25015eeed583575d955c3",
+    "run_id": "20261231-022836-680662",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://dashboard.kodable.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://dashboard.kodable.com/robots.txt",
+        "elapsed_ms": 424,
+        "outcome": "received",
+        "request_id": "d2b718b52da37603b5ef57f54955b5e5dfa4abef1ec25015eeed583575d955c3",
+        "root_request_id": "d2b718b52da37603b5ef57f54955b5e5dfa4abef1ec25015eeed583575d955c3",
+        "attempt_request_id": "d2b718b52da37603b5ef57f54955b5e5dfa4abef1ec25015eeed583575d955c3",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5f806274399abc3a7c02f9fa087c1f1d836e2196012078d097b03401625816ea",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/d2b718b52da37603b5ef57f54955b5e5dfa4abef1ec25015eeed583575d955c3-6696a91b833d43d4-0.body",
+      "bytes": 259,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://game.kodable.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "6bbe49793d8a5e6dd259efb7f0d23adc4069919ad0656d6fdf63d6666ea3bfc1",
+    "run_id": "20261231-022836-680662",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://game.kodable.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://game.kodable.com/robots.txt",
+        "elapsed_ms": 417,
+        "outcome": "received",
+        "request_id": "6bbe49793d8a5e6dd259efb7f0d23adc4069919ad0656d6fdf63d6666ea3bfc1",
+        "root_request_id": "6bbe49793d8a5e6dd259efb7f0d23adc4069919ad0656d6fdf63d6666ea3bfc1",
+        "attempt_request_id": "6bbe49793d8a5e6dd259efb7f0d23adc4069919ad0656d6fdf63d6666ea3bfc1",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c0a620fa68452ba3539a077ac2c52db679c6a8dc33aec1713fe7fcd20b388622",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/6bbe49793d8a5e6dd259efb7f0d23adc4069919ad0656d6fdf63d6666ea3bfc1-08c663d9e3716a23-0.body",
+      "bytes": 570,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 1
+  },
+  {
+    "url": "https://kodable.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "a9c5464d5de802a61f294618c9d64825ea9b9fca21bac538b8e70dd9dd59a510",
+    "run_id": "20261231-022836-680662",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.kodable.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://kodable.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.kodable.com/robots.txt",
+        "elapsed_ms": 80,
+        "outcome": "received",
+        "request_id": "a9c5464d5de802a61f294618c9d64825ea9b9fca21bac538b8e70dd9dd59a510",
+        "root_request_id": "a9c5464d5de802a61f294618c9d64825ea9b9fca21bac538b8e70dd9dd59a510",
+        "attempt_request_id": "a9c5464d5de802a61f294618c9d64825ea9b9fca21bac538b8e70dd9dd59a510",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4e97c24e24b5f4df4cd3dd543f0d7307980378975c915cf64e2e7c8e5e08030e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/a9c5464d5de802a61f294618c9d64825ea9b9fca21bac538b8e70dd9dd59a510-36ddfaf1fd55ea36-1.body",
+      "bytes": 44,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://resources.kodable.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "a7a9573e46f9c15b5ff44121f628ea875e8e4e14fde97e1f0d759e2e1db15f97",
+    "run_id": "20261231-022836-680662",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://resources.kodable.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://resources.kodable.com/robots.txt",
+        "elapsed_ms": 429,
+        "outcome": "received",
+        "request_id": "a7a9573e46f9c15b5ff44121f628ea875e8e4e14fde97e1f0d759e2e1db15f97",
+        "root_request_id": "a7a9573e46f9c15b5ff44121f628ea875e8e4e14fde97e1f0d759e2e1db15f97",
+        "attempt_request_id": "a7a9573e46f9c15b5ff44121f628ea875e8e4e14fde97e1f0d759e2e1db15f97",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "efdb5938a9736727f5cce2b60355588e4fa541d19d022d222d8a09b8efd5dcce",
+      "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/a7a9573e46f9c15b5ff44121f628ea875e8e4e14fde97e1f0d759e2e1db15f97-37df0a1e8cfe1e44-0.body",
+      "bytes": 25,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 1
+  }
+]

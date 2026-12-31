@@ -1,0 +1,337 @@
+{
+  "run_id": "20261231-022836-680662",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет полезно и безопасно занять ребенка от 4 до 10 лет экранным временем, обучая его программированию и цифровой грамотности в увлекательной форме без необходимости сидеть рядом.",
+      "target_user": "Родители детей в возрасте 4-10 лет",
+      "workflow": [
+        "Оформите подписку или начните бесплатный 7-дневный пробный период (Free 7-day trial) на сайте.",
+        "Создайте до 4 детских профилей и запустите приложение на iPad, iPhone или в любом веб-браузере.",
+        "Ребенок начинает обучение самостоятельно: проходит визуальные головоломки без необходимости уметь читать, а родители могут отслеживать его прогресс через специальную панель управления."
+      ],
+      "expected_output": "Ребенок осваивает базовые навыки программирования, логики, набора текста и цифровой безопасности, а родитель получает безопасную среду без рекламы и отчетность по успеваемости.",
+      "required_features": [
+        "Kodable Basics",
+        "Kodable Creator",
+        "Kodable Typing",
+        "Parent Dashboard"
+      ],
+      "limitations": [
+        "Бесплатный пробный период ограничен 7 днями, после чего требуется платная подписка."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.30)",
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.kodable.com/parents",
+          "source_type": "official",
+          "exact_quote": "Ages 4-10 · Coding, Typing & More Turn screen time into coding & typing skills Games your kids will ask to play — one subscription covers everything, at home or on the go. Try Free for 7 Days See How It Works Cancel anytime",
+          "supports": "Описывает возрастной диапазон, формат подписки и пробный период для родителей.",
+          "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+          "run_id": "20261231-022836-680662",
+          "material_id": "361d547aded309b1956c6c679b9b5503f8e84f81ae8d74ac78fcae387f22f676",
+          "body_sha256": "d03f74933024112d045fa3c8f99a4f1425b7d394684f782b6300b58de471cef8",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+            "run_id": "20261231-022836-680662",
+            "attempt_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+            "url": "https://www.kodable.com/parents",
+            "requested_url": "https://www.kodable.com/parents",
+            "final_url": "https://www.kodable.com/parents",
+            "via": "direct",
+            "transport_url": "https://www.kodable.com/parents",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:41 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:41 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 66517,
+            "sha256": "d03f74933024112d045fa3c8f99a4f1425b7d394684f782b6300b58de471cef8",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/20261231-022836-680662-fb380cb3e5d6e68d4f0f-c9ac996a91fdee3dcdcb869539819ccef0ff-784143938cd7a5c4-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:28:41Z",
+            "elapsed_ms": 597,
+            "error": null,
+            "outcome": "received",
+            "url_id": "45b2a4b4b6ebd2cf8e788dc5cd40cb278ce61b186ba0a2a8f472537ad5526612",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.kodable.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.kodable.com/parents",
+          "source_type": "official",
+          "exact_quote": "Up to 4 child profiles.",
+          "supports": "Подтверждает поддержку до 4 детских профилей в рамках одной подписки.",
+          "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+          "run_id": "20261231-022836-680662",
+          "material_id": "361d547aded309b1956c6c679b9b5503f8e84f81ae8d74ac78fcae387f22f676",
+          "body_sha256": "d03f74933024112d045fa3c8f99a4f1425b7d394684f782b6300b58de471cef8",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+            "run_id": "20261231-022836-680662",
+            "attempt_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:c9ac996a91fdee3dcdcb869539819ccef0ff820993039f453ffd54b00773d83b:kodable:4",
+            "url": "https://www.kodable.com/parents",
+            "requested_url": "https://www.kodable.com/parents",
+            "final_url": "https://www.kodable.com/parents",
+            "via": "direct",
+            "transport_url": "https://www.kodable.com/parents",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:41 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:41 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 66517,
+            "sha256": "d03f74933024112d045fa3c8f99a4f1425b7d394684f782b6300b58de471cef8",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/20261231-022836-680662-fb380cb3e5d6e68d4f0f-c9ac996a91fdee3dcdcb869539819ccef0ff-784143938cd7a5c4-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:28:41Z",
+            "elapsed_ms": 597,
+            "error": null,
+            "outcome": "received",
+            "url_id": "45b2a4b4b6ebd2cf8e788dc5cd40cb278ce61b186ba0a2a8f472537ad5526612",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.kodable.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Учителю начальных классов нужно внедрить стандартизированную программу по информатике и программированию для учеников K-5 без предварительной подготовки и сложных технических настроек.",
+      "target_user": "Учителя начальных школ и преподаватели STEM",
+      "workflow": [
+        "Создайте бесплатный аккаунт учителя и добавьте учащихся с помощью Google Classroom, Clever или кодов класса.",
+        "Используйте готовые пошаговые планы уроков и упражнения без предварительной подготовки (Zero prep from you).",
+        "Следите за прогрессом каждого ученика, его результатами и переходом к следующим темам через учительскую панель управления (teacher dashboard)."
+      ],
+      "expected_output": "Учащиеся осваивают ключевые навыки информатики (от кодинга до набора текста), а преподаватель получает полный отчет об успеваемости и прохождении стандартов.",
+      "required_features": [
+        "Teacher Dashboard",
+        "Google Classroom and Clever rostering",
+        "K-5 Curriculum",
+        "Lesson plans"
+      ],
+      "limitations": [
+        "Бесплатный аккаунт учителя предоставляет доступ к базовой программе, в то время как расширенный контент и инструменты администрирования уровня школы доступны в рамках платных планов Kodable School."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.kodable.com/",
+          "source_type": "official",
+          "exact_quote": "Sign up & roster Create your free account and add students — with Google Classroom, Clever, or class codes.",
+          "supports": "Показывает способ регистрации преподавателя и добавления учеников.",
+          "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+          "run_id": "20261231-022836-680662",
+          "material_id": "676e1529640ee15a52fe946d7958c9487a0ba13b7b6a784a7d88bd4a904e6194",
+          "body_sha256": "14f8b04e984bc0d1b4734d94ae545df3c537830a71c174951b96b4d0ce76164e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+            "run_id": "20261231-022836-680662",
+            "attempt_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+            "url": "https://www.kodable.com/",
+            "requested_url": "https://www.kodable.com/",
+            "final_url": "https://www.kodable.com/",
+            "via": "direct",
+            "transport_url": "https://www.kodable.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:39 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:39 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 48622,
+            "sha256": "14f8b04e984bc0d1b4734d94ae545df3c537830a71c174951b96b4d0ce76164e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/20261231-022836-680662-fb380cb3e5d6e68d4f0f-bc7b168b850f1d1bc60a0b6b8d83f4972b8f-9fcf7f5b34adace9-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:28:39Z",
+            "elapsed_ms": 316,
+            "error": null,
+            "outcome": "received",
+            "url_id": "0c9f891a69228763a82365a0479da2406374047730621d16aaafddcce635f586",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.kodable.com/",
+          "source_type": "official",
+          "exact_quote": "Track progress Your teacher dashboard shows what every student has learned, where they are, and what's next.",
+          "supports": "Описывает функционал отслеживания прогресса на учительской панели.",
+          "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+          "run_id": "20261231-022836-680662",
+          "material_id": "676e1529640ee15a52fe946d7958c9487a0ba13b7b6a784a7d88bd4a904e6194",
+          "body_sha256": "14f8b04e984bc0d1b4734d94ae545df3c537830a71c174951b96b4d0ce76164e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+            "run_id": "20261231-022836-680662",
+            "attempt_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-022836-680662:fb380cb3e5d6e68d4f0f:bc7b168b850f1d1bc60a0b6b8d83f4972b8f15791b12ded8cde0e9238aad8755:kodable:0",
+            "url": "https://www.kodable.com/",
+            "requested_url": "https://www.kodable.com/",
+            "final_url": "https://www.kodable.com/",
+            "via": "direct",
+            "transport_url": "https://www.kodable.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:39 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 18 Dec 2026 19:54:00 GMT",
+              "Date": "Thu, 31 Dec 2026 02:28:39 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 48622,
+            "sha256": "14f8b04e984bc0d1b4734d94ae545df3c537830a71c174951b96b4d0ce76164e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/kodable/gemini-runs/20261231-022836-680662/raw-http/20261231-022836-680662-fb380cb3e5d6e68d4f0f-bc7b168b850f1d1bc60a0b6b8d83f4972b8f-9fcf7f5b34adace9-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:28:39Z",
+            "elapsed_ms": 316,
+            "error": null,
+            "outcome": "received",
+            "url_id": "0c9f891a69228763a82365a0479da2406374047730621d16aaafddcce635f586",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "ScratchJr",
+        "candidate_name": "ScratchJr",
+        "candidate_url": null,
+        "source_url": "https://www.kodable.com/learn/best-scratch-alternatives-for-elementary-stem-teachers",
+        "checked_at": "2026-12-31T02:30:22Z",
+        "quote": "ScratchJr comes from the same family as Scratch, and it's made for ages 5 to 7. Your students snap picture blocks together to make characters move, jump and talk, so they can tell a story without reading much at all.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Blockly Games",
+        "candidate_name": "Blockly Games",
+        "candidate_url": null,
+        "source_url": "https://www.kodable.com/learn/best-scratch-alternatives-for-elementary-stem-teachers",
+        "checked_at": "2026-12-31T02:30:23Z",
+        "quote": "Blockly Games is a short series of puzzles from Google that teaches block coding one idea at a time. There are no accounts and nothing to set up, so it works well for a single lesson.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
