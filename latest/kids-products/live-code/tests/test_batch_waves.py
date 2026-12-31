@@ -227,6 +227,26 @@ class BatchWaveTests(unittest.TestCase):
         summary, registry, _ = self._single(lambda rid: approve_report("x1", "old-run"))
         self.assertEqual(registry.state("x1"), "failed")
 
+    def test_attempt_without_new_run_does_not_read_old_approved_report(self):
+        # Регрессия: попытка не создала новый каталог запуска, а в каталоге прошлого
+        # запуска лежит валидный AUTO_APPROVED-отчёт. Результат — failed (report_missing),
+        # а не auto_approved по чужому запуску.
+        old = self.data / "research" / "x1" / "gemini-runs" / "20261230-000000-x1"
+        old.mkdir(parents=True)
+        (old / "evidence-store-bundle.json").write_text("{}", encoding="utf-8")
+        (old / "draft-report.json").write_text(json.dumps(approve_report("x1", old.name)), encoding="utf-8")
+
+        class NoNewRunRunner(FakeRunner):
+            def process_one(self, candidate_id):
+                self.calls.append(("process_one", candidate_id[len("cid-"):]))
+                return 0
+
+        runner = NoNewRunRunner(self.data, [["x1"]], {"x1": lambda rid: "MISSING"})
+        summary, registry, _ = self._run(runner, _cfg(target=1, waves=1, cands=3))
+        self.assertEqual(registry.state("x1"), "failed")
+        self.assertEqual(summary["failed"], ["x1"])
+        self.assertEqual(summary["new_auto_approved"], 0)
+
     def test_auto_approved_requires_status_consistent_with_decision(self):
         def mismatch(rid):
             r = approve_report("x1", rid)

@@ -1,0 +1,148 @@
+[
+  {
+    "url": "https://www.choremonster.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "636bee9b53fb3bee6d39ee15df6b6b5220cb46d155df080c6da3f3e007a4d60e",
+    "run_id": "20261231-210417-568656",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.choremonster.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.choremonster.com/robots.txt",
+        "elapsed_ms": 38,
+        "outcome": "received",
+        "request_id": "636bee9b53fb3bee6d39ee15df6b6b5220cb46d155df080c6da3f3e007a4d60e",
+        "root_request_id": "636bee9b53fb3bee6d39ee15df6b6b5220cb46d155df080c6da3f3e007a4d60e",
+        "attempt_request_id": "636bee9b53fb3bee6d39ee15df6b6b5220cb46d155df080c6da3f3e007a4d60e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "bd5b6cfdaace1e046519788922dadbb8c69da0d6bffb8c9c7fd37543c8d3bc5d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/choremonster/gemini-runs/20261231-210417-568656/raw-http/636bee9b53fb3bee6d39ee15df6b6b5220cb46d155df080c6da3f3e007a4d60e-ba660310b4441dc7-0.body",
+      "bytes": 144,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 3
+  },
+  {
+    "url": "https://www.choremonster.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "dfc6a90d9716a9fe0460785f03710c9a874e14b6f6491484fabd7cff84d76fa5",
+    "run_id": "20261231-210417-568656",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.choremonster.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.choremonster.com/sitemap.xml",
+        "elapsed_ms": 188,
+        "outcome": "received",
+        "request_id": "dfc6a90d9716a9fe0460785f03710c9a874e14b6f6491484fabd7cff84d76fa5",
+        "root_request_id": "dfc6a90d9716a9fe0460785f03710c9a874e14b6f6491484fabd7cff84d76fa5",
+        "attempt_request_id": "dfc6a90d9716a9fe0460785f03710c9a874e14b6f6491484fabd7cff84d76fa5",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "77608d9e093098c9805b04861c85921f1680ce5cfe8a76dec48efe169d4d4d52",
+      "body_file": "/var/lib/megacatalog-kids-products/research/choremonster/gemini-runs/20261231-210417-568656/raw-http/dfc6a90d9716a9fe0460785f03710c9a874e14b6f6491484fabd7cff84d76fa5-9fd199c7c60719b6-0.body",
+      "bytes": 4870,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.choremonster.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 27
+  },
+  {
+    "url": "https://www.choremonster.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "538373d087e6907b440c32cb899b6c5589ba65272a8367793e5d4d11bb6a3793",
+    "run_id": "20261231-210417-568656",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "538373d087e6907b440c32cb899b6c5589ba65272a8367793e5d4d11bb6a3793",
+        "root_request_id": "538373d087e6907b440c32cb899b6c5589ba65272a8367793e5d4d11bb6a3793",
+        "attempt_request_id": "538373d087e6907b440c32cb899b6c5589ba65272a8367793e5d4d11bb6a3793",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.choremonster.com/sitemap_index.xml",
+        "received_at": "2026-12-31T21:04:17Z",
+        "elapsed_ms": 48,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "d905ce3b7540d2e00aa31e25a27a4c4ebc97b637d5e67b99f3c7fe1d866771f6",
+      "body_file": "/var/lib/megacatalog-kids-products/research/choremonster/gemini-runs/20261231-210417-568656/raw-http/538373d087e6907b440c32cb899b6c5589ba65272a8367793e5d4d11bb6a3793-23ae7a9a01c8d217-0.body",
+      "bytes": 23772,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.choremonster.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.choremonster.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "42165bcdcd743af26cc94e83da223bbe5df9a7bd537fd3274e19933ed2504d45",
+    "run_id": "20261231-210417-568656",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "42165bcdcd743af26cc94e83da223bbe5df9a7bd537fd3274e19933ed2504d45",
+        "root_request_id": "42165bcdcd743af26cc94e83da223bbe5df9a7bd537fd3274e19933ed2504d45",
+        "attempt_request_id": "42165bcdcd743af26cc94e83da223bbe5df9a7bd537fd3274e19933ed2504d45",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.choremonster.com/sitemap-index.xml",
+        "received_at": "2026-12-31T21:04:17Z",
+        "elapsed_ms": 51,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "d905ce3b7540d2e00aa31e25a27a4c4ebc97b637d5e67b99f3c7fe1d866771f6",
+      "body_file": "/var/lib/megacatalog-kids-products/research/choremonster/gemini-runs/20261231-210417-568656/raw-http/42165bcdcd743af26cc94e83da223bbe5df9a7bd537fd3274e19933ed2504d45-5ee85f5b5b3deb28-0.body",
+      "bytes": 23772,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.choremonster.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "run_id": "20261231-210943-690593",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родителям нужно организовать совместный доступ и управление финансами ребенка, когда в воспитании участвуют оба родителя в разводе",
+      "target_user": "Разведенные родители или со-родители",
+      "workflow": [
+        "Откройте родительское приложение Greenlight и нажмите на иконку шестеренки вверху панели управления",
+        "Выберите пункт «Семья» в меню и нажмите «Добавить взрослого»",
+        "Введите имя, адрес электронной почты и номер телефона второго родителя, после чего нажмите «Добавить родителя»"
+      ],
+      "expected_output": "Второй родитель получает приглашение, настраивает собственный вход и может просматривать активность ребенка и одобрять сделки",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+          "source_type": "official",
+          "exact_quote": "Log in to your Greenlight parent app. Tap the gear icon on the top of your dashboard. Select “Family” from the menu. Tap “Add an Adult.” Enter the second parent’s name, email, and phone number. Tap “Add Parent.” They’ll get an invite to join and can set up their own login.",
+          "supports": "Описывает шаги по добавлению второго родителя в качестве авторизованного проверяющего в приложении Greenlight.",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+          "run_id": "20261231-210943-690593",
+          "material_id": "113b4371f932a0ca18911db662a9cf8bb5da4c2b1f63b38445f4bb943ba8bfa4",
+          "body_sha256": "b7d5d061911aa382741d596b7ab931ed89e8ceeb472fc673fd71622eb355ea22",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+            "run_id": "20261231-210943-690593",
+            "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+            "url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+            "requested_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+            "final_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+            "via": "direct",
+            "transport_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 21:10:14 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Date": "Thu, 31 Dec 2026 21:10:14 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 1234857,
+            "sha256": "b7d5d061911aa382741d596b7ab931ed89e8ceeb472fc673fd71622eb355ea22",
+            "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-ae2b23dd4a419eed7e33940a038def97a6ed-4c9373e093930d51-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:10:14Z",
+            "elapsed_ms": 872,
+            "error": null,
+            "outcome": "received",
+            "url_id": "73c9eef34d77ee05789d4d8a93d1def23e749ed250dab57c4e21813eb9faa076",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

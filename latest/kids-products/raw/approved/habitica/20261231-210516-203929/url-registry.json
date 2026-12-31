@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-210516-203929",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "uncovered_categories": [
+      "alternative"
+    ],
+    "added_urls": [
+      {
+        "url": "https://habitica.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://habitica.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/delivery",
+      "/payment",
+      "/return",
+      "/promo",
+      "/goods",
+      "/faq",
+      "/pricing",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "c537058a2e65d16438367b3f6e539002aaab1efe1a0ca6cce87a4ecf563d5196",
+      "normalized_url": "https://habitica.com/",
+      "requested_url": "https://habitica.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://habitica.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:05:16.232257+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://habitica.com"
+        },
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.529759+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://habitica.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "352a5065095fbbe4280a58b4175e1545a0a2402edd739de3f2dd9df301833969",
+      "normalized_url": "https://habitica.com/categories",
+      "requested_url": "https://habitica.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://habitica.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:05:16.823632+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://habitica.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "c0008ee08533517688f262a085f85515893d034e5d82e48de445e136bd700553",
+      "normalized_url": "https://habitica.com/collections",
+      "requested_url": "https://habitica.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://habitica.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:05:16.823233+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://habitica.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "c184fd88b01bbab17813f8df57d09971701349a9e8fafc88df01d24be5aefa10",
+      "normalized_url": "https://habitica.com/stati/community-guidelines",
+      "requested_url": "https://habitica.com/stati/community-guidelines",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "community",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.530390+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://habitica.com/stati/community-guidelines"
+        }
+      ]
+    },
+    {
+      "url_id": "1815f6feb4dbb1ac2c10952c0daee6009150f63f4c6f0f94d6823fb685830576",
+      "normalized_url": "https://habitica.com/static/contact",
+      "requested_url": "https://habitica.com/static/contact",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.530557+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://habitica.com/static/contact"
+        }
+      ]
+    },
+    {
+      "url_id": "e183af29d1e3e57fd99cbc788d827d81afeb770380738e60dedc5136c0cddae9",
+      "normalized_url": "https://habitica.com/static/faq",
+      "requested_url": "https://habitica.com/static/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.530757+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://habitica.com/static/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "9c937d7fc5a48dfa7dc142c2dd210a6990c0177e536fd04569cd241579c23559",
+      "normalized_url": "https://habitica.com/static/features",
+      "requested_url": "https://habitica.com/static/features",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "features",
+      "expected_categories": [
+        "capability"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.530926+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://habitica.com/static/features"
+        }
+      ]
+    },
+    {
+      "url_id": "26801ed28f8298f0cf788ac86c55b471116fe572479a779ff42fa871498fae14",
+      "normalized_url": "https://habitica.com/static/group-plans",
+      "requested_url": "https://habitica.com/static/group-plans",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.531080+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://habitica.com/static/group-plans"
+        }
+      ]
+    },
+    {
+      "url_id": "a64857e22afb6516092305e1d55047587e72689a30a4ba7da5590e7845ac4d1d",
+      "normalized_url": "https://habitica.com/static/login",
+      "requested_url": "https://habitica.com/static/login",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.529942+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://habitica.com/static/login"
+        }
+      ]
+    },
+    {
+      "url_id": "0faa66214028bd82ebc27fe90605bfaf15c9381e1089ab024c3595a397b409a0",
+      "normalized_url": "https://habitica.com/static/news",
+      "requested_url": "https://habitica.com/static/news",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "news",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.531302+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://habitica.com/static/news"
+        }
+      ]
+    },
+    {
+      "url_id": "90858a65b7e4d3165494acc4e1cc484936e3f8739902ed022434805407c147dd",
+      "normalized_url": "https://habitica.com/static/overview",
+      "requested_url": "https://habitica.com/static/overview",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.531470+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://habitica.com/static/overview"
+        }
+      ]
+    },
+    {
+      "url_id": "4393b0f3b0025ac5c509106c82ef4ac7b2afe236d90bbd44f14711d2f487cfce",
+      "normalized_url": "https://habitica.com/static/press-kit",
+      "requested_url": "https://habitica.com/static/press-kit",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "news",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.531633+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://habitica.com/static/press-kit"
+        }
+      ]
+    },
+    {
+      "url_id": "413c45c17ef5e7eba7a0bb9d6892822db4b35786d546e682a991ed841bab1ee2",
+      "normalized_url": "https://habitica.com/static/privacy",
+      "requested_url": "https://habitica.com/static/privacy",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.531783+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://habitica.com/static/privacy"
+        }
+      ]
+    },
+    {
+      "url_id": "aeaafc4f49dbb50ed246535a295c1cdac38c6e6c8dfcc45e7c6f7c197cff3eb8",
+      "normalized_url": "https://habitica.com/static/register",
+      "requested_url": "https://habitica.com/static/register",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.530210+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://habitica.com/static/register"
+        }
+      ]
+    },
+    {
+      "url_id": "d4010405540075ccead53cae4bf8e7a7570fabd0d8a0477f344cc4c8e1fa8e73",
+      "normalized_url": "https://habitica.com/static/terms",
+      "requested_url": "https://habitica.com/static/terms",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_27",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://habitica.com/sitemap.xml",
+          "source_sitemap_url": "https://habitica.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:05:16.531928+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://habitica.com/static/terms"
+        }
+      ]
+    }
+  ]
+}

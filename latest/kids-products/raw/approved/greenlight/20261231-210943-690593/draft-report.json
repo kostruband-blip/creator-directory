@@ -1,0 +1,137 @@
+{
+  "slug": "greenlight",
+  "itemName": "Greenlight",
+  "runId": "20261231-210943-690593",
+  "evaluatedAt": "2026-12-31T21:15:18Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 1,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 5,
+    "run_id": "20261231-210943-690593"
+  },
+  "publishable": false,
+  "supportedCount": 27,
+  "rejectedCount": 1,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 28,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 27,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Greenlight помогает родителям управлять семейными финансами и защищать близких, объединяя в одном сервисе дебетовые карты для детей и инструменты безопасности. Здесь можно оформить единую подписку сразу на всю семью, подключив до десяти детей.",
+    "pros": [
+      "Дети учатся инвестировать с родительского одобрения всего от 1 доллара.",
+      "Встроенная игра Level Up помогает разбираться в финансовой грамотности через викторины.",
+      "Главный владелец счёта может подключить до пяти взрослых помощников для управления детскими аккаунтами."
+    ],
+    "tradeoffs": [
+      "Инвестиции не застрахованы FDIC и связаны с риском потери капитала.",
+      "Дети младше 13 лет не допускаются к использованию чат-бота и помощника Bo.",
+      "Функции безопасности вроде геолокации и отчётов о вождении требуют постоянного подключения к интернету и доступа к датчикам телефона."
+    ],
+    "verdict": "Сервис подойдёт семьям, которые хотят обучать детей обращению с деньгами и держать под контролем семейный бюджет. Тем, кто ищет классический застрахованный банк или персональные финансовые советы, стоит учитывать, что Greenlight работает как финансово-технологическая компания через банк-партнер.",
+    "faq": [
+      {
+        "q": "Сколько стоит подписка и сколько детей можно подключить?",
+        "a": "Планы подписки начинаются с 5.99 долларов в месяц для всей семьи, и в них входит обслуживание до десяти детей."
+      },
+      {
+        "q": "Могут ли дети до 13 лет пользоваться всеми функциями?",
+        "a": "Дети младше 13 лет не допускаются к использованию помощника Bo, и сервис не собирает их персональные данные намеренно."
+      },
+      {
+        "q": "Когда списывается первый платёж после регистрации?",
+        "a": "Первый платеж списывается с родительского кошелька через семь дней после успешной регистрации."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 27. Подтверждённых шагов сценариев нет. Источников загружено: 22; проверено 2026-12-31.",
+    "claim_verification": {
+      "supported_claims": 27
+    },
+    "run_id": "20261231-210943-690593",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-c01b7ac116db",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Чат-бот Bo от Greenlight на базе SMS предлагает образовательные финансовые игры, включая Stock Showdown и финансовые викторины.",
+      "reason": "В выдержке не упоминается, что чат-бот Bo работает именно на базе SMS или что он доступен через SMS."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-greenlight-1",
+    "itemId": "greenlight",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Greenlight: draft v1 (27 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-9113509a4a36",
+      "clm-f86d17eb5443",
+      "clm-59b94ec46f24",
+      "clm-fd38f0ea835e",
+      "clm-2eec9234d173",
+      "clm-83fefec16640",
+      "clm-f27feaf662c3",
+      "clm-c60b8ce1a9c1",
+      "clm-deb8bfcdfd36",
+      "clm-129652edde4a",
+      "clm-d98174051cea",
+      "clm-7059bfc74cf5",
+      "clm-f1d2375ae96f",
+      "clm-e74b140418c4",
+      "clm-fccbfea61004",
+      "clm-3d3aeef5e25c",
+      "clm-a1ab195440ff",
+      "clm-b1d523d15312",
+      "clm-c438f14644a6",
+      "clm-19049d91e8b9",
+      "clm-1360b5aac7af",
+      "clm-32b0eeb66f8c",
+      "clm-4d49a3ff893e",
+      "clm-e49fbc42ad91",
+      "clm-bc44b3b4e64a",
+      "clm-11156974c639",
+      "clm-943803d00056"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-31T21:15:18Z"
+  }
+}

@@ -2,20 +2,104 @@
   "slug": "samsung-galaxy-tab-a9-kids-edition",
   "itemName": "Samsung Galaxy Tab A9 Kids Edition",
   "runId": "20261231-114129-159797",
-  "evaluatedAt": "2026-12-31T15:11:24Z",
+  "evaluatedAt": "2026-12-31T21:15:18Z",
   "reviewer": "auto_policy",
   "status": "QUARANTINED",
   "content_quality_status": "missing",
-  "humanization_status": "missing",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 1,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 5,
+    "run_id": "20261231-114129-159797"
+  },
   "publishable": false,
-  "editorial_failure": "editorial writer exited with status 1",
-  "editorial_status": "generation_failed",
-  "editorial_error_code": "EDITORIAL_WRITER_FAILED",
+  "supportedCount": 0,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "CardVersion contains no linked factual Claims",
+    "Required sections lacking supported Claim coverage: capability, limit, pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Required section lacks current supported coverage: limit",
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
   "semantic_status": "not_required",
   "semantic_claim_count": 0,
   "semantic_verifier_ran": false,
   "semantic_entailed_count": 0,
   "semantic_pre_verifier_rejections": [],
   "semanticVerifierFailed": false,
-  "semanticVerifierReason": null
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Специальная детская версия планшета создана для самых маленьких пользователей и их спокойных родителей. Устройство помогает занять ребёнка любимыми мультфильмами и играми в любой обстановке.",
+    "pros": [
+      "Внутри уже установлены развивающие игры и красочные приложения",
+      "Родителям удобно следить за тем, сколько времени ребёнок проводит за экраном"
+    ],
+    "tradeoffs": [
+      "В комплекте нет адаптера питания — заряжать планшет придётся от уже имеющихся в доме блоков"
+    ],
+    "verdict": "Хороший выбор для семей, которым нужен отдельный понятный планшет для ребёнка с готовыми развлечениями. Тем, кому принципиально наличие зарядки в коробке, стоит учесть эту особенность.",
+    "faq": [
+      {
+        "q": "А зарядное устройство тоже идёт в комплекте?",
+        "a": "Нет, сетевой адаптер в комплект поставки не входит."
+      },
+      {
+        "q": "Там уже есть что-то интересное для детей?",
+        "a": "Да, на планшете установлены специальные детские приложения и игры."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 0. Подтверждённых шагов сценариев нет. Источников загружено: 12; проверено 2026-12-31.",
+    "claim_verification": {
+      "supported_claims": 0
+    },
+    "run_id": "20261231-114129-159797",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-samsung-galaxy-tab-a9-kids-edition-1",
+    "itemId": "samsung-galaxy-tab-a9-kids-edition",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Samsung Galaxy Tab A9 Kids Edition: draft v1 (0 supported, 0 unverified claims).",
+    "claimIds": [],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-31T21:15:18Z"
+  }
 }

@@ -1,0 +1,212 @@
+{
+  "run_id": "20261231-210622-603261",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители постоянно забывают о расписании детей, спортивных секциях и семейных встречах, из-за чего возникают накладки и путаница в планах.",
+      "target_user": "Многодетные родители и занятые члены семьи",
+      "workflow": [
+        "Создать бесплатный аккаунт на iPhone, Android или веб-сайте",
+        "Пригласить членов семьи, чтобы все могли войти в одну учетную запись",
+        "Ввести расписание на неделю вручную или перенести его из календарей Google, Outlook, Apple Calendar, а также из школьных календарей и спортивных расписаний"
+      ],
+      "expected_output": "Единый семейный календарь, где видно расписание каждого участника, с возможностью настройки напоминаний и отправки писем с расписанием на день или неделю.",
+      "required_features": [
+        "Shared family calendar",
+        "Reminders and agenda emails"
+      ],
+      "limitations": [
+        "Все участники общей учетной записи имеют полный доступ к просмотру, добавлению, редактированию и удалению любых данных в аккаунте"
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.23)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.cozi.com/",
+          "source_type": "official",
+          "exact_quote": "Everyone's schedules, grocery lists, to-dos, and meal plans in one shared app, so nothing slips through the cracks. Works with Google, Outlook, and Apple calendars.",
+          "supports": "Общий календарь и интеграция с другими сервисами",
+          "request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+          "run_id": "20261231-210622-603261",
+          "material_id": "77e42916790d155b91fbf652e182d93168214bbb1dfc57045d8f1d208d8f7304",
+          "body_sha256": "5349d654dd9d292e6c9b85b8f35ba3784250beb19534f008f9051078d95858e3",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+            "run_id": "20261231-210622-603261",
+            "attempt_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+            "url": "https://www.cozi.com/",
+            "requested_url": "https://www.cozi.com/",
+            "final_url": "https://www.cozi.com/",
+            "via": "direct",
+            "transport_url": "https://www.cozi.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 21:06:34 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 21:06:34 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 121659,
+            "sha256": "5349d654dd9d292e6c9b85b8f35ba3784250beb19534f008f9051078d95858e3",
+            "body_file": "/var/lib/megacatalog-kids-products/research/cozi/gemini-runs/20261231-210622-603261/raw-http/20261231-210622-603261-6e4811a61381460ac637-817cc219efbdf02b84f4880a1a598c7389d5-9121477d44a14e8b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:06:34Z",
+            "elapsed_ms": 46,
+            "error": null,
+            "outcome": "received",
+            "url_id": "293a3707fdfd0dddae585efb99ffd45e8d9505db34553611e5e355a00fbc7a97",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Семья постоянно сталкивается с проблемой нехватки продуктов, хаосом в покупках и тем, что список нужных вещей теряется.",
+      "target_user": "Родители, занимающиеся покупками и планированием питания для семьи",
+      "workflow": [
+        "Открыть список покупок в приложении в реальном времени, находясь в магазине",
+        "Планировать ужины в календаре, сохранять рецепты и добавлять ингредиенты прямо в список покупок"
+      ],
+      "expected_output": "Актуальный общий список покупок и спланированное меню на неделю, доступные всем членам семьи.",
+      "required_features": [
+        "Grocery lists",
+        "Shopping lists",
+        "Meal planner & recipe box"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.38)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.cozi.com/",
+          "source_type": "official",
+          "exact_quote": "Whoever is at the store sees the latest list. To-dos and chores update for everyone in real time, so the work gets shared, not just remembered.",
+          "supports": "Обновление списков покупок и задач в реальном времени",
+          "request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+          "run_id": "20261231-210622-603261",
+          "material_id": "77e42916790d155b91fbf652e182d93168214bbb1dfc57045d8f1d208d8f7304",
+          "body_sha256": "5349d654dd9d292e6c9b85b8f35ba3784250beb19534f008f9051078d95858e3",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+            "run_id": "20261231-210622-603261",
+            "attempt_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210622-603261:6e4811a61381460ac637:817cc219efbdf02b84f4880a1a598c7389d559700b2186a516491229bb5d7bbe:cozi:0",
+            "url": "https://www.cozi.com/",
+            "requested_url": "https://www.cozi.com/",
+            "final_url": "https://www.cozi.com/",
+            "via": "direct",
+            "transport_url": "https://www.cozi.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 21:06:34 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 21:06:34 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 121659,
+            "sha256": "5349d654dd9d292e6c9b85b8f35ba3784250beb19534f008f9051078d95858e3",
+            "body_file": "/var/lib/megacatalog-kids-products/research/cozi/gemini-runs/20261231-210622-603261/raw-http/20261231-210622-603261-6e4811a61381460ac637-817cc219efbdf02b84f4880a1a598c7389d5-9121477d44a14e8b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:06:34Z",
+            "elapsed_ms": 46,
+            "error": null,
+            "outcome": "received",
+            "url_id": "293a3707fdfd0dddae585efb99ffd45e8d9505db34553611e5e355a00fbc7a97",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Cozi Gold",
+        "candidate_name": "Cozi Gold",
+        "candidate_url": null,
+        "source_url": "https://www.cozi.com/",
+        "checked_at": "2026-12-31T21:08:28Z",
+        "quote": "Ad-free calendar and list tools for easier family organization.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Cozi Max",
+        "candidate_name": "Cozi Max",
+        "candidate_url": null,
+        "source_url": "https://www.cozi.com/",
+        "checked_at": "2026-12-31T21:08:29Z",
+        "quote": "Everything in Gold, plus AI that does the busywork.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

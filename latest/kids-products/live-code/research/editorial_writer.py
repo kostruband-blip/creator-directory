@@ -325,12 +325,97 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
     print(f"EDITORIAL_OK {item_name}: model={res.get('model')} -> {out.name}", flush=True)
     return data
 
-def read_supported_claim_allowlist(stream=None) -> set[str] | None:
-    """Allowlist supported_claim_ids из stdin (JSON {"supported_claim_ids": [...]}).
+SEMANTIC_INTEGRITY_FAILED_EXIT = 7
+# Прямое сопоставление действующих значений semantic_status (scripts/semantic-state.mjs) с контрактом writer.
+# Новые значения статуса не вводятся; draft-report.json не меняется.
+SEMANTIC_STATUS_TO_WRITER = {
+    "not_required": "not_required",
+    "verified": "completed",
+    "verified_zero_entailed": "completed",
+    "verifier_technical_failure": "failed",
+    "all_rejected_pre_verifier": "failed",
+}
+SEMANTIC_VERDICTS = frozenset({"entailed", "inconclusive", "contradicted"})
 
-    Пустой stdin → None (ручной запуск без allowlist). Некорректный payload
-    отклоняется жёстко: молча игнорировать allowlist нельзя.
+
+class SemanticContractError(Exception):
+    """Нарушение целостности semantic-состояния: Editorial не запускается как успешный."""
+
+    def __init__(self, code: str, detail: str):
+        super().__init__(f"{code}: {detail}")
+        self.code = code
+        self.detail = detail
+
+
+def _is_nonneg_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def load_semantic_assessments(run_dir: Path, run_id: str, bundle: dict, payload: dict | None) -> dict:
+    """Единая точка чтения semantic-assessments.json для основного пути writer.
+
+    Порядок шагов: (1) авторитетный semantic_status и claims_total из контракта stdin;
+    (2) допустимость комбинации; (3) наличие/отсутствие файла; (4) чтение, схема, run_id;
+    (5) только после этого оценки передаются в генерацию. Пустой набор возвращается только для
+    not_required при claims_total == 0 и отсутствующем файле. Старый запуск без контракта
+    (semantic_status отсутствует) читается по прежней схеме. Файл никогда не создаётся пустым.
     """
+    path = run_dir / "semantic-assessments.json"
+    status_raw = payload.get("semantic_status") if isinstance(payload, dict) else None
+    claims_total = payload.get("claims_total") if isinstance(payload, dict) else None
+
+    def fail(code: str, reason: str):
+        raise SemanticContractError(
+            code, f"run_id={run_id} semantic_status={status_raw!r} reason={reason} path={path}")
+
+    claims = bundle.get("claims") if isinstance(bundle, dict) else None
+    if not isinstance(claims, list):
+        fail("BUNDLE_INVALID", "claims отсутствует или не список")
+    # (1)-(2) контракт
+    if status_raw is None:
+        if claims_total is not None:
+            fail("CONTRACT_INCOMPLETE", "claims_total передан без semantic_status")
+    else:
+        if not isinstance(status_raw, str) or status_raw not in SEMANTIC_STATUS_TO_WRITER:
+            fail("STATUS_UNKNOWN", "semantic_status не входит в действующий набор")
+        if not _is_nonneg_int(claims_total):
+            fail("CLAIMS_TOTAL_INVALID", "claims_total должен быть целым неотрицательным числом")
+        if claims_total != len(claims):
+            fail("CLAIMS_TOTAL_MISMATCH", f"claims_total={claims_total}, в bundle {len(claims)}")
+        mapped = SEMANTIC_STATUS_TO_WRITER[status_raw]
+        if mapped == "failed":
+            fail("SEMANTIC_FAILED", "смысловая проверка не завершена; зависимый Editorial не запускается")
+        if mapped == "not_required":
+            if claims_total != 0:
+                fail("NOT_REQUIRED_WITH_CLAIMS", "not_required допустим только при claims_total == 0")
+            if path.exists() or path.is_symlink():
+                fail("UNEXPECTED_ASSESSMENTS", "файл оценок присутствует, хотя проверка не требуется")
+            return {}
+        if claims_total == 0:
+            fail("COMPLETED_WITHOUT_CLAIMS", "completed невозможен при claims_total == 0")
+    # (3)-(4) файл обязателен
+    if not path.is_file():
+        fail("ASSESSMENTS_MISSING", "файл оценок отсутствует")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        fail("ASSESSMENTS_UNREADABLE", f"JSON не читается: {type(exc).__name__}")
+    if not isinstance(data, dict):
+        fail("ASSESSMENTS_SCHEMA", "верхний уровень файла не объект")
+    rid = data.get("run_id")
+    if rid is not None and rid != run_id:
+        fail("MIXED_RUNS", f"файл принадлежит run_id {rid}")
+    assessments = data.get("assessments")
+    if not isinstance(assessments, dict):
+        fail("ASSESSMENTS_SCHEMA", "нет объекта assessments")
+    for cid, item in assessments.items():
+        if not isinstance(item, dict) or item.get("verdict") not in SEMANTIC_VERDICTS:
+            fail("ASSESSMENTS_SCHEMA", f"некорректная оценка для claim {cid!r}")
+    return assessments
+
+
+def read_writer_payload(stream=None) -> dict | None:
+    """JSON-объект из stdin writer (передаёт run-draft-pipeline.mjs). Пустой stdin → None (ручной запуск)."""
     src = stream if stream is not None else sys.stdin
     if src is None or getattr(src, "isatty", lambda: False)():
         return None
@@ -341,10 +426,24 @@ def read_supported_claim_allowlist(stream=None) -> set[str] | None:
         payload = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise SystemExit(f"editorial_writer: invalid allowlist payload: {exc}")
-    ids = payload.get("supported_claim_ids") if isinstance(payload, dict) else None
+    if not isinstance(payload, dict):
+        raise SystemExit("editorial_writer: allowlist must be {\"supported_claim_ids\": [str, ...]}")
+    return payload
+
+
+def allowlist_from_payload(payload: dict | None) -> set[str] | None:
+    """Allowlist supported_claim_ids; некорректный payload отклоняется жёстко."""
+    if payload is None:
+        return None
+    ids = payload.get("supported_claim_ids")
     if not isinstance(ids, list) or not all(isinstance(x, str) for x in ids):
         raise SystemExit("editorial_writer: allowlist must be {\"supported_claim_ids\": [str, ...]}")
     return set(ids)
+
+
+def read_supported_claim_allowlist(stream=None) -> set[str] | None:
+    """Allowlist из stdin для повтора (retry_main)."""
+    return allowlist_from_payload(read_writer_payload(stream))
 
 def _item_meta(run_dir: Path):
     """Название и дата проверки из dossier / draft-report текущего запуска (как в основном пути)."""
@@ -437,14 +536,20 @@ def main(argv=None) -> int:
     item_name, checked_date = _item_meta(run_dir)
     if not item_name:
         raise SystemExit(0)
+    payload = read_writer_payload()
+    allow = allowlist_from_payload(payload)
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
     from scripts.schema_version import validate_artifact_version as _avv
     _avv(bundle, "evidence-store")
-    sem = json.loads((run_dir / "semantic-assessments.json").read_text(encoding="utf-8"))
+    try:
+        assessments = load_semantic_assessments(run_dir, run_id, bundle, payload)
+    except SemanticContractError as exc:
+        print(f"EDITORIAL_SEMANTIC_INTEGRITY_FAILED {slug} run_id={run_id}: {exc.code}: {exc.detail}",
+              file=sys.stderr, flush=True)
+        return SEMANTIC_INTEGRITY_FAILED_EXIT
     from research.source_materials import trusted_claim_ids
     trusted, _ = trusted_claim_ids(bundle, run_dir)
-    sup = [c for c in bundle["claims"] if c["id"] in trusted and sem.get("assessments", {}).get(c["id"], {}).get("verdict") == "entailed"]
-    allow = read_supported_claim_allowlist()
+    sup = [c for c in bundle["claims"] if c["id"] in trusted and assessments.get(c["id"], {}).get("verdict") == "entailed"]
     if allow is not None:
         sup = [c for c in sup if c["id"] in allow]
         print(f"EDITORIAL_ALLOWLIST: {len(allow)} ids, used {len(sup)}", flush=True)

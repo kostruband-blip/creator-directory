@@ -1,0 +1,207 @@
+{
+  "run_id": "20261231-211110-058025",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет быстро отправить деньги другу или члену семьи, не тратя много времени на сложные переводы.",
+      "target_user": "Владелец аккаунта Step, желающий перевести деньги другому пользователю приложения",
+      "workflow": [
+        "Откройте приложение Step и нажмите «Move Money» в нижней части экрана.",
+        "Выберите пункт «Transfer Money», а затем нажмите «Send Money To».",
+        "Введите имя пользователя или номер телефона человека, которому хотите отправить деньги, укажите сумму и оставьте примечание, затем нажмите «Review».",
+        "Дважды проверьте детали перевода и нажмите кнопку «Confirm»."
+      ],
+      "expected_output": "Деньги успешно отправлены другому пользователю приложения Step.",
+      "required_features": [
+        "Move Money",
+        "Transfer Money",
+        "Send Money To"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.44)",
+        "step_not_supported:claim_id_not_bound(lexical=0.43)",
+        "step_not_supported:claim_id_not_bound(lexical=0.06)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://step.com/faq",
+          "source_type": "official",
+          "exact_quote": "Open your Step account and tap Move Money at the bottom of the screen Tap Transfer Money then Send Money To Enter the username or phone number of the friend you're sending money to Enter the amount, leave a note, and Review Double-check the details, and hit Confirm",
+          "supports": "Описывает шаги для отправки денег другому пользователю через приложение Step.",
+          "request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+          "run_id": "20261231-211110-058025",
+          "material_id": "ed84c75e854af83cd27fff58e7c655a5464cb9dcf15a7f897b53cf9b1cd19290",
+          "body_sha256": "5236728092ab515e0abf32ec08280dcb5ebd515e307272b7ebe399ab470c59f9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+            "run_id": "20261231-211110-058025",
+            "attempt_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+            "parent_request_id": null,
+            "root_request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+            "url": "https://step.com/faq",
+            "requested_url": "https://step.com/faq",
+            "final_url": "https://step.com/faq",
+            "via": "direct",
+            "transport_url": "https://step.com/faq",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "275081",
+              "ETag": "\"v6ec9w3zmn5vyw\"",
+              "Date": "Thu, 31 Dec 2026 21:11:11 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "275081",
+              "ETag": "\"v6ec9w3zmn5vyw\"",
+              "Date": "Thu, 31 Dec 2026 21:11:11 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 275081,
+            "sha256": "5236728092ab515e0abf32ec08280dcb5ebd515e307272b7ebe399ab470c59f9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/raw-http/20261231-211110-058025-4408f65cd523e74568b0-f75677e378ac543f0a3676766f06967abb2f-281ff2d8bce54c54-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:11:11Z",
+            "elapsed_ms": 347,
+            "error": null,
+            "outcome": "received",
+            "url_id": "073db2aaf4957d794b389685f71387501e8764747f1b25e7aaa52d637e3e1c59",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://step.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель хочет настроить регулярные автоматические переводы карманных денег или средств на школьные обеды для своего ребенка.",
+      "target_user": "Родитель или опекун, спонсирующий детский аккаунт в Step",
+      "workflow": [
+        "Откройте свой аккаунт Step и нажмите «Move Money» в нижней части экрана.",
+        "Прокрутите вниз до раздела «Recurring Transfers» и добавьте новый регулярный перевод.",
+        "Выберите источник финансирования, укажите получателя («Someone Else») и введите данные вашего ребенка.",
+        "Укажите сумму, частоту, добавьте примечание, нажмите «Done», проверьте детали и подтвердите перевод."
+      ],
+      "expected_output": "Создан регулярный автоматический перевод средств на счет ребенка.",
+      "required_features": [
+        "Move Money",
+        "Recurring Transfers"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.30)",
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://step.com/faq",
+          "source_type": "official",
+          "exact_quote": "Open your Step account and tap Move Money at the bottom of the screen Scroll down to Recurring Transfers and add a new Recurring Transfer Select the funding source Select Someone Else and enter your teen's details Enter the amount, frequency, and add a note Tap Done , double-check the details and Confirm",
+          "supports": "Описывает пошаговый процесс настройки регулярных переводов для подростка в приложении.",
+          "request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+          "run_id": "20261231-211110-058025",
+          "material_id": "ed84c75e854af83cd27fff58e7c655a5464cb9dcf15a7f897b53cf9b1cd19290",
+          "body_sha256": "5236728092ab515e0abf32ec08280dcb5ebd515e307272b7ebe399ab470c59f9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+            "run_id": "20261231-211110-058025",
+            "attempt_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+            "parent_request_id": null,
+            "root_request_id": "20261231-211110-058025:4408f65cd523e74568b0:f75677e378ac543f0a3676766f06967abb2fe3b684379e19ec2354d5488ac1a7:step:1",
+            "url": "https://step.com/faq",
+            "requested_url": "https://step.com/faq",
+            "final_url": "https://step.com/faq",
+            "via": "direct",
+            "transport_url": "https://step.com/faq",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "275081",
+              "ETag": "\"v6ec9w3zmn5vyw\"",
+              "Date": "Thu, 31 Dec 2026 21:11:11 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "275081",
+              "ETag": "\"v6ec9w3zmn5vyw\"",
+              "Date": "Thu, 31 Dec 2026 21:11:11 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 275081,
+            "sha256": "5236728092ab515e0abf32ec08280dcb5ebd515e307272b7ebe399ab470c59f9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/raw-http/20261231-211110-058025-4408f65cd523e74568b0-f75677e378ac543f0a3676766f06967abb2f-281ff2d8bce54c54-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:11:11Z",
+            "elapsed_ms": 347,
+            "error": null,
+            "outcome": "received",
+            "url_id": "073db2aaf4957d794b389685f71387501e8764747f1b25e7aaa52d637e3e1c59",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://step.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Использование сторонних финансовых приложений для пополнения",
+        "candidate_name": "Использование сторонних финансовых приложений для пополнения",
+        "candidate_url": null,
+        "source_url": "https://step.com/faq",
+        "checked_at": "2026-12-31T21:12:57Z",
+        "quote": "Link your Step account to a bank account or other financial institutions like Venmo, Cash App, Paypal to transfer funds",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

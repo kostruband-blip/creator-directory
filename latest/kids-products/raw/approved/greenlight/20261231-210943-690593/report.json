@@ -1,0 +1,3324 @@
+{
+  "candidate_id": "b54bcfa0577c0effa061",
+  "item_id": "greenlight",
+  "item_name": "Greenlight",
+  "fetched_at": "2026-12-31T21:11:09Z",
+  "run_id": "20261231-210943-690593",
+  "fetch_results": [
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+      "url": "https://greenlight.com:443/",
+      "requested_url": "https://www.greenlight.com/",
+      "final_url": "https://greenlight.com:443/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "5e693d9e346ce94ff846db00c8904f40310293e737ed7281274ac2e2c7c5646d",
+      "discovery_method": "initial_url",
+      "source_sitemap_url": null,
+      "source_origin": "https://www.greenlight.com/",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.greenlight.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:43.719039+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.greenlight.com/"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 301,
+          "final_url": "https://www.greenlight.com/",
+          "outcome": "redirect"
+        },
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com:443/",
+          "elapsed_ms": 1742,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6583,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0:1",
+        "sha256": "5ca7a67b4d082e4011e1fbfd60efe6c3bcbb56230444d3ed74c8373361a8c842",
+        "bytes": 1348368,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-8984310be7f834ba29a33af24e976995adc2-b0884e173127f10e-1.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "d712729fbf3c0b6484c524500ff995c589ac678eb76d3afb71031a93224d9fe5",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "5e693d9e346ce94ff846db00c8904f40310293e737ed7281274ac2e2c7c5646d",
+        "source_type": "official",
+        "discovery_method": "initial_url",
+        "discovery_sources": [
+          {
+            "discovery_method": "initial_url",
+            "discovery_source_url": "https://www.greenlight.com/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:43.719039+00:00",
+            "discovery_seq": 1,
+            "requested_url": "https://www.greenlight.com/"
+          }
+        ],
+        "source_sitemap_url": null,
+        "source_origin": "https://www.greenlight.com/",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:8984310be7f834ba29a33af24e976995adc26e8a5706f1107c993fb00cfa5f35:greenlight:0",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com:443/",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1",
+      "url": "https://greenlight.com/plans",
+      "requested_url": "https://greenlight.com/plans",
+      "final_url": null,
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": false,
+      "url_id": "65778d8813e5665cb0df325ee903f8bc6049fdcbbb3f2d93e0e2579360711f8c",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.851207+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://greenlight.com/plans"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.977801+00:00",
+          "discovery_seq": 2224,
+          "requested_url": "https://greenlight.com/plans"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.429490+00:00",
+          "discovery_seq": 4429,
+          "requested_url": "https://greenlight.com:443/plans"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.433375+00:00",
+          "discovery_seq": 4452,
+          "requested_url": "https://greenlight.com:443/plans"
+        }
+      ],
+      "content_status": "fetch_failed",
+      "reason": "RuntimeError",
+      "status": "failed",
+      "raw_http": {
+        "schema_version": 1,
+        "kind": "raw-http",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1:0",
+        "attempt_index": 0,
+        "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1",
+        "url": "https://greenlight.com/plans",
+        "requested_url": "https://greenlight.com/plans",
+        "final_url": "https://greenlight.com/plans",
+        "via": "direct",
+        "transport_url": "https://greenlight.com/plans",
+        "fallback_reason": null,
+        "http_status": 200,
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_type": "text/html",
+        "charset": "utf-8",
+        "headers": {
+          "Date": "Thu, 31 Dec 2026 21:09:52 GMT",
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "response_headers": {
+          "Date": "Thu, 31 Dec 2026 21:09:52 GMT",
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "body_truncated": true,
+        "bytes": 1500001,
+        "sha256": "b3bee54be195507984e3942761c0678538a79cb3205475b5a1b0e4520db3c914",
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-c4caecc1b9c16c37d135e770eaa1d8638ff9-9e4c73fe4246eb60-0.body",
+        "body_representation": "response_bytes",
+        "received_at": "2026-12-31T21:09:53Z",
+        "elapsed_ms": 934,
+        "error": "CollectionResponseError",
+        "outcome": "response_rejected",
+        "url_id": "65778d8813e5665cb0df325ee903f8bc6049fdcbbb3f2d93e0e2579360711f8c",
+        "discovery_method": "robots_sitemap",
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "content_status": "fetch_failed",
+        "usable": false,
+        "reason": "RuntimeError",
+        "daily_index_path": "/var/lib/megacatalog-kids-products/raw-http/2026-12-31/index.jsonl",
+        "daily_index_saved": true,
+        "attempt_records": [
+          {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1",
+            "run_id": "20261231-210943-690593",
+            "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:c4caecc1b9c16c37d135e770eaa1d8638ff900fb62932609a0e8a594f7457697:greenlight:1",
+            "url": "https://greenlight.com/plans",
+            "requested_url": "https://greenlight.com/plans",
+            "final_url": "https://greenlight.com/plans",
+            "via": "direct",
+            "transport_url": "https://greenlight.com/plans",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Date": "Thu, 31 Dec 2026 21:09:52 GMT",
+              "Content-Type": "text/html; charset=utf-8"
+            },
+            "response_headers": {
+              "Date": "Thu, 31 Dec 2026 21:09:52 GMT",
+              "Content-Type": "text/html; charset=utf-8"
+            },
+            "body_truncated": true,
+            "bytes": 1500001,
+            "sha256": "b3bee54be195507984e3942761c0678538a79cb3205475b5a1b0e4520db3c914",
+            "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-c4caecc1b9c16c37d135e770eaa1d8638ff9-9e4c73fe4246eb60-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:09:53Z",
+            "elapsed_ms": 934,
+            "error": "CollectionResponseError",
+            "outcome": "response_rejected",
+            "url_id": "65778d8813e5665cb0df325ee903f8bc6049fdcbbb3f2d93e0e2579360711f8c",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "content_status": "fetch_failed",
+            "usable": false,
+            "reason": "RuntimeError",
+            "daily_index_path": "/var/lib/megacatalog-kids-products/raw-http/2026-12-31/index.jsonl",
+            "daily_index_saved": true
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+      "url": "https://greenlight.com/faq",
+      "requested_url": "https://greenlight.com/faq",
+      "final_url": "https://greenlight.com/faq",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "2a5671df8fc527a7a55f407b218d7f9f6ca11d1a22a2eb4b338c7c644c2d779b",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.860972+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://greenlight.com/faq"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.983730+00:00",
+          "discovery_seq": 2285,
+          "requested_url": "https://greenlight.com/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.435843+00:00",
+          "discovery_seq": 4467,
+          "requested_url": "https://greenlight.com:443/faq"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/faq",
+          "elapsed_ms": 1146,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 4461,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2:0",
+        "sha256": "0f588191eda3397cd37c96f32a346c3709bca94f4e24cc1507b6b965e23ad924",
+        "bytes": 1211249,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-614da0638818dc9c9549169854540a32119e-e9760309271fdff4-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "4d92335c49abdb91c32e60b53ba0951b1e82632d94ea02062fad557649ed64fe",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "2a5671df8fc527a7a55f407b218d7f9f6ca11d1a22a2eb4b338c7c644c2d779b",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.860972+00:00",
+            "discovery_seq": 74,
+            "requested_url": "https://greenlight.com/faq"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.983730+00:00",
+            "discovery_seq": 2285,
+            "requested_url": "https://greenlight.com/faq"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.435843+00:00",
+            "discovery_seq": 4467,
+            "requested_url": "https://greenlight.com:443/faq"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:614da0638818dc9c9549169854540a32119ee67caac5ba3ca91b9dd9748a7445:greenlight:2",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/faq",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+      "url": "https://greenlight.com/faq/rewards",
+      "requested_url": "https://greenlight.com/faq/rewards",
+      "final_url": "https://greenlight.com/faq/rewards",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "3bee5dcebd13e6e7827a4a2c1fb03f6ab07caaf238610b6020354f32196746d5",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.883525+00:00",
+          "discovery_seq": 212,
+          "requested_url": "https://greenlight.com/faq/rewards"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.996645+00:00",
+          "discovery_seq": 2423,
+          "requested_url": "https://greenlight.com/faq/rewards"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/faq/rewards",
+          "elapsed_ms": 1050,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 3860,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3:0",
+        "sha256": "69e70dd3abc2bf6785b3a2b622176ced27e46c46d2312bc5dd6e530f3dfe835b",
+        "bytes": 1163905,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-d9f5567a1e932f1f09389f4fa919394af5c4-884e9dffc6eeb9b4-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "d57a29221b276f6e2d77d121ab0e00548c854fbcb5bb54902d247fb25c98c68c",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "3bee5dcebd13e6e7827a4a2c1fb03f6ab07caaf238610b6020354f32196746d5",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.883525+00:00",
+            "discovery_seq": 212,
+            "requested_url": "https://greenlight.com/faq/rewards"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.996645+00:00",
+            "discovery_seq": 2423,
+            "requested_url": "https://greenlight.com/faq/rewards"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:d9f5567a1e932f1f09389f4fa919394af5c4d94c7697963dd7fe230862b864ba:greenlight:3",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/faq/rewards",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+      "url": "https://shop.greenlight.com/products/family-hub",
+      "requested_url": "https://shop.greenlight.com/products/family-hub",
+      "final_url": "https://shop.greenlight.com/products/family-hub",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "ab2e92a3a94d9728b9f05ecc3b66158df4edffc9e7435ef6054e207053d825d3",
+      "discovery_method": "html_internal_link",
+      "source_sitemap_url": null,
+      "source_origin": "https://greenlight.com:443/",
+      "depth": 1,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.428805+00:00",
+          "discovery_seq": 4425,
+          "requested_url": "https://shop.greenlight.com/products/family-hub"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.430094+00:00",
+          "discovery_seq": 4432,
+          "requested_url": "https://shop.greenlight.com/products/family-hub"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://shop.greenlight.com/products/family-hub",
+          "elapsed_ms": 232,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 24784,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4:0",
+        "sha256": "7868710fc4c63887b4532ccf552838798e6dbfd6a2bc40d49749c6beed027dbe",
+        "bytes": 628031,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-85146a7e34f0a84fcf3456321338b04a9f92-27a24eb9d9170b32-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "38aab34b5bcdd8aeedb3b946f7104574f254b0c7d440f622c3d10be6e23298c8",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "ab2e92a3a94d9728b9f05ecc3b66158df4edffc9e7435ef6054e207053d825d3",
+        "source_type": "official",
+        "discovery_method": "html_internal_link",
+        "discovery_sources": [
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.428805+00:00",
+            "discovery_seq": 4425,
+            "requested_url": "https://shop.greenlight.com/products/family-hub"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.430094+00:00",
+            "discovery_seq": 4432,
+            "requested_url": "https://shop.greenlight.com/products/family-hub"
+          }
+        ],
+        "source_sitemap_url": null,
+        "source_origin": "https://greenlight.com:443/",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:85146a7e34f0a84fcf3456321338b04a9f92d84cdf4df60b390308c8b2130f3e:greenlight:4",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://shop.greenlight.com/products/family-hub",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+      "url": "https://greenlight.com/aura-vs-greenlight",
+      "requested_url": "https://greenlight.com/aura-vs-greenlight",
+      "final_url": "https://greenlight.com/aura-vs-greenlight",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "648411b18b2af824e429ff21cfa09d8784a154189c001f920c9621dcaad79e63",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.864297+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://greenlight.com/aura-vs-greenlight"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.985608+00:00",
+          "discovery_seq": 2305,
+          "requested_url": "https://greenlight.com/aura-vs-greenlight"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/aura-vs-greenlight",
+          "elapsed_ms": 1067,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6848,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5:0",
+        "sha256": "12f972a45cb274ae4e9faddaf41f9bf54426e517d526d67ed059268b07d3c771",
+        "bytes": 1235643,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-374f32a7bdb2411137c45dd5f7eb3f527597-7cacebe7263c2957-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "1ffa7255714dbcbd0e60f12a36f93135a43abb066b274c7a33078e0d84faad0b",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "648411b18b2af824e429ff21cfa09d8784a154189c001f920c9621dcaad79e63",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.864297+00:00",
+            "discovery_seq": 94,
+            "requested_url": "https://greenlight.com/aura-vs-greenlight"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.985608+00:00",
+            "discovery_seq": 2305,
+            "requested_url": "https://greenlight.com/aura-vs-greenlight"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:374f32a7bdb2411137c45dd5f7eb3f527597bfbb0c8f28bb6b39f621d516eb52:greenlight:5",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/aura-vs-greenlight",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+      "url": "https://gift.greenlight.com/",
+      "requested_url": "https://gift.greenlight.com/",
+      "final_url": "https://gift.greenlight.com/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "2f2ad38c35e8f0ac897288b5d83513a1393d19fcb3e553221b75284606841932",
+      "discovery_method": "html_internal_link",
+      "source_sitemap_url": null,
+      "source_origin": "https://greenlight.com:443/",
+      "depth": 1,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.433966+00:00",
+          "discovery_seq": 4458,
+          "requested_url": "https://gift.greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:54.834089+00:00",
+          "discovery_seq": 4525,
+          "requested_url": "https://gift.greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq/rewards",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.131545+00:00",
+          "discovery_seq": 4588,
+          "requested_url": "https://gift.greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:58.010161+00:00",
+          "discovery_seq": 4687,
+          "requested_url": "https://gift.greenlight.com/"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://gift.greenlight.com/",
+          "elapsed_ms": 401,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 1670,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6:0",
+        "sha256": "053e421d3831566b982e34ff4bfc286adf7a42497650d7b0a7fe143c9c37d3d9",
+        "bytes": 33641,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-9676b416e978b28a757e207afecdc92b15ed-87e475bc91ee2cfb-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "78304fada184725494ba2ddc0976a5cbf0f3d89d8a71b145eed38b6f69174477",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "2f2ad38c35e8f0ac897288b5d83513a1393d19fcb3e553221b75284606841932",
+        "source_type": "official",
+        "discovery_method": "html_internal_link",
+        "discovery_sources": [
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.433966+00:00",
+            "discovery_seq": 4458,
+            "requested_url": "https://gift.greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:54.834089+00:00",
+            "discovery_seq": 4525,
+            "requested_url": "https://gift.greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq/rewards",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.131545+00:00",
+            "discovery_seq": 4588,
+            "requested_url": "https://gift.greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:58.010161+00:00",
+            "discovery_seq": 4687,
+            "requested_url": "https://gift.greenlight.com/"
+          }
+        ],
+        "source_sitemap_url": null,
+        "source_origin": "https://greenlight.com:443/",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:9676b416e978b28a757e207afecdc92b15ed7573d3b4cc0ee21ad7d52b6845f3:greenlight:6",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://gift.greenlight.com/",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+      "url": "https://greenlight.com/",
+      "requested_url": "https://greenlight.com/",
+      "final_url": "https://greenlight.com/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": false,
+      "url_id": "3c6707e0ed35fc50b1164031ee0307510451d4d412a66e7e56f8c73a12583d59",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.849450+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.976792+00:00",
+          "discovery_seq": 2214,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.428639+00:00",
+          "discovery_seq": 4424,
+          "requested_url": "https://greenlight.com:443/#main"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.429106+00:00",
+          "discovery_seq": 4426,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.429270+00:00",
+          "discovery_seq": 4427,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.430625+00:00",
+          "discovery_seq": 4436,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.439491+00:00",
+          "discovery_seq": 4487,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:54.831059+00:00",
+          "discovery_seq": 4494,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:54.831275+00:00",
+          "discovery_seq": 4496,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:54.831854+00:00",
+          "discovery_seq": 4503,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq/rewards",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.128738+00:00",
+          "discovery_seq": 4559,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq/rewards",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.128913+00:00",
+          "discovery_seq": 4561,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq/rewards",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.129340+00:00",
+          "discovery_seq": 4566,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:58.007452+00:00",
+          "discovery_seq": 4658,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:58.007653+00:00",
+          "discovery_seq": 4660,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:58.008122+00:00",
+          "discovery_seq": 4665,
+          "requested_url": "https://greenlight.com/"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+      "content_status": "duplicate_content",
+      "reason": "identical_text_as_earlier_page",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/",
+          "elapsed_ms": 1064,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6583,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7:0",
+        "sha256": "2e1dff45573964a8c7847be57ad46303f8e4d944d739ab7fd3a114f6cc52c1c6",
+        "bytes": 1348368,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-dd193c8a802efe19f20f76bbc3efacf1b3d4-119602695c98b4bc-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "8d3447d705c64ef5713a417be8bec9e713571eb4c42eac5bb46d4bcc9c3985c2",
+      "status": "duplicate_text",
+      "provenance": {
+        "url_id": "3c6707e0ed35fc50b1164031ee0307510451d4d412a66e7e56f8c73a12583d59",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.849450+00:00",
+            "discovery_seq": 3,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.976792+00:00",
+            "discovery_seq": 2214,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.428639+00:00",
+            "discovery_seq": 4424,
+            "requested_url": "https://greenlight.com:443/#main"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.429106+00:00",
+            "discovery_seq": 4426,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.429270+00:00",
+            "discovery_seq": 4427,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.430625+00:00",
+            "discovery_seq": 4436,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.439491+00:00",
+            "discovery_seq": 4487,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:54.831059+00:00",
+            "discovery_seq": 4494,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:54.831275+00:00",
+            "discovery_seq": 4496,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:54.831854+00:00",
+            "discovery_seq": 4503,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq/rewards",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.128738+00:00",
+            "discovery_seq": 4559,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq/rewards",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.128913+00:00",
+            "discovery_seq": 4561,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq/rewards",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.129340+00:00",
+            "discovery_seq": 4566,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:58.007452+00:00",
+            "discovery_seq": 4658,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:58.007653+00:00",
+            "discovery_seq": 4660,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:58.008122+00:00",
+            "discovery_seq": 4665,
+            "requested_url": "https://greenlight.com/"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+      "url": "https://shop.greenlight.com/",
+      "requested_url": "https://shop.greenlight.com/",
+      "final_url": "https://shop.greenlight.com/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "ca86e5c8ca9520870bf795fc78b4f6240ae7f237575a05380a8df7b7ca31257a",
+      "discovery_method": "html_internal_link",
+      "source_sitemap_url": null,
+      "source_origin": "https://shop.greenlight.com/products/family-hub",
+      "depth": 2,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://shop.greenlight.com/products/family-hub",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.674314+00:00",
+          "discovery_seq": 4626,
+          "requested_url": "https://shop.greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://shop.greenlight.com/products/family-hub",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.677821+00:00",
+          "discovery_seq": 4642,
+          "requested_url": "https://shop.greenlight.com/"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://shop.greenlight.com/",
+          "elapsed_ms": 167,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 2065,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8:0",
+        "sha256": "df6c9fd5d66fd4e1fbff1823306c1c806b6dc83c5164c0b975be98325c83c190",
+        "bytes": 277357,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-5250031d17887c49339eda212bdcac80ca03-216a6d3ced793cce-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "51a9f1e94fea52d199e52120705dfaf3339758aa0124a2d5251f9d7b7db7a1c2",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "ca86e5c8ca9520870bf795fc78b4f6240ae7f237575a05380a8df7b7ca31257a",
+        "source_type": "official",
+        "discovery_method": "html_internal_link",
+        "discovery_sources": [
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://shop.greenlight.com/products/family-hub",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.674314+00:00",
+            "discovery_seq": 4626,
+            "requested_url": "https://shop.greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://shop.greenlight.com/products/family-hub",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.677821+00:00",
+            "discovery_seq": 4642,
+            "requested_url": "https://shop.greenlight.com/"
+          }
+        ],
+        "source_sitemap_url": null,
+        "source_origin": "https://shop.greenlight.com/products/family-hub",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5250031d17887c49339eda212bdcac80ca037c7cb0fbb3152266f9c886d54472:greenlight:8",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://shop.greenlight.com/",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+      "url": "https://greenlight.com/alpaca-migration-faq",
+      "requested_url": "https://greenlight.com/alpaca-migration-faq",
+      "final_url": "https://greenlight.com/alpaca-migration-faq",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "0de5f4dc81eaef903374eddba58f016db59fe8681a6c42e275abb623dd14be7b",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.880960+00:00",
+          "discovery_seq": 197,
+          "requested_url": "https://greenlight.com/alpaca-migration-faq"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.995279+00:00",
+          "discovery_seq": 2408,
+          "requested_url": "https://greenlight.com/alpaca-migration-faq"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/alpaca-migration-faq",
+          "elapsed_ms": 1035,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 12767,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9:0",
+        "sha256": "825d7371c6ff91ce4db0dd157bd621bbd7b8089f6beae13ffcfc07a4e03aa86d",
+        "bytes": 1137822,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-58bf219f54eb3bbd916d1232bcceebc1934d-da03b128558eee5b-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "ceea7853b60f11ac5fa44ac0f2df4a58105981e36e97da6d7fe8548f2e0f39ae",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "0de5f4dc81eaef903374eddba58f016db59fe8681a6c42e275abb623dd14be7b",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.880960+00:00",
+            "discovery_seq": 197,
+            "requested_url": "https://greenlight.com/alpaca-migration-faq"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.995279+00:00",
+            "discovery_seq": 2408,
+            "requested_url": "https://greenlight.com/alpaca-migration-faq"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:58bf219f54eb3bbd916d1232bcceebc1934d8ace4e044378091987074b929296:greenlight:9",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/alpaca-migration-faq",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+      "url": "https://greenlight.com/best-chore-apps-for-families",
+      "requested_url": "https://greenlight.com/best-chore-apps-for-families",
+      "final_url": "https://greenlight.com/best-chore-apps-for-families",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "26585260bbd14933c1028b2c255144a3459a7f735929f147e2f8d5c69cdd6ac9",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.872591+00:00",
+          "discovery_seq": 146,
+          "requested_url": "https://greenlight.com/best-chore-apps-for-families"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.990586+00:00",
+          "discovery_seq": 2357,
+          "requested_url": "https://greenlight.com/best-chore-apps-for-families"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/best-chore-apps-for-families",
+          "elapsed_ms": 1111,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 14453,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10:0",
+        "sha256": "b4f6bf8a0f851facf6a7643a7e78372a63579df4024244097717bd2786c4eabc",
+        "bytes": 1394576,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-15074a1ad5055d9ff16832ed76509b493c81-071bc1091b6b2f0e-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "b758f22eb55223cd7c288ca6d54b3d6c6e7a3033d86240bd4ba0376c38f9f222",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "26585260bbd14933c1028b2c255144a3459a7f735929f147e2f8d5c69cdd6ac9",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.872591+00:00",
+            "discovery_seq": 146,
+            "requested_url": "https://greenlight.com/best-chore-apps-for-families"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.990586+00:00",
+            "discovery_seq": 2357,
+            "requested_url": "https://greenlight.com/best-chore-apps-for-families"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:15074a1ad5055d9ff16832ed76509b493c819e36eddf80f528b14a24febb45f9:greenlight:10",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/best-chore-apps-for-families",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+      "url": "https://greenlight.com/bo-terms-of-service",
+      "requested_url": "https://greenlight.com/bo-terms-of-service",
+      "final_url": "https://greenlight.com/bo-terms-of-service",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "ecd82926dd3ad3406de18915e693942c4656c4adfb1051c94c47a7d35c378f47",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.886166+00:00",
+          "discovery_seq": 228,
+          "requested_url": "https://greenlight.com/bo-terms-of-service"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.998103+00:00",
+          "discovery_seq": 2439,
+          "requested_url": "https://greenlight.com/bo-terms-of-service"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/bo-terms-of-service",
+          "elapsed_ms": 1131,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 34898,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11:0",
+        "sha256": "f53993c5e7f85bf6a98a891d73fda5b1c686af5d2942ddd098562b65f7c9400b",
+        "bytes": 1331315,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-2ade7725aa9ebe2221cb82e4d2d2f49bfd45-5f5f79560b1eb26e-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "f017f6427c69b887e72c5ac5ffac26f09be3dda3b7f5c47852141c8e6dd164d0",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "ecd82926dd3ad3406de18915e693942c4656c4adfb1051c94c47a7d35c378f47",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.886166+00:00",
+            "discovery_seq": 228,
+            "requested_url": "https://greenlight.com/bo-terms-of-service"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.998103+00:00",
+            "discovery_seq": 2439,
+            "requested_url": "https://greenlight.com/bo-terms-of-service"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2ade7725aa9ebe2221cb82e4d2d2f49bfd458ee4d4efe1db4bf56d35a0dde6a1:greenlight:11",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/bo-terms-of-service",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+      "url": "https://greenlight.com/boosted-referrals-terms-december-2026",
+      "requested_url": "https://greenlight.com/boosted-referrals-terms-december-2026",
+      "final_url": "https://greenlight.com/boosted-referrals-terms-december-2026",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "08ce603f64941a756597eccf6c3198f93bab025f634c7815f1c574f4393bf7b5",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.864895+00:00",
+          "discovery_seq": 98,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-december-2026"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.985950+00:00",
+          "discovery_seq": 2309,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-december-2026"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/boosted-referrals-terms-december-2026",
+          "elapsed_ms": 818,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6986,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12:0",
+        "sha256": "cfb2e89508b6147f0b45fa0a4fa18390568452ed751b33bc2b9e65b40e41f9e4",
+        "bytes": 1149474,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-1b3dbcb67347b7e6e9873f02fc79a3d55179-f8fa4b1c771da332-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "787bbce571a47a03735dea80f423718fe578fb903f1083d2a9631cacdd6c1dd3",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "08ce603f64941a756597eccf6c3198f93bab025f634c7815f1c574f4393bf7b5",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.864895+00:00",
+            "discovery_seq": 98,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-december-2026"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.985950+00:00",
+            "discovery_seq": 2309,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-december-2026"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:1b3dbcb67347b7e6e9873f02fc79a3d55179cc750e1a044def3c83893656527b:greenlight:12",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/boosted-referrals-terms-december-2026",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+      "url": "https://greenlight.com/boosted-referrals-terms-feb-2026",
+      "requested_url": "https://greenlight.com/boosted-referrals-terms-feb-2026",
+      "final_url": "https://greenlight.com/boosted-referrals-terms-feb-2026",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "e72deb9c0f3b16d425fe4352f925fdab35f32a6fb076eaa9ad5c09b4fdd5daf7",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.878509+00:00",
+          "discovery_seq": 182,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-feb-2026"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.993922+00:00",
+          "discovery_seq": 2393,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-feb-2026"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/boosted-referrals-terms-feb-2026",
+          "elapsed_ms": 909,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 7652,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13:0",
+        "sha256": "962d9190d498d81e42be876e5f8b4b9be52963a1ef0ae3fe553edb1187995f8c",
+        "bytes": 1155867,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-7a252948141404df692f4d35e69edc26be48-fb57eaec1c7971a5-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "2ed1c84be00c68dae6f6f222bc17a4cdcff3632d33de88ec5878ecff61806e36",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "e72deb9c0f3b16d425fe4352f925fdab35f32a6fb076eaa9ad5c09b4fdd5daf7",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.878509+00:00",
+            "discovery_seq": 182,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-feb-2026"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.993922+00:00",
+            "discovery_seq": 2393,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-feb-2026"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:7a252948141404df692f4d35e69edc26be48f6346a55f6ac1c603b211ca26a2f:greenlight:13",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/boosted-referrals-terms-feb-2026",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+      "url": "https://greenlight.com/boosted-referrals-terms-jan-2026",
+      "requested_url": "https://greenlight.com/boosted-referrals-terms-jan-2026",
+      "final_url": "https://greenlight.com/boosted-referrals-terms-jan-2026",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "597be19679aa8730d863dd87637f33b34ea567f6fcaf9ac5c7212c4fb2c46692",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.879496+00:00",
+          "discovery_seq": 188,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-jan-2026"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.994498+00:00",
+          "discovery_seq": 2399,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-jan-2026"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/boosted-referrals-terms-jan-2026",
+          "elapsed_ms": 891,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 7029,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14:0",
+        "sha256": "6eb96f6a839886b0dee52065d047568e20645906eaca2fd0210a4d8fcf6fc779",
+        "bytes": 1152082,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-b7b7c278060f34cf3912d6674df504a5479e-6961b5b3334b444d-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "1adec46f93ecd26b158245a073a2e2ba8a04bbd94abac140e377e5fe4bd0c4d4",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "597be19679aa8730d863dd87637f33b34ea567f6fcaf9ac5c7212c4fb2c46692",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.879496+00:00",
+            "discovery_seq": 188,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-jan-2026"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.994498+00:00",
+            "discovery_seq": 2399,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-jan-2026"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:b7b7c278060f34cf3912d6674df504a5479e2ffa68259453c17ebbb1389624ed:greenlight:14",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/boosted-referrals-terms-jan-2026",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+      "url": "https://greenlight.com/boosted-referrals-terms-july-2026",
+      "requested_url": "https://greenlight.com/boosted-referrals-terms-july-2026",
+      "final_url": "https://greenlight.com/boosted-referrals-terms-july-2026",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "349a6577da762c0757da6b1f135aa5c071f0927299852ed8aff21e476d9c351a",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.872893+00:00",
+          "discovery_seq": 148,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-july-2026"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.990748+00:00",
+          "discovery_seq": 2359,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-july-2026"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/boosted-referrals-terms-july-2026",
+          "elapsed_ms": 913,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6960,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15:0",
+        "sha256": "d6d4022aced33bc5e7d5533f1b41be3f868051409449939ea9e063e9f35afd6a",
+        "bytes": 1151374,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-a9f49b4d724e13379786bc7f85639a447d3d-d8f0d67a10548ea1-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "b4f47de214c1cca312986fc8a6740e20ecf91634c930fa0687f23d8295041a57",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "349a6577da762c0757da6b1f135aa5c071f0927299852ed8aff21e476d9c351a",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.872893+00:00",
+            "discovery_seq": 148,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-july-2026"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.990748+00:00",
+            "discovery_seq": 2359,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-july-2026"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:a9f49b4d724e13379786bc7f85639a447d3d6e9db504432b1909352d9d8ae4ba:greenlight:15",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/boosted-referrals-terms-july-2026",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+      "url": "https://greenlight.com/boosted-referrals-terms-march-2026",
+      "requested_url": "https://greenlight.com/boosted-referrals-terms-march-2026",
+      "final_url": "https://greenlight.com/boosted-referrals-terms-march-2026",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "fb774217af941f720a2520b4f71e9d20b0a5109486240b4d0d68d1d474dfcbc8",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.878133+00:00",
+          "discovery_seq": 180,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-march-2026"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.993758+00:00",
+          "discovery_seq": 2391,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-march-2026"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/boosted-referrals-terms-march-2026",
+          "elapsed_ms": 830,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6992,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16:0",
+        "sha256": "c2f9a8da8185feab944d7abeb1bef4d03b58e79ca1ae4941fe2864e13479d4e4",
+        "bytes": 1150392,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-69806ba1f9b7d9541bede44c418560417505-3ade460993bf3c96-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "4a7c9e7b3c9865adfa5ef81aae947a54725896f5cad0b3414ceb0eb2e00292dd",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "fb774217af941f720a2520b4f71e9d20b0a5109486240b4d0d68d1d474dfcbc8",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.878133+00:00",
+            "discovery_seq": 180,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-march-2026"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.993758+00:00",
+            "discovery_seq": 2391,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-march-2026"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:69806ba1f9b7d9541bede44c41856041750572f905eeae97b90d4896cbaf42ee:greenlight:16",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/boosted-referrals-terms-march-2026",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+      "url": "https://greenlight.com/boosted-referrals-terms-may-2026",
+      "requested_url": "https://greenlight.com/boosted-referrals-terms-may-2026",
+      "final_url": "https://greenlight.com/boosted-referrals-terms-may-2026",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "d194bbd65a6211197a10119cf65f47ef2b66fa31bb49a3e05c9ac56f06d0593e",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.877654+00:00",
+          "discovery_seq": 177,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-may-2026"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.993485+00:00",
+          "discovery_seq": 2388,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-may-2026"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/boosted-referrals-terms-may-2026",
+          "elapsed_ms": 982,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6959,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17:0",
+        "sha256": "d60b3817b7caad7fbde60f3aae657dd5b257584e16bea087e99d5efb3369323c",
+        "bytes": 1150983,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-5c179760a734ba0f00856bd32023cb712ca3-543d35c4440f8ecf-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "4f1e28cd99c83f7d7d59419fbcf4d4c66fe6981c9a5d3bba1c17cdb8ddd88037",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "d194bbd65a6211197a10119cf65f47ef2b66fa31bb49a3e05c9ac56f06d0593e",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.877654+00:00",
+            "discovery_seq": 177,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-may-2026"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.993485+00:00",
+            "discovery_seq": 2388,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-may-2026"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:5c179760a734ba0f00856bd32023cb712ca3ad15d93f3e5db991104a4e8c02cf:greenlight:17",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/boosted-referrals-terms-may-2026",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+      "url": "https://greenlight.com/boosted-referrals-terms-september-2026",
+      "requested_url": "https://greenlight.com/boosted-referrals-terms-september-2026",
+      "final_url": "https://greenlight.com/boosted-referrals-terms-september-2026",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "c8acbf1f8c53229529f828cfea0c7eb23f532e5f0f942ee1745689977f18dd21",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.871079+00:00",
+          "discovery_seq": 137,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-september-2026"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.989788+00:00",
+          "discovery_seq": 2348,
+          "requested_url": "https://greenlight.com/boosted-referrals-terms-september-2026"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/boosted-referrals-terms-september-2026",
+          "elapsed_ms": 950,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 7197,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18:0",
+        "sha256": "554a635e6866dcef18bb64b0fa4e7aa85a09968b566d3539d12ea2ee10548214",
+        "bytes": 1148781,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-0273328f46790199d76d739a51f84385e7e3-245cb08775a527e9-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "64a5b6fb6c439be97b1db68b5df778803e0637ee61e4390dcf519582c9d087af",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "c8acbf1f8c53229529f828cfea0c7eb23f532e5f0f942ee1745689977f18dd21",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.871079+00:00",
+            "discovery_seq": 137,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-september-2026"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.989788+00:00",
+            "discovery_seq": 2348,
+            "requested_url": "https://greenlight.com/boosted-referrals-terms-september-2026"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:0273328f46790199d76d739a51f84385e7e31508362b02bf0d5f0af7e666170b:greenlight:18",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/boosted-referrals-terms-september-2026",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+      "url": "https://greenlight.com/busykid-vs-greenlight",
+      "requested_url": "https://greenlight.com/busykid-vs-greenlight",
+      "final_url": "https://greenlight.com/busykid-vs-greenlight",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "46250f662bd4b01c9c7ef0d1bfeb225fa4b83b6b12edc52e82e82067729d0ec2",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.864107+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://greenlight.com/busykid-vs-greenlight"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.985521+00:00",
+          "discovery_seq": 2304,
+          "requested_url": "https://greenlight.com/busykid-vs-greenlight"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/busykid-vs-greenlight",
+          "elapsed_ms": 1127,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 12522,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19:0",
+        "sha256": "c248e3eff9cc64821f4bace9c6f8c48041455b16c66bf99285298217d63fb182",
+        "bytes": 1325062,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-2cd5e29fb42a22987eac0221f43614a9fe6c-d00dd698af41ff5a-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "d9dfb27f1e634522d5b0af35616e6fc62bae259bc36c2c281febc61c7efc9a10",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "46250f662bd4b01c9c7ef0d1bfeb225fa4b83b6b12edc52e82e82067729d0ec2",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.864107+00:00",
+            "discovery_seq": 93,
+            "requested_url": "https://greenlight.com/busykid-vs-greenlight"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.985521+00:00",
+            "discovery_seq": 2304,
+            "requested_url": "https://greenlight.com/busykid-vs-greenlight"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:2cd5e29fb42a22987eac0221f43614a9fe6c8ee4f2f472d6d71ea919655fe110:greenlight:19",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/busykid-vs-greenlight",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+      "url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+      "requested_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+      "final_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "73c9eef34d77ee05789d4d8a93d1def23e749ed250dab57c4e21813eb9faa076",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.863899+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://greenlight.com/can-divorced-parents-use-greenlight"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.985428+00:00",
+          "discovery_seq": 2303,
+          "requested_url": "https://greenlight.com/can-divorced-parents-use-greenlight"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+          "elapsed_ms": 872,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6672,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20:0",
+        "sha256": "b7d5d061911aa382741d596b7ab931ed89e8ceeb472fc673fd71622eb355ea22",
+        "bytes": 1234857,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-ae2b23dd4a419eed7e33940a038def97a6ed-4c9373e093930d51-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "113b4371f932a0ca18911db662a9cf8bb5da4c2b1f63b38445f4bb943ba8bfa4",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "73c9eef34d77ee05789d4d8a93d1def23e749ed250dab57c4e21813eb9faa076",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.863899+00:00",
+            "discovery_seq": 92,
+            "requested_url": "https://greenlight.com/can-divorced-parents-use-greenlight"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.985428+00:00",
+            "discovery_seq": 2303,
+            "requested_url": "https://greenlight.com/can-divorced-parents-use-greenlight"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:ae2b23dd4a419eed7e33940a038def97a6edc8dbe87073ee89f8c84f8829d0e0:greenlight:20",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/can-divorced-parents-use-greenlight",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+      "url": "https://greenlight.com/cardholder-terms",
+      "requested_url": "https://greenlight.com/cardholder-terms",
+      "final_url": "https://greenlight.com/cardholder-terms",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "db80c61516b2d4c6a9da263fc28e89260ae1a64d671d668de712bd4949808ae1",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.896607+00:00",
+          "discovery_seq": 288,
+          "requested_url": "https://greenlight.com/cardholder-terms"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:48.003871+00:00",
+          "discovery_seq": 2499,
+          "requested_url": "https://greenlight.com/cardholder-terms"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/cardholder-terms",
+          "elapsed_ms": 916,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 2792,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21:0",
+        "sha256": "da751eeaed30cadfdbd6030a1784134ef77d61c79944b79718598f331ceb7bf5",
+        "bytes": 1150585,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-18473bdbc45fa0b8f6eddffd6583d7df223a-b7a12defba04e460-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "5a2b1670cbfd52aa1271d32b72fb270db4710f8bb7e5e524d7d4190df15a961f",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "db80c61516b2d4c6a9da263fc28e89260ae1a64d671d668de712bd4949808ae1",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.896607+00:00",
+            "discovery_seq": 288,
+            "requested_url": "https://greenlight.com/cardholder-terms"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:48.003871+00:00",
+            "discovery_seq": 2499,
+            "requested_url": "https://greenlight.com/cardholder-terms"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:18473bdbc45fa0b8f6eddffd6583d7df223a7b21f9a91430a7e5c40e2f104016:greenlight:21",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/cardholder-terms",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+      "url": "https://greenlight.com/carefull-vs-greenlight",
+      "requested_url": "https://greenlight.com/carefull-vs-greenlight",
+      "final_url": "https://greenlight.com/carefull-vs-greenlight",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "fa8cf6c251f955029136e9bc783588a93a134ed82d94a25b01aff714cce0f11a",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.863726+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://greenlight.com/carefull-vs-greenlight"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.985354+00:00",
+          "discovery_seq": 2302,
+          "requested_url": "https://greenlight.com/carefull-vs-greenlight"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/carefull-vs-greenlight",
+          "elapsed_ms": 1025,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 6870,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22:0",
+        "sha256": "2f864a2f1e63542130242ceea7021ed66cd48813c6fc3dcb42b855f22a89a5ee",
+        "bytes": 1236403,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-933b2d16dc3402cfe26ecf3a27400f8b87f8-9842fa3be6b7e98c-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "120e1f5ecf141834e7bddb63d95df2568d4fabfaec1efeae807691abedf50cba",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "fa8cf6c251f955029136e9bc783588a93a134ed82d94a25b01aff714cce0f11a",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.863726+00:00",
+            "discovery_seq": 91,
+            "requested_url": "https://greenlight.com/carefull-vs-greenlight"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.985354+00:00",
+            "discovery_seq": 2302,
+            "requested_url": "https://greenlight.com/carefull-vs-greenlight"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:933b2d16dc3402cfe26ecf3a27400f8b87f85dc9663afc5a67d40a3e4eb6f357:greenlight:22",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/carefull-vs-greenlight",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    },
+    {
+      "run_id": "20261231-210943-690593",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+      "url": "https://greenlight.com/cash-app-vs-greenlight",
+      "requested_url": "https://greenlight.com/cash-app-vs-greenlight",
+      "final_url": "https://greenlight.com/cash-app-vs-greenlight",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "usable": true,
+      "url_id": "3c35f94a24225813af1776496a5b2b2c2b3dcfb220e9cfc4312c070f6e79f284",
+      "discovery_method": "robots_sitemap",
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "depth": 0,
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.873839+00:00",
+          "discovery_seq": 154,
+          "requested_url": "https://greenlight.com/cash-app-vs-greenlight"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.991312+00:00",
+          "discovery_seq": 2365,
+          "requested_url": "https://greenlight.com/cash-app-vs-greenlight"
+        }
+      ],
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+      "content_status": "valid_content",
+      "reason": "ok",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/cash-app-vs-greenlight",
+          "elapsed_ms": 1149,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+          "parent_request_id": null
+        }
+      ],
+      "fallback_reason": null,
+      "content_type": "text/html",
+      "text_length": 14463,
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23:0",
+        "sha256": "e13b79741cf95107c60cb8a29abdb0b694fddecae81e7099d7f0d9e1f85b1ed0",
+        "bytes": 1370009,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-dc2022d2b29e243e1b39b07a401b1cebe1bc-f31f432b9e7f2946-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "material_id": "6b16c128f1afa981d03ad4d549e83f59b3eb81c68cdae96e743d3c05b9dfdb5c",
+      "status": "fetched",
+      "provenance": {
+        "url_id": "3c35f94a24225813af1776496a5b2b2c2b3dcfb220e9cfc4312c070f6e79f284",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.873839+00:00",
+            "discovery_seq": 154,
+            "requested_url": "https://greenlight.com/cash-app-vs-greenlight"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.991312+00:00",
+            "discovery_seq": 2365,
+            "requested_url": "https://greenlight.com/cash-app-vs-greenlight"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dc2022d2b29e243e1b39b07a401b1cebe1bc423a813e192bbe7f691d3749edd5:greenlight:23",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/cash-app-vs-greenlight",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "valid_content"
+      }
+    }
+  ],
+  "source_diagnostics": [
+    {
+      "url": "https://greenlight.com/",
+      "text": "Debit Card for Kids and Teens | Greenlight Skip to main content Limited-time holiday deal: $100 off Family Hub Claim offer Get started Products How it Works Plans Resources Partners Enter mobile number For verification only. No spam, ever. No spam, ever Let's go By continuing, you accept our Privacy Statement. The # 1 family finance and safety app. The debit card for kids. And so much more. Get started The # 1 family finance and safety app. The debit card for kids. And so much more. Get started ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ 4.8 stars 4.8 App Store rating with 440K+ reviews 6.7M Family members and counting $257M+ Invested with parent approval $1.6B+ Saved by kids and teens toward their goals How Greenlight works for your family. Finance Raise kids and teens to be smart with money. Get started Hub Run family life together from one home base. Buy now Shield Protect every generation from fraud and scams. Get started Safety Get peace of mind, wherever they go. Get started Everything works together. So your family can too. Finance Finance Kids and teens learn to earn, save, and invest. Kids and teens learn to earn, save, and invest. Spending Spend wisely. Give kids their own debit card, set limits, and get real-time notifications. Saving Grow savings. Kids earn 6% on savings and set goals that matter to them. Investing Build wealth. Kids do the research. You approve trades, starting with as little as $1. Allowance Get paid. Set it up once and forget it. Allowance is on time, every time. Chores Earn more. Set chores, connect effort to earning, and watch them follow through. Safety Keep up with kids, pets, and seniors. Know they’re safe. Get help when it counts. Shield Shield Protect your family from fraud and scams. Hub Hub Sync calendars, safety, lists, chores, and photos. Greenlight families say it best. “I can see where my kids are when they are traveling alone. Greenlight tells me that they are safe. Thanks Greenlight!” Sarah P., Greenlight parent “I love the fact that I can manage spending and also share location in one app — that way, I know where my children are and see how they spend their money, which makes me feel safe.” Joel S, Greenlight parent “My son has never been more motivated to do chores” Carlita S., Greenlight parent “My twelve-year-old daughter is learning to invest in the stock market and talking about Walmart's performance, Amazon's stock price, should she invest in Tesla? Amazing!” Greenlight parent “My kids know more about handling money than most adults.” Benny, Greenlight parent “Greenlight has been the first practical tool that has helped us teach our children about money, budgeting, saving, investing, giving, etc.” Max Plan Customer Join Greenlight. Love it or it's on us.* Plans start at just $5.99/month for the whole family. Includes up to ten kids. Enter mobile number For verification only. No spam, ever. No spam, ever Let's go By continuing, you accept our Privacy Statement. Raise financially-smart kids. Features Debit Card Investing Level Up™ No Hidden Fees Chores & Allowance Cash Back & Savings Security & Control For Teens For Older Adults Options Compare Plans Greenlight Family Shield Greenlight Infinity Greenlight Max Custom Card Refer Friends, Get $50 Greenlight Gift Give a Subscription Credit Learn Financial Literacy Greenlight Learning Center Chores 101 Earn 101 Help Center Million Bazillion FAQ For Classrooms Year in Review Who We Are Our Mission Leadership Careers Press Greenlight for Work Greenlight for Banks Partnerships Affiliates Trust Center Policy Center Terms of Service Cardholder Agreement Privacy Statement Information from Children Your Rights and Choices Customer Relationship Summary (Form CRS) Transparency in Coverage Do Not Sell or Share My Personal Information Notice at Collection Accessibility Pledge * Valid for new customers only. Subject to identity verification and minimum load requirements. Your first monthly fee will be billed to your parent wallet seven days after successful registration. To receive a refund of your first monthly fee, you must request to close your account on or before the day immediately preceding your first Monthly Billing Date. See the ‘Account’ tab of Settings by tapping the gear icon on the Greenlight app home page to confirm when your risk-free trial ends. See Terms for details. ** Greenlight Core families can earn 2% per annum, Greenlight Max families can earn 3% per annum, Greenlight Infinity families can earn 5% per annum, and Greenlight Family Shield families can earn 6% per annum on an average daily savings balance of up to $5,000 per family. To qualify, the Primary Account must be in Good Standing and have a verified ACH funding account. See Greenlight Terms of Service for details. Subject to change at any time. †† Requires mobile data or a WiFi connection, and access to sensory and motion data from cell phone to utilize safety features including family location sharing and driving alerts and reports. Messaging and data rates and other terms may apply. § Insurance offered by Acrisure, LLC is provided by ACE American Insurance Company and its U.S.-based Chubb underwriting company affiliates. www.chubb.com . See our insurance benefits summary for additional policy details. Insurance Products are not insured by the FDIC or any federal government agency and are not a deposit or other obligation of, or guaranteed by, any bank or bank affiliate. §§ Premium monitoring services are offered by Array. Greenlight is a financial technology company, not a bank. The Greenlight app facilitates banking services through Community Federal Savings Bank (CFSB), Member FDIC. © 2026 Greenlight Financial Technology, Inc. All Rights Reserved. The Greenlight card is issued by Community Federal Savings Bank, member FDIC, pursuant to license by Mastercard International. © 2026 Greenlight Investment Advisors, LLC (GIA), an SEC Registered Investment Advisor provides investment advisory services to its clients. Investing involves risk and may include the loss of capital. Investments are not FDIC-insured, are not a deposit, and may lose value. The reference to SEC registration does not imply that the SEC has endorsed or approved the qualifications of GIA or its respective representatives to provide any investment services described on this site or that GIA has attained a level of skill or training. Card images shown are illustrative and may vary from the card you receive. The use of raw or derived user data received from Workspace APIs will adhere to the Google User Data Policy, including the Limited Use requirements.",
+      "source_type": "official",
+      "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+      "parent_request_id": null,
+      "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+      "run_id": "20261231-210943-690593",
+      "requested_url": "https://greenlight.com/",
+      "final_url": "https://greenlight.com/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content",
+      "usable": false,
+      "reason": "identical_text_as_earlier_page",
+      "content_type": "text/html",
+      "raw_http": {
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+        "run_id": "20261231-210943-690593",
+        "attempt_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7:0",
+        "sha256": "2e1dff45573964a8c7847be57ad46303f8e4d944d739ab7fd3a114f6cc52c1c6",
+        "bytes": 1348368,
+        "body_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/20261231-210943-690593-b54bcfa0577c0effa061-dd193c8a802efe19f20f76bbc3efacf1b3d4-119602695c98b4bc-0.body",
+        "body_representation": "response_bytes",
+        "index_file": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593/raw-http/index.jsonl"
+      },
+      "body_sha256": "2e1dff45573964a8c7847be57ad46303f8e4d944d739ab7fd3a114f6cc52c1c6",
+      "material_id": "8d3447d705c64ef5713a417be8bec9e713571eb4c42eac5bb46d4bcc9c3985c2",
+      "via": "direct",
+      "attempts": [
+        {
+          "via": "direct",
+          "http_status": 200,
+          "final_url": "https://greenlight.com/",
+          "elapsed_ms": 1064,
+          "outcome": "received",
+          "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+          "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+          "attempt_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+          "parent_request_id": null
+        }
+      ],
+      "url_id": "3c6707e0ed35fc50b1164031ee0307510451d4d412a66e7e56f8c73a12583d59",
+      "discovery_method": "robots_sitemap",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:45.849450+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "standard_sitemap",
+          "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+          "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+          "discovered_at": "2026-12-31T21:09:47.976792+00:00",
+          "discovery_seq": 2214,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.428639+00:00",
+          "discovery_seq": 4424,
+          "requested_url": "https://greenlight.com:443/#main"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.429106+00:00",
+          "discovery_seq": 4426,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.429270+00:00",
+          "discovery_seq": 4427,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.430625+00:00",
+          "discovery_seq": 4436,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com:443/",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:52.439491+00:00",
+          "discovery_seq": 4487,
+          "requested_url": "https://greenlight.com:443/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:54.831059+00:00",
+          "discovery_seq": 4494,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:54.831275+00:00",
+          "discovery_seq": 4496,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:54.831854+00:00",
+          "discovery_seq": 4503,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq/rewards",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.128738+00:00",
+          "discovery_seq": 4559,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq/rewards",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.128913+00:00",
+          "discovery_seq": 4561,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/faq/rewards",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:56.129340+00:00",
+          "discovery_seq": 4566,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:58.007452+00:00",
+          "discovery_seq": 4658,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:58.007653+00:00",
+          "discovery_seq": 4660,
+          "requested_url": "https://greenlight.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+          "source_sitemap_url": null,
+          "discovered_at": "2026-12-31T21:09:58.008122+00:00",
+          "discovery_seq": 4665,
+          "requested_url": "https://greenlight.com/"
+        }
+      ],
+      "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+      "source_origin": "https://greenlight.com/sitemap.xml",
+      "duplicate_of": "https://greenlight.com:443/",
+      "provenance": {
+        "url_id": "3c6707e0ed35fc50b1164031ee0307510451d4d412a66e7e56f8c73a12583d59",
+        "source_type": "official",
+        "discovery_method": "robots_sitemap",
+        "discovery_sources": [
+          {
+            "discovery_method": "robots_sitemap",
+            "discovery_source_url": "https://greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:45.849450+00:00",
+            "discovery_seq": 3,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "standard_sitemap",
+            "discovery_source_url": "https://www.greenlight.com/sitemap.xml",
+            "source_sitemap_url": "https://www.greenlight.com/sitemap.xml",
+            "discovered_at": "2026-12-31T21:09:47.976792+00:00",
+            "discovery_seq": 2214,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.428639+00:00",
+            "discovery_seq": 4424,
+            "requested_url": "https://greenlight.com:443/#main"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.429106+00:00",
+            "discovery_seq": 4426,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.429270+00:00",
+            "discovery_seq": 4427,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.430625+00:00",
+            "discovery_seq": 4436,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com:443/",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:52.439491+00:00",
+            "discovery_seq": 4487,
+            "requested_url": "https://greenlight.com:443/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:54.831059+00:00",
+            "discovery_seq": 4494,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:54.831275+00:00",
+            "discovery_seq": 4496,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:54.831854+00:00",
+            "discovery_seq": 4503,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq/rewards",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.128738+00:00",
+            "discovery_seq": 4559,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq/rewards",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.128913+00:00",
+            "discovery_seq": 4561,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/faq/rewards",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:56.129340+00:00",
+            "discovery_seq": 4566,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:58.007452+00:00",
+            "discovery_seq": 4658,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:58.007653+00:00",
+            "discovery_seq": 4660,
+            "requested_url": "https://greenlight.com/"
+          },
+          {
+            "discovery_method": "html_internal_link",
+            "discovery_source_url": "https://greenlight.com/aura-vs-greenlight",
+            "source_sitemap_url": null,
+            "discovered_at": "2026-12-31T21:09:58.008122+00:00",
+            "discovery_seq": 4665,
+            "requested_url": "https://greenlight.com/"
+          }
+        ],
+        "source_sitemap_url": "https://greenlight.com/sitemap.xml",
+        "source_origin": "https://greenlight.com/sitemap.xml",
+        "request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+        "parent_request_id": null,
+        "root_request_id": "20261231-210943-690593:b54bcfa0577c0effa061:dd193c8a802efe19f20f76bbc3efacf1b3d4b3848e5f4ac76c376e4c57567690:greenlight:7",
+        "run_id": "20261231-210943-690593",
+        "final_url": "https://greenlight.com/",
+        "target_http_status": 200,
+        "proxy_http_status": null,
+        "content_status": "duplicate_content"
+      }
+    }
+  ],
+  "alternative_diagnostics": [
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/aura-vs-greenlight",
+      "checked_at": "2026-12-31T21:09:57Z",
+      "quote": "Family Shield: An alternative to Aura.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/carefull-vs-greenlight",
+      "checked_at": "2026-12-31T21:10:17Z",
+      "quote": "Family Shield: An alternative to Carefull.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/best-chore-apps-for-families",
+      "checked_at": "2026-12-31T21:10:02Z",
+      "quote": "If you want to build chore habits with games and earning points rather than with money, KidKarma and Levelty are solid choices.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/best-chore-apps-for-families",
+      "checked_at": "2026-12-31T21:10:02Z",
+      "quote": "If you want to build chore habits with games and earning points rather than with money, KidKarma and Levelty are solid choices.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/best-chore-apps-for-families",
+      "checked_at": "2026-12-31T21:10:02Z",
+      "quote": "If you're looking to tie chores to real money , BusyKid, Modak, and Greenlight are good fits.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/best-chore-apps-for-families",
+      "checked_at": "2026-12-31T21:10:02Z",
+      "quote": "If you're looking to tie chores to real money , BusyKid, Modak, and Greenlight are good fits.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/best-chore-apps-for-families",
+      "checked_at": "2026-12-31T21:10:02Z",
+      "quote": "If you’re looking to bundle chores into a broader family calendar and to-do system , S'moresUp, Nori, and Greenlight’s Family Hub are worth checking out.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/best-chore-apps-for-families",
+      "checked_at": "2026-12-31T21:10:02Z",
+      "quote": "If you’re looking to bundle chores into a broader family calendar and to-do system , S'moresUp, Nori, and Greenlight’s Family Hub are worth checking out.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    },
+    {
+      "candidate_name": null,
+      "candidate_url": null,
+      "source_url": "https://greenlight.com/cash-app-vs-greenlight",
+      "checked_at": "2026-12-31T21:10:18Z",
+      "quote": "Cash App is a subscription-free money transfer option with basic spending oversight for families who want simplicity and don’t need educational tools or deep parental controls.",
+      "established_entity": null,
+      "relationship_type": "unverified",
+      "diagnostic_basis": "independence_unverified",
+      "relationship_evidence": [],
+      "decision": "rejected",
+      "final_decision": "exclude",
+      "reason": "not_comparable",
+      "verification_status": "unverified"
+    }
+  ],
+  "fetch_summary": {
+    "total_requests": 24,
+    "not_fetched_candidates": 2227,
+    "not_selected_candidates": 2227,
+    "attempted_page_urls": 24,
+    "fetched": 22,
+    "failed": 1,
+    "duplicate_text": 1,
+    "duplicate_url": 0,
+    "soft_404": 0,
+    "generic_shell": 0,
+    "empty_content": 0,
+    "http_error": 0
+  },
+  "duplicate_text_pages_skipped": 1,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_usage": {
+    "promptTokenCount": 90498,
+    "candidatesTokenCount": 1623,
+    "totalTokenCount": 92121,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 90498
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "gemini_claims_returned": 43,
+  "claims_accepted_after_exact_quote_check": 28,
+  "claims_linked_to_evidence": 28,
+  "claims_unlinked_from_evidence": 0,
+  "quote_match_exact": 38,
+  "quote_match_fuzzy": 2,
+  "sections_failed": {},
+  "section_diagnostics": [
+    {
+      "section": "capability",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 12,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 10,
+      "exact_accepted": 10,
+      "fuzzy_only": 0,
+      "semantic_assessed": 10,
+      "sources_used": [
+        "https://gift.greenlight.com/",
+        "https://greenlight.com/",
+        "https://greenlight.com/aura-vs-greenlight",
+        "https://greenlight.com/best-chore-apps-for-families",
+        "https://greenlight.com/bo-terms-of-service",
+        "https://greenlight.com/can-divorced-parents-use-greenlight",
+        "https://shop.greenlight.com/products/family-hub"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "pricing",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 1,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 0,
+      "exact_accepted": 0,
+      "fuzzy_only": 0,
+      "semantic_assessed": 0,
+      "sources_used": [],
+      "reasons": [
+        "insufficient_evidence"
+      ]
+    },
+    {
+      "section": "limit",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 6,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 4,
+      "exact_accepted": 4,
+      "fuzzy_only": 0,
+      "semantic_assessed": 4,
+      "sources_used": [
+        "https://greenlight.com/",
+        "https://greenlight.com/bo-terms-of-service",
+        "https://greenlight.com/boosted-referrals-terms-december-2026"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "audience",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 5,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 5,
+      "exact_accepted": 5,
+      "fuzzy_only": 0,
+      "semantic_assessed": 5,
+      "sources_used": [
+        "https://greenlight.com/",
+        "https://greenlight.com/bo-terms-of-service",
+        "https://greenlight.com/boosted-referrals-terms-december-2026"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "caveat",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 10,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 9,
+      "exact_accepted": 9,
+      "fuzzy_only": 0,
+      "semantic_assessed": 9,
+      "sources_used": [
+        "https://greenlight.com/",
+        "https://greenlight.com/bo-terms-of-service",
+        "https://greenlight.com/busykid-vs-greenlight"
+      ],
+      "reasons": []
+    },
+    {
+      "section": "alternative",
+      "attempts": 1,
+      "attempt_indices": [
+        0
+      ],
+      "empty_claims": false,
+      "claims_returned": 9,
+      "claims_returned_unknown_attempts": 0,
+      "claims_accepted": 0,
+      "exact_accepted": 0,
+      "fuzzy_only": 0,
+      "semantic_assessed": 0,
+      "sources_used": [],
+      "reasons": [
+        "insufficient_evidence"
+      ]
+    }
+  ],
+  "json_parse_failures": 0,
+  "processing_failures": 0,
+  "quote_match_types": {
+    "exact": 38,
+    "normalized_exact": 0,
+    "exact_fold": 0,
+    "multi_span": 1,
+    "fuzzy": 2,
+    "not_found": 0
+  },
+  "dropped_claims_by_reason": {
+    "bad_category": 0,
+    "url_not_fetched": 0,
+    "missing_text_fields": 0,
+    "malformed_claim": 0,
+    "quote_or_statement_too_short": 0,
+    "quote_not_in_page": 2,
+    "quote_fuzzy_not_evidence": 2,
+    "duplicate_quote": 2,
+    "invalid_source_url": 0,
+    "source_url_conflict": 0,
+    "not_comparable": 9
+  },
+  "evidence_count": 41,
+  "missing_sections": [
+    "pricing",
+    "alternative"
+  ],
+  "publishable": false,
+  "all_claims_pending": true,
+  "verification": "pending_only",
+  "output": "/var/lib/megacatalog-kids-products/research/greenlight/gemini-runs/20261231-210943-690593"
+}

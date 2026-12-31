@@ -1,0 +1,111 @@
+{
+  "run_id": "20261231-211338-388615",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет узнать правила или особенности семейных игр для совместного проведения времени с детьми или друзьями.",
+      "target_user": "настольщик, родитель или любитель семейных игр",
+      "workflow": [
+        "Зайти на официальный сайт издателя Z-Man Games для просмотра доступных игровых коллекций.",
+        "Изучить информацию об игре Carcassonne и доступных дополнениях или альтернативных версиях в каталоге."
+      ],
+      "expected_output": "Получение информации о доступных настольных играх серии Carcassonne и их базовых правилах.",
+      "required_features": [],
+      "limitations": [
+        "На загруженных страницах отсутствует подробное описание конкретно детской версии 'Carcassonne Junior', упоминаются лишь общие сведения о классическом Carcassonne."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.zmangames.com/",
+          "source_type": "official",
+          "exact_quote": "Carcassonne is a tile-laying game where players collectively construct the area around the medieval French city of Carcassonne while competing to place followers on various features and score the most points.",
+          "supports": "Описывает базовую механику серии Carcassonne.",
+          "request_id": "20261231-211338-388615:46e48293431b598301db:0b991afe5c8041e11e76a36359107fe20a412eb91cfd3d848f332c69b25309e9:carcassonne-junior:0",
+          "run_id": "20261231-211338-388615",
+          "material_id": "b5871826c61604fb9395f0b69dd5a3cdc6b67e68da89a44fd8e8504eb70ee851",
+          "body_sha256": "d8b5d61a79ce70b01f79968834f1724f9ff03a78679347a6be89b37990561f29",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-211338-388615:46e48293431b598301db:0b991afe5c8041e11e76a36359107fe20a412eb91cfd3d848f332c69b25309e9:carcassonne-junior:0",
+            "run_id": "20261231-211338-388615",
+            "attempt_id": "20261231-211338-388615:46e48293431b598301db:0b991afe5c8041e11e76a36359107fe20a412eb91cfd3d848f332c69b25309e9:carcassonne-junior:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-211338-388615:46e48293431b598301db:0b991afe5c8041e11e76a36359107fe20a412eb91cfd3d848f332c69b25309e9:carcassonne-junior:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-211338-388615:46e48293431b598301db:0b991afe5c8041e11e76a36359107fe20a412eb91cfd3d848f332c69b25309e9:carcassonne-junior:0",
+            "url": "https://www.zmangames.com/",
+            "requested_url": "https://www.zmangames.com/",
+            "final_url": "https://www.zmangames.com/",
+            "via": "direct",
+            "transport_url": "https://www.zmangames.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 21:13:42 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 21:13:42 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 108045,
+            "sha256": "d8b5d61a79ce70b01f79968834f1724f9ff03a78679347a6be89b37990561f29",
+            "body_file": "/var/lib/megacatalog-kids-products/research/carcassonne-junior/gemini-runs/20261231-211338-388615/raw-http/20261231-211338-388615-46e48293431b598301db-0b991afe5c8041e11e76a36359107fe20a41-c780cdaef42b2191-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:13:42Z",
+            "elapsed_ms": 539,
+            "error": null,
+            "outcome": "received",
+            "url_id": "700532a7a821ad29a236804c270bdeceedb50e0d74d21dbf8b6034193a4d2faf",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Carcassonne Big Box 2022",
+        "candidate_name": "Carcassonne Big Box 2022",
+        "candidate_url": null,
+        "source_url": "https://www.zmangames.com/game/carcassonne-big-box-2022/",
+        "checked_at": "2026-12-31T21:15:17Z",
+        "quote": "The 2022 version of the Carcassonne Big Box combines the base game along with eleven of its expansions, making it the perfect starter set for anyone who wants to play this bestselling game with as much variety as possible.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

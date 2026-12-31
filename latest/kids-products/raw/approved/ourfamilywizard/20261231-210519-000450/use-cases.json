@@ -1,0 +1,353 @@
+{
+  "run_id": "20261231-210519-000450",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Разведенным родителям сложно согласовывать график общения с детьми и holiday-расписания из-за постоянных споров и переписок туда-сюда.",
+      "target_user": "Родители, проживающие раздельно и воспитывающие детей в рамках соглашений о раздельной опеке",
+      "workflow": [
+        "Откройте календарь совместной опеки и выберите нужный слот в расписании, используя цветовую индикацию.",
+        "Запросите или предложите изменение графика в один клик с помощью быстрых ответов Да/Нет.",
+        "Сохраняйте и фиксируйте праздничные расписания на долгосрочную перспективу без изнурительных переговоров."
+      ],
+      "expected_output": "Упорядоченный календарь с прозрачным и согласованным расписанием без лишних конфликтов между домами",
+      "required_features": [
+        "Calendar",
+        "Color-coded time slots",
+        "Yes/No time trade responses"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.ourfamilywizard.com/",
+          "source_type": "official",
+          "exact_quote": "Simplify your shared parenting schedule and request/accept time trades in one click—reducing tension from back-and-forth negotiation. Stay organized with color-coded time slots and real-time updates",
+          "supports": "Подтверждает шаги по упрощению графика и использованию календаря с цветовой кодировкой и обменом времени.",
+          "request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+          "run_id": "20261231-210519-000450",
+          "material_id": "4137c4298e011b07bc9a8db646ef5419a47963c5f42e75ceb0ae1fa5c9f7e2a2",
+          "body_sha256": "976ba0c4e272d260dc15838410e72bebe0111eb1f738ab46af2310668dff2a13",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "run_id": "20261231-210519-000450",
+            "attempt_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "url": "https://www.ourfamilywizard.com/",
+            "requested_url": "https://www.ourfamilywizard.com/",
+            "final_url": "https://www.ourfamilywizard.com/",
+            "via": "direct",
+            "transport_url": "https://www.ourfamilywizard.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Thu, 31 Dec 2026 18:24:41 GMT",
+              "ETag": "W/\"1798741481\"",
+              "Date": "Thu, 31 Dec 2026 21:05:21 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Thu, 31 Dec 2026 18:24:41 GMT",
+              "ETag": "W/\"1798741481\"",
+              "Date": "Thu, 31 Dec 2026 21:05:21 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 117963,
+            "sha256": "976ba0c4e272d260dc15838410e72bebe0111eb1f738ab46af2310668dff2a13",
+            "body_file": "/var/lib/megacatalog-kids-products/research/ourfamilywizard/gemini-runs/20261231-210519-000450/raw-http/20261231-210519-000450-2dfb936dd5fa80eeb0a8-126b1a9d50245457fd749adc5365014bc265-2b56bf629fe49ea3-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:05:21Z",
+            "elapsed_ms": 54,
+            "error": null,
+            "outcome": "received",
+            "url_id": "e1b557f92302872a703a26b28d2ba1603af8f157087b5003748370d5ca813bef",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Сложно вести учет общих детских расходов, собирать чеки и добиваться компенсаций от второго родителя без споров и путаницы.",
+      "target_user": "Родители в разводе, которым нужно делить финансовые затраты на детей",
+      "workflow": [
+        "Добавьте информацию о совместных расходах на ребенка в разделе учета расходов и прикрепите файл чека.",
+        "Укажите долю ответственности каждого из родителей (например, 50/50 или 80/20) для прозрачного расчета баланса.",
+        "Проведите возмещение и закройте задолженность с помощью быстрых банковских переводов внутри приложения через систему OFWpay."
+      ],
+      "expected_output": "Прозрачная история платежей, актуальный баланс расходов в реальном времени и удобный расчет компенсаций",
+      "required_features": [
+        "Expenses",
+        "Receipt attachments",
+        "Split ratios",
+        "OFWpay"
+      ],
+      "limitations": [
+        "Функция OFWpay доступна только для пользователей в США."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.15)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.ourfamilywizard.com/",
+          "source_type": "official",
+          "exact_quote": "Tracking shared parenting expenses, attach receipt files, and keep an accurate payment history so you know who paid what and can settle reimbursements with less legwork. Specify payment responsibility splits like 50/50, 80/20, etc. Resolve unpaid expenses with in-app bank transfers via OFWpay™",
+          "supports": "Подтверждает шаги по учету расходов, прикреплению чеков, настройке сплита выплат и переводам через OFWpay.",
+          "request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+          "run_id": "20261231-210519-000450",
+          "material_id": "4137c4298e011b07bc9a8db646ef5419a47963c5f42e75ceb0ae1fa5c9f7e2a2",
+          "body_sha256": "976ba0c4e272d260dc15838410e72bebe0111eb1f738ab46af2310668dff2a13",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "run_id": "20261231-210519-000450",
+            "attempt_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "url": "https://www.ourfamilywizard.com/",
+            "requested_url": "https://www.ourfamilywizard.com/",
+            "final_url": "https://www.ourfamilywizard.com/",
+            "via": "direct",
+            "transport_url": "https://www.ourfamilywizard.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Thu, 31 Dec 2026 18:24:41 GMT",
+              "ETag": "W/\"1798741481\"",
+              "Date": "Thu, 31 Dec 2026 21:05:21 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Thu, 31 Dec 2026 18:24:41 GMT",
+              "ETag": "W/\"1798741481\"",
+              "Date": "Thu, 31 Dec 2026 21:05:21 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 117963,
+            "sha256": "976ba0c4e272d260dc15838410e72bebe0111eb1f738ab46af2310668dff2a13",
+            "body_file": "/var/lib/megacatalog-kids-products/research/ourfamilywizard/gemini-runs/20261231-210519-000450/raw-http/20261231-210519-000450-2dfb936dd5fa80eeb0a8-126b1a9d50245457fd749adc5365014bc265-2b56bf629fe49ea3-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:05:21Z",
+            "elapsed_ms": 54,
+            "error": null,
+            "outcome": "received",
+            "url_id": "e1b557f92302872a703a26b28d2ba1603af8f157087b5003748370d5ca813bef",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Обычные мессенджеры и электронная почта приводят к накоплению токсичных переписок, эмоциональных срывов и отсутствию надежных доказательств для суда.",
+      "target_user": "Родители, которым нужно общаться с конфликтным или бывшим супругом строго подконтрольным образом",
+      "workflow": [
+        "Вместо обычных смс и email ведите всю переписку внутри защищенного приложения с неизменяемыми сообщениями.",
+        "Используйте встроенный ToneMeter и инструмент Writing Assistant для получения мгновенных подсказок и переписывания сообщений в более спокойном и уважительном тоне.",
+        "Отслеживайте временные метки (timestamps) получения и прочтения сообщений, формируя судебный audit trail."
+      ],
+      "expected_output": "Контролируемая и спокойная коммуникация с неизменяемой историей на случай предоставления отчетов суду",
+      "required_features": [
+        "Messages",
+        "ToneMeter & Writing Assistant",
+        "Timestamps and audit trail"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "В экстренных ситуациях или повседневной рутине сложно быстро найти медицинские карты, данные страховок, контакты врачей или школьное расписание, когда они хранятся разрозненно.",
+      "target_user": "Родители, которым нужен постоянный доступ к важной информации о ребенке без необходимости постоянно запрашивать ее у второго родителя",
+      "workflow": [
+        "Загружайте и храните документы, медицинские истории, полисы страхования и списки контактов в специальном хранилище Info Bank.",
+        "Обращайтесь к нужным данным в любой момент в режиме по требованию (on-demand), когда это необходимо.",
+        "Используйте загруженные расписания и файлы для оперативного решения вопросов со школой и врачами без зависимости от бывших партнеров."
+      ],
+      "expected_output": "Надежно сохраненная и всегда доступная под рукой жизненно важная информация о ребенке",
+      "required_features": [
+        "Info Bank",
+        "Document and detail storage"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.23)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.ourfamilywizard.com/",
+          "source_type": "official",
+          "exact_quote": "The Info Bank securely stores medical histories, insurance information, emergency contacts, school schedules, photos, and more—so you're never scrambling for details when they matter most. Access everything from medical records and insurance policies to school information Upload and store documents and details Reduce reliance on your co-parent for vital information",
+          "supports": "Описывает функциональность Info Bank для хранения медицинских данных, страховок, контактов и документов.",
+          "request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+          "run_id": "20261231-210519-000450",
+          "material_id": "4137c4298e011b07bc9a8db646ef5419a47963c5f42e75ceb0ae1fa5c9f7e2a2",
+          "body_sha256": "976ba0c4e272d260dc15838410e72bebe0111eb1f738ab46af2310668dff2a13",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "run_id": "20261231-210519-000450",
+            "attempt_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210519-000450:2dfb936dd5fa80eeb0a8:126b1a9d50245457fd749adc5365014bc265261b5fc0b13eece36c805bb11c31:ourfamilywizard:0",
+            "url": "https://www.ourfamilywizard.com/",
+            "requested_url": "https://www.ourfamilywizard.com/",
+            "final_url": "https://www.ourfamilywizard.com/",
+            "via": "direct",
+            "transport_url": "https://www.ourfamilywizard.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Thu, 31 Dec 2026 18:24:41 GMT",
+              "ETag": "W/\"1798741481\"",
+              "Date": "Thu, 31 Dec 2026 21:05:21 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Thu, 31 Dec 2026 18:24:41 GMT",
+              "ETag": "W/\"1798741481\"",
+              "Date": "Thu, 31 Dec 2026 21:05:21 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 117963,
+            "sha256": "976ba0c4e272d260dc15838410e72bebe0111eb1f738ab46af2310668dff2a13",
+            "body_file": "/var/lib/megacatalog-kids-products/research/ourfamilywizard/gemini-runs/20261231-210519-000450/raw-http/20261231-210519-000450-2dfb936dd5fa80eeb0a8-126b1a9d50245457fd749adc5365014bc265-2b56bf629fe49ea3-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:05:21Z",
+            "elapsed_ms": 54,
+            "error": null,
+            "outcome": "received",
+            "url_id": "e1b557f92302872a703a26b28d2ba1603af8f157087b5003748370d5ca813bef",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 3,
+    "rejected": [
+      {
+        "name": "BetterHelp",
+        "candidate_name": "BetterHelp",
+        "candidate_url": null,
+        "source_url": "https://marketplace.ourfamilywizard.com/",
+        "checked_at": "2026-12-31T21:08:20Z",
+        "quote": "Digital mental health platform that matches users with licensed therapists for online counseling. Offer valid for new BetterHelp users only.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Keepr",
+        "candidate_name": "Keepr",
+        "candidate_url": null,
+        "source_url": "https://marketplace.ourfamilywizard.com/",
+        "checked_at": "2026-12-31T21:08:21Z",
+        "quote": "Keepr Alcohol Monitoring is a simple and affordable way to verify sobriety.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Hello Divorce",
+        "candidate_name": "Hello Divorce",
+        "candidate_url": null,
+        "source_url": "https://marketplace.ourfamilywizard.com/",
+        "checked_at": "2026-12-31T21:08:23Z",
+        "quote": "Hello Divorce offers divorce filing services to make filing for divorce cheaper and less stressful.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

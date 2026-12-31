@@ -1,0 +1,169 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "step",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/capability.attempt-0.txt",
+      "response_hash": "feb9fd162011589060e89ef3e13710d6a747d24a93f30d69bb00076a86634422",
+      "received_at": "2026-12-31T21:11:24Z",
+      "bytes": 8076,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 10
+    },
+    {
+      "item_id": "step",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/pricing.attempt-0.txt",
+      "response_hash": "b07ac02257beec3892b7c84438e505067c1e449c7d4ee88fb37b84cc0e52d926",
+      "received_at": "2026-12-31T21:11:32Z",
+      "bytes": 8511,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 9
+    },
+    {
+      "item_id": "step",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/limit.attempt-0.txt",
+      "response_hash": "d5677461a38d05018f2c05821a77844d403d1470a586c547c18fdcd0b47c9f8b",
+      "received_at": "2026-12-31T21:11:57Z",
+      "bytes": 11670,
+      "parse_status": "failed",
+      "parse_error": "Invalid \\uXXXX escape: line 1 column 923 (char 922)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "step",
+      "section": "limit",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/limit.attempt-1.txt",
+      "response_hash": "92aef38780293f728e58d54c36954a77b8c3d9993cb1bc422d1d4f6674ede206",
+      "received_at": "2026-12-31T21:12:00Z",
+      "bytes": 5326,
+      "parse_status": "failed",
+      "parse_error": "Expecting ':' delimiter: line 1 column 4699 (char 4698)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "step",
+      "section": "limit",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/limit.attempt-2.txt",
+      "response_hash": "63f86b059dbe2581a73ae9c5eb3426d387607ee0f90400c1a587c61eb07526d9",
+      "received_at": "2026-12-31T21:12:18Z",
+      "bytes": 8506,
+      "parse_status": "failed",
+      "parse_error": "Expecting ':' delimiter: line 1 column 7774 (char 7773)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "step",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/audience.attempt-0.txt",
+      "response_hash": "54336043335571dcc3b9f5856f40416af4d26ca0f8d1bf0e9ab7a2011c53d152",
+      "received_at": "2026-12-31T21:12:20Z",
+      "bytes": 2928,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 3
+    },
+    {
+      "item_id": "step",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/caveat.attempt-0.txt",
+      "response_hash": "755ab3bf802e2c5a66bc1c0bd2be809edbb2335d795d596d931c27324b4b8e4c",
+      "received_at": "2026-12-31T21:12:37Z",
+      "bytes": 9731,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 14
+    },
+    {
+      "item_id": "step",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/step/gemini-runs/20261231-211110-058025/alternative.attempt-0.txt",
+      "response_hash": "b4834cc3a25c2dad7045989e6e3da512b37d740ba41afe23a849c6fa26d6abe2",
+      "received_at": "2026-12-31T21:12:44Z",
+      "bytes": 7610,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    }
+  ],
+  "sections_failed": {
+    "limit": "JSON parse/structure failed for section 'limit' after 2 retries: Expecting ':' delimiter: line 1 column 7774 (char 7773)",
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

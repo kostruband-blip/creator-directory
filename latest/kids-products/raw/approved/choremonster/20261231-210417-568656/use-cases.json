@@ -1,0 +1,277 @@
+{
+  "run_id": "20261231-210417-568656",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родителям нужно быстро составить и распечатать подходящую по возрасту таблицу домашних обязанностей для детей без регистрации и лишней траты времени.",
+      "target_user": "Родители и опекуны",
+      "workflow": [
+        "Ответить на несколько вопросов, указав имя и возраст ребенка, а также выбрав интересующие сферы домашних обязанностей.",
+        "Посмотреть сгенерированный ИИ вариант подходящего по возрасту списка дел и наград.",
+        "Скачать готовый файл в формате PDF для печати."
+      ],
+      "expected_output": "Готовая для печати таблица обязанностей на холодильник, созданная под возраст ребенка.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.choremonster.com/",
+          "source_type": "official",
+          "exact_quote": "Make a custom, age-appropriate chore chart for your kids in under a minute — free. Answer a few questions, preview it, and download a printable PDF. No sign-up, no cost.",
+          "supports": "Описывает процесс создания и скачивания бесплатной таблицы дел.",
+          "request_id": "20261231-210417-568656:a4fc45a0d1235143057e:6c938c8af30a556240dc9a21219ff335ee00f95274c347ffc53ee96c8804047c:choremonster:0",
+          "run_id": "20261231-210417-568656",
+          "material_id": "2ab26fd6de7bae6064bbd64cd260951242a46356e63cf0549cd76400beae9109",
+          "body_sha256": "fa034b53f73ed8342de02e451711b0fd92a8e3cd2899052a5b8210a141ab208f",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210417-568656:a4fc45a0d1235143057e:6c938c8af30a556240dc9a21219ff335ee00f95274c347ffc53ee96c8804047c:choremonster:0",
+            "run_id": "20261231-210417-568656",
+            "attempt_id": "20261231-210417-568656:a4fc45a0d1235143057e:6c938c8af30a556240dc9a21219ff335ee00f95274c347ffc53ee96c8804047c:choremonster:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210417-568656:a4fc45a0d1235143057e:6c938c8af30a556240dc9a21219ff335ee00f95274c347ffc53ee96c8804047c:choremonster:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210417-568656:a4fc45a0d1235143057e:6c938c8af30a556240dc9a21219ff335ee00f95274c347ffc53ee96c8804047c:choremonster:0",
+            "url": "https://www.choremonster.com/",
+            "requested_url": "https://www.choremonster.com/",
+            "final_url": "https://www.choremonster.com/",
+            "via": "direct",
+            "transport_url": "https://www.choremonster.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "72858",
+              "ETag": "\"4a989c0b3504a3860d22f13dc8e09992\"",
+              "Date": "Thu, 31 Dec 2026 21:04:18 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "72858",
+              "ETag": "\"4a989c0b3504a3860d22f13dc8e09992\"",
+              "Date": "Thu, 31 Dec 2026 21:04:18 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 72858,
+            "sha256": "fa034b53f73ed8342de02e451711b0fd92a8e3cd2899052a5b8210a141ab208f",
+            "body_file": "/var/lib/megacatalog-kids-products/research/choremonster/gemini-runs/20261231-210417-568656/raw-http/20261231-210417-568656-a4fc45a0d1235143057e-6c938c8af30a556240dc9a21219ff335ee00-ca01c71a64670871-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:04:18Z",
+            "elapsed_ms": 43,
+            "error": null,
+            "outcome": "received",
+            "url_id": "08f154d8dedc813cfd656738b7184a292b9a6f8105bc0c996d02dd1993c3f3d3",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Ребенку с особыми потребностями (например, с синдромом дефицита внимания и гиперактивности) трудно справляться с общими и неконкретными поручениями.",
+      "target_user": "Родители детей с СДВГ или нуждающихся в дополнительной структуре",
+      "workflow": [
+        "Включить опцию дополнительной структуры и визуальных подсказок при создании таблицы.",
+        "Получить расписанные на четкие микро-шаги повседневные обязанности.",
+        "Следовать расписанию с немедленными ежедневными наградами для поддержки мотивации."
+      ],
+      "expected_output": "Адаптированная таблица с подробными микро-шагами и немедленными ежедневными наградами для ребенка.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.29)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.choremonster.com/chore-chart-for-adhd-kids",
+          "source_type": "official",
+          "exact_quote": "When you turn on the extra-structure option below, every chore is automatically broken into explicit steps so there’s never a guessing game about what “done” looks like.",
+          "supports": "Описывает автоматическое разбиение задач на четкие шаги при включении опции дополнительной структуры.",
+          "request_id": "20261231-210417-568656:a4fc45a0d1235143057e:5d24dc4dd27a7ea1c36bc00e36250743d23081e394f4c5411208f8738297c9ba:choremonster:5",
+          "run_id": "20261231-210417-568656",
+          "material_id": "6d8bc5118a5db2d6e4425c0118f499c3abc596256e7acd26b26539d21e61261c",
+          "body_sha256": "bab4a4cc4ceefee575eae5b43fca1b3db45a6bb9c90f01d15c9b4af012430e33",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210417-568656:a4fc45a0d1235143057e:5d24dc4dd27a7ea1c36bc00e36250743d23081e394f4c5411208f8738297c9ba:choremonster:5",
+            "run_id": "20261231-210417-568656",
+            "attempt_id": "20261231-210417-568656:a4fc45a0d1235143057e:5d24dc4dd27a7ea1c36bc00e36250743d23081e394f4c5411208f8738297c9ba:choremonster:5:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210417-568656:a4fc45a0d1235143057e:5d24dc4dd27a7ea1c36bc00e36250743d23081e394f4c5411208f8738297c9ba:choremonster:5",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210417-568656:a4fc45a0d1235143057e:5d24dc4dd27a7ea1c36bc00e36250743d23081e394f4c5411208f8738297c9ba:choremonster:5",
+            "url": "https://www.choremonster.com/chore-chart-for-adhd-kids",
+            "requested_url": "https://www.choremonster.com/chore-chart-for-adhd-kids",
+            "final_url": "https://www.choremonster.com/chore-chart-for-adhd-kids",
+            "via": "direct",
+            "transport_url": "https://www.choremonster.com/chore-chart-for-adhd-kids",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "30917",
+              "ETag": "\"0fec11a28685d03c9a28c4513551c5dd\"",
+              "Date": "Thu, 31 Dec 2026 21:04:18 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "30917",
+              "ETag": "\"0fec11a28685d03c9a28c4513551c5dd\"",
+              "Date": "Thu, 31 Dec 2026 21:04:18 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 30917,
+            "sha256": "bab4a4cc4ceefee575eae5b43fca1b3db45a6bb9c90f01d15c9b4af012430e33",
+            "body_file": "/var/lib/megacatalog-kids-products/research/choremonster/gemini-runs/20261231-210417-568656/raw-http/20261231-210417-568656-a4fc45a0d1235143057e-5d24dc4dd27a7ea1c36bc00e36250743d230-c2308706be9a2ec3-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:04:18Z",
+            "elapsed_ms": 199,
+            "error": null,
+            "outcome": "received",
+            "url_id": "16cef7a629d738d16fd890858699649154d35384bb87794677ffd5f1a4a7dce9",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.choremonster.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Родители не могут определиться с справедливой суммой карманных денег в неделю за выполнение домашних обязанностей ребенком.",
+      "target_user": "Родители",
+      "workflow": [
+        "Указать возраст ребенка с помощью ползунка в специальном инструменте.",
+        "Выбрать количество запланированных обязанностей.",
+        "Получить предложенный диапазон еженедельных выплат на основе стандартных рекомендаций."
+      ],
+      "expected_output": "Рекомендуемый диапазон еженедельных карманных денег для ребенка.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.choremonster.com/allowance-calculator",
+          "source_type": "official",
+          "exact_quote": "Move the sliders for a suggested weekly range, based on the common “$0.50–$1.00 per year of age” guideline.",
+          "supports": "Описывает работу калькулятора выплат на основе возраста и количества дел.",
+          "request_id": "20261231-210417-568656:a4fc45a0d1235143057e:427f5b7fe64522cde1e9079940ffd3595dc5520fddac321def8310064e1ea82c:choremonster:7",
+          "run_id": "20261231-210417-568656",
+          "material_id": "6386d8e5cf97c4088e66a5a04c643028b7528df5a429c04fc2fb34be4abc8600",
+          "body_sha256": "54762ecb8f637d3b192f848c40388b82f22c98be77afb14a1ab8b7511c46ce4e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-210417-568656:a4fc45a0d1235143057e:427f5b7fe64522cde1e9079940ffd3595dc5520fddac321def8310064e1ea82c:choremonster:7",
+            "run_id": "20261231-210417-568656",
+            "attempt_id": "20261231-210417-568656:a4fc45a0d1235143057e:427f5b7fe64522cde1e9079940ffd3595dc5520fddac321def8310064e1ea82c:choremonster:7:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-210417-568656:a4fc45a0d1235143057e:427f5b7fe64522cde1e9079940ffd3595dc5520fddac321def8310064e1ea82c:choremonster:7",
+            "parent_request_id": null,
+            "root_request_id": "20261231-210417-568656:a4fc45a0d1235143057e:427f5b7fe64522cde1e9079940ffd3595dc5520fddac321def8310064e1ea82c:choremonster:7",
+            "url": "https://www.choremonster.com/allowance-calculator",
+            "requested_url": "https://www.choremonster.com/allowance-calculator",
+            "final_url": "https://www.choremonster.com/allowance-calculator",
+            "via": "direct",
+            "transport_url": "https://www.choremonster.com/allowance-calculator",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "24933",
+              "ETag": "\"2cb8413940217514b1d71e280af0251e\"",
+              "Date": "Thu, 31 Dec 2026 21:04:19 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "24933",
+              "ETag": "\"2cb8413940217514b1d71e280af0251e\"",
+              "Date": "Thu, 31 Dec 2026 21:04:19 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 24933,
+            "sha256": "54762ecb8f637d3b192f848c40388b82f22c98be77afb14a1ab8b7511c46ce4e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/choremonster/gemini-runs/20261231-210417-568656/raw-http/20261231-210417-568656-a4fc45a0d1235143057e-427f5b7fe64522cde1e9079940ffd3595dc5-d87c5b694d729d53-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T21:04:19Z",
+            "elapsed_ms": 164,
+            "error": null,
+            "outcome": "received",
+            "url_id": "052abc00d8b584545ad78b375eb69f8de5fb1b610cd2b24561864d054b8a2c87",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.choremonster.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Самодельные бумажные таблицы или обычные редакторы",
+        "candidate_name": "Самодельные бумажные таблицы или обычные редакторы",
+        "candidate_url": null,
+        "source_url": "https://www.choremonster.com/about",
+        "checked_at": "2026-12-31T21:08:03Z",
+        "quote": "ChoreMonster exists to make one small part of family life easier: getting a chore chart onto the fridge without a fight, a subscription, or an hour of fiddling in a design app.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
