@@ -1044,6 +1044,14 @@ def _parse_json_diagnosed_local(raw_text: str) -> dict:
     return parse_json_diagnosed_strict(raw_text)
 
 
+LIMIT_SCOPE_RULE = (
+    "For category='limit' count an age range, a required external device or operating system, "
+    "or a part missing from the box as a limit ONLY when the verbatim quote directly links it to "
+    "the ability to use the product. Ordinary specifications, sizes, or features without such an "
+    "impact are NOT limits and must not be extracted as limit claims. "
+)
+
+
 def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
     """BLOCKER-02/ISSUE-07: промпт запроса — evidence_spans[].
 
@@ -1054,7 +1062,8 @@ def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
     """
     return (
         f"Maximize factual recall for category='{cat}' ({foc}) about {name}: "
-        "extract every distinct fact separately (aim for 8-15 items if present). "
+        + (LIMIT_SCOPE_RULE if cat == "limit" else "")
+        + "extract every distinct fact separately (aim for 8-15 items if present). "
         "Write statement in Russian (1-2 calm sentences stating ONLY what is directly supported by quote, "
         "keeping all numbers, conditions, and examples; no marketing hype or first-person testing). "
         "Extract EVERY distinct verifiable fact with NO upper limit (one atomic fact per item). Take quote as 1-3 exact continuous sentences copied verbatim from a single paragraph. "
@@ -1662,11 +1671,14 @@ def _fetch_summary(fetch_results: list, not_selected_count: int = 0) -> dict:
     }
 
 
-def process_one():
+def process_one(candidate_id: str | None = None):
     queue = CandidateQueue()
-    item = queue.claim_next()
+    item = queue.claim_next() if candidate_id is None else queue.claim_next(candidate_id=candidate_id)
 
     if item is None:
+        if candidate_id:
+            print(f"CANDIDATE_NOT_QUEUED: {candidate_id}")
+            return 3
         print("QUEUE_EMPTY")
         return 0
 
@@ -1711,7 +1723,7 @@ def process_one():
         pass_specs = [
             ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
-            ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats"),
+            ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats; count an age range, a required external device/OS, or a missing-in-box part as a limit ONLY when the verbatim quote directly ties it to being able to use the product (ordinary specifications without such impact are not limits)"),
             ("caveat", {"pricing", "docs", "official", "independent", "community"}, "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews"),
             ("alternative", {"independent", "community"}, "any competing or similar product mentioned under Suggested companies, People also looked at, or in reviews (rating optional if absent)"),
         ]
@@ -2198,10 +2210,12 @@ def main():
     discover_parser.add_argument("--source", required=True)
     discover_parser.add_argument("--id", required=True)
 
-    sub.add_parser(
+    p_one = sub.add_parser(
         "process-one",
         help="Process one queued candidate through Gemini and Stage 4"
     )
+    p_one.add_argument("--candidate-id", default=None,
+                       help="claim exactly this queued candidate (batch waves)")
     sub.add_parser("stats", help="Show candidate queue statistics")
 
     args = parser.parse_args()
@@ -2212,7 +2226,7 @@ def main():
         return 0
 
     if args.command == "process-one":
-        return process_one()
+        return process_one(args.candidate_id)
 
     if args.command == "stats":
         print(json.dumps(

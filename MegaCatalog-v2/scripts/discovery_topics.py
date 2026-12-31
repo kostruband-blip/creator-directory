@@ -6,6 +6,7 @@ runs, затем порядок в списке. Запись атомарна: 
 и os.replace.
 """
 import json
+from urllib.parse import urlsplit
 import os
 import re
 import tempfile
@@ -174,6 +175,43 @@ def extract_candidates(parsed):
     return out
 
 
+def _site(host):
+    host = str(host or "").lower().strip(".")
+    return host[4:] if host.startswith("www.") else host
+
+
+def official_discontinuation(item):
+    """True ТОЛЬКО при прямом официальном заявлении о снятии линейки с производства.
+
+    Нужны: item["discontinued"] is True и https-источник заявления
+    (item["discontinuation_source_url"]) на том же сайте, что и кандидат
+    (или его поддомене). Отсутствие цены или карточки в каталоге снятием
+    не считается.
+    """
+    if not isinstance(item, dict) or item.get("discontinued") is not True:
+        return False
+    try:
+        src = urlsplit(str(item.get("discontinuation_source_url") or "").strip())
+        cand = urlsplit(str(item.get("url") or "").strip())
+    except ValueError:
+        return False
+    if src.scheme != "https" or not src.hostname or not cand.hostname:
+        return False
+    a, b = _site(src.hostname), _site(cand.hostname)
+    return a == b or a.endswith("." + b)
+
+
+def priority_key(item):
+    """Сортировка кандидатов: сначала с открытой справкой/техспецификациями (https)."""
+    if isinstance(item, dict):
+        try:
+            if urlsplit(str(item.get("help_or_specs_url") or "").strip()).scheme == "https":
+                return 0
+        except ValueError:
+            pass
+    return 1
+
+
 def expansion_prompt(exclude_topics, count):
     listed = json.dumps(sorted(exclude_topics), ensure_ascii=False)
     return (
@@ -181,6 +219,9 @@ def expansion_prompt(exclude_topics, count):
         "каталога (профиль kids-products) в формате «ниша × возраст × задача». "
         "Каждая подтема — самостоятельный продукт, приложение или подписка без подстраниц "
         "уже существующих брендов. Не повторяй и не перефразируй подтемы из списка исключений. "
+        "Предпочитай подтемы с действующими продуктами, у которых открыта официальная справка "
+        "или техспецификации. Линейку считай снятой с производства только при прямом официальном "
+        "заявлении; отсутствие цены или карточки в каталоге снятием не является. "
         f"Исключения: {listed}. "
         'Return JSON array of strings only: ["...", "..."]'
     )

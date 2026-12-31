@@ -546,3 +546,112 @@ class BranchLocaleQuotaTests(unittest.TestCase):
         selected = [u for u in urls if u in attempted]
         self.assertEqual(len(selected), BRANCH_PREFIX_QUOTA)
         self.assertEqual(len(attempted & set(urls)), BRANCH_PREFIX_QUOTA)
+
+
+class HomepageFallbackTests(unittest.TestCase):
+    """[0.1.20] Резервный старт по главной и внутренним ссылкам: только при 403/404 всех sitemap."""
+
+    HOME_HTML = (b"<html><body><a href='/pricing'>Pricing</a>"
+                 b"<a href='https://untrusted.example/x'>ext</a>"
+                 b"<a href='/help/specs'>Specs</a></body></html>")
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.responses = {BASE + "/robots.txt": b"User-agent: *\nAllow: /\nSitemap: " + BASE.encode() + b"/map.xml",
+                          BASE + "/": self.HOME_HTML}
+        self.calls = []
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def fetch(self, url, **kwargs):
+        self.calls.append(url)
+        value = self.responses.get(url, 404)
+        if isinstance(value, BaseException):
+            raise value
+        if isinstance(value, int):
+            page = {"target_http_status": value, "proxy_http_status": None,
+                    "raw_bytes": b"x", "final_url": url}
+            err = RuntimeError("not exposed")
+            err.page = page
+            raise err
+        return {"target_http_status": 200, "http_status": 200, "proxy_http_status": None,
+                "raw_bytes": value, "final_url": url, "via": "direct"}
+
+    def make(self, config=None):
+        return Discovery(self.root, "fallback-run", BASE, {"discovery": config or {}},
+                         fetch=self.fetch, resolver=lambda *a, **k: PUBLIC)
+
+    def rows(self, d):
+        return [json.loads(r[0]) for r in d.registry.execute("SELECT payload FROM urls")]
+
+    def test_all_sitemaps_403_or_404_triggers_same_host_links_only(self):
+        d = self.make({"standard_sitemaps": True})
+        d.discover()
+        self.assertIn(BASE + "/", self.calls)
+        urls = {r["normalized_url"] for r in self.rows(d)}
+        self.assertIn(BASE + "/pricing", urls)
+        self.assertIn(BASE + "/help/specs", urls)
+        self.assertFalse(any("untrusted" in u for u in urls))
+        self.assertTrue(any(r["discovery_method"] == "homepage_fallback" for r in self.rows(d)))
+        d.finish("test_end")
+        events = [json.loads(l) for l in (self.root / "discovery-events.jsonl").read_text().splitlines()]
+        self.assertTrue(any(e.get("reason") == "homepage_fallback_started" for e in events))
+
+    def test_403_sitemaps_also_trigger(self):
+        self.responses[BASE + "/map.xml"] = 403
+        self.responses[BASE + "/sitemap.xml"] = 403
+        d = self.make()
+        d.discover()
+        self.assertIn(BASE + "/", self.calls)
+        d.finish("test_end")
+
+    def test_server_error_does_not_trigger(self):
+        self.responses[BASE + "/map.xml"] = 503
+        d = self.make()
+        d.discover()
+        self.assertNotIn(BASE + "/", self.calls)
+        d.finish("test_end")
+
+    def test_network_error_does_not_trigger(self):
+        self.responses[BASE + "/map.xml"] = OSError("connection reset")
+        d = self.make()
+        d.discover()
+        self.assertNotIn(BASE + "/", self.calls)
+        d.finish("test_end")
+
+    def test_broken_xml_200_does_not_trigger(self):
+        self.responses[BASE + "/map.xml"] = b"<urlset><url>"
+        d = self.make()
+        d.discover()
+        self.assertNotIn(BASE + "/", self.calls)
+        d.finish("test_end")
+
+    def test_empty_sitemap_list_does_not_trigger(self):
+        self.responses[BASE + "/robots.txt"] = b"User-agent: *\nAllow: /"
+        d = self.make({"standard_sitemaps": False})
+        d.discover()
+        self.assertNotIn(BASE + "/", self.calls)
+        d.finish("test_end")
+
+    def test_robots_disallowing_start_does_not_trigger(self):
+        self.responses[BASE + "/robots.txt"] = b"User-agent: *\nDisallow: /"
+        d = self.make()
+        d.discover()
+        self.assertNotIn(BASE + "/", self.calls)
+        d.finish("test_end")
+
+    def test_mixed_codes_do_not_trigger(self):
+        self.responses[BASE + "/map.xml"] = 404
+        self.responses[BASE + "/sitemap.xml"] = 500
+        d = self.make()
+        d.discover()
+        self.assertNotIn(BASE + "/", self.calls)
+        d.finish("test_end")
+
+    def test_disabled_flag_does_not_trigger(self):
+        d = self.make({"homepage_fallback": False})
+        d.discover()
+        self.assertNotIn(BASE + "/", self.calls)
+        d.finish("test_end")
