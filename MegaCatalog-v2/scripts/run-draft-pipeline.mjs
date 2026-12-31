@@ -163,8 +163,10 @@ for (const entry of entries) {
   // --refresh-editorial: пересоздать editorial.json для уже кэшированных
   // карточек (editorial есть, но старый — до очеловечения). Не меняет
   // структуру: тот же editorial_writer, тот же формат.
-  // Защита editorial.json: legacy (без run_id) регенерируется, чужой/невалидный run_id
-  // и сбой нового вызова редактора — жёсткий отказ карточки. См. editorial-run-guard.mjs.
+  // Защита editorial.json: legacy (без run_id) и чужой run_id (непустая строка, не равная
+  // latest) изолируются переименованием и регенерируются новым вызовом редактора; старый
+  // текст не возвращается. Жёсткий отказ карточки: невалидный run_id, битый JSON, сбой
+  // нового вызова или результат без run_id === latest. См. editorial-run-guard.mjs.
   const guard = ensureCurrentEditorial({
     edPath, runDir, latest,
     rewrite: args.includes("--rewrite") || args.includes("--refresh-editorial"),
