@@ -1,60 +1,109 @@
-Команды MegaCatalog-v2
+# Команды MegaCatalog-v2
 
+Этот документ — краткая карта команд, сверенная с `MegaCatalog-v2/package.json`, `scripts/build-static-site.mjs`, `research/gemini_pipeline.py` и `scripts/run-batch.sh` на базовом коммите обновления документации. Перед каждым запуском проверяйте актуальные аргументы и побочные эффекты в исходном коде.
 
-1. Поиск и сбор досье (Python-контур)
+## 1. Установка и локальная разработка
 
-Поиск нового кандидата и добавление его в очередь %LOCALAPPDATA%\MegaCatalog-v2\discovery\queue.json:
-powershell
-py -m discovery.internet_discovery --category editing --limit 1
-Будьте обачні, використовуючи код.
-Обработка первого кандидата со статусом queued (с построчным логом FETCH, FALLBACK, PASS start / PASS done и перебором моделей Gemini):
-powershell
-py -u -m research.gemini_pipeline process-one
-Будьте обачні, використовуючи код.
-• Страницы короче 1200 символов отбрасываются как заглушки.
-• В карусели research\gemini_dispatcher.py исключена устаревшая ветка gemini-2.5-* и приоритезирована gemini-3.5-flash-lite с автоматическим переключением при 429, 503 и таймаутах.
-• На выходе создаётся папка %LOCALAPPDATA%\MegaCatalog-v2\research\<id>\gemini-runs\<timestamp>\ с файлами stage4-dossier.json и evidence-store-bundle.json; все утверждения имеют статус pending и publishable: false.
+Из каталога `MegaCatalog-v2/`:
 
-2. Подключение новой тематики (профиль profiles/<тема>.json)
+```bash
+npm install
+npm run dev
+```
 
-Чтобы не привязывать сборщик к софтовым путям (/pricing, /docs) и агрегаторам отзывов вроде Trustpilot (неподходящим для детских сказок, музыки или узких справочников), настройки ниши выносятся в отдельный JSON-профиль:
-• profile_id, label — код и название тематики (например, saas, kids-stories, music, hardware).
-• url_suffixes — допустимые подпути на домене объекта ([], если используется только исходная ссылка; ["/pricing", "/docs"] только для ПО и сервисов; ["/about", "/audio"] для сказок; ["/about", "/releases"] для музыки).
-• external_sources — шаблоны внешних справочников с {domain} или {name} ([], если внешние отзовики не нужны).
-• passes — тематический фокус для четырёх обязательных слотов контракта (capability, limit, pricing, alternative) и дополнительных заметок (caveat, audience):
-	• capability — функции (ПО) / сюжет, герои, формат (сказки) / жанр, состав, релизы (музыка).
-	• pricing — тарифы и оплата (ПО) / бесплатный доступ, подписка, покупка книги (сказки) / стриминг, покупка, лицензия (музыка).
-	• limit — квоты и лимиты (ПО) / возраст, длительность, наличие рекламы (сказки) / хронометраж, регион, права (музыка).
-	• alternative — аналогичные сервисы (ПО) / похожие истории по возрасту и теме (сказки) / близкие исполнители и альбомы (музыка).
-• content_rules — требования к тону и фильтрации (например, запрет грубой лексики и споров из отзывов для детских каталогов).
-При переходе от досье к сборке карточки (composeCardDraft) поля витрины (slug, defaultLocale, publishedVersionId) подставляются на этапе сборки и не хранятся в сыром досье.
+Основные проверки:
 
-3. Полная проверка проекта (типы, тесты, сборка Next.js)
-
-bash
+```bash
+npm run typecheck
+npm test
+npm run build
 npm run verify:all
-Будьте обачні, використовуючи код.
+```
 
-4. Сборка статического сайта из JSON-датасета
+Фактические npm scripts из `package.json`:
 
-bash
-npm run build:site -- --input ./dataset.json --origin https://catalog.example --out ./out-site
-Будьте обачні, використовуючи код.
+| Команда | Что запускает |
+|---|---|
+| `npm run dev` | `next dev` |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | `node --test tests/*.test.mjs` |
+| `npm run build` | `next build` |
+| `npm run verify:all` | typecheck, npm test и build последовательно |
+| `npm run build:site` | `node scripts/build-static-site.mjs` |
+| `npm run publish:pipeline` | `node scripts/publish-pipeline.mjs` |
+| `npm run deploy:pages` | Wrangler deploy в Cloudflare Pages |
 
-5. Сборка статического сайта из проверенной папки экспорта Stage 12
+**Важно:** `npm test` не запускает Python pytest. Не считайте Python-тесты выполненными после успешного `npm test`. Способ запуска Python-тестов и зависимости определяйте по актуальным файлам проекта и среде.
 
-bash
-npm run build:site -- --export-dir ./exported-release --origin https://catalog.example --out ./out-site
-Будьте обачні, використовуючи код.
+## 2. Очередь кандидатов и исследование
 
-6. Сквозной запуск: конвейер -> релиз -> экспорт -> проверка SHA-256 -> сайт
+Статистика очереди:
 
-bash
-npm run publish:pipeline -- \
-  --candidates ./candidates.json \
-  --release-id rel-2026-12-19 \
-  --built-at 2026-12-19T12:00:00.000Z \
-  --export-dir ./exported-release \
-  --origin https://catalog.example \
-  --out ./out-site
-Будьте обачні, використовуючи код.
+```bash
+python -m research.gemini_pipeline stats
+```
+
+Обработка одного уже поставленного в очередь кандидата:
+
+```bash
+python -u -m research.gemini_pipeline process-one
+```
+
+Вторая команда запускает исследовательский конвейер, может обращаться к внешним сайтам и Gemini, потреблять бесплатную квоту и записывать runtime-артефакты. Запускайте её только в изолированной среде с явно заданными runtime-путями и допустимым кандидатом. Она не является read-only проверкой.
+
+Команда legacy-пути `research.gemini_pipeline discover --source ... --id ...` предназначена для импорта одной legacy source record; не используйте её как общий современный Discovery без проверки вызываемого `collect_one()` и формата исходной записи.
+
+Не полагайтесь на старые утверждения о конкретной модели Gemini, фиксированном пороге длины страницы или обязательном составе выходных файлов. Эти детали менялись; проверяйте текущие `research/gemini_dispatcher.py`, `research/gemini_pipeline.py` и фактические схемы артефактов.
+
+## 3. Сборка статической витрины изолированно
+
+CLI: `scripts/build-static-site.mjs`. Передаются ровно один входной источник и два обязательных параметра:
+
+- `--input <dataset.json>` **или** `--export-dir <dir>`;
+- `--origin <https://host>`;
+- `--out <dir>`.
+
+Пример с JSON:
+
+```bash
+npm run build:site -- --input ./dataset.json --origin https://catalog.example --out ./tmp/out-site
+```
+
+Пример с export directory:
+
+```bash
+npm run build:site -- --export-dir ./exported-release --origin https://catalog.example --out ./tmp/out-site
+```
+
+Выходной каталог должен быть пустым или отсутствовать. Не указывайте runtime- или production-папку в качестве `--out` во время обычной разработки.
+
+## 4. Сквозной publish pipeline
+
+`npm run publish:pipeline` требует все параметры:
+
+```text
+--candidates <file.json>
+--release-id <id>
+--built-at <ISO timestamp>
+--export-dir <dir>
+--origin <https://host>
+--out <dir>
+```
+
+Команда запускает pipeline, создаёт release, экспортирует его и собирает сайт. Это операция с файловыми побочными эффектами, а не тестовая команда по умолчанию. Перед использованием прочитайте `scripts/publish-pipeline.mjs` и вызываемые модули; применяйте только к временным изолированным путям и тестовым данным.
+
+## 5. Batch-конвейер и deploy — опасные операции
+
+`scripts/run-batch.sh` — серверный batch-конвейер. Текущая реализация:
+- использует `MC_ROOT`, `MC_DATA`, `MC_EXPORTS_DIR`, `MC_PROFILE`, `MC_CATALOG` и настройки из `/etc/megacatalog.env`;
+- очищает/подготавливает runtime-состояние, добавляет кандидатов и запускает Research/Use Case/Draft pipeline;
+- экспортирует датасет, строит карточки и архивирует отклонённые записи;
+- при наличии `VERCEL_TOKEN` может запускать production deploy и проверку сайта.
+
+Поэтому **не запускайте `scripts/run-batch.sh` локально или на сервере в рамках обычного PR, аудита или проверки документации**. Не пытайтесь «безопасно протестировать» его на реальных runtime-путях. Для тестов нужны временные данные и заглушки внешних процессов/деплоя.
+
+Аналогично, `npm run deploy:pages` — реальная команда Cloudflare Pages deploy. Wrangler preview и production deployment также могут обращаться к внешнему сервису. Любая выкладка требует отдельного явного разрешения пользователя.
+
+## 6. Правила отчётности
+
+В результатах проверки указывайте точные команды, рабочую директорию, код выхода, количество тестов, пропуски и ограничения среды. Не заявляйте Python-тесты, production data flow, внешний API или deploy проверенными, если они фактически не запускались. См. [../AGENTS.md](../AGENTS.md).
