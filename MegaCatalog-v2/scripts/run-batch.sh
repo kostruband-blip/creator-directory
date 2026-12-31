@@ -213,3 +213,23 @@ PYEOF
   [ -n "$_ds_sha" ] && printf '%s' "$_ds_sha" > "$MC_DATA/.last-deployed-dataset.sha256"
   echo "DEPLOY_OK: $SITE_ORIGIN verified"
 fi
+
+# ТЗ4 / P1-C: опциональная публикация снимка статуса.
+# Только при точном MC_PUBLISH_STATUS=1 (строка, не логическая истинность), один вызов, после штатного
+# завершения партии (при ошибке выше set -e уже завершил скрипт). Не вызывается из trap.
+# Результаты раздельно:
+#   BATCH_RESULT — партия (здесь уже успешна; статусы кандидатов записаны до публикации);
+#   SNAPSHOT     — формирование снимка: publish-run-report.py завершился не 0 и не 6 → exit 5;
+#   PUBLISH      — commit/push снимка: publish-run-report.py вернул 6 → exit 4.
+# Повторов нет. run-requested-batch.sh публикует сам и передаёт сюда MC_PUBLISH_STATUS=0.
+echo "BATCH_RESULT: ok"
+if [ "${MC_PUBLISH_STATUS:-}" = "1" ]; then
+  _pub_req="${MC_RUN_ID:-manual}"
+  _pub_rc=0
+  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT="$MC_ROOT" MC_DATA="$MC_DATA" MC_EXPORTS_DIR="$MC_EXPORTS_DIR" MC_CATALOG="$MC_CATALOG" MC_PROFILE="$MC_PROFILE" "$MC_ROOT/.venv/bin/python" "$MC_ROOT/scripts/publish-run-report.py" "$_pub_req" || _pub_rc=$?
+  case "$_pub_rc" in
+    0) echo "SNAPSHOT: ok" ; echo "PUBLISH_STATUS_OK: $_pub_req" ;;
+    6) echo "SNAPSHOT: ok"; echo "PUBLISH_STATUS_FAILED: rc=6 (статусы партии не изменены)"; exit 4 ;;
+    *) echo "SNAPSHOT_FAILED: rc=$_pub_rc (статусы партии не изменены)"; exit 5 ;;
+  esac
+fi

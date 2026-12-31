@@ -512,6 +512,287 @@ class SubprocessRunner:
                        cwd=str(ROOT))
 
 
+# ---------------------------------------------------------------- сводка этапов (ТЗ4 / P1-C, только чтение)
+#
+# Ключ записи — пара (candidate_id, run_id). Источник идентичности: report.json каталога запуска
+# (поля candidate_id и run_id пишутся gemini_pipeline.process_one в конце успешного сбора; ранний
+# отказ no_usable_sources их не содержит — тогда идентичность не подтверждена).
+#
+# Источники истины по этапам (артефакт каталога запуска research/<item>/gemini-runs/<run_id>/):
+#   discovery             discovery-manifest.json: schema_version=1, run_id совпадает, все перечисленные
+#                         в files файлы существуют (манифест полный). Иначе unknown.
+#   collection            report.json: status=no_usable_sources → failed; есть fetch_summary и
+#                         claims_accepted_after_exact_quote_check → ok (при подтверждённой идентичности).
+#   research              source-materials.json (список) + evidence-store-bundle.json (claims, sources, evidence).
+#   semantic_verification semantic-assessments.json: по каждому claim из bundle вердикт entailed |
+#                         inconclusive | contradicted → ok; assessment_failed → failed; отсутствие вердикта → unknown.
+#   editorial             editorial.json с run_id текущего запуска → ok; draft-report.json
+#                         editorial_status=generation_failed → failed (+ editorial_error_code).
+#   seo_review,           draft-report.json с runId текущего запуска: поля seoDecision / qualityGateDecision.
+#   quality_gate          При generation_failed эти этапы not_run (в отчёте о сбое их нет).
+#   human_review          human-reviews.json (записи со stage=human_review и decision). Без записи:
+#                         pending, если QG=APPROVE, иначе not_run.
+#
+# Значения: ok, failed, not_run (артефактов нет и каталог пуст), unknown (неполные, битые, чужие,
+# противоречивые или незавершённые артефакты), pending (ждёт ручного решения).
+# Статус этапа никогда не выводится из общего статуса кандидата, из факта наличия следующего этапа
+# или из существования файла без проверки содержимого. Чтение не пишет и не вызывает кэширующие функции
+# (trusted_claim_ids пишет кэш классификации, поэтому в сводке не используется).
+
+STAGE_ORDER = ("discovery", "collection", "research", "semantic_verification",
+               "editorial", "seo_review", "quality_gate", "human_review")
+STAGE_OK, STAGE_FAILED, STAGE_NOT_RUN, STAGE_UNKNOWN, STAGE_PENDING = (
+    "ok", "failed", "not_run", "unknown", "pending")
+EDITORIAL_RETRY_CODE = "EDITORIAL_JSON_DECODE_ERROR"
+ALLOWED_VERDICTS = frozenset({"entailed", "inconclusive", "contradicted"})
+RUN_STAGE_ARTIFACTS = ("discovery-manifest.json", "report.json", "source-materials.json",
+                       "evidence-store-bundle.json", "semantic-assessments.json", "editorial.json",
+                       "draft-report.json", "human-reviews.json")
+
+
+def _read_artifact(path):
+    """(state, data): state = absent | invalid | ok. Только чтение."""
+    if not path.exists():
+        return "absent", None
+    try:
+        return "ok", json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "invalid", None
+
+
+def _absent_status(run_dir):
+    """Отсутствующий артефакт: not_run только в пустом каталоге запуска, иначе незавершённое выполнение."""
+    if any((run_dir / name).exists() for name in RUN_STAGE_ARTIFACTS):
+        return {"status": STAGE_UNKNOWN, "reason": "incomplete_run_artifacts"}
+    return {"status": STAGE_NOT_RUN}
+
+
+def _identity(run_dir, run_id, expected_candidate_id):
+    """(status, candidate_id, reason): verified | unverified | mismatch."""
+    state, rep = _read_artifact(run_dir / "report.json")
+    if state == "absent":
+        return "unverified", None, "report_absent"
+    if state == "invalid" or not isinstance(rep, dict):
+        return "unverified", None, "report_unreadable"
+    cid = rep.get("candidate_id")
+    if rep.get("run_id") not in (None, run_id):
+        return "mismatch", cid, "run_id_mismatch"
+    if not cid:
+        return "unverified", None, "candidate_id_absent"
+    if expected_candidate_id is not None and cid != expected_candidate_id:
+        return "mismatch", cid, "candidate_id_mismatch"
+    return "verified", cid, None
+
+
+def _stage_collection(run_dir, identity):
+    state, rep = _read_artifact(run_dir / "report.json")
+    if state == "absent":
+        return _absent_status(run_dir)
+    if state == "invalid" or not isinstance(rep, dict):
+        return {"status": STAGE_UNKNOWN, "reason": "report_unreadable"}
+    if rep.get("status") == "no_usable_sources":
+        return {"status": STAGE_FAILED, "code": "no_usable_sources"}
+    if identity != "verified":
+        return {"status": STAGE_UNKNOWN, "reason": f"identity_{identity}"}
+    if isinstance(rep.get("fetch_summary"), dict) and isinstance(rep.get("claims_accepted_after_exact_quote_check"), int):
+        return {"status": STAGE_OK}
+    return {"status": STAGE_UNKNOWN, "reason": "report_format"}
+
+
+def _stage_discovery(run_dir, run_id):
+    state, man = _read_artifact(run_dir / "discovery-manifest.json")
+    if state == "absent":
+        return _absent_status(run_dir)
+    if state == "invalid" or not isinstance(man, dict) or man.get("schema_version") != 1:
+        return {"status": STAGE_UNKNOWN, "reason": "manifest_unreadable_or_schema"}
+    if man.get("run_id") != run_id:
+        return {"status": STAGE_UNKNOWN, "reason": "manifest_run_mismatch"}
+    files = man.get("files")
+    if not isinstance(files, list) or not all(isinstance(f, str) for f in files):
+        return {"status": STAGE_UNKNOWN, "reason": "manifest_files_invalid"}
+    if any(not (run_dir / f).exists() for f in files):
+        return {"status": STAGE_UNKNOWN, "reason": "manifest_files_missing"}
+    return {"status": STAGE_OK}
+
+
+def _stage_research(run_dir):
+    mat_state, mat = _read_artifact(run_dir / "source-materials.json")
+    bun_state, bun = _read_artifact(run_dir / "evidence-store-bundle.json")
+    if mat_state == "absent" and bun_state == "absent":
+        return _absent_status(run_dir)
+    if mat_state == "invalid" or bun_state == "invalid" or mat_state == "absent" or bun_state == "absent":
+        return {"status": STAGE_UNKNOWN, "reason": "research_artifacts_incomplete_or_unreadable"}
+    if not isinstance(mat, list) or not isinstance(bun, dict):
+        return {"status": STAGE_UNKNOWN, "reason": "research_format"}
+    if not all(isinstance(bun.get(k), list) for k in ("claims", "sources", "evidence")):
+        return {"status": STAGE_UNKNOWN, "reason": "bundle_claims_corrupt"}
+    return {"status": STAGE_OK}
+
+
+def _stage_semantic(run_dir, bundle_claim_ids):
+    state, sem = _read_artifact(run_dir / "semantic-assessments.json")
+    if state == "absent":
+        return _absent_status(run_dir)
+    if state == "invalid" or not isinstance(sem, dict) or not isinstance(sem.get("assessments"), dict):
+        return {"status": STAGE_UNKNOWN, "reason": "assessments_unreadable"}
+    if bundle_claim_ids is None:
+        return {"status": STAGE_UNKNOWN, "reason": "claims_unavailable"}
+    assessments = sem["assessments"]
+    verdicts = {cid: (a.get("verdict") if isinstance(a, dict) else None) for cid, a in assessments.items()}
+    if any(v == "assessment_failed" for v in verdicts.values()):
+        return {"status": STAGE_FAILED, "code": "assessment_failed"}
+    if any(v not in ALLOWED_VERDICTS for v in verdicts.values()):
+        return {"status": STAGE_UNKNOWN, "reason": "verdict_unknown_or_invalid"}
+    if set(bundle_claim_ids) - set(verdicts):
+        return {"status": STAGE_UNKNOWN, "reason": "verdicts_incomplete"}
+    if not verdicts:
+        return {"status": STAGE_UNKNOWN, "reason": "assessments_empty"}
+    return {"status": STAGE_OK}
+
+
+def _stage_editorial(run_dir, run_id, rep):
+    """rep: данные draft-report текущего запуска либо None (отсутствует/чужой/битый — см. вызывающего)."""
+    ed_state, ed = _read_artifact(run_dir / "editorial.json")
+    if rep is not None and rep.get("editorial_status") == "generation_failed":
+        code = str(rep.get("editorial_error_code") or "EDITORIAL_WRITER_FAILED")[:80]
+        return {"status": STAGE_FAILED, "code": code}
+    if ed_state == "absent":
+        return _absent_status(run_dir)
+    if ed_state == "ok" and isinstance(ed, dict) and ed.get("run_id") == run_id:
+        return {"status": STAGE_OK}
+    return {"status": STAGE_UNKNOWN, "reason": "editorial_run_or_format_mismatch"}
+
+
+def _report_state(run_dir, run_id):
+    """(status_or_None, report_or_None). status_or_None — готовый статус для SEO/QG при недоступном отчёте."""
+    state, rep = _read_artifact(run_dir / "draft-report.json")
+    if state == "absent":
+        return {"status": STAGE_NOT_RUN}, None
+    if state == "invalid" or not isinstance(rep, dict):
+        return {"status": STAGE_UNKNOWN, "reason": "draft_report_unreadable"}, None
+    if rep.get("runId") != run_id:
+        return {"status": STAGE_UNKNOWN, "reason": "draft_report_foreign_run"}, None
+    return None, rep
+
+
+def _stage_decision(rep, key):
+    if rep is None:
+        return None
+    value = rep.get(key)
+    if rep.get("editorial_status") == "generation_failed":
+        return {"status": STAGE_NOT_RUN}
+    return {"status": STAGE_OK, "value": value} if value else {"status": STAGE_NOT_RUN}
+
+
+def _stage_human(run_dir, qg_stage):
+    state, hr = _read_artifact(run_dir / "human-reviews.json")
+    if state == "absent":
+        approved = qg_stage.get("value") == "APPROVE"
+        return {"status": STAGE_PENDING if approved else STAGE_NOT_RUN}
+    if state == "invalid" or not isinstance(hr, list):
+        return {"status": STAGE_UNKNOWN, "reason": "human_reviews_unreadable"}
+    decisions = {r.get("decision") for r in hr if isinstance(r, dict) and r.get("stage") == "human_review"}
+    if not decisions:
+        return {"status": STAGE_PENDING}
+    if len(decisions) > 1:
+        return {"status": STAGE_UNKNOWN, "reason": "human_review_conflict"}
+    (value,) = decisions
+    status = STAGE_OK if value == "APPROVE" else STAGE_FAILED if value == "REJECT" else STAGE_PENDING
+    return {"status": status, "value": value}
+
+
+def summarize_run(run_dir, *, run_id, expected_candidate_id=None):
+    """Сводка одной пары (candidate_id, run_id) по каталогу запуска. Только чтение."""
+    run_dir = Path(run_dir)
+    identity, cid, id_reason = _identity(run_dir, run_id, expected_candidate_id)
+    mismatch = identity == "mismatch"
+
+    bundle_state, bundle = _read_artifact(run_dir / "evidence-store-bundle.json")
+    claims_ok = (bundle_state == "ok" and isinstance(bundle, dict)
+                 and isinstance(bundle.get("claims"), list) and all(isinstance(c, dict) and isinstance(c.get("id"), str) for c in bundle["claims"]))
+    claim_ids = [c["id"] for c in bundle["claims"]] if claims_ok else None
+
+    rep_status, rep = _report_state(run_dir, run_id)
+    stages = {
+        "discovery": _stage_discovery(run_dir, run_id),
+        "collection": _stage_collection(run_dir, identity),
+        "research": _stage_research(run_dir),
+        "semantic_verification": _stage_semantic(run_dir, claim_ids),
+        "editorial": _stage_editorial(run_dir, run_id, rep),
+    }
+    if rep_status is None:
+        stages["seo_review"] = _stage_decision(rep, "seoDecision")
+        stages["quality_gate"] = _stage_decision(rep, "qualityGateDecision")
+    else:
+        stages["seo_review"] = dict(rep_status)
+        stages["quality_gate"] = dict(rep_status)
+    stages["human_review"] = _stage_human(run_dir, stages["quality_gate"])
+    if mismatch:
+        stages = {name: {"status": STAGE_UNKNOWN, "reason": "identity_mismatch"} for name in STAGE_ORDER}
+
+    confirmed = 0
+    if claims_ok:
+        _, sem = _read_artifact(run_dir / "semantic-assessments.json")
+        assessments = sem.get("assessments") if isinstance(sem, dict) and isinstance(sem.get("assessments"), dict) else {}
+        confirmed = sum(1 for cid_ in claim_ids
+                        if isinstance(assessments.get(cid_), dict) and assessments[cid_].get("verdict") == "entailed")
+    blockers = _editorial_retry_blockers(stages, identity, rep, claims_ok, confirmed)
+    retryable = (not blockers and stages["editorial"]["status"] == STAGE_FAILED
+                 and stages["editorial"].get("code") == EDITORIAL_RETRY_CODE)
+    return {
+        "candidate_id": cid,
+        "run_id": run_id,
+        "identity": {"status": identity, "reason": id_reason},
+        "stages": {name: stages[name] for name in STAGE_ORDER},
+        "retryable": retryable,
+        "retry_from_stage": "editorial" if retryable else None,
+        "retry_blockers": blockers,
+    }
+
+
+def _editorial_retry_blockers(stages, identity, rep, claims_ok, confirmed):
+    """Причины запрета повтора Editorial. Пусто — повтор допустим по сводке.
+
+    Сводка проверяет только структуру и подтверждённые вердикты. Полную проверку доверия и
+    целостности доказательств выполняет preflight повтора (editorial_writer.retry_preflight).
+    """
+    blockers = []
+    if identity != "verified":
+        blockers.append(f"identity_{identity}")
+    if not claims_ok:
+        blockers.append("claims_missing_or_corrupt")
+    for name in ("discovery", "collection", "research", "semantic_verification"):
+        if stages[name]["status"] != STAGE_OK:
+            blockers.append(f"upstream_{name}_{stages[name]['status']}")
+    if claims_ok and confirmed == 0:
+        blockers.append("no_confirmed_claims")
+    if rep is not None and (rep.get("seoDecision") == "REJECT" or rep.get("qualityGateDecision") == "REJECT"):
+        blockers.append("final_rejection")
+    for name in ("editorial", "seo_review", "quality_gate", "human_review"):
+        if stages[name]["status"] == STAGE_UNKNOWN:
+            blockers.append(f"{name}_contradiction")
+    return blockers
+
+
+def summarize_pairs(items):
+    """items: iterable of (run_dir, run_id, candidate_id|None). Дубликаты пары (candidate_id, run_id)
+    не объединяются: повторная пара возвращает unknown для обеих записей. Порядок — входной."""
+    records, counts = [], {}
+    for run_dir, run_id, cid in items:
+        rec = summarize_run(run_dir, run_id=run_id, expected_candidate_id=cid)
+        key = (rec["candidate_id"], rec["run_id"])
+        counts[key] = counts.get(key, 0) + 1
+        records.append(rec)
+    for rec in records:
+        key = (rec["candidate_id"], rec["run_id"])
+        if counts[key] > 1:
+            rec["identity"] = {"status": "mismatch", "reason": "duplicate_pair"}
+            rec["stages"] = {name: {"status": STAGE_UNKNOWN, "reason": "duplicate_pair"} for name in STAGE_ORDER}
+            rec["retryable"], rec["retry_from_stage"] = False, None
+            rec["retry_blockers"] = ["duplicate_pair"]
+    return records
+
+
 def _cli(argv, env=None):
     env = dict(os.environ if env is None else env)
     import argparse
