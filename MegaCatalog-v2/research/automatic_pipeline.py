@@ -397,6 +397,52 @@ def _jina_fallback(target_url: str, request_id: str = "") -> str:
     return re.sub(r"\s+", " ", _jina_fallback_raw(target_url, request_id=request_id)).strip()
 
 
+def sanitized_redirect_chain(page) -> list:
+    """Цепочка URL попыток без userinfo, query, fragment и управляющих символов.
+
+    Источник — page["_attempt_pages"] (final_url попыток и цель из error_detail
+    вида «host_not_allowed: <URL>»). Соседние дубликаты схлопываются.
+    """
+    from research.discovery_safety import safe_target
+    chain = []
+    for attempt in (page or {}).get("_attempt_pages") or []:
+        detail = str(attempt.get("error_detail") or "")
+        found = re.findall(r"https?://\S+", detail)
+        for raw in [attempt.get("final_url"), *found]:
+            clean = safe_target(raw) if raw else ""
+            if clean and (not chain or chain[-1] != clean):
+                chain.append(clean)
+    return chain
+
+
+def structured_fetch_failure(page) -> dict | None:
+    """Структурированная причина host_not_allowed для строки fetch_results.
+
+    Возвращает None, если в попытках нет отказа host_not_allowed (политика не меняется).
+    """
+    from research.discovery_safety import safe_target
+    attempts = (page or {}).get("_attempt_pages") or []
+    if not any(str(a.get("error_detail") or "").startswith("host_not_allowed:") for a in attempts):
+        return None
+    return {
+        "reason": "host_not_allowed",
+        "source_url": safe_target((page or {}).get("requested_url") or ""),
+        "redirect_chain": sanitized_redirect_chain(page),
+    }
+
+
+def structured_stop_reason(fetch_results) -> dict | None:
+    """Первая структурированная причина остановки сбора (для report.json и исключения)."""
+    for row in fetch_results or []:
+        code = row.get("reason")
+        if code == "blocked_by_unknown_robots":
+            return {"code": code, "source_url": row.get("source_url") or row.get("url"), "redirect_chain": []}
+        if code == "host_not_allowed":
+            return {"code": code, "source_url": row.get("source_url"),
+                    "redirect_chain": list(row.get("redirect_chain") or [])}
+    return None
+
+
 def fetch_page(url: str, *args, **kwargs):
     """The sole direct/proxy retry owner. Never infer HTTP status from digits."""
     import time

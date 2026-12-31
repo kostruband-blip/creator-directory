@@ -365,6 +365,9 @@ class Discovery:
         self.fetch = fetch or fetch_page
         self.resolver = resolver
         self.robots = {}
+        # robots_state по origin (missing_no_rules/denied/network_error/unknown/malformed/...):
+        # нужен для кода причины блокировки, см. robots_block_code().
+        self.robots_states = {}
         self.files = []
         self.registry = sqlite3.connect(root / "discovery.sqlite")
         # Never reuse old per-run decisions or overwrite an earlier run registry.
@@ -579,7 +582,21 @@ class Discovery:
             info["malformed_lines"] = parser.malformed_lines
             info["recognized_rules_count"] = len(parser.rules)
         self.robots[origin] = (parser, state)
+        self.robots_states[origin] = robots_state
         return parser, state
+
+    def robots_block_code(self, url):
+        """Код причины для URL, который allowed() отклонил (вызывать после allowed()).
+
+        blocked_by_unknown_robots — robots.txt недоступен (сеть/таймаут, бюджет, тело
+        не получено): fail-closed, но причина отдельная. Остальные отказы (denied,
+        malformed, правило Disallow) сохраняют прежний код robots_blocked_or_unknown.
+        """
+        p = urlsplit(normalize_url(url))
+        origin = p.scheme+"://"+p.netloc
+        if self.robots_states.get(origin) in {"network_error", "unknown"}:
+            return "blocked_by_unknown_robots"
+        return "robots_blocked_or_unknown"
 
     def allowed(self, url):
         if time.monotonic() >= self.deadline:

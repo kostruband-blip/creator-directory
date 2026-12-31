@@ -147,11 +147,13 @@ def _read_existing(run_dir: Path) -> dict:
     try:
         data = json.loads(out_path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and isinstance(data.get("assessments"), dict):
+            history = data.get("attempt_history")
             return {
                 "model": data.get("model"),
                 "counts": data.get("counts") or {},
                 "assessments": data["assessments"],
                 "diagnostics": data.get("diagnostics") or {},
+                "attempt_history": history if isinstance(history, dict) else {},
             }
     except (json.JSONDecodeError, OSError):
         pass
@@ -161,7 +163,7 @@ def _read_existing(run_dir: Path) -> dict:
     }
 
 
-def _save(out_path: Path, model, counts, assessments, diagnostics=None):
+def _save(out_path: Path, model, counts, assessments, diagnostics=None, attempt_history=None):
     out_path.write_text(
         json.dumps(
             {
@@ -171,6 +173,9 @@ def _save(out_path: Path, model, counts, assessments, diagnostics=None):
                 # FIX-EVIDENCE-01 (Блок C): диагностические статусы и их
                 # счётчики — отдельно от контракта ClaimStatus.
                 "diagnostics": diagnostics or {},
+                # История прежних assessment_failed (после успешного дозапроса
+                # они больше не находятся в diagnostics).
+                "attempt_history": attempt_history or {},
             },
             ensure_ascii=False,
             indent=2,
@@ -214,6 +219,41 @@ def _finalize_diagnostics(pending: list, assessments: dict, diagnostics: dict) -
     for d in diagnostics.values():
         diag_counts[d["status"]] = diag_counts.get(d["status"], 0) + 1
     return diagnostics, diag_counts
+
+
+def _valid_verdict(rec) -> bool:
+    """Вердикт валиден, если это dict с verdict из ALLOWED (иначе claim переоценивается)."""
+    return isinstance(rec, dict) and rec.get("verdict") in ALLOWED
+
+
+def _archive_failure(history: dict, cid, diag) -> None:
+    """Прежний assessment_failed переносится в историю попыток, а не остаётся в diagnostics."""
+    if isinstance(diag, dict) and diag.get("status") == "assessment_failed":
+        history.setdefault(cid, []).append(diag)
+
+
+def _unique_claims(claims: list) -> tuple[list, int]:
+    """Оставляет первое вхождение каждого claim_id; повторы не учитываются дважды."""
+    seen: set = set()
+    out: list = []
+    dropped = 0
+    for c in claims:
+        if c["id"] in seen:
+            dropped += 1
+            continue
+        seen.add(c["id"])
+        out.append(c)
+    return out, dropped
+
+
+def _counts_of(assessments: dict, ids: list) -> dict:
+    """counts пересчитываются из валидных вердиктов текущих claim (без накопления между запусками)."""
+    counts: dict = {}
+    for cid in ids:
+        rec = assessments.get(cid)
+        if _valid_verdict(rec):
+            counts[rec["verdict"]] = counts.get(rec["verdict"], 0) + 1
+    return counts
 
 
 # Размер группы одного дозапроса для утверждений, по которым батч не вернул вердикт.
@@ -285,7 +325,8 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # AUD-09: schema gate до использования содержимого.
     from scripts.schema_version import validate_artifact_version
     validate_artifact_version(bundle, "evidence-store")
-    claims = bundle.get("claims") or []
+    # Повторные claim_id в bundle не учитываются дважды (первое вхождение побеждает).
+    claims, dup_dropped = _unique_claims(bundle.get("claims") or [])
     from research.source_materials import trusted_claim_ids
     trusted, source_diagnostics = trusted_claim_ids(bundle, run_dir)
     if any(c["id"] not in trusted for c in claims):
@@ -303,16 +344,35 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     else:
         state = _read_existing(run_dir)
 
-    assessments = state["assessments"]
-    counts = dict(state["counts"])
-    diagnostics = dict(state["diagnostics"])
+    # Повторный запуск: сохраняются только валидные вердикты claim текущего bundle;
+    # чужие claim_id (нет в bundle) отбрасываются и в assessments, и в diagnostics.
+    ids = [c["id"] for c in claims]
+    claim_ids = set(ids)
+    raw_assessments = state["assessments"]
+    assessments = {cid: raw_assessments[cid] for cid in ids if cid in raw_assessments and _valid_verdict(raw_assessments[cid])}
+    foreign_dropped = len([k for k in raw_assessments if k not in claim_ids])
+    diagnostics = {k: v for k, v in state["diagnostics"].items() if k in claim_ids}
+    history = {k: list(v) for k, v in (state.get("attempt_history") or {}).items() if k in claim_ids}
+    # Claim, получившие валидный вердикт, больше не числятся assessment_failed:
+    # прежняя запись переносится в историю попыток.
+    for cid in ids:
+        if cid in assessments and cid in diagnostics:
+            _archive_failure(history, cid, diagnostics.pop(cid))
+    counts = _counts_of(assessments, ids)
     pending = [c for c in claims if c["id"] not in assessments]
     model_used = state["model"]
+    normalized = bool(
+        foreign_dropped or dup_dropped or set(state["diagnostics"]) != set(diagnostics)
+        or state["counts"] != counts
+    )
 
     if not pending:
+        if normalized:
+            _save(out_path, model_used, counts, assessments, diagnostics, history)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): all claims already assessed "
-            f"({len(assessments)}) -> {out_path.name}",
+            f"({len(assessments)}) dropped_foreign={foreign_dropped} duplicate_claims={dup_dropped} "
+            f"-> {out_path.name}",
             flush=True,
         )
         return out_path
@@ -336,11 +396,12 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             # claim чанка отмечены assessment_failed (диагностика, не
             # ClaimStatus), остальные чанки продолжаются.
             for c in chunk:
+                _archive_failure(history, c["id"], diagnostics.get(c["id"]))
                 diagnostics[c["id"]] = {
                     "status": "assessment_failed",
                     "reason": f"chunk_error:{type(exc).__name__}:{str(exc)[:200]}",
                 }
-            _save(out_path, model_used, counts, assessments, diagnostics)
+            _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics, history)
             print(
                 f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
                 f"{start // CHUNK_SIZE + 1} error {type(exc).__name__} — "
@@ -368,6 +429,8 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             rec = by_id.get(c["id"])
             if rec is None:
                 # Не ставим fabricated verdict; первопричина сохраняется отдельно.
+                # Прежняя запись assessment_failed уходит в историю попыток.
+                _archive_failure(history, c["id"], diagnostics.get(c["id"]))
                 diag = {
                     "status": "assessment_failed",
                     "reason": "no_verdict_in_chunk",
@@ -378,12 +441,12 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
                 diagnostics[c["id"]] = diag
                 continue
             assessments[c["id"]] = _assess_one(c, rec, ev_map)
-            verdict = assessments[c["id"]]["verdict"]
-            counts[verdict] = counts.get(verdict, 0) + 1
+            # Успешный дозапрос: прежний assessment_failed переносится в историю попыток.
+            _archive_failure(history, c["id"], diagnostics.pop(c["id"], None))
             chunk_ok += 1
 
         # Сохраняем после каждого успешного чанка (добор при повторе).
-        _save(out_path, model_used, counts, assessments, diagnostics)
+        _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics, history)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
             f"{start // CHUNK_SIZE + 1} ({len(chunk)} claims, {chunk_ok} assessed) "
@@ -394,10 +457,12 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # FIX-EVIDENCE-01 (Блок C): claim, которые не дошли до оценки в этом
     # прогоне, получают диагностический статус not_assessed.
     diagnostics, diag_counts = _finalize_diagnostics(pending, assessments, diagnostics)
-    _save(out_path, model_used, counts, assessments, diagnostics)
+    counts = _counts_of(assessments, ids)
+    _save(out_path, model_used, counts, assessments, diagnostics, history)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
         f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "
+        f"dropped_foreign={foreign_dropped} duplicate_claims={dup_dropped} "
         f"-> {out_path.name}",
         flush=True,
     )
