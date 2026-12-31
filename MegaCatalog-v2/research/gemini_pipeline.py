@@ -15,7 +15,8 @@ from urllib.parse import urljoin, urlparse
 from discovery.candidate_queue import CandidateQueue
 from discovery.discovery_collector import collect_one
 from research.automatic_pipeline import (
-    app_data_root, fetch_page, safe_filename, utc_now
+    app_data_root, fetch_page, safe_filename, host_not_allowed_diagnostics,
+    stop_reason_code, utc_now,
 )
 from research.gemini_dispatcher import generate_content
 from research.research_engine import (
@@ -1452,8 +1453,10 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         if discovery:
             base.update(discovery.metadata(url))
             if not discovery.allowed(url):
-                discovery.update(url, fetch_status="robots_blocked_or_unknown", exclusion_reason="robots_blocked_or_unknown")
-                results.append({**base,"status":"robots_blocked_or_unknown","content_status":"not_fetched","reason":"robots_blocked_or_unknown"})
+                # Код причины: blocked_by_unknown_robots (robots.txt недоступен) или прежний robots_blocked_or_unknown.
+                code = discovery.robots_block_code(url)
+                discovery.update(url, fetch_status=code, exclusion_reason=code)
+                results.append({**base,"status":code,"content_status":"not_fetched","reason":code})
                 # A denied URL does not consume the HTML request budget.
                 index -= 1
                 continue
@@ -1472,6 +1475,11 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         except Exception as error:
             info = classify_fetch_failure(error)
             failed_page = getattr(error,"page",{})
+            # host_not_allowed: диагностика в полях строки Discovery (reason, requested_url,
+            # final_url, redirect_chain, error_detail); URL санитизированы.
+            host_failure = host_not_allowed_diagnostics(url, failed_page)
+            if host_failure:
+                info.update(host_failure)
             rid = getattr(error,"request_id",rid)
             archive = write_raw_http(root,rid,{**base,**failed_page,**info},"fetch_failed",run_id)
             results.append({**base,**info,"request_id":rid,"status":"failed","raw_http":archive})
@@ -1712,11 +1720,14 @@ def process_one(candidate_id: str | None = None):
         duplicate_text_count = fetch_summary["duplicate_text"]
         if not pages:
             # Persist diagnostics even when no model/claim extraction is possible.
+            stop = stop_reason_code(fetch_results)
             (root / "report.json").write_text(json.dumps({
                 "run_id":run_id, "fetch_results":fetch_results,
                 "fetch_summary": fetch_summary,
                 "claims_accepted_after_exact_quote_check":0,
                 "status":"no_usable_sources"},ensure_ascii=False,indent=2)+"\n")
+            if stop:
+                raise RuntimeError(stop)
             raise RuntimeError("No source pages could be collected")
 
         stage = "process"

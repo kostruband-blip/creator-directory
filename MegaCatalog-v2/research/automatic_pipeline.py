@@ -397,6 +397,61 @@ def _jina_fallback(target_url: str, request_id: str = "") -> str:
     return re.sub(r"\s+", " ", _jina_fallback_raw(target_url, request_id=request_id)).strip()
 
 
+# Коды причин остановки сбора, которые видны в существующем поле reason строк fetch_results.
+STOP_REASON_CODES = ("blocked_by_unknown_robots", "host_not_allowed")
+
+
+def host_not_allowed_diagnostics(requested_url, page) -> dict | None:
+    """Диагностика отказа host_not_allowed в полях строки Discovery.
+
+    Источник — page["attempts"] (существующий формат попыток): переходы outcome == "redirect"
+    в порядке выполнения и запись отказа с error_detail «host_not_allowed: <URL>».
+    redirect_chain содержит только фактически наблюдавшиеся переходы; при их отсутствии [].
+    Отказанная цель добавляется в конец цепочки только если переход был выполнен.
+    Если какой-либо элемент цепочки нельзя безопасно санитизировать, ключ redirect_chain
+    не добавляется, а отказ остаётся в error_detail без подстановки адреса.
+    Возвращает None, если отказа host_not_allowed нет.
+    """
+    from research.discovery_safety import safe_target
+    attempts = (page or {}).get("attempts") or []
+    failing_index = next(
+        (i for i, a in enumerate(attempts)
+         if isinstance(a, dict) and str(a.get("error_detail") or "").startswith("host_not_allowed:")),
+        None,
+    )
+    if failing_index is None:
+        return None
+    failing = attempts[failing_index]
+    detail = failing["error_detail"]
+    source = safe_target(requested_url or "") or "<url>"
+    diag = {"reason": "host_not_allowed", "requested_url": source, "url": source,
+            "final_url": None, "error_detail": detail}
+    hops = [a.get("final_url") for a in attempts[:failing_index]
+            if isinstance(a, dict) and a.get("outcome") == "redirect"]
+    refused = re.findall(r"https?://\S+", detail)
+    raw_chain = hops + refused[:1] if hops and refused else []
+    chain = []
+    for raw in raw_chain:
+        clean = safe_target(raw) if isinstance(raw, str) else ""
+        if not clean:
+            return diag  # безопасная цепочка не формируется: без выдуманного адреса
+        chain.append(clean)
+    diag["redirect_chain"] = chain
+    diag["final_url"] = chain[-1] if chain else source
+    return diag
+
+
+def stop_reason_code(fetch_results) -> str | None:
+    """Первая структурированная причина остановки из поля reason строк fetch_results.
+
+    None означает общий случай без пригодных страниц (прежнее поведение).
+    """
+    for row in fetch_results or []:
+        if row.get("reason") in STOP_REASON_CODES:
+            return row["reason"]
+    return None
+
+
 def fetch_page(url: str, *args, **kwargs):
     """The sole direct/proxy retry owner. Never infer HTTP status from digits."""
     import time

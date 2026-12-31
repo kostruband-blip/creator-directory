@@ -18,6 +18,27 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from research.discovery_safety import NetworkPolicy, UnsafeURL, normalize_url
 
+# Код причины, когда robots.txt недоступен из-за таймаута или сетевой ошибки (fail-closed).
+BLOCKED_UNKNOWN_ROBOTS = "blocked_by_unknown_robots"
+# Имена классов исключений транспорта, которые означают таймаут или сетевую недоступность.
+# Классы берутся из существующей записи попытки (outcome == "connection_error", поле error).
+# Политика (UnsafeURL), HTTP-ошибки, парсинг и программные исключения сюда не входят.
+NETWORK_UNAVAILABLE_ERRORS = frozenset({
+    "TimeoutError", "timeout", "URLError", "ConnectionError", "ConnectionRefusedError",
+    "ConnectionResetError", "ConnectionAbortedError", "BrokenPipeError", "gaierror",
+})
+
+
+def _unavailable_by_network(info) -> bool:
+    """True, если одна из попыток получения robots.txt завершилась таймаутом или сетевой ошибкой."""
+    return any(
+        isinstance(attempt, dict)
+        and attempt.get("outcome") == "connection_error"
+        and attempt.get("error") in NETWORK_UNAVAILABLE_ERRORS
+        for attempt in (info or {}).get("attempts") or []
+    )
+
+
 CATEGORIES = ("capability", "pricing", "limit", "audience", "alternative", "caveat")
 TYPE_CATEGORIES = {
     "homepage": ["capability", "audience"], "product_overview": ["capability", "audience"],
@@ -534,8 +555,10 @@ class Discovery:
             state = "denied"
             robots_state = "denied"
         elif info.get("error"):
-            state = "unknown"
             robots_state = "network_error"
+            # Только таймаут/сетевая недоступность получают отдельный код; прочие
+            # исключения (парсинг, конфигурация, программные) остаются unknown.
+            state = BLOCKED_UNKNOWN_ROBOTS if _unavailable_by_network(info) else "unknown"
             warnings.append(f"robots fetch error: {info['error']}")
         elif info["status"] == "received_unvalidated":
             try:
@@ -580,6 +603,18 @@ class Discovery:
             info["recognized_rules_count"] = len(parser.rules)
         self.robots[origin] = (parser, state)
         return parser, state
+
+    def robots_block_code(self, url):
+        """Код причины для URL, который allowed() отклонил (вызывать после allowed()).
+
+        blocked_by_unknown_robots — только таймаут или сетевая недоступность robots.txt.
+        Остальные отказы (бюджет, body_limit, denied, malformed, Disallow) сохраняют
+        прежний код robots_blocked_or_unknown. Поведение fail-closed одинаковое.
+        """
+        p = urlsplit(normalize_url(url))
+        origin = p.scheme+"://"+p.netloc
+        _, state = self.robots.get(origin, (None, "unknown"))
+        return BLOCKED_UNKNOWN_ROBOTS if state == BLOCKED_UNKNOWN_ROBOTS else "robots_blocked_or_unknown"
 
     def allowed(self, url):
         if time.monotonic() >= self.deadline:
