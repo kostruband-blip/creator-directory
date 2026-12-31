@@ -17,7 +17,7 @@ def _load_use_cases_fn(data_root):
     src = (ROOT / "scripts" / "build-full-cards.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
     nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef)
-             and n.name in ("_load_use_cases", "_load_use_cases_status")]
+             and n.name in ("_load_use_cases", "_load_use_cases_status", "_reject_use_cases")]
     nodes += [n for n in tree.body if isinstance(n, ast.Assign)
               and any(isinstance(t, ast.Name) and t.id.startswith("USE_CASES_") for t in n.targets)]
     mod = ast.Module(body=nodes, type_ignores=[])

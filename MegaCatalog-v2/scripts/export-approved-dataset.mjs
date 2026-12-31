@@ -6,7 +6,7 @@ import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
 import { selectRevalidatedFacts } from "./claim-selection.mjs";
 import { loadCanonicalVerdicts, semanticFactFields } from "./semantic-verdict.mjs";
-import { selectForExport } from "./publication-selection.mjs";
+import { selectForExport, isAutomaticallyApproved, automaticRejectReasons } from "./publication-selection.mjs";
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -85,8 +85,9 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   if (runs.length === 0) continue;
   const runDir = path.join(runsDir, runs.at(-1));
   const rep = JSON.parse(fs.readFileSync(path.join(runDir, "draft-report.json"), "utf8"));
-  if (rep.status !== "AUTO_APPROVED") {
-    quarantined.push({ slug: rep.slug, reasons: [...(rep.seoReasons || []), ...(rep.qualityGateReasons || []), ...(rep.indexabilityIssues || [])] });
+  // Единая проверка автоодобрения (та же, что в selectForExport): ранний выход до повторной ревизии.
+  if (!isAutomaticallyApproved(rep)) {
+    quarantined.push({ slug: rep.slug, reasons: automaticRejectReasons(rep) });
     continue;
   }
   const bundle = JSON.parse(fs.readFileSync(path.join(runDir, "evidence-store-bundle.json"), "utf8"));
