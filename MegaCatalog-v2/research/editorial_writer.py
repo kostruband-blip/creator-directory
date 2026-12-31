@@ -27,6 +27,24 @@ def verified_workflow_steps(use_cases_payload: dict | None, run_id: str) -> list
     return out
 
 
+def load_optional_use_cases(path: Path) -> dict | None:
+    """Необязательный use-cases.json. Ошибка чтения или неверный тип верхнего уровня —
+    короткое предупреждение в stderr и пустой список сценариев (None). Обязательные
+    artifacts (dossier, evidence) этой функцией не читаются и их ошибки не скрываются.
+    """
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        print(f"EDITORIAL_WARN use-cases.json unreadable ({type(exc).__name__}); scenarios skipped", file=sys.stderr, flush=True)
+        return None
+    if not isinstance(payload, dict):
+        print(f"EDITORIAL_WARN use-cases.json top-level is {type(payload).__name__}, expected object; scenarios skipped", file=sys.stderr, flush=True)
+        return None
+    return payload
+
+
 def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str, sources_count: int, checked_date: str, use_cases_payload: dict | None = None) -> dict:
     facts = [{"cat": c["category"], "text": c["statement"]} for c in supported_claims]
     verified = verified_workflow_steps(use_cases_payload, run_dir.name)
@@ -183,8 +201,5 @@ if __name__ == "__main__":
     if allow is not None:
         sup = [c for c in sup if c["id"] in allow]
         print(f"EDITORIAL_ALLOWLIST: {len(allow)} ids, used {len(sup)}", flush=True)
-    uc_payload = None
-    uc_fp = run_dir / "use-cases.json"
-    if uc_fp.exists():
-        uc_payload = json.loads(uc_fp.read_text(encoding="utf-8"))
+    uc_payload = load_optional_use_cases(run_dir / "use-cases.json")
     write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date, use_cases_payload=uc_payload)

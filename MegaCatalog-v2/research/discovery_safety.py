@@ -15,6 +15,47 @@ class UnsafeURL(ValueError):
     pass
 
 
+_CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def safe_target(value):
+    """Цель для диагностики: scheme://hostname[:port]/path без userinfo, query и fragment.
+
+    Управляющие символы удаляются. Не разбираемый ввод даёт пустую строку.
+    """
+    try:
+        text = str(value)
+        p = urlsplit(text)
+        host = p.hostname or ""
+        port = p.port
+    except (ValueError, TypeError):
+        return ""
+    if not host:
+        return ""
+    netloc = host + (":" + str(port) if port is not None else "")
+    result = (p.scheme.lower() + "://" if p.scheme else "") + netloc + (p.path or "")
+    return _CONTROL_RE.sub("", result)
+
+
+def unsafe_error_detail(error):
+    """Санитизированный текст UnsafeURL для архива (None для остальных исключений).
+
+    Каждый http(s)-URL внутри текста заменяется на scheme://host[:port]/path
+    (без userinfo, query и fragment), управляющие символы удаляются.
+    """
+    if not isinstance(error, UnsafeURL):
+        return None
+    text = _CONTROL_RE.sub("", str(error))
+    text = re.sub(r"https?://[^\s]+", lambda m: safe_target(m.group(0)) or "<url>", text)
+    return text or None
+
+
+def _unsafe(code, value=None):
+    """UnsafeURL с подкодом отказа и санитизированной целью (политика не меняется)."""
+    target = safe_target(value) if value is not None else ""
+    return UnsafeURL(f"{code}: {target}" if target else code)
+
+
 def public_ip(value):
     ip = ipaddress.ip_address(value)
     if not ip.is_global or ip.is_multicast or ip.is_reserved:
@@ -26,35 +67,35 @@ def public_ip(value):
 
 def normalize_url(value):
     if not isinstance(value, str) or len(value) > 4096 or re.search(r"[\x00-\x20\x7f\\]", value):
-        raise UnsafeURL("invalid_url")
+        raise _unsafe("invalid_url", value)
     try:
         p = urlsplit(value)
         host = (p.hostname or "").encode("idna").decode().lower().rstrip(".")
         port = p.port
     except (ValueError, UnicodeError):
-        raise UnsafeURL("invalid_authority") from None
+        raise _unsafe("invalid_authority", value) from None
     if p.scheme.lower() not in {"http", "https"} or not host or "%" in host or p.username is not None or p.password is not None:
-        raise UnsafeURL("invalid_authority")
+        raise _unsafe("invalid_authority", value)
     if port not in {None, 80, 443}:
-        raise UnsafeURL("port_not_allowed")
+        raise _unsafe("port_not_allowed", value)
     if host == "localhost" or host.endswith((".localhost", ".local", ".internal", ".home", ".lan")) or "." not in host and ":" not in host:
-        raise UnsafeURL("internal_hostname")
+        raise _unsafe("internal_hostname", value)
     try:
         ip = ipaddress.ip_address(host)
         if not public_ip(ip):
-            raise UnsafeURL("non_public_ip")
+            raise _unsafe("non_public_ip", value)
     except ValueError as exc:
         if isinstance(exc, UnsafeURL):
             raise
     # Never retain credential-bearing URLs in registry/logs.
     sensitive = re.compile(r"^(?:token|access_token|refresh_token|api[_-]?key|x-api-key|password|secret|signature|auth|authorization|session|jwt|x-amz-signature|x-goog-credential)$", re.I)
     if any(sensitive.fullmatch(key) for key, _ in parse_qsl(p.query, keep_blank_values=True)):
-        raise UnsafeURL("credential_query")
+        raise _unsafe("credential_query", value)
     def percent(match):
         char = chr(int(match[1], 16))
         return char if char.isascii() and (char.isalnum() or char in "-._~") else "%" + match[1].upper()
     if re.search(r"%(?![0-9a-fA-F]{2})", p.path + p.query):
-        raise UnsafeURL("invalid_escape")
+        raise _unsafe("invalid_escape", value)
     authority = "[" + host + "]" if ":" in host else host
     if port is not None and port != (443 if p.scheme.lower() == "https" else 80):
         authority += ":" + str(port)
@@ -92,16 +133,16 @@ class NetworkPolicy:
         url = normalize_url(url)
         p = urlsplit(url)
         if p.hostname not in self.allowed_hosts:
-            raise UnsafeURL("host_not_allowed")
+            raise _unsafe("host_not_allowed", url)
         if check_robots and self.authorize and not self.authorize(url):
-            raise UnsafeURL("robots_not_authorized")
+            raise _unsafe("robots_not_authorized", url)
         answers = self.resolver(p.hostname, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
         if not answers:
-            raise UnsafeURL("dns_empty")
+            raise _unsafe("dns_empty", url)
         for _, _, _, _, addr in answers:
             ip = ipaddress.ip_address(addr[0])
             if not public_ip(ip):
-                raise UnsafeURL("dns_non_public_ip")
+                raise _unsafe("dns_non_public_ip", url)
         return answers
 
 
@@ -123,7 +164,7 @@ def guarded_open(request, policy, timeout):
                 "response_headers":filtered_headers(headers),"received_at":utc_now(),
                 "outcome":"redirect"})
             if len(data)>65536:
-                raise UnsafeURL("redirect_body_limit")
+                raise _unsafe("redirect_body_limit", req.full_url)
             policy.resolve(newurl)
             return super().redirect_request(req, fp, code, msg, headers, newurl)
 

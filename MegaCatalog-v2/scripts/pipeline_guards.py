@@ -475,9 +475,21 @@ def rejected_cooldown_days(env=None) -> int:
     return days
 
 
-def rejected_cooldown_slugs(data_dir, now=None, cooldown_days=None) -> set:
-    """Slug'и из rejected-runs/<YYYYMMDD-HHMMSSZ>/<slug>, отказанные меньше cooldown назад.
+def _rejected_run_age(name, now):
+    """Возраст каталога отказа по имени <YYYYMMDD-HHMMSSZ> (UTC) или None, если имя или дата некорректны."""
+    if not _REJECTED_RUN_DIR_RE.fullmatch(name or ""):
+        return None
+    try:
+        failed_at = datetime.strptime(name, "%Y%m%d-%H%M%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return now - failed_at
 
+
+def rejected_cooldown_slugs(data_dir, now=None, cooldown_days=None) -> set:
+    """Slug'и из rejected-runs/<YYYYMMDD-HHMMSSZ>/<slug>, отказанные не дальше cooldown назад.
+
+    Граница включительна: отказ ровно cooldown_days назад ещё блокирует.
     Каталоги с нераспознанной датой и старые отказы не блокируют.
     """
     if cooldown_days is None:
@@ -488,14 +500,13 @@ def rejected_cooldown_slugs(data_dir, now=None, cooldown_days=None) -> set:
     if not rej_root.is_dir():
         return blocked
     window = timedelta(days=cooldown_days)
+    if window <= timedelta(0):
+        return blocked
     for run_dir in rej_root.iterdir():
-        if not run_dir.is_dir() or not _REJECTED_RUN_DIR_RE.fullmatch(run_dir.name):
+        if not run_dir.is_dir():
             continue
-        try:
-            failed_at = datetime.strptime(run_dir.name, "%Y%m%d-%H%M%SZ").replace(tzinfo=timezone.utc)
-        except ValueError:
-            continue
-        if now - failed_at >= window:
+        age = _rejected_run_age(run_dir.name, now)
+        if age is None or age > window:
             continue
         for slug_dir in run_dir.iterdir():
             if slug_dir.is_dir():
@@ -525,16 +536,43 @@ def _split_queue(raw):
     key = next((k for k in ("items", "queue", "candidates") if isinstance(raw.get(k), list)), None)
     return (raw[key] if key else []), key
 
-def prepare_clean_start() -> dict:
+def prepare_clean_start(now=None) -> dict:
+    """Очистка перед стартом: удаляет отказы старше cooldown, сохраняет остальные.
+
+    Возраст считается в UTC от имени каталога <YYYYMMDD-HHMMSSZ>. Каталоги с возрастом
+    <= MC_REJECTED_COOLDOWN_DAYS сохраняются; старше — удаляются. Имена и даты, которые
+    не распознаны, не удаляются: пишется диагностика. archive_wiped считает только
+    фактически удалённые каталоги.
+    """
     local = mc_data()
     rej_root = local / "rejected-runs"
+    now = now or datetime.now(timezone.utc)
+    window = timedelta(days=rejected_cooldown_days())
     wiped = 0
+    kept = 0
     if rej_root.exists():
-        for child in list(rej_root.iterdir()):
-            if child.is_dir():
+        for child in sorted(rej_root.iterdir()):
+            if not child.is_dir():
+                print(f"REJECTED_RUN_KEPT: not_directory {child.name}")
+                continue
+            if not _REJECTED_RUN_DIR_RE.fullmatch(child.name):
+                print(f"REJECTED_RUN_KEPT: invalid_name {child.name}")
+                kept += 1
+                continue
+            age = _rejected_run_age(child.name, now)
+            if age is None:
+                print(f"REJECTED_RUN_KEPT: invalid_date {child.name}")
+                kept += 1
+                continue
+            if age <= window:
+                kept += 1
+                continue
+            try:
                 shutil.rmtree(child)
-            else:
-                child.unlink()
+            except OSError as exc:
+                print(f"REJECTED_RUN_KEPT: delete_failed {child.name} ({type(exc).__name__})")
+                kept += 1
+                continue
             wiped += 1
     rej_root.mkdir(parents=True, exist_ok=True)
 
@@ -544,16 +582,21 @@ def prepare_clean_start() -> dict:
         shutil.copy2(qp, qp.with_suffix(".json.bak"))
         raw = json.loads(qp.read_text(encoding="utf-8"))
         xs, key = _split_queue(raw)
-        kept = [x for x in xs if x.get("status") not in {"failed", "processing"}]
-        removed_stale = len(xs) - len(kept)
+        queue_kept = [x for x in xs if x.get("status") not in {"failed", "processing"}]
+        removed_stale = len(xs) - len(queue_kept)
         if key is None:
-            raw = kept
+            raw = queue_kept
         else:
-            raw[key] = kept
+            raw[key] = queue_kept
         qp.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
+        queue_kept = []
 
-    res = {"archive_wiped": wiped, "stale_queue_removed": removed_stale}
-    print("CLEAN_START_OK:", json.dumps(res, ensure_ascii=False))
+    # archive_kept — число сохранённых каталогов rejected-runs (int); queue_kept — оставшиеся записи очереди.
+    res = {"archive_wiped": wiped, "archive_kept": kept, "queue_kept": queue_kept,
+           "stale_queue_removed": removed_stale}
+    summary = {k: (len(v) if k == "queue_kept" else v) for k, v in res.items()}
+    print("CLEAN_START_OK:", json.dumps(summary, ensure_ascii=False))
     return res
 
 def archive_rejected_after_run() -> dict:

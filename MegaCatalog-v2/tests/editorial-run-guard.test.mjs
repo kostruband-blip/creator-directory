@@ -67,13 +67,50 @@ test("regeneration that writes another run_id is rejected", () => {
   assert.match(r.reason, /mismatch/);
 });
 
-test("foreign run_id is a hard refusal without calling the writer", () => {
+test("foreign run_id is isolated and regenerated for the current run; old text never reused", () => {
   const { runDir, edPath } = setup();
-  writeEd(edPath, { run_id: OTHER, lead: "other run" });
-  const r = ensureCurrentEditorial({ edPath, runDir, latest: LATEST, runWriter: noCall });
-  assert.equal(r.ok, false);
-  assert.match(r.reason, /mismatch/);
-  assert.equal(JSON.parse(fs.readFileSync(edPath, "utf8")).run_id, OTHER, "file untouched");
+  writeEd(edPath, { run_id: OTHER, lead: "OLD_FOREIGN_TEXT" });
+  let calls = 0;
+  const r = ensureCurrentEditorial({ edPath, runDir, latest: LATEST, now: () => 42,
+    runWriter: () => { calls++; return okSpawn(edPath)(); } });
+  assert.equal(r.ok, true);
+  assert.equal(calls, 1);
+  assert.deepEqual(staleFiles(runDir), ["editorial.json.stale-42"]);
+  const fresh = fs.readFileSync(edPath, "utf8");
+  assert.equal(JSON.parse(fresh).run_id, LATEST);
+  assert.equal(fresh.includes("OLD_FOREIGN_TEXT"), false);
+  assert.equal(JSON.stringify(r).includes("OLD_FOREIGN_TEXT"), false);
+});
+
+test("foreign run_id: writer failure returns ok false and never the archived text", () => {
+  const cases = [
+    () => ({ status: 1, error: undefined, signal: null }),
+    () => ({ status: null, error: new Error("ENOENT python"), signal: null }),
+    () => ({ status: 0, error: undefined, signal: null }), // no file written
+  ];
+  for (const failing of cases) {
+    const { runDir, edPath } = setup();
+    writeEd(edPath, { run_id: OTHER, lead: "OLD_FOREIGN_TEXT" });
+    const r = ensureCurrentEditorial({ edPath, runDir, latest: LATEST, runWriter: failing, now: () => 9 });
+    assert.equal(r.ok, false);
+    assert.equal(fs.existsSync(edPath), false, "archived foreign file must not come back");
+    assert.equal(JSON.stringify(r).includes("OLD_FOREIGN_TEXT"), false);
+    assert.equal(staleFiles(runDir).length, 1, "old file is isolated, not deleted");
+  }
+});
+
+test("foreign run_id: writer leaving corrupt JSON or a foreign run_id is rejected", () => {
+  const writers = [
+    (edPath) => () => { writeEd(edPath, "{broken"); return { status: 0, error: undefined, signal: null }; },
+    (edPath) => () => { writeEd(edPath, { run_id: OTHER, lead: "x" }); return { status: 0, error: undefined, signal: null }; },
+  ];
+  for (const makeWriter of writers) {
+    const { runDir, edPath } = setup();
+    writeEd(edPath, { run_id: OTHER, lead: "OLD_FOREIGN_TEXT" });
+    const r = ensureCurrentEditorial({ edPath, runDir, latest: LATEST, now: () => 5, runWriter: makeWriter(edPath) });
+    assert.equal(r.ok, false);
+    assert.equal(JSON.stringify(r).includes("OLD_FOREIGN_TEXT"), false);
+  }
 });
 
 test("invalid run_id values are hard refusals without calling the writer", () => {

@@ -51,7 +51,7 @@ test("stage14-site-generator: renders escaped item title and localized summary i
   assert.ok(page);
   assert.equal(page.html.includes("<script>"), false);
   assert.ok(page.html.includes("<h1>Tool &lt;script&gt;x&lt;/script&gt;</h1>"));
-  assert.ok(page.html.includes("<p>Summary &quot;quoted&quot; &amp; &lt;b&gt;bold&lt;/b&gt;</p>"));
+  assert.ok(page.html.includes('<p class="lead">Summary &quot;quoted&quot; &amp; &lt;b&gt;bold&lt;/b&gt;</p>'));
 });
 import { buildInMemoryArtifactBundle } from "../src/lib/stage14-site-generator.mjs";
 test("stage14-site-generator: buildInMemoryArtifactBundle returns validated UTF-8 sorted Map", () => {

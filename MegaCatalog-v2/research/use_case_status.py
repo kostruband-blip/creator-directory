@@ -170,14 +170,6 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 3 and argv[0] == "research":
         # Явный run_id: только его use-cases.json, без выбора «последнего» запуска.
-        base = mc_data() / "research" / argv[1] / "gemini-runs" / argv[2]
-        fp = base / "use-cases.json"
-        payload = None
-        if fp.exists():
-            try:
-                payload = json.loads(fp.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                payload = None
         print(json.dumps(research_for_run(argv[1], argv[2], mc_data()), ensure_ascii=False))
         return 0
     print("usage: use_case_status init <file> <slug...> | record <file> <slug> <exit_code> | research <slug> <run_id>", file=sys.stderr)

@@ -2,6 +2,7 @@ from scripts.paths_cfg import mc_data, mc_root
 import hashlib, json, os, pathlib, re
 from datetime import datetime, timezone
 from research.gemini_dispatcher import generate_content
+from scripts import discovery_topics as dt
 from scripts.pipeline_guards import (
     blocked_slugs, drop_blocked_items, http_candidate_kept, normalize_slug,
     parse_json_resilient, probe_candidate_url,
@@ -38,8 +39,12 @@ xs, _dropped_q = drop_blocked_items(xs, _blocked)
 if _dropped_q:
     print("QUEUE_EXCLUDED:", sorted({normalize_slug(x.get("slug")) for x in _dropped_q}))
 raw[_xs_key] = xs
-existing = {(x.get("slug") or "").lower() for x in xs} | {(x.get("name") or "").strip().lower() for x in xs}
-existing |= set(_blocked)  # общий фильтр для legacy, Gemini и fallback-промпта
+
+# Ключи текущей очереди (slug и имя в нижнем регистре). Фиксированы на время запуска:
+# кандидаты, добавленные в этом запуске, проверяются как дубликаты, а не как «в очереди».
+queue_keys = {(x.get("slug") or "").lower() for x in xs} | {(x.get("name") or "").strip().lower() for x in xs}
+# Общий набор исключений: очередь + блок-лист (постоянные исключения и карантин rejected-runs).
+existing = set(queue_keys) | set(_blocked)
 n = int(os.environ["MC_COUNT"])
 _lt_path = mc_data() / "discovery" / "legacy-targets.json"
 _lt_pick = []
@@ -49,100 +54,149 @@ if _lt_path.exists():
                 if normalize_slug(m.get("slug")) not in _blocked
                 and m.get("slug") not in existing and str(m.get("name") or "").strip().lower() not in existing][:max(n * 3, n + 4)]
 
-added = 0
-direct_queued = []
-need_gemini = []
+# Пул поисковых подтем рядом с очередью. Для запуска берём следующую активную подтему;
+# если активных нет, используем MC_TOPIC (прежнее поведение).
+topics_path = qp.parent / "discovery-topics.json"
+topic_pool = dt.load_pool(topics_path)
+_topic_idx = dt.pick_next(topic_pool["items"])
+topic_text = os.environ.get("MC_TOPIC", "") if _topic_idx is None else topic_pool["items"][_topic_idx]["topic"]
 
-# --- Прямой поворот entries с готовым url: probe + queue без звонка в Gemini.
-# Это убирает из头部 missing записи, у которых уже есть рабочий адрес, и
-# не тратит запрос модели на то, что можно проверить напрямую.
+# Счётчики ENQUEUE_STATS: каждый рассмотренный кандидат попадает ровно в один класс.
+stats = {"generated": 0, "added": 0, "skipped_existing": 0, "skipped_blocked": 0,
+         "skipped_duplicate": 0, "skipped_invalid": 0, "refill_added": 0}
+refill_attempted = 0
+refill_requested = 0
+added = 0
+seen = set()        # ключи кандидатов, уже рассмотренных в этом запуске (slug и имя)
+step_names = set()  # все имена/slug, которые вернул первый шаг (для исключений добора)
+returned = set()
+probe_failed = set()
+
+
+def _keys(slug, name):
+    return {slug, name.lower()}
+
+
+def _consider(item, from_refill=False, probed=None):
+    """Классифицирует одного кандидата строго по порядку; возвращает True, если добавлен.
+
+    Порядок (первое сработавшее условие): skipped_invalid -> skipped_existing ->
+    skipped_blocked -> skipped_duplicate -> added. Пробу URL выполняем только для
+    кандидатов, прошедших проверки 1–4; неуспешная проба считается skipped_invalid.
+    """
+    global added
+    if added >= n:
+        return False
+    stats["generated"] += 1
+    if not isinstance(item, dict):
+        stats["skipped_invalid"] += 1
+        return False
+    name = str(item.get("name", "")).strip()
+    slug = re.sub(r"[^a-z0-9-]+", "-", str(item.get("slug", "")).strip().lower()).strip("-")
+    url = str(item.get("url", "")).strip()
+    if not (name and slug and url.startswith("http")):
+        stats["skipped_invalid"] += 1
+        return False
+    keys = _keys(slug, name)
+    if keys & queue_keys:
+        stats["skipped_existing"] += 1
+        return False
+    if normalize_slug(slug) in _blocked:
+        stats["skipped_blocked"] += 1
+        return False
+    if keys & seen:
+        stats["skipped_duplicate"] += 1
+        return False
+    seen.update(keys)
+    returned.update(keys)
+    ok, reason = probed if probed is not None else probe_candidate_url(url)
+    if not http_candidate_kept(ok, reason):
+        print("SKIP_URL:", slug, url, reason)
+        probe_failed.update(keys)
+        stats["skipped_invalid"] += 1
+        return False
+    cid = hashlib.sha1(f"{slug}|{url}".encode("utf-8")).hexdigest()[:20]
+    xs.append({
+        "candidate_id": cid,
+        "slug": slug,
+        "name": name,
+        "url": url,
+        "status": "queued",
+        "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "discovered_data": {"source_record": {"id": slug, "slug": slug, "name": name, "url": url}},
+    })
+    added += 1
+    stats["added"] += 1
+    if from_refill:
+        stats["refill_added"] += 1
+    return True
+
+
+def _parse_items(text):
+    parsed = parse_json_resilient(text)
+    if isinstance(parsed, dict):
+        parsed = parsed.get("items") or parsed.get("tools") or [parsed]
+    return parsed if isinstance(parsed, list) else []
+
+
+def _suggest_prompt(count, exclusions):
+    return (
+        f"Suggest {max(count * 3, count + 4)} real, distinct tools for: {topic_text}. "
+        f"Exclude all of these: {sorted(exclusions)}. "
+        'Return JSON array only: [{"name":"...","slug":"lowercase-hyphen","url":"https://..."}]'
+    )
+
+
+# --- Шаг 1a: прямой поворот legacy-записей с готовым url (проба без вызова модели).
+need_gemini = []
 for _m in _lt_pick:
     _slug = re.sub(r"[^a-z0-9-]+", "-", str(_m.get("slug") or "").strip().lower()).strip("-")
     _name = str(_m.get("name") or "").strip()
     _url = str(_m.get("url") or "").strip()
     if _url.startswith("http"):
-        ok, reason = probe_candidate_url(_url)
-        if http_candidate_kept(ok, reason) and _slug and _name and _slug not in existing and _name.lower() not in existing:
-            cid = hashlib.sha1(f"{_slug}|{_url}".encode("utf-8")).hexdigest()[:20]
-            xs.append({
-                "candidate_id": cid,
-                "slug": _slug,
-                "name": _name,
-                "url": _url,
-                "status": "queued",
-                "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "discovered_data": {"source_record": {"id": _slug, "slug": _slug, "name": _name, "url": _url}},
-            })
-            existing.update({_slug, _name.lower()})
-            added += 1
-            direct_queued.append(_m)
+        probed = probe_candidate_url(_url)
+        if http_candidate_kept(*probed) and _slug and _name:
+            # Кандидат проходит ту же классификацию, что и ответы модели.
+            _consider({"name": _name, "slug": _slug, "url": _url}, probed=probed)
             continue
     need_gemini.append(_m)
 
-if need_gemini:
-    prompt = (
-        f"Provide the official homepage URL for these exact tools: {json.dumps(need_gemini, ensure_ascii=False)}. "
-        'Keep each exact name and slug. Return JSON array only: [{"name":"...","slug":"lowercase-hyphen","url":"https://..."}]'
-    )
+# --- Шаг 1b: один основной запрос. Исключения: очередь, блок-лист и рассмотренные кандидаты.
+if need_gemini or not _lt_pick:
+    exclusions = existing | seen
+    if need_gemini:
+        prompt = (
+            f"Provide the official homepage URL for these exact tools: {json.dumps(need_gemini, ensure_ascii=False)}. "
+            'Keep each exact name and slug. Return JSON array only: [{"name":"...","slug":"lowercase-hyphen","url":"https://..."}]'
+        )
+    else:
+        # Fallback: legacy-queue опустошён — бросаем модели подбирать новые сервисы по теме.
+        prompt = _suggest_prompt(n, exclusions)
     res = generate_content(prompt, temperature=0.3, max_output_tokens=2048, system_instruction="Return valid JSON array only.")
-    parsed = parse_json_resilient(res["text"])
-    if isinstance(parsed, dict):
-        parsed = parsed.get("items") or parsed.get("tools") or [parsed]
-elif not _lt_pick:
-    # Fallback: legacy-queue опустошён — бросаем модели подбирать новые сервисы
-    # по теме (оригинальная тропа discovery).
-    prompt = (
-        f"Suggest {max(n * 3, n + 4)} real, distinct tools for: {os.environ['MC_TOPIC']}. "
-        f"Exclude all of these: {sorted(existing)}. "
-        'Return JSON array only: [{"name":"...","slug":"lowercase-hyphen","url":"https://..."}]'
-    )
-    res = generate_content(prompt, temperature=0.3, max_output_tokens=2048, system_instruction="Return valid JSON array only.")
-    parsed = parse_json_resilient(res["text"])
-    if isinstance(parsed, dict):
-        parsed = parsed.get("items") or parsed.get("tools") or [parsed]
-else:
-    parsed = []
+    first_items = _parse_items(res["text"])
+    for it in first_items:
+        if isinstance(it, dict):
+            _s = re.sub(r"[^a-z0-9-]+", "-", str(it.get("slug", "")).strip().lower()).strip("-")
+            _n = str(it.get("name", "")).strip().lower()
+            step_names.update(x for x in (_s, _n) if x)
+    for it in first_items:
+        _consider(it)
+        if added >= n:
+            break
 
-# --- Собираем валидные кандидаты от Gemini (probe заранее, чтобы точно
-# сопоставить outcome с entry, независимо от лимита n).
-candidates = []
-probe_failed = set()
-returned = set()
-for it in parsed:
-    if not isinstance(it, dict):
-        continue
-    name = str(it.get("name", "")).strip()
-    slug = re.sub(r"[^a-z0-9-]+", "-", str(it.get("slug", "")).strip().lower()).strip("-")
-    url = str(it.get("url", "")).strip()
-    if not (name and slug and url.startswith("http")) or slug in existing or name.lower() in existing:
-        continue
-    ok, reason = probe_candidate_url(url)
-    returned.add(slug)
-    returned.add(name.lower())
-    if not http_candidate_kept(ok, reason):
-        print("SKIP_URL:", slug, url, reason)
-        probe_failed.add(slug)
-        probe_failed.add(name.lower())
-        continue
-    candidates.append({"slug": slug, "name": name, "url": url, "ok": ok, "reason": reason})
+# --- Шаг 2: ровно один добор, если после первого шага добавлено меньше count.
+if added < n:
+    refill_attempted = 1
+    refill_requested = n - added
+    exclusions = existing | seen | step_names
+    res = generate_content(_suggest_prompt(refill_requested, exclusions), temperature=0.3,
+                           max_output_tokens=2048, system_instruction="Return valid JSON array only.")
+    for it in _parse_items(res["text"]):
+        _consider(it, from_refill=True)
+        if added >= n:
+            break
 
-for c in candidates:
-    if added >= n:
-        break
-    cid = hashlib.sha1(f"{c['slug']}|{c['url']}".encode("utf-8")).hexdigest()[:20]
-    xs.append({
-        "candidate_id": cid,
-        "slug": c["slug"],
-        "name": c["name"],
-        "url": c["url"],
-        "status": "queued",
-        "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "discovered_data": {"source_record": {"id": c["slug"], "slug": c["slug"], "name": c["name"], "url": c["url"]}},
-    })
-    existing.update({c["slug"], c["name"].lower()})
-    added += 1
-
-# --- Продвигаем очередь: каждая запись из среза завершается (queued или
+# --- Продвигаем очередь legacy-targets: каждая запись из среза завершается (queued или
 # failed-with-reason) и уходит из missing в attempted. Без этого failing-записи
 # сидели в头部 missing бесконечно, и прогоны завершались вхолостую.
 if _lt_path.exists() and _lt_pick:
@@ -173,3 +227,35 @@ if _lt_path.exists() and _lt_pick:
 
 qp.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
 print("BATCH QUEUED:", added)
+# --- Обновление пула подтем по итогам запуска и не более одного расширения.
+if _topic_idx is not None:
+    _item = topic_pool["items"][_topic_idx]
+    _status = dt.record_run(_item, stats["generated"], stats["added"])
+    print("DISCOVERY_TOPIC:", json.dumps({"topic": _item["topic"], "status": _status,
+          "runs": _item["runs"], "added": stats["added"], "generated": stats["generated"]}, ensure_ascii=False))
+if dt.active_count(topic_pool["items"]) < dt.MIN_ACTIVE:
+    try:
+        _res = generate_content(dt.expansion_prompt([it["topic"] for it in topic_pool["items"]], dt.EXPAND_MAX),
+                                temperature=0.5, max_output_tokens=1024, system_instruction="Return valid JSON array only.")
+        _cands = dt.extract_candidates(parse_json_resilient(_res["text"]))
+        _room = dt.TOPICS_CAP - dt.active_count(topic_pool["items"])
+        _new = dt.filter_expansion(topic_pool["items"], _cands, _room)
+        topic_pool["items"].extend(dt.new_item(t) for t in _new)
+        print("DISCOVERY_TOPICS_EXPANDED:", len(_new))
+    except Exception as _exc:
+        print("DISCOVERY_TOPICS_EXPAND_FAILED:", type(_exc).__name__)
+dt.save_pool(topics_path, topic_pool)
+
+_enqueue_stats = {
+    "requested": n,
+    "generated": stats["generated"],
+    "added": stats["added"],
+    "skipped_existing": stats["skipped_existing"],
+    "skipped_blocked": stats["skipped_blocked"],
+    "skipped_duplicate": stats["skipped_duplicate"],
+    "skipped_invalid": stats["skipped_invalid"],
+    "refill_attempted": refill_attempted,
+    "refill_requested": refill_requested,
+    "refill_added": stats["refill_added"],
+}
+print("ENQUEUE_STATS: " + json.dumps(_enqueue_stats, ensure_ascii=False, separators=(", ", ": ")))

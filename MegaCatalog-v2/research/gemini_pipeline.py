@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import sys
+import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -866,7 +867,10 @@ def _build_section_diagnostics(pass_specs, raw_log, json_diag, section_failures,
             "attempts": len(attempts),
             "attempt_indices": sorted({d.get("attempt") for d in attempts}),
             "empty_claims": empty_claims,
-            "claims_returned": sum(len(d.get("parsed_claims") or []) for d in attempts),
+            # Число элементов распарсенного claims до фильтрации; попытки без
+            # распарсенного массива не учитываются и не домысливаются.
+            "claims_returned": sum(d["claims_returned"] for d in attempts if d.get("claims_returned") is not None),
+            "claims_returned_unknown_attempts": sum(1 for d in attempts if d.get("claims_returned") is None),
             "claims_accepted": len(section_claims),
             "exact_accepted": exact_count,
             "fuzzy_only": fuzzy_count,
@@ -931,6 +935,37 @@ from scripts.pipeline_guards import parse_json_resilient as _mc_parse_json
 # JSON-декодирования ответа модели. Используется существующая бесплатная
 # карусель gemini_dispatcher.py — без платного резервного API.
 MAX_JSON_RETRIES = 2
+
+# Необязательные секции, для которых JSON/структурные ошибки не повторяются:
+# одна попытка, затем фиксируемый пропуск секции (см. process_one). Транспортные
+# ошибки (HTTP 429/503, таймауты) обрабатывает gemini_dispatcher и это не касается.
+NO_JSON_RETRY_SECTIONS = frozenset({"alternative"})
+
+
+def _json_attempts_for(cat: str) -> int:
+    """Общее число запросов секции при JSON/структурных ошибках."""
+    return 1 if cat in NO_JSON_RETRY_SECTIONS else MAX_JSON_RETRIES + 1
+
+
+def _raw_claims_count(parsed):
+    """Длина распарсенного массива claims ДО фильтрации; None, если массива нет."""
+    if isinstance(parsed, dict) and isinstance(parsed.get("claims"), list):
+        return len(parsed["claims"])
+    return None
+
+
+def _structure_retry_note(structure_errors) -> str:
+    """Повтор после structure_validation_failed: только ошибки текущего ответа."""
+    lines = "\n".join(
+        f"- {e.get('path')}: {e.get('reason')}" for e in structure_errors
+    )
+    return (
+        "\n\nYour previous response failed schema validation with these errors:\n"
+        f"{lines}\n"
+        "Return a JSON object {\"claims\": [...]} in which every element of claims "
+        "has all required fields: statement, category, source_url, quote. "
+        "Fix only the listed problems; return strictly valid JSON only."
+    )
 
 
 def _save_raw_response(raw_text: str, item_id: str, section: str, attempt: int,
@@ -1043,13 +1078,17 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
     pr = _ask_pass_prompt(cat, foc, name, mat)
 
     last_error = None
-    for attempt in range(MAX_JSON_RETRIES + 1):
+    last_structure_errors: list = []
+    for attempt in range(_json_attempts_for(cat)):
         note = ""
         if attempt > 0 and last_error is not None:
-            note = (
-                "\n\nYour previous response could not be parsed as valid JSON "
-                f"({last_error}). Return strictly valid JSON only."
-            )
+            if last_structure_errors:
+                note = _structure_retry_note(last_structure_errors)
+            else:
+                note = (
+                    "\n\nYour previous response could not be parsed as valid JSON "
+                    f"({last_error}). Return strictly valid JSON only."
+                )
         res = generate_content(pr + note, temperature=0.1, max_output_tokens=8192, system_instruction="Return valid JSON only.")
         raw_text = res.get("text", "") or ""
 
@@ -1069,6 +1108,7 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
         # преобразования, а не всегда пустую диагностику.
         parsed_diag = _parse_json_diagnosed_local(raw_text)
         structure_errors = parsed_diag.get("structure_errors") or []
+        raw_count = _raw_claims_count(parsed_diag.get("data")) if parsed_diag["error"] is None else None
         if parsed_diag["error"] is None and not structure_errors:
             parsed = parsed_diag["data"]
             cl = _mc_flatten_claims(parsed)
@@ -1078,7 +1118,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                                       "recovered": parsed_diag["recovered"],
                                       "fence_stripped": parsed_diag["fence_stripped"],
                                       "mutations": parsed_diag["mutations"],
-                                      "structure_errors": []})
+                                      "structure_errors": [],
+                                      "claims_returned": raw_count})
             if not cl:
                 # Существующее поведение: пустой claims — одна попытка с
                 # явной заметкой. Не фабрикует данные.
@@ -1094,6 +1135,7 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                 }
                 parsed2_diag = _parse_json_diagnosed_local(res2.get("text", "") or "")
                 structure2 = parsed2_diag.get("structure_errors") or []
+                raw_count2 = _raw_claims_count(parsed2_diag.get("data")) if parsed2_diag["error"] is None else None
                 if parsed2_diag["error"] is None and not structure2:
                     p2 = parsed2_diag["data"]
                     cl2 = _mc_flatten_claims(p2)
@@ -1105,7 +1147,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                                               "recovered": parsed2_diag["recovered"],
                                               "fence_stripped": parsed2_diag["fence_stripped"],
                                               "mutations": parsed2_diag["mutations"],
-                                              "empty_claims": not cl2})
+                                              "empty_claims": not cl2,
+                                              "claims_returned": raw_count2})
                     if cl2:
                         out = {"claims": cl2}
                         out, res = p2, res2
@@ -1124,7 +1167,8 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                                               "recovered": parsed2_diag["recovered"],
                                               "fence_stripped": parsed2_diag["fence_stripped"],
                                               "mutations": parsed2_diag["mutations"],
-                                              "structure_errors": structure2})
+                                              "structure_errors": structure2,
+                                              "claims_returned": raw_count2})
             sample_u = cl[0].get("source_url") if cl else None
             print(f"  PASS done '{cat}': raw={len(cl)} sample_url={sample_u}", flush=True)
             return out, res
@@ -1138,22 +1182,27 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
                     for e in structure_errors[:5]
                 )
             )
+            last_structure_errors = structure_errors
         else:
             last_error = parsed_diag["error"]
+            last_structure_errors = []
         _STAGE1_JSON_DIAG.append({**diag, "parse_status": "failed", "parse_error": last_error,
                                   "recovered": parsed_diag["recovered"],
                                   "fence_stripped": parsed_diag["fence_stripped"],
                                   "mutations": parsed_diag["mutations"],
-                                  "structure_errors": structure_errors})
+                                  "structure_errors": structure_errors,
+                                  "claims_returned": raw_count})
         print(f"  PASS json parse failed (attempt {attempt}) '{cat}': {last_error}", flush=True)
 
     # Все попытки истощились: изоляция сбоя только этой секции — результаты
     # уже обработанных секций не теряются (обрабатывается вызывателем).
-    # Потеря обязательной секции/структуры — не успешная карточка.
+    # Потеря обязательной секции/структуры — не успешная карточка; необязательная
+    # секция alternative пропускается вызывателем без падения кандидата.
     _STAGE1_SECTION_FAILURES[cat] = f"json_parse_or_structure_failure: {last_error}"
+    retries = _json_attempts_for(cat) - 1
     raise RuntimeError(
         f"JSON parse/structure failed for section '{cat}' "
-        f"after {MAX_JSON_RETRIES} retries: {last_error}"
+        f"after {retries} retries: {last_error}"
     )
 
 
@@ -1487,23 +1536,26 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             rejected.append(page)
             continue
         digest = hashlib.sha256(re.sub(r"\s+"," ",re.sub(r"https?://\S+"," ",page["text"])).strip().encode()).hexdigest()
-        if digest in seen:
-            original = seen[digest]
+        # Группа = все принятые страницы с одним предварительным SHA-256. Отказ
+        # только при полном совпадении _normalize_ws(text) с одной из них; иначе
+        # страница сохраняется и входит в группу (C == B при A != B → дубликат B).
+        group = seen.setdefault(digest, [])
+        full_text = _normalize_ws(page.get("text") or "")
+        original = next((p for p in group if _normalize_ws(p.get("text") or "") == full_text), None)
+        if original is not None:
             page.update(usable=False,content_status="duplicate_content",reason="identical_text_as_earlier_page")
             page["_report"].update(usable=False,content_status="duplicate_content",status="duplicate_text",reason=page["reason"])
-            # Явный алиас duplicate_url -> accepted_page: только при полном
-            # совпадении нормализованного текста с принятой usable-страницей
-            # (не по хэшу без URL-токенов). Цитаты потом сверяются с текстом
-            # принятой страницы, а не дубликата.
-            if _normalize_ws(page.get("text") or "") == _normalize_ws(original.get("text") or ""):
-                page["duplicate_of"] = original["url"]
-                aliases = original.setdefault("duplicate_aliases", [])
-                for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
-                    if alias_url and alias_url != original["url"] and alias_url not in aliases:
-                        aliases.append(alias_url)
+            # Явный алиас duplicate_url -> accepted_page: только на совпавшую
+            # принятую страницу при полном совпадении нормализованного текста.
+            # Цитаты потом сверяются с текстом принятой страницы, а не дубликата.
+            page["duplicate_of"] = original["url"]
+            aliases = original.setdefault("duplicate_aliases", [])
+            for alias_url in (page.get("requested_url"), page.get("url"), page.get("final_url")):
+                if alias_url and alias_url != original["url"] and alias_url not in aliases:
+                    aliases.append(alias_url)
             rejected.append(page)
         else:
-            seen[digest] = page;kept.append(page)
+            group.append(page);kept.append(page)
     def material(page):
         fields=("request_id","parent_request_id","root_request_id","run_id","requested_url","final_url","target_http_status","proxy_http_status",
                 "content_status","usable","reason","content_type","raw_http","body_sha256","material_id","via","attempts",
@@ -1537,10 +1589,50 @@ def _status_count_in_jsonl(path: Path, status: str) -> int:
     if not path.exists():
         return 0
     count = 0
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip() and json.loads(line).get("fetch_status") == status:
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as exc:
+            # Одна битая строка реестра не должна ронять весь запуск:
+            # диагностика в stderr, подсчёт валидных строк продолжается.
+            print(
+                f"REGISTRY_LINE_SKIPPED: {path.name}:{lineno} "
+                f"colno={exc.colno} {exc.msg}",
+                file=sys.stderr,
+            )
+            continue
+        if isinstance(row, dict) and row.get("fetch_status") == status:
             count += 1
     return count
+
+
+def _write_pipeline_error(root: Path, stage: str, exc: BaseException) -> None:
+    """Сохранить диагностику необработанного исключения в каталог текущего запуска."""
+    payload = {
+        "stage": stage,
+        "error_type": type(exc).__name__,
+        "message": str(exc),
+        "traceback": "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)),
+    }
+    if isinstance(exc, json.JSONDecodeError):
+        doc = exc.doc or ""
+        pos = exc.pos or 0
+        payload.update({
+            "input_len": len(doc),
+            "input_sha256": hashlib.sha256(doc.encode("utf-8")).hexdigest(),
+            "lineno": exc.lineno,
+            "colno": exc.colno,
+            "pos": pos,
+            "fragment": doc[max(0, pos - 80): pos + 80],
+        })
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        (root / "pipeline-error.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
 
 
 def _fetch_summary(fetch_results: list, not_selected_count: int = 0) -> dict:
@@ -1579,6 +1671,8 @@ def process_one():
         return 0
 
     cid = item["candidate_id"]
+    root = None
+    stage = "claim"
 
     try:
         record = (
@@ -1598,6 +1692,7 @@ def process_one():
                 / datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
         root.mkdir(parents=True, exist_ok=False)
         run_id = root.name
+        stage = "collect"
         pages, material, fetch_results, fetch_diagnostics = _collect_run_pages(
             item, record, root, run_id)
         fetch_summary = _fetch_summary(
@@ -1612,6 +1707,7 @@ def process_one():
                 "status":"no_usable_sources"},ensure_ascii=False,indent=2)+"\n")
             raise RuntimeError("No source pages could be collected")
 
+        stage = "process"
         pass_specs = [
             ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
@@ -2083,6 +2179,8 @@ def process_one():
             queue.set_status(cid, "failed", error=str(exc))
         except Exception:
             pass
+        if root is not None:
+            _write_pipeline_error(root, stage, exc)
         print("PROCESSING_FAILED: " + repr(exc), file=sys.stderr)
         return 1
 

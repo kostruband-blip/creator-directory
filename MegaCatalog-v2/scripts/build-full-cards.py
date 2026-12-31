@@ -321,117 +321,6 @@ def _seo_head_block(title, description, canonical, og_type="website", images=Non
     return "\n".join(parts)
 
 
-# Декларативные вкладки витрины из профиля (storefront.tabs).
-# Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
-# в profiles/*.json ключами, ключевыми словами и переводами ru/uk/en, без
-# изменения контрактов фактов.
-def _load_storefront_tabs():
-    prof_id = mc_profile()
-    prof_path = mc_root() / "profiles" / f"{prof_id}.json"
-    if not prof_path.exists():
-        return []
-    try:
-        prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
-    except Exception:
-        return []
-    tabs = (prof.get("storefront") or {}).get("tabs") or []
-    out = []
-    for t in tabs:
-        if not isinstance(t, dict) or not t.get("key"):
-            continue
-        out.append({
-            "key": str(t.get("key")).strip(),
-            "label_ru": str(t.get("label_ru") or t["key"]).strip(),
-            "label_uk": str(t.get("label_uk") or t.get("label_ru") or t["key"]).strip(),
-            "label_en": str(t.get("label_en") or t.get("label_ru") or t["key"]).strip(),
-            "keywords": [str(k).lower() for k in (t.get("keywords") or []) if str(k).strip()],
-        })
-    return out
-
-STOREFRONT_TABS = _load_storefront_tabs()
-
-# Заголовок каталога — декларативно из профиля (storefront.title), чтобы
-# при дублировании каталога на новую тематику название переносилось автоматически
-# (иначе каждый каталог назывался бы "MegaCatalog — каталог AI-инструментов").
-# Структура: {"ru": "...", "uk": "...", "en": "..."}; дефолт — AI-инструментов.
-_DEFAULT_TITLES = {
-    "ru": "MegaCatalog — каталог AI-инструментов",
-    "uk": "MegaCatalog — каталог AI-інструментів",
-    "en": "MegaCatalog — AI Tools Directory",
-}
-
-def _apply_title_dict(merged, title):
-    """Слияние заголовка из dict {"ru","uk","en"} или простой строки."""
-    if isinstance(title, dict):
-        for lang in ("ru", "uk", "en"):
-            v = str(title.get(lang) or "").strip()
-            if v:
-                merged[lang] = v
-    elif isinstance(title, str) and title.strip():
-        # Одна строка — применяем для всех языков; i18n-хук потом
-        # переведёт её в uk/en и сохранит в i18n-cache.json.
-        for lang in ("ru", "uk", "en"):
-            merged[lang] = title.strip()
-    return merged
-
-
-def _load_catalog_title():
-    # Приоритет: MC_SITE_TITLE (env) > $MC_DATA/site.json > профиль > дефолт.
-    # Так для каждого каталога достаточно одной строки MC_SITE_TITLE="..."
-    # в .env (или в заявке batch-request*.json), и заголовок не «залипает»
-    # на "MegaCatalog — каталог AI-інструментів" из шаблона.
-    merged = dict(_DEFAULT_TITLES)
-    import os
-    env_title = (os.environ.get("MC_SITE_TITLE") or "").strip()
-    if env_title:
-        try:
-            parsed = json.loads(env_title)
-            merged = _apply_title_dict(merged, parsed)
-        except Exception:
-            merged = _apply_title_dict(merged, env_title)
-        # D.4: защита от потери заглавной «Д» (первого символа). Если после
-        # слияния заголовок RU остался пустым (например, dict без ru-ключа
-        # или потеря символа при round-trip), принудительно возвращаем
-        # исходный MC_SITE_TITLE как заголовок RU, не теряя «Д».
-        if not (merged.get("ru") or "").strip():
-            if isinstance(parsed, dict):
-                _fallback = str(parsed.get("ru") or "").strip()
-            else:
-                _fallback = env_title.strip()
-            if _fallback:
-                merged["ru"] = _fallback
-        # MC_SITE_TITLE — наивысший приоритет: не перезаписываем профилем/дефолтом.
-        return merged
-    site_title = None
-    if not env_title:
-        try:
-            site_p = mc_data() / "site.json"
-            if site_p.exists():
-                sj = json.loads(site_p.read_text(encoding="utf-8-sig"))
-                title = sj.get("title") if isinstance(sj, dict) else None
-                merged = _apply_title_dict(merged, title)
-                site_title = title
-        except Exception:
-            pass
-    # Профиль применяется только если env и site.json не задали заголовок.
-    if not env_title and not site_title:
-        prof_id = mc_profile()
-        prof_path = mc_root() / "profiles" / f"{prof_id}.json"
-        if prof_path.exists():
-            try:
-                prof = json.loads(prof_path.read_text(encoding="utf-8-sig"))
-                title = (prof.get("storefront") or {}).get("title")
-                if isinstance(title, dict):
-                    merged = _apply_title_dict(merged, title)
-            except Exception:
-                pass
-    return merged
-
-CATALOG_TITLE = _load_catalog_title()
-
-def _catalog_title(lang):
-    return CATALOG_TITLE.get(lang) or _DEFAULT_TITLES.get(lang, "MegaCatalog")
-
 root = mc_root()
 ds = json.loads(mc_dataset().read_text(encoding="utf-8"))
 # AUD-09: schema gate на approved-dataset до использования.
@@ -649,6 +538,37 @@ def _clean_steps(uc):
         out.append(t)
     return out
 
+# Готовые поля из approved-dataset (экспорт уже прошёл стадии классификации).
+# Значение используется как есть ТОЛЬКО если оно валидно; иначе — прямой fallback.
+
+def _ready_price(raw):
+    v = raw.get("price")
+    return v if isinstance(v, str) and v in PRICE_LABELS else None
+
+def _ready_product_type(raw):
+    v = raw.get("product_type")
+    allowed = {"physical_product", "ai_service", "digital_app", "unknown"}
+    return v if isinstance(v, str) and v in allowed else None
+
+def _ready_category(raw):
+    v = raw.get("category")
+    if not isinstance(v, str) or not v or v != v.strip() or v != v.lower():
+        return None
+    if STOREFRONT_TABS and v not in {t["key"] for t in STOREFRONT_TABS}:
+        return None
+    return v
+
+def _resolve_card_stage_fields(raw, facts):
+    """Этапы 1–3 и категория: готовое валидное поле или прямой fallback.
+
+    kind всегда вычисляется через resolve_item_kind от итогового product_type.
+    """
+    _ptype = _ready_product_type(raw) or classify_product_type(raw, facts)["product_type"]
+    _kind = resolve_item_kind(_ptype, raw)
+    price = _ready_price(raw) or detect_price(raw, facts)
+    cat = _ready_category(raw) or detect_cat(raw)
+    return {"product_type": _ptype, "kind": _kind, "price": price, "category": cat}
+
 cards = []
 for raw in ds.get("items") or []:
     _log_slug = str(raw.get("slug") or raw.get("id") or "?") if isinstance(raw, dict) else "?"
@@ -661,10 +581,8 @@ for raw in ds.get("items") or []:
         name = str(raw.get("name") or raw.get("itemName") or slug)
         # Ordered stages: (1) product_type -> (2) kind -> (3) price ->
         # (4) profile category -> (5) card/badges -> (6) pre-render check.
-        _ptype = classify_product_type(raw, facts)["product_type"]
-        _kind = resolve_item_kind(_ptype, raw)
-        price = detect_price(raw, facts)
-        cat = detect_cat(raw)
+        _stage = _resolve_card_stage_fields(raw, facts)
+        _ptype, _kind, price, cat = _stage["product_type"], _stage["kind"], _stage["price"], _stage["category"]
         _cat_check = validate_category_for_profile(cat, STOREFRONT_TABS, stage="card")
         if STOREFRONT_TABS and not _cat_check["valid"]:
             raise ValueError(f"Category '{cat}' is invalid for active profile '{mc_profile()}' (slug={slug})")

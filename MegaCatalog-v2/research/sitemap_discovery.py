@@ -257,13 +257,37 @@ def selection_tier(url):
     return ORDINARY_TIER
 
 
+# Базовые ISO-коды языков, которые считаются ведущей локалью пути (/ar/..., /en-us/...).
+LOCALE_BASES = (
+    "ar", "cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hi", "hu", "id", "it",
+    "ja", "ko", "nb", "nl", "no", "pl", "pt", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh",
+)
+# Ведущий сегмент: базовый язык сам по себе или с региональным суффиксом (en-us, pt_br, zh_cn, es-419).
+LOCALE_SEGMENT_RE = re.compile(
+    r"(?:" + "|".join(LOCALE_BASES) + r")(?:[-_](?:[a-z]{2}|[0-9]{3}))?", re.I)
+
+
+def strip_locale_segment(segments):
+    """Удаляет только первый сегмент пути, если это языковой код; внутренние не трогает."""
+    if segments and LOCALE_SEGMENT_RE.fullmatch(segments[0]):
+        return segments[1:]
+    return segments
+
+
 def branch_prefix(url):
-    """Родительский префикс из >= 2 сегментов; для коротких путей квоты нет."""
+    """Ключ квоты ветки: родительский префикс без ведущей локали.
+
+    Пустой остаток пути (например, /, /en, /en-us) даёт "/". Для путей короче
+    3 сегментов исходного URL квоты нет (None). Квота на ключ "/" не применяется.
+    """
     parts = urlsplit(url)
-    segments = [s for s in parts.path.split("/") if s]
-    if len(segments) < 3:
+    raw = [s for s in parts.path.split("/") if s]
+    normalized = strip_locale_segment(raw)
+    if not normalized:
+        return "/"
+    if len(raw) < 3:
         return None
-    return parts.netloc + "/" + "/".join(segments[:-1])
+    return parts.netloc + "/" + "/".join(normalized[:-1])
 
 
 def is_shell_link_source(page):
@@ -533,6 +557,10 @@ class Discovery:
                 else:
                     state = parser.parse_status
                     robots_state = parser.parse_status
+                # Любая повреждённая строка делает файл malformed (fail-closed),
+                # даже если часть правил распознана.
+                if parser.malformed_lines:
+                    state = robots_state = "malformed"
                 if parser.sitemap_overflow:
                     self.event("robots_sitemap_directive_limit")
         info["status"] = "robots_"+state
@@ -552,7 +580,11 @@ class Discovery:
         p = urlsplit(normalize_url(url))
         origin = p.scheme+"://"+p.netloc
         parser, state = self.load_robots(origin)
-        if parser is not None and state in {"parsed", "partial", "unknown_directives", "malformed"}:
+        # Fail-closed: повреждённый robots.txt не считается полностью разобранным,
+        # даже если часть правил распознана. parser.allowed() не вызывается.
+        if state == "malformed":
+            return False
+        if parser is not None and state in {"parsed", "partial", "unknown_directives"}:
             return parser.allowed(url)
         return state == "missing_no_rules"
 
@@ -702,7 +734,7 @@ class Discovery:
         prefix_counts = {}
         for done in attempted:
             key = branch_prefix(done)
-            if key:
+            if key and key != "/":
                 prefix_counts[key] = prefix_counts.get(key, 0) + 1
         def candidates():
             for (payload,) in self.registry.execute("SELECT payload FROM urls"):
@@ -710,7 +742,7 @@ class Discovery:
                 if r["fetch_status"] != "pending" or r["normalized_url"] in attempted:
                     continue
                 prefix = branch_prefix(r["normalized_url"])
-                if prefix and prefix_counts.get(prefix, 0) >= BRANCH_PREFIX_QUOTA:
+                if prefix and prefix != "/" and prefix_counts.get(prefix, 0) >= BRANCH_PREFIX_QUOTA:
                     continue
                 kind = r.get("model_hint", r["classification"])
                 coverage = len(missing.intersection(TYPE_CATEGORIES[kind])) * 25

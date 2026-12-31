@@ -1161,5 +1161,24 @@ class AuditSupplementTariffBoundaryTests(unittest.TestCase):
             "the subscription is free"))
 
 
+class TrustedTierSignatureTests(unittest.TestCase):
+    """_trusted_price_tier: обратная совместимость сигнатуры и pre_filtered."""
+
+    def test_raw_facts_are_filtered_by_default(self):
+        from scripts.price_classifier import _trusted_price_tier
+        facts = [claim("f1", "The product is free to use.", price_tier="free"),
+                 claim("f2", "The product is free to use.", evidence_class="experience", price_tier="paid")]
+        # Недопустимый claim (experience) с price_tier не должен влиять.
+        self.assertEqual(_trusted_price_tier(facts), "free")
+
+    def test_pre_filtered_matches_default_on_admissible_claims(self):
+        from scripts.price_classifier import _trusted_price_tier, _admissible_pricing_claims
+        facts = [claim("f1", "The product is free to use.", price_tier="free"),
+                 claim("f2", "The product is free to use.", evidence_class="experience", price_tier="paid")]
+        pricing = _admissible_pricing_claims(facts)
+        self.assertEqual(_trusted_price_tier(pricing, pre_filtered=True),
+                         _trusted_price_tier(facts))
+
+
 if __name__ == "__main__":
     unittest.main()
