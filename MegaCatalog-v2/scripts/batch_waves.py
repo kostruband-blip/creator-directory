@@ -326,10 +326,12 @@ def run_batch(config, runner, registry, *, refill=True, decide=node_decide,
             for slug, cid in pending:
                 registry.add_queued(slug, cid)
             wave_slugs = []
+            attempt_before = {}
             for slug, cid in pending:
                 if registry.attempts >= max_candidates:
                     break
                 registry.start(slug)
+                attempt_before[slug] = runner.run_dirs(slug)
                 rc = runner.process_one(cid)
                 if rc != 0:
                     registry.finish(slug, "failed", f"process_one_rc={rc}")
@@ -340,7 +342,7 @@ def run_batch(config, runner, registry, *, refill=True, decide=node_decide,
                 if runner.run_draft(wave_slugs) != 0:
                     raise CriticalStageError("run-draft-pipeline failed")
                 for slug in wave_slugs:
-                    latest, report = runner.read_report(slug)
+                    latest, report = runner.read_report(slug, since=attempt_before.get(slug))
                     state, why = classify_report(report, latest, wave_started, decide)
                     if state == "rejected":
                         archive_rejected(slug, research_dir=runner.research_dir,
@@ -476,12 +478,25 @@ class SubprocessRunner:
         return subprocess.run(["node", str(ROOT / "scripts" / "run-draft-pipeline.mjs"),
                                *slugs, *self.draft_flags], cwd=str(ROOT)).returncode
 
-    def read_report(self, slug):
+    def run_dirs(self, slug):
+        """Каталоги запусков slug с evidence-store-bundle.json (снимок до попытки)."""
+        runs_root = self.research_dir / slug / "gemini-runs"
+        if not runs_root.exists():
+            return frozenset()
+        return frozenset(r.name for r in runs_root.iterdir()
+                         if (r / "evidence-store-bundle.json").exists())
+
+    def read_report(self, slug, since=None):
+        """Отчёт запуска, созданного текущей попыткой.
+
+        since — снимок run_dirs() до process_one. Если передан, учитываются только
+        каталоги, которых в снимке не было; старый запуск с валидным отчётом не
+        подменяет результат попытки, которая его не создала (→ report_missing).
+        """
         runs_root = self.research_dir / slug / "gemini-runs"
         if not runs_root.exists():
             return None, None
-        runs = sorted(r.name for r in runs_root.iterdir()
-                      if (r / "evidence-store-bundle.json").exists())
+        runs = sorted(self.run_dirs(slug) - (since or frozenset()))
         if not runs:
             return None, None
         latest = runs[-1]
