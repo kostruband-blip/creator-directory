@@ -24,6 +24,8 @@ import unittest
 from scripts.price_classifier import (
     PRICE_LABELS,
     PRICE_CLASSES,
+    _claim_is_admissible,
+    _classify_claim,
     classify_price,
     detect_price,
     product_tariff_price_match,
@@ -205,6 +207,118 @@ class ScopedFreeTests(unittest.TestCase):
             claim("f2", "Для использования нужна оплата."),
         ]
         self.assertEqual(classify_price(facts), "paid")
+
+
+class NonPriceFreeConstructionTests(unittest.TestCase):
+    """Неценовые конструкции (бесплатная доставка / возврат / беспроцентная
+    рассрочка) не означают бесплатность продукта. Соседние самостоятельные
+    утверждения о бесплатном плане/доступе сохраняются."""
+
+    # Реальные цитаты Toniebox (каждая отдельно и вместе).
+    TONIE_SHIPPING = "Free standard shipping on orders over $45 (excluding gift cards)."
+    TONIE_INTEREST = "4 interest-free payments. Available for orders above $35."
+    TONIE_SUB_SHIPPING = "Shipping is free with every Subscription order."
+
+    def _unknown(self, text):
+        self.assertFalse(_classify_claim({"statement": text})["free"], text)
+        self.assertEqual(classify_price([claim("x", text)]), "unknown", text)
+
+    def test_toniebox_quote_1_free_shipping_not_free(self):
+        self._unknown(self.TONIE_SHIPPING)
+
+    def test_toniebox_quote_2_interest_free_not_free(self):
+        self._unknown(self.TONIE_INTEREST)
+
+    def test_toniebox_quote_3_subscription_shipping_not_free(self):
+        self._unknown(self.TONIE_SUB_SHIPPING)
+
+    def test_toniebox_each_quote_admission_and_aggregate_unknown(self):
+        # Путь допуска: statement — парафраз утверждения, excerpt — реальная цитата.
+        pairs = [
+            ("Toniebox offers free shipping.", self.TONIE_SHIPPING),
+            ("Toniebox offers interest-free payments.", self.TONIE_INTEREST),
+            ("Shipping is free for Subscription orders.", self.TONIE_SUB_SHIPPING),
+        ]
+        facts = []
+        for i, (stmt, quote) in enumerate(pairs):
+            f = claim(f"t{i}", stmt, excerpt=quote)
+            facts.append(f)
+            # Парафраз с цитатой Toniebox не проходит семантическое соответствие:
+            # такой claim не допускается и не даёт free ни при каком исходе.
+            self.assertFalse(_claim_is_admissible(f), stmt)
+            self.assertFalse(_classify_claim(f)["free"], stmt)
+        self.assertEqual(classify_price(facts), "unknown")
+        # Те же цитаты как утверждения (statement == excerpt) — итог тот же.
+        facts2 = [claim(f"q{i}", q) for i, q in enumerate(
+            (self.TONIE_SHIPPING, self.TONIE_INTEREST, self.TONIE_SUB_SHIPPING))]
+        self.assertEqual(classify_price(facts2), "unknown")
+
+    def test_russian_delivery_return_installment_without_product_free_unknown(self):
+        for text in (
+            "Бесплатная доставка от 3000 рублей.",
+            "Доставка бесплатно по всей России.",
+            "Доставка бесплатна при заказе от 1500 рублей.",
+            "Бесплатный возврат в течение 30 дней.",
+            "Возврат бесплатный в течение 14 дней.",
+            "Бесплатный возврат товара в течение 30 дней.",
+            "Беспроцентная рассрочка на 6 месяцев.",
+            "Рассрочка без процентов на 12 месяцев.",
+            "Без переплат — оплата частями.",
+        ):
+            with self.subTest(text=text):
+                self._unknown(text)
+
+    def test_english_variants_punctuation_and_case(self):
+        for text in (
+            "FREE-SHIPPING on all orders.",
+            "Free-Express Shipping over $50.",
+            "Free returns within 30 days.",
+            "Interest free financing available.",
+            "0 % interest on 3 installments.",
+        ):
+            with self.subTest(text=text):
+                self._unknown(text)
+
+    def test_free_base_plan_kept_before_shipping_sentence(self):
+        text = "Бесплатный базовый план для всех пользователей. Бесплатная доставка при заказе от 1000 рублей."
+        self.assertTrue(_classify_claim({"statement": text})["free"])
+        self.assertEqual(classify_price([claim("x", text)]), "free")
+
+    def test_free_base_plan_kept_after_shipping_sentence(self):
+        text = "Бесплатная доставка при заказе от 1000 рублей. Бесплатный базовый план для всех пользователей."
+        self.assertTrue(_classify_claim({"statement": text})["free"])
+        self.assertEqual(classify_price([claim("x", text)]), "free")
+
+    def test_free_base_plan_kept_in_same_sentence_as_shipping(self):
+        text = "Бесплатный базовый план и бесплатная доставка при заказе от 1000 рублей."
+        self.assertTrue(_classify_claim({"statement": text})["free"])
+        self.assertEqual(classify_price([claim("x", text)]), "free")
+
+    def test_free_plan_kept_with_interest_free_financing(self):
+        text = "Бесплатный базовый план. Беспроцентная рассрочка для Pro-тарифа."
+        self.assertEqual(classify_price([claim("x", text)]), "free")
+
+    def test_english_free_plan_kept_with_free_shipping_and_returns(self):
+        text = "Free plan with basic features. Free shipping and free returns on all orders."
+        self.assertEqual(classify_price([claim("x", text)]), "free")
+
+    def test_free_plan_with_paid_tariffs_freemium_when_shipping_before(self):
+        facts = [
+            claim("f1", "Бесплатная доставка при заказе от 1000 рублей. Бесплатный базовый план."),
+            claim("f2", "Платные тарифы доступны."),
+        ]
+        self.assertEqual(classify_price(facts), "freemium")
+
+    def test_free_plan_with_paid_tariffs_freemium_when_returns_in_same_claim(self):
+        text = "Free plan. Free returns. Paid plans are available."
+        self.assertEqual(classify_price([claim("x", text)]), "freemium")
+
+    def test_free_plan_with_paid_features_freemium_when_interest_free_present(self):
+        text = "Бесплатный базовый план. Беспроцентная рассрочка. Платные функции доступны."
+        self.assertEqual(classify_price([claim("x", text)]), "freemium")
+
+    def test_negation_of_free_product_still_not_free(self):
+        self.assertEqual(classify_price([claim("x", "No free plan. Free shipping on all orders.")]), "unknown")
 
 
 class TrialAndSubscriptionTests(unittest.TestCase):
