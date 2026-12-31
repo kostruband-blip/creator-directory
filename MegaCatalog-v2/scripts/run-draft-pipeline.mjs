@@ -8,6 +8,8 @@ import { checkEditorialFields } from "./editorial-checks.mjs";
 import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
 import { defaultPython } from "./python-interpreter.mjs";
 import { decideApproval } from "./approval-decision.mjs";
+import { buildSemanticFields, SEMANTIC_STATUS } from "./semantic-state.mjs";
+import { buildEditorialFailureReport, EDITORIAL_STATUS } from "./editorial-failure-report.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
@@ -59,9 +61,24 @@ for (const slug of slugs) {
       return false;
     }
   };
-  let semanticVerifierFailed = false;
-  let semanticVerifierReason = null;
-  if (!_hasValidSem() || args.includes("--reverify")) {
+  let verifierFailed = false;
+  let verifierReason = null;
+  const preBundle = JSON.parse(fs.readFileSync(path.join(runDir, "evidence-store-bundle.json"), "utf8"));
+  const preClaims = Array.isArray(preBundle.claims) ? preBundle.claims : [];
+  const claimCount = preClaims.length;
+  // Структурно допустимые claims: только они могут стать supported после верификатора
+  // (вердикт entailed без валидной цепочки доказательств ничего не меняет).
+  const preResults = preClaims.map((c) =>
+    fc.verifyClaim(c, preBundle.evidence ?? [], preBundle.sources ?? [], today, "not_provided")
+  );
+  const structurallyEligibleCount = preResults.filter((r) => r.structuralChainValid).length;
+  // Фактические причины отклонения до верификатора (сохраняются в отчёте).
+  const preVerifierRejections = preResults
+    .filter((r) => !r.structuralChainValid)
+    .map((r) => ({ id: r.claim.id, reasons: r.reasons }));
+  // Если таких claims нет, верификатор не запускается: это состояние all_rejected_pre_verifier, а не сбой.
+  const semanticNeedsRun = structurallyEligibleCount > 0 && (!_hasValidSem() || args.includes("--reverify"));
+  if (semanticNeedsRun) {
     // Пробрасываем --reverify в verifier: при явном принудительном пересчёте
     // он очищает старые вердикты для этого прогона.
     const forceFlags = args.includes("--reverify") ? ["--reverify"] : [];
@@ -71,23 +88,33 @@ for (const slug of slugs) {
       console.log(`SEMANTIC_RETRY: ${slug} attempt=${_try}/3`);
       spawnSync(defaultPython(), ["-c", "import time; time.sleep(3)"]);
     }
-    // Если после всех 3 попыток assessments всё равно пуст — явная диагностика.
+    // Если после всех 3 попыток assessments всё равно пуст — явная диагностика (технический сбой).
     if (!_hasValidSem()) {
-      semanticVerifierFailed = true;
-      semanticVerifierReason = "semantic-assessments.json не создан/остался пустым после 3 попыток (probable model timeout or unrecoverable JSON truncation)";
-      console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${semanticVerifierReason}`);
+      verifierFailed = true;
+      verifierReason = "semantic-assessments.json не создан/остался пустым после 3 попыток (probable model timeout or unrecoverable JSON truncation)";
+      console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${verifierReason}`);
     }
   }
+  const sem0 = (() => { try { return JSON.parse(fs.readFileSync(semPath, "utf8")); } catch { return {}; } })();
+  const entailedCount = Object.values(sem0.assessments ?? {}).filter((a) => a && a.verdict === "entailed").length;
+  const semanticFields = buildSemanticFields({
+    claimCount, structurallyEligibleCount, preVerifierRejections,
+    verifierRan: semanticNeedsRun, verifierFailed, verifierReason, entailedCount,
+  });
+  if (semanticFields.semantic_status === SEMANTIC_STATUS.NOT_REQUIRED) {
+    console.log(`SEMANTIC_NOT_REQUIRED: ${slug} — нет утверждений (не сбой проверки)`);
+  }
   const dossier = JSON.parse(fs.readFileSync(path.join(runDir, "stage4-dossier.json"), "utf8"));
-  const bundle = JSON.parse(fs.readFileSync(path.join(runDir, "evidence-store-bundle.json"), "utf8"));
+  const bundle = preBundle;
   const sem = fs.existsSync(semPath)
     ? JSON.parse(fs.readFileSync(semPath, "utf8"))
     : { assessments: {} };
-  entries.push({ slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason });
+  entries.push({ slug, latest, runDir, dossier, bundle, sem, semanticFields });
 }
 
 for (const entry of entries) {
-  const { slug, latest, runDir, dossier, bundle, sem, semanticVerifierFailed, semanticVerifierReason } = entry;
+  const { slug, latest, runDir, dossier, bundle, sem, semanticFields } = entry;
+  const semanticVerifierFailed = semanticFields.semanticVerifierFailed;
   const item = {
     ...dossier.item,
     slug: dossier.item.slug ?? dossier.item.id,
@@ -180,11 +207,10 @@ for (const entry of entries) {
   if (editorialFailure !== null) {
     // Карантин только этой карточки: остальные карточки batch продолжают обработку.
     console.log(`EDITORIAL_FAILED ${slug}: ${editorialFailure}`);
-    const failReport = {
-      slug, itemName: item.name, runId: latest, evaluatedAt: nowIso, reviewer: "auto_policy",
-      status: "QUARANTINED", content_quality_status: "missing", humanization_status: "missing",
-      publishable: false, editorial_failure: editorialFailure,
-    };
+    const failReport = buildEditorialFailureReport({
+      slug, itemName: item.name, runId: latest, evaluatedAt: nowIso,
+      editorialFailure, errorCode: guard.code, semanticFields,
+    });
     fs.writeFileSync(path.join(runDir, "draft-report.json"), JSON.stringify(failReport, null, 2), "utf8");
     continue;
   }
@@ -242,8 +268,9 @@ for (const entry of entries) {
     qualityGateReasons: (gate.review ?? gate).reasons,
     indexabilityPassed: polish.indexabilityPassed,
     indexabilityIssues: polish.indexabilityIssues,
-    semanticVerifierFailed: Boolean(semanticVerifierFailed),
-    semanticVerifierReason: semanticVerifierReason || null,
+    ...semanticFields,
+    editorial_status: EDITORIAL_STATUS.OK,
+    editorial_error_code: null,
     editorial: polish.editorial,
     editorial_warnings: editorialWarnings,
     editorial_faq_sanitized: faqSanitized.removed,

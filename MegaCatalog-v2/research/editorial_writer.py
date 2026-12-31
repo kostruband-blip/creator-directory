@@ -6,6 +6,15 @@ from pathlib import Path
 from research.gemini_dispatcher import generate_content
 from scripts.pipeline_guards import parse_json_resilient
 
+# Явный код выхода: ответ редактора не разобран как JSON-объект после всех попыток.
+# Отличается от сбоя транспорта (generate_content), который по-прежнему даёт код 1.
+EDITORIAL_PARSE_FAILED_EXIT = 3
+
+
+class EditorialParseError(Exception):
+    """Ответ модели не разобран как JSON-объект после всех попыток (технический сбой)."""
+
+
 def verified_workflow_steps(use_cases_payload: dict | None, run_id: str) -> list[dict]:
     """Только подтверждённые шаги текущего run_id (вариант B).
 
@@ -75,6 +84,7 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
         + json.dumps(facts, ensure_ascii=False)
     )
     data, res = None, {}
+    last_error = "no attempts"
     for _att in range(2):
         res = generate_content(
             prompt,
@@ -88,9 +98,11 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
             data = parsed[0] if isinstance(parsed, list) and parsed else parsed
             if isinstance(data, dict):
                 break
-        except json.JSONDecodeError:
-            if _att == 1:
-                raise
+            last_error = f"not a JSON object ({type(data).__name__})"
+        except json.JSONDecodeError as exc:
+            last_error = f"JSONDecodeError: {exc.msg}"
+    if not isinstance(data, dict):
+        raise EditorialParseError(f"editorial response not parseable after 2 attempts: {last_error}")
     # D.6: очистка зачинов в начале lead. Модель часто начинает lead с
     # разговорных вводных «Слушай, / Смотри, / Знаешь, / Понимаешь,» — они
     # нарушают лаконичность каталога. Удаляем их с начала lead (с запятой
@@ -202,4 +214,8 @@ if __name__ == "__main__":
         sup = [c for c in sup if c["id"] in allow]
         print(f"EDITORIAL_ALLOWLIST: {len(allow)} ids, used {len(sup)}", flush=True)
     uc_payload = load_optional_use_cases(run_dir / "use-cases.json")
-    write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date, use_cases_payload=uc_payload)
+    try:
+        write_editorial(run_dir, sup, item_name, len(bundle["sources"]), checked_date, use_cases_payload=uc_payload)
+    except EditorialParseError as exc:
+        print(f"EDITORIAL_PARSE_FAILED: {exc}", file=sys.stderr, flush=True)
+        raise SystemExit(EDITORIAL_PARSE_FAILED_EXIT)

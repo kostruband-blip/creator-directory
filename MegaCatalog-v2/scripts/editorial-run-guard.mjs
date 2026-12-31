@@ -15,6 +15,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
+// Код выхода research/editorial_writer.py при неразобранном ответе модели (технический сбой).
+export const EDITORIAL_PARSE_FAILED_EXIT = 3;
+export const EDITORIAL_PARSE_FAILURE_CODE = "EDITORIAL_JSON_DECODE_ERROR";
+export const EDITORIAL_WRITER_FAILURE_CODE = "EDITORIAL_WRITER_FAILED";
+
 export function readEditorialState(edPath, expectedRunId) {
   if (!fs.existsSync(edPath)) return { state: "absent" };
   let parsed;
@@ -43,9 +48,12 @@ export function ensureCurrentEditorial({ edPath, runDir, latest, rewrite = false
       fs.renameSync(edPath, path.join(runDir, `editorial.json.stale-${now()}`));
     }
     const r = runWriter();
-    if (r.error) return { ok: false, reason: `editorial writer failed to start: ${r.error.message}` };
-    if (r.signal) return { ok: false, reason: `editorial writer terminated by signal: ${r.signal}` };
-    if (r.status !== 0) return { ok: false, reason: `editorial writer exited with status ${r.status}` };
+    if (r.error) return { ok: false, reason: `editorial writer failed to start: ${r.error.message}`, code: EDITORIAL_WRITER_FAILURE_CODE };
+    if (r.signal) return { ok: false, reason: `editorial writer terminated by signal: ${r.signal}`, code: EDITORIAL_WRITER_FAILURE_CODE };
+    if (r.status === EDITORIAL_PARSE_FAILED_EXIT) {
+      return { ok: false, reason: "editorial response could not be parsed as JSON object (technical)", code: EDITORIAL_PARSE_FAILURE_CODE };
+    }
+    if (r.status !== 0) return { ok: false, reason: `editorial writer exited with status ${r.status}`, code: EDITORIAL_WRITER_FAILURE_CODE };
   }
   // Повторное чтение: принимаем только файл, созданный этим вызовом, с run_id === latest.
   const after = readEditorialState(edPath, latest);
