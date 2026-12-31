@@ -1,0 +1,194 @@
+{
+  "run_id": "20261231-020811-605300",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учителю нужно быстро назначить учебные активности или домашнее задание для класса, чтобы закрепить пройденный на уроке материал.",
+      "target_user": "Учитель / преподаватель",
+      "workflow": [
+        "Войдите в панель управления учителя Mathletics и перейдите в раздел назначения заданий (Assign & Review).",
+        "Выберите нужный модуль (например, Courses, Learn или Challenges) и подберите подходящую активность.",
+        "Отметьте нужные задания, выберите класс или группу учеников и укажите параметры выполнения."
+      ],
+      "expected_output": "Задания успешно назначены ученикам, а преподаватель может отслеживать прогресс через автоматизированные отчеты.",
+      "required_features": [
+        "Teacher Console",
+        "Assign & Review module"
+      ],
+      "limitions": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель хочет помочь своему ребенку улучшить успеваемость по математике дома и отслеживать его достижения.",
+      "target_user": "Родитель / домашний преподаватель",
+      "workflow": [
+        "Оформите подписку и войдите в родительский интерфейс (Family Console) для мониторинга активности ребенка.",
+        "Просматривайте еженедельные отчеты на почте, чтобы узнавать об успехах и зонах, требующих внимания.",
+        "Используйте библиотеку печатных рабочих тетрадей (printable workbooks) для дополнительных занятий вне экрана."
+      ],
+      "expected_output": "Ребенок занимается математикой по персональной программе, а родитель получает детальную аналитику и отчеты.",
+      "required_features": [
+        "Family Console",
+        "Weekly parent report",
+        "Printable workbook library"
+      ],
+      "limitions": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.mathletics.com/uk/for-home/pricing/",
+          "source_type": "pricing",
+          "exact_quote": "Access to the Mathletics Family Console to track your child’s progress, print their certificates and assign them activities to complete",
+          "supports": "Описывает возможности родительской консоли для отслеживания прогресса.",
+          "request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+          "run_id": "20261231-020811-605300",
+          "material_id": "8b4f0c10a745b67d98ad2c748786be03924cfa5ccbf2ae7332e6387f236621dd",
+          "body_sha256": "b8427a82e08b00b5d6290351998cee6bf0602f70201980b78d204838c92a512c",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+            "run_id": "20261231-020811-605300",
+            "attempt_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+            "parent_request_id": null,
+            "root_request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+            "url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "requested_url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "final_url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "via": "direct",
+            "transport_url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "122346",
+              "Date": "Thu, 31 Dec 2026 02:08:27 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "122346",
+              "Date": "Thu, 31 Dec 2026 02:08:27 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 122346,
+            "sha256": "b8427a82e08b00b5d6290351998cee6bf0602f70201980b78d204838c92a512c",
+            "body_file": "/var/lib/megacatalog-kids-products/research/mathletics/gemini-runs/20261231-020811-605300/raw-http/20261231-020811-605300-debc89e0f2e51d6bed14-edea2d7dae0810ab2d6b45aff313489b6f4e-30c698efebedcb48-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:08:27Z",
+            "elapsed_ms": 590,
+            "error": null,
+            "outcome": "received",
+            "url_id": "59c0300925ba695d33f34f4dd2378005116bfa027ae69a4bb613d0e82514c746",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.mathletics.com/uk/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.mathletics.com/uk/for-home/pricing/",
+          "source_type": "pricing",
+          "exact_quote": "Weekly report emailed to parents to track progress and improvement",
+          "supports": "Подтверждает отправку еженедельных отчетов родителям.",
+          "request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+          "run_id": "20261231-020811-605300",
+          "material_id": "8b4f0c10a745b67d98ad2c748786be03924cfa5ccbf2ae7332e6387f236621dd",
+          "body_sha256": "b8427a82e08b00b5d6290351998cee6bf0602f70201980b78d204838c92a512c",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+            "run_id": "20261231-020811-605300",
+            "attempt_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+            "parent_request_id": null,
+            "root_request_id": "20261231-020811-605300:debc89e0f2e51d6bed14:edea2d7dae0810ab2d6b45aff313489b6f4eeb160c79f5736a76f914d830d508:mathletics:1",
+            "url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "requested_url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "final_url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "via": "direct",
+            "transport_url": "https://www.mathletics.com/uk/for-home/pricing/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "122346",
+              "Date": "Thu, 31 Dec 2026 02:08:27 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "122346",
+              "Date": "Thu, 31 Dec 2026 02:08:27 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 122346,
+            "sha256": "b8427a82e08b00b5d6290351998cee6bf0602f70201980b78d204838c92a512c",
+            "body_file": "/var/lib/megacatalog-kids-products/research/mathletics/gemini-runs/20261231-020811-605300/raw-http/20261231-020811-605300-debc89e0f2e51d6bed14-edea2d7dae0810ab2d6b45aff313489b6f4e-30c698efebedcb48-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:08:27Z",
+            "elapsed_ms": 590,
+            "error": null,
+            "outcome": "received",
+            "url_id": "59c0300925ba695d33f34f4dd2378005116bfa027ae69a4bb613d0e82514c746",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.mathletics.com/uk/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Spellodrome / Reading Eggs / Mathseeds",
+        "candidate_name": "Spellodrome / Reading Eggs / Mathseeds",
+        "candidate_url": null,
+        "source_url": "https://www.mathletics.com/uk/",
+        "checked_at": "2026-12-31T02:15:41Z",
+        "quote": "Our suite of learning resources is designed for schools and families, covering mathematics, spelling, literacy and STEM.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

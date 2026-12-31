@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "request_id": "2026-12-30-kids-4-grow-11",
-  "updated_at": "2026-12-30T14:27:29Z",
+  "request_id": "daily-2026-12-31-kids-01",
+  "updated_at": "2026-12-31T02:20:47Z",
   "catalog": "kids-products",
   "profile": "kids-products",
   "vercel_deploy_status": "deployed",
-  "deployment_id": "9mfwYJjkmVa9ABipKLSzrWiHrPQf",
-  "deployment_url": "https://megacatalog-kids-products-hk40fmpet-kostruband-blip.vercel.app",
+  "deployment_id": "AJ6puENLMDQSGbg8BZvoYpKXBxtp",
+  "deployment_url": "https://megacatalog-kids-products-10sft3wwj-kostruband-blip.vercel.app",
   "production_verified": true,
   "deployment_error": null,
   "approved_count": 0,
   "approved_slugs": [],
-  "auto_approved_count": 20,
+  "auto_approved_count": 22,
   "auto_approved_slugs": [
     "bark",
     "brainpop",
@@ -22,7 +22,9 @@
     "hooked-on-phonics",
     "kahoot",
     "lingokids",
+    "mathletics",
     "minecraft-education",
+    "moose-math",
     "mystery-science",
     "phonics-hero",
     "play-osmo",
@@ -34,23 +36,31 @@
     "toca-life-world",
     "tynker"
   ],
-  "historical_auto_candidate_count": 20,
-  "awaiting_human_review_count": 20,
+  "historical_auto_candidate_count": 22,
+  "awaiting_human_review_count": 22,
   "published_count": 0,
   "approval_criterion": "current-version Publication Gate APPROVE including Human Review and verified sources",
   "deployment_means_publication_approval": false,
   "last_rejected": [
     {
-      "slug": "abcya",
-      "stage": "collect",
-      "error": "No source pages could be collected",
-      "reasons": []
+      "slug": "dragonbox-numbers",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: pricing",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
     },
     {
-      "slug": "letterschool",
-      "stage": "collect",
-      "error": "No source pages could be collected",
-      "reasons": []
+      "slug": "splashlearn",
+      "stage": "quality_gate",
+      "error": null,
+      "reasons": [
+        "Required sections lacking supported Claim coverage: pricing",
+        "Required section lacks current supported coverage: pricing",
+        "Latest seo_review decision is REVISE"
+      ]
     }
   ],
   "legacy_missing_count": 0,

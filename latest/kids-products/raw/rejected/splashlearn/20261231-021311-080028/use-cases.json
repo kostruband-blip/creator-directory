@@ -1,0 +1,258 @@
+{
+  "run_id": "20261231-021311-080028",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учитель хочет быстро организовать интерактивные занятия по математике или английскому языку для класса без лишних затрат времени на подготовку.",
+      "target_user": "Учитель начальной школы",
+      "workflow": [
+        "Зайдите на сайт и выберите опцию для учителей, чтобы создать свой класс.",
+        "Используйте готовые планы уроков и интерактивные инструменты для проведения занятий.",
+        "Назначайте задания ученикам и отслеживайте их успехи с помощью мгновенных отчетов о производительности."
+      ],
+      "expected_output": "Сэкономленное время на подготовку к урокам, вовлеченные ученики и доступ к отчетам об их успеваемости.",
+      "required_features": [
+        "Готовые планы уроков",
+        "Интерактивные инструменты",
+        "Отчеты об успеваемости",
+        "Система назначения заданий"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.splashlearn.com/features/teachers",
+          "source_type": "official",
+          "exact_quote": "Ready-to-go lessons = More time for teaching! Free K to Grade 5 plans with activities & assessments, all at your fingertips.",
+          "supports": "Подтверждает наличие готовых планов уроков и заданий для учителей.",
+          "request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+          "run_id": "20261231-021311-080028",
+          "material_id": "c58926da2f5bc0ea568f5b52247389a13b4a000a7692a3447bae535973e1cae2",
+          "body_sha256": "74c6212372fa6e13f136846b1b881de467becbb4bb910cfa4f1bd353cb1e279f",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+            "run_id": "20261231-021311-080028",
+            "attempt_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+            "parent_request_id": null,
+            "root_request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+            "url": "https://www.splashlearn.com/features/teachers",
+            "requested_url": "https://www.splashlearn.com/features/teachers",
+            "final_url": "https://www.splashlearn.com/features/teachers",
+            "via": "direct",
+            "transport_url": "https://www.splashlearn.com/features/teachers",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Length": "271514",
+              "Date": "Thu, 31 Dec 2026 02:13:33 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Length": "271514",
+              "Date": "Thu, 31 Dec 2026 02:13:33 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 271514,
+            "sha256": "74c6212372fa6e13f136846b1b881de467becbb4bb910cfa4f1bd353cb1e279f",
+            "body_file": "/var/lib/megacatalog-kids-products/research/splashlearn/gemini-runs/20261231-021311-080028/raw-http/20261231-021311-080028-6102bafc35c9360e2ca6-679419c48d6a315196697493249d03a7222b-bfd3c3688150d668-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:13:33Z",
+            "elapsed_ms": 218,
+            "error": null,
+            "outcome": "received",
+            "url_id": "f4b08d3130d08b9b0ebb7799751503dcffbe7daa6cfe1a22d8db52ad414ff223",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.splashlearn.com/features/teachers",
+          "source_type": "official",
+          "exact_quote": "With SplashLearn, assigning lessons is effortless and tailored to your needs Track Progress at a Glance SplashLearn’s progress reports provide instant insights into student performance",
+          "supports": "Подтверждает функционал назначения уроков и отслеживания прогресса учеников.",
+          "request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+          "run_id": "20261231-021311-080028",
+          "material_id": "c58926da2f5bc0ea568f5b52247389a13b4a000a7692a3447bae535973e1cae2",
+          "body_sha256": "74c6212372fa6e13f136846b1b881de467becbb4bb910cfa4f1bd353cb1e279f",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+            "run_id": "20261231-021311-080028",
+            "attempt_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+            "parent_request_id": null,
+            "root_request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:679419c48d6a315196697493249d03a7222b70751e3f8d89af89e310107cf958:splashlearn:5",
+            "url": "https://www.splashlearn.com/features/teachers",
+            "requested_url": "https://www.splashlearn.com/features/teachers",
+            "final_url": "https://www.splashlearn.com/features/teachers",
+            "via": "direct",
+            "transport_url": "https://www.splashlearn.com/features/teachers",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Length": "271514",
+              "Date": "Thu, 31 Dec 2026 02:13:33 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Length": "271514",
+              "Date": "Thu, 31 Dec 2026 02:13:33 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 271514,
+            "sha256": "74c6212372fa6e13f136846b1b881de467becbb4bb910cfa4f1bd353cb1e279f",
+            "body_file": "/var/lib/megacatalog-kids-products/research/splashlearn/gemini-runs/20261231-021311-080028/raw-http/20261231-021311-080028-6102bafc35c9360e2ca6-679419c48d6a315196697493249d03a7222b-bfd3c3688150d668-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:13:33Z",
+            "elapsed_ms": 218,
+            "error": null,
+            "outcome": "received",
+            "url_id": "f4b08d3130d08b9b0ebb7799751503dcffbe7daa6cfe1a22d8db52ad414ff223",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Родитель хочет помочь ребенку в возрасте от дошкольного до 5 класса улучшить навыки чтения, счета или грамматики в увлекательной игровой форме.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Укажите возраст родителя для получения подходящего опыта и войдите на платформу.",
+        "Исследуйте сотни обучающих игр и заданий по математике или английскому языку в зависимости от класса ребенка.",
+        "Закрепляйте пройденный материал и помогайте ребенку справляться со сложными концепциями с помощью практических рабочих листов."
+      ],
+      "expected_output": "Ребенок увлеченно учится через игру, а родитель получает инструменты для помощи в освоении сложных тем.",
+      "required_features": [
+        "Обучающие игры",
+        "Рабочие листы для практики",
+        "Разделение по классам и предметам"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.splashlearn.com/about",
+          "source_type": "official",
+          "exact_quote": "SplashLearn is transforming the way elementary school children in grades K-5 learn and study math through a highly engaging, and personalized program.",
+          "supports": "Подтверждает направленность программы на детей младшей школы (K-5) через увлекательный подход.",
+          "request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:a16626278d39440b517684c5fa5edbbb0ce8b3651a713ea1efb0d971114b8cc2:splashlearn:1",
+          "run_id": "20261231-021311-080028",
+          "material_id": "dd6788a8bea874a89cf2879ea115b48f9829996044f87b2ffa0b89c59fa8836e",
+          "body_sha256": "dc2a2fa729efe6ea082f7a74bc8fa98600997b3ce421661198118a7a1a9fb33c",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:a16626278d39440b517684c5fa5edbbb0ce8b3651a713ea1efb0d971114b8cc2:splashlearn:1",
+            "run_id": "20261231-021311-080028",
+            "attempt_id": "20261231-021311-080028:6102bafc35c9360e2ca6:a16626278d39440b517684c5fa5edbbb0ce8b3651a713ea1efb0d971114b8cc2:splashlearn:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:a16626278d39440b517684c5fa5edbbb0ce8b3651a713ea1efb0d971114b8cc2:splashlearn:1",
+            "parent_request_id": null,
+            "root_request_id": "20261231-021311-080028:6102bafc35c9360e2ca6:a16626278d39440b517684c5fa5edbbb0ce8b3651a713ea1efb0d971114b8cc2:splashlearn:1",
+            "url": "https://www.splashlearn.com/about",
+            "requested_url": "https://www.splashlearn.com/about",
+            "final_url": "https://www.splashlearn.com/about",
+            "via": "direct",
+            "transport_url": "https://www.splashlearn.com/about",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "W/\"f093f228205c8824e781c961641ebf89\"",
+              "Date": "Thu, 31 Dec 2026 02:13:30 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "ETag": "W/\"f093f228205c8824e781c961641ebf89\"",
+              "Date": "Thu, 31 Dec 2026 02:13:30 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 252426,
+            "sha256": "dc2a2fa729efe6ea082f7a74bc8fa98600997b3ce421661198118a7a1a9fb33c",
+            "body_file": "/var/lib/megacatalog-kids-products/research/splashlearn/gemini-runs/20261231-021311-080028/raw-http/20261231-021311-080028-6102bafc35c9360e2ca6-a16626278d39440b517684c5fa5edbbb0ce8-addd0952c1eccc91-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:13:30Z",
+            "elapsed_ms": 269,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5cb665cf530d65b327569a4f5155802cb0d898ea772c8ac65c919487904c7525",
+            "discovery_method": "standard_sitemap",
+            "source_sitemap_url": "https://www.splashlearn.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "SpringBoard Summer Learning",
+        "candidate_name": "SpringBoard Summer Learning",
+        "candidate_url": null,
+        "source_url": "https://www.splashlearn.com/",
+        "checked_at": "2026-12-31T02:16:17Z",
+        "quote": "SpringBoard Summer Learning",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

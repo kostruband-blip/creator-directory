@@ -1,0 +1,168 @@
+{
+  "run_id": "20261231-020949-303811",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители и преподаватели ищут увлекательные способы превратить изучение математики для детей в ведомую игровой формой миссию.",
+      "target_user": "Родители, дети, учителя и школы",
+      "workflow": [
+        "Исследуйте игровые подходы и каталоги математических приложений от студии DragonBox.",
+        "Запустите образовательные математические приложения DragonBox, оформленные как миссии, состоящие из нескольких эпизодов.",
+        "Пройдите увлекательные задания вместе с детьми, чтобы сделать изучение математики потрясающим."
+      ],
+      "expected_output": "Вовлеченные дети, осваивающие математику в игровой форме через захватывающие анимационные миссии",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.50)",
+        "step_not_supported:claim_id_not_bound(lexical=0.30)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://kahoot.com/breaking-news/",
+          "source_type": "official",
+          "exact_quote": "Nordic-based DragonBox is an award-winning game studio that’s on a mission to empower children to explore and make learning math awesome. It’s the company behind the award-winning DragonBox series of educational math apps that are immensely popular among children, parents, teachers and schools, with millions of users around the world.",
+          "supports": "Подтверждает статус DragonBox как популярной студии образовательных математических приложений для детей, родителей и школ.",
+          "request_id": "20261231-020949-303811:be945f68b145a1c42fc9:da589557efdd1acb775bea16b51d0857d4733f72e7fe4bdd450ec0302a47d81f:dragonbox-numbers:0",
+          "run_id": "20261231-020949-303811",
+          "material_id": "38b01c3c7145375bf884e82c9d29f2de4f676910980834067ca7db69f65a4324",
+          "body_sha256": "ca13caf3b6c2103fd1c3f36945b40c8f7b28d767faa1c571a25ace4e4f7ded65",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-020949-303811:be945f68b145a1c42fc9:da589557efdd1acb775bea16b51d0857d4733f72e7fe4bdd450ec0302a47d81f:dragonbox-numbers:0",
+            "run_id": "20261231-020949-303811",
+            "attempt_id": "20261231-020949-303811:be945f68b145a1c42fc9:da589557efdd1acb775bea16b51d0857d4733f72e7fe4bdd450ec0302a47d81f:dragonbox-numbers:0:2",
+            "attempt_index": 2,
+            "attempt_request_id": "20261231-020949-303811:be945f68b145a1c42fc9:da589557efdd1acb775bea16b51d0857d4733f72e7fe4bdd450ec0302a47d81f:dragonbox-numbers:0",
+            "parent_request_id": null,
+            "root_request_id": "20261231-020949-303811:be945f68b145a1c42fc9:da589557efdd1acb775bea16b51d0857d4733f72e7fe4bdd450ec0302a47d81f:dragonbox-numbers:0",
+            "url": "https://kahoot.com/schools/dragonbox/",
+            "requested_url": "https://kahoot.com/schools/dragonbox/",
+            "final_url": "https://kahoot.com/breaking-news/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/breaking-news/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:08:10 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Thu, 31 Dec 2026 02:08:10 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 84426,
+            "sha256": "ca13caf3b6c2103fd1c3f36945b40c8f7b28d767faa1c571a25ace4e4f7ded65",
+            "body_file": "/var/lib/megacatalog-kids-products/research/dragonbox-numbers/gemini-runs/20261231-020949-303811/raw-http/20261231-020949-303811-be945f68b145a1c42fc9-da589557efdd1acb775bea16b51d0857d473-8bda9b61a6a6f535-2.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:10:00Z",
+            "elapsed_ms": 885,
+            "error": null,
+            "outcome": "received",
+            "url_id": "32a3019f09c82ed783fc6db568e50c8b4acf9482e042a91e4f95756a2a1570a3",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://kahoot.com/10-ways-to-create-high-quality-content-for-kahoot-academy/",
+          "source_type": "official",
+          "exact_quote": "For inspiration, take a look at how DragonBox turned learning math into a fun series of cartoon kahoots , designed as a mission in several episodes! Can you complete the mission?",
+          "supports": "Описывает формат обучения математике от DragonBox в виде серии мультипликационных миссий из нескольких эпизодов.",
+          "request_id": "20261231-020949-303811:be945f68b145a1c42fc9:00d4d8db422e71ba5793980eef7e1167669c4e4dbf9fa88dec14cb6fb677d16c:dragonbox-numbers:15",
+          "run_id": "20261231-020949-303811",
+          "material_id": "73e51dd03b51f5a7f308bc4141889c806ea2e5f066cbf2cc20cb660ca368fde1",
+          "body_sha256": "b724c76726cabf83d71c6fa1b28be906360a7ae7d6eb1c32dd443a164ad5242e",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20261231-020949-303811:be945f68b145a1c42fc9:00d4d8db422e71ba5793980eef7e1167669c4e4dbf9fa88dec14cb6fb677d16c:dragonbox-numbers:15",
+            "run_id": "20261231-020949-303811",
+            "attempt_id": "20261231-020949-303811:be945f68b145a1c42fc9:00d4d8db422e71ba5793980eef7e1167669c4e4dbf9fa88dec14cb6fb677d16c:dragonbox-numbers:15:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20261231-020949-303811:be945f68b145a1c42fc9:00d4d8db422e71ba5793980eef7e1167669c4e4dbf9fa88dec14cb6fb677d16c:dragonbox-numbers:15",
+            "parent_request_id": null,
+            "root_request_id": "20261231-020949-303811:be945f68b145a1c42fc9:00d4d8db422e71ba5793980eef7e1167669c4e4dbf9fa88dec14cb6fb677d16c:dragonbox-numbers:15",
+            "url": "https://kahoot.com/10-ways-to-create-high-quality-content-for-kahoot-academy/",
+            "requested_url": "https://kahoot.com/10-ways-to-create-high-quality-content-for-kahoot-academy/",
+            "final_url": "https://kahoot.com/10-ways-to-create-high-quality-content-for-kahoot-academy/",
+            "via": "direct",
+            "transport_url": "https://kahoot.com/10-ways-to-create-high-quality-content-for-kahoot-academy/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "85155",
+              "Date": "Thu, 31 Dec 2026 02:10:09 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "85155",
+              "Date": "Thu, 31 Dec 2026 02:10:09 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 85155,
+            "sha256": "b724c76726cabf83d71c6fa1b28be906360a7ae7d6eb1c32dd443a164ad5242e",
+            "body_file": "/var/lib/megacatalog-kids-products/research/dragonbox-numbers/gemini-runs/20261231-020949-303811/raw-http/20261231-020949-303811-be945f68b145a1c42fc9-00d4d8db422e71ba5793980eef7e1167669c-61c7ab385d9eb1bb-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2026-12-31T02:10:09Z",
+            "elapsed_ms": 816,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ac12ce5102bd710d4ce97f4357bac678412c0ac3e86dbd5560b6cc679892be75",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://kahoot.com/page-sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Poio",
+        "candidate_name": "Poio",
+        "candidate_url": null,
+        "source_url": "https://kahoot.com/breaking-news/",
+        "checked_at": "2026-12-31T02:15:51Z",
+        "quote": "Poio is a new gamified learning method that enables children from the age of 3 to teach themselves how to read, without the need for external supervision.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

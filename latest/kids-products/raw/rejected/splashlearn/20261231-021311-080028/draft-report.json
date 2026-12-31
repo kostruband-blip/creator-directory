@@ -1,0 +1,113 @@
+{
+  "slug": "splashlearn",
+  "itemName": "SplashLearn",
+  "runId": "20261231-021311-080028",
+  "evaluatedAt": "2026-12-31T02:16:32Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 2,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 9,
+    "run_id": "20261231-021311-080028"
+  },
+  "publishable": false,
+  "supportedCount": 18,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial": {
+    "lead": "SplashLearn — это платформа с играми, книгами и заданиями по математике и английскому для детей от двух лет до пятого класса. Сервис подходит для занятий дома и работает на разных устройствах.",
+    "pros": [
+      "Внутри есть интерактивные игры, планы уроков и огромная библиотека из более чем 15 000 книг с тестами.",
+      "Платформа полностью обходится без рекламы и стороннего отслеживания.",
+      "Сервисом можно пользоваться на смартфонах с iOS и Android, а также на обычных компьютерах."
+    ],
+    "tradeoffs": [
+      "При регистрации нужно обязательно указать возраст ребёнка, чтобы программа подобрала подходящие материалы.",
+      "Если вы решите сменить родительский аккаунт на учительский, старый родительский аккаунт придётся полностью удалить.",
+      "У компании нет соглашений о конфиденциальности данных (DPA) со многими американскими штатами, такими как Аляска, Колорадо и Делавэр."
+    ],
+    "verdict": "Сервис отлично подойдёт семьям с детьми от дошкольного возраста до младшей школы для дополнительных занятий. Тем не менее, перед началом работы стоит учесть особенности смены типов аккаунтов и требования к указанию возраста.",
+    "faq": [
+      {
+        "q": "Сколько стоит использование сервиса?",
+        "a": "Для учителей использование платформы полностью бесплатное."
+      },
+      {
+        "q": "Для какого возраста подходят занятия?",
+        "a": "Программа рассчитана на детей от двух до пяти лет, а также на учеников с детского сада по пятый класс."
+      },
+      {
+        "q": "Как начать работу и настроить контент под ребенка?",
+        "a": "Для подбора подходящих материалов необходимо просто указать возраст пользователя."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 18. Подтверждённых шагов сценариев нет. Источников загружено: 21; проверено 2026-12-31.",
+    "claim_verification": {
+      "supported_claims": 18
+    },
+    "run_id": "20261231-021311-080028",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-splashlearn-1",
+    "itemId": "splashlearn",
+    "version": 1,
+    "locale": "ru",
+    "summary": "SplashLearn: draft v1 (18 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-71eebad39a12",
+      "clm-9774f0fbbadb",
+      "clm-ba90bf334dc0",
+      "clm-896a79856347",
+      "clm-ad8ca5eaa099",
+      "clm-9e78f9249969",
+      "clm-c779900e1dc8",
+      "clm-4a4aabef2e83",
+      "clm-2b591075bbf8",
+      "clm-b53df6c40ee6",
+      "clm-41f6a63a3051",
+      "clm-cbf894f7f082",
+      "clm-5afbcc453ee2",
+      "clm-61909dd72fe2",
+      "clm-9c4de8a12030",
+      "clm-aca58c0a24d5",
+      "clm-189ab464c582",
+      "clm-2ce3f8865876"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2026-12-31T02:16:32Z"
+  }
+}
