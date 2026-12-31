@@ -10,6 +10,28 @@ import { selectForExport, isAutomaticallyApproved, automaticRejectReasons } from
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
 
+// PR-3: атомарная замена файла — временный файл в том же каталоге, fsync, затем rename.
+// Читатель видит либо прежний целый файл, либо новый целый файл (никогда частичный).
+function writeFileAtomic(filePath, data) {
+  const tmp = `${filePath}.tmp-${process.pid}`;
+  const fd = fs.openSync(tmp, "w");
+  try {
+    fs.writeSync(fd, data, 0, "utf8");
+    fs.fsyncSync(fd);
+  } catch (err) {
+    fs.closeSync(fd);
+    fs.rmSync(tmp, { force: true });
+    throw err;
+  }
+  fs.closeSync(fd);
+  try {
+    fs.renameSync(tmp, filePath);
+  } catch (err) {
+    fs.rmSync(tmp, { force: true });
+    throw err;
+  }
+}
+
 function runProductClassifier(raw, facts, profileTabs, category) {
   const pyCode = [
     "import json, sys",
@@ -214,7 +236,7 @@ for (const _it of items) {
 fs.writeFileSync(_cacheFile, JSON.stringify(_nextCache, null, 2) + "\n", "utf8");
 console.log(`EXPORT_CACHE: cached=${_cachedCount} new_or_updated=${_freshCount}`);
 const outPath = path.join(outDir, "auto-approved-dataset.json");
-fs.writeFileSync(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), ...publicationCounts(items), datasetStage: "automatic_review_candidates_not_publication_release", quarantinedCount: quarantined.length, items, quarantined }, null, 2), "utf8");
+writeFileAtomic(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), ...publicationCounts(items), datasetStage: "automatic_review_candidates_not_publication_release", quarantinedCount: quarantined.length, items, quarantined }, null, 2), "utf8");
 console.log(`EXPORT_OK: auto_approved=${items.length} publication_approved=${publicationCounts(items).approvedCount} quarantined=${quarantined.length} -> ${outPath}`);
 // Do not repopulate facts from cached entailed assessments here. Every fact
 // above has passed current-run source/quote revalidation through the adapter.
