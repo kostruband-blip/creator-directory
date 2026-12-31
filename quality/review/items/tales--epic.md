@@ -64,7 +64,7 @@
 ## Источники
 | id | адрес | тип | HTTP | проверен |
 |---|---|---|---|---|
-| src-001 | https://www.getepic.com/ | official_website | 200 | 2026-12-22T08:39:22Z |
+| src-001 | https://www.getepic.com/ | official_website | 200 | 2026-12-31T08:44:23Z |
 
 ## Факты и подтверждающие фрагменты
 - `author` = "Epic Kids Inc." — **partially_verified** «author: Epic Kids Inc.»

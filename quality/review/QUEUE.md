@@ -29,3 +29,8 @@
 | [Nursery Rhymes TV](items/tales--nursery-rhymes-tv.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Code.org](items/classes--code-org.md) | classes | неподтверждённые существенные утверждения или низкая уверенность проверки фактов; сомнительные сведения о безопасности или обучающие обещания; неподтверждённые существенные утверждения или низкая уверенность проверки фактов | REJECT | ждёт |
 | [Young Rembrandts](items/classes--young-rembrandts.md) | classes | неподтверждённые существенные утверждения или низкая уверенность проверки фактов; сомнительные сведения о безопасности или обучающие обещания; неподтверждённые существенные утверждения или низкая уверенность проверки фактов | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Kazkarka](items/tales--kazkarka.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Knyzhkova Khata](items/tales--knyzhkova-khata.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Reading Eggs](items/tales--reading-eggs.md) | tales | источники противоречат друг другу; источники противоречат друг другу | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Ukrainian Fairy Tales](items/tales--ukrainian-fairy-tales.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Ukrainian Lessons](items/tales--ukrainian-lessons.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
