@@ -1,5 +1,14 @@
 import datetime as dt, json, os, pathlib, shutil, subprocess, sys
 
+# Модуль снимка датасета (побайтовая копия, SHA-256, проверка контракта) — из корня проекта.
+_ROOT = str(pathlib.Path(__file__).resolve().parent.parent)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from scripts.dataset_snapshot import (  # noqa: E402
+    DatasetSnapshotError, dataset_items, read_dataset_once, resolve_exports_dir,
+    snapshot_metadata, write_snapshot_copy,
+)
+
 req_id = sys.argv[1] if len(sys.argv) > 1 else "manual"
 
 # Multi-catalog: пути из env с дефолтами, защищающими текущий каталог.
@@ -7,17 +16,14 @@ MC_ROOT = pathlib.Path(os.environ.get("MC_ROOT", "/opt/megacatalog"))
 MC_DATA = pathlib.Path(os.environ.get("MC_DATA", "/var/lib/megacatalog"))
 MC_CATALOG = (os.environ.get("MC_CATALOG", "").strip() or "").strip()
 
-# C.1: изоляция по MC_CATALOG. Если MC_CATALOG задан и MC_EXPORTS_DIR не
-# передан явно — дефолтим /var/lib/megacatalog-<MC_CATALOG>/exports (как в
-# run-batch.sh). Иначе publish-run-report.py читает датасет основного каталога
-# (MC_ROOT/data/exports) и смешивает прогоны — это и была причина смешения в
-# c33fc89 (MC_CATALOG=kids-products → status.json с approved=28 saas-инструментов).
-if MC_CATALOG and "MC_EXPORTS_DIR" not in os.environ:
-    MC_EXPORTS_DIR = pathlib.Path(f"/var/lib/megacatalog-{MC_CATALOG}/exports")
-else:
-    MC_EXPORTS_DIR = pathlib.Path(os.environ.get("MC_EXPORTS_DIR", str(MC_ROOT / "data" / "exports")))
+# C.1 / PR-3: изоляция по MC_CATALOG. Пустая или пробельная MC_EXPORTS_DIR считается
+# не заданной: при MC_CATALOG — /var/lib/megacatalog-<MC_CATALOG>/exports, иначе
+# MC_ROOT/data/exports (тот же fallback, что в export-approved-dataset.mjs).
+MC_EXPORTS_DIR = resolve_exports_dir(os.environ, MC_ROOT, MC_CATALOG)
 
-out_root = pathlib.Path("/tmp/mc-status-export")
+# Рабочие каталоги снимка. MC_STATUS_WORK_DIR — только для изолированных тестов; по умолчанию /tmp.
+_WORK = pathlib.Path(os.environ.get("MC_STATUS_WORK_DIR") or "/tmp")
+out_root = _WORK / "mc-status-export"
 if out_root.exists():
     shutil.rmtree(out_root)
 # А namespace: для отдельного каталога всё идёт в latest/<catalog>/,
@@ -54,16 +60,18 @@ def copy_latest_run(slug: str, runs_root: pathlib.Path, bucket: str):
         if src.exists() and src.stat().st_size <= MAX_BYTES:
             shutil.copy2(src, dst / fn)
 
-ds_p = MC_EXPORTS_DIR / "auto-approved-dataset.json"
-ds = json.loads(ds_p.read_text(encoding="utf-8")) if ds_p.exists() else {}
-# AUD-09: schema gate на approved-dataset до использования.
-import pathlib as _p, sys as _s
-_root = str(_p.Path(__file__).resolve().parent.parent)
-if _root not in _s.path:
-    _s.path.insert(0, _root)
-from scripts.schema_version import validate_artifact_version as _validate_ds2
-_validate_ds2(ds, "approved-dataset")
-items = ds if isinstance(ds, list) else (ds.get("items") or [])
+# PR-3: датасет читается один раз в буфер; проверка JSON и контракта (approved-dataset)
+# без подмены на пустой объект; побайтовая копия с SHA-256 в exports/ снимка.
+# Любая ошибка — код 7 до коммита: run-batch.sh переводит его в SNAPSHOT_FAILED (exit 5).
+try:
+    ds_bytes, ds_sha256, ds_obj = read_dataset_once(MC_EXPORTS_DIR / "auto-approved-dataset.json")
+    _snap_copy = run_dir / "exports" / "auto-approved-dataset.json"
+    # Внутри: запись, fsync, закрытие, перечитывание и сверка SHA-256 с буфером.
+    write_snapshot_copy(ds_bytes, ds_sha256, _snap_copy)
+except DatasetSnapshotError as _exc:
+    print(f"SNAPSHOT_DATASET_INVALID: {_exc.reason}: {_exc.detail}", file=sys.stderr)
+    sys.exit(7)
+items = dataset_items(ds_obj)
 approved_slugs = [x.get("slug") for x in items if isinstance(x, dict) and x.get("slug")]
 
 approved_runs = []
@@ -127,6 +135,8 @@ status = {
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "catalog": MC_CATALOG or "main",
+    # PR-3: полный SHA-256 и размер побайтовой копии датасета в снимке (старые снимки без поля — допустимы).
+    "dataset_snapshot": snapshot_metadata(len(ds_bytes), ds_sha256),
     "profile": MC_PROFILE_VAL,
     "vercel_deploy_status": _deploy_status.get("vercel_deploy_status"),
     "deployment_id": _deploy_status.get("deployment_id"),
@@ -310,7 +320,7 @@ if _http_src and _http_src.exists():
 )
 
 try:
-    wt = pathlib.Path("/tmp/mc-status-wt")
+    wt = _WORK / "mc-status-wt"
     if wt.exists():
         shutil.rmtree(wt)
     subprocess.run(
@@ -342,7 +352,7 @@ try:
         if latest_dir.exists():
             main_entries = {
                 "status.json", "run.log", "rejected-report.json", "sync-diff.txt",
-                "live-code", "live-manifest.json", "raw", "tab-suggestions.json",
+                "live-code", "live-manifest.json", "raw", "tab-suggestions.json", "exports",
             }
             for entry in latest_dir.iterdir():
                 if entry.name in main_entries:
@@ -350,7 +360,7 @@ try:
                         shutil.rmtree(entry)
                     else:
                         entry.unlink()
-    shutil.copytree(run_dir, target)
+    shutil.copytree(run_dir, target, dirs_exist_ok=True)
     subprocess.run(["git", "-C", str(wt), "config", "user.name", "oracle-megacatalog"], check=True)
     subprocess.run(["git", "-C", str(wt), "config", "user.email", "oracle-megacatalog@local"], check=True)
     subprocess.run(["git", "-C", str(wt), "add", "-A"], check=True)
