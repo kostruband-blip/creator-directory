@@ -96,12 +96,40 @@ class RunBatchPublishTest(unittest.TestCase):
         self.assertGreater(publish_idx, batch_idx)
         self.assertTrue(any(c.startswith("SUDO ") and "publish-run-report.py" in c for c in calls))
 
-    def test_publish_failure_has_own_exit_code_and_no_retry(self):
-        r = self.run_batch({"MC_PUBLISH_STATUS": "1", "FAKE_PUBLISH_RC": "7"})
+    def test_publish_failure_rc6_is_exit4_and_no_retry(self):
+        # rc=6 — сбой commit/push снимка (после успешного формирования): exit 4, без повтора.
+        r = self.run_batch({"MC_PUBLISH_STATUS": "1", "FAKE_PUBLISH_RC": "6"})
         self.assertEqual(r.returncode, 4, r.stderr + r.stdout)
-        self.assertIn("PUBLISH_STATUS_FAILED: rc=7", r.stdout)
+        self.assertIn("SNAPSHOT: ok", r.stdout)
+        self.assertIn("PUBLISH_STATUS_FAILED: rc=6", r.stdout)
         self.assertEqual(len(self.publish_calls()), 1)
-        self.assertTrue(any("batch_waves run" in c for c in self.calls()))
+        self.assertEqual(sum("batch_waves run" in c for c in self.calls()), 1)
+
+    def test_snapshot_failure_rc7_is_exit5_and_no_retry(self):
+        # Любой другой ненулевой код — ошибка формирования снимка: exit 5, без повтора партии.
+        r = self.run_batch({"MC_PUBLISH_STATUS": "1", "FAKE_PUBLISH_RC": "7"})
+        self.assertEqual(r.returncode, 5, r.stderr + r.stdout)
+        self.assertIn("SNAPSHOT_FAILED: rc=7", r.stdout)
+        self.assertEqual(len(self.publish_calls()), 1)
+        self.assertEqual(sum("batch_waves run" in c for c in self.calls()), 1)
+
+    def test_nested_chain_passes_publish_off_to_run_batch(self):
+        # run-requested-batch.sh публикует сам и должен явно выключать публикацию в run-batch.sh.
+        src = (ROOT / "scripts" / "run-requested-batch.sh").read_text(encoding="utf-8")
+        self.assertEqual(src.count("MC_PUBLISH_STATUS=0"), 1)
+        call_lines = [ln for ln in src.splitlines() if '/scripts/run-batch.sh' in ln and 'TOPIC' in ln]
+        self.assertEqual(len(call_lines), 1)
+        self.assertIn("MC_PUBLISH_STATUS=0", call_lines[0])
+        self.assertNotIn("MC_PUBLISH_STATUS=1", src)
+
+    def test_batch_trap_never_publishes(self):
+        # Обработчик EXIT в run-batch.sh только восстанавливает владельца данных.
+        src = SCRIPT.read_text(encoding="utf-8")
+        traps = [ln for ln in src.splitlines() if ln.lstrip().startswith("trap ")]
+        self.assertTrue(traps)
+        for ln in traps:
+            self.assertNotIn("publish", ln)
+            self.assertNotIn("batch_waves", ln)
 
     def test_batch_failure_skips_publish(self):
         # Ошибка до публикации (validate) — штатного завершения нет, публикации быть не должно.

@@ -3,7 +3,6 @@
 Неразобранный ответ после 2 попыток -> EditorialParseError и код выхода 3.
 Сбой транспорта (исключение generate_content) остаётся отдельным (код 1, не 3).
 """
-import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,9 +54,25 @@ class EditorialParseTests(unittest.TestCase):
 
 class ParseFailureExitCodeTests(unittest.TestCase):
     def test_main_maps_parse_error_to_exit_3(self):
-        src = (Path(ew.__file__)).read_text(encoding="utf-8")
-        self.assertIn("except EditorialParseError", src)
-        self.assertIn("raise SystemExit(EDITORIAL_PARSE_FAILED_EXIT)", src)
+        # Поведение, а не текст исходника: main() возвращает код 3, __main__ передаёт его процессу.
+        run_id = "20261229-100000-abc"
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / "research" / "card-a" / "gemini-runs" / run_id
+            run_dir.mkdir(parents=True)
+            (run_dir / "evidence-store-bundle.json").write_text(
+                '{"schema_version": 1, "claims": [], "sources": [], "evidence": []}', encoding="utf-8")
+            (run_dir / "semantic-assessments.json").write_text('{"assessments": {}}', encoding="utf-8")
+            env = mock.patch.dict("os.environ", {"MC_DATA": tmp})
+            with env, \
+                    mock.patch.object(ew, "_item_meta", return_value=("Тест", "2026-12-29")), \
+                    mock.patch("research.source_materials.trusted_claim_ids", return_value=(set(), [])), \
+                    mock.patch.object(ew, "read_supported_claim_allowlist", return_value=None), \
+                    mock.patch.object(ew, "load_optional_use_cases", return_value=None), \
+                    mock.patch.object(ew, "write_editorial", side_effect=ew.EditorialParseError("bad")):
+                code = ew.main(["card-a", run_id])
+            self.assertEqual(code, ew.EDITORIAL_PARSE_FAILED_EXIT)
+            self.assertEqual(code, 3)
+            self.assertFalse((run_dir / "editorial.json").exists())
 
 
 if __name__ == "__main__":

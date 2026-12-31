@@ -309,53 +309,58 @@ if _http_src and _http_src.exists():
     encoding="utf-8",
 )
 
-wt = pathlib.Path("/tmp/mc-status-wt")
-if wt.exists():
-    shutil.rmtree(wt)
-subprocess.run(
-    ["git", "clone", "--depth", "1", "--branch", "server-status",
-     "git@creator-directory-mega:kostruband-blip/creator-directory.git", str(wt)],
-    check=False,
-)
-if not (wt / ".git").exists():
-    wt.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "-C", str(wt), "init", "-b", "server-status"], check=True)
-    subprocess.run(["git", "-C", str(wt), "remote", "add", "origin",
-                    "git@creator-directory-mega:kostruband-blip/creator-directory.git"], check=True)
+try:
+    wt = pathlib.Path("/tmp/mc-status-wt")
+    if wt.exists():
+        shutil.rmtree(wt)
+    subprocess.run(
+        ["git", "clone", "--depth", "1", "--branch", "server-status",
+         "git@creator-directory-mega:kostruband-blip/creator-directory.git", str(wt)],
+        check=False,
+    )
+    if not (wt / ".git").exists():
+        wt.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "-C", str(wt), "init", "-b", "server-status"], check=True)
+        subprocess.run(["git", "-C", str(wt), "remote", "add", "origin",
+                        "git@creator-directory-mega:kostruband-blip/creator-directory.git"], check=True)
 
-# Для отдельного каталога удалим только его подпапку, оставляя отчёт
-# основного каталога (и других каталогов) в server-status нетронутым.
-# Для основного каталога (MC_CATALOG="") удаляем только свои файлы в
-# latest/ — иначе переpublish основного каталога стирает сырые данные и
-# отчёты параллельных каталогов (latest/<catalog>/), как случилось с
-# kids-products при redeploy saas.
-target = wt / "latest"
-if MC_CATALOG:
-    target = target / MC_CATALOG
-    if target.exists():
-        shutil.rmtree(target)
-else:
-    # Основной каталог: удаляем только свои файлы в latest/, сохраняя
-    # подпапки других каталогов (latest/kids-products/ и т.д.).
-    latest_dir = wt / "latest"
-    if latest_dir.exists():
-        main_entries = {
-            "status.json", "run.log", "rejected-report.json", "sync-diff.txt",
-            "live-code", "live-manifest.json", "raw", "tab-suggestions.json",
-        }
-        for entry in latest_dir.iterdir():
-            if entry.name in main_entries:
-                if entry.is_dir():
-                    shutil.rmtree(entry)
-                else:
-                    entry.unlink()
-shutil.copytree(run_dir, target)
-subprocess.run(["git", "-C", str(wt), "config", "user.name", "oracle-megacatalog"], check=True)
-subprocess.run(["git", "-C", str(wt), "config", "user.email", "oracle-megacatalog@local"], check=True)
-subprocess.run(["git", "-C", str(wt), "add", "-A"], check=True)
-diff = subprocess.run(["git", "-C", str(wt), "diff", "--cached", "--quiet"])
-if diff.returncode != 0:
-    label = ("[" + MC_CATALOG + "] ") if MC_CATALOG else ""
-    subprocess.run(["git", "-C", str(wt), "commit", "-m", "report: " + label + req_id + " (" + status["updated_at"] + ")"], check=True)
-    subprocess.run(["git", "-C", str(wt), "push", "--force", "origin", "server-status"], check=True)
-print("REPORT_PUBLISHED:", req_id, "catalog:", MC_CATALOG or "main")
+    # Для отдельного каталога удалим только его подпапку, оставляя отчёт
+    # основного каталога (и других каталогов) в server-status нетронутым.
+    # Для основного каталога (MC_CATALOG="") удаляем только свои файлы в
+    # latest/ — иначе переpublish основного каталога стирает сырые данные и
+    # отчёты параллельных каталогов (latest/<catalog>/), как случилось с
+    # kids-products при redeploy saas.
+    target = wt / "latest"
+    if MC_CATALOG:
+        target = target / MC_CATALOG
+        if target.exists():
+            shutil.rmtree(target)
+    else:
+        # Основной каталог: удаляем только свои файлы в latest/, сохраняя
+        # подпапки других каталогов (latest/kids-products/ и т.д.).
+        latest_dir = wt / "latest"
+        if latest_dir.exists():
+            main_entries = {
+                "status.json", "run.log", "rejected-report.json", "sync-diff.txt",
+                "live-code", "live-manifest.json", "raw", "tab-suggestions.json",
+            }
+            for entry in latest_dir.iterdir():
+                if entry.name in main_entries:
+                    if entry.is_dir():
+                        shutil.rmtree(entry)
+                    else:
+                        entry.unlink()
+    shutil.copytree(run_dir, target)
+    subprocess.run(["git", "-C", str(wt), "config", "user.name", "oracle-megacatalog"], check=True)
+    subprocess.run(["git", "-C", str(wt), "config", "user.email", "oracle-megacatalog@local"], check=True)
+    subprocess.run(["git", "-C", str(wt), "add", "-A"], check=True)
+    diff = subprocess.run(["git", "-C", str(wt), "diff", "--cached", "--quiet"])
+    if diff.returncode != 0:
+        label = ("[" + MC_CATALOG + "] ") if MC_CATALOG else ""
+        subprocess.run(["git", "-C", str(wt), "commit", "-m", "report: " + label + req_id + " (" + status["updated_at"] + ")"], check=True)
+        subprocess.run(["git", "-C", str(wt), "push", "--force", "origin", "server-status"], check=True)
+    print("REPORT_PUBLISHED:", req_id, "catalog:", MC_CATALOG or "main")
+except subprocess.CalledProcessError as _exc:
+    # P1-C: отдельный код для сбоя commit/push (снимок уже сформирован). Git-команды не менялись.
+    print("PUBLISH_GIT_FAILED:", _exc.cmd[:3], file=sys.stderr)
+    sys.exit(6)

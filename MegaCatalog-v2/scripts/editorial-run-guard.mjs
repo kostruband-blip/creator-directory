@@ -76,7 +76,22 @@ export function editorialRetryCodeForExit(status) {
   return EDITORIAL_WRITER_FAILURE_CODE;
 }
 
-// runWriter() -> результат spawnSync. Возвращает { ok: true } или { ok: false, code, reason }.
+// Решение writer печатается строкой EDITORIAL_RETRY_DECISION=<not_required|finalize|regenerate>.
+export function parseRetryDecision(stdout) {
+  const m = /^EDITORIAL_RETRY_DECISION=(not_required|finalize|regenerate)$/m.exec(String(stdout || ""));
+  return m ? m[1] : null;
+}
+
+// Атомарная запись JSON-отчёта: временный файл рядом и переименование (как у writer).
+export function writeJsonAtomic(filePath, obj) {
+  const tmp = `${filePath}.tmp-${process.pid}`;
+  fs.writeFileSync(tmp, JSON.stringify(obj, null, 2), "utf8");
+  fs.renameSync(tmp, filePath);
+}
+
+// runWriter() -> результат spawnSync (с stdout). Возвращает:
+//   { ok: true, decision }       — writer завершился штатно; decision = not_required | regenerate
+//   { ok: false, code, reason }  — ошибка; прежний editorial.json не тронут (writer пишет атомарно)
 export function runEditorialRetry({ edPath, latest, runWriter }) {
   const r = runWriter();
   if (r.error) return { ok: false, code: EDITORIAL_WRITER_FAILURE_CODE, reason: `editorial writer failed to start: ${r.error.message}` };
@@ -84,8 +99,13 @@ export function runEditorialRetry({ edPath, latest, runWriter }) {
   if (r.status !== 0) {
     return { ok: false, code: editorialRetryCodeForExit(r.status), reason: `editorial writer exited with status ${r.status}` };
   }
+  const decision = parseRetryDecision(r.stdout);
+  if (decision !== "not_required" && decision !== "regenerate") {
+    return { ok: false, code: EDITORIAL_WRITER_FAILURE_CODE, reason: "editorial writer returned no retry decision" };
+  }
+  if (decision === "not_required") return { ok: true, decision };
   const after = readEditorialState(edPath, latest);
   if (after.state === "invalid") return { ok: false, code: EDITORIAL_VALIDATION_FAILURE_CODE, reason: `editorial.json ${after.reason}` };
   if (after.state !== "ok") return { ok: false, code: EDITORIAL_RUN_MISMATCH_CODE, reason: `editorial.json run_id mismatch (${after.state})` };
-  return { ok: true };
+  return { ok: true, decision };
 }
