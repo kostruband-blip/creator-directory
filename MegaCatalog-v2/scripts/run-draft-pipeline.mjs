@@ -9,6 +9,7 @@ import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selec
 import { defaultPython } from "./python-interpreter.mjs";
 import { decideApproval } from "./approval-decision.mjs";
 import { buildSemanticFields, SEMANTIC_STATUS } from "./semantic-state.mjs";
+import { buildWriterPayload } from "./writer-contract.mjs";
 import { buildEditorialFailureReport, EDITORIAL_STATUS } from "./editorial-failure-report.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
@@ -250,7 +251,7 @@ for (const entry of entries) {
   const writerRun = () => spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slug, latest,
     ...(retryMode ? ["--candidate-id", candidateId, "--retry"] : [])], {
     // Allowlist: только claims, принятые пайплайном как supported и доверенные.
-    input: JSON.stringify({ supported_claim_ids: supportedClaims.map((c) => c.id) }),
+    input: buildWriterPayload({ supportedClaimIds: supportedClaims.map((c) => c.id), semanticFields }),
     stdio: ["pipe", retryMode ? "pipe" : "inherit", "inherit"],
     encoding: "utf8",
   });
