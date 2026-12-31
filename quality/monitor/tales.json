@@ -92,7 +92,7 @@
           "why": "behind a paywall / login: not bypassed"
         }
       ],
-      "checked_at": "2026-12-28T08:38:25Z",
+      "checked_at": "2026-12-31T08:44:23Z",
       "failures": 0,
       "final_url": "https://www.wbur.org/podcasts/circleround",
       "http_status": 200,
@@ -189,7 +189,7 @@
           "why": "robots.txt disallows this page"
         }
       ],
-      "checked_at": "2026-12-28T08:38:25Z",
+      "checked_at": "2026-12-31T08:44:23Z",
       "failures": 0,
       "final_url": "https://libbyapp.com/",
       "http_status": 0,
@@ -259,7 +259,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-28T08:38:25Z",
+      "checked_at": "2026-12-31T08:44:23Z",
       "failures": 0,
       "final_url": "https://www.moshikids.com/",
       "http_status": 200,
@@ -302,7 +302,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-28T08:38:25Z",
+      "checked_at": "2026-12-31T08:44:23Z",
       "failures": 0,
       "final_url": "https://pinna.fm/",
       "http_status": 200,
@@ -408,7 +408,7 @@
           "why": "robots.txt did not answer: the site is not read (RFC 9309)"
         }
       ],
-      "checked_at": "2026-12-28T08:38:25Z",
+      "checked_at": "2026-12-31T08:44:23Z",
       "failures": 1,
       "final_url": "https://www.storyberries.com/",
       "http_status": 0,
@@ -433,7 +433,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-28T08:38:25Z",
+      "checked_at": "2026-12-31T08:44:23Z",
       "failures": 0,
       "final_url": "https://storylineonline.net/",
       "http_status": 200,
@@ -476,7 +476,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-25T08:38:31Z",
+      "checked_at": "2026-12-31T08:44:23Z",
       "failures": 0,
       "final_url": "https://us.tonies.com/",
       "http_status": 200,
@@ -530,7 +530,7 @@
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-28T08:38:25Z",
+    "checked_at": "2026-12-31T08:44:23Z",
     "duplicates": [],
     "issues": {
       "abuk": [
@@ -568,6 +568,9 @@
         "[warning] RU: meta description of 219 characters",
         "[warning] UK: meta description of 214 characters"
       ],
+      "knyzhkova-khata": [
+        "[warning] EN: meta description of 201 characters"
+      ],
       "little-quest-hero": [
         "[warning] EN: meta description of 409 characters",
         "[warning] RU: meta description of 450 characters",
@@ -592,6 +595,10 @@
         "[warning] EN: meta description of 241 characters",
         "[warning] RU: meta description of 252 characters",
         "[warning] UK: meta description of 247 characters"
+      ],
+      "reading-eggs": [
+        "[warning] RU: meta description of 203 characters",
+        "[warning] UK: meta description of 202 characters"
       ],
       "readmio": [
         "[warning] EN: meta description of 212 characters",
@@ -628,7 +635,10 @@
       ]
     },
     "language_gaps": {},
-    "new_issues": []
+    "new_issues": [
+      "knyzhkova-khata",
+      "reading-eggs"
+    ]
   },
   "schema_version": 1,
   "trend": [
@@ -658,6 +668,13 @@
       "date": "2026-12-28",
       "duplicates": 0,
       "pages_with_issues": 20,
+      "problem_cards": 7
+    },
+    {
+      "avg_score": null,
+      "date": "2026-12-31",
+      "duplicates": 0,
+      "pages_with_issues": 22,
       "problem_cards": 7
     }
   ]
