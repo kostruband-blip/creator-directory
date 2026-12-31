@@ -213,3 +213,18 @@ PYEOF
   [ -n "$_ds_sha" ] && printf '%s' "$_ds_sha" > "$MC_DATA/.last-deployed-dataset.sha256"
   echo "DEPLOY_OK: $SITE_ORIGIN verified"
 fi
+
+# ТЗ4: опциональная публикация снимка статуса. По умолчанию выключена; включается только
+# точным MC_PUBLISH_STATUS=1. Вызывается один раз, только после штатного завершения партии
+# (set -e прервал бы скрипт раньше). Ошибка публикации не меняет статусы кандидатов и
+# возвращает собственный код 4. Повторов и дополнительных push здесь нет.
+if [ "${MC_PUBLISH_STATUS:-}" = "1" ]; then
+  _pub_req="${MC_RUN_ID:-manual}"
+  _pub_rc=0
+  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT="$MC_ROOT" MC_DATA="$MC_DATA" MC_EXPORTS_DIR="$MC_EXPORTS_DIR" MC_CATALOG="$MC_CATALOG" MC_PROFILE="$MC_PROFILE" "$MC_ROOT/.venv/bin/python" "$MC_ROOT/scripts/publish-run-report.py" "$_pub_req" || _pub_rc=$?
+  if [ "$_pub_rc" -ne 0 ]; then
+    echo "PUBLISH_STATUS_FAILED: rc=$_pub_rc (статусы партии не изменены)"
+    exit 4
+  fi
+  echo "PUBLISH_STATUS_OK: $_pub_req"
+fi

@@ -61,3 +61,31 @@ export function ensureCurrentEditorial({ edPath, runDir, latest, rewrite = false
   if (after.state !== "ok") return { ok: false, reason: `editorial.json not produced with valid run_id (${after.state})` };
   return { ok: true };
 }
+
+// ---- Editorial Retry (ТЗ4): точечный повтор только Editorial для явного run_id.
+// В отличие от ensureCurrentEditorial, старый editorial.json НЕ переименовывается заранее:
+// writer пишет атомарно (tmp + os.replace), поэтому при сбое прежний корректный файл остаётся.
+export const EDITORIAL_WRITE_FAILURE_CODE = "EDITORIAL_WRITE_FAILED";
+export const EDITORIAL_VALIDATION_FAILURE_CODE = "EDITORIAL_VALIDATION_FAILED";
+export const EDITORIAL_RUN_MISMATCH_CODE = "EDITORIAL_RUN_ID_MISMATCH";
+export const EDITORIAL_WRITE_FAILED_EXIT = 4;
+
+export function editorialRetryCodeForExit(status) {
+  if (status === EDITORIAL_PARSE_FAILED_EXIT) return EDITORIAL_PARSE_FAILURE_CODE;
+  if (status === EDITORIAL_WRITE_FAILED_EXIT) return EDITORIAL_WRITE_FAILURE_CODE;
+  return EDITORIAL_WRITER_FAILURE_CODE;
+}
+
+// runWriter() -> результат spawnSync. Возвращает { ok: true } или { ok: false, code, reason }.
+export function runEditorialRetry({ edPath, latest, runWriter }) {
+  const r = runWriter();
+  if (r.error) return { ok: false, code: EDITORIAL_WRITER_FAILURE_CODE, reason: `editorial writer failed to start: ${r.error.message}` };
+  if (r.signal) return { ok: false, code: EDITORIAL_WRITER_FAILURE_CODE, reason: `editorial writer terminated by signal: ${r.signal}` };
+  if (r.status !== 0) {
+    return { ok: false, code: editorialRetryCodeForExit(r.status), reason: `editorial writer exited with status ${r.status}` };
+  }
+  const after = readEditorialState(edPath, latest);
+  if (after.state === "invalid") return { ok: false, code: EDITORIAL_VALIDATION_FAILURE_CODE, reason: `editorial.json ${after.reason}` };
+  if (after.state !== "ok") return { ok: false, code: EDITORIAL_RUN_MISMATCH_CODE, reason: `editorial.json run_id mismatch (${after.state})` };
+  return { ok: true };
+}

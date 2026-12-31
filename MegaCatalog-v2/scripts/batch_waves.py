@@ -512,6 +512,170 @@ class SubprocessRunner:
                        cwd=str(ROOT))
 
 
+# ---------------------------------------------------------------- сводка этапов (ТЗ4, только чтение)
+
+STAGE_ORDER = ("discovery", "collection", "research", "semantic_verification",
+               "editorial", "seo_review", "quality_gate", "human_review")
+# Статусы этапа: ok — есть подтверждённый артефакт текущего run_id; failed — этап завершился
+# с ошибкой; not_run — артефакта текущего run_id нет (этап не запускался / не дошёл);
+# unknown — артефакт есть, но не читается, чужой run_id или противоречит другим артефактам;
+# pending — этап ждёт ручного решения.
+STAGE_OK, STAGE_FAILED, STAGE_NOT_RUN, STAGE_UNKNOWN, STAGE_PENDING = (
+    "ok", "failed", "not_run", "unknown", "pending")
+EDITORIAL_RETRY_CODE = "EDITORIAL_JSON_DECODE_ERROR"
+
+
+def _read_artifact(path):
+    """(state, data): state = absent | invalid | ok. Чтение только на чтение."""
+    if not path.exists():
+        return "absent", None
+    try:
+        return "ok", json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "invalid", None
+
+
+def _stage_from_plain(name, path):
+    state, data = _read_artifact(path)
+    if state == "absent":
+        return {"status": STAGE_NOT_RUN}
+    if state == "invalid" or not isinstance(data, dict):
+        return {"status": STAGE_UNKNOWN, "reason": "artifact_unreadable"}
+    return {"status": STAGE_OK}
+
+
+def candidate_stage_summary(run_dir, slug, run_id):
+    """Фактическое состояние восьми этапов одного кандидата в одном run_id.
+
+    Читает только артефакты run_dir (research/<slug>/gemini-runs/<run_id>). Статус не выводится
+    из общего статуса кандидата и не берёт старые запуски. Возвращает dict; ничего не пишет.
+    """
+    run_dir = Path(run_dir)
+    stages = {}
+    stages["discovery"] = _stage_from_plain("discovery", run_dir / "discovery-manifest.json")
+    stages["collection"] = _stage_from_plain("collection", run_dir / "collection-report.json")
+
+    bundle_state, bundle = _read_artifact(run_dir / "evidence-store-bundle.json")
+    claims_ok = (bundle_state == "ok" and isinstance(bundle, dict)
+                 and isinstance(bundle.get("claims"), list) and isinstance(bundle.get("sources"), list))
+    if bundle_state == "absent":
+        stages["research"] = {"status": STAGE_NOT_RUN}
+    elif not claims_ok:
+        stages["research"] = {"status": STAGE_UNKNOWN, "reason": "bundle_unreadable_or_corrupt"}
+    else:
+        stages["research"] = {"status": STAGE_OK}
+
+    sem_state, sem = _read_artifact(run_dir / "semantic-assessments.json")
+    if sem_state == "absent":
+        stages["semantic_verification"] = {"status": STAGE_NOT_RUN}
+    elif sem_state == "invalid" or not isinstance(sem, dict) or not isinstance(sem.get("assessments"), dict):
+        stages["semantic_verification"] = {"status": STAGE_UNKNOWN, "reason": "assessments_unreadable"}
+    elif not sem["assessments"]:
+        stages["semantic_verification"] = {"status": STAGE_UNKNOWN, "reason": "assessments_empty"}
+    else:
+        stages["semantic_verification"] = {"status": STAGE_OK}
+
+    rep_state, rep = _read_artifact(run_dir / "draft-report.json")
+    foreign_report = rep_state == "ok" and isinstance(rep, dict) and rep.get("runId") != run_id
+    if rep_state == "invalid" or (rep_state == "ok" and not isinstance(rep, dict)):
+        rep_status = {"status": STAGE_UNKNOWN, "reason": "draft_report_unreadable"}
+        rep = None
+    elif foreign_report:
+        rep_status = {"status": STAGE_UNKNOWN, "reason": "draft_report_foreign_run"}
+        rep = None
+    elif rep_state == "absent":
+        rep_status = {"status": STAGE_NOT_RUN}
+        rep = None
+    else:
+        rep_status = None
+
+    ed_state, ed = _read_artifact(run_dir / "editorial.json")
+    ed_ok = ed_state == "ok" and isinstance(ed, dict) and ed.get("run_id") == run_id
+    if rep is not None and rep.get("editorial_status") == "generation_failed":
+        code = str(rep.get("editorial_error_code") or "EDITORIAL_WRITER_FAILED")[:80]
+        stages["editorial"] = {"status": STAGE_FAILED, "code": code}
+    elif ed_state == "absent":
+        stages["editorial"] = {"status": STAGE_NOT_RUN}
+    elif ed_ok:
+        stages["editorial"] = {"status": STAGE_OK}
+    else:
+        stages["editorial"] = {"status": STAGE_UNKNOWN, "reason": "editorial_run_or_format_mismatch"}
+
+    if rep_status is not None:
+        stages["seo_review"] = dict(rep_status)
+        stages["quality_gate"] = dict(rep_status)
+    else:
+        seo = rep.get("seoDecision")
+        qg = rep.get("qualityGateDecision")
+        stages["seo_review"] = ({"status": STAGE_OK, "value": seo} if seo
+                                else {"status": STAGE_NOT_RUN})
+        stages["quality_gate"] = ({"status": STAGE_OK, "value": qg} if qg
+                                  else {"status": STAGE_NOT_RUN})
+
+    hr_state, hr = _read_artifact(run_dir / "human-reviews.json")
+    if hr_state == "absent":
+        qg_approved = stages["quality_gate"].get("value") == "APPROVE"
+        stages["human_review"] = {"status": STAGE_PENDING if qg_approved else STAGE_NOT_RUN}
+    elif hr_state == "invalid" or not isinstance(hr, list):
+        stages["human_review"] = {"status": STAGE_UNKNOWN, "reason": "human_reviews_unreadable"}
+    else:
+        decisions = [r.get("decision") for r in hr if isinstance(r, dict) and r.get("stage") == "human_review"]
+        if not decisions:
+            stages["human_review"] = {"status": STAGE_PENDING}
+        else:
+            last = decisions[-1]
+            status = STAGE_OK if last == "APPROVE" else STAGE_FAILED if last == "REJECT" else STAGE_PENDING
+            stages["human_review"] = {"status": status, "value": last}
+
+    retry_blockers = _editorial_retry_blockers(stages, rep, bundle if claims_ok else None, run_dir, sem)
+    retryable = (stages["editorial"]["status"] == STAGE_FAILED
+                 and stages["editorial"].get("code") == EDITORIAL_RETRY_CODE
+                 and not retry_blockers)
+    return {
+        "slug": slug,
+        "run_id": run_id,
+        "stages": {name: stages[name] for name in STAGE_ORDER},
+        "retryable": retryable,
+        "retry_from_stage": "editorial" if retryable else None,
+        "retry_blockers": retry_blockers,
+    }
+
+
+def _editorial_retry_blockers(stages, rep, bundle, run_dir, sem):
+    """Причины, по которым Editorial Retry недопустим. Пустой список — повтор возможен."""
+    blockers = []
+    if bundle is None:
+        blockers.append("claims_missing_or_corrupt")
+    else:
+        try:
+            from research.source_materials import trusted_claim_ids
+            trusted, _ = trusted_claim_ids(bundle, run_dir)
+        except Exception:  # noqa: BLE001 — любая ошибка доверенного набора = нет данных для повтора
+            trusted = set()
+        assessments = sem.get("assessments") if isinstance(sem, dict) and isinstance(sem.get("assessments"), dict) else {}
+        confirmed = [c for c in bundle["claims"]
+                     if isinstance(c, dict) and c.get("id") in trusted
+                     and isinstance(assessments.get(c.get("id")), dict)
+                     and assessments[c["id"]].get("verdict") == "entailed"]
+        if not confirmed:
+            blockers.append("no_confirmed_claims")
+    if rep is not None and (rep.get("seoDecision") == "REJECT" or rep.get("qualityGateDecision") == "REJECT"):
+        blockers.append("final_rejection")
+    for name in ("research", "semantic_verification", "editorial"):
+        if stages[name]["status"] == STAGE_UNKNOWN:
+            blockers.append(f"{name}_contradiction")
+    return blockers
+
+
+def candidate_stage_summaries(research_dir, slugs, run_id):
+    """Сводка по списку кандидатов без дублей (порядок первого вхождения)."""
+    out = []
+    for slug in dict.fromkeys(str(s) for s in slugs):
+        run_dir = Path(research_dir) / slug / "gemini-runs" / run_id
+        out.append(candidate_stage_summary(run_dir, slug, run_id))
+    return out
+
+
 def _cli(argv, env=None):
     env = dict(os.environ if env is None else env)
     import argparse

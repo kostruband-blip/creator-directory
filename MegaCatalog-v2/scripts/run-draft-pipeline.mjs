@@ -3,7 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { deriveCardStatuses } from "./card-status.mjs";
 import { sanitizeFaqList } from "./faq-sanitize.mjs";
-import { ensureCurrentEditorial } from "./editorial-run-guard.mjs";
+import { ensureCurrentEditorial, runEditorialRetry } from "./editorial-run-guard.mjs";
 import { checkEditorialFields } from "./editorial-checks.mjs";
 import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
 import { defaultPython } from "./python-interpreter.mjs";
@@ -18,7 +18,26 @@ const base = path.join(MC_DATA_DIR, "research");
 // набором slug (ничего собрать — нормально для первого прогона).
 fs.mkdirSync(base, { recursive: true });
 const args = process.argv.slice(2);
-const requested = args.filter((a) => !a.startsWith("-"));
+// ТЗ4, точечный повтор Editorial: --editorial-retry <run_id> (или --editorial-retry=<run_id>).
+// Только один slug и явный run_id; discovery, collection, research и semantic verifier не запускаются.
+const RUN_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+const retryFlagIndex = args.indexOf("--editorial-retry");
+const retryInline = args.find((a) => a.startsWith("--editorial-retry="));
+const retryRunId = retryInline !== undefined
+  ? retryInline.slice("--editorial-retry=".length)
+  : retryFlagIndex >= 0 ? (args[retryFlagIndex + 1] ?? "") : null;
+const retryMode = retryRunId !== null;
+const requested = args.filter((a, i) => !a.startsWith("-") && !(retryFlagIndex >= 0 && i === retryFlagIndex + 1));
+if (retryMode) {
+  if (!RUN_ID_PATTERN.test(retryRunId)) {
+    console.error("EDITORIAL_RETRY_REJECTED: явный run_id обязателен (--editorial-retry <run_id>)");
+    process.exit(2);
+  }
+  if (requested.length !== 1) {
+    console.error("EDITORIAL_RETRY_REJECTED: укажите ровно один slug для повтора Editorial");
+    process.exit(2);
+  }
+}
 const slugs =
   requested.length > 0
     ? requested
@@ -41,13 +60,26 @@ const qg = await load("quality-gate");
 const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 const today = nowIso.slice(0, 10);
 
+if (retryMode) {
+  // Предварительная проверка до любых записей в отчёты (генерация не запускается).
+  const pre = spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slugs[0], retryRunId, "--preflight"], {
+    cwd: process.cwd(), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
+  });
+  if (pre.status !== 0) {
+    console.error(`EDITORIAL_RETRY_REJECTED ${slugs[0]} ${retryRunId}: ${(pre.stderr || "").trim()}`);
+    process.exit(2);
+  }
+}
+
 const entries = [];
 for (const slug of slugs) {
   const runsRoot = path.join(base, slug, "gemini-runs");
-  const runs = fs
-    .readdirSync(runsRoot)
-    .filter((r) => fs.existsSync(path.join(runsRoot, r, "evidence-store-bundle.json")))
-    .sort();
+  const runs = retryMode
+    ? [retryRunId]
+    : fs
+        .readdirSync(runsRoot)
+        .filter((r) => fs.existsSync(path.join(runsRoot, r, "evidence-store-bundle.json")))
+        .sort();
   if (runs.length === 0) continue;
   const latest = runs.at(-1);
   const runDir = path.join(runsRoot, latest);
@@ -77,7 +109,8 @@ for (const slug of slugs) {
     .filter((r) => !r.structuralChainValid)
     .map((r) => ({ id: r.claim.id, reasons: r.reasons }));
   // Если таких claims нет, верификатор не запускается: это состояние all_rejected_pre_verifier, а не сбой.
-  const semanticNeedsRun = structurallyEligibleCount > 0 && (!_hasValidSem() || args.includes("--reverify"));
+  // В режиме повтора Editorial semantic verifier не запускается: используются результаты этого же run_id.
+  const semanticNeedsRun = !retryMode && structurallyEligibleCount > 0 && (!_hasValidSem() || args.includes("--reverify"));
   if (semanticNeedsRun) {
     // Пробрасываем --reverify в verifier: при явном принудительном пересчёте
     // он очищает старые вердикты для этого прогона.
@@ -194,15 +227,22 @@ for (const entry of entries) {
   // latest) изолируются переименованием и регенерируются новым вызовом редактора; старый
   // текст не возвращается. Жёсткий отказ карточки: невалидный run_id, битый JSON, сбой
   // нового вызова или результат без run_id === latest. См. editorial-run-guard.mjs.
-  const guard = ensureCurrentEditorial({
-    edPath, runDir, latest,
-    rewrite: args.includes("--rewrite") || args.includes("--refresh-editorial"),
-    runWriter: () => spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slug, latest], {
-      // Allowlist: только claims, принятые пайплайном как supported и доверенные.
-      input: JSON.stringify({ supported_claim_ids: supportedClaims.map((c) => c.id) }),
-      stdio: ["pipe", "inherit", "inherit"],
-    }),
+  const writerRun = () => spawnSync(defaultPython(), ["-u", "-m", "research.editorial_writer", slug, latest], {
+    // Allowlist: только claims, принятые пайплайном как supported и доверенные.
+    input: JSON.stringify({ supported_claim_ids: supportedClaims.map((c) => c.id) }),
+    stdio: ["pipe", "inherit", "inherit"],
   });
+  // Повтор: старый editorial.json не переименовывается заранее (см. runEditorialRetry).
+  const guard = retryMode
+    ? (() => {
+        const r = runEditorialRetry({ edPath, latest, runWriter: writerRun });
+        return r.ok ? { ok: true } : { ok: false, reason: r.reason, code: r.code };
+      })()
+    : ensureCurrentEditorial({
+        edPath, runDir, latest,
+        rewrite: args.includes("--rewrite") || args.includes("--refresh-editorial"),
+        runWriter: writerRun,
+      });
   const editorialFailure = guard.ok ? null : guard.reason;
   if (editorialFailure !== null) {
     // Карантин только этой карточки: остальные карточки batch продолжают обработку.
@@ -232,9 +272,12 @@ for (const entry of entries) {
   const checks = checkEditorialFields(ed, { supportedClaims, sourcesCount: sources.length });
   const polish = { editorial: ed, indexabilityPassed: checks.blocking.length === 0, indexabilityIssues: checks.blocking };
   const editorialWarnings = checks.warnings;
-  const { autoApproved, status } = decideApproval({
-    seoDecision, qgDecision, indexabilityPassed: polish.indexabilityPassed, semanticVerifierFailed,
-  });
+  // Повтор Editorial никогда не одобряет карточку автоматически: решение остаётся за ручной проверкой.
+  const { autoApproved, status } = retryMode
+    ? { autoApproved: false, status: "QUARANTINED" }
+    : decideApproval({
+        seoDecision, qgDecision, indexabilityPassed: polish.indexabilityPassed, semanticVerifierFailed,
+      });
   // Единственный владелец статусов — scripts/card-status.mjs. Доказанность workflow
   // берём из helper по явному run_id; при ошибке helper статус = missing, не stale.
   let workflowEvidence = null;

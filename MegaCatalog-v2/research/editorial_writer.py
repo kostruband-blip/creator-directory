@@ -11,6 +11,85 @@ from scripts.pipeline_guards import parse_json_resilient
 EDITORIAL_PARSE_FAILED_EXIT = 3
 
 
+# Код выхода: сбой безопасной записи editorial.json (прежний файл не тронут).
+EDITORIAL_WRITE_FAILED_EXIT = 4
+# Код выхода: предварительная проверка Editorial Retry не пройдена (генерация не запускалась).
+EDITORIAL_PREFLIGHT_FAILED_EXIT = 5
+
+
+class EditorialWriteError(Exception):
+    """Безопасная запись editorial.json не выполнена."""
+
+
+class EditorialRetryError(Exception):
+    """Предварительная проверка повторного Editorial не пройдена. code — стабильный код ошибки."""
+
+    def __init__(self, code: str, detail: str = ""):
+        super().__init__(f"{code}: {detail}" if detail else code)
+        self.code = code
+        self.detail = detail
+
+
+def _read_json_checked(path: Path, label: str) -> dict:
+    if not path.exists():
+        raise EditorialRetryError("ARTIFACT_MISSING", f"{label} отсутствует")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
+        raise EditorialRetryError("ARTIFACT_UNREADABLE", f"{label}: {type(exc).__name__}")
+    if not isinstance(data, dict):
+        raise EditorialRetryError("SCHEMA_INCOMPATIBLE", f"{label}: верхний уровень не объект")
+    return data
+
+
+def retry_preflight(run_dir: Path, run_id: str) -> dict:
+    """Проверки до генерации Editorial. Возвращает подтверждённый набор claim id или бросает EditorialRetryError.
+
+    Только чтение. Не запускает discovery, collection, research и semantic verifier.
+    Подтверждённый claim: доверенный (trusted_claim_ids) и вердикт semantic verifier == entailed.
+    assessment_failed, pending, inconclusive, insufficient и contradicted подтверждёнными не считаются.
+    """
+    from scripts.schema_version import validate_artifact, ArtifactVersionError, ArtifactSchemaError
+    from research.source_materials import trusted_claim_ids
+
+    if not run_dir.is_dir():
+        raise EditorialRetryError("ARTIFACT_MISSING", f"каталог запуска не найден: {run_id}")
+    if run_dir.name != run_id:
+        raise EditorialRetryError("RUN_ID_MISMATCH", f"каталог {run_dir.name} != run_id {run_id}")
+    dossier = _read_json_checked(run_dir / "stage4-dossier.json", "stage4-dossier.json")
+    bundle = _read_json_checked(run_dir / "evidence-store-bundle.json", "evidence-store-bundle.json")
+    sem = _read_json_checked(run_dir / "semantic-assessments.json", "semantic-assessments.json")
+    try:
+        validate_artifact(dossier, "dossier")
+        validate_artifact(bundle, "evidence-store")
+    except (ArtifactVersionError, ArtifactSchemaError) as exc:
+        raise EditorialRetryError("SCHEMA_INCOMPATIBLE", str(exc)[:200])
+    claims = bundle.get("claims")
+    if not isinstance(claims, list) or not all(isinstance(c, dict) and isinstance(c.get("id"), str) for c in claims):
+        raise EditorialRetryError("SCHEMA_INCOMPATIBLE", "claims повреждены или имеют неверный тип")
+    assessments = sem.get("assessments")
+    if not isinstance(assessments, dict):
+        raise EditorialRetryError("SCHEMA_INCOMPATIBLE", "semantic-assessments: нет объекта assessments")
+    # Смешение запусков: чужой run_id в артефактах этого каталога.
+    for label, payload in (("evidence-store-bundle", bundle), ("semantic-assessments", sem)):
+        rid = payload.get("run_id")
+        if rid is not None and rid != run_id:
+            raise EditorialRetryError("MIXED_RUNS", f"{label} принадлежит run_id {rid}")
+    rep_fp = run_dir / "draft-report.json"
+    if rep_fp.exists():
+        rep = _read_json_checked(rep_fp, "draft-report.json")
+        if rep.get("runId") not in (None, run_id):
+            raise EditorialRetryError("MIXED_RUNS", f"draft-report принадлежит run_id {rep.get('runId')}")
+    trusted, _ = trusted_claim_ids(bundle, run_dir)
+    confirmed = [c["id"] for c in claims
+                 if c["id"] in trusted
+                 and isinstance(assessments.get(c["id"]), dict)
+                 and assessments[c["id"]].get("verdict") == "entailed"]
+    if not confirmed:
+        raise EditorialRetryError("NO_CONFIRMED_CLAIMS", "нет подтверждённых claims текущего run_id")
+    return {"confirmed_claim_ids": confirmed}
+
+
 class EditorialParseError(Exception):
     """Ответ модели не разобран как JSON-объект после всех попыток (технический сбой)."""
 
@@ -136,8 +215,12 @@ def write_editorial(run_dir: Path, supported_claims: list[dict], item_name: str,
     # Атомарная запись: временный файл рядом, затем os.replace. Частичный JSON
     # не остаётся под именем editorial.json даже при сбое.
     tmp = run_dir / "editorial.json.tmp"
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp, out)
+    try:
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp, out)
+    except OSError as exc:
+        # Сбой записи: прежний editorial.json не трогается (os.replace не выполнен).
+        raise EditorialWriteError(f"safe write failed: {type(exc).__name__}")
     print(f"EDITORIAL_OK {item_name}: model={res.get('model')} -> {out.name}", flush=True)
     return data
 
@@ -168,10 +251,19 @@ if __name__ == "__main__":
     # Вариант B: run_id можно передать явно (второй аргумент), иначе — последний.
     # run_id обязателен: чужой (последний) запуск не используется.
     if len(sys.argv) < 3 or not sys.argv[2].strip():
-        raise SystemExit("editorial_writer: explicit run_id required (usage: editorial_writer <slug> <run_id>)")
+        raise SystemExit("editorial_writer: explicit run_id required (usage: editorial_writer <slug> <run_id> [--preflight])")
     run_dir = base / sys.argv[2].strip()
     if not run_dir.is_dir():
         raise SystemExit(f"editorial_writer: run_id not found: {sys.argv[2]}")
+    if "--preflight" in sys.argv[3:]:
+        # Только проверка (ТЗ4, Editorial Retry): генерация не запускается.
+        try:
+            retry_preflight(run_dir, sys.argv[2].strip())
+        except EditorialRetryError as exc:
+            print(f"EDITORIAL_RETRY_PREFLIGHT_FAILED {exc.code}: {exc.detail}", file=sys.stderr, flush=True)
+            raise SystemExit(EDITORIAL_PREFLIGHT_FAILED_EXIT)
+        print("EDITORIAL_RETRY_PREFLIGHT_OK", flush=True)
+        raise SystemExit(0)
     # Прямо из dossier (stage4-dossier.json) — он создаётся до вызова этого
     # скрипта pipeline'ом. draft-report.json записывается ПОСЛЕ генерации
     # editorial, поэтому для новой карточки его может ещё не быть.
@@ -219,3 +311,6 @@ if __name__ == "__main__":
     except EditorialParseError as exc:
         print(f"EDITORIAL_PARSE_FAILED: {exc}", file=sys.stderr, flush=True)
         raise SystemExit(EDITORIAL_PARSE_FAILED_EXIT)
+    except EditorialWriteError as exc:
+        print(f"EDITORIAL_WRITE_FAILED: {exc}", file=sys.stderr, flush=True)
+        raise SystemExit(EDITORIAL_WRITE_FAILED_EXIT)
