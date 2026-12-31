@@ -423,9 +423,15 @@ def fetch_page(url: str, *args, **kwargs):
         attempts.extend({k:r.get(k) for k in ("via","http_status","final_url","outcome")} for r in redirects)
         attempt_pages.append(dict(result))
         attempts.append({k: result.get(k) for k in ("via", "http_status", "final_url", "elapsed_ms", "outcome", "request_id", "root_request_id", "attempt_request_id", "parent_request_id")})
+        # direct_only: результат detect_empty_content не используется (решение о fallback
+        # не принимается). Вызов выполняется только когда он влияет на решение, поэтому
+        # классификация страницы (content_validator.classify_page) делает его ровно один раз.
+        if direct_only:
+            result.update(attempts=attempts, _attempt_pages=attempt_pages)
+            return result
         from research.content_validator import detect_empty_content
         empty_check = detect_empty_content(result)
-        if direct_only or (len(result.get("text", "")) >= 1200 and not empty_check["is_empty"]):
+        if len(result.get("text", "")) >= 1200 and not empty_check["is_empty"]:
             result.update(attempts=attempts, _attempt_pages=attempt_pages)
             return result
         fallback_reason = empty_check["reason"] if empty_check["is_empty"] else "direct_text_too_short"

@@ -476,6 +476,20 @@ _CYR_RE = re.compile(r'[\u0400-\u04FF]')
 USE_CASES_LOADED = 'loaded'
 USE_CASES_MISSING = 'missing'
 USE_CASES_REJECTED_STATUS = 'rejected'
+# Диагностика отказов use-cases (не публикуется на сайт): reason и file_run_id каждого
+# USE_CASES_REJECTED. Правило публикации не зависит от этого списка.
+USE_CASES_DIAGNOSTICS = []
+
+def _reject_use_cases(sl, run_id, reason, file_run_id=None):
+    print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
+    USE_CASES_DIAGNOSTICS.append({
+        'slug': sl,
+        'card_run_id': run_id if isinstance(run_id, str) else None,
+        'file_run_id': file_run_id,
+        'use_cases_status': USE_CASES_REJECTED_STATUS,
+        'reason': reason,
+    })
+    return {'use_cases': [], 'alternatives': []}, USE_CASES_REJECTED_STATUS, reason
 
 def _load_use_cases_status(sl, run_id):
     """Вариант B: use-cases.json строго из каталога текущего run_id карточки.
@@ -490,30 +504,21 @@ def _load_use_cases_status(sl, run_id):
     """
     empty = {'use_cases': [], 'alternatives': []}
     if not isinstance(run_id, str) or not run_id.strip():
-        reason = f'MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'MISSING_OR_INVALID_RUN_ID (card run_id={run_id!r})')
     fp = mc_data() / 'research' / sl / 'gemini-runs' / run_id / 'use-cases.json'
     if not fp.exists():
         return empty, USE_CASES_MISSING, 'FILE_MISSING'
     try:
         payload = json.loads(fp.read_text(encoding='utf-8'))
     except (OSError, ValueError) as exc:
-        reason = f'CORRUPT_JSON ({type(exc).__name__})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'CORRUPT_JSON ({type(exc).__name__})')
     if not isinstance(payload, dict):
-        print(f'USE_CASES_REJECTED {sl}: reason=INVALID_STRUCTURE', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, 'INVALID_STRUCTURE'
+        return _reject_use_cases(sl, run_id, 'INVALID_STRUCTURE')
     actual = payload.get('run_id')
     if not isinstance(actual, str) or not actual:
-        reason = f'MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'MISSING_OR_INVALID_RUN_ID (file run_id={actual!r})', file_run_id=actual)
     if actual != run_id:
-        reason = f'RUN_ID_MISMATCH (file={actual} card={run_id})'
-        print(f'USE_CASES_REJECTED {sl}: reason={reason}', file=sys.stderr)
-        return empty, USE_CASES_REJECTED_STATUS, reason
+        return _reject_use_cases(sl, run_id, f'RUN_ID_MISMATCH (file={actual} card={run_id})', file_run_id=actual)
     return payload, USE_CASES_LOADED, 'OK'
 
 def _load_use_cases(sl, run_id):
@@ -673,6 +678,14 @@ for raw in ds.get("items") or []:
     except Exception as _card_exc:
         print(f"CARD_SKIPPED {_log_slug}: {type(_card_exc).__name__}: {_card_exc}", file=sys.stderr)
         continue
+
+# Запись диагностики отказов use-cases рядом с экспортом (не в публичный site/).
+try:
+    _uc_diag_p = mc_exports() / 'use-cases-diagnostics.json'
+    _uc_diag_p.parent.mkdir(parents=True, exist_ok=True)
+    _uc_diag_p.write_text(json.dumps({'rejected': USE_CASES_DIAGNOSTICS}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+except OSError as _diag_exc:
+    print(f'USE_CASES_DIAGNOSTICS_WRITE_FAILED: {type(_diag_exc).__name__}: {_diag_exc}', file=sys.stderr)
 
 grid = "".join(
     f'<a class="card" href="/ru/items/{esc(sl)}/" data-cat="{esc(ct)}" data-price="{esc(pr)}"><div class="badges"><span class="b">{esc(CAT_LBL.get(ct, ct))}</span><span class="b p-{pr}">{esc(PRICE_LBL[pr])}</span></div>'
