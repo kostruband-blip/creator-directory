@@ -91,13 +91,6 @@ _SOFT_404_BODY_PATTERNS = (
     re.compile(r"warning:\s*target url returned error 404", re.I),
 )
 
-# Признаки generic shell: текст состоит из навигации/cookie/footer.
-_SHELL_PATTERNS = (
-    re.compile(r"\bcookie\b", re.I),
-    re.compile(r"принять\s+cookie|accept\s+cookies", re.I),
-    re.compile(r"\bcookies?\s+(?:are|banner)", re.I),
-)
-
 # Заголовки/навигационные слова, которые сами по себе не содержательный
 # контент. Считаются shell, если текст состоит из них.
 _NAV_WORDS = re.compile(
@@ -317,6 +310,9 @@ def classify_page(page: dict) -> dict:
     }
     """
     text = _norm_text(str(page.get("text") or ""))
+    # Длина и признак generic shell считаются по нормализованному text один раз.
+    text_len = len(text)
+    generic_shell = _looks_like_shell(text)
     target_status = page.get("target_http_status")
     proxy_status = page.get("proxy_http_status")
 
@@ -407,7 +403,7 @@ def classify_page(page: dict) -> dict:
         }
 
     # 4. Generic shell.
-    if _looks_like_shell(text):
+    if generic_shell:
         return {
             "content_status": GENERIC_SHELL,
             "target_http_status": target_status,
@@ -417,13 +413,13 @@ def classify_page(page: dict) -> dict:
         }
 
     # 5. Короткий текст / JS-only оболочка — не пригоден.
-    if len(text) < MIN_USABLE_TEXT:
+    if text_len < MIN_USABLE_TEXT:
         return {
             "content_status": EMPTY_CONTENT,
             "target_http_status": target_status,
             "proxy_http_status": proxy_status,
             "usable": False,
-            "reason": empty_signals["reason"] or f"text_too_short_{len(text)}",
+            "reason": empty_signals["reason"] or f"text_too_short_{text_len}",
             "empty_content_signals": empty_signals,
         }
 
