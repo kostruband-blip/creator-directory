@@ -66,7 +66,7 @@ class ParseFailureExitCodeTests(unittest.TestCase):
             with env, \
                     mock.patch.object(ew, "_item_meta", return_value=("Тест", "2026-12-29")), \
                     mock.patch("research.source_materials.trusted_claim_ids", return_value=(set(), [])), \
-                    mock.patch.object(ew, "read_supported_claim_allowlist", return_value=None), \
+                    mock.patch.object(ew, "read_writer_payload", return_value=None), \
                     mock.patch.object(ew, "load_optional_use_cases", return_value=None), \
                     mock.patch.object(ew, "write_editorial", side_effect=ew.EditorialParseError("bad")):
                 code = ew.main(["card-a", run_id])
