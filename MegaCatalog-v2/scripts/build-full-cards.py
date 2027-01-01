@@ -415,11 +415,51 @@ def detect_cat(raw):
             best_cat, best_score = key, score
     return best_cat
 
+# Служебная строка версии из card-composer.ts (summary CardVersion):
+#   "<name>: draft vN (X supported, Y unverified claims)."
+# Распознаётся только этот шаблон; обычный текст со словами draft/supported/unverified не совпадает.
+_SERVICE_SUMMARY_RE = re.compile(
+    r"^.*:\s*draft\s+v\d+\s*\(\s*\d+\s+supported,\s*\d+\s+unverified\s+claims?\s*\)\.?\s*$",
+    re.IGNORECASE | re.DOTALL,
+)
+# Явно неподтверждённые статусы факта. Отсутствие статуса (после фильтрации экспорта) не исключает факт.
+_UNCONFIRMED_FACT_STATUSES = frozenset({
+    "unverified", "unsupported", "not_supported", "rejected", "contradicted",
+    "expired", "stale", "pending", "unknown",
+})
+
+def _is_service_summary(text):
+    return bool(_SERVICE_SUMMARY_RE.match(text or ""))
+
+def _capability_statement(facts):
+    for f in facts:
+        if f.get("category") != "capability":
+            continue
+        statement = str(f.get("statement") or "").strip()
+        if not statement:
+            continue
+        status = f.get("status")
+        if isinstance(status, str) and status.strip().lower() in _UNCONFIRMED_FACT_STATUSES:
+            continue
+        return statement
+    return ""
+
 def clean_lead(raw, facts):
-    lead = str((raw.get("editorial") or {}).get("lead") or raw.get("summary") or "").strip()
-    if lead and "позиция каталога" not in lead.lower():
-        return lead
-    return str(next((f.get("statement") for f in facts if f.get("category") == "capability"), facts[0].get("statement") if facts else "")).strip()
+    """Публичный лид: editorial.lead -> summary -> подтверждённое capability -> CardDataError.
+
+    Служебная строка версии (draft vN ... claims) никогда не становится лидом.
+    """
+    ed = raw.get("editorial")
+    ed = ed if isinstance(ed, dict) else {}
+    for candidate in (ed.get("lead"), raw.get("summary")):
+        text = str(candidate or "").strip()
+        if not text or _is_service_summary(text) or "позиция каталога" in text.lower():
+            continue
+        return text
+    statement = _capability_statement(facts)
+    if statement:
+        return statement
+    raise CardDataError("no_public_lead")
 
 def fact_date(f):
     sd = f.get("sourceDate") or f.get("source_date")
