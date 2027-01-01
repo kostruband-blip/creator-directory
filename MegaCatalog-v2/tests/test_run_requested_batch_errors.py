@@ -92,6 +92,8 @@ class RunRequestedBatchErrorTests(unittest.TestCase):
         os.symlink(py, venv_bin / "python")
         (self.mc / "scripts" / "scheduler.py").write_text(STUB_SCHEDULER, encoding="utf-8")
         (self.mc / "scripts" / "publish-run-report.py").write_text(STUB_PUBLISH, encoding="utf-8")
+        # PR-2: run-requested-batch.sh вызывает помощник состояния из того же каталога scripts/.
+        shutil.copy(ROOT / "scripts" / "batch_run_state.py", self.mc / "scripts" / "batch_run_state.py")
         self._write_exe(self.mc / "scripts" / "run-batch.sh", STUB_BATCH)
         (self.mc / "deploy" / "batch-request.json").write_text(
             '{"id": "%s", "count": 1, "topic": "AI tools", "profile": "saas"}' % REQ_ID,

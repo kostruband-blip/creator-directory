@@ -139,12 +139,33 @@ export SITE_ORIGIN
 mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 
 DONE="$MC_DATA/.last-batch-request-id"
+# PR-2: состояние попытки рядом с DONE. DONE пишется только после успешной партии и публикации.
+STATE_FILE="$MC_DATA/.batch-run-state.json"
+BRS_PY="$MC_ROOT/.venv/bin/python"
+BRS="$MC_ROOT/scripts/batch_run_state.py"
+# Лимит попыток и пауза между повторами неуспешной заявки: cron запускается каждые 2 минуты,
+# без ограничения один сбой партии перезапускал бы её бесконечно (расход квот Gemini).
+BATCH_MAX_ATTEMPTS="${MC_BATCH_MAX_ATTEMPTS:-2}"
+BATCH_RETRY_COOLDOWN_SEC="${MC_BATCH_RETRY_COOLDOWN_SEC:-1800}"
 
 PREV=$(cat "$DONE" 2>/dev/null || true)
 [ -n "$REQ_ID" ] && [ "$REQ_ID" != "$PREV" ] || exit 0
 
 flock -n "$MC_DATA/megacatalog.lock" bash -c "
-  echo \"$REQ_ID\" > \"$DONE\"
+  # PR-2: маркер DONE здесь НЕ пишется (раньше писался до запуска: сбой партии считался выполненным).
+  # Решение о запуске принимается под flock: параллельный запуск состояние не перезаписывает.
+  _dec=\$(\"$BRS_PY\" \"$BRS\" decide \"$STATE_FILE\" \"$REQ_ID\" \"$DONE\" \"$BATCH_MAX_ATTEMPTS\" \"$BATCH_RETRY_COOLDOWN_SEC\") || _dec=\"ERROR 0\"
+  _act=\${_dec%% *}
+  _att=\${_dec##* }
+  case \"\$_act\" in
+    DONE) echo \"BATCH_SKIPPED: request_id=$REQ_ID reason=done\"; exit 0 ;;
+    COOLDOWN) echo \"BATCH_SKIPPED: request_id=$REQ_ID reason=cooldown attempts=\$_att\"; exit 0 ;;
+    EXHAUSTED) echo \"BATCH_SKIPPED: request_id=$REQ_ID reason=retry_exhausted attempts=\$_att max=$BATCH_MAX_ATTEMPTS\"; exit 0 ;;
+    RUN|RECOVER|RETRY) echo \"BATCH_START: request_id=$REQ_ID action=\$_act attempt=\$((\$_att + 1))\" ;;
+    *) echo \"BATCH_STATE_ERROR: request_id=$REQ_ID decide=\$_dec\"; exit 1 ;;
+  esac
+  _attempt=\$((\$_att + 1))
+  \"$BRS_PY\" \"$BRS\" write \"$STATE_FILE\" \"$REQ_ID\" started - \"\$_attempt\" \$\$ || { echo \"BATCH_STATE_ERROR: write started failed request_id=$REQ_ID\"; exit 1; }
   # A.2: перехватываем реальный код завершения пакета (set +e), пускаем
   # отчёт, и только затем выходим с исходным BATCH_RC. Никакого безусловного
   # || true — код сбоя пакета не теряется.
@@ -178,6 +199,18 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
   else
     echo \"PUBLISH_FAILED: request_id=$REQ_ID rc=\$_pub_rc started=\$_pub_start finished=\$_pub_end\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
   fi
+  # PR-2: финализация. DONE — только при BATCH_RC=0 и публикации без ошибки. Порядок: сначала
+  # маркер DONE (атомарно), затем состояние finished/ok. Иначе — finished/failed (повтор разрешён).
+  _run_outcome=failed
+  if [ \"\$BATCH_RC\" -eq 0 ] && [ \"\$_pub_rc\" -eq 0 ]; then
+    if \"$BRS_PY\" \"$BRS\" done \"$DONE\" \"$REQ_ID\" && \"$BRS_PY\" \"$BRS\" write \"$STATE_FILE\" \"$REQ_ID\" finished ok \"\$_attempt\" \$\$; then
+      _run_outcome=ok
+    fi
+  fi
+  if [ \"\$_run_outcome\" != ok ]; then
+    \"$BRS_PY\" \"$BRS\" write \"$STATE_FILE\" \"$REQ_ID\" finished failed \"\$_attempt\" \$\$ || echo \"BATCH_STATE_ERROR: write finished/failed request_id=$REQ_ID\"
+  fi
+  echo \"BATCH_FINALIZE: request_id=$REQ_ID outcome=\$_run_outcome batch_rc=\$BATCH_RC publish_rc=\$_pub_rc\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
   if [ \"\$BATCH_RC\" -ne 0 ]; then
     echo \"RUN_RESULT: failed batch_rc=\$BATCH_RC publish_rc=\$_pub_rc request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
     exit \"\$BATCH_RC\"
