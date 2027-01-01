@@ -7,6 +7,7 @@ import { verifyClaim } from "../src/lib/fact-checker.mjs";
 import { reviewCardSeo } from "../src/lib/seo-reviewer.mjs";
 import { evaluateQualityGate } from "../src/lib/quality-gate.mjs";
 import { publicationStatus } from "./publication-status.mjs";
+import { verdictForVerifyClaim } from "./semantic-verdict.mjs";
 
 const read = (dir, name, fallback) => {
   const p = path.join(dir, name);
@@ -34,7 +35,7 @@ export function reviewSavedPublication(runDir, { trustedIds, evaluatedAt, recomp
     defaultLocale: dossier.item?.defaultLocale ?? "ru", publishedVersionId: dossier.item?.publishedVersionId ?? null };
   const sources = bundle.sources || [], evidence = bundle.evidence || [];
   const checked = (bundle.claims || []).map(c => verifyClaim(c, evidence, sources, time.slice(0, 10),
-    trusted.has(c.id) ? sem.assessments?.[c.id]?.verdict ?? "not_provided" : "not_provided"));
+    trusted.has(c.id) ? verdictForVerifyClaim(sem, runDir, c.id) : "not_provided"));
   const claims = checked.map(x => x.claim);
   let card = draft.cardVersion;
   if (recompose) {

@@ -1,0 +1,14 @@
+{
+  "description": "Общий набор случаев контракта semantic verdict. expected: каноническое значение, \"invalid\" (недопустимо) или \"absent\" (поля нет). Читают tests/test_semantic_verdict_contract.py и tests/semantic-verdict-contract.test.mjs.",
+  "cases": [
+    {"name": "entailed", "raw": "entailed", "expected": "entailed"},
+    {"name": "inconclusive", "raw": "inconclusive", "expected": "inconclusive"},
+    {"name": "contradicted", "raw": "contradicted", "expected": "contradicted"},
+    {"name": "legacy_insufficient_alias", "raw": "insufficient", "expected": "inconclusive"},
+    {"name": "case_and_spaces", "raw": "  Entailed ", "expected": "entailed"},
+    {"name": "unknown_value", "raw": "maybe", "expected": "invalid"},
+    {"name": "empty_string", "raw": "", "expected": "invalid"},
+    {"name": "not_provided_is_not_written", "raw": "not_provided", "expected": "invalid"},
+    {"name": "verdict_absent", "raw": null, "expected": "absent"}
+  ]
+}
