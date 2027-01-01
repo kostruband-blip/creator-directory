@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
-from research.discovery_safety import unsafe_error_detail
+from research.discovery_safety import unsafe_error_detail, safe_error_message, UnsafeURL
 
 from discovery.candidate_queue import CandidateQueue
 from research.research_engine import (
@@ -452,6 +452,34 @@ def stop_reason_code(fetch_results) -> str | None:
     return None
 
 
+def fetch_failure_fields(error) -> dict:
+    """Безопасные поля диагностики сбоя для строки fetch_results (PR 7).
+
+    error_type    — тип исходного исключения. Для обёртки fetch_page (RuntimeError) — тип причины.
+    error_detail  — короткое безопасное сообщение причины (для UnsafeURL — санитизированный отказ).
+                    Пусто, если сообщения нет: текст не выдумывается.
+    failure_stage — транспортный этап последней неуспешной попытки: direct / fallback;
+                    fetch — исключение вне fetch_page.
+    Неизвестные исключения остаются под своим именем и не относятся к сети.
+    """
+    page = getattr(error, "page", None)
+    attempts = [a for a in (page.get("attempts") or []) if isinstance(a, dict)] if isinstance(page, dict) else []
+    failing = [a for a in attempts if a.get("error")]
+    last = failing[-1] if failing else {}
+    if hasattr(error, "cause_error_type"):
+        cause_type, cause_message = error.cause_error_type, getattr(error, "cause_message", "") or ""
+    else:
+        cause_type = last.get("error") or type(error).__name__
+        cause_message = safe_error_message(error) if not last else ""
+    if isinstance(error, UnsafeURL):
+        cause_type = "UnsafeURL"
+        cause_message = unsafe_error_detail(error) or cause_message
+    out = {"error_type": cause_type, "failure_stage": last.get("via") or "fetch"}
+    if cause_message:
+        out["error_detail"] = cause_message
+    return out
+
+
 def fetch_page(url: str, *args, **kwargs):
     """The sole direct/proxy retry owner. Never infer HTTP status from digits."""
     import time
@@ -493,6 +521,7 @@ def fetch_page(url: str, *args, **kwargs):
     except Exception as error:
         target_status = extract_http_status(error)
         fallback_reason = type(error).__name__
+        cause_type, cause_message = type(error).__name__, safe_error_message(error)
         body = b""
         if isinstance(error, urllib.error.HTTPError):
             try:
@@ -522,6 +551,7 @@ def fetch_page(url: str, *args, **kwargs):
         failed.proxy_http_status = None
         failed.code = target_status
         failed.request_id = request_id
+        failed.cause_error_type, failed.cause_message = cause_type, cause_message
         failed.page = {"request_id":request_id,"requested_url":url,"final_url":None,
             "target_http_status":target_status,"proxy_http_status":None,
             "attempts":attempts,"_attempt_pages":attempt_pages}
@@ -554,6 +584,7 @@ def fetch_page(url: str, *args, **kwargs):
         failed.target_http_status = target_status
         failed.proxy_http_status = proxy_status
         failed.request_id = fallback_attempt_rid
+        failed.cause_error_type, failed.cause_message = type(error).__name__, safe_error_message(error)
         failed.parent_request_id = request_id
         failed.root_request_id = request_id
         failed.page = {"request_id":fallback_attempt_rid,"parent_request_id":request_id,"root_request_id":request_id,
