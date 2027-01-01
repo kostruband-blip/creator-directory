@@ -982,6 +982,34 @@ def _mc_translate_batch(texts, target_lang):
         cache_p.write_text(_json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {t: lang_map.get(keys[t], t) for t in uniq}
 
+def _mc_translate_page_text(page, lang_code):
+    """Переводит русские текстовые узлы страницы одним проходом.
+
+    Узлы собираются из исходной страницы, уникальные тексты уходят в _mc_translate_batch
+    одним вызовом, результат подставляется однократной заменой. Уже переведённый текст
+    повторно не отправляется и не сканируется.
+    """
+    import re as _re
+    _pat = _re.compile(r'>([^<>]*[А-Яа-яЁё][^<>]*)<')
+    _segs = []
+    for _raw in _pat.findall(page):
+        _s = _raw.strip()
+        if _s and "{" not in _s and _s not in _segs:
+            _segs.append(_s)
+    if not _segs:
+        return page
+    _tr = _mc_translate_batch(_segs, lang_code)
+
+    def _sub(m):
+        _inner = m.group(1)
+        _s = _inner.strip()
+        _dst = _tr.get(_s, _s) if "{" not in _s else _s
+        if not _dst or _dst == _s:
+            return m.group(0)
+        return ">" + _inner.replace(_s, _dst, 1) + "<"
+
+    return _pat.sub(_sub, page)
+
 # MC_I18N_POST_HOOK
 def _mc_build_i18n():
     import datetime as _dt, html as _html, os as _os, pathlib as _pl, re as _re
@@ -1095,41 +1123,8 @@ def _mc_build_i18n():
             for old_s, new_s in repls:
                 page = page.replace(old_s, new_s)
             if lang_code in ("uk", "en"):
-                _cds = _re.findall(r'<div class="cd">(.*?)</div>', page, flags=_re.S)
-                if _cds:
-                    _tr_cd = _mc_translate_batch(_cds, lang_code)
-                    page = _re.sub(
-                        r'(<div class="cd">)(.*?)(</div>)',
-                        lambda m: m.group(1) + _tr_cd.get(m.group(2), m.group(2)) + m.group(3),
-                        page,
-                        flags=_re.S,
-                    )
-                _nodes = [
-                    _t for _t in _re.findall(r'>([^<>]*[А-Яа-яЁё][^<>]*)<', page)
-                    if _t.strip() and "{" not in _t
-                ]
-                if _nodes:
-                    _tr_bl = _mc_translate_batch([_t.strip() for _t in _nodes], lang_code)
-                    for _src_t, _dst_t in _tr_bl.items():
-                        if _dst_t and _dst_t != _src_t:
-                            page = page.replace(f">{_src_t}<", f">{_dst_t}<")
-            if lang_code in ("uk", "en"):
-                _cds = _re.findall(r'<div class="cd">(.*?)</div>', page, flags=_re.S)
-                if _cds:
-                    _tr_cd = _mc_translate_batch(_cds, lang_code)
-                    page = _re.sub(
-                        r'(<div class="cd">)(.*?)(</div>)',
-                        lambda m: m.group(1) + _tr_cd.get(m.group(2), m.group(2)) + m.group(3),
-                        page,
-                        flags=_re.S,
-                    )
-                _item_blocks = _re.findall(r'<(p|li|h2|div class="verdict")>(.*?)</(?:p|li|h2|div)>', page, flags=_re.S)
-                _plain_texts = [b[1] for b in _item_blocks if _re.search(r'[А-Яа-яЁё]', b[1]) and "<a " not in b[1]]
-                if _plain_texts:
-                    _tr_bl = _mc_translate_batch(_plain_texts, lang_code)
-                    for _src_t, _dst_t in _tr_bl.items():
-                        if _dst_t and _dst_t != _src_t:
-                            page = page.replace(f">{_src_t}<", f">{_dst_t}<")
+                # Один проход: каждый текстовый узел переводится ровно один раз (см. _mc_translate_page_text).
+                page = _mc_translate_page_text(page, lang_code)
             sw = (
                 '<nav class="mc-lang">'
                 f'<a class="{"mc-lang-on" if lang_code == "ru" else ""}" href="/ru/{suffix}">RU</a>'
