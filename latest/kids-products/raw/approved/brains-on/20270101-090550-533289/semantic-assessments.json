@@ -1,0 +1,133 @@
+{
+  "model": "gemini-3-flash-preview",
+  "counts": {
+    "entailed": 13,
+    "inconclusive": 4
+  },
+  "assessments": {
+    "clm-3fde965d26e3": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что книга посвящена микробиому и включает упоминание клещей лица, грибков стоп и кишечных бактерий."
+    },
+    "clm-593a877458ac": {
+      "verdict": "entailed",
+      "reason": "Отрывок подтверждает еженедельное участие нового ребенка-соведущего, ответы на вопросы слушателей и участие экспертов."
+    },
+    "clm-7067b50de4f7": {
+      "verdict": "entailed",
+      "reason": "Утверждение полностью соответствует тексту о том, что платежная информация не хранится и обрабатывается через Stripe."
+    },
+    "clm-82691876b4ef": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке отсутствует информация о том, что подписка осуществляется через разделы поддержки."
+    },
+    "clm-e1c763ca1ab7": {
+      "verdict": "entailed",
+      "reason": "Утверждение точно передает смысл текста о возможности использования сайта с ограничениями при отказе от куки."
+    },
+    "clm-4f2afdf9f5ae": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что компания ориентирована на детей и любознательных взрослых."
+    },
+    "clm-6c452c856aa0": {
+      "verdict": "entailed",
+      "reason": "В тексте прямо указано, что одной из целей создания шоу было общение с детьми на равных (не свысока)."
+    },
+    "clm-b239d9b745e4": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что подкаст предназначен для любознательных детей и взрослых."
+    },
+    "clm-6224975086b7": {
+      "verdict": "entailed",
+      "reason": "Текст прямо называет шоу программой для всей семьи."
+    },
+    "clm-421c771d4798": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что отправка данных означает согласие на получение информации о программах, и указывает на возможность отписки через ссылку в письме."
+    },
+    "clm-f6bc98dc1305": {
+      "verdict": "entailed",
+      "reason": "В тексте упоминаются «неприятные» (gross) темы, включая плотоядные растения, лицевых клещей и процессы в кишечнике (fart factory)."
+    },
+    "clm-cbf4b4736189": {
+      "verdict": "entailed",
+      "reason": "Выдержка прямо указывает, что при несогласии с политикой конфиденциальности пользователь должен немедленно покинуть сайт."
+    },
+    "clm-e6b36fb93b87": {
+      "verdict": "inconclusive",
+      "reason": "В предоставленном тексте не упоминаются Google Analytics и TikTok Pixel, хотя они указаны в утверждении."
+    },
+    "clm-5cd3c31d5495": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что Facebook хранит переданные данные на срок до 2 лет."
+    },
+    "clm-ee30417d17d5": {
+      "verdict": "inconclusive",
+      "reason": "В отрывке не уточняется, что темы скрыты именно от участников (дебатеров) и зрителей; фраза «top secret» носит общий характер."
+    },
+    "clm-5b8222dfe056": {
+      "verdict": "inconclusive",
+      "reason": "В тексте не указано, что покупка дополнения возможна *исключительно* во время оформления заказа."
+    },
+    "clm-db365818e096": {
+      "verdict": "entailed",
+      "reason": "Отрывок прямо подтверждает, что в материалах рассматривается вопрос о влиянии игрушек на концентрацию или отвлечение в классах."
+    }
+  },
+  "diagnostics": {
+    "clm-298621c57806": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-3f52a88d0cc2": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-84c7e7edd137": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-92ab1ecb5e92": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-9e5d0da8b7bb": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-12d5bfbec497": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-bd5e4c702414": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-a7d5d09f2456": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-2656fb145ca0": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    }
+  }
+}

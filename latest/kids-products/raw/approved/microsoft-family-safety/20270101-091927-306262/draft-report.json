@@ -1,0 +1,120 @@
+{
+  "slug": "microsoft-family-safety",
+  "itemName": "Microsoft Family Safety",
+  "runId": "20270101-091927-306262",
+  "evaluatedAt": "2027-01-01T09:21:24Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 1,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 4,
+    "run_id": "20270101-091927-306262"
+  },
+  "publishable": false,
+  "supportedCount": 10,
+  "rejectedCount": 1,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 11,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 10,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Это приложение поможет родителям спокойнее относиться к детскому гаджетам. С его помощью удобно присматривать за цифровой активностью ребёнка дома и в дороге.",
+    "pros": [
+      "Можно настраивать лимиты экранного времени для конкретных приложений, игр и устройств.",
+      "Фильтры помогают блокировать недетские сайты, игры и нежелательный контент в поисковиках.",
+      "Управлять всеми семейными настройками можно прямо со своего смартфона на Android или iOS."
+    ],
+    "tradeoffs": [
+      "Лимиты для самих устройств работают только на Windows и Xbox, а для игр и приложений — ещё и на Android.",
+      "Фильтры для сайтов и поиска работают только в браузере Microsoft Edge.",
+      "Все остальные популярные браузеры автоматически блокируются, чтобы веб-фильтры работали правильно."
+    ],
+    "verdict": "Сервис отлично подойдёт семьям, где дети пользуются Windows, Xbox и Android. Тем, кто привык к другим браузерам, стоит учесть обязательное использование Microsoft Edge.",
+    "faq": [
+      {
+        "q": "А с каких телефонов можно управлять всеми этими ограничениями?",
+        "a": "Настраивать всё можно через приложение Microsoft Family Safety, которое устанавливается на смартфоны с Android и iOS."
+      },
+      {
+        "q": "На каких устройствах получится ограничить время в играх?",
+        "a": "Контролировать время в приложениях и играх можно на компьютерах с Windows, консолях Xbox и устройствах на Android."
+      },
+      {
+        "q": "Что будет с привычными браузерами на устройствах ребёнка?",
+        "a": "Чтобы веб-фильтры работали корректно, другие часто используемые браузеры будут заблокированы, а поиск и сайты открываются через Microsoft Edge."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 10. Подтверждённых шагов сценариев нет. Источников загружено: 17; проверено 2027-01-01.",
+    "claim_verification": {
+      "supported_claims": 10
+    },
+    "run_id": "20270101-091927-306262",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-4c0682032bf5",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Приложение Microsoft Family Safety разработано для помощи семьям в создании здоровых цифровых привычек и защите близких с помощью цифровых функций семейной безопасности. Это позволяет родителям настраивать параметры экранного времени и фильтры контента для устройств своих детей.",
+      "reason": "Выдержка подтверждает общую цель создания здоровых привычек и защиты семьи, но не содержит информации о конкретных настройках экранного времени и фильтрах контента для детей."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-microsoft-family-safety-1",
+    "itemId": "microsoft-family-safety",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Microsoft Family Safety: draft v1 (10 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-d4b26fe14e50",
+      "clm-5896dfd77233",
+      "clm-3c82a326f444",
+      "clm-065a2db1bb1f",
+      "clm-70e513092a98",
+      "clm-26e7a76baa6d",
+      "clm-c76220a56035",
+      "clm-9e3e16a504e7",
+      "clm-5244a13ecc58",
+      "clm-1188e1379bda"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2027-01-01T09:21:24Z"
+  }
+}

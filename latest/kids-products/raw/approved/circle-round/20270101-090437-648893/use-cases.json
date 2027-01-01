@@ -1,0 +1,198 @@
+{
+  "run_id": "20270101-090437-648893",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет занять ребенка качественным аудиоконтентом, который не просто развлекает, но и учит важному.",
+      "target_user": "Родитель ребенка в возрасте от 3 до 103 лет",
+      "workflow": [
+        "Включить подкаст WBUR Circle Round, в котором тщательно отобранные народные сказки со всего мира адаптированы в радиоспектакли, богатые звуками и музыкой.",
+        "Прослушать 15-25 минутный эпизод, исследующий такие важные темы, как доброта, упорство и щедрость.",
+        "Обсудить с ребенком завершающее выпуск упражнение, которое вдохновляет на глубокий разговор между детьми и взрослыми."
+      ],
+      "expected_output": "Ребенок слушает увлекательную сказку со звездным актерским составом, знакомится с важными жизненными ценностями и участвует в развивающей беседе со взрослым.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.wbur.org/podcasts/circleround",
+          "source_type": "official",
+          "exact_quote": "WBUR's Circle Round adapts carefully selected folktales from around the world into sound- and music-rich radio plays for kids ages 3-103. Each 15 to 25-minute episode explores important issues like kindness, persistence and generosity. And each episode ends with an activity that inspires a deeper conversation between children and grown-ups.",
+          "supports": "Описывает суть подкаста Circle Round, его длительность, целевую аудиторию и завершающее упражнение для разговора.",
+          "request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+          "run_id": "20270101-090437-648893",
+          "material_id": "5266b426dca48d71df84aa1f4a6af8ee1fe7ba868cf9d5cf48f950be535288a5",
+          "body_sha256": "14d2f2edbf6795b40b629429f646c10f25333decbaed7ac36e187d185d384d5a",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+            "run_id": "20270101-090437-648893",
+            "attempt_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+            "url": "https://www.wbur.org/podcasts/circleround",
+            "requested_url": "https://www.wbur.org/podcasts/circleround",
+            "final_url": "https://www.wbur.org/podcasts/circleround",
+            "via": "direct",
+            "transport_url": "https://www.wbur.org/podcasts/circleround",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "293545",
+              "ETag": "W/\"9xuap9i5ps6af7\"",
+              "Date": "Fri, 01 Jan 2027 09:04:40 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "293545",
+              "ETag": "W/\"9xuap9i5ps6af7\"",
+              "Date": "Fri, 01 Jan 2027 09:04:40 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 293545,
+            "sha256": "14d2f2edbf6795b40b629429f646c10f25333decbaed7ac36e187d185d384d5a",
+            "body_file": "/var/lib/megacatalog-kids-products/research/circle-round/gemini-runs/20270101-090437-648893/raw-http/20270101-090437-648893-b0137ca29580e5c9fda4-412410db9bcc963976ac60e6f460b8e999cc-2a15df480b813673-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:04:41Z",
+            "elapsed_ms": 1050,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b90474d9cb79ddaf8e438ca173411b27a948cc1cc63a5c09d4b8673c1503306a",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 2
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Поклонник подкаста хочет стать частью сообщества суперфанатов и получать больше любимого контента.",
+      "target_user": "Активный слушатель и фанат подкаста",
+      "workflow": [
+        "Зайти на страницу подкаста Circle Round на сайте WBUR.",
+        "Найти раздел, посвященный вступлению в клуб.",
+        "Зарегистрироваться в Circle Round Club для суперфанатов."
+      ],
+      "expected_output": "Получение доступа к дополнительным материалам и вещам любимого подкаста в качестве суперфаната.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.29)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.80)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.wbur.org/podcasts/circleround",
+          "source_type": "official",
+          "exact_quote": "Join The Circle Round Club Calling all Super Fans! Join the Circle Round Club and enjoy more of all your favorite things Circle Round.",
+          "supports": "Подтверждает существование клуба для суперфанатов Circle Round Club.",
+          "request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+          "run_id": "20270101-090437-648893",
+          "material_id": "5266b426dca48d71df84aa1f4a6af8ee1fe7ba868cf9d5cf48f950be535288a5",
+          "body_sha256": "14d2f2edbf6795b40b629429f646c10f25333decbaed7ac36e187d185d384d5a",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+            "run_id": "20270101-090437-648893",
+            "attempt_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090437-648893:b0137ca29580e5c9fda4:412410db9bcc963976ac60e6f460b8e999cc1a6d58fd8aa42378c4322cff5f01:circle-round:0",
+            "url": "https://www.wbur.org/podcasts/circleround",
+            "requested_url": "https://www.wbur.org/podcasts/circleround",
+            "final_url": "https://www.wbur.org/podcasts/circleround",
+            "via": "direct",
+            "transport_url": "https://www.wbur.org/podcasts/circleround",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "293545",
+              "ETag": "W/\"9xuap9i5ps6af7\"",
+              "Date": "Fri, 01 Jan 2027 09:04:40 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "293545",
+              "ETag": "W/\"9xuap9i5ps6af7\"",
+              "Date": "Fri, 01 Jan 2027 09:04:40 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 293545,
+            "sha256": "14d2f2edbf6795b40b629429f646c10f25333decbaed7ac36e187d185d384d5a",
+            "body_file": "/var/lib/megacatalog-kids-products/research/circle-round/gemini-runs/20270101-090437-648893/raw-http/20270101-090437-648893-b0137ca29580e5c9fda4-412410db9bcc963976ac60e6f460b8e999cc-2a15df480b813673-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:04:41Z",
+            "elapsed_ms": 1050,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b90474d9cb79ddaf8e438ca173411b27a948cc1cc63a5c09d4b8673c1503306a",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "The Lion's Roar newsletter",
+        "candidate_name": "The Lion's Roar newsletter",
+        "candidate_url": null,
+        "source_url": "https://www.wbur.org/podcasts/circleround",
+        "checked_at": "2027-01-01T09:10:50Z",
+        "quote": "Sign up for The Lion's Roar newsletter! We couldn't make our public media podcast happen without you and we’re excited to stay in touch!",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "run_id": "20270101-091721-933092",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок слишком долго сидит в телефоне, и это мешает учебе или сну, а постоянные просьбы отложить гаджет приводят к спорам.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Открыть настройки лимитов времени в приложении Family Link.",
+        "Установить дневную норму использования устройства (например, 2 часа в день).",
+        "Настроить расписание «времени сна» (Downtime), чтобы телефон автоматически блокировался на ночь."
+      ],
+      "expected_output": "Устройство ребенка блокируется автоматически при достижении лимита или наступлении времени сна.",
+      "required_features": [
+        "Screen time limits",
+        "Downtime & school time off",
+        "Schedules"
+      ],
+      "limitations": [
+        "Функции ограничения времени не будут работать на iOS-устройствах ребенка или в веб-браузере."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.57)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://families.google/familylink/",
+          "source_type": "official",
+          "exact_quote": "Set screen time limits Find the screen time that works best for your child. Family Link gives parents the tools they need to create a safer online experience for their kids and empower them to build healthy digital habits together.",
+          "supports": "Возможность установки лимитов экранного времени.",
+          "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+          "run_id": "20270101-091721-933092",
+          "material_id": "d2b2f1636019b864b4feccb8a850212da79e515f889c1fdcc725b97b39a12c46",
+          "body_sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "run_id": "20270101-091721-933092",
+            "attempt_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "url": "https://families.google/familylink/",
+            "requested_url": "https://families.google/familylink/",
+            "final_url": "https://families.google/familylink/",
+            "via": "direct",
+            "transport_url": "https://families.google/familylink/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 154870,
+            "sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+            "body_file": "/var/lib/megacatalog-kids-products/research/google-family-link/gemini-runs/20270101-091721-933092/raw-http/20270101-091721-933092-2853c346ddd1518f9c2e-17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0-5cf269b429808f56-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:17:22Z",
+            "elapsed_ms": 82,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ad9ffd40950b24d4d97d4f4060513788e1a26bc71be343623cb2214c7d1cd33c",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 2
+        },
+        {
+          "source_url": "https://families.google/familylink/",
+          "source_type": "official",
+          "exact_quote": "Downtime & school time off Schedules",
+          "supports": "Наличие функции блокировки по расписанию и времени сна.",
+          "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+          "run_id": "20270101-091721-933092",
+          "material_id": "d2b2f1636019b864b4feccb8a850212da79e515f889c1fdcc725b97b39a12c46",
+          "body_sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "run_id": "20270101-091721-933092",
+            "attempt_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "url": "https://families.google/familylink/",
+            "requested_url": "https://families.google/familylink/",
+            "final_url": "https://families.google/familylink/",
+            "via": "direct",
+            "transport_url": "https://families.google/familylink/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 154870,
+            "sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+            "body_file": "/var/lib/megacatalog-kids-products/research/google-family-link/gemini-runs/20270101-091721-933092/raw-http/20270101-091721-933092-2853c346ddd1518f9c2e-17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0-5cf269b429808f56-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:17:22Z",
+            "elapsed_ms": 82,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ad9ffd40950b24d4d97d4f4060513788e1a26bc71be343623cb2214c7d1cd33c",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 2
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Нужно контролировать, какие игры и программы скачивает ребенок, чтобы он не установил что-то взрослое или слишком дорогое.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Включить в настройках Family Link функцию одобрения новых приложений.",
+        "Получить уведомление на свой смартфон, когда ребенок попытается скачать что-то из Google Play.",
+        "Изучить запрос и нажать «Одобрить» или «Отклонить» прямо со своего устройства."
+      ],
+      "expected_output": "Ребенок может устанавливать только те приложения, которые разрешил родитель.",
+      "required_features": [
+        "App approvals & restrictions",
+        "Manage your child’s apps"
+      ],
+      "limitations": [
+        "Управление приложениями недоступно, если ребенок использует iOS-устройство."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.62)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://families.google/familylink/",
+          "source_type": "official",
+          "exact_quote": "Family Link allows you to block inappropriate sites, require approval for new apps, and manage permissions.",
+          "supports": "Функция одобрения новых приложений и блокировки нежелательных.",
+          "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+          "run_id": "20270101-091721-933092",
+          "material_id": "d2b2f1636019b864b4feccb8a850212da79e515f889c1fdcc725b97b39a12c46",
+          "body_sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "run_id": "20270101-091721-933092",
+            "attempt_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "url": "https://families.google/familylink/",
+            "requested_url": "https://families.google/familylink/",
+            "final_url": "https://families.google/familylink/",
+            "via": "direct",
+            "transport_url": "https://families.google/familylink/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 154870,
+            "sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+            "body_file": "/var/lib/megacatalog-kids-products/research/google-family-link/gemini-runs/20270101-091721-933092/raw-http/20270101-091721-933092-2853c346ddd1518f9c2e-17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0-5cf269b429808f56-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:17:22Z",
+            "elapsed_ms": 82,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ad9ffd40950b24d4d97d4f4060513788e1a26bc71be343623cb2214c7d1cd33c",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 2
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Ребенок сам идет из школы или на кружок, и родитель хочет знать, что он не потерялся и благополучно добрался до места.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Открыть вкладку «Местоположение» в приложении Family Link, чтобы увидеть ребенка на карте.",
+        "Настроить уведомления о прибытии или уходе из определенных мест (например, школы).",
+        "При необходимости удаленно включить звонок на устройстве ребенка, если он не берет трубку."
+      ],
+      "expected_output": "Родитель видит актуальную геопозицию ребенка и получает автоматические алерты о его перемещениях.",
+      "required_features": [
+        "See where they are",
+        "Get notifications and alerts",
+        "Ring devices"
+      ],
+      "limitations": [
+        "Устройство ребенка должно быть включено, недавно активно и подключено к интернету для передачи координат."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "step_not_supported:claim_id_not_bound(lexical=0.38)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://families.google/familylink/",
+          "source_type": "official",
+          "exact_quote": "With Family Link, you can locate your children on one map, as long as they’re carrying their device.** Get notifications and alerts Family Link delivers critical notifications including when your child arrives or leaves a certain location.",
+          "supports": "Отслеживание местоположения и уведомления о прибытии/уходе.",
+          "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+          "run_id": "20270101-091721-933092",
+          "material_id": "d2b2f1636019b864b4feccb8a850212da79e515f889c1fdcc725b97b39a12c46",
+          "body_sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "run_id": "20270101-091721-933092",
+            "attempt_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "url": "https://families.google/familylink/",
+            "requested_url": "https://families.google/familylink/",
+            "final_url": "https://families.google/familylink/",
+            "via": "direct",
+            "transport_url": "https://families.google/familylink/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 154870,
+            "sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+            "body_file": "/var/lib/megacatalog-kids-products/research/google-family-link/gemini-runs/20270101-091721-933092/raw-http/20270101-091721-933092-2853c346ddd1518f9c2e-17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0-5cf269b429808f56-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:17:22Z",
+            "elapsed_ms": 82,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ad9ffd40950b24d4d97d4f4060513788e1a26bc71be343623cb2214c7d1cd33c",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "Ребенок забыл пароль от своего аккаунта или нужно быстро изменить его личные данные без доступа к его телефону.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Зайти в раздел «Настройки аккаунта» ребенка через свое приложение Family Link.",
+        "Выбрать опцию изменения или сброса пароля.",
+        "Ввести новый пароль, который сразу применится к аккаунту ребенка."
+      ],
+      "expected_output": "Пароль изменен удаленно, доступ к аккаунту восстановлен.",
+      "required_features": [
+        "Secure their account",
+        "Change password"
+      ],
+      "limitations": [
+        "Для управления аккаунтом родитель должен использовать личный аккаунт Google (не рабочий и не учебный)."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://families.google/familylink/",
+          "source_type": "official",
+          "exact_quote": "As a parent, you can help change or reset your child’s password if they forget it, edit their personal information or even delete their account if you feel necessary.",
+          "supports": "Удаленное управление паролем и данными аккаунта.",
+          "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+          "run_id": "20270101-091721-933092",
+          "material_id": "d2b2f1636019b864b4feccb8a850212da79e515f889c1fdcc725b97b39a12c46",
+          "body_sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "run_id": "20270101-091721-933092",
+            "attempt_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-091721-933092:2853c346ddd1518f9c2e:17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0c1348192bdfa0013dbef631db680:google-family-link:0",
+            "url": "https://families.google/familylink/",
+            "requested_url": "https://families.google/familylink/",
+            "final_url": "https://families.google/familylink/",
+            "via": "direct",
+            "transport_url": "https://families.google/familylink/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "154870",
+              "Last-Modified": "Mon, 14 Dec 2026 07:28:00 GMT",
+              "Date": "Fri, 01 Jan 2027 09:17:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 154870,
+            "sha256": "a9ddfcc4de1c5889ca5ad218d1e0c1f202604746f684f8ca184f7ba2f7ead3ac",
+            "body_file": "/var/lib/megacatalog-kids-products/research/google-family-link/gemini-runs/20270101-091721-933092/raw-http/20270101-091721-933092-2853c346ddd1518f9c2e-17aaf8c8ef8c5c78f0425d9dbc9aaa93b1d0-5cf269b429808f56-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:17:22Z",
+            "elapsed_ms": 82,
+            "error": null,
+            "outcome": "received",
+            "url_id": "ad9ffd40950b24d4d97d4f4060513788e1a26bc71be343623cb2214c7d1cd33c",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          },
+          "ambiguous_quote": true,
+          "quote_occurrences": 2
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Веб-версия Family Link",
+        "candidate_name": "Веб-версия Family Link",
+        "candidate_url": null,
+        "source_url": "https://families.google/familylink/faq/",
+        "checked_at": "2027-01-01T09:21:16Z",
+        "quote": "Don't have a smartphone? You can set up supervision online. Learn more",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

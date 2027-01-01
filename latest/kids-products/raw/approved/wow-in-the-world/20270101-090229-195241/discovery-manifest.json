@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-090229-195241",
+  "files": [
+    "discovery-files.json",
+    "url-registry.json",
+    "discovery-coverage.json",
+    "discovery-config.json",
+    "discovery-urls.jsonl",
+    "discovery-origins.jsonl",
+    "discovery-events.jsonl"
+  ],
+  "robots": [
+    {
+      "url": "https://www.npr.org/robots.txt",
+      "status": "robots_parsed",
+      "request_id": "b1d996587c4602715523af347ff31a49229f9724e52a98a2dcfcabe675fcb451",
+      "raw_http": {
+        "sha256": "6564584f1b7342eeaa778863dd1078ba205672def8bdc7546e1883c9b7716de7",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/b1d996587c4602715523af347ff31a49229f9724e52a98a2dcfcabe675fcb451-d8ac1dc27d88fd16-0.body",
+        "bytes": 4780,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://googlecrawl.npr.org/robots.txt",
+      "status": "robots_denied",
+      "request_id": "36de62ab0d25879692ba3f8d99e64999ce6b939980df3de187cd6a78b2114e46",
+      "raw_http": {
+        "sha256": "119aa1705b37b6b6def364a305c0d92745232563d6bf4d54741a213ff66b6b25",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/36de62ab0d25879692ba3f8d99e64999ce6b939980df3de187cd6a78b2114e46-cc06aa76934704e0-0.body",
+        "bytes": 243,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://ondemand.npr.org/robots.txt",
+      "status": "robots_missing_no_rules",
+      "request_id": "afd8a042b476c943739de165a9c03d7d7b5bdb7d1cb8514f9dc0d6f6b4660737",
+      "raw_http": {
+        "sha256": "493fda53120050f85836032324409be6c6484f90a0755ae0c6a673ba7626818b",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/afd8a042b476c943739de165a9c03d7d7b5bdb7d1cb8514f9dc0d6f6b4660737-1186f0d78e94901b-0.body",
+        "bytes": 10,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://help.npr.org/robots.txt",
+      "status": "robots_parsed",
+      "request_id": "36cd37b40b28992e2acc895c50ab35dce1d7bb5a6b7b8f56f618fbfc1981c968",
+      "raw_http": {
+        "sha256": "e96074480bce7f82939722f2b833451188c4671fd25677548c1db6e1c90e8db3",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/36cd37b40b28992e2acc895c50ab35dce1d7bb5a6b7b8f56f618fbfc1981c968-11e9b0209b0608d4-0.body",
+        "bytes": 241,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://media.npr.org/robots.txt",
+      "status": "robots_parsed",
+      "request_id": "b09bb8d9b3cc685b931d63b3c9bf5bc343e13c077059b5ea7886f6beb046731d",
+      "raw_http": {
+        "sha256": "409895e333429b5636b6e618c9e83c9230457b2e92dd6596033f4b8d73c785ac",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/b09bb8d9b3cc685b931d63b3c9bf5bc343e13c077059b5ea7886f6beb046731d-3fd1a6344dea9128-0.body",
+        "bytes": 149,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://app.npr.org/robots.txt",
+      "status": "robots_unknown",
+      "request_id": "928cf74d3c19b80e2504d4a9e0e51da980b24b89144efb34e48e6658ad547f29",
+      "raw_http": {
+        "sha256": "cb3fa9088cd2afa27cb28fc9ca9da5abe309019685632e57b44564d32003d7a7",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/928cf74d3c19b80e2504d4a9e0e51da980b24b89144efb34e48e6658ad547f29-432d5ea4b469c342-1.body",
+        "bytes": 96652,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://feeds.npr.org/robots.txt",
+      "status": "robots_missing_no_rules",
+      "request_id": "bc84b9400cf4c1bd7906c53e15477740136fd84171ae254cbb219defcc4c492e",
+      "raw_http": {
+        "sha256": "493fda53120050f85836032324409be6c6484f90a0755ae0c6a673ba7626818b",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/bc84b9400cf4c1bd7906c53e15477740136fd84171ae254cbb219defcc4c492e-bdcfc156def334c6-0.body",
+        "bytes": 10,
+        "save_error": null
+      }
+    }
+  ],
+  "sitemaps": [
+    {
+      "url": "https://googlecrawl.npr.org/standard/sitemap_index.xml",
+      "status": "robots_blocked_or_unknown",
+      "discovery_method": null,
+      "entries": 0,
+      "request_id": null,
+      "raw_http": null
+    },
+    {
+      "url": "https://googlecrawl.npr.org/news/sitemap_news.xml",
+      "status": "robots_blocked_or_unknown",
+      "discovery_method": null,
+      "entries": 0,
+      "request_id": null,
+      "raw_http": null
+    },
+    {
+      "url": "https://googlecrawl.npr.org/video/sitemap_index.xml",
+      "status": "robots_blocked_or_unknown",
+      "discovery_method": null,
+      "entries": 0,
+      "request_id": null,
+      "raw_http": null
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap.xml",
+      "status": "parsed",
+      "discovery_method": "robots_sitemap",
+      "entries": 42,
+      "request_id": "80f06c9a987b92a0b9e1587a59f1f83feac5bcb848eaa0ca3b69d1839ae6cf58",
+      "raw_http": {
+        "sha256": "98cdea506a420dfb4fcf5ced3dc8db7de5752a74bc1320cb6895713122e5a014",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/80f06c9a987b92a0b9e1587a59f1f83feac5bcb848eaa0ca3b69d1839ae6cf58-fc3202751a928076-0.body",
+        "bytes": 5502,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/sitemap.xml",
+      "status": "unavailable",
+      "discovery_method": "standard_sitemap",
+      "entries": 0,
+      "request_id": "bbc0e4afcef71924909e1d66f584c320f96daaf30ebbceee934d96523d306aeb",
+      "raw_http": {
+        "sha256": "df7811cce71a92437521db211df178cda3c3f6ffe5392b553d15feda992e3137",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/bbc0e4afcef71924909e1d66f584c320f96daaf30ebbceee934d96523d306aeb-d687e6d8ab37a747-0.body",
+        "bytes": 125066,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/sitemap_index.xml",
+      "status": "unavailable",
+      "discovery_method": "standard_sitemap",
+      "entries": 0,
+      "request_id": "794d9e27439987c7fad3ded7083b138696c0177d6665d73fd4abf5796bdfca04",
+      "raw_http": {
+        "sha256": "ebe67aae0989b466943701e1d813d9f14c548835ebf5dd14e7874de69217a308",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/794d9e27439987c7fad3ded7083b138696c0177d6665d73fd4abf5796bdfca04-a3fd4b76fcd90ff9-0.body",
+        "bytes": 125072,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/sitemap-index.xml",
+      "status": "unavailable",
+      "discovery_method": "standard_sitemap",
+      "entries": 0,
+      "request_id": "d57d885c365da0f7224ecf360a5ca580ca22223b2c91e318027e7b3b9839b323",
+      "raw_http": {
+        "sha256": "0c9197cd31d862e6086bb4c52339aed453fe4ecb0c9da4ce77e9b956cedc808b",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/d57d885c365da0f7224ecf360a5ca580ca22223b2c91e318027e7b3b9839b323-b4451a7d915f839d-0.body",
+        "bytes": 125072,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202105.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7,
+      "request_id": "eba62cfc4a3c2c8c2f0696b9b608e7cd4953abae27b2b7293199fe690ff14138",
+      "raw_http": {
+        "sha256": "5da3277d15895b13345129307ac424e0109db70b11ab55e7c67a5a0bd239abd2",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/eba62cfc4a3c2c8c2f0696b9b608e7cd4953abae27b2b7293199fe690ff14138-88d3c17263aec575-0.body",
+        "bytes": 1653,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202106.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 11,
+      "request_id": "482714ca56851cc3ac938d5e169abd7ef06b34183dbdef1185fc180dd8f8e961",
+      "raw_http": {
+        "sha256": "69104cf07900f5d5b0b8f9fb573f97ed02e06956e78bbbea36b881b0e6dd363c",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/482714ca56851cc3ac938d5e169abd7ef06b34183dbdef1185fc180dd8f8e961-2c5b77a624b323a1-0.body",
+        "bytes": 1954,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202107.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 18,
+      "request_id": "f170ddfb68b56fde8c0a677f7b9de89f01997220e62d600284b4d2693417af35",
+      "raw_http": {
+        "sha256": "243764797877f96680b6bfc20183f183841e9e48a8e807d3c9239140ed010946",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/f170ddfb68b56fde8c0a677f7b9de89f01997220e62d600284b4d2693417af35-94cdd356e36b85a2-0.body",
+        "bytes": 2921,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202108.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 18,
+      "request_id": "ecaf517647bb0f0102e33a1baeb9d8c1f1cad9cdd079288bb1a2b2f7dfe0db6e",
+      "raw_http": {
+        "sha256": "9db45e2b92fd37b11c658bb04d9d99bd48be505dee0a460358c65b04a9aa74c0",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/ecaf517647bb0f0102e33a1baeb9d8c1f1cad9cdd079288bb1a2b2f7dfe0db6e-4d6a4a21b868f75e-0.body",
+        "bytes": 2956,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202109.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 17,
+      "request_id": "02553610966dbbad726ad60dda92a633496071a1281ecfdad0502a4da641e873",
+      "raw_http": {
+        "sha256": "8cbf5f57a1db171865be7f4c4a659b7376ea2df718e775701a0138310a52fcef",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/02553610966dbbad726ad60dda92a633496071a1281ecfdad0502a4da641e873-3e7e19d22142b1a2-0.body",
+        "bytes": 2992,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202110.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 12,
+      "request_id": "9a50a62ab02b6b7af58579d51207687d7b9dd6606b4c488e7022fd31bed2a7cd",
+      "raw_http": {
+        "sha256": "c3ace49c4a55b731b45438b5fdbb2ffdcc08143cb4cae01f5e8c471298010ce1",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/9a50a62ab02b6b7af58579d51207687d7b9dd6606b4c488e7022fd31bed2a7cd-b9e82abdc7d2bce6-0.body",
+        "bytes": 2140,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202111.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 14,
+      "request_id": "53f403d751467e346954ade672098ea2c6b18f4574266b05fabe5acfbf6ee0fe",
+      "raw_http": {
+        "sha256": "bab36176afaa6daf75e2b08192474937a1a40adf4f64b7658661a98166b0fc10",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/53f403d751467e346954ade672098ea2c6b18f4574266b05fabe5acfbf6ee0fe-6f0116f0747a1472-0.body",
+        "bytes": 2359,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202112.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 15,
+      "request_id": "19033d1d641d221b23d7858c363ba57a3ca1763e009ce00abb25e3cb141a29a7",
+      "raw_http": {
+        "sha256": "b3a9cd2888f1bfabe23da85b925615fc2adbfe74461e34b3ece3a60e40cdfddc",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/19033d1d641d221b23d7858c363ba57a3ca1763e009ce00abb25e3cb141a29a7-432a60fdcf6a6d1f-0.body",
+        "bytes": 2541,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202201.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 15,
+      "request_id": "c24ecbbfda6c0663e4e1cbbcac166460bf500771a284635dc1a67977d41a2b43",
+      "raw_http": {
+        "sha256": "862de8b02d43fc23dd41e79adf5f271ba253fe3b59e996e5b8e31456bbc75c1a",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/c24ecbbfda6c0663e4e1cbbcac166460bf500771a284635dc1a67977d41a2b43-a5b7bbc410e7f85d-0.body",
+        "bytes": 2492,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202202.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 18,
+      "request_id": "24c55dd28272c4bcbb1e2e22c91b5af7f05bfc7196e938447fee2f72a5b32169",
+      "raw_http": {
+        "sha256": "f305761681482cdbfbbd70420181e23b828754c2d35bf4bc2db01cf027ecc20c",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/24c55dd28272c4bcbb1e2e22c91b5af7f05bfc7196e938447fee2f72a5b32169-352707196aae61f7-0.body",
+        "bytes": 2681,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202203.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 36,
+      "request_id": "0b3314f9d7cd8f62457fc5b74ab1674a8c393f5392763fb28dbb18254606bbcf",
+      "raw_http": {
+        "sha256": "22e12169dbe93271a52aca589de44f60405c7b98315cf5077e476d8d016bc72c",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/0b3314f9d7cd8f62457fc5b74ab1674a8c393f5392763fb28dbb18254606bbcf-e2c65e77da0dde36-0.body",
+        "bytes": 5927,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202204.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 27,
+      "request_id": "aa24099f0264b495d22ee42372021a8d8e0da5366aeb3603d74d7ccf4762f97c",
+      "raw_http": {
+        "sha256": "4462bcba67e4c486ed2bc0f286aefc4f689236e0f822b26de9d24465efee5f73",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/aa24099f0264b495d22ee42372021a8d8e0da5366aeb3603d74d7ccf4762f97c-54a7e822674a2d68-0.body",
+        "bytes": 4444,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202205.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 11,
+      "request_id": "c9e232b12914ea324895f2e16d71a62f4d068c4bbd6172f7f8816c3b26f25a4c",
+      "raw_http": {
+        "sha256": "b23b2041c4a18e78b3165151f58af0e5b54a0c0c0a60ca5f0b0b495b1eca2685",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/c9e232b12914ea324895f2e16d71a62f4d068c4bbd6172f7f8816c3b26f25a4c-cfa2b7525b94b795-0.body",
+        "bytes": 2092,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202206.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7,
+      "request_id": "e29d45badd97cc2ccabcdd68f91fc2ecf8dd06556539eda4756b4bb3fdca7b55",
+      "raw_http": {
+        "sha256": "d8fbadd7a100a77421046bc0e28f243cff426c54481a89577d291b11f609601b",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/e29d45badd97cc2ccabcdd68f91fc2ecf8dd06556539eda4756b4bb3fdca7b55-cf4a9b3cb95dee76-0.body",
+        "bytes": 1510,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202208.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "addd57f9f73c722a86d5760bbbb020239dc1b6e10a8b32d1f74db29f43d8ed4a",
+      "raw_http": {
+        "sha256": "d1fbb390599a24c22c8e5cb0c31cc68f2a3873320acaa89af2771c66ae8fb7c3",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/addd57f9f73c722a86d5760bbbb020239dc1b6e10a8b32d1f74db29f43d8ed4a-578a11ae97d365d1-0.body",
+        "bytes": 605,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202209.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 9,
+      "request_id": "2f3b5c63bb69f93db02e59f1fa2a254219350b95bc375094bd563ba4c7d85ab1",
+      "raw_http": {
+        "sha256": "e316377573af5f1d76d61e48afbbb35e0983d5bea08ed8da8287eaa4f7c0fade",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/2f3b5c63bb69f93db02e59f1fa2a254219350b95bc375094bd563ba4c7d85ab1-2c28e7cb166916d0-0.body",
+        "bytes": 1835,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202210.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 8,
+      "request_id": "48c9e37a6c9db7e1b977ea36fdce23a05199ba39f10016782f7413eb56272755",
+      "raw_http": {
+        "sha256": "e0c9234d782c68aa0b21019515c6b3cc6f55cb74561261a732754eae9e808001",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/48c9e37a6c9db7e1b977ea36fdce23a05199ba39f10016782f7413eb56272755-bad1c5439044a85f-0.body",
+        "bytes": 1581,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202211.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7,
+      "request_id": "e486427ff019fac3b68e2fc72fab18c2ac24bbcb15143f837714d9dd9ab5bc90",
+      "raw_http": {
+        "sha256": "f72a4986aee13a816a407f57a01f5b5aebe661b9c88efd921ae8ba670596f31c",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/e486427ff019fac3b68e2fc72fab18c2ac24bbcb15143f837714d9dd9ab5bc90-6c089e11a8130ae1-0.body",
+        "bytes": 1568,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202212.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 4,
+      "request_id": "5c733c438c6a850574553e111e5ca5269c6989f38e6fc7994605ea8ef44e99b9",
+      "raw_http": {
+        "sha256": "d7129b29822a8963a64ee57a9864ab2adb5de93438191d6e7a8de4092dda550e",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/5c733c438c6a850574553e111e5ca5269c6989f38e6fc7994605ea8ef44e99b9-cb49377fc242a57e-0.body",
+        "bytes": 1021,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202301.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 6,
+      "request_id": "7b1047bbb31fdeae60701940a39c35e8ee81b8e4ce540915920910e88c73d223",
+      "raw_http": {
+        "sha256": "911aaa953f6df5b9b2320b9e8fe1904321404c3b618e37ed2fe2376c83a09ea5",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/7b1047bbb31fdeae60701940a39c35e8ee81b8e4ce540915920910e88c73d223-969eb0e1cbe8db68-0.body",
+        "bytes": 1342,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202302.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 5,
+      "request_id": "80a6c461ff03f013fac6d01da1199a25ed97f33d52cac305c922b525b6f5f61d",
+      "raw_http": {
+        "sha256": "b01577d7341141e03a83eded730a59cfd05aae87d7da7f1ac4a1e3c918eeb18b",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/80a6c461ff03f013fac6d01da1199a25ed97f33d52cac305c922b525b6f5f61d-78504152f91af29c-0.body",
+        "bytes": 1092,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202303.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 3,
+      "request_id": "f0a697e907bc61bd80bb2be1339ecee3daded3255342a3b8445dfd08c57c57fe",
+      "raw_http": {
+        "sha256": "e5ff5c642be68fdaac07f380217919607a2224871ce857d2d42fab3fd3b71715",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/f0a697e907bc61bd80bb2be1339ecee3daded3255342a3b8445dfd08c57c57fe-2f7569c4ac482f6e-0.body",
+        "bytes": 900,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202304.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 2,
+      "request_id": "705474b8a3769244633141791c695b5b154736120c5303388b439987a6bf806c",
+      "raw_http": {
+        "sha256": "03aa4fa7edb21c5c24964ae88da8dc02f7679734a4ed597e6159c2dc87c230d2",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/705474b8a3769244633141791c695b5b154736120c5303388b439987a6bf806c-5ce7c72e10e62f5a-0.body",
+        "bytes": 768,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202305.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "2c45147177a89c793ee5916e72c5a707a2ce6aa89a75dc39cbd24903e1adae91",
+      "raw_http": {
+        "sha256": "0a4ccd79c15c46a4d719ded11f79a39d5c3bb29f1e0dceeb615bc964119feb67",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/2c45147177a89c793ee5916e72c5a707a2ce6aa89a75dc39cbd24903e1adae91-56804896a778fb00-0.body",
+        "bytes": 618,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202306.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 8,
+      "request_id": "efb4d08372b3acc76e7d291ed1a9471086b3b9b0b5af71fb2ac62fe7358aa0be",
+      "raw_http": {
+        "sha256": "c7167a8448b069bfc1d24517ecf501ab3e079fe284f76dd9346054078a1caea4",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/efb4d08372b3acc76e7d291ed1a9471086b3b9b0b5af71fb2ac62fe7358aa0be-49eaefbb9ca5c046-0.body",
+        "bytes": 1686,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202308.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 7,
+      "request_id": "1eaf5dbae08d3db715564998bda129bdebf54637f609d0c9878bd919740c6e40",
+      "raw_http": {
+        "sha256": "afdb26e6a480669bbabe5a3735201f363d383b28e044e71c4e2630b991b4e40c",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/1eaf5dbae08d3db715564998bda129bdebf54637f609d0c9878bd919740c6e40-cc5fcc8c8f5e0fca-0.body",
+        "bytes": 1477,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202309.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 1,
+      "request_id": "2932b485a01018e3c753e890e41d7ccb9425bca1e85c6ecb234c79593a75ad8e",
+      "raw_http": {
+        "sha256": "e9542b5c5da1d6df87f175cff818ba796070368d314a5581c22ce8a1c1aa043e",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/2932b485a01018e3c753e890e41d7ccb9425bca1e85c6ecb234c79593a75ad8e-f97687b4802a3fe0-0.body",
+        "bytes": 607,
+        "save_error": null
+      }
+    },
+    {
+      "url": "https://www.npr.org/live-updates/sitemap-202310.xml",
+      "status": "parsed",
+      "discovery_method": "sitemap_index",
+      "entries": 8,
+      "request_id": "076b506d3fe4487c96f6ea1d17474118281d1eb8f2a82a1fba6d6dc45fd43145",
+      "raw_http": {
+        "sha256": "f767d2907b38d2dcc874e260c2da20d3580f1aca2958050225c8ad59ef3d1bb3",
+        "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/076b506d3fe4487c96f6ea1d17474118281d1eb8f2a82a1fba6d6dc45fd43145-d1c2d81ca8d70e8e-0.body",
+        "bytes": 1606,
+        "save_error": null
+      }
+    }
+  ]
+}

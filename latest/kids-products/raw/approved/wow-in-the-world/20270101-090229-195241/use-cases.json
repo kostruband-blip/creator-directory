@@ -1,0 +1,91 @@
+{
+  "run_id": "20270101-090229-195241",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет узнать детали обвинения против Дональда Трампа по делу о секретных документах.",
+      "target_user": "Читатель новостей, интересующийся политикой",
+      "workflow": [
+        "Открыть страницу живых обновлений о судебном иске против Дональда Трампа.",
+        "Прочитать информацию о том, что Трамп столкнулся с семью пунктами обвинения, включая удержание информации по национальной обороне и препятствование правосудию."
+      ],
+      "expected_output": "Понимание текущего статуса обвинений и пунктов, предъявленных экс-президенту.",
+      "required_features": [],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.22)",
+        "step_not_supported:claim_id_not_bound(lexical=0.07)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.npr.org/live-updates/trump-indictment-grand-jury-docs",
+          "source_type": "official",
+          "exact_quote": "Charges: Trump is facing seven counts, including willful retention of information related to national defense, at least one charge of false statements and one charge related to obstruction of justice.",
+          "supports": "Подтверждает пункты обвинения против Трампа.",
+          "request_id": "20270101-090229-195241:19e199c802e4ca4574fb:20f3d136557897982d417be91adc45fdaa31a105f7baf8a09ae9d8cca013a663:wow-in-the-world:1",
+          "run_id": "20270101-090229-195241",
+          "material_id": "0c72991fba189db531ab28dafdf339d97fc4018656635fde945d047e0c39133a",
+          "body_sha256": "ad39f0b6a28a89b853a1200439a73e953bf852f404280282270dff8c911fa80d",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090229-195241:19e199c802e4ca4574fb:20f3d136557897982d417be91adc45fdaa31a105f7baf8a09ae9d8cca013a663:wow-in-the-world:1",
+            "run_id": "20270101-090229-195241",
+            "attempt_id": "20270101-090229-195241:19e199c802e4ca4574fb:20f3d136557897982d417be91adc45fdaa31a105f7baf8a09ae9d8cca013a663:wow-in-the-world:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-090229-195241:19e199c802e4ca4574fb:20f3d136557897982d417be91adc45fdaa31a105f7baf8a09ae9d8cca013a663:wow-in-the-world:1",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090229-195241:19e199c802e4ca4574fb:20f3d136557897982d417be91adc45fdaa31a105f7baf8a09ae9d8cca013a663:wow-in-the-world:1",
+            "url": "https://www.npr.org/live-updates/trump-indictment-grand-jury-docs",
+            "requested_url": "https://www.npr.org/live-updates/trump-indictment-grand-jury-docs",
+            "final_url": "https://www.npr.org/live-updates/trump-indictment-grand-jury-docs",
+            "via": "direct",
+            "transport_url": "https://www.npr.org/live-updates/trump-indictment-grand-jury-docs",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=UTF-8",
+              "Date": "Fri, 01 Jan 2027 09:02:48 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=UTF-8",
+              "Date": "Fri, 01 Jan 2027 09:02:48 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 211435,
+            "sha256": "ad39f0b6a28a89b853a1200439a73e953bf852f404280282270dff8c911fa80d",
+            "body_file": "/var/lib/megacatalog-kids-products/research/wow-in-the-world/gemini-runs/20270101-090229-195241/raw-http/20270101-090229-195241-19e199c802e4ca4574fb-20f3d136557897982d417be91adc45fdaa31-2bd18d3c3581cf4d-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:02:48Z",
+            "elapsed_ms": 255,
+            "error": null,
+            "outcome": "received",
+            "url_id": "61d43d4b7c6dac8a61bcb2d1af6ab3d7422ce50b0b88b67bc826efe43720564d",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.npr.org/live-updates/sitemap-202306.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

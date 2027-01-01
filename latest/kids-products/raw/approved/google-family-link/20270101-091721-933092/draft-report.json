@@ -1,0 +1,154 @@
+{
+  "slug": "google-family-link",
+  "itemName": "Google Family Link",
+  "runId": "20270101-091721-933092",
+  "evaluatedAt": "2027-01-01T09:21:24Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 4,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 17,
+    "run_id": "20270101-091721-933092"
+  },
+  "publishable": false,
+  "supportedCount": 30,
+  "rejectedCount": 3,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 33,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 30,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Это приложение помогает мамам и папам присматривать за детскими гаджетами и временем в сети. Сервис подходит для семей, где дети пользуются смартфонами и планшетами.",
+    "pros": [
+      "Можно ограничивать время в приложениях, ставить расписание для учебы и отдыха, а также блокировать отдельные программы.",
+      "Удобно смотреть на карте, где находится ребенок, и получать уведомления, когда он куда-то приходит.",
+      "Получится удаленно проверять уровень заряда батареи на детском устройстве и даже звонить на него."
+    ],
+    "tradeoffs": [
+      "Фильтры не убирают весь неподходящий контент полностью, поэтому ребенок всё равно может случайно увидеть что-то лишнее в поиске, Chrome или на YouTube.",
+      "Если ребенок пользуется айфоном или заходит в интернет через обычный браузер, многие ограничения вроде контроля времени и фильтрации сайтов там просто не сработают.",
+      "Школьные или рабочие учетные записи не получится подключить для семейного управления."
+    ],
+    "verdict": "Сервис пригодится родителям, которые хотят видеть активность детей в интернете и вовремя ограничивать экранное время. Тем же, чьи дети сидят с айфонов или через браузеры, стоит учесть частичный характер такого контроля.",
+    "faq": [
+      {
+        "q": "Сколько времени занимает создание аккаунта для ребенка?",
+        "a": "Настройка учетной записи Google и телефона на Android занимает около пятнадцати минут."
+      },
+      {
+        "q": "С какого возраста можно завести такой аккаунт?",
+        "a": "Родители могут создать аккаунт Google для ребенка младше тринадцати лет или возраста согласия, установленного в вашей стране."
+      },
+      {
+        "q": "На каких телефонах получится запустить родительское приложение?",
+        "a": "Родители могут использовать приложение на Android версии 5.0 и выше, а также на айфонах с операционной системой iOS 11 и выше."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 30. Подтверждённых шагов сценариев нет. Источников загружено: 24; проверено 2027-01-01.",
+    "claim_verification": {
+      "supported_claims": 30
+    },
+    "run_id": "20270101-091721-933092",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-dfd5ae4f1f8f",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Сервис Google Family Link предназначен для родителей, детей и подростков.",
+      "reason": "В тексте упоминаются только дети (kids), упоминание подростков (teenagers) отсутствует."
+    },
+    {
+      "id": "clm-987c03c4adc6",
+      "category": "audience",
+      "status": "insufficient",
+      "statement": "Для управления семейной группой или присмотром родители должны использовать личный аккаунт Google, например Gmail.",
+      "reason": "В тексте указано, что личный аккаунт «можно» использовать, но не утверждается, что это обязательно («должны»)."
+    },
+    {
+      "id": "clm-4d2747fb7db1",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Для работы функций определения местоположения устройство ребенка должно быть включено, недавно активно и подключено к интернету.",
+      "reason": "В предоставленном отрывке не указано, что перечисленные требования (включенное устройство, активность и интернет) относятся именно к функциям определения местоположения."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-google-family-link-1",
+    "itemId": "google-family-link",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Google Family Link: draft v1 (30 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-adacefe32af7",
+      "clm-949ba8a00466",
+      "clm-3c658b8a9dfb",
+      "clm-9104e721b3ac",
+      "clm-f000997fc8fc",
+      "clm-6e2f1450c98c",
+      "clm-ceb2eacb7403",
+      "clm-f726b3cf5edc",
+      "clm-e63f1a036d7e",
+      "clm-2d2b36fcb923",
+      "clm-0c987c46c802",
+      "clm-841d229ed210",
+      "clm-dcc917b28b46",
+      "clm-10d145fd4506",
+      "clm-bc2c7207b93b",
+      "clm-70f0c14e676f",
+      "clm-12695fd56c6c",
+      "clm-98a21b30b9bf",
+      "clm-2ae5eaa47303",
+      "clm-b4500bf58edc",
+      "clm-cf55fe930a57",
+      "clm-df9bc407dad3",
+      "clm-2f56c4b96864",
+      "clm-dd21331ea2dc",
+      "clm-101434cec987",
+      "clm-f0aa486541bf",
+      "clm-9fea0ff73b81",
+      "clm-f08542d251e6",
+      "clm-9134e25e0895",
+      "clm-7d90441f6941"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2027-01-01T09:21:24Z"
+  }
+}

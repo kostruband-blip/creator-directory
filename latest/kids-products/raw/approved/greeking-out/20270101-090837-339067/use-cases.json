@@ -1,0 +1,369 @@
+{
+  "run_id": "20270101-090837-339067",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят найти интересный и познавательный контент по древнегреческой мифологии для своего ребенка, который увлекается этой темой.",
+      "target_user": "Родители детей, увлекающихся мифологией",
+      "workflow": [
+        "Заглянуть на сайт подкаста и проверить подсказки к содержанию в начале и в описании эпизода.",
+        "Предварительно прослушать выпуск или оценить его для семьи с помощью имеющихся описаний.",
+        "Включить подкаст через популярные сервисы или попросить умную колонку воспроизвести его для детей."
+      ],
+      "expected_output": "Увлекательный семейный подкаст с пересказами историй Древней Греции и интересными фактами от рассказчика и оракула.",
+      "required_features": [
+        "подкаст с пересказами древнегреческих мифов",
+        "информация о содержании эпизодов для пре-скриннинга"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.33)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.30)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+          "source_type": "official",
+          "exact_quote": "If you have a mythology aficionado in the house or want your kids to discover Greek mythology, check out Nat Geo Kids Greeking Out! It’s a podcast for the whole family that retells stories of Ancient Greece and beyond!",
+          "supports": "Ориентированность подкаста на детей и семьи, интересующиеся мифологией.",
+          "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+          "run_id": "20270101-090837-339067",
+          "material_id": "073d37958b5c9d9afe92a368afe861ed6d1b01258e7a9618d6287938e2fafd7a",
+          "body_sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "run_id": "20270101-090837-339067",
+            "attempt_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "requested_url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "final_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "via": "direct",
+            "transport_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 167494,
+            "sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/greeking-out/gemini-runs/20270101-090837-339067/raw-http/20270101-090837-339067-da250364c5a336f4f40f-477d890d5c7fbfc8192ba66c516a30f885de-4a3213e3db3faab7-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:09:01Z",
+            "elapsed_ms": 899,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d55dc4ba4be78581770e1b60f365f62689f340a50bf24602a3b5191f180e8209",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+          "source_type": "official",
+          "exact_quote": "Each episode of Greeking Out has content hints at the start and in the description so you can pre-screen the episode for your family.",
+          "supports": "Наличие подсказок в начале и описании эпизодов для предварительной оценки родителями.",
+          "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+          "run_id": "20270101-090837-339067",
+          "material_id": "073d37958b5c9d9afe92a368afe861ed6d1b01258e7a9618d6287938e2fafd7a",
+          "body_sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "run_id": "20270101-090837-339067",
+            "attempt_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "requested_url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "final_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "via": "direct",
+            "transport_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 167494,
+            "sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/greeking-out/gemini-runs/20270101-090837-339067/raw-http/20270101-090837-339067-da250364c5a336f4f40f-477d890d5c7fbfc8192ba66c516a30f885de-4a3213e3db3faab7-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:09:01Z",
+            "elapsed_ms": 899,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d55dc4ba4be78581770e1b60f365f62689f340a50bf24602a3b5191f180e8209",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+          "source_type": "official",
+          "exact_quote": "Start Listening Subscribe today in Amazon Music , Apple Podcasts , Spotify , and Stitcher . Each episode of Greeking Out has content hints at the start and in the description so you can pre-screen the episode for your family.",
+          "supports": "Возможность подписки и прослушивания через популярные стриминговые платформы.",
+          "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+          "run_id": "20270101-090837-339067",
+          "material_id": "073d37958b5c9d9afe92a368afe861ed6d1b01258e7a9618d6287938e2fafd7a",
+          "body_sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "run_id": "20270101-090837-339067",
+            "attempt_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "requested_url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "final_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "via": "direct",
+            "transport_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 167494,
+            "sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/greeking-out/gemini-runs/20270101-090837-339067/raw-http/20270101-090837-339067-da250364c5a336f4f40f-477d890d5c7fbfc8192ba66c516a30f885de-4a3213e3db3faab7-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:09:01Z",
+            "elapsed_ms": 899,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d55dc4ba4be78581770e1b60f365f62689f340a50bf24602a3b5191f180e8209",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Ребенок так вдохновился подкастом про мифы, что хочет почитать бумажную книгу с иллюстрациями и узнать больше о персонажах-животных.",
+      "target_user": "Юный фанат мифологии и его родители",
+      "workflow": [
+        "Перейти на специальный сайт серии книг про Зевса Великого.",
+        "Познакомиться с персонажами — хомяком Зевсом, кошкой Афиной, мопсом Аресом и другими питомцами.",
+        "Оформить предзаказ на сопутствующую книгу с иллюстрациями и семейными пересказами мифов."
+      ],
+      "expected_output": "Красочная книга с иллюстрациями и любимыми персонажами-животными, дополняющая аудиоистории.",
+      "required_features": [
+        "сопутствующая книга с иллюстрациями",
+        "сайт с информацией о персонажах-животных"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.38)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+          "source_type": "official",
+          "exact_quote": "Don’t forget to check out our companion book! Packed with illustrations and family-friendly Greek mythology retellings. Available for preorder now!",
+          "supports": "Наличие сопутствующей книги с иллюстрациями и пересказами мифов, доступной для предзаказа.",
+          "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+          "run_id": "20270101-090837-339067",
+          "material_id": "073d37958b5c9d9afe92a368afe861ed6d1b01258e7a9618d6287938e2fafd7a",
+          "body_sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "run_id": "20270101-090837-339067",
+            "attempt_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "requested_url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "final_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "via": "direct",
+            "transport_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 167494,
+            "sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/greeking-out/gemini-runs/20270101-090837-339067/raw-http/20270101-090837-339067-da250364c5a336f4f40f-477d890d5c7fbfc8192ba66c516a30f885de-4a3213e3db3faab7-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:09:01Z",
+            "elapsed_ms": 899,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d55dc4ba4be78581770e1b60f365f62689f340a50bf24602a3b5191f180e8209",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+          "source_type": "official",
+          "exact_quote": "You can send your kids to ZeusTheMighty.com where they will meet Zeus the Hamster and his friends-Athena the Cat, Ares the Pug, Demeter the grasshopper, and other critters that also listen to the Greeking Out podcast.",
+          "supports": "Сайт с персонажами-животными, связанными со вселенной подкаста.",
+          "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+          "run_id": "20270101-090837-339067",
+          "material_id": "073d37958b5c9d9afe92a368afe861ed6d1b01258e7a9618d6287938e2fafd7a",
+          "body_sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "run_id": "20270101-090837-339067",
+            "attempt_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090837-339067:da250364c5a336f4f40f:477d890d5c7fbfc8192ba66c516a30f885de348914ef189704addf4ac00c8baf:greeking-out:0",
+            "url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "requested_url": "https://nationalgeographic.com/podcasts/greeking-out",
+            "final_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "via": "direct",
+            "transport_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Last-Modified": "Fri, 01 Jan 2027 09:10:01 GMT",
+              "Date": "Fri, 01 Jan 2027 09:09:01 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 167494,
+            "sha256": "074f9bc3e1f8aa6f53bc544f5afe29cb76cd867cfd9340f512f12d0a696d11b9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/greeking-out/gemini-runs/20270101-090837-339067/raw-http/20270101-090837-339067-da250364c5a336f4f40f-477d890d5c7fbfc8192ba66c516a30f885de-4a3213e3db3faab7-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:09:01Z",
+            "elapsed_ms": 899,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d55dc4ba4be78581770e1b60f365f62689f340a50bf24602a3b5191f180e8209",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Amazon Music, Apple Podcasts, Spotify, Stitcher",
+        "candidate_name": "Amazon Music, Apple Podcasts, Spotify, Stitcher",
+        "candidate_url": null,
+        "source_url": "https://www.nationalgeographic.com/podcasts/greeking-out",
+        "checked_at": "2027-01-01T09:11:23Z",
+        "quote": "Start Listening Subscribe today in Amazon Music , Apple Podcasts , Spotify , and Stitcher .",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

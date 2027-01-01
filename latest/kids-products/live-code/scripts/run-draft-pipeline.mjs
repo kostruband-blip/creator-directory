@@ -9,11 +9,20 @@ import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selec
 import { defaultPython } from "./python-interpreter.mjs";
 import { decideApproval } from "./approval-decision.mjs";
 import { buildSemanticFields, SEMANTIC_STATUS } from "./semantic-state.mjs";
+import { verdictForVerifyClaim } from "./semantic-verdict.mjs";
 import { buildWriterPayload } from "./writer-contract.mjs";
 import { buildEditorialFailureReport, EDITORIAL_STATUS } from "./editorial-failure-report.mjs";
+import { parseDraftArgs } from "./draft-args.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
 const base = path.join(MC_DATA_DIR, "research");
+// Разбор аргументов — до любых побочных эффектов (mkdir, обход каталогов).
+// Пустой список slug без --all завершает процесс с кодом 2 (см. scripts/draft-args.mjs).
+const parsedArgs = parseDraftArgs(process.argv.slice(2));
+if (!parsedArgs.ok) {
+  console.error(`DRAFT_ARGS_REJECTED: ${parsedArgs.error}`);
+  process.exit(2);
+}
 // Защита: для нового каталога research/ может ещё не существовать
 // (ENOENT scandir). Создаём его заранее — конвейер дальше идёт с пустым
 // набором slug (ничего собрать — нормально для первого прогона).
@@ -22,17 +31,8 @@ const args = process.argv.slice(2);
 // ТЗ4, точечный повтор Editorial: --editorial-retry <run_id> (или --editorial-retry=<run_id>).
 // Только один slug и явный run_id; discovery, collection, research и semantic verifier не запускаются.
 const RUN_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
-const retryFlagIndex = args.indexOf("--editorial-retry");
-const retryInline = args.find((a) => a.startsWith("--editorial-retry="));
-const retryRunId = retryInline !== undefined
-  ? retryInline.slice("--editorial-retry=".length)
-  : retryFlagIndex >= 0 ? (args[retryFlagIndex + 1] ?? "") : null;
+const { requested, all: allFlag, retryRunId, candidateIdArg } = parsedArgs;
 const retryMode = retryRunId !== null;
-// Обязательная пара: --candidate-id <id> вместе с --editorial-retry <run_id>.
-const candFlagIndex = args.indexOf("--candidate-id");
-const candidateIdArg = candFlagIndex >= 0 ? (args[candFlagIndex + 1] ?? "") : null;
-const valueIndexes = new Set([retryFlagIndex + 1, candFlagIndex + 1]);
-const requested = args.filter((a, i) => !a.startsWith("-") && !valueIndexes.has(i));
 if (retryMode) {
   if (!RUN_ID_PATTERN.test(retryRunId)) {
     console.error("EDITORIAL_RETRY_REJECTED: явный run_id обязателен (--editorial-retry <run_id>)");
@@ -49,18 +49,26 @@ if (retryMode) {
 }
 const candidateId = retryMode ? candidateIdArg.trim() : null;
 let retryDecision = null;
+// Полный проход по research/ — только при явном --all. Пустой список без --all
+// здесь невозможен (отсекается parseDraftArgs), но проверяем и на этой границе.
 const slugs =
   requested.length > 0
     ? requested
-    : fs
-        .readdirSync(base, { withFileTypes: true })
-        .filter((d) => d.isDirectory())
-        .map((d) => d.name)
-        .filter((name) => {
-          const runsDir = path.join(base, name, "gemini-runs");
-          return fs.existsSync(runsDir) && fs.readdirSync(runsDir).length > 0;
-        })
-        .sort();
+    : allFlag
+      ? fs
+          .readdirSync(base, { withFileTypes: true })
+          .filter((d) => d.isDirectory())
+          .map((d) => d.name)
+          .filter((name) => {
+            const runsDir = path.join(base, name, "gemini-runs");
+            return fs.existsSync(runsDir) && fs.readdirSync(runsDir).length > 0;
+          })
+          .sort()
+      : [];
+if (slugs.length === 0 && !retryMode && !allFlag) {
+  console.error("DRAFT_ARGS_REJECTED: пустой список slug без --all");
+  process.exit(2);
+}
 
 const load = (n) => import("file://" + path.resolve("src/lib", n + ".ts").replace(/\\/g, "/"));
 const fc = await load("fact-checker");
@@ -179,7 +187,7 @@ for (const entry of entries) {
   const sources = [...bundle.sources];
   const evidence = [...bundle.evidence];
   const checked = bundle.claims.map((c) =>
-    fc.verifyClaim(c, evidence, sources, today, sem.assessments?.[c.id]?.verdict ?? "not_provided")
+    fc.verifyClaim(c, evidence, sources, today, verdictForVerifyClaim(sem, runDir, c.id))
   );
   // Тот же доверенный набор, что у editorial_writer.py и экспорта (trusted_claim_ids).
   const trustedIds = new Set(loadTrustedClaimIds(runDir));

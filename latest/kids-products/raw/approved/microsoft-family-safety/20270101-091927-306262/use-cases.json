@@ -1,0 +1,153 @@
+{
+  "run_id": "20270101-091927-306262",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет ограничить время, которое дети проводят за играми и приложениями на различных устройствах, а также контролировать веб-серфинг.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Применить лимиты экранного времени на устройствах, в приложениях и играх.",
+        "Настроить контентные фильтры приложения для установки безопасных границ, блокировки неподходящих приложений и игр, а также ограничения просмотра веб-страниц до сайтов для детей в Microsoft Edge на Xbox, Windows и Android."
+      ],
+      "expected_output": "Создание безопасной и здоровой цифровой среды для семьи с цифровой фильтрацией контента и ограничениями экранного времени.",
+      "required_features": [
+        "Digital content filtering",
+        "Screen time limits"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.29)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+          "source_type": "official",
+          "exact_quote": "Create a safe and healthy environment for your family with digital content filtering and screen time limits.",
+          "supports": "Создание безопасной и здоровой среды с помощью фильтрации контента и лимитов экранного времени",
+          "request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+          "run_id": "20270101-091927-306262",
+          "material_id": "f87892f6de29be1694c9da36976c9fa18add4826400ccb887fd4b1a219130a93",
+          "body_sha256": "0377273cbd36890a0a0b1d443a2df89c20cd196f6723461265afe753422e678a",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+            "run_id": "20270101-091927-306262",
+            "attempt_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+            "url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "requested_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "final_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "via": "direct",
+            "transport_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "137034",
+              "Date": "Fri, 01 Jan 2027 09:19:31 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "137034",
+              "Date": "Fri, 01 Jan 2027 09:19:31 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 137034,
+            "sha256": "0377273cbd36890a0a0b1d443a2df89c20cd196f6723461265afe753422e678a",
+            "body_file": "/var/lib/megacatalog-kids-products/research/microsoft-family-safety/gemini-runs/20270101-091927-306262/raw-http/20270101-091927-306262-5e777c92c802e97afed4-6ddba113c7f0afa3809411c629d5be780ffe-c1730d5d2863dc2b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:19:31Z",
+            "elapsed_ms": 226,
+            "error": null,
+            "outcome": "received",
+            "url_id": "05b7bc1cea7cc3be4600fd30a6ba1b752bd81481fa96b0578a3841e6d9f22bdf",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+          "source_type": "official",
+          "exact_quote": "Apply screen time limits to devices, apps, and games. When screen time runs out, choose whether to add more time based on what’s right for you and your family.",
+          "supports": "Применение лимитов экранного времени к устройствам, приложениям и играм",
+          "request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+          "run_id": "20270101-091927-306262",
+          "material_id": "f87892f6de29be1694c9da36976c9fa18add4826400ccb887fd4b1a219130a93",
+          "body_sha256": "0377273cbd36890a0a0b1d443a2df89c20cd196f6723461265afe753422e678a",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+            "run_id": "20270101-091927-306262",
+            "attempt_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-091927-306262:5e777c92c802e97afed4:6ddba113c7f0afa3809411c629d5be780ffeb0d8ff8ec895853165ca2c019893:microsoft-family-safety:0",
+            "url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "requested_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "final_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "via": "direct",
+            "transport_url": "https://www.microsoft.com/en-us/microsoft-365/family-safety",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "137034",
+              "Date": "Fri, 01 Jan 2027 09:19:31 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "137034",
+              "Date": "Fri, 01 Jan 2027 09:19:31 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 137034,
+            "sha256": "0377273cbd36890a0a0b1d443a2df89c20cd196f6723461265afe753422e678a",
+            "body_file": "/var/lib/megacatalog-kids-products/research/microsoft-family-safety/gemini-runs/20270101-091927-306262/raw-http/20270101-091927-306262-5e777c92c802e97afed4-6ddba113c7f0afa3809411c629d5be780ffe-c1730d5d2863dc2b-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:19:31Z",
+            "elapsed_ms": 226,
+            "error": null,
+            "outcome": "received",
+            "url_id": "05b7bc1cea7cc3be4600fd30a6ba1b752bd81481fa96b0578a3841e6d9f22bdf",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

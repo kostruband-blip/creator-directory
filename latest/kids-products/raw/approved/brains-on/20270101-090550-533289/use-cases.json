@@ -1,0 +1,330 @@
+{
+  "run_id": "20270101-090550-533289",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок заваливает вопросами о том, как все устроено (например, почему ноги пахнут), а родителям не хватает знаний или времени объяснять это просто и весело.",
+      "target_user": "Любознательные дети и их родители",
+      "workflow": [
+        "Зайти на сайт или в приложение подкастов и выбрать шоу Brains On!",
+        "Включить эпизод, где ведущая Молли Блум и ребенок-соведущий разбирают конкретный вопрос слушателя",
+        "В середине выпуска попытаться вместе с ребенком угадать 'загадочный звук' (mystery sound)",
+        "Дослушать до конца, чтобы узнать факты, проверенные научными экспертами"
+      ],
+      "expected_output": "Ребенок получает научно обоснованный, но понятный и смешной ответ на свой вопрос.",
+      "required_features": [
+        "Mystery sounds",
+        "Expert-checked facts",
+        "Kid co-hosts"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.17)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://brainson.org/brains-on",
+          "source_type": "official",
+          "exact_quote": "Each week, a different kid co-host joins Molly Bloom to find answers to fascinating questions about the world sent in by listeners. Like, do dogs know they’re dogs? Or, why do feet stink? Plus, we have mystery sounds for you to guess, songs for you to dance to, and lots of facts -- all checked by experts.",
+          "supports": "Описание формата подкаста Brains On! с участием детей и экспертов.",
+          "request_id": "20270101-090550-533289:f358189816f04039b7e1:eed74a7afe78c937c807ef14d1a07141362976e52c9c02ee05c4b1078c310762:brains-on:7",
+          "run_id": "20270101-090550-533289",
+          "material_id": "928dd25d97d4da2c5f355d3d05eacc265e68779d870adb5b193852599dcd0baa",
+          "body_sha256": "9b1d108f8877cd4faaba3bc81a6e6aaabe4f8bd46071fbb44be5d6b10ed66187",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090550-533289:f358189816f04039b7e1:eed74a7afe78c937c807ef14d1a07141362976e52c9c02ee05c4b1078c310762:brains-on:7",
+            "run_id": "20270101-090550-533289",
+            "attempt_id": "20270101-090550-533289:f358189816f04039b7e1:eed74a7afe78c937c807ef14d1a07141362976e52c9c02ee05c4b1078c310762:brains-on:7:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-090550-533289:f358189816f04039b7e1:eed74a7afe78c937c807ef14d1a07141362976e52c9c02ee05c4b1078c310762:brains-on:7",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090550-533289:f358189816f04039b7e1:eed74a7afe78c937c807ef14d1a07141362976e52c9c02ee05c4b1078c310762:brains-on:7",
+            "url": "https://brainson.org/brains-on",
+            "requested_url": "https://brainson.org/brains-on",
+            "final_url": "https://brainson.org/brains-on",
+            "via": "direct",
+            "transport_url": "https://brainson.org/brains-on",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Length": "121684",
+              "ETag": "W/\"cbaa72cd1983a11516aeaa7cb5256928\"",
+              "Date": "Thu, 31 Dec 2026 22:21:04 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Length": "121684",
+              "ETag": "W/\"cbaa72cd1983a11516aeaa7cb5256928\"",
+              "Date": "Thu, 31 Dec 2026 22:21:04 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 121684,
+            "sha256": "9b1d108f8877cd4faaba3bc81a6e6aaabe4f8bd46071fbb44be5d6b10ed66187",
+            "body_file": "/var/lib/megacatalog-kids-products/research/brains-on/gemini-runs/20270101-090550-533289/raw-http/20270101-090550-533289-f358189816f04039b7e1-eed74a7afe78c937c807ef14d1a071413629-f0362bdd37f9cebc-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:05:54Z",
+            "elapsed_ms": 72,
+            "error": null,
+            "outcome": "received",
+            "url_id": "707ae2cc5e588c21a35d232b9d3b7cdec3be173d2496780f932520b31c4e8822",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://brainson.org/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Нужно развлечь семью в долгой поездке чем-то интерактивным, что научит детей аргументированно спорить и защищать свое мнение.",
+      "target_user": "Семьи с детьми, ищущие образовательный аудиоконтент",
+      "workflow": [
+        "Выбрать на сайте эпизод шоу Smash Boom Best с интересным баттлом (например, 'Торт против Пирога' или 'Блуи против Элмо')",
+        "Слушать, как два дебатера используют факты и эмоции, чтобы доказать превосходство своей стороны",
+        "Взять на себя роль судьи и в конце выпуска проголосовать за победителя"
+      ],
+      "expected_output": "Увлекательный семейный досуг, в ходе которого дети учатся критическому мышлению и правилам ведения дискуссии.",
+      "required_features": [
+        "Interactive debate format",
+        "Audience judging"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.21)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://brainson.org/events",
+          "source_type": "official",
+          "exact_quote": "Every episode takes two cool things, smashes them together and lets you decide which is best. Our debaters use facts and passion to make their case -- teaching listeners how to defend their own opinions along the way.",
+          "supports": "Описание образовательной ценности и формата шоу Smash Boom Best.",
+          "request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+          "run_id": "20270101-090550-533289",
+          "material_id": "fe12d15345cceee97c65f0d4025802d65e13a2bd54f738e55b7abdbe8ee161ac",
+          "body_sha256": "f3b45c10da98c653730a162b48a2b27a4b72425debebfecd947a015d9386d1fc",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+            "run_id": "20270101-090550-533289",
+            "attempt_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+            "url": "https://brainson.org/events",
+            "requested_url": "https://brainson.org/events",
+            "final_url": "https://brainson.org/events",
+            "via": "direct",
+            "transport_url": "https://brainson.org/events",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Length": "153651",
+              "ETag": "W/\"e1f081eccd657edca6f918775e77c2fb\"",
+              "Date": "Wed, 30 Dec 2026 11:05:06 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Length": "153651",
+              "ETag": "W/\"e1f081eccd657edca6f918775e77c2fb\"",
+              "Date": "Wed, 30 Dec 2026 11:05:06 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 153651,
+            "sha256": "f3b45c10da98c653730a162b48a2b27a4b72425debebfecd947a015d9386d1fc",
+            "body_file": "/var/lib/megacatalog-kids-products/research/brains-on/gemini-runs/20270101-090550-533289/raw-http/20270101-090550-533289-f358189816f04039b7e1-92c39ee57e8b2de2d92b1ae8ed289446bf62-cd4c48914fccc35e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:05:57Z",
+            "elapsed_ms": 131,
+            "error": null,
+            "outcome": "received",
+            "url_id": "3907c1f2fa19feea25beaae829b4b702b54aded631159e5ae017118360540835",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://brainson.org/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Хочется сходить с ребенком на мероприятие, которое будет не просто шоу, а настоящим приключением с научным уклоном.",
+      "target_user": "Родители, планирующие досуг в городах тура",
+      "workflow": [
+        "Открыть раздел Events на сайте и найти свой город в расписании тура на 2027 год",
+        "Нажать на ссылку 'Tickets here!' и при желании добавить опцию 'Meet and Greet' (встреча с ведущими) при оформлении заказа",
+        "Прийти на живое выступление, чтобы увидеть научные фокусы, танцы и поучаствовать в игровом шоу"
+      ],
+      "expected_output": "Посещение живого интерактивного шоу с ведущими любимых подкастов.",
+      "required_features": [
+        "Live tour events",
+        "Meet and Greet add-on",
+        "Interactive game show elements"
+      ],
+      "limitations": [
+        "Живые шоу доступны только в определенных городах США и Канады согласно расписанию."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://brainson.org/events",
+          "source_type": "official",
+          "exact_quote": "Molly Bloom, Marc Sanchez, and Sanden Totten will be there with magic tricks, dance moves, out-of-body experiences, mystery sounds, and even a game show! All the while, kids (and their grown-ups) learn how our brains take a handful of signals from the eyes and ears and turn them into a vibrant picture of the world.",
+          "supports": "Описание программы живых выступлений Brains On Live.",
+          "request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+          "run_id": "20270101-090550-533289",
+          "material_id": "fe12d15345cceee97c65f0d4025802d65e13a2bd54f738e55b7abdbe8ee161ac",
+          "body_sha256": "f3b45c10da98c653730a162b48a2b27a4b72425debebfecd947a015d9386d1fc",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+            "run_id": "20270101-090550-533289",
+            "attempt_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+            "parent_request_id": null,
+            "root_request_id": "20270101-090550-533289:f358189816f04039b7e1:92c39ee57e8b2de2d92b1ae8ed289446bf627039e147da80030e9ddf571864d8:brains-on:19",
+            "url": "https://brainson.org/events",
+            "requested_url": "https://brainson.org/events",
+            "final_url": "https://brainson.org/events",
+            "via": "direct",
+            "transport_url": "https://brainson.org/events",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Length": "153651",
+              "ETag": "W/\"e1f081eccd657edca6f918775e77c2fb\"",
+              "Date": "Wed, 30 Dec 2026 11:05:06 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Length": "153651",
+              "ETag": "W/\"e1f081eccd657edca6f918775e77c2fb\"",
+              "Date": "Wed, 30 Dec 2026 11:05:06 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 153651,
+            "sha256": "f3b45c10da98c653730a162b48a2b27a4b72425debebfecd947a015d9386d1fc",
+            "body_file": "/var/lib/megacatalog-kids-products/research/brains-on/gemini-runs/20270101-090550-533289/raw-http/20270101-090550-533289-f358189816f04039b7e1-92c39ee57e8b2de2d92b1ae8ed289446bf62-cd4c48914fccc35e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:05:57Z",
+            "elapsed_ms": 131,
+            "error": null,
+            "outcome": "received",
+            "url_id": "3907c1f2fa19feea25beaae829b4b702b54aded631159e5ae017118360540835",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://brainson.org/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-4",
+      "problem": "Ребенок любит науку, но родители хотят ограничить экранное время и переключить его на чтение книг с картинками.",
+      "target_user": "Родители детей, любящих иллюстрированные книги",
+      "workflow": [
+        "Перейти в раздел Books на сайте Brains On Universe",
+        "Выбрать книгу по интересам ребенка: про биологию ('It’s Alive'), геологию ('Road trip Earth') или экологию ('Earth Friend Forever')",
+        "Нажать 'Buy the book' для перехода в магазин и оформления покупки"
+      ],
+      "expected_output": "Получение физической книги с научными фактами и юмором в стиле подкаста.",
+      "required_features": [
+        "Illustrated science books",
+        "Direct purchase links"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Smarty Pass",
+        "candidate_name": "Smarty Pass",
+        "candidate_url": null,
+        "source_url": "https://brainson.org/",
+        "checked_at": "2027-01-01T09:11:16Z",
+        "quote": "Become a Smarty Pass subscriber!",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Forever Ago",
+        "candidate_name": "Forever Ago",
+        "candidate_url": null,
+        "source_url": "https://brainson.org/forever-ago",
+        "checked_at": "2027-01-01T09:11:17Z",
+        "quote": "Forever Ago® is a history show for the whole family! Every episode looks into the surprising and fascinating history of things we think are ordinary, but they’re not",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
