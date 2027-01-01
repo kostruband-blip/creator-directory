@@ -333,9 +333,14 @@ SEMANTIC_STATUS_TO_WRITER = {
     "not_required": "not_required",
     "verified": "completed",
     "verified_zero_entailed": "completed",
+    # partial: часть claim без пригодного вердикта; в Editorial идут только итоговые entailed
+    # (allowlist из verifyClaim). Статус НЕ превращается в verified.
+    "partial": "completed",
     "verifier_technical_failure": "failed",
     "all_rejected_pre_verifier": "failed",
 }
+# Статусы, для которых обязан выполняться счётчик неоценённых claim (файл нового формата).
+_STATUS_UNASSESSED_RULE = {"verified": "zero", "verified_zero_entailed": "zero", "partial": "positive"}
 SEMANTIC_VERDICTS = frozenset({"entailed", "inconclusive", "contradicted"})
 
 
@@ -412,6 +417,17 @@ def load_semantic_assessments(run_dir: Path, run_id: str, bundle: dict, payload:
     for cid, item in assessments.items():
         if not isinstance(item, dict) or normalize_verdict(item.get("verdict")) is None:
             fail("ASSESSMENTS_SCHEMA", f"некорректная оценка для claim {cid!r}")
+    # Счётчики проверяются только у файлов нового формата (есть claim_count); старые читаются как прежде.
+    if "claim_count" in data and status_raw is not None:
+        from research.semantic_summary import summarize_assessments
+        summary = summarize_assessments([c["id"] for c in claims if isinstance(c, dict) and isinstance(c.get("id"), str)], data)
+        if summary["inconsistent"]:
+            fail("COUNTS_MISMATCH", f"счётчики файла расходятся с содержимым: {summary['inconsistent_reason']}")
+        rule = _STATUS_UNASSESSED_RULE.get(status_raw)
+        if rule == "zero" and summary["unassessed_count"] != 0:
+            fail("STATUS_COUNTS_MISMATCH", f"{status_raw} при неоценённых claim: {summary['unassessed_count']}")
+        if rule == "positive" and summary["unassessed_count"] == 0:
+            fail("STATUS_COUNTS_MISMATCH", "partial без неоценённых claim")
     return assessments
 
 

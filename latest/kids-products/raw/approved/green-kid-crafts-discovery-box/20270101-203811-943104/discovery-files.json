@@ -1,0 +1,528 @@
+[
+  {
+    "url": "https://www.greenkidcrafts.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "452efee04336f4cb5b41542c24fa04d2f0c77b0c4b558d011178429a479258e9",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/robots.txt",
+        "elapsed_ms": 418,
+        "outcome": "received",
+        "request_id": "452efee04336f4cb5b41542c24fa04d2f0c77b0c4b558d011178429a479258e9",
+        "root_request_id": "452efee04336f4cb5b41542c24fa04d2f0c77b0c4b558d011178429a479258e9",
+        "attempt_request_id": "452efee04336f4cb5b41542c24fa04d2f0c77b0c4b558d011178429a479258e9",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "db5c732c8a0db00d88736a379995c2481bff373a19b496388622719a0c9d95d0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/452efee04336f4cb5b41542c24fa04d2f0c77b0c4b558d011178429a479258e9-a9bcf42d169738f0-0.body",
+      "bytes": 903,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 33
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a75c1fb058bf386c6e298ec12bc50b5559ac01e646a61bd2d45f8b12890c031a",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.greenkidcrafts.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap.xml",
+        "elapsed_ms": 814,
+        "outcome": "received",
+        "request_id": "a75c1fb058bf386c6e298ec12bc50b5559ac01e646a61bd2d45f8b12890c031a",
+        "root_request_id": "a75c1fb058bf386c6e298ec12bc50b5559ac01e646a61bd2d45f8b12890c031a",
+        "attempt_request_id": "a75c1fb058bf386c6e298ec12bc50b5559ac01e646a61bd2d45f8b12890c031a",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "81f443722dff532a716f499f49f915c7cc7e040e35a87d4ff77ff820d663365a",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/a75c1fb058bf386c6e298ec12bc50b5559ac01e646a61bd2d45f8b12890c031a-e005e918b7d33f1a-1.body",
+      "bytes": 1060,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 9
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "07838241841ea1760bcad8e58acec6858a372ccbbe4ea0e8841208dad6fb31d1",
+    "run_id": "20270101-203811-943104",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "07838241841ea1760bcad8e58acec6858a372ccbbe4ea0e8841208dad6fb31d1",
+        "root_request_id": "07838241841ea1760bcad8e58acec6858a372ccbbe4ea0e8841208dad6fb31d1",
+        "attempt_request_id": "07838241841ea1760bcad8e58acec6858a372ccbbe4ea0e8841208dad6fb31d1",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.greenkidcrafts.com/sitemap_index.xml",
+        "received_at": "2027-01-01T20:38:14Z",
+        "elapsed_ms": 946,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "b0f96339bca5d25fec2af9b255bd0889be0a3acac0645bf174e64cd83d2e7d99",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/07838241841ea1760bcad8e58acec6858a372ccbbe4ea0e8841208dad6fb31d1-bdffea4b6a020109-0.body",
+      "bytes": 190821,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.greenkidcrafts.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d0c442bc105a03732350f469443c254b5cb8ae202a9a16c6e954a24fb959df0a",
+    "run_id": "20270101-203811-943104",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "d0c442bc105a03732350f469443c254b5cb8ae202a9a16c6e954a24fb959df0a",
+        "root_request_id": "d0c442bc105a03732350f469443c254b5cb8ae202a9a16c6e954a24fb959df0a",
+        "attempt_request_id": "d0c442bc105a03732350f469443c254b5cb8ae202a9a16c6e954a24fb959df0a",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://www.greenkidcrafts.com/sitemap-index.xml",
+        "received_at": "2027-01-01T20:38:15Z",
+        "elapsed_ms": 910,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "890ce092f619d068bcaa02919a7953e26e039e6c33cb04633c53a580a43e357b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/d0c442bc105a03732350f469443c254b5cb8ae202a9a16c6e954a24fb959df0a-d30177ea06b3d507-0.body",
+      "bytes": 190821,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.greenkidcrafts.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-posts-post-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "5bf42b5f79311f927231a2378d6f844dc149e9090ce68e9553e610275523bedd",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-posts-post-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-posts-post-1.xml",
+        "elapsed_ms": 155,
+        "outcome": "received",
+        "request_id": "5bf42b5f79311f927231a2378d6f844dc149e9090ce68e9553e610275523bedd",
+        "root_request_id": "5bf42b5f79311f927231a2378d6f844dc149e9090ce68e9553e610275523bedd",
+        "attempt_request_id": "5bf42b5f79311f927231a2378d6f844dc149e9090ce68e9553e610275523bedd",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "29150040a59a51b8c3dbdb8f4186c61f097ace48e23058fa191874f54f017b00",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/5bf42b5f79311f927231a2378d6f844dc149e9090ce68e9553e610275523bedd-84c17d413a7fbed3-0.body",
+      "bytes": 68219,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 554
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-posts-page-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6f8c784ea249fb6c36881d6410d09cdb22d7c44544f8bdce05f3a0231e9d48eb",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-posts-page-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-posts-page-1.xml",
+        "elapsed_ms": 138,
+        "outcome": "received",
+        "request_id": "6f8c784ea249fb6c36881d6410d09cdb22d7c44544f8bdce05f3a0231e9d48eb",
+        "root_request_id": "6f8c784ea249fb6c36881d6410d09cdb22d7c44544f8bdce05f3a0231e9d48eb",
+        "attempt_request_id": "6f8c784ea249fb6c36881d6410d09cdb22d7c44544f8bdce05f3a0231e9d48eb",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "11a74d48ba3b5ccbf8a57281e65b5ab21fd60778e3489436411cbbe70a400a5e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/6f8c784ea249fb6c36881d6410d09cdb22d7c44544f8bdce05f3a0231e9d48eb-f95ca7695ff4af73-0.body",
+      "bytes": 6890,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 58
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-posts-product-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "cdb3d72c268505418ab76a96eea29c061909838e7d8842a6a4833c2937fbe2e0",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-posts-product-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-posts-product-1.xml",
+        "elapsed_ms": 134,
+        "outcome": "received",
+        "request_id": "cdb3d72c268505418ab76a96eea29c061909838e7d8842a6a4833c2937fbe2e0",
+        "root_request_id": "cdb3d72c268505418ab76a96eea29c061909838e7d8842a6a4833c2937fbe2e0",
+        "attempt_request_id": "cdb3d72c268505418ab76a96eea29c061909838e7d8842a6a4833c2937fbe2e0",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c0d1186cc6170728282b30a6751632b714c08861c1c8a8dcac419d252e2830ee",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/cdb3d72c268505418ab76a96eea29c061909838e7d8842a6a4833c2937fbe2e0-5a66baae48d478bd-0.body",
+      "bytes": 12071,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 94
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-category-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "79129a297d650f4398c2ccc1de7ea20ccfdfbe2edc23fdff5b573507aed2b8cd",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-category-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-category-1.xml",
+        "elapsed_ms": 145,
+        "outcome": "received",
+        "request_id": "79129a297d650f4398c2ccc1de7ea20ccfdfbe2edc23fdff5b573507aed2b8cd",
+        "root_request_id": "79129a297d650f4398c2ccc1de7ea20ccfdfbe2edc23fdff5b573507aed2b8cd",
+        "attempt_request_id": "79129a297d650f4398c2ccc1de7ea20ccfdfbe2edc23fdff5b573507aed2b8cd",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "378e9ae04db058d371795f74b4a93784ee9c1024857b07e4e85abf3c95bdb8a5",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/79129a297d650f4398c2ccc1de7ea20ccfdfbe2edc23fdff5b573507aed2b8cd-d3ccedf7441c9bcf-0.body",
+      "bytes": 5562,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 59
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-post_tag-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0302966ca3fdccff86fbfd40efa2e5346888a302108301650757c290cd359166",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-post_tag-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-post_tag-1.xml",
+        "elapsed_ms": 418,
+        "outcome": "received",
+        "request_id": "0302966ca3fdccff86fbfd40efa2e5346888a302108301650757c290cd359166",
+        "root_request_id": "0302966ca3fdccff86fbfd40efa2e5346888a302108301650757c290cd359166",
+        "attempt_request_id": "0302966ca3fdccff86fbfd40efa2e5346888a302108301650757c290cd359166",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c67d7ba06f2f64a3509621f03b885d4d66681cdb265422b00d33564a1985b76d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/0302966ca3fdccff86fbfd40efa2e5346888a302108301650757c290cd359166-02bd1983c5a83976-0.body",
+      "bytes": 68195,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 908
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-post_format-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1a8ee3006050cca1fde2139875cb513419ca22cf21ce347a3747ecb95ea0d6bd",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-post_format-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-post_format-1.xml",
+        "elapsed_ms": 136,
+        "outcome": "received",
+        "request_id": "1a8ee3006050cca1fde2139875cb513419ca22cf21ce347a3747ecb95ea0d6bd",
+        "root_request_id": "1a8ee3006050cca1fde2139875cb513419ca22cf21ce347a3747ecb95ea0d6bd",
+        "attempt_request_id": "1a8ee3006050cca1fde2139875cb513419ca22cf21ce347a3747ecb95ea0d6bd",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f36eae816df5fbeb15d4ec79becf9b3613dbeea25f6d1bf30a81cca5e85d9cc2",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/1a8ee3006050cca1fde2139875cb513419ca22cf21ce347a3747ecb95ea0d6bd-55f9fb367f6bf854-0.body",
+      "bytes": 326,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 2
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-product_cat-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f403f89448baf3b52516f5ad6c6ba9db8e7d8705e9a06335ca3cbdc9eb4631b0",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-product_cat-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-product_cat-1.xml",
+        "elapsed_ms": 429,
+        "outcome": "received",
+        "request_id": "f403f89448baf3b52516f5ad6c6ba9db8e7d8705e9a06335ca3cbdc9eb4631b0",
+        "root_request_id": "f403f89448baf3b52516f5ad6c6ba9db8e7d8705e9a06335ca3cbdc9eb4631b0",
+        "attempt_request_id": "f403f89448baf3b52516f5ad6c6ba9db8e7d8705e9a06335ca3cbdc9eb4631b0",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "dfd7dee2d54be9d07c38931d20f75c8b2397598c1aa7a9bd933ea88d4bea8b04",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/f403f89448baf3b52516f5ad6c6ba9db8e7d8705e9a06335ca3cbdc9eb4631b0-cad41f7942d790ce-0.body",
+      "bytes": 2980,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 29
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-product_tag-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "062097c2462731f50456750c9a90051f83339dd06a82cd6b4e1850015def1d3b",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-product_tag-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-taxonomies-product_tag-1.xml",
+        "elapsed_ms": 131,
+        "outcome": "received",
+        "request_id": "062097c2462731f50456750c9a90051f83339dd06a82cd6b4e1850015def1d3b",
+        "root_request_id": "062097c2462731f50456750c9a90051f83339dd06a82cd6b4e1850015def1d3b",
+        "attempt_request_id": "062097c2462731f50456750c9a90051f83339dd06a82cd6b4e1850015def1d3b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "6b6a84335f3797836b236de7b2b475fb0be678bd4118ff6751cfe5c9dfa4cea0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/062097c2462731f50456750c9a90051f83339dd06a82cd6b4e1850015def1d3b-b0410cd7f23d45b6-0.body",
+      "bytes": 17804,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 214
+  },
+  {
+    "url": "https://www.greenkidcrafts.com/wp-sitemap-users-1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "b7d02ab818ad10eba97dc24676bc9a9f9dc313d32eef55162540b332aa658814",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.greenkidcrafts.com/wp-sitemap-users-1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.greenkidcrafts.com/wp-sitemap-users-1.xml",
+        "elapsed_ms": 419,
+        "outcome": "received",
+        "request_id": "b7d02ab818ad10eba97dc24676bc9a9f9dc313d32eef55162540b332aa658814",
+        "root_request_id": "b7d02ab818ad10eba97dc24676bc9a9f9dc313d32eef55162540b332aa658814",
+        "attempt_request_id": "b7d02ab818ad10eba97dc24676bc9a9f9dc313d32eef55162540b332aa658814",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "9a7cd105368b50bcfdddd5b1b3442d6daa15bbfdd4da4233cc1aece3ba9f67f1",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/b7d02ab818ad10eba97dc24676bc9a9f9dc313d32eef55162540b332aa658814-069699af8f6827f9-0.body",
+      "bytes": 1067,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.greenkidcrafts.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12
+  },
+  {
+    "url": "http://greenkidcrafts.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "dacb70d6130fa1f3bd417313f11c03ff12cdb34c3f75942b6295660b0afc8025",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "http://greenkidcrafts.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "http://greenkidcrafts.com/robots.txt",
+        "elapsed_ms": 222,
+        "outcome": "received",
+        "request_id": "dacb70d6130fa1f3bd417313f11c03ff12cdb34c3f75942b6295660b0afc8025",
+        "root_request_id": "dacb70d6130fa1f3bd417313f11c03ff12cdb34c3f75942b6295660b0afc8025",
+        "attempt_request_id": "dacb70d6130fa1f3bd417313f11c03ff12cdb34c3f75942b6295660b0afc8025",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "db5c732c8a0db00d88736a379995c2481bff373a19b496388622719a0c9d95d0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/dacb70d6130fa1f3bd417313f11c03ff12cdb34c3f75942b6295660b0afc8025-5799b9b79e5eb90e-0.body",
+      "bytes": 903,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 33
+  },
+  {
+    "url": "http://www.greenkidcrafts.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "e7f68e1340aade075947fd62cf5e6277ee678c4137b92d05785bf9f5b9640806",
+    "run_id": "20270101-203811-943104",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "http://www.greenkidcrafts.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "http://www.greenkidcrafts.com/robots.txt",
+        "elapsed_ms": 217,
+        "outcome": "received",
+        "request_id": "e7f68e1340aade075947fd62cf5e6277ee678c4137b92d05785bf9f5b9640806",
+        "root_request_id": "e7f68e1340aade075947fd62cf5e6277ee678c4137b92d05785bf9f5b9640806",
+        "attempt_request_id": "e7f68e1340aade075947fd62cf5e6277ee678c4137b92d05785bf9f5b9640806",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "db5c732c8a0db00d88736a379995c2481bff373a19b496388622719a0c9d95d0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/green-kid-crafts-discovery-box/gemini-runs/20270101-203811-943104/raw-http/e7f68e1340aade075947fd62cf5e6277ee678c4137b92d05785bf9f5b9640806-c0def87aad666677-0.body",
+      "bytes": 903,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 33
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-203811-369594",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.littlepassports.com/products/early-explorers/faq",
+        "targets": [
+          "limit",
+          "pricing",
+          "caveat"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.littlepassports.com/products/early-explorers/pricing",
+        "targets": [
+          "pricing",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.littlepassports.com/products/early-explorers/help",
+        "targets": [
+          "caveat"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/collections",
+      "/categories",
+      "/delivery",
+      "/payment",
+      "/return",
+      "/promo",
+      "/goods",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "skipped_unclassified_suffixes": [],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "8b21f0d79288f6471cbdb35fd42c3324279ae9cae1707045727ad7bfe671accb",
+      "normalized_url": "https://www.littlepassports.com/products/early-explorers",
+      "requested_url": "https://www.littlepassports.com/products/early-explorers",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.littlepassports.com/products/early-explorers",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T20:38:11.395855+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.littlepassports.com/products/early-explorers"
+        }
+      ]
+    },
+    {
+      "url_id": "b7380a5234a263146414cdd5c60493252fa4953a7a5b363a30064bf0af46bf11",
+      "normalized_url": "https://www.littlepassports.com/products/early-explorers/faq",
+      "requested_url": "https://www.littlepassports.com/products/early-explorers/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.littlepassports.com/products/early-explorers",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T20:38:11.828779+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.littlepassports.com/products/early-explorers/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "b56367c60ae6b85346370d308ab88baff0592829ec915069c9fcf817ffb48ae7",
+      "normalized_url": "https://www.littlepassports.com/products/early-explorers/help",
+      "requested_url": "https://www.littlepassports.com/products/early-explorers/help",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.littlepassports.com/products/early-explorers",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T20:38:11.829424+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.littlepassports.com/products/early-explorers/help"
+        }
+      ]
+    },
+    {
+      "url_id": "b8f61ab4b9385d285f1d3acae9a20d1a78aa78798ec1ec97ad8492a257dc6508",
+      "normalized_url": "https://www.littlepassports.com/products/early-explorers/pricing",
+      "requested_url": "https://www.littlepassports.com/products/early-explorers/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.littlepassports.com/products/early-explorers",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T20:38:11.829200+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.littlepassports.com/products/early-explorers/pricing"
+        }
+      ]
+    }
+  ]
+}

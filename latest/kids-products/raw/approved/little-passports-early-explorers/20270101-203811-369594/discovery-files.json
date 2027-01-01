@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://www.littlepassports.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "cc249d854b4ebd3e5efb96e85019621d5b2e18246c5a94dfbeed845fe6dbbfd7",
+    "run_id": "20270101-203811-369594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.littlepassports.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.littlepassports.com/robots.txt",
+        "elapsed_ms": 413,
+        "outcome": "received",
+        "request_id": "cc249d854b4ebd3e5efb96e85019621d5b2e18246c5a94dfbeed845fe6dbbfd7",
+        "root_request_id": "cc249d854b4ebd3e5efb96e85019621d5b2e18246c5a94dfbeed845fe6dbbfd7",
+        "attempt_request_id": "cc249d854b4ebd3e5efb96e85019621d5b2e18246c5a94dfbeed845fe6dbbfd7",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
+      "body_file": "/var/lib/megacatalog-kids-products/research/little-passports-early-explorers/gemini-runs/20270101-203811-369594/raw-http/cc249d854b4ebd3e5efb96e85019621d5b2e18246c5a94dfbeed845fe6dbbfd7-4c536979b368c5b0-0.body",
+      "bytes": 3038,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "malformed",
+    "warnings": [
+      "robots response looks like HTML or block page"
+    ]
+  },
+  {
+    "url": "https://www.littlepassports.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.littlepassports.com"
+  },
+  {
+    "url": "https://www.littlepassports.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.littlepassports.com"
+  },
+  {
+    "url": "https://www.littlepassports.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.littlepassports.com"
+  }
+]

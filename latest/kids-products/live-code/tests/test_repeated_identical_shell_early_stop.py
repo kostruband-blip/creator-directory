@@ -100,7 +100,9 @@ class RepeatedIdenticalShellTest(unittest.TestCase):
         self.assertIsNone(gp._shell_repeat_key(dict(key_page, target_http_status=404)))
         self.assertIsNone(gp._shell_repeat_key(dict(key_page, content_status=VALID_CONTENT)))
         self.assertIsNone(gp._shell_repeat_key(dict(key_page, body_sha256=None)))
-        self.assertIsNone(gp._shell_repeat_key(dict(key_page, empty_content_signals={})))
+        self.assertIsNone(gp._shell_repeat_key(dict(key_page, body_sha256="")))
+        # Контракт расширен: любая причина empty_content (в т.ч. без js-признаков) даёт ключ.
+        self.assertEqual(gp._shell_repeat_key(dict(key_page, empty_content_signals={})), "a" * 64)
 
     # --- ложных срабатываний быть не должно ---
 
@@ -151,6 +153,72 @@ class RepeatedIdenticalShellTest(unittest.TestCase):
         kept, results, requested = self._collect(pages)
         self.assertEqual(requested, urls)  # серия сбрасывается полезной страницей
         self.assertEqual(len(kept), 2)
+
+
+def _short(url, tag="a", status=200):
+    """Короткий текст без JS-маркеров (как у AutoDraw): text_too_short_*, empty_content."""
+    html = f"<html><head><title>AutoDraw</title></head><body><p>AutoDraw</p><!-- {tag} --></body></html>"
+    return _page(url, status, html, "AutoDraw")
+
+
+class ShortTextRepeatTest(unittest.TestCase):
+    """Серия empty_content с text_too_short_* останавливает обход кандидата (без сети)."""
+
+    setUp = RepeatedIdenticalShellTest.setUp
+    _collect = RepeatedIdenticalShellTest._collect
+
+    def _urls(self, n):
+        return [f"https://autodraw.example/page{i}" for i in range(n)]
+
+    def test_text_too_short_is_empty_content_without_js_signals(self):
+        classified = classify_page(dict(_short("https://autodraw.example/a")))
+        self.assertEqual(classified["content_status"], EMPTY_CONTENT)
+        self.assertTrue(classified["reason"].startswith("text_too_short_"))
+        self.assertFalse(classified["empty_content_signals"]["js_only_shell"])  # не переклассифицирован
+
+    def test_three_identical_short_pages_stop_remaining_requests(self):
+        urls = self._urls(8)
+        kept, results, requested = self._collect([_short(u) for u in urls])
+        self.assertEqual(kept, [])
+        self.assertEqual(requested, urls[:gp.SHELL_REPEAT_STOP])  # остальные 5 URL не запрошены
+        self.assertTrue(all(r["content_status"] == EMPTY_CONTENT for r in results))
+        self.assertTrue(all(r["reason"].startswith("text_too_short_") for r in results))
+
+    def test_valid_content_resets_the_series(self):
+        urls = self._urls(7)
+        pages = [_short(urls[0]), _short(urls[1]), _useful(urls[2], "m"),
+                 _short(urls[3]), _short(urls[4]), _short(urls[5]), _short(urls[6])]
+        kept, results, requested = self._collect(pages)
+        # Без сброса серия достигла бы 3 уже на втором URL; со сбросом стоп только после 6-го.
+        self.assertEqual(requested, urls[:6])
+        self.assertEqual(results[2]["content_status"], VALID_CONTENT)
+
+    def test_http_error_resets_the_series(self):
+        urls = self._urls(7)
+        pages = [_short(urls[0]), _short(urls[1]), _short(urls[2], status=500),
+                 _short(urls[3]), _short(urls[4]), _short(urls[5]), _short(urls[6])]
+        kept, results, requested = self._collect(pages)
+        self.assertEqual(requested, urls[:6])
+        self.assertNotEqual(results[2]["target_http_status"], 200)
+
+    def test_changed_body_sha_restarts_the_series(self):
+        urls = self._urls(8)
+        # Одинаковый видимый текст, разные байты тела -> разные SHA-256: серия не накапливается.
+        pages = [_short(urls[0], "A"), _short(urls[1], "A"),
+                 _short(urls[2], "B"), _short(urls[3], "B"),
+                 _short(urls[4], "C"), _short(urls[5], "C"),
+                 _short(urls[6], "D"), _short(urls[7], "D")]
+        kept, results, requested = self._collect(pages)
+        self.assertEqual(requested, urls)
+        self.assertEqual(len({r["raw_http"]["sha256"] for r in results}), 4)
+
+    def test_stop_is_per_candidate_and_does_not_carry_over(self):
+        first = self._urls(5)
+        _, _, requested_first = self._collect([_short(u) for u in first])
+        self.assertEqual(requested_first, first[:gp.SHELL_REPEAT_STOP])
+        second = [f"https://autodraw.example/other{i}" for i in range(2)]
+        _, _, requested_second = self._collect([_short(u, "z") for u in second])
+        self.assertEqual(requested_second, second)  # новый кандидат начинает серию с нуля
 
 
 if __name__ == "__main__":

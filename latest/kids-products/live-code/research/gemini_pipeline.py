@@ -1368,27 +1368,74 @@ def _gemini_dedup_key(page: dict, url: str) -> tuple:
     return canon_final, content_hash
 
 
-# PR 6: одинаковая техническая оболочка (SPA-shell) с HTTP 200 и одним SHA-256 тела,
-# полученная подряд с разных URL этого же кандидата, прекращает обход оставшихся страниц.
-# Порог — число подряд идущих одинаковых оболочек; длина и процент похожести не используются.
+# PR 6: повторяющийся пустой ответ (empty_content, HTTP 200) с одним непустым SHA-256 тела,
+# полученный подряд с разных URL этого же кандидата, прекращает обход оставшихся URL кандидата.
+# Учитываются все причины empty_content, включая text_too_short_* (как у AutoDraw).
+# Классификация text_too_short_* в js_only_shell НЕ меняется. Порог — число подряд идущих
+# одинаковых ответов; длина и процент похожести не используются.
 SHELL_REPEAT_STOP = 3
 SHELL_REPEAT_REASON = "repeated_identical_shell_response"
 
 
 def _shell_repeat_key(page: dict):
-    """SHA-256 тела страницы, если она HTTP 200 и классифицирована валидатором как техническая оболочка.
+    """Непустой SHA-256 тела, если страница HTTP 200 и content_status == empty_content.
 
-    Оболочка: content_status empty_content с признаком js_only_shell или html_heavy_empty_text.
-    Пустое тело (empty_page_text), HTTP-ошибки и полезные страницы ключа не дают.
+    Любой другой исход (valid_content, HTTP-ошибка, отсутствующий body_sha256) ключа не даёт и
+    сбрасывает серию в вызывающем коде.
     """
     from research.content_validator import EMPTY_CONTENT
     if page.get("target_http_status") != 200 or page.get("content_status") != EMPTY_CONTENT:
         return None
-    signals = page.get("empty_content_signals") or {}
-    if not (signals.get("js_only_shell") or signals.get("html_heavy_empty_text")):
-        return None
     sha = page.get("body_sha256")
     return sha if isinstance(sha, str) and sha else None
+
+
+_TEMPORAL_PHRASE_RE = re.compile(
+    r"holiday shipping|christmas delivery|last day to order|shipping deadline|"
+    r"valid (?:through|until|till)|limited-time|\bexpires?\b|"
+    r"праздничн\w* доставк|срок\w* заказа|действует до",
+    re.IGNORECASE,
+)
+_MONTH_RE = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+             r"|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+_CALENDAR_DATE_RE = re.compile(
+    rf"\b{_MONTH_RE}\.?\s+\d{{1,2}}(?!\d)"
+    rf"|\b\d{{1,2}}\s+{_MONTH_RE}\b"
+    r"|\b(?:0?[1-9]|1[0-2])/(?:0?[1-9]|[12]\d|3[01])\b",
+    re.IGNORECASE,
+)
+# Дата считается временным сроком только рядом с контекстом доставки, заказа или акции.
+_DATE_CONTEXT_RE = re.compile(
+    r"deliver|shipping|ship by|order|promo|sale|offer|deadline|доставк|заказ|акци|срок",
+    re.IGNORECASE,
+)
+
+
+def _is_temporally_sensitive(statement, quote) -> bool:
+    """True для явных сезонных/праздничных сроков и дедлайнов (EN/RU) в statement или quote.
+
+    Постоянные формулировки (возраст, бесплатная доставка без даты, числовые описания без
+    временного контекста) не срабатывают. None и нестроковые значения безопасны.
+    """
+    text = " ".join(s for s in (statement, quote) if isinstance(s, str) and s.strip())
+    if not text:
+        return False
+    if _TEMPORAL_PHRASE_RE.search(text):
+        return True
+    return bool(_CALENDAR_DATE_RE.search(text) and _DATE_CONTEXT_RE.search(text))
+
+
+def _claim_volatile(claim: dict, category, statement, quote) -> bool:
+    """Итоговый volatile: булев флаг модели, иначе категорийный default, плюс временной маркер.
+
+    Небулевые значения (например, строка "false") игнорируются и заменяются категорийным default.
+    """
+    model_value = claim.get("volatile")
+    if type(model_value) is bool:
+        model_volatile = model_value
+    else:
+        model_volatile = category in {"pricing", "limit"}
+    return model_volatile or _is_temporally_sensitive(statement, quote)
 
 
 def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
@@ -2007,9 +2054,7 @@ def process_one(candidate_id: str | None = None):
                 # итоговую claim-структуру (всё evidence_spans тоже).
                 "ambiguous_quote": any(
                     r.get("ambiguous_quote") for r in span_records),
-                "volatile": bool(
-                    claim.get("volatile", category in {"pricing", "limit"})
-                )
+                "volatile": _claim_volatile(claim, category, statement, quote),
             })
 
         raw_sources = _build_raw_sources(pages, snippets_by_url, snippet_contexts, item)

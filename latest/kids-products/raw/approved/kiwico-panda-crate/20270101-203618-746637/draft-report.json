@@ -1,0 +1,117 @@
+{
+  "slug": "kiwico-panda-crate",
+  "itemName": "KiwiCo Panda Crate",
+  "runId": "20270101-203618-746637",
+  "evaluatedAt": "2027-01-01T20:39:14Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "content_quality_status": "complete",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "not_evaluated",
+    "reason": "use_cases_missing_or_invalid",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 0,
+    "run_id": "20270101-203618-746637"
+  },
+  "publishable": true,
+  "supportedCount": 13,
+  "rejectedCount": 1,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 14,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 13,
+  "semantic_unassessed_count": 0,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Это подписка с развивающими игрушками и полезными советами для детей от самого рождения до трёх лет. Наборы приезжают каждые два месяца и помогают малышу познавать мир на каждом новом этапе.",
+    "pros": [
+      "Развивающие материалы и учебный план созданы вместе с педиатром Сиэттлской детской больницы.",
+      "Можно выбрать подходящий по составу план — от базового набора игрушек до вариантов с книгой.",
+      "Доставка бесплатная, а саму подписку можно в любой момент отменить."
+    ],
+    "tradeoffs": [
+      "Посылки приходят раз в два месяца — значит, новые игрушки появляются в доме не каждый месяц.",
+      "Возрастной диапазон строго ограничен от нуля до трёх лет — по достижении трёхлетнего возраста подписка завершается."
+    ],
+    "verdict": "Отличный вариант для родителей малышей до трёх лет, которые хотят получать готовые развивающие наборы без лишних хлопот. Если ребёнок уже старше или вам нужны ежемесячные доставки, стоит присмотреться к другим вариантам.",
+    "faq": [
+      {
+        "q": "Сколько тут вариантов подписки и чем они отличаются?",
+        "a": "На выбор есть три плана: Essentials включает 5–7 основных игрушек, Plus добавляет к ним 1–2 предмета категории «расти со мной», а в Deluxe входит всё то же самое плюс одна книга."
+      },
+      {
+        "q": "На какой возраст рассчитаны эти наборы?",
+        "a": "Все материалы созданы для младенцев и малышей от 0 до 36 месяцев, а для первого года жизни можно посмотреть наборы заранее."
+      },
+      {
+        "q": "Как часто приходят посылки и сколько стоит их привезти?",
+        "a": "Наборы отправляют каждые два месяца, а для подписчиков из США доставка бесплатная."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 13. Подтверждённых шагов сценариев нет. Источников загружено: 14; проверено 2027-01-01.",
+    "claim_verification": {
+      "supported_claims": 13
+    },
+    "run_id": "20270101-203618-746637",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-14b6178e5664",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Категория раннего развития для детей от 0 до 36 месяцев включает от 5 до 7 развивающих игрушек на этап.",
+      "reason": "missing_numbers_in_excerpt:36"
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-kiwico-panda-crate-1",
+    "itemId": "kiwico-panda-crate",
+    "version": 1,
+    "locale": "ru",
+    "summary": "KiwiCo Panda Crate: draft v1 (13 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-333322709edc",
+      "clm-5aefb8b65acf",
+      "clm-e62d7ff6a2e0",
+      "clm-ccd3bd5fc0be",
+      "clm-99dfccb8eae8",
+      "clm-ae332eee7476",
+      "clm-82387b550eea",
+      "clm-f22aeec2f96d",
+      "clm-014aa161d0f9",
+      "clm-719d7eeb1585",
+      "clm-cdbed2d7471a",
+      "clm-6ee2ddf109df",
+      "clm-e5a471eedf06"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2027-01-01T20:39:14Z"
+  }
+}

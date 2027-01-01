@@ -1,0 +1,105 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "todoist",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/todoist/gemini-runs/20270101-204026-745617/capability.attempt-0.txt",
+      "response_hash": "58d24bc400ed5f2f49fd8e4d94697f2cc46d707a5e17a45496b0c6babe6c6399",
+      "received_at": "2027-01-01T20:40:51Z",
+      "bytes": 2302,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 4
+    },
+    {
+      "item_id": "todoist",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/todoist/gemini-runs/20270101-204026-745617/pricing.attempt-0.txt",
+      "response_hash": "fb02d7c5987df9a37fb06a62bbc2149995b027c9288f73ffb4463b60a6437be2",
+      "received_at": "2027-01-01T20:41:02Z",
+      "bytes": 4880,
+      "parse_status": "failed",
+      "parse_error": "Invalid \\uXXXX escape: line 1 column 811 (char 810)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "todoist",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/todoist/gemini-runs/20270101-204026-745617/pricing.attempt-1.txt",
+      "response_hash": "7d67139f527ea54a6ac06f2760c69b997d348d32247fcbea8eac1d67eb179f06",
+      "received_at": "2027-01-01T20:41:04Z",
+      "bytes": 1450,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 3
+    },
+    {
+      "item_id": "todoist",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/todoist/gemini-runs/20270101-204026-745617/limit.attempt-0.txt",
+      "response_hash": "cec72de898305d21a618ce695f572f2313a6b8cd2d74d7780be31549c45ed624",
+      "received_at": "2027-01-01T20:41:13Z",
+      "bytes": 3689,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "todoist",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/todoist/gemini-runs/20270101-204026-745617/audience.attempt-0.txt",
+      "response_hash": "154f922093fa6961cae81ba7c5b3b2ab60a9ac2dd4eba8aa566883bcd47bc13e",
+      "received_at": "2027-01-01T20:41:19Z",
+      "bytes": 833,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "todoist",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/todoist/gemini-runs/20270101-204026-745617/caveat.attempt-0.txt",
+      "response_hash": "e82be45fbc028f16bdeae02ccd05ed952701f731692987be67568b0aa0b47570",
+      "received_at": "2027-01-01T20:41:26Z",
+      "bytes": 509,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 1
+    }
+  ],
+  "sections_failed": {}
+}
