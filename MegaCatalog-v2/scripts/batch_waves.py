@@ -475,6 +475,16 @@ class SubprocessRunner:
                             str(status_file), slug, str(proc.returncode), run_id], cwd=str(ROOT))
 
     def run_draft(self, slugs):
+        """Запуск конвейера ТОЛЬКО для явного списка slug волны.
+
+        Пустой список не передаём: без --all run-draft-pipeline.mjs завершился бы с кодом 2,
+        а при прежнем поведении обошёл бы все каталоги research/. Поэтому отказ здесь.
+        """
+        slugs = list(slugs)
+        if not slugs:
+            print("DRAFT_ARGS_REJECTED: пустой список slug волны, run-draft-pipeline не вызывается",
+                  file=sys.stderr)
+            return 2
         return subprocess.run(["node", str(ROOT / "scripts" / "run-draft-pipeline.mjs"),
                                *slugs, *self.draft_flags], cwd=str(ROOT)).returncode
 
