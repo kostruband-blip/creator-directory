@@ -573,14 +573,29 @@ def _quote_match(quote: str, page_text: str):
     return res["mode"], res["matched"]
 
 
+# Активный сбор только официального домена продукта и его документации.
+# Внешние хосты (в т.ч. соцсети и сторонние отзывы) не запрашиваются и не классифицируются.
+ACTIVE_SOURCE_TYPES = frozenset({"official", "docs", "pricing"})
+
+
+def is_official_host(host: str, base_host: str) -> bool:
+    """Официальный хост: сам домен продукта или его поддомен (docs., www.)."""
+    h = (host or "").lower().removeprefix("www.")
+    b = (base_host or "").lower().removeprefix("www.")
+    return bool(h and b) and (h == b or h.endswith("." + b))
+
+
+def official_url_allowed(url: str, item_url: str) -> bool:
+    return is_official_host(urlparse(str(url or "")).hostname or "", urlparse(str(item_url or "")).hostname or "")
+
+
 def _classify_source_type(source_url: str, candidate_url: str) -> str:
     sh = (urlparse(str(source_url or "")).hostname or "").lower().removeprefix("www.")
     bh = (urlparse(str(candidate_url or "")).hostname or "").lower().removeprefix("www.")
     path = (urlparse(str(source_url or "")).path or "").lower()
-    if any(sh == d or sh.endswith("." + d) for d in ("t.me", "telegram.me", "reddit.com", "discord.com", "discord.gg")):
-        return "community"
-    if not sh or not bh or not (sh == bh or sh.endswith("." + bh)):
-        return "independent"
+    if not is_official_host(sh, bh):
+        # Не официальный хост: не используется как источник (ни official, ни independent).
+        return "external"
     if any(seg in path for seg in ("/pricing", "/plans", "/billing")):
         return "pricing"
     if sh.startswith("docs.") or any(seg in path for seg in ("/docs", "/documentation", "/help", "/api")):
@@ -604,7 +619,7 @@ def _active_profile() -> dict:
     return {
         "profile_id": "saas",
         "url_suffixes": ["/pricing", "/docs"],
-        "external_sources": ["https://" + ".".join(("www", "trustpilot", "com")) + "/review/{domain}"],
+        "external_sources": [],
         "content_rules": "",
         "passes": [],
     }
@@ -613,7 +628,8 @@ def _active_profile() -> dict:
 def _collect_candidate_urls(item: dict, record: dict) -> list[str]:
     base = str(item.get("url") or "").strip()
     out: list[str] = []
-    add = lambda u: out.append(s) if (s := str(u or "").strip()) and s not in out else None
+    # Только официальный домен продукта: соцсети и сторонние отзывы не попадают в кандидаты.
+    add = lambda u: out.append(s) if (s := str(u or "").strip()) and s not in out and (s == base or official_url_allowed(s, base)) else None
     add(base)
     parsed = urlparse(base)
     if parsed.scheme in {"http", "https"} and parsed.netloc:
@@ -1434,6 +1450,15 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         base = {"run_id":run_id,"request_id":rid,"url":url,"requested_url":url,
                 "final_url":None,"target_http_status":None,"proxy_http_status":None,
                 "usable":False}
+        if not official_url_allowed(url, item["url"]):
+            # Внешний хост: запрос не выполняется, страница не становится источником.
+            results.append({**base,"status":"non_official_host","content_status":"not_fetched",
+                            "reason":"non_official_host_not_collected"})
+            if discovery:
+                discovery.update(url,fetch_status="excluded",exclusion_reason="non_official_host")
+                index -= 1
+            shell_run_key, shell_run_len = None, 0
+            continue
         if discovery:
             base.update(discovery.metadata(url))
             if not discovery.allowed(url):
@@ -1732,10 +1757,10 @@ def process_one(candidate_id: str | None = None):
 
         stage = "process"
         pass_specs = [
-            ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
+            ("capability", {"official", "docs"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
             ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats; count an age range, a required external device/OS, or a missing-in-box part as a limit ONLY when the verbatim quote directly ties it to being able to use the product (ordinary specifications without such impact are not limits)"),
-            ("caveat", {"pricing", "docs", "official", "independent", "community"}, "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews"),
+            ("caveat", {"pricing", "docs", "official"}, "caveats, billing complaints, bugs, and limitations stated on official or documentation pages"),
         ]
         combined_claims, gemini_result = [], {}
         prof = _active_profile()
@@ -1748,6 +1773,8 @@ def process_one(candidate_id: str | None = None):
         # к карточке, секции и попытке.
 
         for p_cat, p_types, p_foc in pass_specs:
+            # Новые запуски никогда не запрашивают community/independent, даже если профиль их перечислит.
+            p_types = set(p_types) & ACTIVE_SOURCE_TYPES
             p_mat = [m for m in material if m["source_type"] in p_types]
             if not p_mat:
                 continue

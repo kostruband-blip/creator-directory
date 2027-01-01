@@ -766,7 +766,7 @@ class DTests(unittest.TestCase):
                     {"quote": "KiwiCo delivers monthly crates for children",
                      "source_url": "https://kiwico.example/"},
                     {"quote": "Koala Crate ships monthly to subscribers",
-                     "source_url": "https://koala.example/"},
+                     "source_url": "https://kiwico.example/pricing"},
                 ],
             }]}),
             "model": "test-model",
@@ -775,8 +775,8 @@ class DTests(unittest.TestCase):
             "https://kiwico.example/": {
                 "url": "https://kiwico.example/", "text": self.PAGE,
                 "text_length": len(self.PAGE)},
-            "https://koala.example/": {
-                "url": "https://koala.example/",
+            "https://kiwico.example/pricing": {
+                "url": "https://kiwico.example/pricing",
                 "text": "Koala Crate ships monthly to subscribers across the "
                         "region. Koala Crate ships monthly to subscribers "
                         "every month. Koala Crate ships monthly to subscribers "
@@ -784,13 +784,13 @@ class DTests(unittest.TestCase):
                 "text_length": 175},
         }
         rc, _, out, root = self._run_process(
-            [response], pages, extra_urls=["https://koala.example/"])
+            [response], pages, extra_urls=["https://kiwico.example/pricing"])
         self.assertEqual(rc, 0)
         bundle = out["evidence-store-bundle.json"]
         claim = bundle["claims"][0]
         self.assertEqual(len(claim["evidence_spans"]), 2)
         urls = {s["source_url"] for s in claim["evidence_spans"]}
-        self.assertEqual(urls, {"https://kiwico.example/", "https://koala.example/"})
+        self.assertEqual(urls, {"https://kiwico.example/", "https://kiwico.example/pricing"})
 
     def test_d03_fuzzy_not_evidence(self):
         """D03: fuzzy — диагностика, не evidence. Fuzzy-claim не попадает

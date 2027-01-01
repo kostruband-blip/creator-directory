@@ -71,7 +71,7 @@ TYPE_CATEGORIES = {
     "integrations": ["capability"], "alternatives": ["alternative"], "comparison": ["alternative"],
     "audience": ["audience"], "use_cases": ["audience", "capability"],
     "security": ["caveat"], "terms": ["caveat", "limit"], "privacy": ["caveat"],
-    "blog": [], "news": [], "careers": [], "community": [], "other": [], "unknown": [],
+    "blog": [], "news": [], "careers": [], "other": [], "unknown": [],
 }
 WORDS = {
     "blog": r"blog|articles?|journal", "news": r"news|press", "careers": r"careers?|jobs?",
@@ -85,7 +85,6 @@ WORDS = {
     "comparison": r"comparisons?|compare|versus|vs", "audience": r"families|parents|students|teachers|teams|kids|children",
     "use_cases": r"use.cases?|workflows?|industries", "security": r"security|trust|compliance",
     "terms": r"terms|refund|returns?|delivery|payment", "privacy": r"privacy|gdpr",
-    "community": r"community|forum",
 }
 DEFAULTS = {
     "enabled": False, "max_sitemaps": 32, "max_sitemap_depth": 4,
