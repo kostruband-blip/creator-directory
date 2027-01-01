@@ -1,0 +1,136 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "raspberry-pi-foundation-sonic-pi",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/capability.attempt-0.txt",
+      "response_hash": "f4dd8fc96f261a0aca48964cf96b6185cfae394f4e9cb6cc2b499977b06b6abe",
+      "received_at": "2027-01-01T02:29:29Z",
+      "bytes": 6211,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 9
+    },
+    {
+      "item_id": "raspberry-pi-foundation-sonic-pi",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/pricing.attempt-0.txt",
+      "response_hash": "c8434945de69918c9fffc3a6bd7ea86b8847df3ed4406341b9143f9c699fcade",
+      "received_at": "2027-01-01T02:29:36Z",
+      "bytes": 3069,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 4
+    },
+    {
+      "item_id": "raspberry-pi-foundation-sonic-pi",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/limit.attempt-0.txt",
+      "response_hash": "e10984726ac6b8692125a645c246809f7e63db8017a0439655f027a997832080",
+      "received_at": "2027-01-01T02:29:49Z",
+      "bytes": 2693,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 6
+    },
+    {
+      "item_id": "raspberry-pi-foundation-sonic-pi",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/audience.attempt-0.txt",
+      "response_hash": "b0b967ca6217826eb27a4e6fa6b72645f67dd018556c0f540822ddaccffba641",
+      "received_at": "2027-01-01T02:29:56Z",
+      "bytes": 4679,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 9
+    },
+    {
+      "item_id": "raspberry-pi-foundation-sonic-pi",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/caveat.attempt-0.txt",
+      "response_hash": "92ad015e9a64164195240188c4ea6893a05c26f6a7fb9cf0dc1f1fbffa23a3db",
+      "received_at": "2027-01-01T02:30:12Z",
+      "bytes": 7248,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "raspberry-pi-foundation-sonic-pi",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/alternative.attempt-0.txt",
+      "response_hash": "c5f8fc21befe6b9e218b240abf67252a4ca94c20be8fee6a5ce7c4a6935d2931",
+      "received_at": "2027-01-01T02:30:17Z",
+      "bytes": 5283,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

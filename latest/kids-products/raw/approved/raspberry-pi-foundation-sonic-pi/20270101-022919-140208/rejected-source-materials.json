@@ -1,0 +1,617 @@
+[
+  {
+    "url": "https://sonic-pi.net/",
+    "text": "Sonic Pi - Live code music in your browser, desktop or DAW Skip to content sonic-pi.net Examples Learn Tutorial Support Plugin Code Discover Sonic Pi Sonic Pi: the code editor Line: 1, Position: 1 For example Details Copy Jump to error Scope Bars booting SuperSonic Log Cues clear Log clear Cues clear Metronome, drive & volume Tap 192 Metrics Messages loading Sonic Pi 6 · Web Contents Discover Sonic Pi Code. Music. Live. Designed for You Code as Music Synths as Code Learn Code and Music Together Compose and Connect Live Coded Performances The Sonic Pi Story Get Sonic Pi Get Sonic Pi Plugin Web Windows macOS Linux Open Source Sonic Pi : Express yourself with code . Sonic Pi is a free instrument that you play by writing code: compose, perform and learn to program as you go. Sonic Pi Web Free In your browser Launch Web On your computer, tablet or phone. Nothing to install. Sonic Pi Plugin $99 In your DAW Explore Plugin kick = ( ring 1 , 0 , 0 , 1 , 0 , 0 , 1 , 0 ) live_loop :drums do sample :bd_808 , on: kick.tick synth :sc808_closed_hihat midi ( scale :e3 , :minor ).choose sleep 0.25 end Live code in sync with your tracks, running natively in the audio callbacks of Ableton Live, Logic Pro, Bitwig, REAPER and other pro music software. VST3 for macOS and Windows Audio Unit for macOS Sonic Pi Desktop Free As a desktop application Download App Download for Windows, macOS and Linux. Code. Music. Live. Used in classrooms, on stages and in studios around the world, Sonic Pi is a live coding instrument that anyone can pick up. Timeline Processes Piano roll Sound on Sonic Pi running Blockgame by DJ_Dave . Try the different views, and click the preview to turn its sound on and off. Designed for You Powerful for professional musicians and DJs. Expressive for composition and performance. Accessible for blind and partially sighted people. Simple for computing and music lessons. Code as Music Compose and perform using the incredible expressive power of algorithms and code Pentatonic Bleeps with_fx :reverb , mix: 0.2 do live_loop :bleeps do play scale( :Eb2 , :major_pentatonic , num_octaves: 3 ).choose, release: 0.25 , amp: rand sleep 0.25 end end Code with scales and chords... Play Stop Synths as Code In Sonic Pi synths are code, giving you incredible algorithmic precision and control over the sound. Every synth has its own page in the docs , to play from its keys and shape with its dials. Learn Code and Music Together Rather than learning to code in a distant, abstract way, Sonic Pi lets you learn by making music. Instead of sequencing, you write melodies. Instead of iteration, repeating rhythms. Instead of lists, bass lines and riffs. Explore, experiment and have fun! Start learning Compose and Connect Sonic Pi lets you use simple code to turn your computer into a fully networked live coding music studio . Gamepad DAW Audio In/Out DAW Browser Show the connections of Sonic Pi Plugin Web App DAW MIDI In/Out Link (some DAWs) OSC DAW Transport Sync Feature Plugin Web App Gamepad input yes yes yes Live audio in and out yes multichannel yes stereo yes multichannel Well-timed MIDI in and out yes your DAW yes not Safari yes Low-latency audio through your interface (ASIO, Core Audio, PipeWire) yes your DAW no yes Well-timed OSC in and out no no yes Ableton Link and Link Audio no no yes DAW transport sync yes no no Live Coded Performances Sonic Pi is a new kind of musical instrument . Watch how you can use it for live performances from ambient sets to dance music in nightclubs.... Array by DJ_Dave (YouTube) Array by DJ_Dave Sonic Pi Band - Sam Aaron and Ben Smith (YouTube) Sonic Pi Band - Sam Aaron & Ben Smith alsoknownasrox at The Lot Radio (YouTube) alsoknownasrox @ The Lot Radio Daft Punk - Aerodynamic coded by Sébastien Rannou (YouTube) Daft Punk - Aerodynamic coded by Sébastien Rannou The Sonic Pi Story Initially a Computer Lab research project at Cambridge University in collaboration with Raspberry Pi. Now independent, open source and community supported, Sonic Pi has been seen from school assemblies to the Royal Albert Hall, and all the way up to the International Space Station. Convo at the Royal Albert Hall 1,000 young musicians playing traditional instruments, accompanied by a Sonic Pi quartet. Codebus Africa Creative coding workshops for nearly 2,000 children across 10 African countries. Rolling Stone at Moogfest Sam Aaron's live coded set at Moogfest 2016 “transcended the present”. BBC Newsround Sonic Pi on the BBC's news programme for children. Music Teacher Awards A finalist for the Awards for Excellence, alongside Boss and Korg. Music in Space Students' Sonic Pi compositions played aboard the International Space Station by astronaut Tim Peake. Sonic Pi has also won a Google Open Source award. Get Sonic Pi Launch Sonic Pi right now in your browser or download the app to run offline. Feature Plugin Sonic Pi 6 Web Sonic Pi 6 App Sonic Pi 5 Runs inside your DAW Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs yes no no Live loops , synths, samples and FX yes yes yes Deterministic randomness: a program plays exactly the same every time yes yes yes Nothing to install no yes no Runs on a phone or tablet no yes no Works offline yes no yes App and Web differ in IO functionality (MIDI, OSC, Link) too. Plugin Sonic Pi 6 Sonic Pi Plugin puts a whole live coding studio on a track in your DAW. Drums Sonic Pi live_loop :acid do use_synth :tb303 play scale ( :e2 , :minor ).choose sleep 0.25 end Bass Vocals Follows your DAW's tempo and bars Instrument, FX and MIDI in one plugin Drag samples from your DAW's browser straight into your code Explore Sonic Pi Plugin For Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs. macOS 14.4 or later Apple silicon or Intel VST3 Audio Unit Windows 10 or 11 Intel, AMD or Arm VST3 Web Sonic Pi 6 Sonic Pi running in the browser on your computer, tablet or phone. Nothing to install. Sonic Pi in your browser Chrome, Safari, Edge or Firefox Launch Windows Sonic Pi 5 Turn any PC into a full Sonic Pi workstation. x64 Intel or AMD v5.1.0 · Windows 10 or 11 · most PCs .msi Arm64 Arm v5.1.0 · Windows 11 · Snapdragon and other Arm PCs .msi Which chip? Settings › System › About. Both are signed MSI installers. macOS Sonic Pi 5 Use the full power of your Mac to take Sonic Pi to the next level. Apple Apple silicon v5.1.0 · macOS 14 Sonoma or later · M series Macs .dmg x64 Intel v5.1.0 · macOS 14 Sonoma or later · older Macs .dmg Which chip? Apple menu › About This Mac. On macOS 13 or earlier, an earlier release . Linux Sonic Pi 5 Live code everything from a Raspberry Pi to a powerful desktop. x64 Intel or AMD v5.1.0 · Ubuntu 22.04, Debian 12 or later · most PCs AppImage Arm64 Arm v5.1.0 · Ubuntu 24.04, Debian 13 or later · Raspberry Pi and other Arm devices AppImage x86 32 bit v5.1.0 · Debian 12 or later · older 32 bit PCs AppImage No installing: make it executable and run it. chmod +x Sonic-Pi-*.AppImage then ./Sonic-Pi-*.AppImage Open Source Sonic Pi is open source software made by over 200 contributors all over the world, in development since 2012. The app and the web version are free. Since 2012 open source 200+ contributors 13k+ commits Sonic Pi Code. Music. Live. GitHub SuperSonic A Clockwork scsynth GitHub Clockwork Clockwork-like infrastructure for hosting realtime DSP engines. GitHub Report a bug Help translate License Contribute Keep Sonic Pi free The Sonic Pi app and web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Buying the plugin helps too. Support Sonic Pi Plugin: Terms · Privacy · Refunds About Supporters License Sonic Pi Lowering the many barriers of entry for creative experiences with code. Build Version Sound SuperSonic Licensed to Buy the plugin Put a whole live coding studio on a track in your DAW. Tempo sync Follows your DAW's tempo and bars Transport sync Starts and stops with your DAW Generative MIDI Algorithmically generate MIDI and send it to other instruments in your DAW Multi-instance Run multiple instances of the plugin simultaneously, all in sync Discover the plugin VST3 for macOS and Windows Audio Unit for macOS Get the desktop app Free for Windows, macOS and Linux. No network needed Multi-channel audio in and out ASIO and pro audio interfaces MIDI clock OSC to and from other apps and devices Link and Link Audio Windows macOS Linux Keep it free The app and the web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Support on Patreon Audio paused The browser paused Sonic Pi's audio. Tap to resume Install Sonic Pi For the best experience on iPad, install Sonic Pi as an app. It runs full screen with no browser chrome. Tap in Safari's toolbar Scroll down and tap Add to Home Screen Tap Add to confirm Then open Sonic Pi from your Home Screen: it will launch full screen. Got it",
+    "source_type": "official",
+    "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+    "parent_request_id": null,
+    "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+    "run_id": "20270101-022919-140208",
+    "requested_url": "https://sonic-pi.net/pricing",
+    "final_url": "https://sonic-pi.net/",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "content_status": "duplicate_content",
+    "usable": false,
+    "reason": "identical_text_as_earlier_page",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+      "run_id": "20270101-022919-140208",
+      "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1:1",
+      "sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+      "bytes": 170010,
+      "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-262db016c29ba2f1a5bd7cfdf1bf98ae29fd-242773f9da98d8cd-1.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/index.jsonl"
+    },
+    "body_sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+    "material_id": "edc9855ca895226f534ce37d3ed167b5a17e84bdc56d01da675c7287a654f078",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://sonic-pi.net/pricing",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://sonic-pi.net/",
+        "elapsed_ms": 163,
+        "outcome": "received",
+        "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+        "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+        "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "dee511334fd1ed7f4575d239f3fc06c4f495df50683cf1b97884c70570a08ac3",
+    "discovery_method": "profile_path",
+    "discovery_sources": [
+      {
+        "discovery_method": "profile_path",
+        "discovery_source_url": "https://sonic-pi.net",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:19.410967+00:00",
+        "discovery_seq": 27,
+        "requested_url": "https://sonic-pi.net/pricing"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://sonic-pi.net",
+    "duplicate_of": "https://sonic-pi.net/",
+    "provenance": {
+      "url_id": "dee511334fd1ed7f4575d239f3fc06c4f495df50683cf1b97884c70570a08ac3",
+      "source_type": "official",
+      "discovery_method": "profile_path",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sonic-pi.net",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:19.410967+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://sonic-pi.net/pricing"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://sonic-pi.net",
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+      "parent_request_id": null,
+      "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:262db016c29ba2f1a5bd7cfdf1bf98ae29fdd70c459417310cb434466fe7b720:raspberry-pi-foundation-sonic-pi:1",
+      "run_id": "20270101-022919-140208",
+      "final_url": "https://sonic-pi.net/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content"
+    }
+  },
+  {
+    "url": "https://sonic-pi.net/",
+    "text": "Sonic Pi - Live code music in your browser, desktop or DAW Skip to content sonic-pi.net Examples Learn Tutorial Support Plugin Code Discover Sonic Pi Sonic Pi: the code editor Line: 1, Position: 1 For example Details Copy Jump to error Scope Bars booting SuperSonic Log Cues clear Log clear Cues clear Metronome, drive & volume Tap 192 Metrics Messages loading Sonic Pi 6 · Web Contents Discover Sonic Pi Code. Music. Live. Designed for You Code as Music Synths as Code Learn Code and Music Together Compose and Connect Live Coded Performances The Sonic Pi Story Get Sonic Pi Get Sonic Pi Plugin Web Windows macOS Linux Open Source Sonic Pi : Express yourself with code . Sonic Pi is a free instrument that you play by writing code: compose, perform and learn to program as you go. Sonic Pi Web Free In your browser Launch Web On your computer, tablet or phone. Nothing to install. Sonic Pi Plugin $99 In your DAW Explore Plugin kick = ( ring 1 , 0 , 0 , 1 , 0 , 0 , 1 , 0 ) live_loop :drums do sample :bd_808 , on: kick.tick synth :sc808_closed_hihat midi ( scale :e3 , :minor ).choose sleep 0.25 end Live code in sync with your tracks, running natively in the audio callbacks of Ableton Live, Logic Pro, Bitwig, REAPER and other pro music software. VST3 for macOS and Windows Audio Unit for macOS Sonic Pi Desktop Free As a desktop application Download App Download for Windows, macOS and Linux. Code. Music. Live. Used in classrooms, on stages and in studios around the world, Sonic Pi is a live coding instrument that anyone can pick up. Timeline Processes Piano roll Sound on Sonic Pi running Blockgame by DJ_Dave . Try the different views, and click the preview to turn its sound on and off. Designed for You Powerful for professional musicians and DJs. Expressive for composition and performance. Accessible for blind and partially sighted people. Simple for computing and music lessons. Code as Music Compose and perform using the incredible expressive power of algorithms and code Pentatonic Bleeps with_fx :reverb , mix: 0.2 do live_loop :bleeps do play scale( :Eb2 , :major_pentatonic , num_octaves: 3 ).choose, release: 0.25 , amp: rand sleep 0.25 end end Code with scales and chords... Play Stop Synths as Code In Sonic Pi synths are code, giving you incredible algorithmic precision and control over the sound. Every synth has its own page in the docs , to play from its keys and shape with its dials. Learn Code and Music Together Rather than learning to code in a distant, abstract way, Sonic Pi lets you learn by making music. Instead of sequencing, you write melodies. Instead of iteration, repeating rhythms. Instead of lists, bass lines and riffs. Explore, experiment and have fun! Start learning Compose and Connect Sonic Pi lets you use simple code to turn your computer into a fully networked live coding music studio . Gamepad DAW Audio In/Out DAW Browser Show the connections of Sonic Pi Plugin Web App DAW MIDI In/Out Link (some DAWs) OSC DAW Transport Sync Feature Plugin Web App Gamepad input yes yes yes Live audio in and out yes multichannel yes stereo yes multichannel Well-timed MIDI in and out yes your DAW yes not Safari yes Low-latency audio through your interface (ASIO, Core Audio, PipeWire) yes your DAW no yes Well-timed OSC in and out no no yes Ableton Link and Link Audio no no yes DAW transport sync yes no no Live Coded Performances Sonic Pi is a new kind of musical instrument . Watch how you can use it for live performances from ambient sets to dance music in nightclubs.... Array by DJ_Dave (YouTube) Array by DJ_Dave Sonic Pi Band - Sam Aaron and Ben Smith (YouTube) Sonic Pi Band - Sam Aaron & Ben Smith alsoknownasrox at The Lot Radio (YouTube) alsoknownasrox @ The Lot Radio Daft Punk - Aerodynamic coded by Sébastien Rannou (YouTube) Daft Punk - Aerodynamic coded by Sébastien Rannou The Sonic Pi Story Initially a Computer Lab research project at Cambridge University in collaboration with Raspberry Pi. Now independent, open source and community supported, Sonic Pi has been seen from school assemblies to the Royal Albert Hall, and all the way up to the International Space Station. Convo at the Royal Albert Hall 1,000 young musicians playing traditional instruments, accompanied by a Sonic Pi quartet. Codebus Africa Creative coding workshops for nearly 2,000 children across 10 African countries. Rolling Stone at Moogfest Sam Aaron's live coded set at Moogfest 2016 “transcended the present”. BBC Newsround Sonic Pi on the BBC's news programme for children. Music Teacher Awards A finalist for the Awards for Excellence, alongside Boss and Korg. Music in Space Students' Sonic Pi compositions played aboard the International Space Station by astronaut Tim Peake. Sonic Pi has also won a Google Open Source award. Get Sonic Pi Launch Sonic Pi right now in your browser or download the app to run offline. Feature Plugin Sonic Pi 6 Web Sonic Pi 6 App Sonic Pi 5 Runs inside your DAW Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs yes no no Live loops , synths, samples and FX yes yes yes Deterministic randomness: a program plays exactly the same every time yes yes yes Nothing to install no yes no Runs on a phone or tablet no yes no Works offline yes no yes App and Web differ in IO functionality (MIDI, OSC, Link) too. Plugin Sonic Pi 6 Sonic Pi Plugin puts a whole live coding studio on a track in your DAW. Drums Sonic Pi live_loop :acid do use_synth :tb303 play scale ( :e2 , :minor ).choose sleep 0.25 end Bass Vocals Follows your DAW's tempo and bars Instrument, FX and MIDI in one plugin Drag samples from your DAW's browser straight into your code Explore Sonic Pi Plugin For Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs. macOS 14.4 or later Apple silicon or Intel VST3 Audio Unit Windows 10 or 11 Intel, AMD or Arm VST3 Web Sonic Pi 6 Sonic Pi running in the browser on your computer, tablet or phone. Nothing to install. Sonic Pi in your browser Chrome, Safari, Edge or Firefox Launch Windows Sonic Pi 5 Turn any PC into a full Sonic Pi workstation. x64 Intel or AMD v5.1.0 · Windows 10 or 11 · most PCs .msi Arm64 Arm v5.1.0 · Windows 11 · Snapdragon and other Arm PCs .msi Which chip? Settings › System › About. Both are signed MSI installers. macOS Sonic Pi 5 Use the full power of your Mac to take Sonic Pi to the next level. Apple Apple silicon v5.1.0 · macOS 14 Sonoma or later · M series Macs .dmg x64 Intel v5.1.0 · macOS 14 Sonoma or later · older Macs .dmg Which chip? Apple menu › About This Mac. On macOS 13 or earlier, an earlier release . Linux Sonic Pi 5 Live code everything from a Raspberry Pi to a powerful desktop. x64 Intel or AMD v5.1.0 · Ubuntu 22.04, Debian 12 or later · most PCs AppImage Arm64 Arm v5.1.0 · Ubuntu 24.04, Debian 13 or later · Raspberry Pi and other Arm devices AppImage x86 32 bit v5.1.0 · Debian 12 or later · older 32 bit PCs AppImage No installing: make it executable and run it. chmod +x Sonic-Pi-*.AppImage then ./Sonic-Pi-*.AppImage Open Source Sonic Pi is open source software made by over 200 contributors all over the world, in development since 2012. The app and the web version are free. Since 2012 open source 200+ contributors 13k+ commits Sonic Pi Code. Music. Live. GitHub SuperSonic A Clockwork scsynth GitHub Clockwork Clockwork-like infrastructure for hosting realtime DSP engines. GitHub Report a bug Help translate License Contribute Keep Sonic Pi free The Sonic Pi app and web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Buying the plugin helps too. Support Sonic Pi Plugin: Terms · Privacy · Refunds About Supporters License Sonic Pi Lowering the many barriers of entry for creative experiences with code. Build Version Sound SuperSonic Licensed to Buy the plugin Put a whole live coding studio on a track in your DAW. Tempo sync Follows your DAW's tempo and bars Transport sync Starts and stops with your DAW Generative MIDI Algorithmically generate MIDI and send it to other instruments in your DAW Multi-instance Run multiple instances of the plugin simultaneously, all in sync Discover the plugin VST3 for macOS and Windows Audio Unit for macOS Get the desktop app Free for Windows, macOS and Linux. No network needed Multi-channel audio in and out ASIO and pro audio interfaces MIDI clock OSC to and from other apps and devices Link and Link Audio Windows macOS Linux Keep it free The app and the web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Support on Patreon Audio paused The browser paused Sonic Pi's audio. Tap to resume Install Sonic Pi For the best experience on iPad, install Sonic Pi as an app. It runs full screen with no browser chrome. Tap in Safari's toolbar Scroll down and tap Add to Home Screen Tap Add to confirm Then open Sonic Pi from your Home Screen: it will launch full screen. Got it",
+    "source_type": "official",
+    "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+    "parent_request_id": null,
+    "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+    "run_id": "20270101-022919-140208",
+    "requested_url": "https://sonic-pi.net/faq",
+    "final_url": "https://sonic-pi.net/",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "content_status": "duplicate_content",
+    "usable": false,
+    "reason": "identical_text_as_earlier_page",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+      "run_id": "20270101-022919-140208",
+      "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2:1",
+      "sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+      "bytes": 170010,
+      "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-36e753867afa7dd3f3a8c93e5386f1d5d908-a9be670d382ebd65-1.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/index.jsonl"
+    },
+    "body_sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+    "material_id": "2aed0c7ed9f64691dfd74a4b3bbe185b1f08f047482fad68aa33a96c45efeaf6",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://sonic-pi.net/faq",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://sonic-pi.net/",
+        "elapsed_ms": 162,
+        "outcome": "received",
+        "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+        "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+        "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "0673652335c0f7bcb3a568ae751f57577f692c7680089de0b63cfaa22ef5da6d",
+    "discovery_method": "profile_path",
+    "discovery_sources": [
+      {
+        "discovery_method": "profile_path",
+        "discovery_source_url": "https://sonic-pi.net",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:19.410738+00:00",
+        "discovery_seq": 26,
+        "requested_url": "https://sonic-pi.net/faq"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://sonic-pi.net",
+    "duplicate_of": "https://sonic-pi.net/",
+    "provenance": {
+      "url_id": "0673652335c0f7bcb3a568ae751f57577f692c7680089de0b63cfaa22ef5da6d",
+      "source_type": "official",
+      "discovery_method": "profile_path",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sonic-pi.net",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:19.410738+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://sonic-pi.net/faq"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://sonic-pi.net",
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+      "parent_request_id": null,
+      "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:36e753867afa7dd3f3a8c93e5386f1d5d9082261aa0ec8f17840378ddf8ad440:raspberry-pi-foundation-sonic-pi:2",
+      "run_id": "20270101-022919-140208",
+      "final_url": "https://sonic-pi.net/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content"
+    }
+  },
+  {
+    "url": "https://sonic-pi.net/",
+    "text": "Sonic Pi - Live code music in your browser, desktop or DAW Skip to content sonic-pi.net Examples Learn Tutorial Support Plugin Code Discover Sonic Pi Sonic Pi: the code editor Line: 1, Position: 1 For example Details Copy Jump to error Scope Bars booting SuperSonic Log Cues clear Log clear Cues clear Metronome, drive & volume Tap 192 Metrics Messages loading Sonic Pi 6 · Web Contents Discover Sonic Pi Code. Music. Live. Designed for You Code as Music Synths as Code Learn Code and Music Together Compose and Connect Live Coded Performances The Sonic Pi Story Get Sonic Pi Get Sonic Pi Plugin Web Windows macOS Linux Open Source Sonic Pi : Express yourself with code . Sonic Pi is a free instrument that you play by writing code: compose, perform and learn to program as you go. Sonic Pi Web Free In your browser Launch Web On your computer, tablet or phone. Nothing to install. Sonic Pi Plugin $99 In your DAW Explore Plugin kick = ( ring 1 , 0 , 0 , 1 , 0 , 0 , 1 , 0 ) live_loop :drums do sample :bd_808 , on: kick.tick synth :sc808_closed_hihat midi ( scale :e3 , :minor ).choose sleep 0.25 end Live code in sync with your tracks, running natively in the audio callbacks of Ableton Live, Logic Pro, Bitwig, REAPER and other pro music software. VST3 for macOS and Windows Audio Unit for macOS Sonic Pi Desktop Free As a desktop application Download App Download for Windows, macOS and Linux. Code. Music. Live. Used in classrooms, on stages and in studios around the world, Sonic Pi is a live coding instrument that anyone can pick up. Timeline Processes Piano roll Sound on Sonic Pi running Blockgame by DJ_Dave . Try the different views, and click the preview to turn its sound on and off. Designed for You Powerful for professional musicians and DJs. Expressive for composition and performance. Accessible for blind and partially sighted people. Simple for computing and music lessons. Code as Music Compose and perform using the incredible expressive power of algorithms and code Pentatonic Bleeps with_fx :reverb , mix: 0.2 do live_loop :bleeps do play scale( :Eb2 , :major_pentatonic , num_octaves: 3 ).choose, release: 0.25 , amp: rand sleep 0.25 end end Code with scales and chords... Play Stop Synths as Code In Sonic Pi synths are code, giving you incredible algorithmic precision and control over the sound. Every synth has its own page in the docs , to play from its keys and shape with its dials. Learn Code and Music Together Rather than learning to code in a distant, abstract way, Sonic Pi lets you learn by making music. Instead of sequencing, you write melodies. Instead of iteration, repeating rhythms. Instead of lists, bass lines and riffs. Explore, experiment and have fun! Start learning Compose and Connect Sonic Pi lets you use simple code to turn your computer into a fully networked live coding music studio . Gamepad DAW Audio In/Out DAW Browser Show the connections of Sonic Pi Plugin Web App DAW MIDI In/Out Link (some DAWs) OSC DAW Transport Sync Feature Plugin Web App Gamepad input yes yes yes Live audio in and out yes multichannel yes stereo yes multichannel Well-timed MIDI in and out yes your DAW yes not Safari yes Low-latency audio through your interface (ASIO, Core Audio, PipeWire) yes your DAW no yes Well-timed OSC in and out no no yes Ableton Link and Link Audio no no yes DAW transport sync yes no no Live Coded Performances Sonic Pi is a new kind of musical instrument . Watch how you can use it for live performances from ambient sets to dance music in nightclubs.... Array by DJ_Dave (YouTube) Array by DJ_Dave Sonic Pi Band - Sam Aaron and Ben Smith (YouTube) Sonic Pi Band - Sam Aaron & Ben Smith alsoknownasrox at The Lot Radio (YouTube) alsoknownasrox @ The Lot Radio Daft Punk - Aerodynamic coded by Sébastien Rannou (YouTube) Daft Punk - Aerodynamic coded by Sébastien Rannou The Sonic Pi Story Initially a Computer Lab research project at Cambridge University in collaboration with Raspberry Pi. Now independent, open source and community supported, Sonic Pi has been seen from school assemblies to the Royal Albert Hall, and all the way up to the International Space Station. Convo at the Royal Albert Hall 1,000 young musicians playing traditional instruments, accompanied by a Sonic Pi quartet. Codebus Africa Creative coding workshops for nearly 2,000 children across 10 African countries. Rolling Stone at Moogfest Sam Aaron's live coded set at Moogfest 2016 “transcended the present”. BBC Newsround Sonic Pi on the BBC's news programme for children. Music Teacher Awards A finalist for the Awards for Excellence, alongside Boss and Korg. Music in Space Students' Sonic Pi compositions played aboard the International Space Station by astronaut Tim Peake. Sonic Pi has also won a Google Open Source award. Get Sonic Pi Launch Sonic Pi right now in your browser or download the app to run offline. Feature Plugin Sonic Pi 6 Web Sonic Pi 6 App Sonic Pi 5 Runs inside your DAW Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs yes no no Live loops , synths, samples and FX yes yes yes Deterministic randomness: a program plays exactly the same every time yes yes yes Nothing to install no yes no Runs on a phone or tablet no yes no Works offline yes no yes App and Web differ in IO functionality (MIDI, OSC, Link) too. Plugin Sonic Pi 6 Sonic Pi Plugin puts a whole live coding studio on a track in your DAW. Drums Sonic Pi live_loop :acid do use_synth :tb303 play scale ( :e2 , :minor ).choose sleep 0.25 end Bass Vocals Follows your DAW's tempo and bars Instrument, FX and MIDI in one plugin Drag samples from your DAW's browser straight into your code Explore Sonic Pi Plugin For Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs. macOS 14.4 or later Apple silicon or Intel VST3 Audio Unit Windows 10 or 11 Intel, AMD or Arm VST3 Web Sonic Pi 6 Sonic Pi running in the browser on your computer, tablet or phone. Nothing to install. Sonic Pi in your browser Chrome, Safari, Edge or Firefox Launch Windows Sonic Pi 5 Turn any PC into a full Sonic Pi workstation. x64 Intel or AMD v5.1.0 · Windows 10 or 11 · most PCs .msi Arm64 Arm v5.1.0 · Windows 11 · Snapdragon and other Arm PCs .msi Which chip? Settings › System › About. Both are signed MSI installers. macOS Sonic Pi 5 Use the full power of your Mac to take Sonic Pi to the next level. Apple Apple silicon v5.1.0 · macOS 14 Sonoma or later · M series Macs .dmg x64 Intel v5.1.0 · macOS 14 Sonoma or later · older Macs .dmg Which chip? Apple menu › About This Mac. On macOS 13 or earlier, an earlier release . Linux Sonic Pi 5 Live code everything from a Raspberry Pi to a powerful desktop. x64 Intel or AMD v5.1.0 · Ubuntu 22.04, Debian 12 or later · most PCs AppImage Arm64 Arm v5.1.0 · Ubuntu 24.04, Debian 13 or later · Raspberry Pi and other Arm devices AppImage x86 32 bit v5.1.0 · Debian 12 or later · older 32 bit PCs AppImage No installing: make it executable and run it. chmod +x Sonic-Pi-*.AppImage then ./Sonic-Pi-*.AppImage Open Source Sonic Pi is open source software made by over 200 contributors all over the world, in development since 2012. The app and the web version are free. Since 2012 open source 200+ contributors 13k+ commits Sonic Pi Code. Music. Live. GitHub SuperSonic A Clockwork scsynth GitHub Clockwork Clockwork-like infrastructure for hosting realtime DSP engines. GitHub Report a bug Help translate License Contribute Keep Sonic Pi free The Sonic Pi app and web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Buying the plugin helps too. Support Sonic Pi Plugin: Terms · Privacy · Refunds About Supporters License Sonic Pi Lowering the many barriers of entry for creative experiences with code. Build Version Sound SuperSonic Licensed to Buy the plugin Put a whole live coding studio on a track in your DAW. Tempo sync Follows your DAW's tempo and bars Transport sync Starts and stops with your DAW Generative MIDI Algorithmically generate MIDI and send it to other instruments in your DAW Multi-instance Run multiple instances of the plugin simultaneously, all in sync Discover the plugin VST3 for macOS and Windows Audio Unit for macOS Get the desktop app Free for Windows, macOS and Linux. No network needed Multi-channel audio in and out ASIO and pro audio interfaces MIDI clock OSC to and from other apps and devices Link and Link Audio Windows macOS Linux Keep it free The app and the web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Support on Patreon Audio paused The browser paused Sonic Pi's audio. Tap to resume Install Sonic Pi For the best experience on iPad, install Sonic Pi as an app. It runs full screen with no browser chrome. Tap in Safari's toolbar Scroll down and tap Add to Home Screen Tap Add to confirm Then open Sonic Pi from your Home Screen: it will launch full screen. Got it",
+    "source_type": "official",
+    "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+    "parent_request_id": null,
+    "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+    "run_id": "20270101-022919-140208",
+    "requested_url": "https://sonic-pi.net/categories",
+    "final_url": "https://sonic-pi.net/",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "content_status": "duplicate_content",
+    "usable": false,
+    "reason": "identical_text_as_earlier_page",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+      "run_id": "20270101-022919-140208",
+      "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7:1",
+      "sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+      "bytes": 170010,
+      "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-b0029ceb5ed92259ec9fe80cf1c5467d1f2d-02d2a50e0b81ad3b-1.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/index.jsonl"
+    },
+    "body_sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+    "material_id": "370bdd4fb44d36cd13a7a2708299408e5dffe4dff9173203b22db8305c208a91",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://sonic-pi.net/categories",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://sonic-pi.net/",
+        "elapsed_ms": 188,
+        "outcome": "received",
+        "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+        "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+        "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "ffc540d6e8428595a93dca4f6f34ff28c1827345881157a439125ba28fa5a637",
+    "discovery_method": "profile_path",
+    "discovery_sources": [
+      {
+        "discovery_method": "profile_path",
+        "discovery_source_url": "https://sonic-pi.net",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:19.410077+00:00",
+        "discovery_seq": 25,
+        "requested_url": "https://sonic-pi.net/categories"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://sonic-pi.net",
+    "duplicate_of": "https://sonic-pi.net/",
+    "provenance": {
+      "url_id": "ffc540d6e8428595a93dca4f6f34ff28c1827345881157a439125ba28fa5a637",
+      "source_type": "official",
+      "discovery_method": "profile_path",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sonic-pi.net",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:19.410077+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://sonic-pi.net/categories"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://sonic-pi.net",
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+      "parent_request_id": null,
+      "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:b0029ceb5ed92259ec9fe80cf1c5467d1f2d301686a6f418ecef4d32f068d4a2:raspberry-pi-foundation-sonic-pi:7",
+      "run_id": "20270101-022919-140208",
+      "final_url": "https://sonic-pi.net/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content"
+    }
+  },
+  {
+    "url": "https://sonic-pi.net/",
+    "text": "Sonic Pi - Live code music in your browser, desktop or DAW Skip to content sonic-pi.net Examples Learn Tutorial Support Plugin Code Discover Sonic Pi Sonic Pi: the code editor Line: 1, Position: 1 For example Details Copy Jump to error Scope Bars booting SuperSonic Log Cues clear Log clear Cues clear Metronome, drive & volume Tap 192 Metrics Messages loading Sonic Pi 6 · Web Contents Discover Sonic Pi Code. Music. Live. Designed for You Code as Music Synths as Code Learn Code and Music Together Compose and Connect Live Coded Performances The Sonic Pi Story Get Sonic Pi Get Sonic Pi Plugin Web Windows macOS Linux Open Source Sonic Pi : Express yourself with code . Sonic Pi is a free instrument that you play by writing code: compose, perform and learn to program as you go. Sonic Pi Web Free In your browser Launch Web On your computer, tablet or phone. Nothing to install. Sonic Pi Plugin $99 In your DAW Explore Plugin kick = ( ring 1 , 0 , 0 , 1 , 0 , 0 , 1 , 0 ) live_loop :drums do sample :bd_808 , on: kick.tick synth :sc808_closed_hihat midi ( scale :e3 , :minor ).choose sleep 0.25 end Live code in sync with your tracks, running natively in the audio callbacks of Ableton Live, Logic Pro, Bitwig, REAPER and other pro music software. VST3 for macOS and Windows Audio Unit for macOS Sonic Pi Desktop Free As a desktop application Download App Download for Windows, macOS and Linux. Code. Music. Live. Used in classrooms, on stages and in studios around the world, Sonic Pi is a live coding instrument that anyone can pick up. Timeline Processes Piano roll Sound on Sonic Pi running Blockgame by DJ_Dave . Try the different views, and click the preview to turn its sound on and off. Designed for You Powerful for professional musicians and DJs. Expressive for composition and performance. Accessible for blind and partially sighted people. Simple for computing and music lessons. Code as Music Compose and perform using the incredible expressive power of algorithms and code Pentatonic Bleeps with_fx :reverb , mix: 0.2 do live_loop :bleeps do play scale( :Eb2 , :major_pentatonic , num_octaves: 3 ).choose, release: 0.25 , amp: rand sleep 0.25 end end Code with scales and chords... Play Stop Synths as Code In Sonic Pi synths are code, giving you incredible algorithmic precision and control over the sound. Every synth has its own page in the docs , to play from its keys and shape with its dials. Learn Code and Music Together Rather than learning to code in a distant, abstract way, Sonic Pi lets you learn by making music. Instead of sequencing, you write melodies. Instead of iteration, repeating rhythms. Instead of lists, bass lines and riffs. Explore, experiment and have fun! Start learning Compose and Connect Sonic Pi lets you use simple code to turn your computer into a fully networked live coding music studio . Gamepad DAW Audio In/Out DAW Browser Show the connections of Sonic Pi Plugin Web App DAW MIDI In/Out Link (some DAWs) OSC DAW Transport Sync Feature Plugin Web App Gamepad input yes yes yes Live audio in and out yes multichannel yes stereo yes multichannel Well-timed MIDI in and out yes your DAW yes not Safari yes Low-latency audio through your interface (ASIO, Core Audio, PipeWire) yes your DAW no yes Well-timed OSC in and out no no yes Ableton Link and Link Audio no no yes DAW transport sync yes no no Live Coded Performances Sonic Pi is a new kind of musical instrument . Watch how you can use it for live performances from ambient sets to dance music in nightclubs.... Array by DJ_Dave (YouTube) Array by DJ_Dave Sonic Pi Band - Sam Aaron and Ben Smith (YouTube) Sonic Pi Band - Sam Aaron & Ben Smith alsoknownasrox at The Lot Radio (YouTube) alsoknownasrox @ The Lot Radio Daft Punk - Aerodynamic coded by Sébastien Rannou (YouTube) Daft Punk - Aerodynamic coded by Sébastien Rannou The Sonic Pi Story Initially a Computer Lab research project at Cambridge University in collaboration with Raspberry Pi. Now independent, open source and community supported, Sonic Pi has been seen from school assemblies to the Royal Albert Hall, and all the way up to the International Space Station. Convo at the Royal Albert Hall 1,000 young musicians playing traditional instruments, accompanied by a Sonic Pi quartet. Codebus Africa Creative coding workshops for nearly 2,000 children across 10 African countries. Rolling Stone at Moogfest Sam Aaron's live coded set at Moogfest 2016 “transcended the present”. BBC Newsround Sonic Pi on the BBC's news programme for children. Music Teacher Awards A finalist for the Awards for Excellence, alongside Boss and Korg. Music in Space Students' Sonic Pi compositions played aboard the International Space Station by astronaut Tim Peake. Sonic Pi has also won a Google Open Source award. Get Sonic Pi Launch Sonic Pi right now in your browser or download the app to run offline. Feature Plugin Sonic Pi 6 Web Sonic Pi 6 App Sonic Pi 5 Runs inside your DAW Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs yes no no Live loops , synths, samples and FX yes yes yes Deterministic randomness: a program plays exactly the same every time yes yes yes Nothing to install no yes no Runs on a phone or tablet no yes no Works offline yes no yes App and Web differ in IO functionality (MIDI, OSC, Link) too. Plugin Sonic Pi 6 Sonic Pi Plugin puts a whole live coding studio on a track in your DAW. Drums Sonic Pi live_loop :acid do use_synth :tb303 play scale ( :e2 , :minor ).choose sleep 0.25 end Bass Vocals Follows your DAW's tempo and bars Instrument, FX and MIDI in one plugin Drag samples from your DAW's browser straight into your code Explore Sonic Pi Plugin For Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs. macOS 14.4 or later Apple silicon or Intel VST3 Audio Unit Windows 10 or 11 Intel, AMD or Arm VST3 Web Sonic Pi 6 Sonic Pi running in the browser on your computer, tablet or phone. Nothing to install. Sonic Pi in your browser Chrome, Safari, Edge or Firefox Launch Windows Sonic Pi 5 Turn any PC into a full Sonic Pi workstation. x64 Intel or AMD v5.1.0 · Windows 10 or 11 · most PCs .msi Arm64 Arm v5.1.0 · Windows 11 · Snapdragon and other Arm PCs .msi Which chip? Settings › System › About. Both are signed MSI installers. macOS Sonic Pi 5 Use the full power of your Mac to take Sonic Pi to the next level. Apple Apple silicon v5.1.0 · macOS 14 Sonoma or later · M series Macs .dmg x64 Intel v5.1.0 · macOS 14 Sonoma or later · older Macs .dmg Which chip? Apple menu › About This Mac. On macOS 13 or earlier, an earlier release . Linux Sonic Pi 5 Live code everything from a Raspberry Pi to a powerful desktop. x64 Intel or AMD v5.1.0 · Ubuntu 22.04, Debian 12 or later · most PCs AppImage Arm64 Arm v5.1.0 · Ubuntu 24.04, Debian 13 or later · Raspberry Pi and other Arm devices AppImage x86 32 bit v5.1.0 · Debian 12 or later · older 32 bit PCs AppImage No installing: make it executable and run it. chmod +x Sonic-Pi-*.AppImage then ./Sonic-Pi-*.AppImage Open Source Sonic Pi is open source software made by over 200 contributors all over the world, in development since 2012. The app and the web version are free. Since 2012 open source 200+ contributors 13k+ commits Sonic Pi Code. Music. Live. GitHub SuperSonic A Clockwork scsynth GitHub Clockwork Clockwork-like infrastructure for hosting realtime DSP engines. GitHub Report a bug Help translate License Contribute Keep Sonic Pi free The Sonic Pi app and web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Buying the plugin helps too. Support Sonic Pi Plugin: Terms · Privacy · Refunds About Supporters License Sonic Pi Lowering the many barriers of entry for creative experiences with code. Build Version Sound SuperSonic Licensed to Buy the plugin Put a whole live coding studio on a track in your DAW. Tempo sync Follows your DAW's tempo and bars Transport sync Starts and stops with your DAW Generative MIDI Algorithmically generate MIDI and send it to other instruments in your DAW Multi-instance Run multiple instances of the plugin simultaneously, all in sync Discover the plugin VST3 for macOS and Windows Audio Unit for macOS Get the desktop app Free for Windows, macOS and Linux. No network needed Multi-channel audio in and out ASIO and pro audio interfaces MIDI clock OSC to and from other apps and devices Link and Link Audio Windows macOS Linux Keep it free The app and the web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Support on Patreon Audio paused The browser paused Sonic Pi's audio. Tap to resume Install Sonic Pi For the best experience on iPad, install Sonic Pi as an app. It runs full screen with no browser chrome. Tap in Safari's toolbar Scroll down and tap Add to Home Screen Tap Add to confirm Then open Sonic Pi from your Home Screen: it will launch full screen. Got it",
+    "source_type": "official",
+    "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+    "parent_request_id": null,
+    "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+    "run_id": "20270101-022919-140208",
+    "requested_url": "https://sonic-pi.net/collections",
+    "final_url": "https://sonic-pi.net/",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "content_status": "duplicate_content",
+    "usable": false,
+    "reason": "identical_text_as_earlier_page",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+      "run_id": "20270101-022919-140208",
+      "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11:1",
+      "sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+      "bytes": 170010,
+      "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-5806f09eeeeef30d92b04bd7bbf7a3b01c3b-74745dadb8c18373-1.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/index.jsonl"
+    },
+    "body_sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+    "material_id": "6f0f113f6f1e41c83814391b0a1e27c583bd7c88218ada434f9ae35655ae1af6",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://sonic-pi.net/collections",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://sonic-pi.net/",
+        "elapsed_ms": 192,
+        "outcome": "received",
+        "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+        "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+        "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "57124560c64b89e2dacc411a7acda4e8b52f72c93b355f99db123cfd700a253f",
+    "discovery_method": "profile_path",
+    "discovery_sources": [
+      {
+        "discovery_method": "profile_path",
+        "discovery_source_url": "https://sonic-pi.net",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:19.409709+00:00",
+        "discovery_seq": 24,
+        "requested_url": "https://sonic-pi.net/collections"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://sonic-pi.net",
+    "duplicate_of": "https://sonic-pi.net/",
+    "provenance": {
+      "url_id": "57124560c64b89e2dacc411a7acda4e8b52f72c93b355f99db123cfd700a253f",
+      "source_type": "official",
+      "discovery_method": "profile_path",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://sonic-pi.net",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:19.409709+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://sonic-pi.net/collections"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://sonic-pi.net",
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+      "parent_request_id": null,
+      "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:5806f09eeeeef30d92b04bd7bbf7a3b01c3bfd2273fa15217ab6dec944d14d76:raspberry-pi-foundation-sonic-pi:11",
+      "run_id": "20270101-022919-140208",
+      "final_url": "https://sonic-pi.net/",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content"
+    }
+  },
+  {
+    "url": "https://sonic-pi.net/index.html",
+    "text": "Sonic Pi - Live code music in your browser, desktop or DAW Skip to content sonic-pi.net Examples Learn Tutorial Support Plugin Code Discover Sonic Pi Sonic Pi: the code editor Line: 1, Position: 1 For example Details Copy Jump to error Scope Bars booting SuperSonic Log Cues clear Log clear Cues clear Metronome, drive & volume Tap 192 Metrics Messages loading Sonic Pi 6 · Web Contents Discover Sonic Pi Code. Music. Live. Designed for You Code as Music Synths as Code Learn Code and Music Together Compose and Connect Live Coded Performances The Sonic Pi Story Get Sonic Pi Get Sonic Pi Plugin Web Windows macOS Linux Open Source Sonic Pi : Express yourself with code . Sonic Pi is a free instrument that you play by writing code: compose, perform and learn to program as you go. Sonic Pi Web Free In your browser Launch Web On your computer, tablet or phone. Nothing to install. Sonic Pi Plugin $99 In your DAW Explore Plugin kick = ( ring 1 , 0 , 0 , 1 , 0 , 0 , 1 , 0 ) live_loop :drums do sample :bd_808 , on: kick.tick synth :sc808_closed_hihat midi ( scale :e3 , :minor ).choose sleep 0.25 end Live code in sync with your tracks, running natively in the audio callbacks of Ableton Live, Logic Pro, Bitwig, REAPER and other pro music software. VST3 for macOS and Windows Audio Unit for macOS Sonic Pi Desktop Free As a desktop application Download App Download for Windows, macOS and Linux. Code. Music. Live. Used in classrooms, on stages and in studios around the world, Sonic Pi is a live coding instrument that anyone can pick up. Timeline Processes Piano roll Sound on Sonic Pi running Blockgame by DJ_Dave . Try the different views, and click the preview to turn its sound on and off. Designed for You Powerful for professional musicians and DJs. Expressive for composition and performance. Accessible for blind and partially sighted people. Simple for computing and music lessons. Code as Music Compose and perform using the incredible expressive power of algorithms and code Pentatonic Bleeps with_fx :reverb , mix: 0.2 do live_loop :bleeps do play scale( :Eb2 , :major_pentatonic , num_octaves: 3 ).choose, release: 0.25 , amp: rand sleep 0.25 end end Code with scales and chords... Play Stop Synths as Code In Sonic Pi synths are code, giving you incredible algorithmic precision and control over the sound. Every synth has its own page in the docs , to play from its keys and shape with its dials. Learn Code and Music Together Rather than learning to code in a distant, abstract way, Sonic Pi lets you learn by making music. Instead of sequencing, you write melodies. Instead of iteration, repeating rhythms. Instead of lists, bass lines and riffs. Explore, experiment and have fun! Start learning Compose and Connect Sonic Pi lets you use simple code to turn your computer into a fully networked live coding music studio . Gamepad DAW Audio In/Out DAW Browser Show the connections of Sonic Pi Plugin Web App DAW MIDI In/Out Link (some DAWs) OSC DAW Transport Sync Feature Plugin Web App Gamepad input yes yes yes Live audio in and out yes multichannel yes stereo yes multichannel Well-timed MIDI in and out yes your DAW yes not Safari yes Low-latency audio through your interface (ASIO, Core Audio, PipeWire) yes your DAW no yes Well-timed OSC in and out no no yes Ableton Link and Link Audio no no yes DAW transport sync yes no no Live Coded Performances Sonic Pi is a new kind of musical instrument . Watch how you can use it for live performances from ambient sets to dance music in nightclubs.... Array by DJ_Dave (YouTube) Array by DJ_Dave Sonic Pi Band - Sam Aaron and Ben Smith (YouTube) Sonic Pi Band - Sam Aaron & Ben Smith alsoknownasrox at The Lot Radio (YouTube) alsoknownasrox @ The Lot Radio Daft Punk - Aerodynamic coded by Sébastien Rannou (YouTube) Daft Punk - Aerodynamic coded by Sébastien Rannou The Sonic Pi Story Initially a Computer Lab research project at Cambridge University in collaboration with Raspberry Pi. Now independent, open source and community supported, Sonic Pi has been seen from school assemblies to the Royal Albert Hall, and all the way up to the International Space Station. Convo at the Royal Albert Hall 1,000 young musicians playing traditional instruments, accompanied by a Sonic Pi quartet. Codebus Africa Creative coding workshops for nearly 2,000 children across 10 African countries. Rolling Stone at Moogfest Sam Aaron's live coded set at Moogfest 2016 “transcended the present”. BBC Newsround Sonic Pi on the BBC's news programme for children. Music Teacher Awards A finalist for the Awards for Excellence, alongside Boss and Korg. Music in Space Students' Sonic Pi compositions played aboard the International Space Station by astronaut Tim Peake. Sonic Pi has also won a Google Open Source award. Get Sonic Pi Launch Sonic Pi right now in your browser or download the app to run offline. Feature Plugin Sonic Pi 6 Web Sonic Pi 6 App Sonic Pi 5 Runs inside your DAW Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs yes no no Live loops , synths, samples and FX yes yes yes Deterministic randomness: a program plays exactly the same every time yes yes yes Nothing to install no yes no Runs on a phone or tablet no yes no Works offline yes no yes App and Web differ in IO functionality (MIDI, OSC, Link) too. Plugin Sonic Pi 6 Sonic Pi Plugin puts a whole live coding studio on a track in your DAW. Drums Sonic Pi live_loop :acid do use_synth :tb303 play scale ( :e2 , :minor ).choose sleep 0.25 end Bass Vocals Follows your DAW's tempo and bars Instrument, FX and MIDI in one plugin Drag samples from your DAW's browser straight into your code Explore Sonic Pi Plugin For Ableton Live, Logic Pro, GarageBand, REAPER and other DAWs. macOS 14.4 or later Apple silicon or Intel VST3 Audio Unit Windows 10 or 11 Intel, AMD or Arm VST3 Web Sonic Pi 6 Sonic Pi running in the browser on your computer, tablet or phone. Nothing to install. Sonic Pi in your browser Chrome, Safari, Edge or Firefox Launch Windows Sonic Pi 5 Turn any PC into a full Sonic Pi workstation. x64 Intel or AMD v5.1.0 · Windows 10 or 11 · most PCs .msi Arm64 Arm v5.1.0 · Windows 11 · Snapdragon and other Arm PCs .msi Which chip? Settings › System › About. Both are signed MSI installers. macOS Sonic Pi 5 Use the full power of your Mac to take Sonic Pi to the next level. Apple Apple silicon v5.1.0 · macOS 14 Sonoma or later · M series Macs .dmg x64 Intel v5.1.0 · macOS 14 Sonoma or later · older Macs .dmg Which chip? Apple menu › About This Mac. On macOS 13 or earlier, an earlier release . Linux Sonic Pi 5 Live code everything from a Raspberry Pi to a powerful desktop. x64 Intel or AMD v5.1.0 · Ubuntu 22.04, Debian 12 or later · most PCs AppImage Arm64 Arm v5.1.0 · Ubuntu 24.04, Debian 13 or later · Raspberry Pi and other Arm devices AppImage x86 32 bit v5.1.0 · Debian 12 or later · older 32 bit PCs AppImage No installing: make it executable and run it. chmod +x Sonic-Pi-*.AppImage then ./Sonic-Pi-*.AppImage Open Source Sonic Pi is open source software made by over 200 contributors all over the world, in development since 2012. The app and the web version are free. Since 2012 open source 200+ contributors 13k+ commits Sonic Pi Code. Music. Live. GitHub SuperSonic A Clockwork scsynth GitHub Clockwork Clockwork-like infrastructure for hosting realtime DSP engines. GitHub Report a bug Help translate License Contribute Keep Sonic Pi free The Sonic Pi app and web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Buying the plugin helps too. Support Sonic Pi Plugin: Terms · Privacy · Refunds About Supporters License Sonic Pi Lowering the many barriers of entry for creative experiences with code. Build Version Sound SuperSonic Licensed to Buy the plugin Put a whole live coding studio on a track in your DAW. Tempo sync Follows your DAW's tempo and bars Transport sync Starts and stops with your DAW Generative MIDI Algorithmically generate MIDI and send it to other instruments in your DAW Multi-instance Run multiple instances of the plugin simultaneously, all in sync Discover the plugin VST3 for macOS and Windows Audio Unit for macOS Get the desktop app Free for Windows, macOS and Linux. No network needed Multi-channel audio in and out ASIO and pro audio interfaces MIDI clock OSC to and from other apps and devices Link and Link Audio Windows macOS Linux Keep it free The app and the web version are free because they are supported by the community. Please consider helping from the price of a coffee a month. Support on Patreon Audio paused The browser paused Sonic Pi's audio. Tap to resume Install Sonic Pi For the best experience on iPad, install Sonic Pi as an app. It runs full screen with no browser chrome. Tap in Safari's toolbar Scroll down and tap Add to Home Screen Tap Add to confirm Then open Sonic Pi from your Home Screen: it will launch full screen. Got it",
+    "source_type": "official",
+    "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+    "parent_request_id": null,
+    "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+    "run_id": "20270101-022919-140208",
+    "requested_url": "https://sonic-pi.net/index.html",
+    "final_url": "https://sonic-pi.net/index.html",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "content_status": "duplicate_content",
+    "usable": false,
+    "reason": "identical_text_as_earlier_page",
+    "content_type": "text/html",
+    "raw_http": {
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+      "run_id": "20270101-022919-140208",
+      "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13:0",
+      "sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+      "bytes": 170010,
+      "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-e43969bd202fd5e17a41c45df7edc2bd8c65-8cc668b923451a30-0.body",
+      "body_representation": "response_bytes",
+      "index_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/index.jsonl"
+    },
+    "body_sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+    "material_id": "520a17d35b06b9ba6d3cfc08051b26af022282252244ed8deda56e4e5e5cfa85",
+    "via": "direct",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://sonic-pi.net/index.html",
+        "elapsed_ms": 127,
+        "outcome": "received",
+        "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+        "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+        "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+        "parent_request_id": null
+      }
+    ],
+    "url_id": "bed80b48617d23e728ea5d6c26a415b1c50a437594653f05b1b03617d0e58704",
+    "discovery_method": "html_internal_link",
+    "discovery_sources": [
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:19.599512+00:00",
+        "discovery_seq": 30,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:19.847693+00:00",
+        "discovery_seq": 100,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:20.089365+00:00",
+        "discovery_seq": 170,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/plugin-terms.html",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:20.205841+00:00",
+        "discovery_seq": 240,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:21.284482+00:00",
+        "discovery_seq": 263,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/support.html",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:21.591132+00:00",
+        "discovery_seq": 333,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/code.html",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:21.787664+00:00",
+        "discovery_seq": 357,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:22.058846+00:00",
+        "discovery_seq": 427,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/examples.html",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:22.418053+00:00",
+        "discovery_seq": 497,
+        "requested_url": "https://sonic-pi.net/index.html"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/examples.html",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:22.421337+00:00",
+        "discovery_seq": 541,
+        "requested_url": "https://sonic-pi.net/index.html#windows"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/examples.html",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:22.421407+00:00",
+        "discovery_seq": 542,
+        "requested_url": "https://sonic-pi.net/index.html#mac"
+      },
+      {
+        "discovery_method": "html_internal_link",
+        "discovery_source_url": "https://sonic-pi.net/examples.html",
+        "source_sitemap_url": null,
+        "discovered_at": "2027-01-01T02:29:22.421472+00:00",
+        "discovery_seq": 543,
+        "requested_url": "https://sonic-pi.net/index.html#rp"
+      }
+    ],
+    "source_sitemap_url": null,
+    "source_origin": "https://sonic-pi.net/",
+    "duplicate_of": "https://sonic-pi.net/",
+    "provenance": {
+      "url_id": "bed80b48617d23e728ea5d6c26a415b1c50a437594653f05b1b03617d0e58704",
+      "source_type": "official",
+      "discovery_method": "html_internal_link",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:19.599512+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:19.847693+00:00",
+          "discovery_seq": 100,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:20.089365+00:00",
+          "discovery_seq": 170,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/plugin-terms.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:20.205841+00:00",
+          "discovery_seq": 240,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:21.284482+00:00",
+          "discovery_seq": 263,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/support.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:21.591132+00:00",
+          "discovery_seq": 333,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/code.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:21.787664+00:00",
+          "discovery_seq": 357,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:22.058846+00:00",
+          "discovery_seq": 427,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/examples.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:22.418053+00:00",
+          "discovery_seq": 497,
+          "requested_url": "https://sonic-pi.net/index.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/examples.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:22.421337+00:00",
+          "discovery_seq": 541,
+          "requested_url": "https://sonic-pi.net/index.html#windows"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/examples.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:22.421407+00:00",
+          "discovery_seq": 542,
+          "requested_url": "https://sonic-pi.net/index.html#mac"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://sonic-pi.net/examples.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:29:22.421472+00:00",
+          "discovery_seq": 543,
+          "requested_url": "https://sonic-pi.net/index.html#rp"
+        }
+      ],
+      "source_sitemap_url": null,
+      "source_origin": "https://sonic-pi.net/",
+      "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+      "parent_request_id": null,
+      "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:e43969bd202fd5e17a41c45df7edc2bd8c651b67110705480bc6d4c6db7aad22:raspberry-pi-foundation-sonic-pi:13",
+      "run_id": "20270101-022919-140208",
+      "final_url": "https://sonic-pi.net/index.html",
+      "target_http_status": 200,
+      "proxy_http_status": null,
+      "content_status": "duplicate_content"
+    }
+  }
+]

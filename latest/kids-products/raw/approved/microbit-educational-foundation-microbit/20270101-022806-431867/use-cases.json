@@ -1,0 +1,149 @@
+{
+  "run_id": "20270101-022806-431867",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Учитель в школе сталкивается с тем, что некоторые ученики сильно отвлекаются и их сложно вовлечь в учебный процесс стандартными методами.",
+      "target_user": "Школьный учитель",
+      "workflow": [
+        "Показать ученику микроконтроллер micro:bit и продемонстрировать, как написать простую программу, например, игру «камень, ножницы, бумага».",
+        "Дать ребенку устройство в руки, чтобы он мог самостоятельно опробовать код и поэкспериментировать с решением нетипичных задач."
+      ],
+      "expected_output": "Вовлечение ребенка в учебный процесс, повышение интереса к программированию и совместной командной работе.",
+      "required_features": [
+        "программирование micro:bit",
+        "поддержка интерактивных сценариев обучения"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_2"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://microbit.org/about/impact/case-studies/21st-century-schools/",
+          "source_type": "official",
+          "exact_quote": "There is one student with ADHD in one of my classes. I had tried almost everything, but I couldn’t calm him down. Then I showed the micro:bit to him and showed him how to code ‘rock, paper, scissors’. He was so thrilled and now I’m always finding a way to get him involved with the micro:bit.",
+          "supports": "Подтверждает сценарий вовлечения гиперактивных или отвлекающихся учеников с помощью мини-уроков по кодингу на micro:bit.",
+          "request_id": "20270101-022806-431867:f7e9627dbb5f4d8abfea:0fc8c8f569a9d31fc8c10834d89649e9671dc43907ec5a19a4455386d0db74a7:microbit-educational-foundation-microbit:8",
+          "run_id": "20270101-022806-431867",
+          "material_id": "1d54f0a8f25b9b32f5fdbff217a97805ec69a246d2eedd69f3a01b8820713ba6",
+          "body_sha256": "8b641d7e03cea06079ce8fc91426a89fcf67378638e6a8857bf491ca8d188777",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022806-431867:f7e9627dbb5f4d8abfea:0fc8c8f569a9d31fc8c10834d89649e9671dc43907ec5a19a4455386d0db74a7:microbit-educational-foundation-microbit:8",
+            "run_id": "20270101-022806-431867",
+            "attempt_id": "20270101-022806-431867:f7e9627dbb5f4d8abfea:0fc8c8f569a9d31fc8c10834d89649e9671dc43907ec5a19a4455386d0db74a7:microbit-educational-foundation-microbit:8:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022806-431867:f7e9627dbb5f4d8abfea:0fc8c8f569a9d31fc8c10834d89649e9671dc43907ec5a19a4455386d0db74a7:microbit-educational-foundation-microbit:8",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022806-431867:f7e9627dbb5f4d8abfea:0fc8c8f569a9d31fc8c10834d89649e9671dc43907ec5a19a4455386d0db74a7:microbit-educational-foundation-microbit:8",
+            "url": "https://microbit.org/about/impact/case-studies/21st-century-schools/",
+            "requested_url": "https://microbit.org/about/impact/case-studies/21st-century-schools/",
+            "final_url": "https://microbit.org/about/impact/case-studies/21st-century-schools/",
+            "via": "direct",
+            "transport_url": "https://microbit.org/about/impact/case-studies/21st-century-schools/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Date": "Fri, 01 Jan 2027 02:28:08 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Date": "Fri, 01 Jan 2027 02:28:08 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 81286,
+            "sha256": "8b641d7e03cea06079ce8fc91426a89fcf67378638e6a8857bf491ca8d188777",
+            "body_file": "/var/lib/megacatalog-kids-products/research/microbit-educational-foundation-microbit/gemini-runs/20270101-022806-431867/raw-http/20270101-022806-431867-f7e9627dbb5f4d8abfea-0fc8c8f569a9d31fc8c10834d89649e9671d-6b8a752940d6ff58-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:28:08Z",
+            "elapsed_ms": 165,
+            "error": null,
+            "outcome": "received",
+            "url_id": "5994eaa0448363fd8d4dde939440ce1f94405351b6cd470bda60f8f89b9207f7",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://microbit.org/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Ученики и преподаватели хотят создавать практические экологические проекты для защиты окружающей среды и решения реальных задач с помощью технологий.",
+      "target_user": "Школьники под руководством учителей",
+      "workflow": [
+        "Спроектировать прототип устройства из подручных или переработанных материалов (например, плавучее устройство для замера температуры или датчик влажности почвы).",
+        "Подключить микроконтроллер micro:bit, написать минимальный код для сбора данных и организовать беспроводную передачу показателей на берег или в центр мониторинга.",
+        "Провести полевые испытания и продемонстрировать полученные в реальном времени данные всей команде."
+      ],
+      "expected_output": "Работающий прототип экологического датчика, практический опыт командной работы и сбора научных данных.",
+      "required_features": [
+        "беспроводная радиосвязь micro:bit",
+        "поддержка датчиков температуры и влажности"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Microsoft MakeCode",
+        "candidate_name": "Microsoft MakeCode",
+        "candidate_url": null,
+        "source_url": "https://microbit.org/about/impact/awards/blockly-awards-2026/",
+        "checked_at": "2027-01-01T02:31:41Z",
+        "quote": "This is in recognition for our work in making Microsoft MakeCode screen-reader compatible and for empowering students with disabilities to learn block-based coding.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Python Classroom",
+        "candidate_name": "Python Classroom",
+        "candidate_url": null,
+        "source_url": "https://microbit.org/",
+        "checked_at": "2027-01-01T02:31:43Z",
+        "quote": null,
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "exclude",
+        "reason": "not_comparable",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

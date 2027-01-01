@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://thimble.io/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "be5a9c7de61d35b6874015711af208eb3976fdf2ac6d55f997ac5a7450b466ff",
+    "run_id": "20270101-023136-558756",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://thimble.io/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://thimble.io/robots.txt",
+        "elapsed_ms": 137,
+        "outcome": "received",
+        "request_id": "be5a9c7de61d35b6874015711af208eb3976fdf2ac6d55f997ac5a7450b466ff",
+        "root_request_id": "be5a9c7de61d35b6874015711af208eb3976fdf2ac6d55f997ac5a7450b466ff",
+        "attempt_request_id": "be5a9c7de61d35b6874015711af208eb3976fdf2ac6d55f997ac5a7450b466ff",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "fb5d94754a6a054980160b205ae5e2edea8ea79c31a7f9c0b3d12c01154d4b16",
+      "body_file": "/var/lib/megacatalog-kids-products/research/thimble/gemini-runs/20270101-023136-558756/raw-http/be5a9c7de61d35b6874015711af208eb3976fdf2ac6d55f997ac5a7450b466ff-712151dec7689700-0.body",
+      "bytes": 997,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "malformed",
+    "warnings": [
+      "robots response looks like HTML or block page"
+    ]
+  },
+  {
+    "url": "https://thimble.io/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://thimble.io"
+  },
+  {
+    "url": "https://thimble.io/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://thimble.io"
+  },
+  {
+    "url": "https://thimble.io/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://thimble.io"
+  }
+]

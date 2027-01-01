@@ -1,0 +1,336 @@
+{
+  "run_id": "20270101-022919-140208",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет создавать электронную музыку и исполнять треки с помощью написания кода в браузере или DAW, не тратя время на сложную установку ПО.",
+      "target_user": "начинающие музыканты, диджеи и разработчики, увлеченные живым кодингом",
+      "workflow": [
+        "откройте Sonic Pi в браузере или запустите приложение на компьютере, планшете или телефоне",
+        "введите музыкальный код в редактор в виде коротких команд или паттернов",
+        "нажмите кнопку воспроизведения, чтобы запустить звук, и управляйте параметрами в реальном времени"
+      ],
+      "expected_output": "воспроизведение сгенерированной алгоритмической музыки, живых лупов, синтезаторов и эффектов в реальном времени",
+      "required_features": [
+        "Live loops",
+        "Synths",
+        "Samples",
+        "FX"
+      ],
+      "limitations": [
+        "Некоторые функции ввода-вывода (MIDI, OSC, Link) отличаются между веб-версией и приложением"
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://sonic-pi.net/",
+          "source_type": "official",
+          "exact_quote": "Sonic Pi - Live code music in your browser, desktop or DAW",
+          "supports": "Подтверждает возможность живого кодинга музыки в браузере, на десктопе или в DAW",
+          "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+          "run_id": "20270101-022919-140208",
+          "material_id": "236ff6749533a3944b7d356205c56b8a0430f5a5ea9dd764d51f3de8909a944b",
+          "body_sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+            "run_id": "20270101-022919-140208",
+            "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+            "url": "https://sonic-pi.net/",
+            "requested_url": "https://sonic-pi.net/",
+            "final_url": "https://sonic-pi.net/",
+            "via": "direct",
+            "transport_url": "https://sonic-pi.net/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "170010",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2981a\"",
+              "Date": "Fri, 01 Jan 2027 02:29:19 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "170010",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2981a\"",
+              "Date": "Fri, 01 Jan 2027 02:29:19 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 170010,
+            "sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+            "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-9618e45da4c46de02a47fc32cbd62768c735-10016c3f6f705b80-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:29:19Z",
+            "elapsed_ms": 117,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b031fc69b0caf19f6371088c497e832338abb13ecb4d8e6d566cd22777eb0264",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://sonic-pi.net/",
+          "source_type": "official",
+          "exact_quote": "Sonic Pi is a free instrument that you play by writing code: compose, perform and learn to program as you go.",
+          "supports": "Поясняет суть инструмента как способ сочинять, выступать и учиться через код",
+          "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+          "run_id": "20270101-022919-140208",
+          "material_id": "236ff6749533a3944b7d356205c56b8a0430f5a5ea9dd764d51f3de8909a944b",
+          "body_sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+            "run_id": "20270101-022919-140208",
+            "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:9618e45da4c46de02a47fc32cbd62768c735d0093ea1c40ebd0cc8b5931b18f5:raspberry-pi-foundation-sonic-pi:0",
+            "url": "https://sonic-pi.net/",
+            "requested_url": "https://sonic-pi.net/",
+            "final_url": "https://sonic-pi.net/",
+            "via": "direct",
+            "transport_url": "https://sonic-pi.net/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "170010",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2981a\"",
+              "Date": "Fri, 01 Jan 2027 02:29:19 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "170010",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2981a\"",
+              "Date": "Fri, 01 Jan 2027 02:29:19 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 170010,
+            "sha256": "ad5ae15894db6f3a1fb653313cc34dec8e04b40de8a0414fe921efbaead781ef",
+            "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-9618e45da4c46de02a47fc32cbd62768c735-10016c3f6f705b80-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:29:19Z",
+            "elapsed_ms": 117,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b031fc69b0caf19f6371088c497e832338abb13ecb4d8e6d566cd22777eb0264",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Музыканту нужно интегрировать живое кодирование и алгоритмические паттерны прямо в свою цифровую звуковую рабочую станцию (DAW).",
+      "target_user": "профессиональные музыканты и продюсеры, работающие с Ableton Live, Logic Pro или REAPER",
+      "workflow": [
+        "приобретите и установите Sonic Pi Plugin в поддерживаемую DAW (VST3 или Audio Unit)",
+        "перетащите семплы из браузера вашей DAW прямо в редактор кода плагина",
+        "запустите плагин так, чтобы он следовал темпу и тактам вашей DAW, синхронизируясь с транспортной панелью"
+      ],
+      "expected_output": "полноценная студия живого кодинга на отдельном треке внутри вашей DAW с синхронизацией темпа",
+      "required_features": [
+        "VST3",
+        "Audio Unit",
+        "Tempo sync",
+        "Transport sync"
+      ],
+      "limitations": [
+        "Плагин является платным продуктом ($99) со своими условиями лицензирования"
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.10)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://sonic-pi.net/plugin.html",
+          "source_type": "official",
+          "exact_quote": "Sonic Pi Plugin puts a whole live coding studio on a track in your DAW.",
+          "supports": "Описывает плагин как студию живого кодинга на треке в DAW",
+          "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+          "run_id": "20270101-022919-140208",
+          "material_id": "973affe7387e232772d8ad1f5b742d1d1d20e2cde7cff63b7380c8f8f3839c1c",
+          "body_sha256": "48b4b8e8183820264a494755559b18e073d3cb235879a0f4af02170facc9e0c6",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+            "run_id": "20270101-022919-140208",
+            "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+            "url": "https://sonic-pi.net/plugin.html",
+            "requested_url": "https://sonic-pi.net/plugin.html",
+            "final_url": "https://sonic-pi.net/plugin.html",
+            "via": "direct",
+            "transport_url": "https://sonic-pi.net/plugin.html",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "194613",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2f835\"",
+              "Date": "Fri, 01 Jan 2027 02:29:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "194613",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2f835\"",
+              "Date": "Fri, 01 Jan 2027 02:29:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 194613,
+            "sha256": "48b4b8e8183820264a494755559b18e073d3cb235879a0f4af02170facc9e0c6",
+            "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-f95ca72b5e810b724b4aabf50e4b3cc6877a-68a3916ed38f888e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:29:22Z",
+            "elapsed_ms": 147,
+            "error": null,
+            "outcome": "received",
+            "url_id": "cc5a597c7de29693e67a724e183e4bafb1bdfbab3f368fa40bdf3060c81bc255",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://sonic-pi.net/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://sonic-pi.net/plugin.html",
+          "source_type": "official",
+          "exact_quote": "Follows your DAW's tempo and bars Starts and stops with your transport - arm a buffer with its sync button",
+          "supports": "Подтверждает синхронизацию темпа, тактов и элементов управления транспортом с DAW",
+          "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+          "run_id": "20270101-022919-140208",
+          "material_id": "973affe7387e232772d8ad1f5b742d1d1d20e2cde7cff63b7380c8f8f3839c1c",
+          "body_sha256": "48b4b8e8183820264a494755559b18e073d3cb235879a0f4af02170facc9e0c6",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+            "run_id": "20270101-022919-140208",
+            "attempt_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022919-140208:815ad2fcf265daf889cd:f95ca72b5e810b724b4aabf50e4b3cc6877a2934910557966e69601e74efc9f2:raspberry-pi-foundation-sonic-pi:15",
+            "url": "https://sonic-pi.net/plugin.html",
+            "requested_url": "https://sonic-pi.net/plugin.html",
+            "final_url": "https://sonic-pi.net/plugin.html",
+            "via": "direct",
+            "transport_url": "https://sonic-pi.net/plugin.html",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "194613",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2f835\"",
+              "Date": "Fri, 01 Jan 2027 02:29:22 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html",
+              "Content-Length": "194613",
+              "Last-Modified": "Tue, 29 Dec 2026 23:08:38 GMT",
+              "ETag": "\"6b343d76-2f835\"",
+              "Date": "Fri, 01 Jan 2027 02:29:22 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 194613,
+            "sha256": "48b4b8e8183820264a494755559b18e073d3cb235879a0f4af02170facc9e0c6",
+            "body_file": "/var/lib/megacatalog-kids-products/research/raspberry-pi-foundation-sonic-pi/gemini-runs/20270101-022919-140208/raw-http/20270101-022919-140208-815ad2fcf265daf889cd-f95ca72b5e810b724b4aabf50e4b3cc6877a-68a3916ed38f888e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:29:22Z",
+            "elapsed_ms": 147,
+            "error": null,
+            "outcome": "received",
+            "url_id": "cc5a597c7de29693e67a724e183e4bafb1bdfbab3f368fa40bdf3060c81bc255",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://sonic-pi.net/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "SuperCollider",
+        "candidate_name": "SuperCollider",
+        "candidate_url": null,
+        "source_url": "https://sonic-pi.net/plugin.html",
+        "checked_at": "2027-01-01T02:31:56Z",
+        "quote": "SuperSonic - my variant of scsynth, the audio engine behind SuperCollider.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}
