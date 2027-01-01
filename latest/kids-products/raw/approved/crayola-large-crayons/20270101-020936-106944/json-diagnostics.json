@@ -1,0 +1,217 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/capability.attempt-0.txt",
+      "response_hash": "8f8b445223ec87978b0dc532bb169b0f06d4783496899c835c741d06e20ec398",
+      "received_at": "2027-01-01T02:10:07Z",
+      "bytes": 5861,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/pricing.attempt-0.txt",
+      "response_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "received_at": "2027-01-01T02:10:09Z",
+      "bytes": 2,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 0
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "pricing",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/pricing.attempt-1.txt",
+      "response_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "received_at": "2027-01-01T02:10:23Z",
+      "bytes": 2,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "empty_claims": true,
+      "claims_returned": 0
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/limit.attempt-0.txt",
+      "response_hash": "3874259b03f259e4aef8750b018008aa3a1bcda33a25aff0a8bf0a299c279324",
+      "received_at": "2027-01-01T02:10:30Z",
+      "bytes": 14,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 0
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "limit",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/limit.attempt-1.txt",
+      "response_hash": "9ab10f0f885c9c17b9bb160e685330f8e0891ef8f13bba2ae0d86091e62bb844",
+      "received_at": "2027-01-01T02:10:44Z",
+      "bytes": 13,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "empty_claims": true,
+      "claims_returned": 0
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/audience.attempt-0.txt",
+      "response_hash": "f4f8ef68066da4e72f6ff5adafa1557547f8052fa1f522217abd86aee6aff2e0",
+      "received_at": "2027-01-01T02:10:52Z",
+      "bytes": 4297,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 7
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/caveat.attempt-0.txt",
+      "response_hash": "3857d73d42e2fc222f87995d8c24b62a8da6a75dd9aec3463f13aa308a232ea1",
+      "received_at": "2027-01-01T02:11:08Z",
+      "bytes": 4399,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/caveat.attempt-1.txt",
+      "response_hash": "10496db7c59d95f752e89f14dc5588ec7776348356ab5c303db2035fa059ae86",
+      "received_at": "2027-01-01T02:11:13Z",
+      "bytes": 3580,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 7
+    },
+    {
+      "item_id": "crayola-large-crayons",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/crayola-large-crayons/gemini-runs/20270101-020936-106944/alternative.attempt-0.txt",
+      "response_hash": "9d2d69f724e88ad6132e409aaf4d4a8280a3c71b4bd8ea6dad448a4fa6ed7bcf",
+      "received_at": "2027-01-01T02:11:28Z",
+      "bytes": 3636,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field"
+  }
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://playdoh.hasbro.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "203a2bf04b382faf8c31a212227325ca7fd3a3ce3037ef5b9a48c224a753a897",
+    "run_id": "20270101-020809-341181",
+    "error": "RuntimeError",
+    "target_http_status": 503,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 503,
+        "request_id": "203a2bf04b382faf8c31a212227325ca7fd3a3ce3037ef5b9a48c224a753a897",
+        "root_request_id": "203a2bf04b382faf8c31a212227325ca7fd3a3ce3037ef5b9a48c224a753a897",
+        "attempt_request_id": "203a2bf04b382faf8c31a212227325ca7fd3a3ce3037ef5b9a48c224a753a897",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html",
+        "final_url": "https://playdoh.hasbro.com/robots.txt",
+        "received_at": "2027-01-01T02:08:09Z",
+        "elapsed_ms": 49,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "93c6465db99d1857cfbda6919c013fbe4608df2b472083cb2650bca2fac1d469",
+      "body_file": "/var/lib/megacatalog-kids-products/research/play-doh-classic-colors-4-pack/gemini-runs/20270101-020809-341181/raw-http/203a2bf04b382faf8c31a212227325ca7fd3a3ce3037ef5b9a48c224a753a897-dce055601d6a1433-0.body",
+      "bytes": 963,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "network_error",
+    "warnings": [
+      "robots fetch error: RuntimeError"
+    ]
+  },
+  {
+    "url": "https://playdoh.hasbro.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://playdoh.hasbro.com"
+  },
+  {
+    "url": "https://playdoh.hasbro.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://playdoh.hasbro.com"
+  },
+  {
+    "url": "https://playdoh.hasbro.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://playdoh.hasbro.com"
+  }
+]

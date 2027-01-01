@@ -1,0 +1,183 @@
+[
+  {
+    "url": "https://www.originatorkids.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "4a896e5dcfdac2f45c0403663d54c8aea65eb56a7a6b4615dd468d560a82c2dd",
+    "run_id": "20270101-021344-828554",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.originatorkids.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.originatorkids.com/robots.txt",
+        "elapsed_ms": 62,
+        "outcome": "received",
+        "request_id": "4a896e5dcfdac2f45c0403663d54c8aea65eb56a7a6b4615dd468d560a82c2dd",
+        "root_request_id": "4a896e5dcfdac2f45c0403663d54c8aea65eb56a7a6b4615dd468d560a82c2dd",
+        "attempt_request_id": "4a896e5dcfdac2f45c0403663d54c8aea65eb56a7a6b4615dd468d560a82c2dd",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "9311bab30d8b5d05f5fa5563a251b8c96b8470873bb77c62d3d17c146d7acab7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/endless-alphabet/gemini-runs/20270101-021344-828554/raw-http/4a896e5dcfdac2f45c0403663d54c8aea65eb56a7a6b4615dd468d560a82c2dd-8c5366a2da2b41f0-0.body",
+      "bytes": 67,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 2
+  },
+  {
+    "url": "https://www.originatorkids.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "21248f85dbfeba09de17e5a3e3fcec715bb33c84922f382743a25b2bc79d6bdf",
+    "run_id": "20270101-021344-828554",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "21248f85dbfeba09de17e5a3e3fcec715bb33c84922f382743a25b2bc79d6bdf",
+        "root_request_id": "21248f85dbfeba09de17e5a3e3fcec715bb33c84922f382743a25b2bc79d6bdf",
+        "attempt_request_id": "21248f85dbfeba09de17e5a3e3fcec715bb33c84922f382743a25b2bc79d6bdf",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://www.originatorkids.com/sitemap.xml",
+        "received_at": "2027-01-01T02:13:45Z",
+        "elapsed_ms": 326,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938",
+      "body_file": "/var/lib/megacatalog-kids-products/research/endless-alphabet/gemini-runs/20270101-021344-828554/raw-http/21248f85dbfeba09de17e5a3e3fcec715bb33c84922f382743a25b2bc79d6bdf-6e51ac038d089dd9-0.body",
+      "bytes": 111,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.originatorkids.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.originatorkids.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f4b35572ebe77884fb7244aac842f985a284bc796b0c45c6e72c88d35f4fcd85",
+    "run_id": "20270101-021344-828554",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "f4b35572ebe77884fb7244aac842f985a284bc796b0c45c6e72c88d35f4fcd85",
+        "root_request_id": "f4b35572ebe77884fb7244aac842f985a284bc796b0c45c6e72c88d35f4fcd85",
+        "attempt_request_id": "f4b35572ebe77884fb7244aac842f985a284bc796b0c45c6e72c88d35f4fcd85",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://www.originatorkids.com/sitemap_index.xml",
+        "received_at": "2027-01-01T02:13:45Z",
+        "elapsed_ms": 320,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938",
+      "body_file": "/var/lib/megacatalog-kids-products/research/endless-alphabet/gemini-runs/20270101-021344-828554/raw-http/f4b35572ebe77884fb7244aac842f985a284bc796b0c45c6e72c88d35f4fcd85-1e052fd223f4efbb-0.body",
+      "bytes": 111,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.originatorkids.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.originatorkids.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "3335b1aafb0fb5aa2f8d3902a00448b02a66ecdff4a95163f1c2c7aa7863d037",
+    "run_id": "20270101-021344-828554",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "3335b1aafb0fb5aa2f8d3902a00448b02a66ecdff4a95163f1c2c7aa7863d037",
+        "root_request_id": "3335b1aafb0fb5aa2f8d3902a00448b02a66ecdff4a95163f1c2c7aa7863d037",
+        "attempt_request_id": "3335b1aafb0fb5aa2f8d3902a00448b02a66ecdff4a95163f1c2c7aa7863d037",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://www.originatorkids.com/sitemap-index.xml",
+        "received_at": "2027-01-01T02:13:45Z",
+        "elapsed_ms": 312,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938",
+      "body_file": "/var/lib/megacatalog-kids-products/research/endless-alphabet/gemini-runs/20270101-021344-828554/raw-http/3335b1aafb0fb5aa2f8d3902a00448b02a66ecdff4a95163f1c2c7aa7863d037-dbeb0ab23064f874-0.body",
+      "bytes": 111,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.originatorkids.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.originatorkids.com/",
+    "resource_kind": "homepage_fallback",
+    "request_id": "2a504828179f1df16e1b5931c5dbfdd466dacc02bd44e344cbd9e14c0b086aa9",
+    "run_id": "20270101-021344-828554",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.originatorkids.com/",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.originatorkids.com/",
+        "elapsed_ms": 18,
+        "outcome": "received",
+        "request_id": "2a504828179f1df16e1b5931c5dbfdd466dacc02bd44e344cbd9e14c0b086aa9",
+        "root_request_id": "2a504828179f1df16e1b5931c5dbfdd466dacc02bd44e344cbd9e14c0b086aa9",
+        "attempt_request_id": "2a504828179f1df16e1b5931c5dbfdd466dacc02bd44e344cbd9e14c0b086aa9",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e8cb60d61194e8fc007750941d3afa1ff6a32c4f35f4066f8c581396892be78a",
+      "body_file": "/var/lib/megacatalog-kids-products/research/endless-alphabet/gemini-runs/20270101-021344-828554/raw-http/2a504828179f1df16e1b5931c5dbfdd466dacc02bd44e344cbd9e14c0b086aa9-851a8a3bc34396cc-0.body",
+      "bytes": 30444,
+      "save_error": null
+    },
+    "status": "received_unvalidated"
+  }
+]

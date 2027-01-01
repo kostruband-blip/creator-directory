@@ -1,0 +1,1148 @@
+[
+  {
+    "url": "https://www.matific.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "e284e05a99bb8dee16ac3dbd839b1bb211e038f0d625ca3a660eda522c4f4000",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/robots.txt",
+        "elapsed_ms": 354,
+        "outcome": "received",
+        "request_id": "e284e05a99bb8dee16ac3dbd839b1bb211e038f0d625ca3a660eda522c4f4000",
+        "root_request_id": "e284e05a99bb8dee16ac3dbd839b1bb211e038f0d625ca3a660eda522c4f4000",
+        "attempt_request_id": "e284e05a99bb8dee16ac3dbd839b1bb211e038f0d625ca3a660eda522c4f4000",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b023152bda98f7c8a5070fbcff54fe4ed8690324e0573222b80baf863144e570",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/e284e05a99bb8dee16ac3dbd839b1bb211e038f0d625ca3a660eda522c4f4000-470aa9a4fb2bdfa7-0.body",
+      "bytes": 388,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 14
+  },
+  {
+    "url": "https://www.matific.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "61301bd0cb9a66d5007bbf1906695baeede923c1a3e76419d90c28afdb1deaa2",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/sitemap.xml",
+        "elapsed_ms": 386,
+        "outcome": "received",
+        "request_id": "61301bd0cb9a66d5007bbf1906695baeede923c1a3e76419d90c28afdb1deaa2",
+        "root_request_id": "61301bd0cb9a66d5007bbf1906695baeede923c1a3e76419d90c28afdb1deaa2",
+        "attempt_request_id": "61301bd0cb9a66d5007bbf1906695baeede923c1a3e76419d90c28afdb1deaa2",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5a9d59254755775a447be58478baf02235cb2bab23e9ceddb9c811c0726a8af4",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/61301bd0cb9a66d5007bbf1906695baeede923c1a3e76419d90c28afdb1deaa2-1af9aefefbfc605b-0.body",
+      "bytes": 11028,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 84
+  },
+  {
+    "url": "https://www.matific.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a70eeac0d7d9a44fb7fbd0b2b101389734816071ddf96ba2657426625436fbbe",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/deu/de/home/",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://www.matific.com/sitemap_index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/deu/de/home/",
+        "elapsed_ms": 56,
+        "outcome": "received",
+        "request_id": "a70eeac0d7d9a44fb7fbd0b2b101389734816071ddf96ba2657426625436fbbe",
+        "root_request_id": "a70eeac0d7d9a44fb7fbd0b2b101389734816071ddf96ba2657426625436fbbe",
+        "attempt_request_id": "a70eeac0d7d9a44fb7fbd0b2b101389734816071ddf96ba2657426625436fbbe",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "00b2e354f35e59af3d40761e815c8db01ba0aced552691b13159a3387be8460e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/a70eeac0d7d9a44fb7fbd0b2b101389734816071ddf96ba2657426625436fbbe-1e8c0dca08989188-1.body",
+      "bytes": 282239,
+      "save_error": null
+    },
+    "status": "invalid_or_unsafe_xml_partial_results_retained",
+    "source_origin": "https://www.matific.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.matific.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6de178b41b59acbf1a831bb3a475bf9b4a9adabaa62d17dcbb5a3cb11255b0aa",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/deu/de/home/",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://www.matific.com/sitemap-index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/deu/de/home/",
+        "elapsed_ms": 49,
+        "outcome": "received",
+        "request_id": "6de178b41b59acbf1a831bb3a475bf9b4a9adabaa62d17dcbb5a3cb11255b0aa",
+        "root_request_id": "6de178b41b59acbf1a831bb3a475bf9b4a9adabaa62d17dcbb5a3cb11255b0aa",
+        "attempt_request_id": "6de178b41b59acbf1a831bb3a475bf9b4a9adabaa62d17dcbb5a3cb11255b0aa",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "00b2e354f35e59af3d40761e815c8db01ba0aced552691b13159a3387be8460e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/6de178b41b59acbf1a831bb3a475bf9b4a9adabaa62d17dcbb5a3cb11255b0aa-d9f8ed22edb1f46e-1.body",
+      "bytes": 282239,
+      "save_error": null
+    },
+    "status": "invalid_or_unsafe_xml_partial_results_retained",
+    "source_origin": "https://www.matific.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.matific.com/product/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "dcc01bdd826f4cecfb33a65269009eb930cafe56d9e9678309e6d30dba112549",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/product/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/product/sitemap.xml",
+        "elapsed_ms": 1981,
+        "outcome": "received",
+        "request_id": "dcc01bdd826f4cecfb33a65269009eb930cafe56d9e9678309e6d30dba112549",
+        "root_request_id": "dcc01bdd826f4cecfb33a65269009eb930cafe56d9e9678309e6d30dba112549",
+        "attempt_request_id": "dcc01bdd826f4cecfb33a65269009eb930cafe56d9e9678309e6d30dba112549",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "327063f832a7c18c25062dc32824ae532e2de18261c7604728f6e4db2b37cdc6",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/dcc01bdd826f4cecfb33a65269009eb930cafe56d9e9678309e6d30dba112549-86adfa7a2c66a57b-0.body",
+      "bytes": 3762293,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 430
+  },
+  {
+    "url": "https://www.matific.com/frc/fr-ca/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "51abc807d4b59e2e7e2dd3c6dc70b5ea0850232369de92368864cf2f26b40442",
+    "run_id": "20270101-021625-028026",
+    "error": "RuntimeError",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "http_status": 200,
+        "final_url": "https://www.matific.com/frc/fr-ca/home/sitemap.xml",
+        "content_type": "application/xml",
+        "charset": "utf-8",
+        "received_at": "2027-01-01T02:16:32Z",
+        "body_truncated": true,
+        "via": "direct",
+        "request_id": "51abc807d4b59e2e7e2dd3c6dc70b5ea0850232369de92368864cf2f26b40442",
+        "root_request_id": "51abc807d4b59e2e7e2dd3c6dc70b5ea0850232369de92368864cf2f26b40442",
+        "attempt_request_id": "51abc807d4b59e2e7e2dd3c6dc70b5ea0850232369de92368864cf2f26b40442",
+        "parent_request_id": null,
+        "elapsed_ms": 4112,
+        "error": "CollectionResponseError",
+        "outcome": "response_rejected"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "74b7b442974bf5370606c4821f7941ce263ab796ff8c5f6af094adc93729493c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/51abc807d4b59e2e7e2dd3c6dc70b5ea0850232369de92368864cf2f26b40442-42203e45c6b6072a-0.body",
+      "bytes": 4000001,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://www.matific.com/id/id/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "b6b33a07b09be3c60e3260a1606e2089dade0090ac17f331d56c73058baeac34",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/id/id/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/id/id/home/sitemap.xml",
+        "elapsed_ms": 1572,
+        "outcome": "received",
+        "request_id": "b6b33a07b09be3c60e3260a1606e2089dade0090ac17f331d56c73058baeac34",
+        "root_request_id": "b6b33a07b09be3c60e3260a1606e2089dade0090ac17f331d56c73058baeac34",
+        "attempt_request_id": "b6b33a07b09be3c60e3260a1606e2089dade0090ac17f331d56c73058baeac34",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b137a3df3334ef1b96402de5a677e7c5008b21974d9195f8989d3536080ad647",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/b6b33a07b09be3c60e3260a1606e2089dade0090ac17f331d56c73058baeac34-807d883f28dc3a38-0.body",
+      "bytes": 1730059,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 8307
+  },
+  {
+    "url": "https://www.matific.com/ie/en-gb/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "81e60c4ac51f1e403b5e4b22a8f16ea1fa9be7ca8d3d69038b9dacd802de442d",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/ie/en-gb/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/ie/en-gb/home/sitemap.xml",
+        "elapsed_ms": 2566,
+        "outcome": "received",
+        "request_id": "81e60c4ac51f1e403b5e4b22a8f16ea1fa9be7ca8d3d69038b9dacd802de442d",
+        "root_request_id": "81e60c4ac51f1e403b5e4b22a8f16ea1fa9be7ca8d3d69038b9dacd802de442d",
+        "attempt_request_id": "81e60c4ac51f1e403b5e4b22a8f16ea1fa9be7ca8d3d69038b9dacd802de442d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8310b9932236f5f7f85e393c3db815d41647d9fd7e538edb00806feed2f36ea5",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/81e60c4ac51f1e403b5e4b22a8f16ea1fa9be7ca8d3d69038b9dacd802de442d-8f21702e17c6c44b-0.body",
+      "bytes": 2726386,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12663
+  },
+  {
+    "url": "https://www.matific.com/bo/es-ar/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "af9ead404a37ab426a1e0e9bc8afcfab0e42cde79a0027f27e486f00af821128",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/bo/es-ar/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/bo/es-ar/home/sitemap.xml",
+        "elapsed_ms": 1887,
+        "outcome": "received",
+        "request_id": "af9ead404a37ab426a1e0e9bc8afcfab0e42cde79a0027f27e486f00af821128",
+        "root_request_id": "af9ead404a37ab426a1e0e9bc8afcfab0e42cde79a0027f27e486f00af821128",
+        "attempt_request_id": "af9ead404a37ab426a1e0e9bc8afcfab0e42cde79a0027f27e486f00af821128",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "fc508b818abd003c2c7ce2f223968dc7e2cbdf0481aa0387ff2e8b3d6f956fcd",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/af9ead404a37ab426a1e0e9bc8afcfab0e42cde79a0027f27e486f00af821128-41a608b5bf776e13-0.body",
+      "bytes": 2548627,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 11307
+  },
+  {
+    "url": "https://www.matific.com/cl/en-gb/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "9c765d9be562cbddf9555050f8ff9dbf5f9c20bca1c2c9163c4f98205ace21f6",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/cl/en-gb/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/cl/en-gb/home/sitemap.xml",
+        "elapsed_ms": 2676,
+        "outcome": "received",
+        "request_id": "9c765d9be562cbddf9555050f8ff9dbf5f9c20bca1c2c9163c4f98205ace21f6",
+        "root_request_id": "9c765d9be562cbddf9555050f8ff9dbf5f9c20bca1c2c9163c4f98205ace21f6",
+        "attempt_request_id": "9c765d9be562cbddf9555050f8ff9dbf5f9c20bca1c2c9163c4f98205ace21f6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "33da9543d7d06f93d0aae853097ea697ac9431463cfc63c2b163fd7db615d4f0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/9c765d9be562cbddf9555050f8ff9dbf5f9c20bca1c2c9163c4f98205ace21f6-413632b5a1b84cef-0.body",
+      "bytes": 3427102,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 15962
+  },
+  {
+    "url": "https://www.matific.com/cl/es-ar/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "8183abff6ca89a261a7f0501dccb1b78f944e81687f69952e1066b0448339713",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/cl/es-ar/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/cl/es-ar/home/sitemap.xml",
+        "elapsed_ms": 2540,
+        "outcome": "received",
+        "request_id": "8183abff6ca89a261a7f0501dccb1b78f944e81687f69952e1066b0448339713",
+        "root_request_id": "8183abff6ca89a261a7f0501dccb1b78f944e81687f69952e1066b0448339713",
+        "attempt_request_id": "8183abff6ca89a261a7f0501dccb1b78f944e81687f69952e1066b0448339713",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "a931fdcf71911b2c5d98ab5869a0fc79e59713c7300822ec66cfb5daab9eac3e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/8183abff6ca89a261a7f0501dccb1b78f944e81687f69952e1066b0448339713-9a38819a75437c81-0.body",
+      "bytes": 3964373,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 18055
+  },
+  {
+    "url": "https://www.matific.com/zh/zh/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c81538210c6fee6ae94f71640228c72ed8d14435eef4bbe90769d3df5b1b39c0",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/zh/zh/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/zh/zh/home/sitemap.xml",
+        "elapsed_ms": 1520,
+        "outcome": "received",
+        "request_id": "c81538210c6fee6ae94f71640228c72ed8d14435eef4bbe90769d3df5b1b39c0",
+        "root_request_id": "c81538210c6fee6ae94f71640228c72ed8d14435eef4bbe90769d3df5b1b39c0",
+        "attempt_request_id": "c81538210c6fee6ae94f71640228c72ed8d14435eef4bbe90769d3df5b1b39c0",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0553390b3db192a318c404ea9a7af8638c671655ca3cc55dd166e99e4869cfaa",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/c81538210c6fee6ae94f71640228c72ed8d14435eef4bbe90769d3df5b1b39c0-16dbedff2460e2ef-0.body",
+      "bytes": 1208166,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 6826
+  },
+  {
+    "url": "https://www.matific.com/zh/zh-hk/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "fdd5e0f4a530ce54b911b5a37ba5363d7f2a8dcde6032b327ccd22a76d89dad9",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/zh/zh-hk/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/zh/zh-hk/home/sitemap.xml",
+        "elapsed_ms": 1361,
+        "outcome": "received",
+        "request_id": "fdd5e0f4a530ce54b911b5a37ba5363d7f2a8dcde6032b327ccd22a76d89dad9",
+        "root_request_id": "fdd5e0f4a530ce54b911b5a37ba5363d7f2a8dcde6032b327ccd22a76d89dad9",
+        "attempt_request_id": "fdd5e0f4a530ce54b911b5a37ba5363d7f2a8dcde6032b327ccd22a76d89dad9",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "4eb036c3fb8b2c3108907934c11fa1dbd3e13b3cf05773055c932b20652f291e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/fdd5e0f4a530ce54b911b5a37ba5363d7f2a8dcde6032b327ccd22a76d89dad9-197eb605fa8dc189-0.body",
+      "bytes": 1153324,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 6435
+  },
+  {
+    "url": "https://www.matific.com/co/en-us/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "93537bcceb21fe91d45d8488711cc0254ef98fdca6de23c022a3c106d4bfc16a",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/co/en-us/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/co/en-us/home/sitemap.xml",
+        "elapsed_ms": 1828,
+        "outcome": "received",
+        "request_id": "93537bcceb21fe91d45d8488711cc0254ef98fdca6de23c022a3c106d4bfc16a",
+        "root_request_id": "93537bcceb21fe91d45d8488711cc0254ef98fdca6de23c022a3c106d4bfc16a",
+        "attempt_request_id": "93537bcceb21fe91d45d8488711cc0254ef98fdca6de23c022a3c106d4bfc16a",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "294e672175dd1a61e40c184aa238849128c21473425e5af9f18be32c60f4f262",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/93537bcceb21fe91d45d8488711cc0254ef98fdca6de23c022a3c106d4bfc16a-31f435e3c99f5ade-0.body",
+      "bytes": 2609823,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12549
+  },
+  {
+    "url": "https://www.matific.com/co/es-ar/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "fc48425860df229b7f64812c2815029c4b2164dfa02ae7e95a000ef9e109bf4e",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/co/es-ar/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/co/es-ar/home/sitemap.xml",
+        "elapsed_ms": 2016,
+        "outcome": "received",
+        "request_id": "fc48425860df229b7f64812c2815029c4b2164dfa02ae7e95a000ef9e109bf4e",
+        "root_request_id": "fc48425860df229b7f64812c2815029c4b2164dfa02ae7e95a000ef9e109bf4e",
+        "attempt_request_id": "fc48425860df229b7f64812c2815029c4b2164dfa02ae7e95a000ef9e109bf4e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b2778582d9aa2c7a680f54f03ad18d573425317e424030aff1caf567de71dc2e",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/fc48425860df229b7f64812c2815029c4b2164dfa02ae7e95a000ef9e109bf4e-23fc7f8a1b5ffae7-0.body",
+      "bytes": 3196513,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 7650
+  },
+  {
+    "url": "https://www.matific.com/kr/ko/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "398438e9b6102df742f8d2351ddb484dc72222f9d1ece4106425bed3403e3a21",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/kr/ko/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/kr/ko/home/sitemap.xml",
+        "elapsed_ms": 1424,
+        "outcome": "received",
+        "request_id": "398438e9b6102df742f8d2351ddb484dc72222f9d1ece4106425bed3403e3a21",
+        "root_request_id": "398438e9b6102df742f8d2351ddb484dc72222f9d1ece4106425bed3403e3a21",
+        "attempt_request_id": "398438e9b6102df742f8d2351ddb484dc72222f9d1ece4106425bed3403e3a21",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "9c45414b0d94f8d47c25060101cff3fb44979b31f5815ab7e53b3ea9e1f8db6f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/398438e9b6102df742f8d2351ddb484dc72222f9d1ece4106425bed3403e3a21-bc61196fa314ee3f-0.body",
+      "bytes": 732303,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/mx/en-us/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "909f52bbe9b5fc826864461acaefd4256da16b968dd27f6d9042db04bdf7a590",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/mx/en-us/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/mx/en-us/home/sitemap.xml",
+        "elapsed_ms": 2480,
+        "outcome": "received",
+        "request_id": "909f52bbe9b5fc826864461acaefd4256da16b968dd27f6d9042db04bdf7a590",
+        "root_request_id": "909f52bbe9b5fc826864461acaefd4256da16b968dd27f6d9042db04bdf7a590",
+        "attempt_request_id": "909f52bbe9b5fc826864461acaefd4256da16b968dd27f6d9042db04bdf7a590",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7d691dca339592c4db6f7d9ad3605688e3707e41ed67a3c82e77a367cfab8aca",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/909f52bbe9b5fc826864461acaefd4256da16b968dd27f6d9042db04bdf7a590-21f1334fce9196d5-0.body",
+      "bytes": 3374997,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/mx/es-mx/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "2d7dece07a8fdf51ee916757e94209a44ed195fa6284a30767549b3ec7ea486c",
+    "run_id": "20270101-021625-028026",
+    "error": "RuntimeError",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "http_status": 200,
+        "final_url": "https://www.matific.com/mx/es-mx/home/sitemap.xml",
+        "content_type": "application/xml",
+        "charset": "utf-8",
+        "received_at": "2027-01-01T02:17:30Z",
+        "body_truncated": true,
+        "via": "direct",
+        "request_id": "2d7dece07a8fdf51ee916757e94209a44ed195fa6284a30767549b3ec7ea486c",
+        "root_request_id": "2d7dece07a8fdf51ee916757e94209a44ed195fa6284a30767549b3ec7ea486c",
+        "attempt_request_id": "2d7dece07a8fdf51ee916757e94209a44ed195fa6284a30767549b3ec7ea486c",
+        "parent_request_id": null,
+        "elapsed_ms": 2423,
+        "error": "CollectionResponseError",
+        "outcome": "response_rejected"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "5de8e3d4e7d4478167cfe48cc6bd4641d9af45d52e900f4a97883ee2503f9f7f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/2d7dece07a8fdf51ee916757e94209a44ed195fa6284a30767549b3ec7ea486c-b41ed728bcd031e7-0.body",
+      "bytes": 4000001,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 0
+  },
+  {
+    "url": "https://www.matific.com/nl/nl/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "2a6596454d62f2da230481eb1200e00c49d4e8393eb6015686c0d63fb05a6b1b",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/nl/nl/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/nl/nl/home/sitemap.xml",
+        "elapsed_ms": 1503,
+        "outcome": "received",
+        "request_id": "2a6596454d62f2da230481eb1200e00c49d4e8393eb6015686c0d63fb05a6b1b",
+        "root_request_id": "2a6596454d62f2da230481eb1200e00c49d4e8393eb6015686c0d63fb05a6b1b",
+        "attempt_request_id": "2a6596454d62f2da230481eb1200e00c49d4e8393eb6015686c0d63fb05a6b1b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e10dc39d242a93bc7c0028637926866b3e2637905ed8c1981828ec8be3c5645d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/2a6596454d62f2da230481eb1200e00c49d4e8393eb6015686c0d63fb05a6b1b-82409c65c495647a-0.body",
+      "bytes": 868891,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/nz/en-nz/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "faaf61b9e375cc5980a8a752b24e2a8430f28f9713294503b994c372112fdacb",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/nz/en-nz/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/nz/en-nz/home/sitemap.xml",
+        "elapsed_ms": 1777,
+        "outcome": "received",
+        "request_id": "faaf61b9e375cc5980a8a752b24e2a8430f28f9713294503b994c372112fdacb",
+        "root_request_id": "faaf61b9e375cc5980a8a752b24e2a8430f28f9713294503b994c372112fdacb",
+        "attempt_request_id": "faaf61b9e375cc5980a8a752b24e2a8430f28f9713294503b994c372112fdacb",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "99b78df8c9b9eeb544915699c270f8c716adb97d17bbdb989a15e49b8e22086b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/faaf61b9e375cc5980a8a752b24e2a8430f28f9713294503b994c372112fdacb-6b327b6f21e546bd-0.body",
+      "bytes": 2182859,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/fi/fi/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a1d22a1922da2a23c4c61e541a1e82c19b353a89fdc5bd38bb2634ea0702c68b",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/fi/fi/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/fi/fi/home/sitemap.xml",
+        "elapsed_ms": 494,
+        "outcome": "received",
+        "request_id": "a1d22a1922da2a23c4c61e541a1e82c19b353a89fdc5bd38bb2634ea0702c68b",
+        "root_request_id": "a1d22a1922da2a23c4c61e541a1e82c19b353a89fdc5bd38bb2634ea0702c68b",
+        "attempt_request_id": "a1d22a1922da2a23c4c61e541a1e82c19b353a89fdc5bd38bb2634ea0702c68b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "dd9f89d6357913678474ba985d07430b6ccf5304434c4056ed1e5a9396c51e27",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/a1d22a1922da2a23c4c61e541a1e82c19b353a89fdc5bd38bb2634ea0702c68b-999571dc99b9a9e9-0.body",
+      "bytes": 597438,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/fr/fr/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "57e99cf5e15b1f7d1f1ab5992839c067876e1a42161718629a07ba0f230ab256",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/fr/fr/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/fr/fr/home/sitemap.xml",
+        "elapsed_ms": 1326,
+        "outcome": "received",
+        "request_id": "57e99cf5e15b1f7d1f1ab5992839c067876e1a42161718629a07ba0f230ab256",
+        "root_request_id": "57e99cf5e15b1f7d1f1ab5992839c067876e1a42161718629a07ba0f230ab256",
+        "attempt_request_id": "57e99cf5e15b1f7d1f1ab5992839c067876e1a42161718629a07ba0f230ab256",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d4237c80484a7fe37b1aa5654eb9857e128352b9939fa53afe992bc75cbbbc13",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/57e99cf5e15b1f7d1f1ab5992839c067876e1a42161718629a07ba0f230ab256-65ff0167a8c95d50-0.body",
+      "bytes": 1291153,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/lt/lt/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d81635de6893714a1b9cba49bce9bff4e0693c99ddcea16d7f607d727c29194e",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/lt/lt/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/lt/lt/home/sitemap.xml",
+        "elapsed_ms": 962,
+        "outcome": "received",
+        "request_id": "d81635de6893714a1b9cba49bce9bff4e0693c99ddcea16d7f607d727c29194e",
+        "root_request_id": "d81635de6893714a1b9cba49bce9bff4e0693c99ddcea16d7f607d727c29194e",
+        "attempt_request_id": "d81635de6893714a1b9cba49bce9bff4e0693c99ddcea16d7f607d727c29194e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ac65f525280089f295077a3fc059226f4ec9e105346c4fcbf3b30428c78822a3",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/d81635de6893714a1b9cba49bce9bff4e0693c99ddcea16d7f607d727c29194e-b7c456125a5fa971-0.body",
+      "bytes": 590154,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/mt/en-gb/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c06e80253a2b4506038b9591dd37586b5c88be19ceeed4639d18288c69ea1048",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/mt/en-gb/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/mt/en-gb/home/sitemap.xml",
+        "elapsed_ms": 1357,
+        "outcome": "received",
+        "request_id": "c06e80253a2b4506038b9591dd37586b5c88be19ceeed4639d18288c69ea1048",
+        "root_request_id": "c06e80253a2b4506038b9591dd37586b5c88be19ceeed4639d18288c69ea1048",
+        "attempt_request_id": "c06e80253a2b4506038b9591dd37586b5c88be19ceeed4639d18288c69ea1048",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "a723f9cf3b60b639283974781f38a875280b6c49dc9beb9217ed3c2aec804cf9",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/c06e80253a2b4506038b9591dd37586b5c88be19ceeed4639d18288c69ea1048-160e0b41c88ae75e-0.body",
+      "bytes": 1090057,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/sg/en-gb/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "b6ff1a1d99fe4d5ce953f61a3a0a3a905a30498f56ff12a1498d5f96807d8d66",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/sg/en-gb/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/sg/en-gb/home/sitemap.xml",
+        "elapsed_ms": 1867,
+        "outcome": "received",
+        "request_id": "b6ff1a1d99fe4d5ce953f61a3a0a3a905a30498f56ff12a1498d5f96807d8d66",
+        "root_request_id": "b6ff1a1d99fe4d5ce953f61a3a0a3a905a30498f56ff12a1498d5f96807d8d66",
+        "attempt_request_id": "b6ff1a1d99fe4d5ce953f61a3a0a3a905a30498f56ff12a1498d5f96807d8d66",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "989ec6c6c4e56bc76b9e9083e4b2a50f3f3c5835d549aa863f5cdf05bdaf4bac",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/b6ff1a1d99fe4d5ce953f61a3a0a3a905a30498f56ff12a1498d5f96807d8d66-d425e4f71b882bd0-0.body",
+      "bytes": 2332228,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/hr/hr/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ace1f269578e78f1a58b4ed8a6dde69918f9c9fd5861eb2d04c185a22240dbb8",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/hr/hr/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/hr/hr/home/sitemap.xml",
+        "elapsed_ms": 1126,
+        "outcome": "received",
+        "request_id": "ace1f269578e78f1a58b4ed8a6dde69918f9c9fd5861eb2d04c185a22240dbb8",
+        "root_request_id": "ace1f269578e78f1a58b4ed8a6dde69918f9c9fd5861eb2d04c185a22240dbb8",
+        "attempt_request_id": "ace1f269578e78f1a58b4ed8a6dde69918f9c9fd5861eb2d04c185a22240dbb8",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "84337776efded15002e85ee841f395711a8d54a2991fed1d989f8c079393a6b3",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/ace1f269578e78f1a58b4ed8a6dde69918f9c9fd5861eb2d04c185a22240dbb8-c7d2c78915ffbed5-0.body",
+      "bytes": 924211,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/ec/es-ar/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "dae05e31e726fdca41f4a88bb059e29c41f414487762de6c3c9b47374c632e7a",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/ec/es-ar/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/ec/es-ar/home/sitemap.xml",
+        "elapsed_ms": 1919,
+        "outcome": "received",
+        "request_id": "dae05e31e726fdca41f4a88bb059e29c41f414487762de6c3c9b47374c632e7a",
+        "root_request_id": "dae05e31e726fdca41f4a88bb059e29c41f414487762de6c3c9b47374c632e7a",
+        "attempt_request_id": "dae05e31e726fdca41f4a88bb059e29c41f414487762de6c3c9b47374c632e7a",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "80d01ccdd3de45cea8c7f3be1854adcf88afb55af64093470e90f48684da522c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/dae05e31e726fdca41f4a88bb059e29c41f414487762de6c3c9b47374c632e7a-acef4c128aa874fc-0.body",
+      "bytes": 2214219,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/ee/et/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "4bfc6d5c8725a0460f66f35e781ba4f4b5db76849b2d4f9a6b84c7139845eeb7",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/ee/et/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/ee/et/home/sitemap.xml",
+        "elapsed_ms": 1263,
+        "outcome": "received",
+        "request_id": "4bfc6d5c8725a0460f66f35e781ba4f4b5db76849b2d4f9a6b84c7139845eeb7",
+        "root_request_id": "4bfc6d5c8725a0460f66f35e781ba4f4b5db76849b2d4f9a6b84c7139845eeb7",
+        "attempt_request_id": "4bfc6d5c8725a0460f66f35e781ba4f4b5db76849b2d4f9a6b84c7139845eeb7",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f50429b6d4c22f82c898552c2d3a69c3ea4fd2712e5ce1d542f249d1ffa4a747",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/4bfc6d5c8725a0460f66f35e781ba4f4b5db76849b2d4f9a6b84c7139845eeb7-24c52a4342954efe-0.body",
+      "bytes": 952571,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/nz/mi/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "44c29718cb9aeed7977fb8898031975846a363e9848f9b7137fb5c01e9551246",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/nz/mi/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/nz/mi/home/sitemap.xml",
+        "elapsed_ms": 1258,
+        "outcome": "received",
+        "request_id": "44c29718cb9aeed7977fb8898031975846a363e9848f9b7137fb5c01e9551246",
+        "root_request_id": "44c29718cb9aeed7977fb8898031975846a363e9848f9b7137fb5c01e9551246",
+        "attempt_request_id": "44c29718cb9aeed7977fb8898031975846a363e9848f9b7137fb5c01e9551246",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ded4de7449bdc8880869fc854c1a2b13f7a17c846d31ce25f0277c692b776f89",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/44c29718cb9aeed7977fb8898031975846a363e9848f9b7137fb5c01e9551246-83ad19a0b3b43ab8-0.body",
+      "bytes": 605211,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/ng/en-gb/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0181a81fd26916c036fa6265d1ac3f4370a76e94078b5740ab6b223c59bbc7c6",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/ng/en-gb/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/ng/en-gb/home/sitemap.xml",
+        "elapsed_ms": 1163,
+        "outcome": "received",
+        "request_id": "0181a81fd26916c036fa6265d1ac3f4370a76e94078b5740ab6b223c59bbc7c6",
+        "root_request_id": "0181a81fd26916c036fa6265d1ac3f4370a76e94078b5740ab6b223c59bbc7c6",
+        "attempt_request_id": "0181a81fd26916c036fa6265d1ac3f4370a76e94078b5740ab6b223c59bbc7c6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b3846e41609dcf7771db129090279a8a19a56ea4304f1cdd2e69a1f569608bce",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/0181a81fd26916c036fa6265d1ac3f4370a76e94078b5740ab6b223c59bbc7c6-b422e77cd399cf41-0.body",
+      "bytes": 602031,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/pk/en-au/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0d83650b0e595bd996a8b825f2c3b2bac4568d588a08ecd1ef0481e0bce0b636",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/pk/en-au/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/pk/en-au/home/sitemap.xml",
+        "elapsed_ms": 2251,
+        "outcome": "received",
+        "request_id": "0d83650b0e595bd996a8b825f2c3b2bac4568d588a08ecd1ef0481e0bce0b636",
+        "root_request_id": "0d83650b0e595bd996a8b825f2c3b2bac4568d588a08ecd1ef0481e0bce0b636",
+        "attempt_request_id": "0d83650b0e595bd996a8b825f2c3b2bac4568d588a08ecd1ef0481e0bce0b636",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "341f8f43c75d2e5d29b91b04666e5b0c5c4e1df9c82e07ee7cb9b5da1854398f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/0d83650b0e595bd996a8b825f2c3b2bac4568d588a08ecd1ef0481e0bce0b636-e0f611bc53ecdeac-0.body",
+      "bytes": 3289684,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/py/es-ar/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "10f2ad9951be3e4908ddd3fc0bf4cd7ac1a91cc7b68f140c018a8fd16ce9377b",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/py/es-ar/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/py/es-ar/home/sitemap.xml",
+        "elapsed_ms": 1329,
+        "outcome": "received",
+        "request_id": "10f2ad9951be3e4908ddd3fc0bf4cd7ac1a91cc7b68f140c018a8fd16ce9377b",
+        "root_request_id": "10f2ad9951be3e4908ddd3fc0bf4cd7ac1a91cc7b68f140c018a8fd16ce9377b",
+        "attempt_request_id": "10f2ad9951be3e4908ddd3fc0bf4cd7ac1a91cc7b68f140c018a8fd16ce9377b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "2dc8867b90478650c5b9da96f4f695d06aff7e95a0a5644893206fa4484bf781",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/10f2ad9951be3e4908ddd3fc0bf4cd7ac1a91cc7b68f140c018a8fd16ce9377b-1c8ece43c70cf36d-0.body",
+      "bytes": 1067160,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.matific.com/pe/es-ar/home/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7e8e6753fa7669e8fdb0a9e8b76d14e5770ebff82d791156923dd094d7f465c1",
+    "run_id": "20270101-021625-028026",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.matific.com/pe/es-ar/home/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.matific.com/pe/es-ar/home/sitemap.xml",
+        "elapsed_ms": 1095,
+        "outcome": "received",
+        "request_id": "7e8e6753fa7669e8fdb0a9e8b76d14e5770ebff82d791156923dd094d7f465c1",
+        "root_request_id": "7e8e6753fa7669e8fdb0a9e8b76d14e5770ebff82d791156923dd094d7f465c1",
+        "attempt_request_id": "7e8e6753fa7669e8fdb0a9e8b76d14e5770ebff82d791156923dd094d7f465c1",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f208bd47eb437cfaeb2c8cb1155eca4d35e612c578550787329633c252da9cb2",
+      "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/7e8e6753fa7669e8fdb0a9e8b76d14e5770ebff82d791156923dd094d7f465c1-dfc3754278106ff5-0.body",
+      "bytes": 2418505,
+      "save_error": null
+    },
+    "status": "partial_registry_limit",
+    "source_origin": "https://www.matific.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  }
+]

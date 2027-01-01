@@ -1,0 +1,100 @@
+{
+  "run_id": "20270101-021221-329437",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Ребенок только начинает учиться читать и нуждается в пошаговой программе, которая поможет освоить алфавит, звуки и первые слова в игровой форме.",
+      "target_user": "Родители и преподаватели детей дошкольного и младшего школьного возраста (K-5)",
+      "workflow": [
+        "Зайдите на платформу и начните с первого шага, изучая алфавит с помощью интерактивных игр, фильмов и песен в разделе ABCs.",
+        "Переходите ко второму шагу программы Learn to Read, чтобы развивать навыки фонетики с использованием слов cvc, слов для визуального запоминания и комбинаций гласных.",
+        "Продолжайте обучение на третьем и четвертом шагах в разделах It’s Fun to Read и I’m Reading, переходя к чтению художественной и нехудожественной литературы."
+      ],
+      "expected_output": "Ребенок успешно проходит четырехступенчатый путь от изучения алфавита до беглого чтения художественных и документальных книг.",
+      "required_features": [
+        "interactive games",
+        "movies",
+        "songs",
+        "cvc words",
+        "sight words",
+        "vowel teams"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "step_not_supported:claim_id_not_bound(lexical=0.23)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.starfall.com/h/",
+          "source_type": "official",
+          "exact_quote": "Starfall's Learn-to-Read program is a teacher-developed, research-backed, four-step journey through phonics, fluency, and comprehension. Free for every child, forever. 1 ABCs Master the ABCs with interactive games, movies, and songs. Begin Step 1 2 Learn to Read Develop phonics skills through the use of cvc words, sight words, and vowel teams. Begin Step 2 3 It’s Fun to Read Cross from learning to read into reading to learn, with art, music, poetry, and more. Begin Step 3 4 I’m Reading Move beyond phonics to fluent reading with fiction and nonfiction books from around the world! Begin Step 4",
+          "supports": "Описывает четырехступенчатый процесс обучения чтению, включая шаги от ABCs до I'm Reading.",
+          "request_id": "20270101-021221-329437:dc132f6349b01fb6c8b7:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall-learn-to-read:0",
+          "run_id": "20270101-021221-329437",
+          "material_id": "f71a4955b837221810b276d90e9dffce6cdd00a16c78293d833fd8a129a4314b",
+          "body_sha256": "f835d6741200f4ef374e55b269dc0022f44e87f073bf25477e891eccaaa9e5eb",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-021221-329437:dc132f6349b01fb6c8b7:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall-learn-to-read:0",
+            "run_id": "20270101-021221-329437",
+            "attempt_id": "20270101-021221-329437:dc132f6349b01fb6c8b7:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall-learn-to-read:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-021221-329437:dc132f6349b01fb6c8b7:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall-learn-to-read:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-021221-329437:dc132f6349b01fb6c8b7:397928fe15abd7f402c671a6bc2ec5e3b3939f45d26fc4fc45dac32ada5a41d2:starfall-learn-to-read:0",
+            "url": "https://www.starfall.com/",
+            "requested_url": "https://www.starfall.com/",
+            "final_url": "https://www.starfall.com/h/",
+            "via": "direct",
+            "transport_url": "https://www.starfall.com/h/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Fri, 01 Jan 2027 02:12:24 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Fri, 01 Jan 2027 02:12:24 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 75136,
+            "sha256": "f835d6741200f4ef374e55b269dc0022f44e87f073bf25477e891eccaaa9e5eb",
+            "body_file": "/var/lib/megacatalog-kids-products/research/starfall-learn-to-read/gemini-runs/20270101-021221-329437/raw-http/20270101-021221-329437-dc132f6349b01fb6c8b7-397928fe15abd7f402c671a6bc2ec5e3b393-27d105bb69ff0eeb-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:12:24Z",
+            "elapsed_ms": 1202,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b64d5b218c2a4bb7d12710c27347945536382a9d0278398f62e6af8d9ea1ce63",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

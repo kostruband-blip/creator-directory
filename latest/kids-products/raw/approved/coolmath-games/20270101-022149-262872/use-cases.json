@@ -1,0 +1,264 @@
+{
+  "run_id": "20270101-022149-262872",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет убедиться, что игровая платформа безопасна для ребенка и на ней нет нежелательного контента или опасного общения.",
+      "target_user": "Родитель",
+      "workflow": [
+        "Зайти на страницу для родителей на сайте.",
+        "Изучить информацию о контентном скрининге игр на предмет отсутствия насилия, крови, алкоголя и нецензурной лексики.",
+        "Убедиться в отсутствии свободного чата между игроками и защиты персональных данных."
+      ],
+      "expected_output": "Уверенность в безопасной и контролируемой игровой среде для ребенка.",
+      "required_features": [
+        "Content Screening",
+        "No Chatting",
+        "No Personal Info"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.11)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.coolmathgames.com/parents",
+          "source_type": "official",
+          "exact_guide": "",
+          "exact_quote": "Our games team reviews every game before it’s published. That means the following are a no-go for us: - Violence - Blood and gore - Alcohol & drug use - Adult content - Religious or political content - Foul language",
+          "supports": "Подтверждает правила проверки контента перед публикацией.",
+          "request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+          "run_id": "20270101-022149-262872",
+          "material_id": "bc5c2dd13cb5e3046eef28271e3d24999fe99bb93ffc81d1f664fa682cadb025",
+          "body_sha256": "66e1c262512af103bb5d6ab8657782bede09d6bc5ec4358399a6a29fa60eedc3",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+            "run_id": "20270101-022149-262872",
+            "attempt_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+            "url": "https://www.coolmathgames.com/parents",
+            "requested_url": "https://www.coolmathgames.com/parents",
+            "final_url": "https://www.coolmathgames.com/parents",
+            "via": "direct",
+            "transport_url": "https://www.coolmathgames.com/parents",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en",
+              "Last-Modified": "Wed, 30 Dec 2026 23:52:04 GMT",
+              "Date": "Fri, 01 Jan 2027 02:21:52 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en",
+              "Last-Modified": "Wed, 30 Dec 2026 23:52:04 GMT",
+              "Date": "Fri, 01 Jan 2027 02:21:52 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 200028,
+            "sha256": "66e1c262512af103bb5d6ab8657782bede09d6bc5ec4358399a6a29fa60eedc3",
+            "body_file": "/var/lib/megacatalog-kids-products/research/coolmath-games/gemini-runs/20270101-022149-262872/raw-http/20270101-022149-262872-52612ec49d2087879fc7-be1aef7a74c5ee1646a626d361bf6e7fb2df-02d5520ac392fb4e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:21:52Z",
+            "elapsed_ms": 40,
+            "error": null,
+            "outcome": "received",
+            "url_id": "fdae2c955927744e6166a37e14b7644e6d1963fa6c5fd342c5335e506f25428a",
+            "discovery_method": "standard_sitemap",
+            "source_sitemap_url": "https://www.coolmathgames.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.coolmathgames.com/parents",
+          "source_type": "official",
+          "exact_guide": "",
+          "exact_quote": "Our players can't communicate with each other. In some games, they can send emojis and pre-screened phrases, but freeform typing is never allowed.",
+          "supports": "Подтверждает отсутствие свободного общения в чатах.",
+          "request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+          "run_id": "20270101-022149-262872",
+          "material_id": "bc5c2dd13cb5e3046eef28271e3d24999fe99bb93ffc81d1f664fa682cadb025",
+          "body_sha256": "66e1c262512af103bb5d6ab8657782bede09d6bc5ec4358399a6a29fa60eedc3",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+            "run_id": "20270101-022149-262872",
+            "attempt_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022149-262872:52612ec49d2087879fc7:be1aef7a74c5ee1646a626d361bf6e7fb2dfbe89d108dc6be620d1c977da8549:coolmath-games:1",
+            "url": "https://www.coolmathgames.com/parents",
+            "requested_url": "https://www.coolmathgames.com/parents",
+            "final_url": "https://www.coolmathgames.com/parents",
+            "via": "direct",
+            "transport_url": "https://www.coolmathgames.com/parents",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en",
+              "Last-Modified": "Wed, 30 Dec 2026 23:52:04 GMT",
+              "Date": "Fri, 01 Jan 2027 02:21:52 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en",
+              "Last-Modified": "Wed, 30 Dec 2026 23:52:04 GMT",
+              "Date": "Fri, 01 Jan 2027 02:21:52 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 200028,
+            "sha256": "66e1c262512af103bb5d6ab8657782bede09d6bc5ec4358399a6a29fa60eedc3",
+            "body_file": "/var/lib/megacatalog-kids-products/research/coolmath-games/gemini-runs/20270101-022149-262872/raw-http/20270101-022149-262872-52612ec49d2087879fc7-be1aef7a74c5ee1646a626d361bf6e7fb2df-02d5520ac392fb4e-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:21:52Z",
+            "elapsed_ms": 40,
+            "error": null,
+            "outcome": "received",
+            "url_id": "fdae2c955927744e6166a37e14b7644e6d1963fa6c5fd342c5335e506f25428a",
+            "discovery_method": "standard_sitemap",
+            "source_sitemap_url": "https://www.coolmathgames.com/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Пользователь хочет играть без отвлекающей рекламы и баннеров.",
+      "target_user": "Геймер",
+      "workflow": [
+        "Открыть раздел часто задаваемых вопросов по блокировщикам рекламы или сразу перейти к покупке премиум-членства.",
+        "Оформить подписку стоимостью 5.99 долларов в месяц.",
+        "Получить доступ к играм без рекламы и ожидания."
+      ],
+      "expected_output": "Игровой процесс без рекламы с быстрым доступом к играм.",
+      "required_features": [
+        "Ad-Free Membership"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.08)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.coolmathgames.com/adblock-faq",
+          "source_type": "official",
+          "exact_guide": "",
+          "exact_quote": "$5.99/month membership. Cancel Anytime Get Ad-Free",
+          "supports": "Подтверждает наличие ежемесячной платной подписки для игры без рекламы.",
+          "request_id": "20270101-022149-262872:52612ec49d2087879fc7:eab66d6b7b9875263d75082a89491dffc15f1dbd466ec34cef331614eb794a9b:coolmath-games:3",
+          "run_id": "20270101-022149-262872",
+          "material_id": "a3956262da40f80d740ba67032cee5f71c66d5a397765aa8b55b5828424bd470",
+          "body_sha256": "4cdd2a9da2feab722e68115390c14cc285ff107c27e8b51f271899618fac67f4",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022149-262872:52612ec49d2087879fc7:eab66d6b7b9875263d75082a89491dffc15f1dbd466ec34cef331614eb794a9b:coolmath-games:3",
+            "run_id": "20270101-022149-262872",
+            "attempt_id": "20270101-022149-262872:52612ec49d2087879fc7:eab66d6b7b9875263d75082a89491dffc15f1dbd466ec34cef331614eb794a9b:coolmath-games:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022149-262872:52612ec49d2087879fc7:eab66d6b7b9875263d75082a89491dffc15f1dbd466ec34cef331614eb794a9b:coolmath-games:3",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022149-262872:52612ec49d2087879fc7:eab66d6b7b9875263d75082a89491dffc15f1dbd466ec34cef331614eb794a9b:coolmath-games:3",
+            "url": "https://www.coolmathgames.com/adblock-faq",
+            "requested_url": "https://www.coolmathgames.com/adblock-faq",
+            "final_url": "https://www.coolmathgames.com/adblock-faq",
+            "via": "direct",
+            "transport_url": "https://www.coolmathgames.com/adblock-faq",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en",
+              "Last-Modified": "Wed, 30 Dec 2026 23:57:13 GMT",
+              "Date": "Fri, 01 Jan 2027 02:21:52 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Language": "en",
+              "Last-Modified": "Wed, 30 Dec 2026 23:57:13 GMT",
+              "Date": "Fri, 01 Jan 2027 02:21:52 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 197577,
+            "sha256": "4cdd2a9da2feab722e68115390c14cc285ff107c27e8b51f271899618fac67f4",
+            "body_file": "/var/lib/megacatalog-kids-products/research/coolmath-games/gemini-runs/20270101-022149-262872/raw-http/20270101-022149-262872-52612ec49d2087879fc7-eab66d6b7b9875263d75082a89491dffc15f-683a886fd203f270-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:21:52Z",
+            "elapsed_ms": 43,
+            "error": null,
+            "outcome": "received",
+            "url_id": "29e6ca3583c4c7af30945c225a193cc952d9085c93ecd814caf8b8a4324a10f9",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Coolmath4Kids",
+        "candidate_name": "Coolmath4Kids",
+        "candidate_url": null,
+        "source_url": "https://www.coolmathgames.com/parents",
+        "checked_at": "2027-01-01T02:22:58Z",
+        "quote": "If your child is under 13, they should head over to Coolmath4Kids",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

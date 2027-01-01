@@ -1,0 +1,1532 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-021516-389922",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.mathblaster.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.mathblaster.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.mathblaster.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.mathblaster.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.mathblaster.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.mathblaster.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "57d300bb7e72eeaf97bf42f5cc2eb5d2db8cea0999255ad8a9bfeddd656f1bab",
+      "normalized_url": "https://dogefloki.site/",
+      "requested_url": "https://dogefloki.site/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.376021+00:00",
+          "discovery_seq": 81,
+          "requested_url": "https://dogefloki.site/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/category/uncategorized/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:23.063345+00:00",
+          "discovery_seq": 87,
+          "requested_url": "https://dogefloki.site/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.344077+00:00",
+          "discovery_seq": 160,
+          "requested_url": "https://dogefloki.site/"
+        }
+      ]
+    },
+    {
+      "url_id": "a84897c63e59682b5b4f0b299f1d6885d59e04e505d09a6d2f4055f4fb045a43",
+      "normalized_url": "https://games2cool.com/",
+      "requested_url": "https://games2cool.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375835+00:00",
+          "discovery_seq": 80,
+          "requested_url": "https://games2cool.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/category/uncategorized/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:23.063247+00:00",
+          "discovery_seq": 86,
+          "requested_url": "https://games2cool.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.344001+00:00",
+          "discovery_seq": 159,
+          "requested_url": "https://games2cool.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "ab2ba60369e23eddd805c97f6e8fe0fecff67ffe79edf03462618a82128a1335",
+      "normalized_url": "https://www.mathblaster.com/",
+      "requested_url": "https://www.mathblaster.com/",
+      "final_url": "https://www.mathblaster.com/",
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:16.416570+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.mathblaster.com/"
+        },
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://www.mathblaster.com/page-sitemap.xml",
+          "source_sitemap_url": "https://www.mathblaster.com/page-sitemap.xml",
+          "discovered_at": "2027-01-01T02:15:19.429645+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.mathblaster.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.370235+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://www.mathblaster.com/#content"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.370389+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://www.mathblaster.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.370717+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://www.mathblaster.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.370804+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://www.mathblaster.com/#10_%D0%BB%D1%83%D1%87%D1%88%D0%B8%D1%85_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.370882+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://www.mathblaster.com/#1xSlots_Casino_%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B2%D0%B0%D0%BB%D1%8E%D1%82%D0%B0%D0%BC%D0%B8_%D0%B8_10_000_%D0%B8%D0%B3%D1%80"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.370955+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://www.mathblaster.com/#BitStarz_Casino_%D0%BB%D1%83%D1%87%D1%88%D0%B5%D0%B5_%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%BC%D0%B8_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371045+00:00",
+          "discovery_seq": 17,
+          "requested_url": "https://www.mathblaster.com/#PlayAmo_Casino_%D0%BF%D0%BE%D0%BF%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9_%D0%B1%D1%80%D0%B5%D0%BD%D0%B4_%D0%B2_%D0%A1%D0%9D%D0%93_%D1%81_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%B0%D0%BC%D0%B8_%D0%B8_VIP-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BE%D0%B9"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371124+00:00",
+          "discovery_seq": 18,
+          "requested_url": "https://www.mathblaster.com/#Casino-X_%D0%BB%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D0%BD%D0%BE%D0%B5_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8F%D0%BC%D0%B8_%D0%B8_%D1%82%D1%83%D1%80%D0%BD%D0%B8%D1%80%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371233+00:00",
+          "discovery_seq": 19,
+          "requested_url": "https://www.mathblaster.com/#JoyCasino_%D0%B8%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%B4%D0%BB%D1%8F_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2_%D0%B8%D0%B7_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_%D0%B8_%D0%A1%D0%9D%D0%93"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371323+00:00",
+          "discovery_seq": 20,
+          "requested_url": "https://www.mathblaster.com/#Casumo_%D0%B5%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D1%83%D0%BD%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D1%8D%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BE%D0%B9"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371400+00:00",
+          "discovery_seq": 21,
+          "requested_url": "https://www.mathblaster.com/#Mr_Green_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_UKGC_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D1%84%D0%BE%D0%BA%D1%83%D1%81%D0%BE%D0%BC_%D0%BD%D0%B0_%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B8%D0%B3%D1%80%D1%83"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371473+00:00",
+          "discovery_seq": 22,
+          "requested_url": "https://www.mathblaster.com/#LeoVegas_%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%E2%84%961_%D1%81_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%B0%D0%BC%D0%B8_%D0%B8_live-%D0%B8%D0%B3%D1%80%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371543+00:00",
+          "discovery_seq": 23,
+          "requested_url": "https://www.mathblaster.com/#Royal_Panda_%D0%B5%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%D0%B8_%D0%B8%D0%B3%D1%80%D0%B0%D0%BC%D0%B8_%D0%B8_live-%D0%B4%D0%B8%D0%BB%D0%B5%D1%80%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371612+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://www.mathblaster.com/#32Red_Casino_%D1%81%D1%82%D0%B0%D1%80%D0%B5%D0%B9%D1%88%D0%B5%D0%B5_%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BE%D1%82%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B9_%D1%80%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%86%D0%B8%D0%B5%D0%B9"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371687+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://www.mathblaster.com/#%D0%A7%D1%82%D0%BE_%D1%82%D0%B0%D0%BA%D0%BE%D0%B5_%C2%AB%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE%C2%BB_%D0%B8_%D1%87%D0%B5%D0%BC_%D0%BE%D0%BD%D0%BE_%D0%BE%D1%82%D0%BB%D0%B8%D1%87%D0%B0%D0%B5%D1%82%D1%81%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371759+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://www.mathblaster.com/#%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371830+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://www.mathblaster.com/#UK_Gambling_Commission_UKGC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371896+00:00",
+          "discovery_seq": 28,
+          "requested_url": "https://www.mathblaster.com/#Malta_Gaming_Authority_MGA"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.371961+00:00",
+          "discovery_seq": 29,
+          "requested_url": "https://www.mathblaster.com/#%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F_Curacao"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372032+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://www.mathblaster.com/#Kahnawake_Gaming_Commission"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372151+00:00",
+          "discovery_seq": 31,
+          "requested_url": "https://www.mathblaster.com/#%D0%A1%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%B8_%D0%BD%D0%B5%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D1%8B%D0%B5_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372243+00:00",
+          "discovery_seq": 32,
+          "requested_url": "https://www.mathblaster.com/#KYC_AML_%D0%B8_%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372315+00:00",
+          "discovery_seq": 33,
+          "requested_url": "https://www.mathblaster.com/#%D0%9E%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B8%D0%B3%D1%80%D0%B0_%D0%B8_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372386+00:00",
+          "discovery_seq": 34,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA_%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372457+00:00",
+          "discovery_seq": 35,
+          "requested_url": "https://www.mathblaster.com/#%D0%A0%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%86%D0%B8%D1%8F_%D0%B8_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372526+00:00",
+          "discovery_seq": 36,
+          "requested_url": "https://www.mathblaster.com/#%D0%90%D1%81%D1%81%D0%BE%D1%80%D1%82%D0%B8%D0%BC%D0%B5%D0%BD%D1%82_%D0%B8%D0%B3%D1%80_%D0%B8_%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%B9%D0%B4%D0%B5%D1%80%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372595+00:00",
+          "discovery_seq": 37,
+          "requested_url": "https://www.mathblaster.com/#%D0%91%D0%BE%D0%BD%D1%83%D1%81%D1%8B_%D0%B8_%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F_%D0%BE%D1%82%D1%8B%D0%B3%D1%80%D1%8B%D1%88%D0%B0"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372668+00:00",
+          "discovery_seq": 38,
+          "requested_url": "https://www.mathblaster.com/#%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D1%8B_%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B_%D0%B8_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372739+00:00",
+          "discovery_seq": 39,
+          "requested_url": "https://www.mathblaster.com/#%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0_%D0%B8_%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372811+00:00",
+          "discovery_seq": 40,
+          "requested_url": "https://www.mathblaster.com/#%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BE%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372882+00:00",
+          "discovery_seq": 41,
+          "requested_url": "https://www.mathblaster.com/#%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B_%D0%BB%D0%BE%D1%8F%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8_%D0%B8_VIP-%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.372952+00:00",
+          "discovery_seq": 42,
+          "requested_url": "https://www.mathblaster.com/#%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5_%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373074+00:00",
+          "discovery_seq": 43,
+          "requested_url": "https://www.mathblaster.com/#%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%B8_%D0%B2%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%BA%D0%B0%D0%BA_%D0%B2%D0%BD%D0%B5%D1%81%D1%82%D0%B8_%D0%B4%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82_%D0%B8_%D0%B2%D1%8B%D0%B2%D0%B5%D1%81%D1%82%D0%B8_%D0%B2%D1%8B%D0%B8%D0%B3%D1%80%D1%8B%D1%88"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373184+00:00",
+          "discovery_seq": 44,
+          "requested_url": "https://www.mathblaster.com/#%D0%9F%D0%BE%D1%88%D0%B0%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F_%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373263+00:00",
+          "discovery_seq": 45,
+          "requested_url": "https://www.mathblaster.com/#%D0%92%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8_KYC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373338+00:00",
+          "discovery_seq": 46,
+          "requested_url": "https://www.mathblaster.com/#%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D1%8B_%D0%B4%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B0"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373405+00:00",
+          "discovery_seq": 47,
+          "requested_url": "https://www.mathblaster.com/#%D0%92%D1%8B%D0%B2%D0%BE%D0%B4_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D0%BB%D0%B8%D0%BC%D0%B8%D1%82%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373472+00:00",
+          "discovery_seq": 48,
+          "requested_url": "https://www.mathblaster.com/#%D0%A7%D0%B0%D1%81%D1%82%D1%8B%D0%B5_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373544+00:00",
+          "discovery_seq": 49,
+          "requested_url": "https://www.mathblaster.com/#%D0%91%D0%BE%D0%BD%D1%83%D1%81%D1%8B_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%B1%D0%B5%D0%B7%D0%B4%D0%B5%D0%BF%D1%8B_%D1%84%D1%80%D0%B8%D1%81%D0%BF%D0%B8%D0%BD%D1%8B_%D0%BA%D1%8D%D1%88%D0%B1%D1%8D%D0%BA_%D0%B8_VIP-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373618+00:00",
+          "discovery_seq": 50,
+          "requested_url": "https://www.mathblaster.com/#%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D0%BA%D0%B5%D1%82"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373684+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://www.mathblaster.com/#%D0%91%D0%B5%D0%B7%D0%B4%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BD%D1%8B%D0%B9_%D0%B1%D0%BE%D0%BD%D1%83%D1%81"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373753+00:00",
+          "discovery_seq": 52,
+          "requested_url": "https://www.mathblaster.com/#%D0%A4%D1%80%D0%B8%D1%81%D0%BF%D0%B8%D0%BD%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373819+00:00",
+          "discovery_seq": 53,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D1%8D%D1%88%D0%B1%D1%8D%D0%BA"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373888+00:00",
+          "discovery_seq": 54,
+          "requested_url": "https://www.mathblaster.com/#%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B_%D0%BB%D0%BE%D1%8F%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8_%D0%B8_VIP-%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%B8-2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.373953+00:00",
+          "discovery_seq": 55,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA_%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C_%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374021+00:00",
+          "discovery_seq": 56,
+          "requested_url": "https://www.mathblaster.com/#%D0%98%D0%B3%D1%80%D1%8B_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_RTP_%D0%B2%D0%BE%D0%BB%D0%B0%D1%82%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_live-%D0%B4%D0%B8%D0%BB%D0%B5%D1%80%D1%8B_%D0%B8_%D0%B4%D0%B6%D0%B5%D0%BA%D0%BF%D0%BE%D1%82%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374087+00:00",
+          "discovery_seq": 57,
+          "requested_url": "https://www.mathblaster.com/#%D0%A1%D0%BB%D0%BE%D1%82%D1%8B_%D0%B8_RTP_%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%BD%D1%82_%D0%BE%D1%82%D0%B4%D0%B0%D1%87%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374181+00:00",
+          "discovery_seq": 58,
+          "requested_url": "https://www.mathblaster.com/#%D0%92%D0%BE%D0%BB%D0%B0%D1%82%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81%D0%BB%D0%BE%D1%82%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374280+00:00",
+          "discovery_seq": 59,
+          "requested_url": "https://www.mathblaster.com/#%D0%9D%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B8%D0%B3%D1%80%D1%8B_%D0%B8_live-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374355+00:00",
+          "discovery_seq": 60,
+          "requested_url": "https://www.mathblaster.com/#%D0%94%D0%B6%D0%B5%D0%BA%D0%BF%D0%BE%D1%82%D1%8B_%D0%B8_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D0%B8%D0%B3%D1%80%D1%8B%D1%88%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374431+00:00",
+          "discovery_seq": 61,
+          "requested_url": "https://www.mathblaster.com/#%D0%94%D0%B5%D0%BC%D0%BE-%D1%80%D0%B5%D0%B6%D0%B8%D0%BC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374498+00:00",
+          "discovery_seq": 62,
+          "requested_url": "https://www.mathblaster.com/#%D0%A0%D0%BE%D0%BB%D1%8C_%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%B9%D0%B4%D0%B5%D1%80%D0%BE%D0%B2_%D0%B8%D0%B3%D1%80"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374572+00:00",
+          "discovery_seq": 63,
+          "requested_url": "https://www.mathblaster.com/#%D0%9D%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8_%D0%BD%D0%B0_%D0%B2%D1%8B%D0%B8%D0%B3%D1%80%D1%8B%D1%88%D0%B8_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%8E%D1%80%D0%B8%D1%81%D0%B4%D0%B8%D0%BA%D1%86%D0%B8%D0%B8_VPN_%D0%B8_%D0%BB%D0%B5%D0%B3%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%80%D0%B8%D1%81%D0%BA%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374647+00:00",
+          "discovery_seq": 64,
+          "requested_url": "https://www.mathblaster.com/#%D0%95%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B5_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8_%D0%B8_%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374717+00:00",
+          "discovery_seq": 65,
+          "requested_url": "https://www.mathblaster.com/#%D0%9E%D1%84%D1%88%D0%BE%D1%80%D0%BD%D1%8B%D0%B5_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374784+00:00",
+          "discovery_seq": 66,
+          "requested_url": "https://www.mathblaster.com/#VPN_%D0%B8_%D0%B3%D0%B5%D0%BE%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374850+00:00",
+          "discovery_seq": 67,
+          "requested_url": "https://www.mathblaster.com/#%D0%A0%D0%B8%D1%81%D0%BA%D0%B8_%D0%B4%D0%BB%D1%8F_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374920+00:00",
+          "discovery_seq": 68,
+          "requested_url": "https://www.mathblaster.com/#FAQ_%D0%BF%D0%BE_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D0%BC_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.374996+00:00",
+          "discovery_seq": 69,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C_%D1%87%D1%82%D0%BE_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%80%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375067+00:00",
+          "discovery_seq": 70,
+          "requested_url": "https://www.mathblaster.com/#%D0%A7%D1%82%D0%BE_%D0%BD%D0%B0%D0%B4%D1%91%D0%B6%D0%BD%D0%B5%D0%B5_UKGCMGA_%D0%B8%D0%BB%D0%B8_Curacao"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375149+00:00",
+          "discovery_seq": 71,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA%D0%B8%D0%B5_%D1%80%D0%B8%D1%81%D0%BA%D0%B8_%D0%B8%D0%B3%D1%80%D1%8B_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_VPN_%D0%B2_%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375252+00:00",
+          "discovery_seq": 72,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA_%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C_%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%B0_%D0%B2%D0%B5%D0%B9%D0%B4%D0%B6%D0%B5%D1%80_%D0%B2%D0%BA%D0%BB%D0%B0%D0%B4_%D0%B8%D0%B3%D1%80_%D0%BB%D0%B8%D0%BC%D0%B8%D1%82%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375332+00:00",
+          "discovery_seq": 73,
+          "requested_url": "https://www.mathblaster.com/#%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83_KYC_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%BD_%D0%B8_%D0%BA%D0%B0%D0%BA_%D0%BF%D1%80%D0%BE%D0%B9%D1%82%D0%B8_%D0%B2%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8E"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375403+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA%D0%B8%D0%B5_%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B_%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B_%D0%B1%D1%8B%D1%81%D1%82%D1%80%D0%B5%D0%B5_%D0%B2%D1%81%D0%B5%D0%B3%D0%BE_%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%D1%8F%D1%82_%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375480+00:00",
+          "discovery_seq": 75,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA_%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82_%D0%BF%D0%BE_%D0%BE%D1%82%D0%B7%D1%8B%D0%B2%D0%B0%D0%BC_%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%D0%BC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375552+00:00",
+          "discovery_seq": 76,
+          "requested_url": "https://www.mathblaster.com/#%D0%94%D0%BE%D0%BF%D1%83%D1%81%D0%BA%D0%B0%D0%B5%D1%82%D1%81%D1%8F_%D0%BB%D0%B8_%D1%81%D1%87%D1%91%D1%82_%D0%B2_%D1%80%D1%83%D0%B1%D0%BB%D1%8F%D1%85_%D0%B8_%D0%B5%D1%81%D1%82%D1%8C_%D0%BB%D0%B8_%D1%81%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B5_%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82%D0%B0%D1%86%D0%B8%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375624+00:00",
+          "discovery_seq": 77,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA_%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D1%8C_%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%83_%D0%BD%D0%B0_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%B8%D0%BB%D0%B8_%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D1%83"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375696+00:00",
+          "discovery_seq": 78,
+          "requested_url": "https://www.mathblaster.com/#%D0%9A%D0%B0%D0%BA%D0%B8%D0%B5_%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%B9%D0%B4%D0%B5%D1%80%D1%8B_%D0%B8_%D0%B8%D0%B3%D1%80%D1%8B_%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D1%8B_%D1%83_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.375768+00:00",
+          "discovery_seq": 79,
+          "requested_url": "https://www.mathblaster.com/#%D0%97%D0%B0%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.376239+00:00",
+          "discovery_seq": 82,
+          "requested_url": "https://www.mathblaster.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/category/uncategorized/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:23.063023+00:00",
+          "discovery_seq": 84,
+          "requested_url": "https://www.mathblaster.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.338676+00:00",
+          "discovery_seq": 90,
+          "requested_url": "https://www.mathblaster.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "3311b731740a44e4da19b24cb9eef3bc86768e898c897f9fd3c351621854b17c",
+      "normalized_url": "https://www.mathblaster.com/categories",
+      "requested_url": "https://www.mathblaster.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.mathblaster.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:19.635121+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.mathblaster.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "93e825eea562bdb9370abf7f8759358628736145a655ec04115632887bc07afc",
+      "normalized_url": "https://www.mathblaster.com/category/uncategorized/",
+      "requested_url": "https://www.mathblaster.com/category/uncategorized/",
+      "final_url": "https://www.mathblaster.com/category/uncategorized/",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://www.mathblaster.com/category-sitemap.xml",
+          "source_sitemap_url": "https://www.mathblaster.com/category-sitemap.xml",
+          "discovered_at": "2027-01-01T02:15:19.630171+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.mathblaster.com/category/uncategorized/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/category/uncategorized/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:23.062910+00:00",
+          "discovery_seq": 83,
+          "requested_url": "https://www.mathblaster.com/category/uncategorized/#content"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/category/uncategorized/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:23.063416+00:00",
+          "discovery_seq": 88,
+          "requested_url": "https://www.mathblaster.com/category/uncategorized/"
+        }
+      ]
+    },
+    {
+      "url_id": "5332000743903cbf2773500617e566b7b454615b9e39a7c8e32cefa7e9a3c3c6",
+      "normalized_url": "https://www.mathblaster.com/collections",
+      "requested_url": "https://www.mathblaster.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.mathblaster.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:19.634748+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.mathblaster.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "2fad9b5bcfca705bcce327826863e7877063d6b874b9856310c9a50922f2141d",
+      "normalized_url": "https://www.mathblaster.com/delivery",
+      "requested_url": "https://www.mathblaster.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.mathblaster.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:19.635372+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.mathblaster.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "868b5362399e511c1ce069d907df63244473c319caac9fb22a8570f64b388b4e",
+      "normalized_url": "https://www.mathblaster.com/faq",
+      "requested_url": "https://www.mathblaster.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.mathblaster.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:19.636014+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://www.mathblaster.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "3f1260b166b70d3b12b617b59c910d2341108c9fa75ef9d1a06ebcdd07fad74c",
+      "normalized_url": "https://www.mathblaster.com/payment",
+      "requested_url": "https://www.mathblaster.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.mathblaster.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:19.635613+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.mathblaster.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "5021989ef4a4474e43c36b26eac094f8a5a4f0fd1583ff8d3387aee5f3be2989",
+      "normalized_url": "https://www.mathblaster.com/pricing",
+      "requested_url": "https://www.mathblaster.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.mathblaster.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:19.636266+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://www.mathblaster.com/pricing"
+        }
+      ]
+    },
+    {
+      "url_id": "f864e9f12f62abe7adb16f4cf705dd68c9652cfa801fe8dd05a6b1b59470aba7",
+      "normalized_url": "https://www.mathblaster.com/ru-ru/",
+      "requested_url": "https://www.mathblaster.com/ru-ru/",
+      "final_url": "https://www.mathblaster.com/ru-ru/",
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:20.370491+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://www.mathblaster.com/ru-ru/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/category/uncategorized/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:23.063105+00:00",
+          "discovery_seq": 85,
+          "requested_url": "https://www.mathblaster.com/ru-ru/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.338575+00:00",
+          "discovery_seq": 89,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#content"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.338749+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://www.mathblaster.com/ru-ru/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.338818+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://www.mathblaster.com/ru-ru/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.338904+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#10_%D0%BB%D1%83%D1%87%D1%88%D0%B8%D1%85_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.338991+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#1xSlots_Casino_%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B2%D0%B0%D0%BB%D1%8E%D1%82%D0%B0%D0%BC%D0%B8_%D0%B8_10_000_%D0%B8%D0%B3%D1%80"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339070+00:00",
+          "discovery_seq": 95,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#BitStarz_Casino_%D0%BB%D1%83%D1%87%D1%88%D0%B5%D0%B5_%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%BC%D0%B8_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339165+00:00",
+          "discovery_seq": 96,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#PlayAmo_Casino_%D0%BF%D0%BE%D0%BF%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9_%D0%B1%D1%80%D0%B5%D0%BD%D0%B4_%D0%B2_%D0%A1%D0%9D%D0%93_%D1%81_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%B0%D0%BC%D0%B8_%D0%B8_VIP-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BE%D0%B9"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339249+00:00",
+          "discovery_seq": 97,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#Casino-X_%D0%BB%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D0%BD%D0%BE%D0%B5_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8F%D0%BC%D0%B8_%D0%B8_%D1%82%D1%83%D1%80%D0%BD%D0%B8%D1%80%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339323+00:00",
+          "discovery_seq": 98,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#JoyCasino_%D0%B8%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%B4%D0%BB%D1%8F_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2_%D0%B8%D0%B7_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_%D0%B8_%D0%A1%D0%9D%D0%93"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339419+00:00",
+          "discovery_seq": 99,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#Casumo_%D0%B5%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D1%83%D0%BD%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D1%8D%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BE%D0%B9"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339500+00:00",
+          "discovery_seq": 100,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#Mr_Green_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_UKGC_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D1%84%D0%BE%D0%BA%D1%83%D1%81%D0%BE%D0%BC_%D0%BD%D0%B0_%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B8%D0%B3%D1%80%D1%83"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339578+00:00",
+          "discovery_seq": 101,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#LeoVegas_%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%E2%84%961_%D1%81_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%B0%D0%BC%D0%B8_%D0%B8_live-%D0%B8%D0%B3%D1%80%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339667+00:00",
+          "discovery_seq": 102,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#Royal_Panda_%D0%B5%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%D0%B8_%D0%B8%D0%B3%D1%80%D0%B0%D0%BC%D0%B8_%D0%B8_live-%D0%B4%D0%B8%D0%BB%D0%B5%D1%80%D0%B0%D0%BC%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339743+00:00",
+          "discovery_seq": 103,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#32Red_Casino_%D1%81%D1%82%D0%B0%D1%80%D0%B5%D0%B9%D1%88%D0%B5%D0%B5_%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%81_%D0%BE%D1%82%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B9_%D1%80%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%86%D0%B8%D0%B5%D0%B9"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339816+00:00",
+          "discovery_seq": 104,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A7%D1%82%D0%BE_%D1%82%D0%B0%D0%BA%D0%BE%D0%B5_%C2%AB%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE%C2%BB_%D0%B8_%D1%87%D0%B5%D0%BC_%D0%BE%D0%BD%D0%BE_%D0%BE%D1%82%D0%BB%D0%B8%D1%87%D0%B0%D0%B5%D1%82%D1%81%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339886+00:00",
+          "discovery_seq": 105,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.339957+00:00",
+          "discovery_seq": 106,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#UK_Gambling_Commission_UKGC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340023+00:00",
+          "discovery_seq": 107,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#Malta_Gaming_Authority_MGA"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340088+00:00",
+          "discovery_seq": 108,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F_Curacao"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340213+00:00",
+          "discovery_seq": 109,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#Kahnawake_Gaming_Commission"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340297+00:00",
+          "discovery_seq": 110,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A1%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%B8_%D0%BD%D0%B5%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D1%8B%D0%B5_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340373+00:00",
+          "discovery_seq": 111,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#KYC_AML_%D0%B8_%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340448+00:00",
+          "discovery_seq": 112,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9E%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B8%D0%B3%D1%80%D0%B0_%D0%B8_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340527+00:00",
+          "discovery_seq": 113,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA_%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340598+00:00",
+          "discovery_seq": 114,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A0%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%86%D0%B8%D1%8F_%D0%B8_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340668+00:00",
+          "discovery_seq": 115,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%90%D1%81%D1%81%D0%BE%D1%80%D1%82%D0%B8%D0%BC%D0%B5%D0%BD%D1%82_%D0%B8%D0%B3%D1%80_%D0%B8_%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%B9%D0%B4%D0%B5%D1%80%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340738+00:00",
+          "discovery_seq": 116,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%91%D0%BE%D0%BD%D1%83%D1%81%D1%8B_%D0%B8_%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F_%D0%BE%D1%82%D1%8B%D0%B3%D1%80%D1%8B%D1%88%D0%B0"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340808+00:00",
+          "discovery_seq": 117,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D1%8B_%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B_%D0%B8_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340880+00:00",
+          "discovery_seq": 118,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0_%D0%B8_%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.340947+00:00",
+          "discovery_seq": 119,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BE%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341017+00:00",
+          "discovery_seq": 120,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B_%D0%BB%D0%BE%D1%8F%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8_%D0%B8_VIP-%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341091+00:00",
+          "discovery_seq": 121,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5_%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341188+00:00",
+          "discovery_seq": 122,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%B8_%D0%B2%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%BA%D0%B0%D0%BA_%D0%B2%D0%BD%D0%B5%D1%81%D1%82%D0%B8_%D0%B4%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82_%D0%B8_%D0%B2%D1%8B%D0%B2%D0%B5%D1%81%D1%82%D0%B8_%D0%B2%D1%8B%D0%B8%D0%B3%D1%80%D1%8B%D1%88"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341267+00:00",
+          "discovery_seq": 123,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9F%D0%BE%D1%88%D0%B0%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F_%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341339+00:00",
+          "discovery_seq": 124,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%92%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8_KYC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341409+00:00",
+          "discovery_seq": 125,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D1%8B_%D0%B4%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B0"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341482+00:00",
+          "discovery_seq": 126,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%92%D1%8B%D0%B2%D0%BE%D0%B4_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D0%BB%D0%B8%D0%BC%D0%B8%D1%82%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341602+00:00",
+          "discovery_seq": 127,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A7%D0%B0%D1%81%D1%82%D1%8B%D0%B5_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341687+00:00",
+          "discovery_seq": 128,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%91%D0%BE%D0%BD%D1%83%D1%81%D1%8B_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%B1%D0%B5%D0%B7%D0%B4%D0%B5%D0%BF%D1%8B_%D1%84%D1%80%D0%B8%D1%81%D0%BF%D0%B8%D0%BD%D1%8B_%D0%BA%D1%8D%D1%88%D0%B1%D1%8D%D0%BA_%D0%B8_VIP-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341770+00:00",
+          "discovery_seq": 129,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D0%BA%D0%B5%D1%82"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341843+00:00",
+          "discovery_seq": 130,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%91%D0%B5%D0%B7%D0%B4%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BD%D1%8B%D0%B9_%D0%B1%D0%BE%D0%BD%D1%83%D1%81"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341916+00:00",
+          "discovery_seq": 131,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A4%D1%80%D0%B8%D1%81%D0%BF%D0%B8%D0%BD%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.341988+00:00",
+          "discovery_seq": 132,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D1%8D%D1%88%D0%B1%D1%8D%D0%BA"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342059+00:00",
+          "discovery_seq": 133,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B_%D0%BB%D0%BE%D1%8F%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8_%D0%B8_VIP-%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%B8-2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342131+00:00",
+          "discovery_seq": 134,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA_%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C_%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342230+00:00",
+          "discovery_seq": 135,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%98%D0%B3%D1%80%D1%8B_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_RTP_%D0%B2%D0%BE%D0%BB%D0%B0%D1%82%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_live-%D0%B4%D0%B8%D0%BB%D0%B5%D1%80%D1%8B_%D0%B8_%D0%B4%D0%B6%D0%B5%D0%BA%D0%BF%D0%BE%D1%82%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342303+00:00",
+          "discovery_seq": 136,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A1%D0%BB%D0%BE%D1%82%D1%8B_%D0%B8_RTP_%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%BD%D1%82_%D0%BE%D1%82%D0%B4%D0%B0%D1%87%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342369+00:00",
+          "discovery_seq": 137,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%92%D0%BE%D0%BB%D0%B0%D1%82%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81%D0%BB%D0%BE%D1%82%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342434+00:00",
+          "discovery_seq": 138,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9D%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B8%D0%B3%D1%80%D1%8B_%D0%B8_live-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342507+00:00",
+          "discovery_seq": 139,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%94%D0%B6%D0%B5%D0%BA%D0%BF%D0%BE%D1%82%D1%8B_%D0%B8_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D0%B8%D0%B3%D1%80%D1%8B%D1%88%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342581+00:00",
+          "discovery_seq": 140,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%94%D0%B5%D0%BC%D0%BE-%D1%80%D0%B5%D0%B6%D0%B8%D0%BC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342652+00:00",
+          "discovery_seq": 141,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A0%D0%BE%D0%BB%D1%8C_%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%B9%D0%B4%D0%B5%D1%80%D0%BE%D0%B2_%D0%B8%D0%B3%D1%80"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342721+00:00",
+          "discovery_seq": 142,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9D%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8_%D0%BD%D0%B0_%D0%B2%D1%8B%D0%B8%D0%B3%D1%80%D1%8B%D1%88%D0%B8_%D0%B2_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%8E%D1%80%D0%B8%D1%81%D0%B4%D0%B8%D0%BA%D1%86%D0%B8%D0%B8_VPN_%D0%B8_%D0%BB%D0%B5%D0%B3%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%80%D0%B8%D1%81%D0%BA%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342796+00:00",
+          "discovery_seq": 143,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%95%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B5_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8_%D0%B8_%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342869+00:00",
+          "discovery_seq": 144,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9E%D1%84%D1%88%D0%BE%D1%80%D0%BD%D1%8B%D0%B5_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.342938+00:00",
+          "discovery_seq": 145,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#VPN_%D0%B8_%D0%B3%D0%B5%D0%BE%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D1%8F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343006+00:00",
+          "discovery_seq": 146,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A0%D0%B8%D1%81%D0%BA%D0%B8_%D0%B4%D0%BB%D1%8F_%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343080+00:00",
+          "discovery_seq": 147,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#FAQ_%D0%BF%D0%BE_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D0%BC_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343166+00:00",
+          "discovery_seq": 148,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C_%D1%87%D1%82%D0%BE_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D1%80%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE_%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343251+00:00",
+          "discovery_seq": 149,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%A7%D1%82%D0%BE_%D0%BD%D0%B0%D0%B4%D1%91%D0%B6%D0%BD%D0%B5%D0%B5_UKGCMGA_%D0%B8%D0%BB%D0%B8_Curacao"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343326+00:00",
+          "discovery_seq": 150,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA%D0%B8%D0%B5_%D1%80%D0%B8%D1%81%D0%BA%D0%B8_%D0%B8%D0%B3%D1%80%D1%8B_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_VPN_%D0%B2_%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343406+00:00",
+          "discovery_seq": 151,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA_%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C_%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F_%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%B0_%D0%B2%D0%B5%D0%B9%D0%B4%D0%B6%D0%B5%D1%80_%D0%B2%D0%BA%D0%BB%D0%B0%D0%B4_%D0%B8%D0%B3%D1%80_%D0%BB%D0%B8%D0%BC%D0%B8%D1%82%D1%8B"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343480+00:00",
+          "discovery_seq": 152,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83_KYC_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%BD_%D0%B8_%D0%BA%D0%B0%D0%BA_%D0%BF%D1%80%D0%BE%D0%B9%D1%82%D0%B8_%D0%B2%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8E"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343550+00:00",
+          "discovery_seq": 153,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA%D0%B8%D0%B5_%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B_%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B_%D0%B1%D1%8B%D1%81%D1%82%D1%80%D0%B5%D0%B5_%D0%B2%D1%81%D0%B5%D0%B3%D0%BE_%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%D1%8F%D1%82_%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343623+00:00",
+          "discovery_seq": 154,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA_%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C_%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82_%D0%BF%D0%BE_%D0%BE%D1%82%D0%B7%D1%8B%D0%B2%D0%B0%D0%BC_%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%D0%BC"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343709+00:00",
+          "discovery_seq": 155,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%94%D0%BE%D0%BF%D1%83%D1%81%D0%BA%D0%B0%D0%B5%D1%82%D1%81%D1%8F_%D0%BB%D0%B8_%D1%81%D1%87%D1%91%D1%82_%D0%B2_%D1%80%D1%83%D0%B1%D0%BB%D1%8F%D1%85_%D0%B8_%D0%B5%D1%81%D1%82%D1%8C_%D0%BB%D0%B8_%D1%81%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B5_%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82%D0%B0%D1%86%D0%B8%D0%B8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343784+00:00",
+          "discovery_seq": 156,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA_%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D1%8C_%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%83_%D0%BD%D0%B0_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE_%D0%B8%D0%BB%D0%B8_%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D1%83"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343857+00:00",
+          "discovery_seq": 157,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%9A%D0%B0%D0%BA%D0%B8%D0%B5_%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%B9%D0%B4%D0%B5%D1%80%D1%8B_%D0%B8_%D0%B8%D0%B3%D1%80%D1%8B_%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D1%8B_%D1%83_%D0%B7%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.343926+00:00",
+          "discovery_seq": 158,
+          "requested_url": "https://www.mathblaster.com/ru-ru/#%D0%97%D0%B0%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.mathblaster.com/ru-ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:15:24.344214+00:00",
+          "discovery_seq": 161,
+          "requested_url": "https://www.mathblaster.com/ru-ru/"
+        }
+      ]
+    }
+  ]
+}

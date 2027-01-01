@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-021454-857869",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://bimiboo.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://bimiboo.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://bimiboo.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://bimiboo.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://bimiboo.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://bimiboo.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "430ab3938db9faf09f98586ec5beae64b398528961bfadc22833ffdac5854328",
+      "normalized_url": "https://bimiboo.com/",
+      "requested_url": "https://bimiboo.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://bimiboo.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:14:54.886186+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://bimiboo.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "4075db8755f246c00451fda9ff0d55651ffca8910cc9aa6002628b6ec52a6a42",
+      "normalized_url": "https://bimiboo.com/categories",
+      "requested_url": "https://bimiboo.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://bimiboo.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:14:55.248193+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://bimiboo.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "824c33b649a36bc8d2f36d5aa642970801b40ca9079d25c7686f13d3a36dd264",
+      "normalized_url": "https://bimiboo.com/collections",
+      "requested_url": "https://bimiboo.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://bimiboo.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:14:55.247763+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://bimiboo.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "01e641dfd7764cd29fe65c31cceec29ecb912b2f882935236e2c8fb6bc62f4eb",
+      "normalized_url": "https://bimiboo.com/delivery",
+      "requested_url": "https://bimiboo.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://bimiboo.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:14:55.248386+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://bimiboo.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "2b9d3be1dd7df1ed72a611c9faa7dda13f0a1dd941649c5c111e3cab3cecda17",
+      "normalized_url": "https://bimiboo.com/faq",
+      "requested_url": "https://bimiboo.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://bimiboo.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:14:55.248916+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://bimiboo.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "7378c127ae63fc090241042240973f53e065d237002a5c9a15378a427bdedc62",
+      "normalized_url": "https://bimiboo.com/payment",
+      "requested_url": "https://bimiboo.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://bimiboo.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:14:55.248550+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://bimiboo.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "7f684702cc99f98a31f1b2a1a1ffd8193c0a7cf1352baa4f7a2c0440c8fc6c25",
+      "normalized_url": "https://bimiboo.com/pricing",
+      "requested_url": "https://bimiboo.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://bimiboo.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:14:55.249111+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://bimiboo.com/pricing"
+        }
+      ]
+    }
+  ]
+}

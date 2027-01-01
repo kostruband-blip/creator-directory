@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://www.haba.de/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "b471c817d2ce1dbdcb8e7c0fbcf3f2c952e6bb572b2c4779c5d2351d9e3fc02d",
+    "run_id": "20270101-021129-046641",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.haba.de/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "b471c817d2ce1dbdcb8e7c0fbcf3f2c952e6bb572b2c4779c5d2351d9e3fc02d",
+        "root_request_id": "b471c817d2ce1dbdcb8e7c0fbcf3f2c952e6bb572b2c4779c5d2351d9e3fc02d",
+        "attempt_request_id": "b471c817d2ce1dbdcb8e7c0fbcf3f2c952e6bb572b2c4779c5d2351d9e3fc02d",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2027-01-01T02:11:29Z",
+        "elapsed_ms": 38,
+        "error": "UnsafeURL",
+        "outcome": "connection_error",
+        "error_detail": "host_not_allowed: https://www.haba-play.com/"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/haba-my-very-first-games-first-orchard/gemini-runs/20270101-021129-046641/raw-http/b471c817d2ce1dbdcb8e7c0fbcf3f2c952e6bb572b2c4779c5d2351d9e3fc02d-cc731bedf75a8962-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "network_error",
+    "warnings": [
+      "robots fetch error: RuntimeError"
+    ]
+  },
+  {
+    "url": "https://www.haba.de/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.haba.de"
+  },
+  {
+    "url": "https://www.haba.de/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.haba.de"
+  },
+  {
+    "url": "https://www.haba.de/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.haba.de"
+  }
+]

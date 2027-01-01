@@ -1,0 +1,3473 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-021221-329437",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "uncovered_categories": [
+      "alternative"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.starfall.com/h/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.starfall.com/h/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/delivery",
+      "/payment",
+      "/return",
+      "/promo",
+      "/goods",
+      "/faq",
+      "/pricing",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "7f02beee229e5bb2383f9a3b3fd8943f6d4cd52cfbbc4240055c36cb864e2936",
+      "normalized_url": "http://help.starfall.com/",
+      "requested_url": "http://help.starfall.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.917538+00:00",
+          "discovery_seq": 21,
+          "requested_url": "http://help.starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922637+00:00",
+          "discovery_seq": 41,
+          "requested_url": "http://help.starfall.com"
+        }
+      ]
+    },
+    {
+      "url_id": "4d3b4390a27037c2d7a50f725f67aedac444f82d99cddb353c68f70299e975c9",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fbluemountain.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Blue+Mountain+Arts",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fbluemountain.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Blue+Mountain+Arts",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fbluemountain.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Blue+Mountain+Arts",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290008+00:00",
+          "discovery_seq": 84,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fbluemountain.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Blue+Mountain+Arts"
+        }
+      ]
+    },
+    {
+      "url_id": "5d42cd961098ec602c175e23ac507c6311a703f17a9f9202b631bce8cbdee47b",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Contact+Form",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Contact+Form",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Contact+Form",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533303+00:00",
+          "discovery_seq": 184,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Contact+Form"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533899+00:00",
+          "discovery_seq": 189,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Contact+Form"
+        }
+      ]
+    },
+    {
+      "url_id": "930bcbccb0cf613229471fa6419c7280cb66e27e9075c947d1935e76f6d365f2",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Contact+Form",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Contact+Form",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Contact+Form",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291049+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Contact+Form"
+        }
+      ]
+    },
+    {
+      "url_id": "cbf596068316647f83dda89b65f1dfa808a060cf124486335221e52a603894ab",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Contact+Form",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Contact+Form",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Contact+Form",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850053+00:00",
+          "discovery_seq": 225,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Contact+Form"
+        }
+      ]
+    },
+    {
+      "url_id": "360cd77307fc22318d4c64a15cf008350cb07bfecbd8b7e8852430335ee21e8c",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Contact+Form",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Contact+Form",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Contact+Form",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240591+00:00",
+          "discovery_seq": 131,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Contact+Form"
+        }
+      ]
+    },
+    {
+      "url_id": "234ccfd9cd9eb06f998ea2c0ed5e9f5f6c2d70c946ff5cd64e268a92c4a2baac",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.917730+00:00",
+          "discovery_seq": 22,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922738+00:00",
+          "discovery_seq": 42,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.147934+00:00",
+          "discovery_seq": 233,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.148076+00:00",
+          "discovery_seq": 234,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact"
+        }
+      ]
+    },
+    {
+      "url_id": "30491a5b9460ff70557a344e52602d12c5420a7263c47bb80eeefceebaaa0bf9",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.916822+00:00",
+          "discovery_seq": 17,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.602578+00:00",
+          "discovery_seq": 237,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.602699+00:00",
+          "discovery_seq": 238,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings"
+        }
+      ]
+    },
+    {
+      "url_id": "78ec6e3d9ba99eec1a0157f3a0d691822f79a96b03c9b39b098de8d30359a335",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.915698+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918020+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.058979+00:00",
+          "discovery_seq": 241,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.059120+00:00",
+          "discovery_seq": 242,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store"
+        }
+      ]
+    },
+    {
+      "url_id": "84cd587b10af586b6d3fb60d1fdcc4bf0c3f18efca50e2e123ad42274f448034",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.915462+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.917915+00:00",
+          "discovery_seq": 23,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922403+00:00",
+          "discovery_seq": 38,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.513733+00:00",
+          "discovery_seq": 245,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.513852+00:00",
+          "discovery_seq": 246,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php"
+        }
+      ]
+    },
+    {
+      "url_id": "9667b5556547e0c18bac3df2881be78377b34c6101d93411334f8de5b6d3b865",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Store",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Store",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Store",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.529438+00:00",
+          "discovery_seq": 165,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Store"
+        }
+      ]
+    },
+    {
+      "url_id": "4e7584986f8327794d78ac8829a63526c2d4fb155d086be565d277713ea1ab15",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Store",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Store",
+      "final_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Store",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.288794+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Store"
+        }
+      ]
+    },
+    {
+      "url_id": "ccced2e1afafd8d491d0c7bee9e79099d46c0147761e09d5c1a5e3054f7783de",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Store",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Store",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.849657+00:00",
+          "discovery_seq": 223,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Store"
+        }
+      ]
+    },
+    {
+      "url_id": "083db57397fc789e58d0f376923c4191f6bf8389161abd4b1d20e6469d49aced",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Store",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Store",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240171+00:00",
+          "discovery_seq": 128,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Store"
+        }
+      ]
+    },
+    {
+      "url_id": "5d93c3a84a8e297d7b7735b86c7f9abce01fc8d0b1b8eb092c2ead06395ca365",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2F",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2F",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.528301+00:00",
+          "discovery_seq": 160,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2F"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533500+00:00",
+          "discovery_seq": 185,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2F"
+        }
+      ]
+    },
+    {
+      "url_id": "a4711e79ac1b9440b46bf8386f3a8d4fb2b5878bacbd301a4dbba0fea667a31b",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.287549+00:00",
+          "discovery_seq": 69,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout"
+        }
+      ]
+    },
+    {
+      "url_id": "80d0838b78041ded3d0e684f58435c49c55e1d65c5103c52fbcee9835d42cc51",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.848549+00:00",
+          "discovery_seq": 218,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy"
+        }
+      ]
+    },
+    {
+      "url_id": "9f766d85454f98d2b2a00a8eab5148a4e7be5cb50987d0a956204f865784ed62",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.238979+00:00",
+          "discovery_seq": 123,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fteach.starfall.com%2Fnewsletter&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms"
+        }
+      ]
+    },
+    {
+      "url_id": "a236fec92fa3cd5ff77e9eb2d5cc15ab31aa3e1e134c77895813e749ed1034dc",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2F&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2F&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.528541+00:00",
+          "discovery_seq": 161,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2F&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "b39b6f332e3f027ac96ebf369defb1da27ed65ab6aa9b5d46ca807402a3ea041",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.287809+00:00",
+          "discovery_seq": 70,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "845f859fb2711c7faa293f318ed52eb846268132331811243990b99b969c1c07",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.848790+00:00",
+          "discovery_seq": 219,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "068d55503caf6f91a63c0c3277be8618f13c60354b75e627db30bfadbcc5620e",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.239259+00:00",
+          "discovery_seq": 124,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fsharer.php%3Fu%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "01e478ea24ecf68177816dac0af19e7d134c6efa39cb2dd130b9895e38c481bd",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.527391+00:00",
+          "discovery_seq": 156,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Facebook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.534226+00:00",
+          "discovery_seq": 193,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "858d52dc81df85be515df2c6b5ce1b1ff67f8ae4e5530db836af23fc46ab2396",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.286683+00:00",
+          "discovery_seq": 65,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Facebook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290672+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Facebook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291621+00:00",
+          "discovery_seq": 98,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "170084cb38a898de2bc51d047a14396cbbae721571a547de06ff4fd6c83992e1",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847679+00:00",
+          "discovery_seq": 214,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Facebook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850506+00:00",
+          "discovery_seq": 229,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "759f3b9678c116e4d58be031ab6f0c40c4b6012662f175448417995b655f84d3",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Facebook",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Facebook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.238176+00:00",
+          "discovery_seq": 119,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Facebook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.241011+00:00",
+          "discovery_seq": 135,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.facebook.com%2Fstarfall.education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Facebook"
+        }
+      ]
+    },
+    {
+      "url_id": "5c14cd9249c8121d6bc35ffa1d04bc0376a298d441a992863a87d8988b1a9dfe",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+LinkedIn",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+LinkedIn",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.527818+00:00",
+          "discovery_seq": 158,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+LinkedIn"
+        }
+      ]
+    },
+    {
+      "url_id": "40da650c37b358052c1480b6e161dc1ad9edfcfb30c4f7981810e912d0147288",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+LinkedIn",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+LinkedIn",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.287080+00:00",
+          "discovery_seq": 67,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+LinkedIn"
+        }
+      ]
+    },
+    {
+      "url_id": "e3c7eb45596806b69fcd7dc8ae1f52190185207c362f5938b2cad800f120a76b",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+LinkedIn",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+LinkedIn",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.848076+00:00",
+          "discovery_seq": 216,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+LinkedIn"
+        }
+      ]
+    },
+    {
+      "url_id": "57ba4dc9b65285f91d381ba36e146e88b498a28d8c147e389367fe86bafdd60b",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+LinkedIn",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+LinkedIn",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.238601+00:00",
+          "discovery_seq": 121,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fstarfall-com&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+LinkedIn"
+        }
+      ]
+    },
+    {
+      "url_id": "09b681131441761951d53d07c03362d637389bc1ccbfdbdca60e5f1148873d67",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DA+detailed+overview+of+Starfall+Education+including+history%2C+timeline%2C+staff%2C+and+more.%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DA+detailed+overview+of+Starfall+Education+including+history%2C+timeline%2C+staff%2C+and+more.%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.288372+00:00",
+          "discovery_seq": 72,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DA+detailed+overview+of+Starfall+Education+including+history%2C+timeline%2C+staff%2C+and+more.%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "2fde65f8e33df8dd87af0e109a8156dec30253f86f43fb7c03e01ae73137557d",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DStarfall.com+for+teachers+and+parents%21+Download+FREE+customizable+worksheets%2C+lesson+plans%2C+and+more+for+Math+and+English+Language+Arts.+Perfect+for+Pre-K+and+K%E2%80%933+instruction.%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2F&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DStarfall.com+for+teachers+and+parents%21+Download+FREE+customizable+worksheets%2C+lesson+plans%2C+and+more+for+Math+and+English+Language+Arts.+Perfect+for+Pre-K+and+K%E2%80%933+instruction.%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2F&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.529064+00:00",
+          "discovery_seq": 163,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DStarfall.com+for+teachers+and+parents%21+Download+FREE+customizable+worksheets%2C+lesson+plans%2C+and+more+for+Math+and+English+Language+Arts.+Perfect+for+Pre-K+and+K%E2%80%933+instruction.%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2F&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "5ea7762e00acdb7f25f0af75b3abd5d69dc85937caf4a6fc6bfcd0d8ad4e7e53",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DThe+complete+privacy+policy+for+Starfall+Education%2C+which+emphasizes+the+company%E2%80%99s+dedication+to+safety+and+security%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DThe+complete+privacy+policy+for+Starfall+Education%2C+which+emphasizes+the+company%E2%80%99s+dedication+to+safety+and+security%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.849319+00:00",
+          "discovery_seq": 221,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DThe+complete+privacy+policy+for+Starfall+Education%2C+which+emphasizes+the+company%E2%80%99s+dedication+to+safety+and+security%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "6d22d8ccec934c85bba59cfb20fac5ca3c527443466d89f9a7ca0d907d1bb7f6",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DThe+complete+terms+of+service+and+license+agreement+for+Starfall+Education%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DThe+complete+terms+of+service+and+license+agreement+for+Starfall+Education%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.239795+00:00",
+          "discovery_seq": 126,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fcreate%2Fbutton%2F%3Fdescription%3DThe+complete+terms+of+service+and+license+agreement+for+Starfall+Education%26url%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "f102757cecf55bc9d04e5d8814d6b5982f963f9174d624b5919ffbc713368d04",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.527618+00:00",
+          "discovery_seq": 157,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Pinterest"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.534333+00:00",
+          "discovery_seq": 194,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "8bf479015d5566a2f0bab4aa336ab076ce3af8409d8d8a1fbd4fa185fad97b7f",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.286879+00:00",
+          "discovery_seq": 66,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Pinterest"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290827+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Pinterest"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291728+00:00",
+          "discovery_seq": 99,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "b03edcf92de36501accbc40555fd2bb74d062242aab278a8b7e54eb617460ba7",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847883+00:00",
+          "discovery_seq": 215,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Pinterest"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850611+00:00",
+          "discovery_seq": 230,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "70b575a12b7a1121c329f75dec12a47531dd727c4cd85bfaff58b3bd98dd43cd",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Pinterest",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Pinterest",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.238398+00:00",
+          "discovery_seq": 120,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Pinterest"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.241110+00:00",
+          "discovery_seq": 136,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.pinterest.com%2Fstarfallfun&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Pinterest"
+        }
+      ]
+    },
+    {
+      "url_id": "5b3ced2f41ff15845cd9315dab9179e595cdbdafec4a2fa6e690dfd723a846c4",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Youtube",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Youtube",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.528040+00:00",
+          "discovery_seq": 159,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Youtube"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.534527+00:00",
+          "discovery_seq": 196,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+Youtube"
+        }
+      ]
+    },
+    {
+      "url_id": "1a74ff768ab845a4ae9a7ee9caaa36ba8af102977bcd3917589c2da1b597d748",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Youtube",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Youtube",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.287319+00:00",
+          "discovery_seq": 68,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Youtube"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291922+00:00",
+          "discovery_seq": 101,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+Youtube"
+        }
+      ]
+    },
+    {
+      "url_id": "86ccdb1fd3edfbe479e78bcd45ca37a890171d25d8162d6fc352b84587ed53aa",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Youtube",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Youtube",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.848341+00:00",
+          "discovery_seq": 217,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Youtube"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850820+00:00",
+          "discovery_seq": 232,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+Youtube"
+        }
+      ]
+    },
+    {
+      "url_id": "20713ef968a8ae9147874b969f5788c299ba306ae7545bf50e86d7e974359b80",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Youtube",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Youtube",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.238796+00:00",
+          "discovery_seq": 122,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Youtube"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.241342+00:00",
+          "discovery_seq": 138,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUCIXeBGVev0u4p5_BXxTxSKg&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+Youtube"
+        }
+      ]
+    },
+    {
+      "url_id": "61589b8c749ee3fc5bc0a0395fb5960e1e199476f1f69e7659767c9a187a60c3",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.527122+00:00",
+          "discovery_seq": 155,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+x.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.534427+00:00",
+          "discovery_seq": 195,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Starfall+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "9133d0379f440016ce6f2c53a0363f9058204cd5b090094791896489daa1c980",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.286480+00:00",
+          "discovery_seq": 64,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+x.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291824+00:00",
+          "discovery_seq": 100,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Starfall+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "038592d8a6e99741172e7b40957a8b730c9d1e247e02a90bec301cff9bb6314a",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847436+00:00",
+          "discovery_seq": 213,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+x.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850713+00:00",
+          "discovery_seq": 231,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Starfall+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "857fb48df87f6184bdf5bc435dd16630ad45ada7242e989c0341716c5d27dbfc",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237934+00:00",
+          "discovery_seq": 118,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+x.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.241238+00:00",
+          "discovery_seq": 137,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2FStarfalledu&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Starfall+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "a6feff02c8de22a8ac8b131824c83e97fce2e8a338608672bf74fe6f79b77009",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2F%26text%3DStarfall.com+for+teachers+and+parents%21+Download+FREE+customizable+worksheets%2C+lesson+plans%2C+and+more+for+Math+and+English+Language+Arts.+Perfect+for+Pre-K+and+K%E2%80%933+instruction.&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2F%26text%3DStarfall.com+for+teachers+and+parents%21+Download+FREE+customizable+worksheets%2C+lesson+plans%2C+and+more+for+Math+and+English+Language+Arts.+Perfect+for+Pre-K+and+K%E2%80%933+instruction.&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.528809+00:00",
+          "discovery_seq": 162,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2F%26text%3DStarfall.com+for+teachers+and+parents%21+Download+FREE+customizable+worksheets%2C+lesson+plans%2C+and+more+for+Math+and+English+Language+Arts.+Perfect+for+Pre-K+and+K%E2%80%933+instruction.&returnURL=https%3A%2F%2Fteach.starfall.com%2F&label=Share+to+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "153b7bb1a751ba17e285737fa647777b88ad84cb8716f7e4c5fb685d93e3a9b7",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout%26text%3DA+detailed+overview+of+Starfall+Education+including+history%2C+timeline%2C+staff%2C+and+more.&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout%26text%3DA+detailed+overview+of+Starfall+Education+including+history%2C+timeline%2C+staff%2C+and+more.&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.288050+00:00",
+          "discovery_seq": 71,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fabout%26text%3DA+detailed+overview+of+Starfall+Education+including+history%2C+timeline%2C+staff%2C+and+more.&returnURL=https%3A%2F%2Fteach.starfall.com%2Fabout&label=Share+to+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "e219476e300cc47a8870f00cb8ae50c46e52a99cb61043bff99ca6ac9c59f36a",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy%26text%3DThe+complete+privacy+policy+for+Starfall+Education%2C+which+emphasizes+the+company%E2%80%99s+dedication+to+safety+and+security&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy%26text%3DThe+complete+privacy+policy+for+Starfall+Education%2C+which+emphasizes+the+company%E2%80%99s+dedication+to+safety+and+security&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.849040+00:00",
+          "discovery_seq": 220,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fprivacy%26text%3DThe+complete+privacy+policy+for+Starfall+Education%2C+which+emphasizes+the+company%E2%80%99s+dedication+to+safety+and+security&returnURL=https%3A%2F%2Fteach.starfall.com%2Fprivacy&label=Share+to+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "647974e5ecc916295471d58e8f557842e905902a55262e6c55a1e28b425045c5",
+      "normalized_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms%26text%3DThe+complete+terms+of+service+and+license+agreement+for+Starfall+Education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+x.com",
+      "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms%26text%3DThe+complete+terms+of+service+and+license+agreement+for+Starfall+Education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+x.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.239539+00:00",
+          "discovery_seq": 125,
+          "requested_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fx.com%2Fintent%2Ftweet%3Furl%3Dhttps%3A%2F%2Fteach.starfall.com%2Fterms%26text%3DThe+complete+terms+of+service+and+license+agreement+for+Starfall+Education&returnURL=https%3A%2F%2Fteach.starfall.com%2Fterms&label=Share+to+x.com"
+        }
+      ]
+    },
+    {
+      "url_id": "2311becb848adc1614785ffe620e986cce95c8267f17af31a871e80fc6dde38b",
+      "normalized_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026",
+      "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.921965+00:00",
+          "discovery_seq": 35,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922170+00:00",
+          "discovery_seq": 36,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=mp2026"
+        }
+      ]
+    },
+    {
+      "url_id": "128f01ea47c9a66f496c6d7521fbb27c6ccd595c1d4e5ce38bc030bcfe21804e",
+      "normalized_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1",
+      "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.916080+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C1"
+        }
+      ]
+    },
+    {
+      "url_id": "525efd55db983e014e6df93d1efca35f669ca6ae6d501f1baef2c92cbe0c5b1a",
+      "normalized_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2",
+      "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.916513+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://secure.starfall.com/lv/ways-to-join?ref=nb2026%7C2"
+        }
+      ]
+    },
+    {
+      "url_id": "97e7c55896c4049c76c2540f02062ba3a5a957ffe6c1d1c706bba5b8531739b4",
+      "normalized_url": "https://secure.starfall.com/memb/login1.php?signin=1",
+      "requested_url": "https://secure.starfall.com/memb/login1.php?signin=1",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.916326+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://secure.starfall.com/memb/login1.php?signin=1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.916680+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://secure.starfall.com/memb/login1.php?signin=1"
+        }
+      ]
+    },
+    {
+      "url_id": "21bb5d58c40de9a78bb769fb8156ca77c835ad792c86584744f0a2dcd449e95a",
+      "normalized_url": "https://starfall.com/",
+      "requested_url": "https://starfall.com",
+      "final_url": "https://www.starfall.com/h/",
+      "redirect_chain": [
+        {
+          "from": "https://starfall.com/",
+          "to": "https://www.starfall.com/h/"
+        }
+      ],
+      "classification": "audience",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.288594+00:00",
+          "discovery_seq": 73,
+          "requested_url": "https://starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240011+00:00",
+          "discovery_seq": 127,
+          "requested_url": "https://starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.529324+00:00",
+          "discovery_seq": 164,
+          "requested_url": "https://starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.849544+00:00",
+          "discovery_seq": 222,
+          "requested_url": "https://starfall.com"
+        }
+      ]
+    },
+    {
+      "url_id": "b8b2d83fd35ea004f18629cfca15ef90409efaedf309bf3d2ee3f6b5a83a76a9",
+      "normalized_url": "https://starfall.com/h/accessibility.php",
+      "requested_url": "https://starfall.com/h/accessibility.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.917006+00:00",
+          "discovery_seq": 18,
+          "requested_url": "https://starfall.com/h/accessibility.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922488+00:00",
+          "discovery_seq": 39,
+          "requested_url": "https://starfall.com/h/accessibility.php"
+        }
+      ]
+    },
+    {
+      "url_id": "5134b6a4bf673463cbc80a69532d7581d62fc7353e0c9d75b8e0ff03775db6c8",
+      "normalized_url": "https://teach.starfall.com/",
+      "requested_url": "https://teach.starfall.com",
+      "final_url": "https://teach.starfall.com/",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.915886+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://teach.starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918094+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://teach.starfall.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.283526+00:00",
+          "discovery_seq": 48,
+          "requested_url": "https://teach.starfall.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.236554+00:00",
+          "discovery_seq": 102,
+          "requested_url": "https://teach.starfall.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.525724+00:00",
+          "discovery_seq": 139,
+          "requested_url": "https://teach.starfall.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.525829+00:00",
+          "discovery_seq": 140,
+          "requested_url": "https://teach.starfall.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526411+00:00",
+          "discovery_seq": 146,
+          "requested_url": "https://teach.starfall.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.527010+00:00",
+          "discovery_seq": 154,
+          "requested_url": "https://teach.starfall.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533695+00:00",
+          "discovery_seq": 187,
+          "requested_url": "https://teach.starfall.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.845945+00:00",
+          "discovery_seq": 197,
+          "requested_url": "https://teach.starfall.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "c219f630c2e401249d3882faf1dd1299311017b0a22eb17cc1aaaf082d88bca5",
+      "normalized_url": "https://teach.starfall.com/about",
+      "requested_url": "https://teach.starfall.com/about",
+      "final_url": "https://teach.starfall.com/about",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.917202+00:00",
+          "discovery_seq": 19,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922279+00:00",
+          "discovery_seq": 37,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922569+00:00",
+          "discovery_seq": 40,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.283736+00:00",
+          "discovery_seq": 49,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.284997+00:00",
+          "discovery_seq": 55,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.286358+00:00",
+          "discovery_seq": 63,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289556+00:00",
+          "discovery_seq": 78,
+          "requested_url": "https://teach.starfall.com/about#collapse1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289638+00:00",
+          "discovery_seq": 79,
+          "requested_url": "https://teach.starfall.com/about#collapse2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289708+00:00",
+          "discovery_seq": 80,
+          "requested_url": "https://teach.starfall.com/about#collapse3"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289781+00:00",
+          "discovery_seq": 81,
+          "requested_url": "https://teach.starfall.com/about#collapse4"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289848+00:00",
+          "discovery_seq": 82,
+          "requested_url": "https://teach.starfall.com/about#collapse5"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289913+00:00",
+          "discovery_seq": 83,
+          "requested_url": "https://teach.starfall.com/about#collapse6"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290204+00:00",
+          "discovery_seq": 85,
+          "requested_url": "https://teach.starfall.com/about#collapse7"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290288+00:00",
+          "discovery_seq": 86,
+          "requested_url": "https://teach.starfall.com/about#collapse8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290355+00:00",
+          "discovery_seq": 87,
+          "requested_url": "https://teach.starfall.com/about#collapse9"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290429+00:00",
+          "discovery_seq": 88,
+          "requested_url": "https://teach.starfall.com/about#collapse10"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290505+00:00",
+          "discovery_seq": 89,
+          "requested_url": "https://teach.starfall.com/about#collapse11"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290573+00:00",
+          "discovery_seq": 90,
+          "requested_url": "https://teach.starfall.com/about#collapseacknowledgments"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.290949+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240486+00:00",
+          "discovery_seq": 130,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533791+00:00",
+          "discovery_seq": 188,
+          "requested_url": "https://teach.starfall.com/about"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.849950+00:00",
+          "discovery_seq": 224,
+          "requested_url": "https://teach.starfall.com/about"
+        }
+      ]
+    },
+    {
+      "url_id": "592d051aed1364a75cc4b38f29cc8429245b0db232d7ebb853c94082158f27c5",
+      "normalized_url": "https://teach.starfall.com/accessibility",
+      "requested_url": "https://teach.starfall.com/accessibility",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291417+00:00",
+          "discovery_seq": 97,
+          "requested_url": "https://teach.starfall.com/accessibility"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240903+00:00",
+          "discovery_seq": 134,
+          "requested_url": "https://teach.starfall.com/accessibility"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.534111+00:00",
+          "discovery_seq": 192,
+          "requested_url": "https://teach.starfall.com/accessibility"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850410+00:00",
+          "discovery_seq": 228,
+          "requested_url": "https://teach.starfall.com/accessibility"
+        }
+      ]
+    },
+    {
+      "url_id": "d7dce8f5eded8d9f08532a5f2e3c237458a9c8c77d2520d648fcda45cc8b7b8f",
+      "normalized_url": "https://teach.starfall.com/activities",
+      "requested_url": "https://teach.starfall.com/activities",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.284192+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://teach.starfall.com/activities"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.236836+00:00",
+          "discovery_seq": 105,
+          "requested_url": "https://teach.starfall.com/activities"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.525994+00:00",
+          "discovery_seq": 142,
+          "requested_url": "https://teach.starfall.com/activities"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846264+00:00",
+          "discovery_seq": 200,
+          "requested_url": "https://teach.starfall.com/activities"
+        }
+      ]
+    },
+    {
+      "url_id": "dddb1fb5048aa059639ef8720b3a1a360d21689225a55d24a5b160079c8b54c6",
+      "normalized_url": "https://teach.starfall.com/books",
+      "requested_url": "https://teach.starfall.com/books",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.285651+00:00",
+          "discovery_seq": 59,
+          "requested_url": "https://teach.starfall.com/books"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237561+00:00",
+          "discovery_seq": 113,
+          "requested_url": "https://teach.starfall.com/books"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526744+00:00",
+          "discovery_seq": 150,
+          "requested_url": "https://teach.starfall.com/books"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.529998+00:00",
+          "discovery_seq": 168,
+          "requested_url": "https://teach.starfall.com/books"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.530935+00:00",
+          "discovery_seq": 174,
+          "requested_url": "https://teach.starfall.com/books#grade23"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847004+00:00",
+          "discovery_seq": 208,
+          "requested_url": "https://teach.starfall.com/books"
+        }
+      ]
+    },
+    {
+      "url_id": "274bc6dfb4b6eac249cccb34db0cb18a8b9304e34419dcde6d5f62c33de580d2",
+      "normalized_url": "https://teach.starfall.com/curriculum",
+      "requested_url": "https://teach.starfall.com/curriculum",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.286181+00:00",
+          "discovery_seq": 62,
+          "requested_url": "https://teach.starfall.com/curriculum"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237773+00:00",
+          "discovery_seq": 116,
+          "requested_url": "https://teach.starfall.com/curriculum"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526946+00:00",
+          "discovery_seq": 153,
+          "requested_url": "https://teach.starfall.com/curriculum"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.530490+00:00",
+          "discovery_seq": 171,
+          "requested_url": "https://teach.starfall.com/curriculum"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847259+00:00",
+          "discovery_seq": 211,
+          "requested_url": "https://teach.starfall.com/curriculum"
+        }
+      ]
+    },
+    {
+      "url_id": "c87eaec45b8412db2ab44b70bb37a991a149e0590869a16f032d570ae913638f",
+      "normalized_url": "https://teach.starfall.com/guides-by-grade",
+      "requested_url": "https://teach.starfall.com/guides-by-grade",
+      "final_url": "https://teach.starfall.com/guides-by-grade",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.284398+00:00",
+          "discovery_seq": 52,
+          "requested_url": "https://teach.starfall.com/guides-by-grade"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.236914+00:00",
+          "discovery_seq": 106,
+          "requested_url": "https://teach.starfall.com/guides-by-grade"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526066+00:00",
+          "discovery_seq": 143,
+          "requested_url": "https://teach.starfall.com/guides-by-grade"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846351+00:00",
+          "discovery_seq": 201,
+          "requested_url": "https://teach.starfall.com/guides-by-grade"
+        }
+      ]
+    },
+    {
+      "url_id": "b55ddcb65e9faaa54d9f6705e90ce1dea455c851b2aba0794b45458b03a588df",
+      "normalized_url": "https://teach.starfall.com/guides/first/reading",
+      "requested_url": "https://teach.starfall.com/guides/first/reading",
+      "final_url": "https://teach.starfall.com/guides/first/reading",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.532600+00:00",
+          "discovery_seq": 181,
+          "requested_url": "https://teach.starfall.com/guides/first/reading"
+        }
+      ]
+    },
+    {
+      "url_id": "dd27c14abf99e494666a9effb632bf67107db014d80b1e676df0c9540dcb1df5",
+      "normalized_url": "https://teach.starfall.com/guides/kindergarten/reading",
+      "requested_url": "https://teach.starfall.com/guides/kindergarten/reading",
+      "final_url": "https://teach.starfall.com/guides/kindergarten/reading",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.532301+00:00",
+          "discovery_seq": 180,
+          "requested_url": "https://teach.starfall.com/guides/kindergarten/reading"
+        }
+      ]
+    },
+    {
+      "url_id": "b4b1e3afd840604b5e50f890d77bc35c7ace79ca3fa3b499a34899a2fc4ea414",
+      "normalized_url": "https://teach.starfall.com/guides/second/reading",
+      "requested_url": "https://teach.starfall.com/guides/second/reading",
+      "final_url": "https://teach.starfall.com/guides/second/reading",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.532883+00:00",
+          "discovery_seq": 182,
+          "requested_url": "https://teach.starfall.com/guides/second/reading"
+        }
+      ]
+    },
+    {
+      "url_id": "b5e57df76b4f4aacfcc7daff612570818704682938b52dac2add495fcf8656b9",
+      "normalized_url": "https://teach.starfall.com/lv/info/privacy",
+      "requested_url": "https://teach.starfall.com/lv/info/privacy",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.148355+00:00",
+          "discovery_seq": 236,
+          "requested_url": "https://teach.starfall.com/lv/info/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.602898+00:00",
+          "discovery_seq": 240,
+          "requested_url": "https://teach.starfall.com/lv/info/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.059349+00:00",
+          "discovery_seq": 244,
+          "requested_url": "https://teach.starfall.com/lv/info/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.514031+00:00",
+          "discovery_seq": 248,
+          "requested_url": "https://teach.starfall.com/lv/info/privacy"
+        }
+      ]
+    },
+    {
+      "url_id": "ca71c155373358287d87f527f809958c805cf9451043a91ebdeac389669c7b43",
+      "normalized_url": "https://teach.starfall.com/lv/resources/reading-kit",
+      "requested_url": "https://teach.starfall.com/lv/resources/reading-kit",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.531961+00:00",
+          "discovery_seq": 179,
+          "requested_url": "https://teach.starfall.com/lv/resources/reading-kit"
+        }
+      ]
+    },
+    {
+      "url_id": "6affcd97e7866cffba8156c804894bddef4875bf309be485bf3d5022d5047fc5",
+      "normalized_url": "https://teach.starfall.com/materials/documents/starfall-for-your-school-or-district.pdf?c5eac3e46a761233f6d67a54ef0e91ce",
+      "requested_url": "https://teach.starfall.com/materials/documents/starfall-for-your-school-or-district.pdf?c5eac3e46a761233f6d67a54ef0e91ce",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.284791+00:00",
+          "discovery_seq": 54,
+          "requested_url": "https://teach.starfall.com/materials/documents/starfall-for-your-school-or-district.pdf?c5eac3e46a761233f6d67a54ef0e91ce"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237147+00:00",
+          "discovery_seq": 108,
+          "requested_url": "https://teach.starfall.com/materials/documents/starfall-for-your-school-or-district.pdf?c5eac3e46a761233f6d67a54ef0e91ce"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526332+00:00",
+          "discovery_seq": 145,
+          "requested_url": "https://teach.starfall.com/materials/documents/starfall-for-your-school-or-district.pdf?c5eac3e46a761233f6d67a54ef0e91ce"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846529+00:00",
+          "discovery_seq": 203,
+          "requested_url": "https://teach.starfall.com/materials/documents/starfall-for-your-school-or-district.pdf?c5eac3e46a761233f6d67a54ef0e91ce"
+        }
+      ]
+    },
+    {
+      "url_id": "defbb54c20737816dfab8ddf5336edd0a85a41449084f05c3ec199d3b39f1023",
+      "normalized_url": "https://teach.starfall.com/music",
+      "requested_url": "https://teach.starfall.com/music",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.285833+00:00",
+          "discovery_seq": 60,
+          "requested_url": "https://teach.starfall.com/music"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237640+00:00",
+          "discovery_seq": 114,
+          "requested_url": "https://teach.starfall.com/music"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526814+00:00",
+          "discovery_seq": 151,
+          "requested_url": "https://teach.starfall.com/music"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.530078+00:00",
+          "discovery_seq": 169,
+          "requested_url": "https://teach.starfall.com/music"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847074+00:00",
+          "discovery_seq": 209,
+          "requested_url": "https://teach.starfall.com/music"
+        }
+      ]
+    },
+    {
+      "url_id": "a6b2463c9f9cbfc9f45304c0ec3b747acab6dfb85d504c6e1da36a19e3d72295",
+      "normalized_url": "https://teach.starfall.com/privacy",
+      "requested_url": "https://teach.starfall.com/privacy",
+      "final_url": "https://teach.starfall.com/privacy",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.917377+00:00",
+          "discovery_seq": 20,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.923082+00:00",
+          "discovery_seq": 44,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.923216+00:00",
+          "discovery_seq": 45,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291262+00:00",
+          "discovery_seq": 95,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240378+00:00",
+          "discovery_seq": 129,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240765+00:00",
+          "discovery_seq": 132,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533620+00:00",
+          "discovery_seq": 186,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533973+00:00",
+          "discovery_seq": 190,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846051+00:00",
+          "discovery_seq": 198,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846603+00:00",
+          "discovery_seq": 204,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847332+00:00",
+          "discovery_seq": 212,
+          "requested_url": "https://teach.starfall.com/privacy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850253+00:00",
+          "discovery_seq": 226,
+          "requested_url": "https://teach.starfall.com/privacy"
+        }
+      ]
+    },
+    {
+      "url_id": "577432c55abb0ead27a358000604f808cd4d4010fda609ccec1f6f90721727ed",
+      "normalized_url": "https://teach.starfall.com/projectables",
+      "requested_url": "https://teach.starfall.com/projectables",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.285996+00:00",
+          "discovery_seq": 61,
+          "requested_url": "https://teach.starfall.com/projectables"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237709+00:00",
+          "discovery_seq": 115,
+          "requested_url": "https://teach.starfall.com/projectables"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526880+00:00",
+          "discovery_seq": 152,
+          "requested_url": "https://teach.starfall.com/projectables"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.847171+00:00",
+          "discovery_seq": 210,
+          "requested_url": "https://teach.starfall.com/projectables"
+        }
+      ]
+    },
+    {
+      "url_id": "12e9839ad983c16c146c247d81c8f2aa632b8d02ec9d0aaab6550af4d665be4f",
+      "normalized_url": "https://teach.starfall.com/projectables?gradesChosen=Fifth,Fourth",
+      "requested_url": "https://teach.starfall.com/projectables?gradesChosen=Fifth,Fourth",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.531686+00:00",
+          "discovery_seq": 178,
+          "requested_url": "https://teach.starfall.com/projectables?gradesChosen=Fifth,Fourth"
+        }
+      ]
+    },
+    {
+      "url_id": "d11183bf85589c6080bba89eb17313179635666496f3996d8b7ce66011ac7602",
+      "normalized_url": "https://teach.starfall.com/projectables?gradesChosen=Kindergarten,First",
+      "requested_url": "https://teach.starfall.com/projectables?gradesChosen=Kindergarten,First",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.530179+00:00",
+          "discovery_seq": 170,
+          "requested_url": "https://teach.starfall.com/projectables?gradesChosen=Kindergarten,First"
+        }
+      ]
+    },
+    {
+      "url_id": "3940d57f94ff8736c00a6b3e2cb6234f7733049e68cee03d9c91bd4fb6b774a0",
+      "normalized_url": "https://teach.starfall.com/projectables?gradesChosen=Second,Third",
+      "requested_url": "https://teach.starfall.com/projectables?gradesChosen=Second,Third",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.531016+00:00",
+          "discovery_seq": 175,
+          "requested_url": "https://teach.starfall.com/projectables?gradesChosen=Second,Third"
+        }
+      ]
+    },
+    {
+      "url_id": "11fa8630f86a2096981803b33729d253d7b67d1e2f9f8e5da9a96f1873a197b7",
+      "normalized_url": "https://teach.starfall.com/research",
+      "requested_url": "https://teach.starfall.com/research",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.284594+00:00",
+          "discovery_seq": 53,
+          "requested_url": "https://teach.starfall.com/research"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.236989+00:00",
+          "discovery_seq": 107,
+          "requested_url": "https://teach.starfall.com/research"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526207+00:00",
+          "discovery_seq": 144,
+          "requested_url": "https://teach.starfall.com/research"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846426+00:00",
+          "discovery_seq": 202,
+          "requested_url": "https://teach.starfall.com/research"
+        }
+      ]
+    },
+    {
+      "url_id": "177ba6d239df9317e39c9a5551f5d5661ed03000230dabda16c0b1c7649633fd",
+      "normalized_url": "https://teach.starfall.com/sel/museum-attraction",
+      "requested_url": "https://teach.starfall.com/sel/museum-attraction",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289163+00:00",
+          "discovery_seq": 76,
+          "requested_url": "https://teach.starfall.com/sel/museum-attraction"
+        }
+      ]
+    },
+    {
+      "url_id": "7739057eb679fcd548f671e54dfa0fc146780f0859d080c7da3620ec8b35ce21",
+      "normalized_url": "https://teach.starfall.com/terms",
+      "requested_url": "https://teach.starfall.com/terms",
+      "final_url": "https://teach.starfall.com/terms",
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.922821+00:00",
+          "discovery_seq": 43,
+          "requested_url": "https://teach.starfall.com/terms"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.291341+00:00",
+          "discovery_seq": 96,
+          "requested_url": "https://teach.starfall.com/terms"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.236665+00:00",
+          "discovery_seq": 103,
+          "requested_url": "https://teach.starfall.com/terms"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237249+00:00",
+          "discovery_seq": 109,
+          "requested_url": "https://teach.starfall.com/terms"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237834+00:00",
+          "discovery_seq": 117,
+          "requested_url": "https://teach.starfall.com/terms"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.240834+00:00",
+          "discovery_seq": 133,
+          "requested_url": "https://teach.starfall.com/terms"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.534041+00:00",
+          "discovery_seq": 191,
+          "requested_url": "https://teach.starfall.com/terms"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.850332+00:00",
+          "discovery_seq": 227,
+          "requested_url": "https://teach.starfall.com/terms"
+        }
+      ]
+    },
+    {
+      "url_id": "045b1eae9de13442f2820d071e800ac76f23125c54ce1a5f3c9bcac8776af532",
+      "normalized_url": "https://teach.starfall.com/timeline",
+      "requested_url": "https://teach.starfall.com/timeline",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.289383+00:00",
+          "discovery_seq": 77,
+          "requested_url": "https://teach.starfall.com/timeline"
+        }
+      ]
+    },
+    {
+      "url_id": "d557cd84dcab8c6881dd266c9e07b450ecc0f8a8a59f8364eb4a3bfea0bd63f9",
+      "normalized_url": "https://teach.starfall.com/where-do-i-start",
+      "requested_url": "https://teach.starfall.com/where-do-i-start",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.283876+00:00",
+          "discovery_seq": 50,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.236755+00:00",
+          "discovery_seq": 104,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.525915+00:00",
+          "discovery_seq": 141,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.529619+00:00",
+          "discovery_seq": 166,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.530567+00:00",
+          "discovery_seq": 172,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.531305+00:00",
+          "discovery_seq": 176,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.533186+00:00",
+          "discovery_seq": 183,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846168+00:00",
+          "discovery_seq": 199,
+          "requested_url": "https://teach.starfall.com/where-do-i-start"
+        }
+      ]
+    },
+    {
+      "url_id": "7978760da0d5557554a1182ad9e3b9596f1371f648a4b1f885010f4189d93551",
+      "normalized_url": "https://teach.starfall.com/worksheets",
+      "requested_url": "https://teach.starfall.com/worksheets",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.285489+00:00",
+          "discovery_seq": 58,
+          "requested_url": "https://teach.starfall.com/worksheets"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237491+00:00",
+          "discovery_seq": 112,
+          "requested_url": "https://teach.starfall.com/worksheets"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526670+00:00",
+          "discovery_seq": 149,
+          "requested_url": "https://teach.starfall.com/worksheets"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846928+00:00",
+          "discovery_seq": 207,
+          "requested_url": "https://teach.starfall.com/worksheets"
+        }
+      ]
+    },
+    {
+      "url_id": "87d036244201ae189e7b695d9b2b17c1168dd949faf87203633dd7daf59ea607",
+      "normalized_url": "https://teach.starfall.com/worksheets?gradesChosen=Fifth,Fourth",
+      "requested_url": "https://teach.starfall.com/worksheets?gradesChosen=Fifth,Fourth",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.531393+00:00",
+          "discovery_seq": 177,
+          "requested_url": "https://teach.starfall.com/worksheets?gradesChosen=Fifth,Fourth"
+        }
+      ]
+    },
+    {
+      "url_id": "01db17804b9d3982f240bc266a3ded6cc8e1f958851bac1930888d02768dd798",
+      "normalized_url": "https://teach.starfall.com/worksheets?gradesChosen=Kindergarten,First",
+      "requested_url": "https://teach.starfall.com/worksheets?gradesChosen=Kindergarten,First",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.529704+00:00",
+          "discovery_seq": 167,
+          "requested_url": "https://teach.starfall.com/worksheets?gradesChosen=Kindergarten,First"
+        }
+      ]
+    },
+    {
+      "url_id": "0aa1b46e0a76fa66efb67c053550fb03d8b536008cc73f280b2d59553301496b",
+      "normalized_url": "https://teach.starfall.com/worksheets?gradesChosen=Second,Third",
+      "requested_url": "https://teach.starfall.com/worksheets?gradesChosen=Second,Third",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.530645+00:00",
+          "discovery_seq": 173,
+          "requested_url": "https://teach.starfall.com/worksheets?gradesChosen=Second,Third"
+        }
+      ]
+    },
+    {
+      "url_id": "b19e730870aa31d797b6a5a667d003e8f051d39d9f42a8449039a33108ccfae2",
+      "normalized_url": "https://teach.starfall.com/worksheets?worksheetType=customizable",
+      "requested_url": "https://teach.starfall.com/worksheets?worksheetType=customizable",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.285088+00:00",
+          "discovery_seq": 56,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=customizable"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237336+00:00",
+          "discovery_seq": 110,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=customizable"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526501+00:00",
+          "discovery_seq": 147,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=customizable"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846689+00:00",
+          "discovery_seq": 205,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=customizable"
+        }
+      ]
+    },
+    {
+      "url_id": "bc06ad9f3563011de413c1558420dab39b6e96ccecfc29e5edebbafdbf427a22",
+      "normalized_url": "https://teach.starfall.com/worksheets?worksheetType=readymade",
+      "requested_url": "https://teach.starfall.com/worksheets?worksheetType=readymade",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.285307+00:00",
+          "discovery_seq": 57,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=readymade"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/terms",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:28.237416+00:00",
+          "discovery_seq": 111,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=readymade"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:32.526589+00:00",
+          "discovery_seq": 148,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=readymade"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/privacy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:37.846826+00:00",
+          "discovery_seq": 206,
+          "requested_url": "https://teach.starfall.com/worksheets?worksheetType=readymade"
+        }
+      ]
+    },
+    {
+      "url_id": "b64d5b218c2a4bb7d12710c27347945536382a9d0278398f62e6af8d9ea1ce63",
+      "normalized_url": "https://www.starfall.com/",
+      "requested_url": "https://www.starfall.com/",
+      "final_url": "https://www.starfall.com/h/",
+      "redirect_chain": [
+        {
+          "from": "https://www.starfall.com/",
+          "to": "https://www.starfall.com/h/"
+        }
+      ],
+      "classification": "audience",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.starfall.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:21.359308+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.starfall.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "744cefeb98b0b5ee7400b4ff32380e79f24eca9750d8bf13c61be1fc62b0b1cf",
+      "normalized_url": "https://www.starfall.com/categories",
+      "requested_url": "https://www.starfall.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:23.666962+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.starfall.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "0c8f8313240b3106e0b1bbfadc789f652faf6782e5ac37b5dc6f42af7bbd9935",
+      "normalized_url": "https://www.starfall.com/collections",
+      "requested_url": "https://www.starfall.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:23.666567+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.starfall.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "88de9ee997eb4db200263dcca8b60d3fe33e5b938deb6f94a5b2df88c8f24e24",
+      "normalized_url": "https://www.starfall.com/delivery",
+      "requested_url": "https://www.starfall.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:23.667174+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.starfall.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "cb04bebe9efa93628db06df9bdfc4eb1f720238890a3f31613a3c3b12541554e",
+      "normalized_url": "https://www.starfall.com/faq",
+      "requested_url": "https://www.starfall.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:23.667811+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.starfall.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "d2aece05fdf33a7a9f9d2d7e0029c8c3129999cfc1d2bb88fbd42ac9a76a98e9",
+      "normalized_url": "https://www.starfall.com/h/",
+      "requested_url": "https://www.starfall.com/h/#main",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.914682+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://www.starfall.com/h/#main"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918894+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://www.starfall.com/h/#mission"
+        }
+      ]
+    },
+    {
+      "url_id": "26e5735520298d8845f7f404a1ccd06582a6eaed650d1f39256b2d0650af70aa",
+      "normalized_url": "https://www.starfall.com/h/abcs/",
+      "requested_url": "https://www.starfall.com/h/abcs/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918969+00:00",
+          "discovery_seq": 31,
+          "requested_url": "https://www.starfall.com/h/abcs/"
+        }
+      ]
+    },
+    {
+      "url_id": "5f2edee7425ce91f80a015c088307f7eaf8a07ac651d6d86ef43f560769d1dc9",
+      "normalized_url": "https://www.starfall.com/h/accessibility.php",
+      "requested_url": "https://www.starfall.com/h/accessibility.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918735+00:00",
+          "discovery_seq": 29,
+          "requested_url": "https://www.starfall.com/h/accessibility.php"
+        }
+      ]
+    },
+    {
+      "url_id": "00c593ee7631970033a9beb6443a71d18eb268844eba7addfc7c9eef00e9b5a5",
+      "normalized_url": "https://www.starfall.com/h/categories",
+      "requested_url": "https://www.starfall.com/h/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.924594+00:00",
+          "discovery_seq": 47,
+          "requested_url": "https://www.starfall.com/h/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "66938e8f70749db7d216ec0041813a9c19d71729aa8979825340d674df7f39f2",
+      "normalized_url": "https://www.starfall.com/h/collections",
+      "requested_url": "https://www.starfall.com/h/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com/h",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.924382+00:00",
+          "discovery_seq": 46,
+          "requested_url": "https://www.starfall.com/h/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "66f9f86cd3c2cdf72eba44901595c8f9f5c7eaae679f6e1189d1a67c5de08753",
+      "normalized_url": "https://www.starfall.com/h/fun-to-read/",
+      "requested_url": "https://www.starfall.com/h/fun-to-read/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.919798+00:00",
+          "discovery_seq": 33,
+          "requested_url": "https://www.starfall.com/h/fun-to-read/"
+        }
+      ]
+    },
+    {
+      "url_id": "8899c71aa26d48f3eb76f56f2fae27a92f9a0ab9c8d470e318bb751d32e6c002",
+      "normalized_url": "https://www.starfall.com/h/im-reading/",
+      "requested_url": "https://www.starfall.com/h/im-reading/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.921460+00:00",
+          "discovery_seq": 34,
+          "requested_url": "https://www.starfall.com/h/im-reading/"
+        }
+      ]
+    },
+    {
+      "url_id": "73f7bf808e59a65cf0b8724e1a26db3f1d94b2c5f3406d54476175ddc7b27e48",
+      "normalized_url": "https://www.starfall.com/h/index-grades123.php",
+      "requested_url": "https://www.starfall.com/h/index-grades123.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918390+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://www.starfall.com/h/index-grades123.php"
+        }
+      ]
+    },
+    {
+      "url_id": "15e1858840ab7bdb9f6769ed5aaf32ff6d37508a08f3226bffc17714d526c476",
+      "normalized_url": "https://www.starfall.com/h/index-grades45.php",
+      "requested_url": "https://www.starfall.com/h/index-grades45.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918568+00:00",
+          "discovery_seq": 28,
+          "requested_url": "https://www.starfall.com/h/index-grades45.php"
+        }
+      ]
+    },
+    {
+      "url_id": "60ededa55adf44afacf4e49ab514738f37fda33fd3087bdb5323739f302cba43",
+      "normalized_url": "https://www.starfall.com/h/index-kindergarten.php",
+      "requested_url": "https://www.starfall.com/h/index-kindergarten.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.918188+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://www.starfall.com/h/index-kindergarten.php"
+        }
+      ]
+    },
+    {
+      "url_id": "6b33e68b7e85b357bfa28cc4d9ff47a24aafa7212aea1eecbef29dfa7cbc034f",
+      "normalized_url": "https://www.starfall.com/h/index.php",
+      "requested_url": "https://www.starfall.com/h/index.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.914974+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://www.starfall.com/h/index.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fcontact&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Contact",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.148247+00:00",
+          "discovery_seq": 235,
+          "requested_url": "https://www.starfall.com/h/index.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fsecure.starfall.com%2Flv%2Fsettings&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=Settings",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:40.602806+00:00",
+          "discovery_seq": 239,
+          "requested_url": "https://www.starfall.com/h/index.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2F&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php&label=The%20Starfall%20Store",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.059250+00:00",
+          "discovery_seq": 243,
+          "requested_url": "https://www.starfall.com/h/index.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://secure.starfall.com/lv/gated?forwardURL=https%3A%2F%2Fstore.starfall.com%2Fapp-catalog&returnURL=https%3A%2F%2Fwww.starfall.com%2Fh%2Findex.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:41.513938+00:00",
+          "discovery_seq": 247,
+          "requested_url": "https://www.starfall.com/h/index.php"
+        }
+      ]
+    },
+    {
+      "url_id": "88b7e3d4e5dfd1766dfef0683a8b4992fbc9d1cb8b43cb9631504d100e0cbed4",
+      "normalized_url": "https://www.starfall.com/h/learn-to-read/",
+      "requested_url": "https://www.starfall.com/h/learn-to-read/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "audience",
+      "expected_categories": [
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.starfall.com/h/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:24.919377+00:00",
+          "discovery_seq": 32,
+          "requested_url": "https://www.starfall.com/h/learn-to-read/"
+        }
+      ]
+    },
+    {
+      "url_id": "65b8ced0b02a58e33f8b75c8a93f0774353baead7bf5d8388da777fbfe5cf820",
+      "normalized_url": "https://www.starfall.com/h/proud/",
+      "requested_url": "https://www.starfall.com/h/proud/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://teach.starfall.com/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:27.288962+00:00",
+          "discovery_seq": 75,
+          "requested_url": "https://www.starfall.com/h/proud/"
+        }
+      ]
+    },
+    {
+      "url_id": "e937d91337a407d1b1cd66db0a5f2fc7a6d1c587e5b74b0aef17dec56ee9c58c",
+      "normalized_url": "https://www.starfall.com/payment",
+      "requested_url": "https://www.starfall.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:23.667362+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.starfall.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "d614d169387cd06c393ebe5581ed04fc721a25ba19fac9bc63b3fd9644378146",
+      "normalized_url": "https://www.starfall.com/pricing",
+      "requested_url": "https://www.starfall.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.starfall.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T02:12:23.667998+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.starfall.com/pricing"
+        }
+      ]
+    }
+  ]
+}

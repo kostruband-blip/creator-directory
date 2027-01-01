@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://bimiboo.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "68e9a7f6e5670df9f229585d3c566863700911a875cc8949e961d1c1222c629d",
+    "run_id": "20270101-021454-857869",
+    "error": "RuntimeError",
+    "target_http_status": 403,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 403,
+        "request_id": "68e9a7f6e5670df9f229585d3c566863700911a875cc8949e961d1c1222c629d",
+        "root_request_id": "68e9a7f6e5670df9f229585d3c566863700911a875cc8949e961d1c1222c629d",
+        "attempt_request_id": "68e9a7f6e5670df9f229585d3c566863700911a875cc8949e961d1c1222c629d",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml",
+        "final_url": "https://bimiboo.com/robots.txt",
+        "received_at": "2027-01-01T02:14:55Z",
+        "elapsed_ms": 344,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bimi-boo-abc-kids/gemini-runs/20270101-021454-857869/raw-http/68e9a7f6e5670df9f229585d3c566863700911a875cc8949e961d1c1222c629d-4e2cc3b659e0621c-0.body",
+      "bytes": 111,
+      "save_error": null
+    },
+    "status": "robots_denied",
+    "robots_state": "denied"
+  },
+  {
+    "url": "https://bimiboo.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://bimiboo.com"
+  },
+  {
+    "url": "https://bimiboo.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://bimiboo.com"
+  },
+  {
+    "url": "https://bimiboo.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://bimiboo.com"
+  }
+]

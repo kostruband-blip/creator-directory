@@ -1,0 +1,108 @@
+{
+  "slug": "endless-alphabet",
+  "itemName": "Endless Alphabet",
+  "runId": "20270101-021344-828554",
+  "evaluatedAt": "2027-01-01T02:15:02Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 1,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 2,
+    "run_id": "20270101-021344-828554"
+  },
+  "publishable": false,
+  "supportedCount": 13,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 13,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 13,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Endless Alphabet — это мобильное приложение для детей и семей, которое помогает выучить алфавит и расширить словарный запас с помощью очаровательных монстров. Здесь собрано больше 70 слов для изучения.",
+    "pros": [
+      "Для каждого слова есть интерактивная головоломка с говорящими буквами.",
+      "Значение каждого слова иллюстрирует короткая анимация."
+    ],
+    "tradeoffs": [
+      "В приложении нет высоких результатов и неудач, поэтому ребёнок занимается исключительно в своём темпе и без привычного соревновательного азарта."
+    ],
+    "verdict": "Это приложение отлично подойдёт семьям, которые ищут спокойную и понятную развивающую игру для детей. Если вам важны строгие лимиты времени или подсчёт баллов, здесь этого просто нет.",
+    "faq": [
+      {
+        "q": "Для кого сделано это приложение?",
+        "a": "Приложения компании Originator созданы специально для детей и семей."
+      },
+      {
+        "q": "Есть ли в игре какие-то ограничения по времени или штрафы за ошибки?",
+        "a": "В приложении отсутствуют высокие результаты, неудачи, ограничения или стресс."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 13. Подтверждённых шагов сценариев нет. Источников загружено: 15; проверено 2027-01-01.",
+    "claim_verification": {
+      "supported_claims": 13
+    },
+    "run_id": "20270101-021344-828554",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-endless-alphabet-1",
+    "itemId": "endless-alphabet",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Endless Alphabet: draft v1 (13 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-a9354b5140a7",
+      "clm-04690983d4e5",
+      "clm-1701bf9ed9d3",
+      "clm-7971cb6427fd",
+      "clm-810de157b3ae",
+      "clm-809cf4530f22",
+      "clm-6a950924c6e6",
+      "clm-61f11ca8208d",
+      "clm-1c74e442bd1f",
+      "clm-d19598646779",
+      "clm-6e7b4ad41e45",
+      "clm-0f6c4007c376",
+      "clm-6092b83e2934"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2027-01-01T02:15:02Z"
+  }
+}

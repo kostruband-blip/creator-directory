@@ -1,0 +1,133 @@
+{
+  "run_id": "20270101-022024-982862",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-2",
+      "problem": "Ребенок хочет поиграть в логическую головоломку с блоком, развивая пространственное мышление без отвлекающих факторов",
+      "target_user": "Ученик 3 класса и старше",
+      "workflow": [
+        "Запустить игру Red Block Returns на сайте",
+        "Перемещать прямоугольный блок по сетке, переворачивая его конец к концу",
+        "Проходить через узкие пространства и избегать ловушек",
+        "Добраться до назначенного целевого портала выхода"
+      ],
+      "expected_output": "Решение пространственных головоломок, развитие логики и пространственного мышления",
+      "required_features": [
+        "сетка для передвижения блока",
+        "экран выхода (портал)"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.20)",
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_4"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.mathplayground.com/logic_red_block_returns.html",
+          "source_type": "official",
+          "exact_quote": "Students guide a rectangular block across a grid, flipping it end-over-end to reach a designated target. The challenge lies in navigating tight spaces and avoiding pitfalls.",
+          "supports": "Подтверждает механику перемещения блока по сетке для достижения цели.",
+          "request_id": "20270101-022024-982862:6274fc580a9ad9d6cf05:53f5bf3f5b6b03f1d8eea26ce9d3b752256ebff4df181668549d99480d258794:math-playground:1",
+          "run_id": "20270101-022024-982862",
+          "material_id": "01244490afc8ca866a4f38c15b0ee3a5417755bf3286b06672aa9c1462e563a8",
+          "body_sha256": "49a4a6a2aa8cf95abdac568a843fac89282c299139bb2891cee6ad3dfcd15e80",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-022024-982862:6274fc580a9ad9d6cf05:53f5bf3f5b6b03f1d8eea26ce9d3b752256ebff4df181668549d99480d258794:math-playground:1",
+            "run_id": "20270101-022024-982862",
+            "attempt_id": "20270101-022024-982862:6274fc580a9ad9d6cf05:53f5bf3f5b6b03f1d8eea26ce9d3b752256ebff4df181668549d99480d258794:math-playground:1:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-022024-982862:6274fc580a9ad9d6cf05:53f5bf3f5b6b03f1d8eea26ce9d3b752256ebff4df181668549d99480d258794:math-playground:1",
+            "parent_request_id": null,
+            "root_request_id": "20270101-022024-982862:6274fc580a9ad9d6cf05:53f5bf3f5b6b03f1d8eea26ce9d3b752256ebff4df181668549d99480d258794:math-playground:1",
+            "url": "https://www.mathplayground.com/logic_red_block_returns.html",
+            "requested_url": "https://www.mathplayground.com/logic_red_block_returns.html",
+            "final_url": "https://www.mathplayground.com/logic_red_block_returns.html",
+            "via": "direct",
+            "transport_url": "https://www.mathplayground.com/logic_red_block_returns.html",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Fri, 01 Jan 2027 02:20:26 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=UTF-8",
+              "Date": "Fri, 01 Jan 2027 02:20:26 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 22120,
+            "sha256": "49a4a6a2aa8cf95abdac568a843fac89282c299139bb2891cee6ad3dfcd15e80",
+            "body_file": "/var/lib/megacatalog-kids-products/research/math-playground/gemini-runs/20270101-022024-982862/raw-http/20270101-022024-982862-6274fc580a9ad9d6cf05-53f5bf3f5b6b03f1d8eea26ce9d3b752256e-ab760e58b35640e0-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:20:26Z",
+            "elapsed_ms": 262,
+            "error": null,
+            "outcome": "received",
+            "url_id": "d5d86ba632334129c94c63876df39b94035bec82d033ef74699080f4281001b3",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.mathplayground.com/sitemap_main.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-3",
+      "problem": "Учитель или родитель хочет организовать для детей безопасную учебную среду без рекламы и постороннего контента",
+      "target_user": "Учитель или родитель",
+      "workflow": [
+        "Выбрать специализированный тарифный план Focused Classroom или Focused Family",
+        "Предоставить детям доступ к библиотеке из более чем 500 математических и логических игр",
+        "Проводить занятия или домашние тренировки без показа рекламных баннеров и отвлекающих элементов"
+      ],
+      "expected_output": "Доступ к безопасной платформе без рекламы для целенаправленного изучения математики",
+      "required_features": [
+        "отключение рекламы",
+        "фильтрация контента"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    },
+    {
+      "name": "Math Playground Plus",
+      "note": "Специализированная школьная среда на отдельном домене без рекламы и отвлекающих факторов",
+      "exact_quote": "Located on its own school-safe domain, Math Playground Plus is specifically built for school networks and filters.",
+      "source_url": "https://www.mathplayground.com/math-playground-focused-classroom-plan.html",
+      "evidence": [],
+      "use_case_id": "uc-3",
+      "evidence_status": "insufficient",
+      "missing_evidence": [
+        "missing_problem",
+        "missing_workflow",
+        "no_verified_quote"
+      ]
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

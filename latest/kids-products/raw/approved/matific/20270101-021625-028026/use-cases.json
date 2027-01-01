@@ -1,0 +1,101 @@
+{
+  "run_id": "20270101-021625-028026",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет помочь ребенку улучшить знания по математике и поддержать его учебный процесс дома с помощью интерактивных занятий",
+      "target_user": "родитель",
+      "workflow": [
+        "Поддержите учебный путь ребенка с помощью веселой и интерактивной математики для дома, побуждая его играть в Matific по 30 минут в неделю",
+        "Используйте родительскую панель (Parent Dashboard) или родительскую зону, чтобы следить за прогрессом ребенка в реальном времени, видеть его сильные и слабые стороны",
+        "Получайте еженедельные обновления о продвижении ребенка и при необходимости назначайте задания для проработки тем, требующих улучшения"
+      ],
+      "expected_output": "Ребенок занимается увлекательной математикой, а родитель полностью контролирует его прогресс и успеваемость в реальном времени",
+      "required_features": [
+        "Parent Dashboard",
+        "Adventure Island algorithm",
+        "Training Zone"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.14)",
+        "step_not_supported:claim_id_not_bound(lexical=0.19)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.matific.com/co/en-us/home/parents/",
+          "source_type": "official",
+          "exact_quote": "Our Parent Dashboard allows you to stay up to date on your child’s progress. See how often and how long your child uses Matific, what topics they’re learning about, and their performance.",
+          "supports": "Описывает возможности родительской панели для отслеживания активности и успеваемости ребенка",
+          "request_id": "20270101-021625-028026:68ba969b7ad1cebbfd8c:2934cddda35ec3c5b8224f106ebf5b76e8947229bf9bf90bcd40dcb1a49c6c26:matific:8",
+          "run_id": "20270101-021625-028026",
+          "material_id": "c333ee133024e57c592781f5c6bba78bba75bc8cf470f24432b7448f11a8cbf2",
+          "body_sha256": "23ccc5fecaf61337ea49cc6bf9167bbeed2e6f13e95dd36be0c81b762d5419b9",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-021625-028026:68ba969b7ad1cebbfd8c:2934cddda35ec3c5b8224f106ebf5b76e8947229bf9bf90bcd40dcb1a49c6c26:matific:8",
+            "run_id": "20270101-021625-028026",
+            "attempt_id": "20270101-021625-028026:68ba969b7ad1cebbfd8c:2934cddda35ec3c5b8224f106ebf5b76e8947229bf9bf90bcd40dcb1a49c6c26:matific:8:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-021625-028026:68ba969b7ad1cebbfd8c:2934cddda35ec3c5b8224f106ebf5b76e8947229bf9bf90bcd40dcb1a49c6c26:matific:8",
+            "parent_request_id": null,
+            "root_request_id": "20270101-021625-028026:68ba969b7ad1cebbfd8c:2934cddda35ec3c5b8224f106ebf5b76e8947229bf9bf90bcd40dcb1a49c6c26:matific:8",
+            "url": "https://www.matific.com/co/en-us/home/parents/",
+            "requested_url": "https://www.matific.com/co/en-us/home/parents/",
+            "final_url": "https://www.matific.com/co/en-us/home/parents/",
+            "via": "direct",
+            "transport_url": "https://www.matific.com/co/en-us/home/parents/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "286626",
+              "Content-Language": "en-us",
+              "Date": "Fri, 01 Jan 2027 02:18:25 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "286626",
+              "Content-Language": "en-us",
+              "Date": "Fri, 01 Jan 2027 02:18:25 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 286626,
+            "sha256": "23ccc5fecaf61337ea49cc6bf9167bbeed2e6f13e95dd36be0c81b762d5419b9",
+            "body_file": "/var/lib/megacatalog-kids-products/research/matific/gemini-runs/20270101-021625-028026/raw-http/20270101-021625-028026-68ba969b7ad1cebbfd8c-2934cddda35ec3c5b8224f106ebf5b76e894-0b5d11a5dae4c3dc-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T02:18:25Z",
+            "elapsed_ms": 984,
+            "error": null,
+            "outcome": "received",
+            "url_id": "2f9b8f6927a639e917edeeb953b916e7972922652039b178e77caa0062d8ffb2",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.matific.com/co/en-us/home/sitemap.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

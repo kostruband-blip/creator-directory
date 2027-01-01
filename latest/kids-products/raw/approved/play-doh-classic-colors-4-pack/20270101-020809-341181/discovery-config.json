@@ -1,0 +1,105 @@
+{
+  "enabled": true,
+  "max_sitemaps": 32,
+  "max_sitemap_depth": 4,
+  "max_file_bytes": 4000000,
+  "max_uncompressed_bytes": 16000000,
+  "max_urls": 100000,
+  "base_fetch_budget": 16,
+  "additional_fetch_budget": 8,
+  "max_link_depth": 2,
+  "max_links_per_page": 200,
+  "external_sitemap_hosts": [],
+  "official_hosts": [],
+  "category_priorities": {
+    "capability": 1.0,
+    "pricing": 1.0,
+    "limit": 1.0,
+    "audience": 1.0,
+    "alternative": 1.0,
+    "caveat": 1.0
+  },
+  "model_batch_size": 20,
+  "max_model_batches": 0,
+  "html_links": true,
+  "max_elapsed_seconds": 180,
+  "standard_sitemaps": true,
+  "profile_paths": true,
+  "input_urls": true,
+  "homepage_fallback": true,
+  "request_timeout_seconds": 20,
+  "max_parallel_requests": 1,
+  "max_robots_origins": 8,
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://playdoh.hasbro.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "run_id": "20270101-021344-828554",
+  "evidence_status": "insufficient",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родитель хочет помочь своему ребенку успешно подготовиться к чтению и весело выучить алфавит.",
+      "target_user": "Родитель дошкольника",
+      "workflow": [
+        "Запустить приложение Endless Alphabet вместе с ребенком.",
+        "Выбирать слова и собирать их с помощью интерактивной головоломки с говорящими буквами.",
+        "Смотреть короткие анимации, которые объясняют значение и определения слов."
+      ],
+      "expected_output": "Ребенок учит буквы алфавита, расширяет словарный запас и знакомится со сложными словами в игровой форме.",
+      "required_features": [],
+      "limitations": [
+        "В предоставленных источниках нет детального описания всех экранов навигации внутри самого приложения Endless Alphabet, описан только общий функционал на посадочной странице."
+      ],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "name": "Endless Reader",
+        "candidate_name": "Endless Reader",
+        "candidate_url": null,
+        "source_url": "https://www.originatorkids.com/index.html%3Fp=40.html",
+        "checked_at": "2027-01-01T02:15:00Z",
+        "quote": "As a follow-up to Endless Alphabet, set the stage for early reading success with Endless Reader! This app introduces “sight words”, the most commonly used words in school, library, and children’s books.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Endless Numbers",
+        "candidate_name": "Endless Numbers",
+        "candidate_url": null,
+        "source_url": "https://www.originatorkids.com/index.html%3Fp=731.html",
+        "checked_at": "2027-01-01T02:15:01Z",
+        "quote": "Set the stage for early numeracy learning with Endless Numbers! Kids will adore learning number recognition, sequences, and quantity with the adorable Endless monsters.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

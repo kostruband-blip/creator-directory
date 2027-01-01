@@ -1,0 +1,35 @@
+{
+  "run_id": "20270101-020809-555000",
+  "evidence_status": "insufficient",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Недостаточно данных на загруженных страницах для описания сценариев использования товара «melissa-doug-lacing-cheese»",
+      "target_user": "родитель или педагог",
+      "workflow": [
+        "Сделать запрос на загрузку официальной страницы товара melissa-doug-lacing-cheese",
+        "Изучить детальное описание функционала и сценариев использования по полученному тексту"
+      ],
+      "expected_output": "Получены подтвержденные сценарии использования для шнуровки-сыра",
+      "required_features": [],
+      "limitations": [
+        "В текущем наборе страниц отсутствуют данные о товаре lacing-cheese."
+      ],
+      "missing_evidence": [
+        "no_verified_quote"
+      ],
+      "evidence": [],
+      "evidence_status": "insufficient"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 0,
+    "rejected": [],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

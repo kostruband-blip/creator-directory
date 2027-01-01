@@ -1,0 +1,386 @@
+[
+  {
+    "url": "https://www.melissaanddoug.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "2233748745f8e05d8df8ee1f035dcdb2cbc4b0de96c6d26ace63e61d1c4c9e72",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/robots.txt",
+        "elapsed_ms": 78,
+        "outcome": "received",
+        "request_id": "2233748745f8e05d8df8ee1f035dcdb2cbc4b0de96c6d26ace63e61d1c4c9e72",
+        "root_request_id": "2233748745f8e05d8df8ee1f035dcdb2cbc4b0de96c6d26ace63e61d1c4c9e72",
+        "attempt_request_id": "2233748745f8e05d8df8ee1f035dcdb2cbc4b0de96c6d26ace63e61d1c4c9e72",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0ad6f962a7e603a0cf5df6a1273581b6d540990e91f7aea8fdf581ceeea08b18",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/2233748745f8e05d8df8ee1f035dcdb2cbc4b0de96c6d26ace63e61d1c4c9e72-28cf51215622cbb0-0.body",
+      "bytes": 2370,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 65
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a6a0ebbed05116fb50d6c2d7f46c116f960fd19d6ca4d17137e20469cbe8b40d",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap.xml",
+        "elapsed_ms": 58,
+        "outcome": "received",
+        "request_id": "a6a0ebbed05116fb50d6c2d7f46c116f960fd19d6ca4d17137e20469cbe8b40d",
+        "root_request_id": "a6a0ebbed05116fb50d6c2d7f46c116f960fd19d6ca4d17137e20469cbe8b40d",
+        "attempt_request_id": "a6a0ebbed05116fb50d6c2d7f46c116f960fd19d6ca4d17137e20469cbe8b40d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "03a661e9b7b4e6b29e1864fa2ed45586c9f5ea1daa4f7405cd6c376db679a003",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/a6a0ebbed05116fb50d6c2d7f46c116f960fd19d6ca4d17137e20469cbe8b40d-263ba47f11963ee0-0.body",
+      "bytes": 1140,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 7
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "527b7c2c2c89124f423a4941d1c812c937db036686b308bfb2503b8f297a2424",
+    "run_id": "20270101-020809-555000",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "527b7c2c2c89124f423a4941d1c812c937db036686b308bfb2503b8f297a2424",
+        "root_request_id": "527b7c2c2c89124f423a4941d1c812c937db036686b308bfb2503b8f297a2424",
+        "attempt_request_id": "527b7c2c2c89124f423a4941d1c812c937db036686b308bfb2503b8f297a2424",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.melissaanddoug.com/sitemap_index.xml",
+        "received_at": "2027-01-01T02:08:09Z",
+        "elapsed_ms": 97,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/527b7c2c2c89124f423a4941d1c812c937db036686b308bfb2503b8f297a2424-d091079489e9dc00-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.melissaanddoug.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "2ee9a805af462749f85b49e9973d882f670000519f255da3be58a41fbac2268c",
+    "run_id": "20270101-020809-555000",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "2ee9a805af462749f85b49e9973d882f670000519f255da3be58a41fbac2268c",
+        "root_request_id": "2ee9a805af462749f85b49e9973d882f670000519f255da3be58a41fbac2268c",
+        "attempt_request_id": "2ee9a805af462749f85b49e9973d882f670000519f255da3be58a41fbac2268c",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.melissaanddoug.com/sitemap-index.xml",
+        "received_at": "2027-01-01T02:08:09Z",
+        "elapsed_ms": 95,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/2ee9a805af462749f85b49e9973d882f670000519f255da3be58a41fbac2268c-ecb4900dcb7ba177-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.melissaanddoug.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_agentic_discovery.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6ea907dcdb732f182e3df211ee0abe84a465cc7869f04928bcafc84175e9cc60",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap_agentic_discovery.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap_agentic_discovery.xml",
+        "elapsed_ms": 69,
+        "outcome": "received",
+        "request_id": "6ea907dcdb732f182e3df211ee0abe84a465cc7869f04928bcafc84175e9cc60",
+        "root_request_id": "6ea907dcdb732f182e3df211ee0abe84a465cc7869f04928bcafc84175e9cc60",
+        "attempt_request_id": "6ea907dcdb732f182e3df211ee0abe84a465cc7869f04928bcafc84175e9cc60",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8b278c1d9eee90b9099af28bf2c8fb3db2454763f8afd0af31e0da295e5b3106",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/6ea907dcdb732f182e3df211ee0abe84a465cc7869f04928bcafc84175e9cc60-bbd19a7d0e800273-0.body",
+      "bytes": 219,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_products_1.xml?from=6787418390582&to=10023709573174",
+    "resource_kind": "sitemap",
+    "request_id": "21e738631d5469ec53cfac2718dde1a64c580a802fe4c771478972f80a2b9983",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap_products_1.xml?from=6787418390582&to=10023709573174",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap_products_1.xml?from=6787418390582&to=10023709573174",
+        "elapsed_ms": 120,
+        "outcome": "received",
+        "request_id": "21e738631d5469ec53cfac2718dde1a64c580a802fe4c771478972f80a2b9983",
+        "root_request_id": "21e738631d5469ec53cfac2718dde1a64c580a802fe4c771478972f80a2b9983",
+        "attempt_request_id": "21e738631d5469ec53cfac2718dde1a64c580a802fe4c771478972f80a2b9983",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "a539289f719139aba81160b0fe6f0fe6b6660f0d1d59df49b64158398b7cd938",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/21e738631d5469ec53cfac2718dde1a64c580a802fe4c771478972f80a2b9983-b7e79800d7d58ee2-0.body",
+      "bytes": 592567,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 999
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_products_2.xml?from=10023787429942&to=10042196459574",
+    "resource_kind": "sitemap",
+    "request_id": "ef539c71f9e85fb469c70f992e150558d50f3b66a6f460f5817e4e732e39023b",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap_products_2.xml?from=10023787429942&to=10042196459574",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap_products_2.xml?from=10023787429942&to=10042196459574",
+        "elapsed_ms": 96,
+        "outcome": "received",
+        "request_id": "ef539c71f9e85fb469c70f992e150558d50f3b66a6f460f5817e4e732e39023b",
+        "root_request_id": "ef539c71f9e85fb469c70f992e150558d50f3b66a6f460f5817e4e732e39023b",
+        "attempt_request_id": "ef539c71f9e85fb469c70f992e150558d50f3b66a6f460f5817e4e732e39023b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ae93a4c6125459eee2b8a8014f0c0857c8e33fdea0593b53a3524217026f6948",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/ef539c71f9e85fb469c70f992e150558d50f3b66a6f460f5817e4e732e39023b-994dd52177ecb4a3-0.body",
+      "bytes": 1370,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 2
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_pages_1.xml?from=81008754742&to=145692033078",
+    "resource_kind": "sitemap",
+    "request_id": "0c04d0383f2a85fc7014bb332f017c613fb7142708501e6dac643f4d8d5f57da",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap_pages_1.xml?from=81008754742&to=145692033078",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap_pages_1.xml?from=81008754742&to=145692033078",
+        "elapsed_ms": 99,
+        "outcome": "received",
+        "request_id": "0c04d0383f2a85fc7014bb332f017c613fb7142708501e6dac643f4d8d5f57da",
+        "root_request_id": "0c04d0383f2a85fc7014bb332f017c613fb7142708501e6dac643f4d8d5f57da",
+        "attempt_request_id": "0c04d0383f2a85fc7014bb332f017c613fb7142708501e6dac643f4d8d5f57da",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b6d51e02a4140c31ca198adbce523951b52011580ca825b74f2df32cf8a423d8",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/0c04d0383f2a85fc7014bb332f017c613fb7142708501e6dac643f4d8d5f57da-7b4d8e6910649855-0.body",
+      "bytes": 13603,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 77
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_collections_1.xml?from=266459054134&to=330450894902",
+    "resource_kind": "sitemap",
+    "request_id": "643420c502b4ba71df48322229cfb24f96026028624c260f9212cd100dd1d603",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap_collections_1.xml?from=266459054134&to=330450894902",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap_collections_1.xml?from=266459054134&to=330450894902",
+        "elapsed_ms": 75,
+        "outcome": "received",
+        "request_id": "643420c502b4ba71df48322229cfb24f96026028624c260f9212cd100dd1d603",
+        "root_request_id": "643420c502b4ba71df48322229cfb24f96026028624c260f9212cd100dd1d603",
+        "attempt_request_id": "643420c502b4ba71df48322229cfb24f96026028624c260f9212cd100dd1d603",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "67e7fecb399993c1c8a45b325b1fdd84433a5e16364e9ad69c0d744e3a9564ff",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/643420c502b4ba71df48322229cfb24f96026028624c260f9212cd100dd1d603-cac2fb88bd65f8a1-0.body",
+      "bytes": 34739,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 190
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_blogs_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d795797bcf2baed6331236c5e7950c4df58115cdfbcf22d77851b24e281548f6",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap_blogs_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap_blogs_1.xml",
+        "elapsed_ms": 68,
+        "outcome": "received",
+        "request_id": "d795797bcf2baed6331236c5e7950c4df58115cdfbcf22d77851b24e281548f6",
+        "root_request_id": "d795797bcf2baed6331236c5e7950c4df58115cdfbcf22d77851b24e281548f6",
+        "attempt_request_id": "d795797bcf2baed6331236c5e7950c4df58115cdfbcf22d77851b24e281548f6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "2ba12af75cb030b0fd3a72bb8d81b5f62a0887b8939536b7c17080d35c74cf31",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/d795797bcf2baed6331236c5e7950c4df58115cdfbcf22d77851b24e281548f6-be8033315cbab649-0.body",
+      "bytes": 343,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.melissaanddoug.com/sitemap_articles_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "44c76cb2064b6a6e9a79b432ffd9a2a69fdca4233ca44f1a4d402a8c2beb8e69",
+    "run_id": "20270101-020809-555000",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.melissaanddoug.com/sitemap_articles_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.melissaanddoug.com/sitemap_articles_1.xml",
+        "elapsed_ms": 212,
+        "outcome": "received",
+        "request_id": "44c76cb2064b6a6e9a79b432ffd9a2a69fdca4233ca44f1a4d402a8c2beb8e69",
+        "root_request_id": "44c76cb2064b6a6e9a79b432ffd9a2a69fdca4233ca44f1a4d402a8c2beb8e69",
+        "attempt_request_id": "44c76cb2064b6a6e9a79b432ffd9a2a69fdca4233ca44f1a4d402a8c2beb8e69",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "995e17447f2fb7261e84e7a13bb29dadb56d647574c3abcfce5fbe0fe7002e14",
+      "body_file": "/var/lib/megacatalog-kids-products/research/melissa-doug-lacing-cheese/gemini-runs/20270101-020809-555000/raw-http/44c76cb2064b6a6e9a79b432ffd9a2a69fdca4233ca44f1a4d402a8c2beb8e69-6ddc886b271b59a4-0.body",
+      "bytes": 227018,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.melissaanddoug.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 371
+  }
+]

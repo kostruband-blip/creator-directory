@@ -1,0 +1,187 @@
+[
+  {
+    "url": "https://www.mathplayground.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "7a1def909a1290fcb3850490dac1d826c0ddf718cc386e1386a4282f86ca9c59",
+    "run_id": "20270101-022024-982862",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.mathplayground.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.mathplayground.com/robots.txt",
+        "elapsed_ms": 311,
+        "outcome": "received",
+        "request_id": "7a1def909a1290fcb3850490dac1d826c0ddf718cc386e1386a4282f86ca9c59",
+        "root_request_id": "7a1def909a1290fcb3850490dac1d826c0ddf718cc386e1386a4282f86ca9c59",
+        "attempt_request_id": "7a1def909a1290fcb3850490dac1d826c0ddf718cc386e1386a4282f86ca9c59",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "b5f2d0229cb411f978bf607d31d64e0ed9fb1ecf512c47bd8c3a4f0e6120a9ca",
+      "body_file": "/var/lib/megacatalog-kids-products/research/math-playground/gemini-runs/20270101-022024-982862/raw-http/7a1def909a1290fcb3850490dac1d826c0ddf718cc386e1386a4282f86ca9c59-20963f7f8f2361fa-0.body",
+      "bytes": 261,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 5
+  },
+  {
+    "url": "https://www.mathplayground.com/sitemap_main.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7c5652d696bb3c0ea4fc6123a173a5f4ecf2d095a8cf4513dab954a05bb21922",
+    "run_id": "20270101-022024-982862",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.mathplayground.com/sitemap_main.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.mathplayground.com/sitemap_main.xml",
+        "elapsed_ms": 34,
+        "outcome": "received",
+        "request_id": "7c5652d696bb3c0ea4fc6123a173a5f4ecf2d095a8cf4513dab954a05bb21922",
+        "root_request_id": "7c5652d696bb3c0ea4fc6123a173a5f4ecf2d095a8cf4513dab954a05bb21922",
+        "attempt_request_id": "7c5652d696bb3c0ea4fc6123a173a5f4ecf2d095a8cf4513dab954a05bb21922",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "91c67aa9c9a1607a5fd3bbde4f5c45ff1db643afd3158b0fea2692063e5aa866",
+      "body_file": "/var/lib/megacatalog-kids-products/research/math-playground/gemini-runs/20270101-022024-982862/raw-http/7c5652d696bb3c0ea4fc6123a173a5f4ecf2d095a8cf4513dab954a05bb21922-30addbb2ff979aaa-0.body",
+      "bytes": 217938,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.mathplayground.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 978
+  },
+  {
+    "url": "https://www.mathplayground.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "923a488e7f78a3eccb833a0fb985981fe1bcbf5978cc30eda8a0eb76c9dc3e20",
+    "run_id": "20270101-022024-982862",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "923a488e7f78a3eccb833a0fb985981fe1bcbf5978cc30eda8a0eb76c9dc3e20",
+        "root_request_id": "923a488e7f78a3eccb833a0fb985981fe1bcbf5978cc30eda8a0eb76c9dc3e20",
+        "attempt_request_id": "923a488e7f78a3eccb833a0fb985981fe1bcbf5978cc30eda8a0eb76c9dc3e20",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.mathplayground.com/sitemap.xml",
+        "received_at": "2027-01-01T02:20:25Z",
+        "elapsed_ms": 30,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "a2d1ab8dadabe49b384d8a0a5fc49e5a910c9e28a2c3ac575c57373c04f4da74",
+      "body_file": "/var/lib/megacatalog-kids-products/research/math-playground/gemini-runs/20270101-022024-982862/raw-http/923a488e7f78a3eccb833a0fb985981fe1bcbf5978cc30eda8a0eb76c9dc3e20-dd383eba2ef998ba-0.body",
+      "bytes": 13080,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.mathplayground.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.mathplayground.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "336d95a6b5544be4527cb778b7141da8829df7ea73bbfca205d5e0c763b1ee93",
+    "run_id": "20270101-022024-982862",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "336d95a6b5544be4527cb778b7141da8829df7ea73bbfca205d5e0c763b1ee93",
+        "root_request_id": "336d95a6b5544be4527cb778b7141da8829df7ea73bbfca205d5e0c763b1ee93",
+        "attempt_request_id": "336d95a6b5544be4527cb778b7141da8829df7ea73bbfca205d5e0c763b1ee93",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.mathplayground.com/sitemap_index.xml",
+        "received_at": "2027-01-01T02:20:25Z",
+        "elapsed_ms": 38,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "a2d1ab8dadabe49b384d8a0a5fc49e5a910c9e28a2c3ac575c57373c04f4da74",
+      "body_file": "/var/lib/megacatalog-kids-products/research/math-playground/gemini-runs/20270101-022024-982862/raw-http/336d95a6b5544be4527cb778b7141da8829df7ea73bbfca205d5e0c763b1ee93-ce5482734e906998-0.body",
+      "bytes": 13080,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.mathplayground.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.mathplayground.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "24db630a15fd0d6919299f6355c3f874cf00fff63c7d138934c587be2c90c778",
+    "run_id": "20270101-022024-982862",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "24db630a15fd0d6919299f6355c3f874cf00fff63c7d138934c587be2c90c778",
+        "root_request_id": "24db630a15fd0d6919299f6355c3f874cf00fff63c7d138934c587be2c90c778",
+        "attempt_request_id": "24db630a15fd0d6919299f6355c3f874cf00fff63c7d138934c587be2c90c778",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.mathplayground.com/sitemap-index.xml",
+        "received_at": "2027-01-01T02:20:25Z",
+        "elapsed_ms": 32,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "a2d1ab8dadabe49b384d8a0a5fc49e5a910c9e28a2c3ac575c57373c04f4da74",
+      "body_file": "/var/lib/megacatalog-kids-products/research/math-playground/gemini-runs/20270101-022024-982862/raw-http/24db630a15fd0d6919299f6355c3f874cf00fff63c7d138934c587be2c90c778-5a9672ed5faf1f23-0.body",
+      "bytes": 13080,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.mathplayground.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]
