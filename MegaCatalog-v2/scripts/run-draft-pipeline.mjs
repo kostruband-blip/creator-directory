@@ -12,6 +12,7 @@ import { buildSemanticFields, SEMANTIC_STATUS, summarizeSemanticAssessments } fr
 import { verdictForVerifyClaim } from "./semantic-verdict.mjs";
 import { buildWriterPayload } from "./writer-contract.mjs";
 import { buildEditorialFailureReport, EDITORIAL_STATUS } from "./editorial-failure-report.mjs";
+import { runSemanticVerifierAttempts, verifierReasonFor } from "./semantic-verifier-error.mjs";
 import { parseDraftArgs } from "./draft-args.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
@@ -157,16 +158,18 @@ for (const slug of slugs) {
     // Пробрасываем --reverify в verifier: при явном принудительном пересчёте
     // он очищает старые вердикты для этого прогона.
     const forceFlags = args.includes("--reverify") ? ["--reverify"] : [];
-    for (let _try = 1; _try <= 3; _try++) {
-      spawnSync(defaultPython(), ["-u", "-m", "research.semantic_verifier", slug, ...forceFlags], { stdio: "inherit" });
-      if (_hasValidSem()) break;
-      console.log(`SEMANTIC_RETRY: ${slug} attempt=${_try}/3`);
-      spawnSync(defaultPython(), ["-c", "import time; time.sleep(3)"]);
-    }
-    // Если после всех 3 попыток assessments всё равно пуст — явная диагностика (технический сбой).
-    if (!_hasValidSem()) {
+    // Файл ошибки удаляется перед каждой попыткой (semantic-verifier-error.mjs).
+    const sv = runSemanticVerifierAttempts({
+      runDir,
+      runAttempt: () => spawnSync(defaultPython(), ["-u", "-m", "research.semantic_verifier", slug, "--run", latest, ...forceFlags], { stdio: "inherit" }),
+      hasValidSem: _hasValidSem,
+      onRetry: (n, total) => console.log(`SEMANTIC_RETRY: ${slug} attempt=${n}/${total}`),
+      sleep: () => spawnSync(defaultPython(), ["-c", "import time; time.sleep(3)"]),
+    });
+    // Финальный провал: код причины из файла; при отсутствии или повреждении — unknown.
+    if (!sv.ok) {
       verifierFailed = true;
-      verifierReason = "semantic-assessments.json не создан/остался пустым после 3 попыток (probable model timeout or unrecoverable JSON truncation)";
+      verifierReason = verifierReasonFor(sv.code);
       console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${verifierReason}`);
     }
   }
