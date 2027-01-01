@@ -155,6 +155,36 @@ def _parse_items(text):
     return parsed if isinstance(parsed, list) else []
 
 
+# Запрос кандидатов: исходный запрос плюс одна повторная попытка при сбое разбора ответа модели.
+# Исчерпав попытки, скрипт завершается контролируемым кодом: batch_waves трактует ненулевой код
+# enqueue_batch как критический этап. Подставлять кандидатов при сбое нельзя.
+PARSE_FAILED_EXIT = 3
+_PARSE_ATTEMPTS = 2
+
+
+def _safe_parse_reason(exc):
+    """Короткая диагностика сбоя разбора без содержимого ответа: тип, сообщение декодера, позиция."""
+    if isinstance(exc, json.JSONDecodeError):
+        return f"JSONDecodeError:{exc.msg}@{exc.pos}"
+    return type(exc).__name__
+
+
+def _generate_items(prompt, *, max_output_tokens, stage):
+    reason = ""
+    for attempt in range(1, _PARSE_ATTEMPTS + 1):
+        res = generate_content(prompt, temperature=0.3, max_output_tokens=max_output_tokens,
+                               system_instruction="Return valid JSON array only.")
+        text = res["text"] or ""
+        try:
+            return _parse_items(text)
+        except ValueError as exc:  # JSONDecodeError — подкласс ValueError
+            reason = _safe_parse_reason(exc)
+            if attempt < _PARSE_ATTEMPTS:
+                print(f"ENQUEUE_PARSE_RETRY: stage={stage} reason={reason} chars={len(text)}")
+    print(f"ENQUEUE_PARSE_FAILED: stage={stage} attempts={_PARSE_ATTEMPTS} reason={reason}", file=sys.stderr)
+    raise SystemExit(PARSE_FAILED_EXIT)
+
+
 def _suggest_prompt(count, exclusions):
     return (
         f"Suggest {max(count * 3, count + 4)} real, distinct tools for: {topic_text}. "
@@ -194,8 +224,7 @@ if need_gemini or not _lt_pick:
     else:
         # Fallback: legacy-queue опустошён — бросаем модели подбирать новые сервисы по теме.
         prompt = _suggest_prompt(n, exclusions)
-    res = generate_content(prompt, temperature=0.3, max_output_tokens=2048, system_instruction="Return valid JSON array only.")
-    first_items = _parse_items(res["text"])
+    first_items = _generate_items(prompt, max_output_tokens=2048, stage="first")
     for it in first_items:
         if isinstance(it, dict):
             _s = canon_slug(it.get("slug"))
@@ -212,9 +241,7 @@ if added < n:
     refill_attempted = 1
     refill_requested = n - added
     exclusions = existing | seen | step_names
-    res = generate_content(_suggest_prompt(refill_requested, exclusions), temperature=0.3,
-                           max_output_tokens=2048, system_instruction="Return valid JSON array only.")
-    for it in _parse_items(res["text"]):
+    for it in _generate_items(_suggest_prompt(refill_requested, exclusions), max_output_tokens=2048, stage="refill"):
         _consider(it, from_refill=True)
         if added >= n:
             break
