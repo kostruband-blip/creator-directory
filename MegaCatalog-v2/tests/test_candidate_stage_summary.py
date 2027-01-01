@@ -190,7 +190,12 @@ class StageSourcesTest(RunFixture):
         self.assertEqual(self.summary()["stages"]["collection"]["status"], "unknown")
 
     def test_assessment_failed_is_failed_and_missing_verdict_is_unknown(self):
+        # assessment_failed при пригодном вердикте другого claim: partial, стадия ok (не блокирует капабилити)
         self.full_run(draft=None, sem={"assessments": {"c1": {"verdict": "assessment_failed"}, "c2": {"verdict": "entailed"}}})
+        self.assertEqual(self.summary()["stages"]["semantic_verification"]["status"], "ok")
+        self.assertTrue(self.summary()["stages"]["semantic_verification"].get("partial"))
+        # только assessment_failed: ни одного пригодного вердикта — failed
+        self.full_run(draft=None, sem={"assessments": {"c1": {"verdict": "assessment_failed"}, "c2": {"verdict": "assessment_failed"}}})
         self.assertEqual(self.summary()["stages"]["semantic_verification"]["status"], "failed")
         self.full_run(draft=None, sem={"assessments": {"c1": {"verdict": "entailed"}}})
         self.assertEqual(self.summary()["stages"]["semantic_verification"]["reason"], "verdicts_incomplete")

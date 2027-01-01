@@ -8,7 +8,7 @@ import { checkEditorialFields } from "./editorial-checks.mjs";
 import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
 import { defaultPython } from "./python-interpreter.mjs";
 import { decideApproval } from "./approval-decision.mjs";
-import { buildSemanticFields, SEMANTIC_STATUS } from "./semantic-state.mjs";
+import { buildSemanticFields, SEMANTIC_STATUS, summarizeSemanticAssessments } from "./semantic-state.mjs";
 import { verdictForVerifyClaim } from "./semantic-verdict.mjs";
 import { buildWriterPayload } from "./writer-contract.mjs";
 import { buildEditorialFailureReport, EDITORIAL_STATUS } from "./editorial-failure-report.mjs";
@@ -72,6 +72,18 @@ if (slugs.length === 0 && !retryMode && !allFlag) {
 
 const load = (n) => import("file://" + path.resolve("src/lib", n + ".ts").replace(/\\/g, "/"));
 const fc = await load("fact-checker");
+
+// Один логический claim на id: первое вхождение. Повторы не суммируются и не считаются дважды.
+function uniqueClaimsById(claims) {
+  const seen = new Set();
+  const out = [];
+  for (const c of claims) {
+    if (!c || seen.has(c.id)) continue;
+    seen.add(c.id);
+    out.push(c);
+  }
+  return out;
+}
 const cc = await load("card-composer");
 const sr = await load("seo-reviewer");
 const qg = await load("quality-gate");
@@ -125,7 +137,8 @@ for (const slug of slugs) {
   let verifierFailed = false;
   let verifierReason = null;
   const preBundle = JSON.parse(fs.readFileSync(path.join(runDir, "evidence-store-bundle.json"), "utf8"));
-  const preClaims = Array.isArray(preBundle.claims) ? preBundle.claims : [];
+  // Один логический claim на id (первое вхождение), как в верификаторе и editorial_writer.
+  const preClaims = uniqueClaimsById(Array.isArray(preBundle.claims) ? preBundle.claims : []);
   const claimCount = preClaims.length;
   // Структурно допустимые claims: только они могут стать supported после верификатора
   // (вердикт entailed без валидной цепочки доказательств ничего не меняет).
@@ -157,11 +170,24 @@ for (const slug of slugs) {
       console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${verifierReason}`);
     }
   }
-  const sem0 = (() => { try { return JSON.parse(fs.readFileSync(semPath, "utf8")); } catch { return {}; } })();
-  const entailedCount = Object.values(sem0.assessments ?? {}).filter((a) => a && a.verdict === "entailed").length;
+  const sem0 = (() => { try { return JSON.parse(fs.readFileSync(semPath, "utf8")); } catch { return null; } })();
+  // Сводка по уникальным claim текущего bundle; счётчики файла, расходящиеся с содержимым, — сбой.
+  const summary = summarizeSemanticAssessments({ claimIds: preClaims.map((c) => c.id), file: sem0 });
+  if (summary.inconsistent && !verifierFailed) {
+    verifierFailed = true;
+    verifierReason = `semantic_counts_inconsistent:${summary.inconsistentReason}`;
+    console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${verifierReason}`);
+  }
+  // claim без вердикта и без записи об ошибке: неполный артефакт, не partial (fail-closed).
+  if (!verifierFailed && summary.unassessedCount > summary.assessmentFailedCount) {
+    verifierFailed = true;
+    verifierReason = "semantic_verdicts_incomplete";
+    console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${verifierReason}`);
+  }
   const semanticFields = buildSemanticFields({
     claimCount, structurallyEligibleCount, preVerifierRejections,
-    verifierRan: semanticNeedsRun, verifierFailed, verifierReason, entailedCount,
+    verifierRan: semanticNeedsRun, verifierFailed, verifierReason,
+    entailedCount: summary.entailedCount, unassessedCount: summary.unassessedCount,
   });
   if (semanticFields.semantic_status === SEMANTIC_STATUS.NOT_REQUIRED) {
     console.log(`SEMANTIC_NOT_REQUIRED: ${slug} — нет утверждений (не сбой проверки)`);
@@ -186,7 +212,7 @@ for (const entry of entries) {
 
   const sources = [...bundle.sources];
   const evidence = [...bundle.evidence];
-  const checked = bundle.claims.map((c) =>
+  const checked = uniqueClaimsById(bundle.claims).map((c) =>
     fc.verifyClaim(c, evidence, sources, today, verdictForVerifyClaim(sem, runDir, c.id))
   );
   // Тот же доверенный набор, что у editorial_writer.py и экспорта (trusted_claim_ids).
