@@ -1,4 +1,4 @@
-import datetime as dt, json, os, pathlib, shutil, subprocess, sys
+import datetime as dt, json, os, pathlib, re, shutil, subprocess, sys
 
 # Модуль снимка датасета (побайтовая копия, SHA-256, проверка контракта) — из корня проекта.
 _ROOT = str(pathlib.Path(__file__).resolve().parent.parent)
@@ -319,20 +319,52 @@ if _http_src and _http_src.exists():
     encoding="utf-8",
 )
 
+# PR-3 (безопасная публикация server-status).
+# 1) Ожидаемое состояние удалённой ветки фиксируется через `git ls-remote` ДО клонирования.
+# 2) Клонируется только существующая ветка. Сбой clone или отсутствие .git — выход с ошибкой;
+#    git init / remote add НЕ выполняются (иначе push создал бы новую историю).
+# 3) push только с --force-with-lease по ожидаемому SHA. Обычного --force нет, повтора с новым
+#    SHA нет. Конфликт lease или любой сбой git — код 6 (run-batch.sh: PUBLISH_STATUS_FAILED).
+PUBLISH_BRANCH = "server-status"
+PUBLISH_REF = "refs/heads/" + PUBLISH_BRANCH
+PUBLISH_REMOTE = "git@creator-directory-mega:kostruband-blip/creator-directory.git"
+PUBLISH_GIT_FAILED_EXIT = 6
+
+
+def _publish_fail(message, *, lease_conflict=False):
+    tag = "PUBLISH_LEASE_CONFLICT" if lease_conflict else "PUBLISH_GIT_FAILED"
+    print(f"{tag}: {message}", file=sys.stderr)
+    sys.exit(PUBLISH_GIT_FAILED_EXIT)
+
+
+def _git(args):
+    """Один вызов git без check: вызывающий решает, что считать сбоем."""
+    try:
+        return subprocess.run(["git", *args], capture_output=True, text=True, check=False)
+    except OSError as exc:
+        _publish_fail(f"git не запускается ({type(exc).__name__})")
+
+
 try:
     wt = _WORK / "mc-status-wt"
     if wt.exists():
         shutil.rmtree(wt)
-    subprocess.run(
-        ["git", "clone", "--depth", "1", "--branch", "server-status",
-         "git@creator-directory-mega:kostruband-blip/creator-directory.git", str(wt)],
-        check=False,
-    )
+    ls = _git(["ls-remote", PUBLISH_REMOTE, PUBLISH_REF])
+    if ls.returncode != 0:
+        _publish_fail(f"ls-remote rc={ls.returncode}")
+    refs = [ln.split("\t") for ln in ls.stdout.splitlines() if ln.strip()]
+    if len(refs) != 1 or len(refs[0]) != 2 or refs[0][1] != PUBLISH_REF \
+            or not re.fullmatch(r"[0-9a-f]{40}", refs[0][0]):
+        _publish_fail(f"удалённая {PUBLISH_BRANCH} не найдена или ответ неожиданный")
+    expected_sha = refs[0][0]
+    cl = _git(["clone", "--depth", "1", "--branch", PUBLISH_BRANCH, PUBLISH_REMOTE, str(wt)])
+    if cl.returncode != 0:
+        _publish_fail(f"clone rc={cl.returncode}; публикация остановлена без создания истории")
     if not (wt / ".git").exists():
-        wt.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["git", "-C", str(wt), "init", "-b", "server-status"], check=True)
-        subprocess.run(["git", "-C", str(wt), "remote", "add", "origin",
-                        "git@creator-directory-mega:kostruband-blip/creator-directory.git"], check=True)
+        _publish_fail("после clone нет .git; публикация остановлена без создания истории")
+    head = _git(["-C", str(wt), "rev-parse", "HEAD"])
+    if head.returncode != 0 or head.stdout.strip() != expected_sha:
+        _publish_fail("удалённая ветка изменилась между ls-remote и clone")
 
     # Для отдельного каталога удалим только его подпапку, оставляя отчёт
     # основного каталога (и других каталогов) в server-status нетронутым.
@@ -361,16 +393,29 @@ try:
                     else:
                         entry.unlink()
     shutil.copytree(run_dir, target, dirs_exist_ok=True)
-    subprocess.run(["git", "-C", str(wt), "config", "user.name", "oracle-megacatalog"], check=True)
-    subprocess.run(["git", "-C", str(wt), "config", "user.email", "oracle-megacatalog@local"], check=True)
-    subprocess.run(["git", "-C", str(wt), "add", "-A"], check=True)
-    diff = subprocess.run(["git", "-C", str(wt), "diff", "--cached", "--quiet"])
-    if diff.returncode != 0:
+    for cfg_args in (["config", "user.name", "oracle-megacatalog"],
+                     ["config", "user.email", "oracle-megacatalog@local"],
+                     ["add", "-A"]):
+        r = _git(["-C", str(wt), *cfg_args])
+        if r.returncode != 0:
+            _publish_fail(f"git {cfg_args[0]} rc={r.returncode}")
+    diff = _git(["-C", str(wt), "diff", "--cached", "--quiet"])
+    if diff.returncode not in (0, 1):
+        _publish_fail(f"git diff rc={diff.returncode}")
+    if diff.returncode == 1:
         label = ("[" + MC_CATALOG + "] ") if MC_CATALOG else ""
-        subprocess.run(["git", "-C", str(wt), "commit", "-m", "report: " + label + req_id + " (" + status["updated_at"] + ")"], check=True)
-        subprocess.run(["git", "-C", str(wt), "push", "--force", "origin", "server-status"], check=True)
+        r = _git(["-C", str(wt), "commit", "-m", "report: " + label + req_id + " (" + status["updated_at"] + ")"])
+        if r.returncode != 0:
+            _publish_fail(f"git commit rc={r.returncode}")
+        # Lease по ожидаемому SHA: если удалённая ветка сдвинулась, push отклоняется.
+        # Никакого обычного --force и никакого повтора с новым SHA.
+        p = _git(["-C", str(wt), "push", f"--force-with-lease={PUBLISH_REF}:{expected_sha}",
+                  "origin", PUBLISH_BRANCH])
+        if p.returncode != 0:
+            stderr = p.stderr or ""
+            _publish_fail(f"push rc={p.returncode}: {stderr.strip()[-300:]}",
+                          lease_conflict="stale info" in stderr)
     print("REPORT_PUBLISHED:", req_id, "catalog:", MC_CATALOG or "main")
-except subprocess.CalledProcessError as _exc:
-    # P1-C: отдельный код для сбоя commit/push (снимок уже сформирован). Git-команды не менялись.
-    print("PUBLISH_GIT_FAILED:", _exc.cmd[:3], file=sys.stderr)
-    sys.exit(6)
+except OSError as _exc:
+    # Сбой файловых операций на этапе публикации (копия в worktree): статусы не менялись.
+    _publish_fail(f"файловая операция: {type(_exc).__name__}")

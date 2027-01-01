@@ -23,6 +23,7 @@ MEGA = Path(__file__).resolve().parents[1]
 PUBLISH = MEGA / "scripts" / "publish-run-report.py"
 EXPORT_MJS = MEGA / "scripts" / "export-approved-dataset.mjs"
 
+FAKE_SHA = "a" * 40  # ожидаемое состояние удалённой server-status (ls-remote / rev-parse)
 FAKE_GIT = textwrap.dedent('''\
     #!{py}
     import json, os, sys
@@ -30,6 +31,9 @@ FAKE_GIT = textwrap.dedent('''\
     args = sys.argv[1:]
     with open(os.environ["FAKE_GIT_LOG"], "a", encoding="utf-8") as f:
         f.write(json.dumps(args, ensure_ascii=False) + "\\n")
+    if args[:1] == ["ls-remote"]:
+        sys.stdout.write("{sha}\\trefs/heads/server-status\\n")
+        sys.exit(0)
     if args[:1] == ["clone"]:
         dest = Path(args[-1])
         (dest / ".git").mkdir(parents=True, exist_ok=True)
@@ -37,6 +41,9 @@ FAKE_GIT = textwrap.dedent('''\
         sys.exit(0)
     if args[:1] == ["-C"]:
         wt, sub = args[1], args[2:]
+        if sub[:2] == ["rev-parse", "HEAD"]:
+            sys.stdout.write("{sha}\\n")
+            sys.exit(0)
         if sub[:1] == ["init"]:
             (Path(wt) / ".git").mkdir(parents=True, exist_ok=True)
         if sub[:2] == ["diff", "--cached"]:
@@ -57,7 +64,7 @@ class PublishFixture(unittest.TestCase):
         self.bin.mkdir()
         for name, body in (("git", FAKE_GIT), ("rsync", FAKE_RSYNC)):
             p = self.bin / name
-            p.write_text(body.format(py=sys.executable), encoding="utf-8")
+            p.write_text(body.format(py=sys.executable, sha=FAKE_SHA), encoding="utf-8")
             p.chmod(p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         self.root = self.tmp / "root"          # MC_ROOT: живой код (минимум файлов)
         (self.root / "scripts").mkdir(parents=True)
