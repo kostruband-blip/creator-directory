@@ -78,6 +78,7 @@ class RunRequestedBatchDoneTests(unittest.TestCase):
         venv_bin.mkdir(parents=True)
         os.symlink(sys.executable, venv_bin / "python")
         shutil.copy(HELPER, self.mc / "scripts" / "batch_run_state.py")
+        shutil.copy(ROOT / "scripts" / "batch_alert.py", self.mc / "scripts" / "batch_alert.py")
         (self.mc / "scripts" / "publish-run-report.py").write_text(STUB_PUBLISH, encoding="utf-8")
         self._exe(self.mc / "scripts" / "run-batch.sh", STUB_BATCH)
         (self.mc / "deploy" / "batch-request.json").write_text(
@@ -176,13 +177,14 @@ class RunRequestedBatchDoneTests(unittest.TestCase):
     # --- 2. ненулевой код партии ---
 
     def test_nonzero_batch_rc_no_done_and_retry_allowed(self):
-        r1 = self.run_script(BATCH_RC_STUB="4", PUB_RC="0")
+        # Явно 2 попытки: дефолт теперь 1 (см. test_default_limit_exhausts_after_first_failure).
+        r1 = self.run_script(BATCH_RC_STUB="4", PUB_RC="0", MC_BATCH_MAX_ATTEMPTS="2")
         self.assertEqual(r1.returncode, 4, r1.stdout + r1.stderr)
         self.assertIsNone(self.done_value())
         st = self.state_value()
         self.assertEqual((st["state"], st["outcome"], st["attempts"]), ("finished", "failed", 1))
 
-        r2 = self.run_script(BATCH_RC_STUB="0", PUB_RC="0")
+        r2 = self.run_script(BATCH_RC_STUB="0", PUB_RC="0", MC_BATCH_MAX_ATTEMPTS="2")
         self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
         self.assertEqual(len(self.batch_calls()), 2)               # повтор разрешён
         self.assertIn("action=RETRY attempt=2", r2.stdout)
@@ -191,9 +193,9 @@ class RunRequestedBatchDoneTests(unittest.TestCase):
     def test_retry_limit_stops_repeated_failures(self):
         # Cron каждые 2 минуты: после исчерпания лимита партия не перезапускается.
         for _ in range(2):
-            r = self.run_script(BATCH_RC_STUB="4", PUB_RC="0")
+            r = self.run_script(BATCH_RC_STUB="4", PUB_RC="0", MC_BATCH_MAX_ATTEMPTS="2")
             self.assertEqual(r.returncode, 4, r.stdout + r.stderr)
-        r3 = self.run_script(BATCH_RC_STUB="0", PUB_RC="0")
+        r3 = self.run_script(BATCH_RC_STUB="0", PUB_RC="0", MC_BATCH_MAX_ATTEMPTS="2")
         self.assertEqual(r3.returncode, 0, r3.stdout + r3.stderr)
         self.assertIn("reason=retry_exhausted", r3.stdout)
         self.assertEqual(len(self.batch_calls()), 2)
@@ -208,7 +210,8 @@ class RunRequestedBatchDoneTests(unittest.TestCase):
     # --- 3. SIGTERM / SIGKILL посреди партии ---
 
     def _interrupt_and_recover(self, sig):
-        proc = self.popen_script(BATCH_RC_STUB="0", PUB_RC="0",
+        # MC_BATCH_MAX_ATTEMPTS=2: при дефолте 1 прерванная партия уходит в EXHAUSTED (см. отчёт).
+        proc = self.popen_script(BATCH_RC_STUB="0", PUB_RC="0", MC_BATCH_MAX_ATTEMPTS="2",
                                  BATCH_WAIT_FILE=str(self.tmp / "never-released"))
         self.wait_started(proc)
         os.killpg(proc.pid, sig)                                   # вся группа: скрипт, tee и партия
@@ -220,7 +223,7 @@ class RunRequestedBatchDoneTests(unittest.TestCase):
 
         # Следующий запуск: flock свободен, state=started → восстановление и успешное завершение.
         self.started.unlink()
-        r2 = self.run_script(BATCH_RC_STUB="0", PUB_RC="0")
+        r2 = self.run_script(BATCH_RC_STUB="0", PUB_RC="0", MC_BATCH_MAX_ATTEMPTS="2")
         self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
         self.assertIn("action=RECOVER attempt=2", r2.stdout)
         self.assertEqual(self.done_value(), REQ_ID)
