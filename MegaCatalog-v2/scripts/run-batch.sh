@@ -163,7 +163,9 @@ elif [ -n "$_ds_sha" ] && [ "$_ds_sha" = "$_prev_sha" ] && [ "$_prev_status" = "
   echo "DEPLOY_SKIPPED_UNCHANGED: dataset unchanged"
 else
   # B.2: реальный деплой. Ошибки Vercel CLI не маскируем || true.
-  _deploy_out="$("$MC_PYTHON" - "$SITE" "$VERCEL_PROJECT" "$VERCEL_TOKEN" <<'PYEOF'
+  # Ненулевой код CLI не должен обрывать скрипт под set -e до записи статуса failed:
+  # присваивание выполняется в условии if, код берётся из else.
+  if _deploy_out="$("$MC_PYTHON" - "$SITE" "$VERCEL_PROJECT" "$VERCEL_TOKEN" <<'PYEOF'
 import subprocess, sys
 site, project, token = sys.argv[1:4]
 cmd = ["npx", "--yes", "vercel", "--cwd", site, "--prod", "--yes",
@@ -172,8 +174,11 @@ p = subprocess.run(cmd, capture_output=True, text=True)
 sys.stdout.write((p.stdout or "") + (p.stderr or ""))
 sys.exit(p.returncode)
 PYEOF
-)"
-  _deploy_rc=$?
+)"; then
+    _deploy_rc=0
+  else
+    _deploy_rc=$?
+  fi
   if [ $_deploy_rc -ne 0 ]; then
     _write_status "failed" "" "" "false" "vercel deploy failed (rc=$_deploy_rc)"
     echo "DEPLOY_FAILED: rc=$_deploy_rc"
@@ -185,8 +190,8 @@ PYEOF
   _dep_info="$(printf '%s\n' "$_deploy_out" | "$MC_PYTHON" "$MC_ROOT/scripts/parse_deploy_output.py")"
   _dep_id="${_dep_info%%$'\t'*}"
   _dep_url="${_dep_info#*$'\t'}"
-  # B.6: проверка живой страницы ${SITE_ORIGIN}/ru/: HTTP 200 и нет
-  # x-vercel-error: NOT_FOUND.
+  # B.6: проверка живой страницы ${SITE_ORIGIN}/ru/: HTTP 200, нет NOT_FOUND в теле
+  # и нет заголовка x-vercel-error.
   _verify_ok="$("$MC_PYTHON" - "$SITE_ORIGIN" <<'PYEOF'
 import sys, urllib.request
 origin = sys.argv[1].rstrip("/")
@@ -196,7 +201,13 @@ try:
     with urllib.request.urlopen(req, timeout=30) as r:
         body = (r.read(512) or b"").decode("utf-8", errors="replace")
         not_found = "NOT_FOUND" in body
-        print("true" if (r.status == 200 and not not_found) else "false")
+        # x-vercel-error — фактический заголовок ответа Vercel: любое непустое значение
+        # (в т.ч. NOT_FOUND) означает ошибку на стороне платформы, даже при HTTP 200.
+        vercel_error = (r.headers.get("x-vercel-error") or "").strip()
+        if vercel_error:
+            sys.stderr.write(f"x-vercel-error={vercel_error}\n")
+        ok = r.status == 200 and not not_found and not vercel_error
+        print("true" if ok else "false")
 except Exception:
     print("false")
 PYEOF
