@@ -1437,5 +1437,59 @@ class NamedDeliveryCasesTests(unittest.TestCase):
         self.assertNotEqual(classify_price([claim("c7d", "Бесплатная доставка и возврат.")]), "free")
 
 
+
+def _wonder_fact(cid, statement, excerpt):
+    """Реальные pricing-claims wonder-workshop-dash-robot из снимка server-status fd30ee40
+    (latest/kids-products/raw/approved/wonder-workshop-dash-robot/20270101-023017-977618).
+    Текст цитаты дословный; вердикт semantic-assessments.json — entailed."""
+    return {"id": cid, "category": "pricing", "evidenceClass": "fact", "semanticAssessment": "entailed",
+            "statement": statement, "excerpt": excerpt, "quote": excerpt, "url": "https://example.com/pricing"}
+
+
+WONDER_FREE_TIER = _wonder_fact(
+    "clm-beeb6cd38646",
+    "Базовый тарифный план Make Wonder Free Tier предоставляется бесплатно для использования до 35 учениками, 1 учителем и в 1 классе.",
+    "Make Wonder Free Tier Free - Up to 35 Students 1 Teacher 1 Classroom")
+WONDER_PAID_PERIODS = [
+    _wonder_fact("clm-123cd4350b0d",
+                 "План Make Wonder STEM Homeschool стоит 125 долларов в год и рассчитан на срок до 5 учеников и 1 учителя или родителя.",
+                 "Make Wonder STEM Homeschool $ 125 Year Up to 5 Students 1 Teacher/Parent 1 Classroom of 5 Students"),
+    _wonder_fact("clm-a900fbf82e97",
+                 "План Make Wonder STEM Classroom стоит 199 долларов в год и рассчитан на 1 учителя и до 35 учеников в одном классе.",
+                 "Make Wonder STEM Classroom $ 199 Year Up to 35 Students 1 Teacher 1 Classroom of 35 Students"),
+    _wonder_fact("clm-c7d3bc4ef9b0",
+                 "Тарифный план Make Wonder STEM Center стоит 1,495 долларов в год и поддерживает до 300 учеников и до 3 учителей во всех классах.",
+                 "Make Wonder STEM Center $ 1,495 Year Up to 300 Students Up to 3 Teachers All Classrooms"),
+]
+
+
+class PaidPeriodTierTests(unittest.TestCase):
+    """Платные периоды вида «$ 125 Year» при бесплатном тарифе дают freemium (регрессия wonder-workshop-dash-robot)."""
+
+    def test_wonder_real_quotes_with_free_tier_are_freemium(self):
+        self.assertEqual(classify_price([WONDER_FREE_TIER] + WONDER_PAID_PERIODS), "freemium")
+
+    def test_wonder_free_tier_alone_stays_free(self):
+        self.assertEqual(classify_price([WONDER_FREE_TIER]), "free")
+
+    def test_wonder_paid_periods_without_free_are_not_free_or_paid(self):
+        self.assertEqual(classify_price(WONDER_PAID_PERIODS), "unknown")
+
+    def test_wonder_paid_period_claims_carry_paid_plans_signal(self):
+        for f in WONDER_PAID_PERIODS:
+            with self.subTest(claim=f["id"]):
+                s = _classify_claim(f)
+                self.assertTrue(s["paid_plans"])
+                self.assertFalse(s["mandatory_payment"])
+
+    def test_period_with_per_or_slash_is_not_matched_by_new_rule(self):
+        # «per month» и «/year» сохраняют прежнюю классификацию (paid_weak), без paid_plans.
+        for statement in ("Pro plan is $5 per month.", "Pro plan costs $5/year."):
+            with self.subTest(statement=statement):
+                s = _classify_claim({"statement": statement, "excerpt": statement, "evidenceClass": "fact"})
+                self.assertFalse(s["paid_plans"])
+                self.assertTrue(s["paid_weak"])
+
+
 if __name__ == "__main__":
     unittest.main()
