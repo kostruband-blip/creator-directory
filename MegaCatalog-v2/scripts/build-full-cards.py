@@ -45,7 +45,7 @@ from scripts.price_classifier import (
     detect_price, PRICE_LABELS,
     classify_product_type, resolve_item_kind, validate_category_for_profile,
 )
-import html, json, os, pathlib, re, shutil, sys
+import html, json, os, pathlib, re, shutil, sys, traceback
 
 # Декларативные вкладки витрины из профиля (storefront.tabs).
 # Группировочный слой — build-full-cards.py (не src/lib/*): вкладки задаются
@@ -574,31 +574,122 @@ def _resolve_card_stage_fields(raw, facts):
     cat = _ready_category(raw) or detect_cat(raw)
     return {"product_type": _ptype, "kind": _kind, "price": price, "category": cat}
 
+# --- PR-8: ошибки карточек: CardDataError (ожидаемые), CARD_ERROR (неожиданные), статистика ---
+class CardDataError(ValueError):
+    """Ожидаемая ошибка данных отдельной карточки: карточка пропускается (CARD_SKIPPED)."""
+
+
+CARD_STATS = {"skipped": 0, "errors": 0, "optional_missing": 0}
+
+
+def _safe_msg(exc, limit=200):
+    s = " ".join(str(exc).split())
+    return s if len(s) <= limit else s[:limit] + "…"
+
+
+def _note_optional(slug, section, reason, seen):
+    """Необязательный раздел отсутствует или повреждён: диагностика и счётчик (один раз на раздел)."""
+    if section in seen:
+        return
+    seen.add(section)
+    CARD_STATS["optional_missing"] += 1
+    print(f"OPTIONAL_MISSING {slug}: section={section} reason={reason}", file=sys.stderr)
+
+
+def _optional_list(slug, section, value, seen):
+    """Список словарей из необязательного раздела. Повреждённые элементы отбрасываются с диагностикой."""
+    if value is None:
+        _note_optional(slug, section, "absent", seen)
+        return []
+    if not isinstance(value, list):
+        _note_optional(slug, section, f"invalid_type:{type(value).__name__}", seen)
+        return []
+    items = [x for x in value if isinstance(x, dict)]
+    if len(items) != len(value):
+        _note_optional(slug, section, f"dropped_items:{len(value) - len(items)}", seen)
+    return items
+
+
+def _optional_faq(slug, value, seen):
+    """FAQ: словари с вопросом или непустые строки; остальное отбрасывается с диагностикой."""
+    if value is None:
+        _note_optional(slug, "faq", "absent", seen)
+        return []
+    if not isinstance(value, list):
+        _note_optional(slug, "faq", f"invalid_type:{type(value).__name__}", seen)
+        return []
+    out = []
+    for x in value:
+        if isinstance(x, dict) and str(x.get("q") or "").strip():
+            out.append(x)
+        elif isinstance(x, str) and x.strip():
+            out.append(x)
+        else:
+            _note_optional(slug, "faq", "dropped_items", seen)
+    return out
+
+
+def _uc_clean(slug, uc, seen):
+    """Сценарий: если workflow не список, шаги не выводятся (пустой список), раздел помечается."""
+    wf = uc.get("workflow")
+    if wf is not None and not isinstance(wf, list):
+        _note_optional(slug, "use_cases.workflow", f"invalid_type:{type(wf).__name__}", seen)
+        return dict(uc, workflow=[])
+    return uc
+
+
 cards = []
 for raw in ds.get("items") or []:
     _log_slug = str(raw.get("slug") or raw.get("id") or "?") if isinstance(raw, dict) else "?"
-    # Изоляция карточки: сбой одной карточки (например, категория вне профиля)
-    # не останавливает сборку всей витрины. Причина пишется в лог; файлы уже
-    # опубликованной карточки не удаляются.
+    # Изоляция карточки: ожидаемые ошибки данных — CardDataError → CARD_SKIPPED (код выхода не меняется);
+    # неожиданные исключения — CARD_ERROR с traceback и errors>0 (сборка остальных продолжается для
+    # диагностики, но скрипт завершится ненулевым кодом и частичный результат не публикуется).
+    # Необязательные разделы (use_cases, alternatives, faq, редакционные списки) при повреждении
+    # не исключают основную карточку: пишется OPTIONAL_MISSING и растёт optional_missing.
+    seen = set()
     try:
+        if not isinstance(raw, dict):
+            raise CardDataError("item_not_object")
+        _slug_val = raw.get("slug") or raw.get("id")
+        if not isinstance(_slug_val, str) or not _slug_val.strip():
+            raise CardDataError("missing_slug")
+        slug = _slug_val.strip()
+        if "/" in slug or "\\" in slug or slug in (".", ".."):
+            raise CardDataError(f"invalid_slug:{slug!r}")
         facts, sources = raw.get("facts") or [], raw.get("sources") or []
-        slug = str(raw.get("slug") or raw.get("id"))
+        if not isinstance(facts, list) or not all(isinstance(f, dict) for f in facts):
+            raise CardDataError("invalid_facts")
+        if not isinstance(sources, list) or not all(isinstance(s, dict) for s in sources):
+            raise CardDataError("invalid_sources")
         name = str(raw.get("name") or raw.get("itemName") or slug)
         # Ordered stages: (1) product_type -> (2) kind -> (3) price ->
         # (4) profile category -> (5) card/badges -> (6) pre-render check.
         _stage = _resolve_card_stage_fields(raw, facts)
         _ptype, _kind, price, cat = _stage["product_type"], _stage["kind"], _stage["price"], _stage["category"]
+        if price not in PRICE_LBL:
+            raise CardDataError(f"invalid_price:{price!r}")
         _cat_check = validate_category_for_profile(cat, STOREFRONT_TABS, stage="card")
         if STOREFRONT_TABS and not _cat_check["valid"]:
-            raise ValueError(f"Category '{cat}' is invalid for active profile '{mc_profile()}' (slug={slug})")
+            raise CardDataError(f"category_not_in_profile:{cat!r} profile={mc_profile()}")
         lead = clean_lead(raw, facts)
         ed = raw.get("editorial") or {}
+        if not isinstance(ed, dict):
+            _note_optional(slug, "editorial", f"invalid_type:{type(ed).__name__}", seen)
+            ed = {}
         off_url = safe_url(raw.get("url") or next((s.get("url") for s in sources if s.get("type") == "official"), ""))
         caps = [f for f in facts if f.get("category") == "capability"]
         pr_rows = [f for f in facts if f.get("category") in {"pricing", "limit"}]
         cavs = [f for f in facts if f.get("category") == "caveat"]
-        pros = ed.get("pros") or [f.get("statement") for f in caps[:3]]
-        cons = ed.get("tradeoffs") or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]]
+        _ed_pros = ed.get("pros")
+        if _ed_pros is not None and not isinstance(_ed_pros, list):
+            _note_optional(slug, "editorial.pros", f"invalid_type:{type(_ed_pros).__name__}", seen)
+            _ed_pros = None
+        _ed_cons = ed.get("tradeoffs")
+        if _ed_cons is not None and not isinstance(_ed_cons, list):
+            _note_optional(slug, "editorial.tradeoffs", f"invalid_type:{type(_ed_cons).__name__}", seen)
+            _ed_cons = None
+        pros = _ed_pros or [f.get("statement") for f in caps[:3]]
+        cons = _ed_cons or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]]
         parts = [
             f'<nav class="mc-crumb"><a href="/ru/">← Все инструменты</a><span class="mc-crumb-sep">›</span><span>{esc(CAT_LBL.get(cat, cat))}</span></nav><main>',
             f'<div class="badges"><span class="b">{esc(CAT_LBL.get(cat, cat))}</span><span class="b p-{price}">{esc(PRICE_LBL[price])}</span></div>',
@@ -617,12 +708,15 @@ for raw in ds.get("items") or []:
             parts.append(f'<div class="verdict"><strong>Кому подойдёт:</strong> {esc(_fix_lead(ed["verdict"]))}</div>')
         _uc_data, _uc_status, _uc_reason = _load_use_cases_status(slug, raw.get('runId') or raw.get('run_id'))
         print(f'USE_CASES_STATUS {slug}: use_cases_status={_uc_status} use_cases_reason={_uc_reason}', file=sys.stderr)
-        _sup_ucs = [x for x in (_uc_data.get('use_cases') or []) if _is_verified_use_case(x)]
+        if _uc_status != USE_CASES_LOADED:
+            _note_optional(slug, "use_cases", _uc_reason, seen)
+        _uc_list = [_uc_clean(slug, x, seen) for x in _optional_list(slug, "use_cases", _uc_data.get("use_cases"), seen)]
+        _sup_ucs = [x for x in _uc_list if _is_verified_use_case(x)]
         if _sup_ucs:
             parts.append('<h2>Какие задачи решает</h2><ul class="clean">' + ''.join(f'<li>{esc(x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
             parts.append('<h2>Как это помогает</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(x.get("target_user") or "")}:</strong> {esc(x.get("expected_output") or x.get("problem"))}</li>' for x in _sup_ucs) + '</ul>')
             parts.append('<h2>Как это работает по шагам</h2>' + ''.join('<ol class="clean">' + ''.join(f'<li>{esc(st)}</li>' for st in _clean_steps(x)) + '</ol>' for x in _sup_ucs))
-        _par_ucs = [x for x in (_uc_data.get('use_cases') or []) if x.get('evidence_status') == 'partial']  # шаги НЕ выводятся: не подтверждены
+        _par_ucs = [x for x in _uc_list if x.get('evidence_status') == 'partial']  # шаги НЕ выводятся: не подтверждены
         if _par_ucs:
             # Честная пометка: шаги частично подтверждены по документации, но не все
             # шаги workflow проверены exact_quote — показываем как сценарии, не
@@ -632,7 +726,7 @@ for raw in ds.get("items") or []:
                 + (f'<p class="meta">{esc(x.get("target_user") or "")}: {esc(x.get("expected_output") or "")}</p>' if (x.get("target_user") or x.get("expected_output")) else '')
                 for x in _par_ucs
             ))
-        _alts = _uc_data.get('alternatives') or []
+        _alts = _optional_list(slug, "alternatives", _uc_data.get("alternatives"), seen)
         if _alts:
             parts.append('<h2>Альтернативы и сравнение</h2><ul class="clean">' + ''.join(f'<li><strong>{esc(a.get("name"))}:</strong> {esc(a.get("note") or "")}</li>' for a in _alts) + '</ul>')
         if caps:
@@ -656,8 +750,9 @@ for raw in ds.get("items") or []:
                 # A/B/C: опыт пользователя помечен отдельно от подтверждённого факта (doc §разделение факта и опыта)
                 badge = '<div class="exp-badge">Опыт пользователя · не гарантия</div>' if f.get("evidenceClass") == "experience" else ""
                 parts.append(f'<article class="caveat">{badge}<div>{esc(f.get("statement"))}</div>{bq}<div class="meta">{esc(tp)}{(" · " + esc(dt)) if dt else ""}{lk}</div></article>')
-        if ed.get("faq"):
-            parts.append("<h2>Частые вопросы</h2>" + "".join(f'<details><summary>{esc(x.get("q"))}</summary><p>{esc(x.get("a"))}</p></details>' if isinstance(x, dict) else f'<p class="lead">{esc(x)}</p>' for x in ed["faq"]))
+        _faq = _optional_faq(slug, ed.get("faq"), seen)
+        if _faq:
+            parts.append("<h2>Частые вопросы</h2>" + "".join(f'<details><summary>{esc(x.get("q"))}</summary><p>{esc(x.get("a"))}</p></details>' if isinstance(x, dict) else f'<p class="lead">{esc(x)}</p>' for x in _faq))
         parts.append("<h2>Первоисточники и проверка</h2>")
         if ed.get("disclosure"):
             parts.append(f'<p class="meta">{esc(ed["disclosure"])}</p>')
@@ -675,8 +770,14 @@ for raw in ds.get("items") or []:
                   description=_item_desc, canonical=_item_canon, og_type="article"),
             encoding="utf-8")
         cards.append((slug, name, cat, price, lead, len(facts)))
+    except CardDataError as _cde:
+        CARD_STATS["skipped"] += 1
+        print(f"CARD_SKIPPED {_log_slug}: {type(_cde).__name__}: {_safe_msg(_cde)}", file=sys.stderr)
+        continue
     except Exception as _card_exc:
-        print(f"CARD_SKIPPED {_log_slug}: {type(_card_exc).__name__}: {_card_exc}", file=sys.stderr)
+        CARD_STATS["errors"] += 1
+        print(f"CARD_ERROR {_log_slug}: {type(_card_exc).__name__}", file=sys.stderr)
+        traceback.print_exception(type(_card_exc), _card_exc, _card_exc.__traceback__, file=sys.stderr)
         continue
 
 # Запись диагностики отказов use-cases рядом с экспортом (не в публичный site/).
@@ -729,6 +830,11 @@ _index_canon = _site_origin() + "/ru/"
     encoding="utf-8",
 )
 print("BUILT FULL CARDS:", len(cards), [c[0] for c in cards])
+print(f"CARD_STATS built={len(cards)} skipped={CARD_STATS['skipped']} errors={CARD_STATS['errors']} optional_missing={CARD_STATS['optional_missing']}")
+if CARD_STATS["errors"] > 0:
+    # Неожиданные ошибки: частичная сборка не публикуется (SEO, перевод и sitemap не запускаются).
+    print(f"CARD_BUILD_FAILED: errors={CARD_STATS['errors']}; частичный результат не публикуется", file=sys.stderr)
+    sys.exit(1)
 
 
 # MC_SEO_POST_HOOK
