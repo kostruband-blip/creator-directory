@@ -39,5 +39,7 @@ test("selectForExport принимает AUTO_APPROVED без изменения
 test("export-approved-dataset.mjs не дублирует строковое сравнение AUTO_APPROVED", () => {
   const src = readFileSync(new URL("../scripts/export-approved-dataset.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(src, /status\s*!==?\s*"AUTO_APPROVED"/);
-  assert.match(src, /isAutomaticallyApproved/);
+  // Решение принимает только selectForExport: прямой вызов isAutomaticallyApproved в экспорте — дубль.
+  assert.doesNotMatch(src, /isAutomaticallyApproved\(/);
+  assert.match(src, /selectForExport\(/);
 });
