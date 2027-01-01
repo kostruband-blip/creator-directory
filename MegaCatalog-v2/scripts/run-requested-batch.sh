@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-[ -f /home/ubuntu/mega_catalog/.deploy_lock ] && exit 0
+[ -f "${MC_DEPLOY_LOCK:-/home/ubuntu/mega_catalog/.deploy_lock}" ] && exit 0
 
 # Multi-catalog: пути и профиль — из env с дефолтами, защищающими текущий каталог.
 MC_ROOT="${MC_ROOT:-/opt/megacatalog}"
 export MC_ROOT
 
-REPO=/opt/creator-directory-git
+REPO="${MC_REPO_GIT:-/opt/creator-directory-git}"
 REQ="$REPO/MegaCatalog-v2/deploy/batch-request.json"
 REQ_MC="$MC_ROOT/deploy/batch-request.json"
 
@@ -27,7 +27,20 @@ chmod +x "$MC_ROOT"/scripts/*.sh
 # Запускаем ДО разбора полей — scheduler может dispatch'нуть заявку в $REQ_MC.
 if [ -f "$MC_ROOT/scripts/scheduler.py" ]; then
   mkdir -p "$MC_ROOT/data"
-  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$REQ_MC" 2>&1 | tee -a "$MC_ROOT/data/scheduler.log" || true
+  _sched_start=$(date -u +%FT%TZ)
+  echo "SCHEDULER_START: script=scheduler.py started=$_sched_start" | tee -a "$MC_ROOT/data/scheduler.log"
+  # Код берём у scheduler.py (PIPESTATUS[0]), а не у tee. Без || true: ненулевой код
+  # явно логируется и останавливает запуск (заявка не разбирается при неизвестном состоянии
+  # планировщика; следующий запуск по расписанию попробует снова). SCHEDULER_SKIP — штатный код 0.
+  set +e
+  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$REQ_MC" 2>&1 | tee -a "$MC_ROOT/data/scheduler.log"
+  _sched_rc=${PIPESTATUS[0]}
+  set -e
+  if [ "$_sched_rc" -ne 0 ]; then
+    echo "SCHEDULER_FAILED: rc=$_sched_rc started=$_sched_start finished=$(date -u +%FT%TZ) (запуск остановлен)" | tee -a "$MC_ROOT/data/scheduler.log"
+    exit "$_sched_rc"
+  fi
+  echo "SCHEDULER_DONE: rc=0 started=$_sched_start finished=$(date -u +%FT%TZ)" | tee -a "$MC_ROOT/data/scheduler.log"
 fi
 # scheduler писал в $REQ_MC; если он его не создал/не перезаписал — берём из REPO.
 _REQ_FINAL="$REQ_MC"
@@ -152,6 +165,27 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
   chown -R ubuntu:ubuntu \"$MC_DATA\" 2>/dev/null || true
   # A.3 + изоляция: передаем все переменные каталога, чтобы publish-run-report.py
   # не откатывался к дефолтам основного каталога (profile=saas, exports основного).
-  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\" || true
-  exit \"\$BATCH_RC\"
+  # PR-4: публикация обязательна. Без || true: код publish-run-report.py (PIPESTATUS[0])
+  # фиксируется в логе; при ошибке итог RUN_RESULT не ok и выход ненулевой.
+  _pub_start=\$(date -u +%FT%TZ)
+  echo \"PUBLISH_START: name=publish-run-report.py request_id=$REQ_ID catalog=${MC_CATALOG:-main} started=\$_pub_start\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  set +e
+  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\" 2>&1 | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  _pub_rc=\${PIPESTATUS[0]}
+  _pub_end=\$(date -u +%FT%TZ)
+  if [ \"\$_pub_rc\" -eq 0 ]; then
+    echo \"PUBLISH_CONFIRMED: request_id=$REQ_ID rc=0 started=\$_pub_start finished=\$_pub_end\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  else
+    echo \"PUBLISH_FAILED: request_id=$REQ_ID rc=\$_pub_rc started=\$_pub_start finished=\$_pub_end\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  fi
+  if [ \"\$BATCH_RC\" -ne 0 ]; then
+    echo \"RUN_RESULT: failed batch_rc=\$BATCH_RC publish_rc=\$_pub_rc request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+    exit \"\$BATCH_RC\"
+  fi
+  if [ \"\$_pub_rc\" -ne 0 ]; then
+    echo \"RUN_RESULT: failed publish_rc=\$_pub_rc request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+    exit \"\$_pub_rc\"
+  fi
+  echo \"RUN_RESULT: ok request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  exit 0
 "
