@@ -464,6 +464,21 @@ class PinnedRegistryTests(unittest.TestCase):
         self.assertEqual(detect_price(raw, facts), "unknown")
         self.assertEqual(classify_price(facts), "unknown")
 
+    def test_detect_price_equals_classify_price_without_precheck(self):
+        # detect_price больше не агрегирует сигналы отдельно: противоречие free + mandatory
+        # обрабатывает classify_price (_classify_from_signals). Результаты обязаны совпадать.
+        raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
+        sets = [
+            [],
+            [claim("f1", "The product is free.")],
+            [claim("f1", "The product requires payment.")],
+            [claim("f1", "The product is free."), claim("f2", "The product requires payment.")],
+            [claim("f1", "The product is free."), claim("f2", "Paid plans are available.")],
+        ]
+        for facts in sets:
+            self.assertEqual(detect_price(raw, facts), classify_price(facts), facts)
+        self.assertEqual(detect_price(raw, sets[3]), "unknown")
+
     def test_pinned_slug_free_with_paid_plans_freemium(self):
         # Pinned slug + подтверждённый free claim + paid plans → freemium.
         raw = {"name": "Thumbnail Title Lab", "slug": "thumbnail-title-lab"}
