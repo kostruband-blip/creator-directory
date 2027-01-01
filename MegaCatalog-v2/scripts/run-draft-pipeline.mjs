@@ -6,6 +6,7 @@ import { sanitizeFaqList } from "./faq-sanitize.mjs";
 import { ensureCurrentEditorial, runEditorialRetry, readEditorialState, writeJsonAtomic, EDITORIAL_VALIDATION_FAILURE_CODE } from "./editorial-run-guard.mjs";
 import { checkEditorialFields } from "./editorial-checks.mjs";
 import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
+import { TRUST_CHECK_FAILED } from "./publication-selection.mjs";
 import { defaultPython } from "./python-interpreter.mjs";
 import { decideApproval } from "./approval-decision.mjs";
 import { buildSemanticFields, SEMANTIC_STATUS, summarizeSemanticAssessments } from "./semantic-state.mjs";
@@ -219,7 +220,18 @@ for (const entry of entries) {
     fc.verifyClaim(c, evidence, sources, today, verdictForVerifyClaim(sem, runDir, c.id))
   );
   // Тот же доверенный набор, что у editorial_writer.py и экспорта (trusted_claim_ids).
-  const trustedIds = new Set(loadTrustedClaimIds(runDir));
+  // null — технический сбой проверки доверия: карантин до редактора (без AUTO_APPROVED).
+  // [] — штатный пустой набор: поведение прежнее (untrusted_source_materials).
+  const trustedList = loadTrustedClaimIds(runDir);
+  if (trustedList === null) {
+    console.log(`TRUST_CHECK_FAILED: ${slug} — ${TRUST_CHECK_FAILED}`);
+    writeJsonAtomic(path.join(runDir, "draft-report.json"), {
+      slug, itemName: item.name, runId: latest, evaluatedAt: nowIso, reviewer: "auto_policy",
+      status: "QUARANTINED", reason: TRUST_CHECK_FAILED, publishable: false,
+    });
+    continue;
+  }
+  const trustedIds = new Set(trustedList);
   const supportedClaims = selectTrustedSupportedClaims(checked, trustedIds);
   const supportedIdSet = new Set(supportedClaims.map((c) => c.id));
   const rejectedClaims = checked

@@ -38,3 +38,14 @@ export function selectForExport(
   }
   return { accepted: true, reasons };
 }
+
+// Отказ по технически неподтверждённому доверию (loadTrustedClaimIds вернул null).
+// Проверяется независимо от MC_REQUIRE_PUBLICATION_GATE: AUTO_APPROVED не спасает кандидата.
+export const TRUST_CHECK_FAILED = "trust_check_failed";
+
+export function trustRejection(rep, publication) {
+  if (rep?.reason === TRUST_CHECK_FAILED || publication?.reason === TRUST_CHECK_FAILED) {
+    return { accepted: false, reasons: [TRUST_CHECK_FAILED] };
+  }
+  return null;
+}
