@@ -1,4 +1,12 @@
-# CreatorDirectory
+# CreatorDirectory (legacy project)
+
+> **Важно:** этот корневой README относится к прежнему CreatorDirectory — отдельному статическому каталогу в корне репозитория. Он не является инструкцией по разработке или запуску `MegaCatalog-v2/`. Для нового проекта используйте [MegaCatalog-v2/README.md](MegaCatalog-v2/README.md) и [MegaCatalog-v2/AGENTS.md](MegaCatalog-v2/AGENTS.md).
+
+Документация и команды ниже относятся только к legacy CreatorDirectory. Их нельзя переносить на MegaCatalog-v2: у проектов разные структуры, пайплайны, данные и механизмы публикации.
+
+Если вы работаете с MegaCatalog-v2, не используйте старые команды из этого документа, включая `auto_update_directory.py`, `build_seo.py`, старые GitHub Actions, настройки Vercel и инструкции по монетизации. Они описывают корневой legacy-проект.
+
+---
 
 Нишевый каталог **AI-инструментов и Telegram-ботов для авторов YouTube, TikTok, Reels и Telegram-каналов**.
 Статический сайт без сборщиков (HTML + CSS + vanilla JS), хостинг — бесплатный Vercel, автопополнение — GitHub Actions + Gemini.

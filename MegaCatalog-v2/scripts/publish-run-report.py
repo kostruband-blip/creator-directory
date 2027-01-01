@@ -1,4 +1,13 @@
-import datetime as dt, json, os, pathlib, shutil, subprocess, sys
+import datetime as dt, json, os, pathlib, re, shutil, subprocess, sys
+
+# Модуль снимка датасета (побайтовая копия, SHA-256, проверка контракта) — из корня проекта.
+_ROOT = str(pathlib.Path(__file__).resolve().parent.parent)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from scripts.dataset_snapshot import (  # noqa: E402
+    DatasetSnapshotError, dataset_items, read_dataset_once, resolve_exports_dir,
+    snapshot_metadata, write_snapshot_copy,
+)
 
 req_id = sys.argv[1] if len(sys.argv) > 1 else "manual"
 
@@ -7,17 +16,14 @@ MC_ROOT = pathlib.Path(os.environ.get("MC_ROOT", "/opt/megacatalog"))
 MC_DATA = pathlib.Path(os.environ.get("MC_DATA", "/var/lib/megacatalog"))
 MC_CATALOG = (os.environ.get("MC_CATALOG", "").strip() or "").strip()
 
-# C.1: изоляция по MC_CATALOG. Если MC_CATALOG задан и MC_EXPORTS_DIR не
-# передан явно — дефолтим /var/lib/megacatalog-<MC_CATALOG>/exports (как в
-# run-batch.sh). Иначе publish-run-report.py читает датасет основного каталога
-# (MC_ROOT/data/exports) и смешивает прогоны — это и была причина смешения в
-# c33fc89 (MC_CATALOG=kids-products → status.json с approved=28 saas-инструментов).
-if MC_CATALOG and "MC_EXPORTS_DIR" not in os.environ:
-    MC_EXPORTS_DIR = pathlib.Path(f"/var/lib/megacatalog-{MC_CATALOG}/exports")
-else:
-    MC_EXPORTS_DIR = pathlib.Path(os.environ.get("MC_EXPORTS_DIR", str(MC_ROOT / "data" / "exports")))
+# C.1 / PR-3: изоляция по MC_CATALOG. Пустая или пробельная MC_EXPORTS_DIR считается
+# не заданной: при MC_CATALOG — /var/lib/megacatalog-<MC_CATALOG>/exports, иначе
+# MC_ROOT/data/exports (тот же fallback, что в export-approved-dataset.mjs).
+MC_EXPORTS_DIR = resolve_exports_dir(os.environ, MC_ROOT, MC_CATALOG)
 
-out_root = pathlib.Path("/tmp/mc-status-export")
+# Рабочие каталоги снимка. MC_STATUS_WORK_DIR — только для изолированных тестов; по умолчанию /tmp.
+_WORK = pathlib.Path(os.environ.get("MC_STATUS_WORK_DIR") or "/tmp")
+out_root = _WORK / "mc-status-export"
 if out_root.exists():
     shutil.rmtree(out_root)
 # А namespace: для отдельного каталога всё идёт в latest/<catalog>/,
@@ -54,16 +60,18 @@ def copy_latest_run(slug: str, runs_root: pathlib.Path, bucket: str):
         if src.exists() and src.stat().st_size <= MAX_BYTES:
             shutil.copy2(src, dst / fn)
 
-ds_p = MC_EXPORTS_DIR / "auto-approved-dataset.json"
-ds = json.loads(ds_p.read_text(encoding="utf-8")) if ds_p.exists() else {}
-# AUD-09: schema gate на approved-dataset до использования.
-import pathlib as _p, sys as _s
-_root = str(_p.Path(__file__).resolve().parent.parent)
-if _root not in _s.path:
-    _s.path.insert(0, _root)
-from scripts.schema_version import validate_artifact_version as _validate_ds2
-_validate_ds2(ds, "approved-dataset")
-items = ds if isinstance(ds, list) else (ds.get("items") or [])
+# PR-3: датасет читается один раз в буфер; проверка JSON и контракта (approved-dataset)
+# без подмены на пустой объект; побайтовая копия с SHA-256 в exports/ снимка.
+# Любая ошибка — код 7 до коммита: run-batch.sh переводит его в SNAPSHOT_FAILED (exit 5).
+try:
+    ds_bytes, ds_sha256, ds_obj = read_dataset_once(MC_EXPORTS_DIR / "auto-approved-dataset.json")
+    _snap_copy = run_dir / "exports" / "auto-approved-dataset.json"
+    # Внутри: запись, fsync, закрытие, перечитывание и сверка SHA-256 с буфером.
+    write_snapshot_copy(ds_bytes, ds_sha256, _snap_copy)
+except DatasetSnapshotError as _exc:
+    print(f"SNAPSHOT_DATASET_INVALID: {_exc.reason}: {_exc.detail}", file=sys.stderr)
+    sys.exit(7)
+items = dataset_items(ds_obj)
 approved_slugs = [x.get("slug") for x in items if isinstance(x, dict) and x.get("slug")]
 
 approved_runs = []
@@ -127,6 +135,8 @@ status = {
     "request_id": req_id,
     "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "catalog": MC_CATALOG or "main",
+    # PR-3: полный SHA-256 и размер побайтовой копии датасета в снимке (старые снимки без поля — допустимы).
+    "dataset_snapshot": snapshot_metadata(len(ds_bytes), ds_sha256),
     "profile": MC_PROFILE_VAL,
     "vercel_deploy_status": _deploy_status.get("vercel_deploy_status"),
     "deployment_id": _deploy_status.get("deployment_id"),
@@ -309,53 +319,103 @@ if _http_src and _http_src.exists():
     encoding="utf-8",
 )
 
-wt = pathlib.Path("/tmp/mc-status-wt")
-if wt.exists():
-    shutil.rmtree(wt)
-subprocess.run(
-    ["git", "clone", "--depth", "1", "--branch", "server-status",
-     "git@creator-directory-mega:kostruband-blip/creator-directory.git", str(wt)],
-    check=False,
-)
-if not (wt / ".git").exists():
-    wt.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "-C", str(wt), "init", "-b", "server-status"], check=True)
-    subprocess.run(["git", "-C", str(wt), "remote", "add", "origin",
-                    "git@creator-directory-mega:kostruband-blip/creator-directory.git"], check=True)
+# PR-3 (безопасная публикация server-status).
+# 1) Ожидаемое состояние удалённой ветки фиксируется через `git ls-remote` ДО клонирования.
+# 2) Клонируется только существующая ветка. Сбой clone или отсутствие .git — выход с ошибкой;
+#    git init / remote add НЕ выполняются (иначе push создал бы новую историю).
+# 3) push только с --force-with-lease по ожидаемому SHA. Обычного --force нет, повтора с новым
+#    SHA нет. Конфликт lease или любой сбой git — код 6 (run-batch.sh: PUBLISH_STATUS_FAILED).
+PUBLISH_BRANCH = "server-status"
+PUBLISH_REF = "refs/heads/" + PUBLISH_BRANCH
+PUBLISH_REMOTE = "git@creator-directory-mega:kostruband-blip/creator-directory.git"
+PUBLISH_GIT_FAILED_EXIT = 6
 
-# Для отдельного каталога удалим только его подпапку, оставляя отчёт
-# основного каталога (и других каталогов) в server-status нетронутым.
-# Для основного каталога (MC_CATALOG="") удаляем только свои файлы в
-# latest/ — иначе переpublish основного каталога стирает сырые данные и
-# отчёты параллельных каталогов (latest/<catalog>/), как случилось с
-# kids-products при redeploy saas.
-target = wt / "latest"
-if MC_CATALOG:
-    target = target / MC_CATALOG
-    if target.exists():
-        shutil.rmtree(target)
-else:
-    # Основной каталог: удаляем только свои файлы в latest/, сохраняя
-    # подпапки других каталогов (latest/kids-products/ и т.д.).
-    latest_dir = wt / "latest"
-    if latest_dir.exists():
-        main_entries = {
-            "status.json", "run.log", "rejected-report.json", "sync-diff.txt",
-            "live-code", "live-manifest.json", "raw", "tab-suggestions.json",
-        }
-        for entry in latest_dir.iterdir():
-            if entry.name in main_entries:
-                if entry.is_dir():
-                    shutil.rmtree(entry)
-                else:
-                    entry.unlink()
-shutil.copytree(run_dir, target)
-subprocess.run(["git", "-C", str(wt), "config", "user.name", "oracle-megacatalog"], check=True)
-subprocess.run(["git", "-C", str(wt), "config", "user.email", "oracle-megacatalog@local"], check=True)
-subprocess.run(["git", "-C", str(wt), "add", "-A"], check=True)
-diff = subprocess.run(["git", "-C", str(wt), "diff", "--cached", "--quiet"])
-if diff.returncode != 0:
-    label = ("[" + MC_CATALOG + "] ") if MC_CATALOG else ""
-    subprocess.run(["git", "-C", str(wt), "commit", "-m", "report: " + label + req_id + " (" + status["updated_at"] + ")"], check=True)
-    subprocess.run(["git", "-C", str(wt), "push", "--force", "origin", "server-status"], check=True)
-print("REPORT_PUBLISHED:", req_id, "catalog:", MC_CATALOG or "main")
+
+def _publish_fail(message, *, lease_conflict=False):
+    tag = "PUBLISH_LEASE_CONFLICT" if lease_conflict else "PUBLISH_GIT_FAILED"
+    print(f"{tag}: {message}", file=sys.stderr)
+    sys.exit(PUBLISH_GIT_FAILED_EXIT)
+
+
+def _git(args):
+    """Один вызов git без check: вызывающий решает, что считать сбоем."""
+    try:
+        return subprocess.run(["git", *args], capture_output=True, text=True, check=False)
+    except OSError as exc:
+        _publish_fail(f"git не запускается ({type(exc).__name__})")
+
+
+try:
+    wt = _WORK / "mc-status-wt"
+    if wt.exists():
+        shutil.rmtree(wt)
+    ls = _git(["ls-remote", PUBLISH_REMOTE, PUBLISH_REF])
+    if ls.returncode != 0:
+        _publish_fail(f"ls-remote rc={ls.returncode}")
+    refs = [ln.split("\t") for ln in ls.stdout.splitlines() if ln.strip()]
+    if len(refs) != 1 or len(refs[0]) != 2 or refs[0][1] != PUBLISH_REF \
+            or not re.fullmatch(r"[0-9a-f]{40}", refs[0][0]):
+        _publish_fail(f"удалённая {PUBLISH_BRANCH} не найдена или ответ неожиданный")
+    expected_sha = refs[0][0]
+    cl = _git(["clone", "--depth", "1", "--branch", PUBLISH_BRANCH, PUBLISH_REMOTE, str(wt)])
+    if cl.returncode != 0:
+        _publish_fail(f"clone rc={cl.returncode}; публикация остановлена без создания истории")
+    if not (wt / ".git").exists():
+        _publish_fail("после clone нет .git; публикация остановлена без создания истории")
+    head = _git(["-C", str(wt), "rev-parse", "HEAD"])
+    if head.returncode != 0 or head.stdout.strip() != expected_sha:
+        _publish_fail("удалённая ветка изменилась между ls-remote и clone")
+
+    # Для отдельного каталога удалим только его подпапку, оставляя отчёт
+    # основного каталога (и других каталогов) в server-status нетронутым.
+    # Для основного каталога (MC_CATALOG="") удаляем только свои файлы в
+    # latest/ — иначе переpublish основного каталога стирает сырые данные и
+    # отчёты параллельных каталогов (latest/<catalog>/), как случилось с
+    # kids-products при redeploy saas.
+    target = wt / "latest"
+    if MC_CATALOG:
+        target = target / MC_CATALOG
+        if target.exists():
+            shutil.rmtree(target)
+    else:
+        # Основной каталог: удаляем только свои файлы в latest/, сохраняя
+        # подпапки других каталогов (latest/kids-products/ и т.д.).
+        latest_dir = wt / "latest"
+        if latest_dir.exists():
+            main_entries = {
+                "status.json", "run.log", "rejected-report.json", "sync-diff.txt",
+                "live-code", "live-manifest.json", "raw", "tab-suggestions.json", "exports",
+            }
+            for entry in latest_dir.iterdir():
+                if entry.name in main_entries:
+                    if entry.is_dir():
+                        shutil.rmtree(entry)
+                    else:
+                        entry.unlink()
+    shutil.copytree(run_dir, target, dirs_exist_ok=True)
+    for cfg_args in (["config", "user.name", "oracle-megacatalog"],
+                     ["config", "user.email", "oracle-megacatalog@local"],
+                     ["add", "-A"]):
+        r = _git(["-C", str(wt), *cfg_args])
+        if r.returncode != 0:
+            _publish_fail(f"git {cfg_args[0]} rc={r.returncode}")
+    diff = _git(["-C", str(wt), "diff", "--cached", "--quiet"])
+    if diff.returncode not in (0, 1):
+        _publish_fail(f"git diff rc={diff.returncode}")
+    if diff.returncode == 1:
+        label = ("[" + MC_CATALOG + "] ") if MC_CATALOG else ""
+        r = _git(["-C", str(wt), "commit", "-m", "report: " + label + req_id + " (" + status["updated_at"] + ")"])
+        if r.returncode != 0:
+            _publish_fail(f"git commit rc={r.returncode}")
+        # Lease по ожидаемому SHA: если удалённая ветка сдвинулась, push отклоняется.
+        # Никакого обычного --force и никакого повтора с новым SHA.
+        p = _git(["-C", str(wt), "push", f"--force-with-lease={PUBLISH_REF}:{expected_sha}",
+                  "origin", PUBLISH_BRANCH])
+        if p.returncode != 0:
+            stderr = p.stderr or ""
+            _publish_fail(f"push rc={p.returncode}: {stderr.strip()[-300:]}",
+                          lease_conflict="stale info" in stderr)
+    print("REPORT_PUBLISHED:", req_id, "catalog:", MC_CATALOG or "main")
+except OSError as _exc:
+    # Сбой файловых операций на этапе публикации (копия в worktree): статусы не менялись.
+    _publish_fail(f"файловая операция: {type(_exc).__name__}")

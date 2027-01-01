@@ -29,7 +29,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-29T08:46:26Z",
+      "checked_at": "2027-01-01T08:52:01Z",
       "failures": 0,
       "final_url": "https://brilliant.org/",
       "http_status": 200,
@@ -54,7 +54,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-29T08:46:26Z",
+      "checked_at": "2027-01-01T08:52:01Z",
       "failures": 0,
       "final_url": "https://www.cambly.com/english",
       "http_status": 200,
@@ -70,7 +70,7 @@
           "why": "access denied (HTTP 403): not bypassed"
         }
       ],
-      "checked_at": "2026-12-29T08:46:26Z",
+      "checked_at": "2027-01-01T08:52:01Z",
       "failures": 0,
       "final_url": "https://www.chess.com/",
       "http_status": 403,
@@ -212,7 +212,7 @@
           "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
         }
       ],
-      "checked_at": "2026-12-29T08:46:26Z",
+      "checked_at": "2027-01-01T08:52:01Z",
       "failures": 0,
       "final_url": "https://mathema.me/en",
       "http_status": 200,
@@ -300,8 +300,8 @@
           "why": ""
         }
       ],
-      "checked_at": "2026-12-29T08:46:26Z",
-      "failures": 3,
+      "checked_at": "2027-01-01T08:52:01Z",
+      "failures": 4,
       "final_url": "https://www.vipkid.com/",
       "http_status": 200,
       "ok": false
@@ -309,7 +309,7 @@
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-29T08:46:26Z",
+    "checked_at": "2027-01-01T08:52:01Z",
     "duplicates": [],
     "issues": {
       "brilliant": [
@@ -321,6 +321,11 @@
         "[warning] EN: meta description of 222 characters",
         "[warning] RU: meta description of 244 characters",
         "[warning] UK: meta description of 220 characters"
+      ],
+      "chess-wizards": [
+        "[warning] EN: meta description of 242 characters",
+        "[warning] RU: meta description of 231 characters",
+        "[warning] UK: meta description of 230 characters"
       ],
       "chesskid": [
         "[warning] EN: meta description of 274 characters",
@@ -336,8 +341,19 @@
       "codemonkey": [
         "[warning] EN: meta description of 201 characters"
       ],
+      "creativebug": [
+        "[warning] EN: meta description of 204 characters",
+        "[warning] RU: meta description of 202 characters",
+        "[warning] UK: meta description of 201 characters"
+      ],
+      "grade-education-centre": [
+        "[warning] EN: meta description of 210 characters"
+      ],
       "green-country": [
         "[warning] EN: meta description of 221 characters"
+      ],
+      "komodo-math": [
+        "[warning] EN: meta description of 204 characters"
       ],
       "lingokids": [
         "[warning] EN: meta description of 205 characters"
@@ -377,10 +393,10 @@
     },
     "language_gaps": {},
     "new_issues": [
-      "chess-academy",
-      "code-org",
-      "mathnasium",
-      "young-rembrandts"
+      "chess-wizards",
+      "creativebug",
+      "grade-education-centre",
+      "komodo-math"
     ]
   },
   "schema_version": 1,
@@ -411,6 +427,13 @@
       "date": "2026-12-29",
       "duplicates": 0,
       "pages_with_issues": 15,
+      "problem_cards": 5
+    },
+    {
+      "avg_score": 71.2,
+      "date": "2027-01-01",
+      "duplicates": 0,
+      "pages_with_issues": 19,
       "problem_cards": 5
     }
   ]

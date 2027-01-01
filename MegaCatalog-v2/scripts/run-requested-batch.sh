@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-[ -f /home/ubuntu/mega_catalog/.deploy_lock ] && exit 0
+[ -f "${MC_DEPLOY_LOCK:-/home/ubuntu/mega_catalog/.deploy_lock}" ] && exit 0
 
 # Multi-catalog: пути и профиль — из env с дефолтами, защищающими текущий каталог.
 MC_ROOT="${MC_ROOT:-/opt/megacatalog}"
 export MC_ROOT
 
-REPO=/opt/creator-directory-git
+REPO="${MC_REPO_GIT:-/opt/creator-directory-git}"
 REQ="$REPO/MegaCatalog-v2/deploy/batch-request.json"
 REQ_MC="$MC_ROOT/deploy/batch-request.json"
 
@@ -27,7 +27,20 @@ chmod +x "$MC_ROOT"/scripts/*.sh
 # Запускаем ДО разбора полей — scheduler может dispatch'нуть заявку в $REQ_MC.
 if [ -f "$MC_ROOT/scripts/scheduler.py" ]; then
   mkdir -p "$MC_ROOT/data"
-  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$REQ_MC" 2>&1 | tee -a "$MC_ROOT/data/scheduler.log" || true
+  _sched_start=$(date -u +%FT%TZ)
+  echo "SCHEDULER_START: script=scheduler.py started=$_sched_start" | tee -a "$MC_ROOT/data/scheduler.log"
+  # Код берём у scheduler.py (PIPESTATUS[0]), а не у tee. Без || true: ненулевой код
+  # явно логируется и останавливает запуск (заявка не разбирается при неизвестном состоянии
+  # планировщика; следующий запуск по расписанию попробует снова). SCHEDULER_SKIP — штатный код 0.
+  set +e
+  nice -n 15 "$MC_ROOT/.venv/bin/python" -u "$MC_ROOT/scripts/scheduler.py" "$REQ_MC" 2>&1 | tee -a "$MC_ROOT/data/scheduler.log"
+  _sched_rc=${PIPESTATUS[0]}
+  set -e
+  if [ "$_sched_rc" -ne 0 ]; then
+    echo "SCHEDULER_FAILED: rc=$_sched_rc started=$_sched_start finished=$(date -u +%FT%TZ) (запуск остановлен)" | tee -a "$MC_ROOT/data/scheduler.log"
+    exit "$_sched_rc"
+  fi
+  echo "SCHEDULER_DONE: rc=0 started=$_sched_start finished=$(date -u +%FT%TZ)" | tee -a "$MC_ROOT/data/scheduler.log"
 fi
 # scheduler писал в $REQ_MC; если он его не создал/не перезаписал — берём из REPO.
 _REQ_FINAL="$REQ_MC"
@@ -126,12 +139,33 @@ export SITE_ORIGIN
 mkdir -p "$MC_DATA" "$MC_DATA/discovery" "$MC_DATA/research" "$MC_DATA/rejected-runs" "$MC_EXPORTS_DIR"
 
 DONE="$MC_DATA/.last-batch-request-id"
+# PR-2: состояние попытки рядом с DONE. DONE пишется только после успешной партии и публикации.
+STATE_FILE="$MC_DATA/.batch-run-state.json"
+BRS_PY="$MC_ROOT/.venv/bin/python"
+BRS="$MC_ROOT/scripts/batch_run_state.py"
+# Лимит попыток и пауза между повторами неуспешной заявки: cron запускается каждые 2 минуты,
+# без ограничения один сбой партии перезапускал бы её бесконечно (расход квот Gemini).
+BATCH_MAX_ATTEMPTS="${MC_BATCH_MAX_ATTEMPTS:-2}"
+BATCH_RETRY_COOLDOWN_SEC="${MC_BATCH_RETRY_COOLDOWN_SEC:-1800}"
 
 PREV=$(cat "$DONE" 2>/dev/null || true)
 [ -n "$REQ_ID" ] && [ "$REQ_ID" != "$PREV" ] || exit 0
 
 flock -n "$MC_DATA/megacatalog.lock" bash -c "
-  echo \"$REQ_ID\" > \"$DONE\"
+  # PR-2: маркер DONE здесь НЕ пишется (раньше писался до запуска: сбой партии считался выполненным).
+  # Решение о запуске принимается под flock: параллельный запуск состояние не перезаписывает.
+  _dec=\$(\"$BRS_PY\" \"$BRS\" decide \"$STATE_FILE\" \"$REQ_ID\" \"$DONE\" \"$BATCH_MAX_ATTEMPTS\" \"$BATCH_RETRY_COOLDOWN_SEC\") || _dec=\"ERROR 0\"
+  _act=\${_dec%% *}
+  _att=\${_dec##* }
+  case \"\$_act\" in
+    DONE) echo \"BATCH_SKIPPED: request_id=$REQ_ID reason=done\"; exit 0 ;;
+    COOLDOWN) echo \"BATCH_SKIPPED: request_id=$REQ_ID reason=cooldown attempts=\$_att\"; exit 0 ;;
+    EXHAUSTED) echo \"BATCH_SKIPPED: request_id=$REQ_ID reason=retry_exhausted attempts=\$_att max=$BATCH_MAX_ATTEMPTS\"; exit 0 ;;
+    RUN|RECOVER|RETRY) echo \"BATCH_START: request_id=$REQ_ID action=\$_act attempt=\$((\$_att + 1))\" ;;
+    *) echo \"BATCH_STATE_ERROR: request_id=$REQ_ID decide=\$_dec\"; exit 1 ;;
+  esac
+  _attempt=\$((\$_att + 1))
+  \"$BRS_PY\" \"$BRS\" write \"$STATE_FILE\" \"$REQ_ID\" started - \"\$_attempt\" \$\$ || { echo \"BATCH_STATE_ERROR: write started failed request_id=$REQ_ID\"; exit 1; }
   # A.2: перехватываем реальный код завершения пакета (set +e), пускаем
   # отчёт, и только затем выходим с исходным BATCH_RC. Никакого безусловного
   # || true — код сбоя пакета не теряется.
@@ -142,7 +176,7 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
     # пересоздаются, заголовок/тема/шрифты пересбираются из текущего датасета.
     nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/redeploy-site.sh\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\"
   else
-    nice -n 15 ionice -c 3 env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\"
+    nice -n 15 ionice -c 3 env MC_PUBLISH_STATUS=0 MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/scripts/run-batch.sh\" \"$TOPIC\" \"$COUNT\" \"$EXTRA_FLAGS\" 2>&1 | tee \"$MC_DATA/run-$REQ_ID.log\"
   fi
   BATCH_RC=\${PIPESTATUS[0]}
   set -e
@@ -152,6 +186,39 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
   chown -R ubuntu:ubuntu \"$MC_DATA\" 2>/dev/null || true
   # A.3 + изоляция: передаем все переменные каталога, чтобы publish-run-report.py
   # не откатывался к дефолтам основного каталога (profile=saas, exports основного).
-  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\" || true
-  exit \"\$BATCH_RC\"
+  # PR-4: публикация обязательна. Без || true: код publish-run-report.py (PIPESTATUS[0])
+  # фиксируется в логе; при ошибке итог RUN_RESULT не ok и выход ненулевой.
+  _pub_start=\$(date -u +%FT%TZ)
+  echo \"PUBLISH_START: name=publish-run-report.py request_id=$REQ_ID catalog=${MC_CATALOG:-main} started=\$_pub_start\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  set +e
+  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT=\"$MC_ROOT\" MC_DATA=\"$MC_DATA\" MC_EXPORTS_DIR=\"$MC_EXPORTS_DIR\" MC_CATALOG=\"$MC_CATALOG\" MC_PROFILE=\"$PROFILE\" \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/publish-run-report.py\" \"$REQ_ID\" 2>&1 | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  _pub_rc=\${PIPESTATUS[0]}
+  _pub_end=\$(date -u +%FT%TZ)
+  if [ \"\$_pub_rc\" -eq 0 ]; then
+    echo \"PUBLISH_CONFIRMED: request_id=$REQ_ID rc=0 started=\$_pub_start finished=\$_pub_end\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  else
+    echo \"PUBLISH_FAILED: request_id=$REQ_ID rc=\$_pub_rc started=\$_pub_start finished=\$_pub_end\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  fi
+  # PR-2: финализация. DONE — только при BATCH_RC=0 и публикации без ошибки. Порядок: сначала
+  # маркер DONE (атомарно), затем состояние finished/ok. Иначе — finished/failed (повтор разрешён).
+  _run_outcome=failed
+  if [ \"\$BATCH_RC\" -eq 0 ] && [ \"\$_pub_rc\" -eq 0 ]; then
+    if \"$BRS_PY\" \"$BRS\" done \"$DONE\" \"$REQ_ID\" && \"$BRS_PY\" \"$BRS\" write \"$STATE_FILE\" \"$REQ_ID\" finished ok \"\$_attempt\" \$\$; then
+      _run_outcome=ok
+    fi
+  fi
+  if [ \"\$_run_outcome\" != ok ]; then
+    \"$BRS_PY\" \"$BRS\" write \"$STATE_FILE\" \"$REQ_ID\" finished failed \"\$_attempt\" \$\$ || echo \"BATCH_STATE_ERROR: write finished/failed request_id=$REQ_ID\"
+  fi
+  echo \"BATCH_FINALIZE: request_id=$REQ_ID outcome=\$_run_outcome batch_rc=\$BATCH_RC publish_rc=\$_pub_rc\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  if [ \"\$BATCH_RC\" -ne 0 ]; then
+    echo \"RUN_RESULT: failed batch_rc=\$BATCH_RC publish_rc=\$_pub_rc request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+    exit \"\$BATCH_RC\"
+  fi
+  if [ \"\$_pub_rc\" -ne 0 ]; then
+    echo \"RUN_RESULT: failed publish_rc=\$_pub_rc request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+    exit \"\$_pub_rc\"
+  fi
+  echo \"RUN_RESULT: ok request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  exit 0
 "

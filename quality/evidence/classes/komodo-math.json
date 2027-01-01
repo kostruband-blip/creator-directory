@@ -1,0 +1,1352 @@
+{
+  "schema_version": "1.0",
+  "item_id": "komodo-math",
+  "catalog": "classes",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2027-01-01T08:45:30Z",
+  "checked_at": "2027-01-01T08:51:55Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://komodomath.com/",
+      "title": "Komodo Math. Build Skills and Confidence. Ages 4-11",
+      "type": "official_website",
+      "retrieved_at": "2027-01-01T08:45:30Z",
+      "last_checked_at": "2027-01-01T08:45:30Z",
+      "http_status": 200,
+      "final_url": "https://komodomath.com/us",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Komodo Math. Build Skills and Confidence. Ages 4-11"
+        },
+        {
+          "id": "s2",
+          "text": "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial"
+        },
+        {
+          "id": "s3",
+          "text": "… Trial mathematics language arts our story contact help blog terms & conditions privacy dashboard tell a friend apps © Komodo Learning 2027"
+        },
+        {
+          "id": "s4",
+          "text": "Komodo Math. Build Skills and Confidence. Ages 4-11 This website uses cookies. This website uses essential cookies to make the site work. …"
+        },
+        {
+          "id": "s5",
+          "text": "page language: en"
+        },
+        {
+          "id": "s6",
+          "text": "Komodo Math. Build Skills and Confidence. Ages 4-11 This website uses cookies. This website uses essential cookies to make the site work. We also use non-essential cookies for …"
+        }
+      ],
+      "content_sha256": "3feeffb980bafe00b6e5b2b141ad6ebef92f1134c793b853938ec760b1c45e07"
+    },
+    {
+      "id": "src-002",
+      "url": "https://komodomath.com/plans",
+      "title": "Komodo Mathematics | View Pricing Plans",
+      "type": "official_pricing",
+      "retrieved_at": "2027-01-01T08:45:30Z",
+      "last_checked_at": "2027-01-01T08:45:30Z",
+      "http_status": 200,
+      "final_url": "https://komodomath.com/plans",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Trial mathematics language arts our story contact help blog terms & conditions privacy dashboard tell a friend apps © Komodo Learning 2027"
+        },
+        {
+          "id": "s2",
+          "text": "Komodo Mathematics | View Pricing Plans This website uses cookies. This website uses essential cookies to make the site work. We also use …"
+        }
+      ],
+      "content_sha256": "a81685d73ca6bf3273c2d8a230b4db737f58d65a252930111a17bffe1869b77f"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "ages",
+      "value": "4-11",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s6"
+      ],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "high",
+      "notes": "the age stated on the official page"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "learning_lang",
+      "value": "english-lang",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s5"
+      ],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "low",
+      "notes": "only the site's interface language is known; the language of the lessons is not stated"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "name",
+      "value": "Komodo Math",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "publisher",
+      "value": "Komodo Learning",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1"
+      ],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "purpose",
+      "value": "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "subject",
+      "value": [
+        "math"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-001",
+        "src-002"
+      ],
+      "evidence": [
+        "src-001#s4",
+        "src-002#s2"
+      ],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "high",
+      "notes": "subjects named on the page"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://komodomath.com/us",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    },
+    {
+      "claim_id": "claim-008",
+      "field": "license",
+      "value": null,
+      "status": "unknown",
+      "source_ids": [],
+      "evidence": [],
+      "checked_at": "2027-01-01T08:45:30Z",
+      "confidence": "low",
+      "notes": "no licence on the official pages read: texts, images and fragments may not be copied (a link is not permission to copy)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2027-01-01T08:45:42Z",
+    "profile": "classes",
+    "model_version": "gemini-3.8-flash",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "9c369811fc09ab3d530cb23b8a93711a01002b58c37ab46d3b8d8789b624f24b",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Komodo Math is an online math program for children ages 4 to 11, intended for family use.",
+          "claims": [
+            "claim-001",
+            "claim-003",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "For children ages 4 to 11 and family use.",
+            "claims": [
+              "claim-001",
+              "claim-005"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Online program.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "The site indicates an English-language interface.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "The site indicates an English interface; check the language of the lessons on the site before signing up.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Check the site for plan prices and terms after the 14-day trial.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Komodo Math — это онлайн-программа по математике для детей в возрасте от 4 до 11 лет, предназначенная для семейного использования.",
+          "claims": [
+            "claim-001",
+            "claim-003",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Для детей в возрасте от 4 до 11 лет и семейного использования.",
+            "claims": [
+              "claim-001",
+              "claim-005"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Онлайн-программа.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "На сайте указан англоязычный интерфейс.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "На сайте указан английский интерфейс; проверьте язык уроков на сайте перед регистрацией.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Проверьте на сайте цены тарифных планов и условия после 14-дневного пробного периода.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Komodo Math — це онлайн-програма з математики для дітей віком від 4 до 11 років, призначена для сімейного використання.",
+          "claims": [
+            "claim-001",
+            "claim-003",
+            "claim-005",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Для дітей віком від 4 до 11 років та сімейного використання.",
+            "claims": [
+              "claim-001",
+              "claim-005"
+            ]
+          }
+        ],
+        "format": [
+          {
+            "text": "Онлайн-програма.",
+            "claims": [
+              "claim-005"
+            ]
+          },
+          {
+            "text": "На сайті вказано англомовний інтерфейс.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": null,
+        "limitations": [],
+        "before_signup": [
+          {
+            "text": "На сайті вказано англійський інтерфейс; перевірте мову уроків на сайті перед реєстрацією.",
+            "claims": [
+              "claim-002"
+            ]
+          },
+          {
+            "text": "Перевірте на сайті ціни тарифних планів та умови після 14-денного пробного періоду.",
+            "claims": [
+              "claim-005"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [
+      "beast-academy",
+      "cuemath",
+      "khan-academy"
+    ],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: price, trial_lesson",
+      "partially verified (hedged in the text): learning_lang, publisher",
+      "no licence found: texts, images and fragments of the source are not copied (own wording only)",
+      "no safety, medical or educational promises are made (nothing in the sources can prove them)"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-005",
+      "claim-006"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_human_review",
+      "checked_at": "2027-01-01T08:50:53Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.7-flash",
+      "writer_model_version": "gemini-3.8-flash",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "9c369811fc09ab3d530cb23b8a93711a01002b58c37ab46d3b8d8789b624f24b",
+      "summary": {
+        "verified": 1,
+        "partially_verified": 3,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 2,
+        "checked": 6
+      },
+      "critical_errors": [],
+      "warnings": [],
+      "recommendations": [
+        "summary: a person decides - an age needs the publisher's own statement of the ages (an age rating is not one)",
+        "audience.1: a person decides - an age needs the publisher's own statement of the ages (an age rating is not one)"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "Komodo Math is an online math program for children ages 4 to 11, intended for family use.",
+          "type": "age_claim",
+          "types": [
+            "age_claim"
+          ],
+          "critical": true,
+          "status": "NEEDS_HUMAN_REVIEW",
+          "kind": "age",
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-003",
+            "claim-005",
+            "claim-006"
+          ],
+          "values": [
+            "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial"
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "Online math program for ages 4-11 with added motivation. Designed by teachers for family use.",
+          "checker_verdict": "supported",
+          "explanation": "The official site directly states it is an online math program for ages 4-11 designed for family use.",
+          "rule_notes": [
+            "an age needs the publisher's own statement of the ages (an age rating is not one)"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": true
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "For children ages 4 to 11 and family use.",
+          "type": "age_claim",
+          "types": [
+            "age_claim",
+            "audience_claim"
+          ],
+          "critical": true,
+          "status": "NEEDS_HUMAN_REVIEW",
+          "kind": "age",
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-005"
+          ],
+          "values": [
+            "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial"
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "Online math program for ages 4-11 with added motivation. Designed by teachers for family use.",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms it is for ages 4-11 and designed for family use.",
+          "rule_notes": [
+            "an age needs the publisher's own statement of the ages (an age rating is not one)"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": true
+        },
+        {
+          "id": "format.1",
+          "section": "format",
+          "lang": "en",
+          "text": "Online program.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial"
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "Online math program for ages 4-11",
+          "checker_verdict": "supported",
+          "explanation": "The site explicitly identifies it as an online math program.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "format.2",
+          "section": "format",
+          "lang": "en",
+          "text": "The site indicates an English-language interface.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            "english-lang"
+          ],
+          "source_refs": [
+            "src-001#s5"
+          ],
+          "source_urls": [
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "page language: en",
+          "checker_verdict": "supported",
+          "explanation": "The page metadata indicates English as the page language.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "before_signup.1",
+          "section": "before_signup",
+          "lang": "en",
+          "text": "The site indicates an English interface; check the language of the lessons on the site before signing up.",
+          "type": "editorial_interpretation",
+          "types": [
+            "editorial_interpretation"
+          ],
+          "critical": false,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            "english-lang"
+          ],
+          "source_refs": [
+            "src-001#s5"
+          ],
+          "source_urls": [
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "page language: en",
+          "checker_verdict": "partially_supported",
+          "explanation": "The English page language is supported, but the recommendation to verify lesson language before signing up is editorial guidance.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "before_signup.2",
+          "section": "before_signup",
+          "lang": "en",
+          "text": "Check the site for plan prices and terms after the 14-day trial.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-005"
+          ],
+          "writer_claims": [
+            "claim-005"
+          ],
+          "values": [
+            "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial"
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "Free 14 day trial",
+          "checker_verdict": "partially_supported",
+          "explanation": "The 14-day trial is supported, but advising users to check plan prices and terms is editorial advice.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.subject",
+          "field": "subject",
+          "card_value": "math",
+          "evidence_values": [
+            [
+              "math"
+            ]
+          ],
+          "claim_ids": [
+            "claim-006"
+          ],
+          "status": "VERIFIED",
+          "critical": false,
+          "explanation": ""
+        },
+        {
+          "id": "card.learning_lang",
+          "field": "learning_lang",
+          "card_value": "english-lang",
+          "evidence_values": [
+            "english-lang"
+          ],
+          "claim_ids": [
+            "claim-002"
+          ],
+          "status": "PARTIALLY_VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Home math learning system for children aged 5 to 11.",
+          "type": "age_claim",
+          "types": [
+            "age_claim"
+          ],
+          "critical": true,
+          "status": "CONTRADICTED",
+          "kind": "contradicted",
+          "claim_ids": [
+            "claim-003",
+            "claim-005",
+            "claim-007"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Komodo Math",
+            "https://komodomath.com/us",
+            "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial"
+          ],
+          "source_refs": [
+            "src-001#s1",
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "Ages 4-11",
+          "checker_verdict": "contradicted",
+          "explanation": "The quotes specify ages 4 to 11, contradicting the claimed age range of 5 to 11.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "Personalized, self-paced 15-minute daily practice sessions focusing on mental arithmetic, supported by qualified math teachers.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "None of the provided quotes mention 15-minute daily practice, mental arithmetic, personalized self-paced sessions, or math teacher support.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.3",
+          "section": "description",
+          "lang": "en",
+          "text": "Paid with a free trial.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "wrong_free",
+          "claim_ids": [
+            "claim-005",
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial",
+            [
+              "math"
+            ]
+          ],
+          "source_refs": [
+            "src-001#s2",
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://komodomath.com/plans",
+            "https://komodomath.com/us"
+          ],
+          "evidence_quote": "Free 14 day trial",
+          "checker_verdict": "supported",
+          "explanation": "The site mentions pricing plans and a free 14-day trial.",
+          "rule_notes": [
+            "says free, but no source confirms a free plan"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "contradicted": 1,
+        "unverified": 2
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "format.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "before_signup.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_human_review",
+      "reviewed_at": "2027-01-01T08:51:55Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "9c369811fc09ab3d530cb23b8a93711a01002b58c37ab46d3b8d8789b624f24b",
+      "fact_check_version": 1,
+      "review_key": "1:9c369811fc09ab3d:1",
+      "scores": {
+        "information_value": {
+          "score": 7.3,
+          "explanation": "3 of 5 key facts in the text (subject, language of the lessons, ages); unknown in the sources: format, price",
+          "issues": []
+        },
+        "originality": {
+          "score": 8.8,
+          "explanation": "closest card: Chess Wizards, 11% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 6 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 6.0,
+          "explanation": "64 words, 4 of 6 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 8.0,
+          "explanation": "answers 4 of 5 questions of a visitor (not: the price)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 4.2,
+          "explanation": "fact_check_human_review: 1 of 6 statements verified, 3 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_human_review",
+              "severity": "human",
+              "text": "the Fact Checker wants a person to decide"
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 8.0,
+          "explanation": "3 page(s) checked: description",
+          "issues": [
+            {
+              "criterion": "technical_seo",
+              "kind": "description",
+              "severity": "warning",
+              "text": "EN: meta description of 204 characters"
+            }
+          ]
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.7,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [],
+      "human_review": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_human_review",
+          "severity": "human",
+          "text": "the Fact Checker wants a person to decide"
+        }
+      ],
+      "warnings": [
+        {
+          "criterion": "technical_seo",
+          "kind": "description",
+          "severity": "warning",
+          "text": "EN: meta description of 204 characters"
+        }
+      ],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: format, price - research again instead of writing more"
+      ],
+      "similar_cards": [
+        {
+          "id": "chess-wizards",
+          "name": "Chess Wizards",
+          "similarity": 0.118,
+          "compared_with": "published description"
+        },
+        {
+          "id": "codemonkey",
+          "name": "CodeMonkey",
+          "similarity": 0.077,
+          "compared_with": "published description"
+        },
+        {
+          "id": "young-rembrandts",
+          "name": "Young Rembrandts",
+          "similarity": 0.069,
+          "compared_with": "published description"
+        },
+        {
+          "id": "matific",
+          "name": "Matific",
+          "similarity": 0.057,
+          "compared_with": "published description"
+        },
+        {
+          "id": "it-step-academy",
+          "name": "IT Step Academy",
+          "similarity": 0.043,
+          "compared_with": "published description"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://talenook.vercel.app/classes/komodo-math/",
+          "ru": "https://talenook.vercel.app/ru/classes/komodo-math/",
+          "uk": "https://talenook.vercel.app/uk/classes/komodo-math/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2027-01-01T08:45:30Z",
+      "pages": [
+        {
+          "url": "https://komodomath.com/",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://komodomath.com/plans",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007",
+        "claim-008"
+      ],
+      "reuse": {
+        "texts_images_fragments": "no licence found on the official pages: descriptions, images and fragments are not copied (a link is not permission); the catalog writes its own text"
+      }
+    },
+    "controller": {
+      "item_id": "komodo-math",
+      "catalog": "classes",
+      "pipeline_version": "quality-1",
+      "checked_at": "2027-01-01T08:51:55Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:9c369811fc09:f06df0df8895:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 71,
+        "parts": {
+          "facts": 42,
+          "value": 76,
+          "editing": 100,
+          "originality": 88,
+          "technical": 80,
+          "structure": 60
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: summary, audience.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (age_claim): Komodo Math is an online math program for children ages 4 to; audience.1 (age_claim): For children ages 4 to 11 and family use.; card.desc.1 (age_claim): Home math learning system for children aged 5 to 11.",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "D",
+          "kind": "seo_description",
+          "route": null,
+          "severity": "warning",
+          "text": "EN: meta description of 204 characters",
+          "action": ""
+        },
+        {
+          "group": "F",
+          "kind": "licence_unknown",
+          "route": null,
+          "severity": "warning",
+          "text": "no licence found: nothing of the source may be copied",
+          "action": ""
+        }
+      ],
+      "questions": [
+        {
+          "group": "C",
+          "kind": "fact_human",
+          "route": "human",
+          "severity": "blocking",
+          "text": "statements for a person: summary, audience.1",
+          "action": "a person decides the statements the Fact Checker could not"
+        },
+        {
+          "group": "F",
+          "kind": "child_safety",
+          "route": "human",
+          "severity": "blocking",
+          "text": "summary (age_claim): Komodo Math is an online math program for children ages 4 to; audience.1 (age_claim): For children ages 4 to 11 and family use.; card.desc.1 (age_claim): Home math learning system for children aged 5 to 11.",
+          "action": "a person decides the age / safety / learning statements"
+        }
+      ],
+      "actions": [
+        "a person decides the statements the Fact Checker could not",
+        "a person decides the age / safety / learning statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2027-01-01T08:45:30Z",
+          "sources": 2,
+          "claims": 8,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.8-flash",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_human_review",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.7-flash",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_human_review",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/classes/komodo-math.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "created",
+      "target": "komodo-math"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://komodomath.com/",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://komodomath.com/plans",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "ages",
+        "value": "4-11",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "learning_lang",
+        "value": "english-lang",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "name",
+        "value": "Komodo Math",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "publisher",
+        "value": "Komodo Learning",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "purpose",
+        "value": "Boost your child's math skills and confidence. Online math program for ages 4-11 with added motivation. Designed by teachers for family use. Free 14 day trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "subject",
+        "value": [
+          "math"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://komodomath.com/us",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "claim_added",
+      "target": "claim-008",
+      "new": {
+        "field": "license",
+        "value": null,
+        "status": "unknown"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:30Z",
+      "event": "status_changed",
+      "target": "komodo-math",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-01T08:45:42Z",
+      "event": "enrichment_saved",
+      "target": "komodo-math",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.8-flash",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2027-01-01T08:45:42Z",
+      "event": "status_changed",
+      "target": "komodo-math",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2027-01-01T08:50:53Z",
+      "event": "fact_check_saved",
+      "target": "komodo-math",
+      "new": {
+        "version": 1,
+        "status": "fact_check_human_review"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.7-flash",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2027-01-01T08:51:55Z",
+      "event": "seo_review_saved",
+      "target": "komodo-math",
+      "new": {
+        "version": 1,
+        "status": "seo_human_review"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2027-01-01T08:51:55Z",
+      "event": "quality_decision",
+      "target": "komodo-math",
+      "new": {
+        "decision": "HUMAN_REVIEW_REQUIRED",
+        "score": 71
+      },
+      "reason": "Quality Controller (quality-1): child_safety, fact_human"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
-from research.discovery_safety import unsafe_error_detail
+from research.discovery_safety import unsafe_error_detail, safe_error_message, UnsafeURL
 
 from discovery.candidate_queue import CandidateQueue
 from research.research_engine import (
@@ -397,6 +397,89 @@ def _jina_fallback(target_url: str, request_id: str = "") -> str:
     return re.sub(r"\s+", " ", _jina_fallback_raw(target_url, request_id=request_id)).strip()
 
 
+# Коды причин остановки сбора, которые видны в существующем поле reason строк fetch_results.
+STOP_REASON_CODES = ("blocked_by_unknown_robots", "host_not_allowed")
+
+
+def host_not_allowed_diagnostics(requested_url, page) -> dict | None:
+    """Диагностика отказа host_not_allowed в полях строки Discovery.
+
+    Источник — page["attempts"] (существующий формат попыток): переходы outcome == "redirect"
+    в порядке выполнения и запись отказа с error_detail «host_not_allowed: <URL>».
+    redirect_chain содержит только фактически наблюдавшиеся переходы; при их отсутствии [].
+    Отказанная цель добавляется в конец цепочки только если переход был выполнен.
+    Если какой-либо элемент цепочки нельзя безопасно санитизировать, ключ redirect_chain
+    не добавляется, а отказ остаётся в error_detail без подстановки адреса.
+    Возвращает None, если отказа host_not_allowed нет.
+    """
+    from research.discovery_safety import safe_target
+    attempts = (page or {}).get("attempts") or []
+    failing_index = next(
+        (i for i, a in enumerate(attempts)
+         if isinstance(a, dict) and str(a.get("error_detail") or "").startswith("host_not_allowed:")),
+        None,
+    )
+    if failing_index is None:
+        return None
+    failing = attempts[failing_index]
+    detail = failing["error_detail"]
+    source = safe_target(requested_url or "") or "<url>"
+    diag = {"reason": "host_not_allowed", "requested_url": source, "url": source,
+            "final_url": None, "error_detail": detail}
+    hops = [a.get("final_url") for a in attempts[:failing_index]
+            if isinstance(a, dict) and a.get("outcome") == "redirect"]
+    refused = re.findall(r"https?://\S+", detail)
+    raw_chain = hops + refused[:1] if hops and refused else []
+    chain = []
+    for raw in raw_chain:
+        clean = safe_target(raw) if isinstance(raw, str) else ""
+        if not clean:
+            return diag  # безопасная цепочка не формируется: без выдуманного адреса
+        chain.append(clean)
+    diag["redirect_chain"] = chain
+    diag["final_url"] = chain[-1] if chain else source
+    return diag
+
+
+def stop_reason_code(fetch_results) -> str | None:
+    """Первая структурированная причина остановки из поля reason строк fetch_results.
+
+    None означает общий случай без пригодных страниц (прежнее поведение).
+    """
+    for row in fetch_results or []:
+        if row.get("reason") in STOP_REASON_CODES:
+            return row["reason"]
+    return None
+
+
+def fetch_failure_fields(error) -> dict:
+    """Безопасные поля диагностики сбоя для строки fetch_results (PR 7).
+
+    error_type    — тип исходного исключения. Для обёртки fetch_page (RuntimeError) — тип причины.
+    error_detail  — короткое безопасное сообщение причины (для UnsafeURL — санитизированный отказ).
+                    Пусто, если сообщения нет: текст не выдумывается.
+    failure_stage — транспортный этап последней неуспешной попытки: direct / fallback;
+                    fetch — исключение вне fetch_page.
+    Неизвестные исключения остаются под своим именем и не относятся к сети.
+    """
+    page = getattr(error, "page", None)
+    attempts = [a for a in (page.get("attempts") or []) if isinstance(a, dict)] if isinstance(page, dict) else []
+    failing = [a for a in attempts if a.get("error")]
+    last = failing[-1] if failing else {}
+    if hasattr(error, "cause_error_type"):
+        cause_type, cause_message = error.cause_error_type, getattr(error, "cause_message", "") or ""
+    else:
+        cause_type = last.get("error") or type(error).__name__
+        cause_message = safe_error_message(error) if not last else ""
+    if isinstance(error, UnsafeURL):
+        cause_type = "UnsafeURL"
+        cause_message = unsafe_error_detail(error) or cause_message
+    out = {"error_type": cause_type, "failure_stage": last.get("via") or "fetch"}
+    if cause_message:
+        out["error_detail"] = cause_message
+    return out
+
+
 def fetch_page(url: str, *args, **kwargs):
     """The sole direct/proxy retry owner. Never infer HTTP status from digits."""
     import time
@@ -423,15 +506,22 @@ def fetch_page(url: str, *args, **kwargs):
         attempts.extend({k:r.get(k) for k in ("via","http_status","final_url","outcome")} for r in redirects)
         attempt_pages.append(dict(result))
         attempts.append({k: result.get(k) for k in ("via", "http_status", "final_url", "elapsed_ms", "outcome", "request_id", "root_request_id", "attempt_request_id", "parent_request_id")})
+        # direct_only: результат detect_empty_content не используется (решение о fallback
+        # не принимается). Вызов выполняется только когда он влияет на решение, поэтому
+        # классификация страницы (content_validator.classify_page) делает его ровно один раз.
+        if direct_only:
+            result.update(attempts=attempts, _attempt_pages=attempt_pages)
+            return result
         from research.content_validator import detect_empty_content
         empty_check = detect_empty_content(result)
-        if direct_only or (len(result.get("text", "")) >= 1200 and not empty_check["is_empty"]):
+        if len(result.get("text", "")) >= 1200 and not empty_check["is_empty"]:
             result.update(attempts=attempts, _attempt_pages=attempt_pages)
             return result
         fallback_reason = empty_check["reason"] if empty_check["is_empty"] else "direct_text_too_short"
     except Exception as error:
         target_status = extract_http_status(error)
         fallback_reason = type(error).__name__
+        cause_type, cause_message = type(error).__name__, safe_error_message(error)
         body = b""
         if isinstance(error, urllib.error.HTTPError):
             try:
@@ -461,6 +551,7 @@ def fetch_page(url: str, *args, **kwargs):
         failed.proxy_http_status = None
         failed.code = target_status
         failed.request_id = request_id
+        failed.cause_error_type, failed.cause_message = cause_type, cause_message
         failed.page = {"request_id":request_id,"requested_url":url,"final_url":None,
             "target_http_status":target_status,"proxy_http_status":None,
             "attempts":attempts,"_attempt_pages":attempt_pages}
@@ -493,6 +584,7 @@ def fetch_page(url: str, *args, **kwargs):
         failed.target_http_status = target_status
         failed.proxy_http_status = proxy_status
         failed.request_id = fallback_attempt_rid
+        failed.cause_error_type, failed.cause_message = type(error).__name__, safe_error_message(error)
         failed.parent_request_id = request_id
         failed.root_request_id = request_id
         failed.page = {"request_id":fallback_attempt_rid,"parent_request_id":request_id,"root_request_id":request_id,

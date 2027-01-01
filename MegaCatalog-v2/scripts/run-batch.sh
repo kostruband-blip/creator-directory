@@ -80,38 +80,17 @@ COUNT="${2:-5}"
 # editorial.json для уже кэшированных карточек). Пробрасываются в
 # run-draft-pipeline.mjs.
 EXTRA_FLAGS="${3:-}"
+# [0.1.20] Проверка конфигурации волн до старта: MC_TARGET_APPROVED, MC_MAX_WAVES,
+# MC_MAX_CANDIDATES — положительные целые; иначе выход с кодом 2 без запуска конвейера.
+"$PY" -u -m scripts.batch_waves validate --target "$COUNT" || exit $?
 "$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" clean
-MC_TOPIC="$TOPIC" MC_COUNT="$COUNT" "$PY" -u "$MC_ROOT/scripts/enqueue_batch.py"
-NEW_SLUGS=$("$PY" -c 'import json, os, pathlib; d=json.loads((pathlib.Path(os.environ["MC_DATA"])/"discovery"/"queue.json").read_text(encoding="utf-8")); xs=d if isinstance(d,list) else (d.get("items") or d.get("queue") or d.get("candidates") or []); print(" ".join(str(x.get("slug","")).strip() for x in xs if x.get("status")=="queued" and x.get("slug")))')
-for _ in $(seq 1 "$COUNT"); do
-  nice -n 15 ionice -c 3 "$PY" -u -m research.gemini_pipeline process-one || true
-done
-if [ -n "${NEW_SLUGS:-}" ]; then
-  # Execution и research — раздельные статусы (schema_version 2), см. research/use_case_status.py.
-  # Сбой одной карточки не останавливает остальные: код выхода фиксируется, цикл продолжается.
-  UC_STATUS_FILE="$MC_DATA/use-case-stage-status.json"
-  "$PY" -u -m research.use_case_status init "$UC_STATUS_FILE" $NEW_SLUGS || echo "USE_CASE_STATUS_INIT_FAILED" >&2
-  for uc_slug in $NEW_SLUGS; do
-    # stdout агента сохраняем, чтобы извлечь точный run_id (строка UC_RUN_ID=...).
-    if uc_out="$(nice -n 15 "$PY" -u -m research.use_case_agent "$uc_slug")"; then
-      uc_rc=0
-    else
-      uc_rc=$?
-      echo "USE_CASE_FAILED $uc_slug: use_case_agent exited with code $uc_rc" >&2
-    fi
-    printf '%s\n' "$uc_out"
-    uc_run_id="$(printf '%s\n' "$uc_out" | "$PY" -u -m research.use_case_status extract-run-id)"
-    "$PY" -u -m research.use_case_status record "$UC_STATUS_FILE" "$uc_slug" "$uc_rc" "$uc_run_id" \
-      || echo "USE_CASE_STATUS_WRITE_FAILED $uc_slug" >&2
-  done
-fi
-node "$MC_ROOT/scripts/run-draft-pipeline.mjs" ${EXTRA_FLAGS:-}
-node "$MC_ROOT/scripts/export-approved-dataset.mjs"
-# Предложения новых вкладок витрины: запуск только при >= 8 новых одобренных
-# карточек (черновик, без переименования существующих вкладок).
-nice -n 15 "$PY" -u "$MC_ROOT/scripts/suggest_tabs.py" || true
-"$PY" -u "$MC_ROOT/scripts/build-full-cards.py"
-"$PY" -u "$MC_ROOT/scripts/pipeline_guards.py" archive
+export MC_TOPIC="$TOPIC"
+export MC_DRAFT_FLAGS="$EXTRA_FLAGS"
+# Волны: добор -> process-one только для новых slug -> run-draft только для них ->
+# учёт отчётов -> архив окончательных REJECT. При критической ошибке — ненулевой код
+# (set -e завершит скрипт до выкладки). При штатной остановке экспорт, сборка и
+# suggest_tabs выполняются внутри оркестратора ровно один раз.
+"$PY" -u -m scripts.batch_waves run --target "$COUNT"
 SITE="$MC_EXPORTS_DIR/site-live"
 printf '{"cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/","destination":"/ru/","permanent":false}]}\n' > "$SITE/vercel.json"
 
@@ -233,4 +212,24 @@ PYEOF
   # B.7: обновляем SHA-256 датасета ТОЛЬКО после подтверждённого деплоя.
   [ -n "$_ds_sha" ] && printf '%s' "$_ds_sha" > "$MC_DATA/.last-deployed-dataset.sha256"
   echo "DEPLOY_OK: $SITE_ORIGIN verified"
+fi
+
+# ТЗ4 / P1-C: опциональная публикация снимка статуса.
+# Только при точном MC_PUBLISH_STATUS=1 (строка, не логическая истинность), один вызов, после штатного
+# завершения партии (при ошибке выше set -e уже завершил скрипт). Не вызывается из trap.
+# Результаты раздельно:
+#   BATCH_RESULT — партия (здесь уже успешна; статусы кандидатов записаны до публикации);
+#   SNAPSHOT     — формирование снимка: publish-run-report.py завершился не 0 и не 6 → exit 5;
+#   PUBLISH      — commit/push снимка: publish-run-report.py вернул 6 → exit 4.
+# Повторов нет. run-requested-batch.sh публикует сам и передаёт сюда MC_PUBLISH_STATUS=0.
+echo "BATCH_RESULT: ok"
+if [ "${MC_PUBLISH_STATUS:-}" = "1" ]; then
+  _pub_req="${MC_RUN_ID:-manual}"
+  _pub_rc=0
+  sudo --preserve-env=MC_SITE_TITLE,SITE_ORIGIN,VERCEL_PROJECT -u ubuntu env MC_ROOT="$MC_ROOT" MC_DATA="$MC_DATA" MC_EXPORTS_DIR="$MC_EXPORTS_DIR" MC_CATALOG="$MC_CATALOG" MC_PROFILE="$MC_PROFILE" "$MC_ROOT/.venv/bin/python" "$MC_ROOT/scripts/publish-run-report.py" "$_pub_req" || _pub_rc=$?
+  case "$_pub_rc" in
+    0) echo "SNAPSHOT: ok" ; echo "PUBLISH_STATUS_OK: $_pub_req" ;;
+    6) echo "SNAPSHOT: ok"; echo "PUBLISH_STATUS_FAILED: rc=6 (статусы партии не изменены)"; exit 4 ;;
+    *) echo "SNAPSHOT_FAILED: rc=$_pub_rc (статусы партии не изменены)"; exit 5 ;;
+  esac
 fi

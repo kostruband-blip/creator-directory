@@ -50,6 +50,35 @@ def unsafe_error_detail(error):
     return text or None
 
 
+_SECRET_KEY_RE = re.compile(
+    r"(?i)\b(authorization|proxy-authorization|cookie|set-cookie|x-api-key|api[_-]?key|access_token|"
+    r"refresh_token|token|password|passwd|secret|session|jwt|signature)\b\s*[:=]\s*[^\s,;&]+")
+_BEARER_RE = re.compile(r"(?i)\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]+")
+_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def safe_error_message(error, limit=200):
+    """Короткое безопасное сообщение исключения для строки диагностики (fetch_results).
+
+    Берётся только первая строка (тела ответов и многострочные дампы не попадают), управляющие
+    символы удаляются, каждый http(s)-URL заменяется на scheme://host/path (без query и fragment),
+    значения ключей с токенами/паролями/cookie и заголовки авторизации маскируются, e-mail
+    заменяется. Пустой результат — пустая строка: сообщение не выдумывается.
+    """
+    try:
+        text = str(error)
+    except Exception:  # noqa: BLE001 - сообщение недоступно: диагностика остаётся пустой
+        return ""
+    text = text.split("\n", 1)[0].split("\r", 1)[0]
+    text = _CONTROL_RE.sub(" ", text)
+    text = re.sub(r"https?://[^\s]+", lambda m: safe_target(m.group(0)) or "<url>", text)
+    text = _BEARER_RE.sub(lambda m: m.group(1) + " <redacted>", text)
+    text = _SECRET_KEY_RE.sub(lambda m: m.group(1) + "=<redacted>", text)
+    text = _EMAIL_RE.sub("<email>", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[: limit - 3] + "..." if len(text) > limit else text
+
+
 def _unsafe(code, value=None):
     """UnsafeURL с подкодом отказа и санитизированной целью (политика не меняется)."""
     target = safe_target(value) if value is not None else ""
