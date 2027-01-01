@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-095614-892992",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://xplora.com/products/xplora-x6-play/faq",
+        "targets": [
+          "limit",
+          "pricing",
+          "caveat"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://xplora.com/products/xplora-x6-play/pricing",
+        "targets": [
+          "pricing",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://xplora.com/products/xplora-x6-play/help",
+        "targets": [
+          "caveat"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/collections",
+      "/categories",
+      "/delivery",
+      "/payment",
+      "/return",
+      "/promo",
+      "/goods",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "2f143b8e9fe5531c20e635937d025e5d05206225d738a69c546ce472ca3d5fca",
+      "normalized_url": "https://xplora.com/products/xplora-x6-play",
+      "requested_url": "https://xplora.com/products/xplora-x6-play",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://xplora.com/products/xplora-x6-play",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.920218+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://xplora.com/products/xplora-x6-play"
+        }
+      ]
+    },
+    {
+      "url_id": "65a46a3d57cfa0e6b7775a519382eefe2246311b136efbdb25e0f7d03adf9361",
+      "normalized_url": "https://xplora.com/products/xplora-x6-play/faq",
+      "requested_url": "https://xplora.com/products/xplora-x6-play/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://xplora.com/products/xplora-x6-play",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.988567+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://xplora.com/products/xplora-x6-play/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "44116aea0ee1f61e0a9d5b50794434c5c345c157c4b2f876d41ac198eab85558",
+      "normalized_url": "https://xplora.com/products/xplora-x6-play/help",
+      "requested_url": "https://xplora.com/products/xplora-x6-play/help",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://xplora.com/products/xplora-x6-play",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.989400+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://xplora.com/products/xplora-x6-play/help"
+        }
+      ]
+    },
+    {
+      "url_id": "ed1099d76cf575cd86540a1015df4766d7cf57457872410128acca28dc8e5c96",
+      "normalized_url": "https://xplora.com/products/xplora-x6-play/pricing",
+      "requested_url": "https://xplora.com/products/xplora-x6-play/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://xplora.com/products/xplora-x6-play",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.989121+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://xplora.com/products/xplora-x6-play/pricing"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "run_id": "20270101-100012-336459",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Преподаватель английского языка хочет проводить увлекательные и интерактивные занятия для детей, чтобы помочь им развить необходимые языковые навыки на начальных уровнях.",
+      "target_user": "Преподаватель английского языка / Учитель",
+      "workflow": [
+        "Перейти на страницу ресурсов для учителей на официальном сайте",
+        "Найти раздел с игровыми инструментами для работы с детьми",
+        "Выбрать подходящую активность, например игры через платформу Kahoot!, чтобы помочь построить нужные языковые навыки на уровнях Pre A1, A1 и A2"
+      ],
+      "expected_output": "Интересные и мотивирующие игры и материалы для построения языка и навыков у юных учеников на уровнях Pre A1, A1 и A2.",
+      "required_features": [
+        "Kahoot! интеграция"
+      ],
+      "limitations": [
+        "На загруженных страницах не содержится прямого описания процесса настройки самой игры внутри сторонней платформы Kahoot!, а приведена лишь общая ссылка на ресурс."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.13)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.cambridgeenglish.org/educators-organisations/resources-for-teachers/",
+          "source_type": "official",
+          "exact_quote": "Kahoot! Fun games that help build the language and skills young learners need at Pre A1, A1 and A2 levels. Learn more →",
+          "supports": "Подтверждает наличие увлекательных игр для развития языковых навыков у детей на начальных уровнях.",
+          "request_id": "20270101-100012-336459:c37e2c539b76f7b2ee39:2dbf4ba82aa59eed6d3038d296a65dc66ac468bc5e2cdd89b82115954ff1d5b5:cambridge-english-games:1",
+          "run_id": "20270101-100012-336459",
+          "material_id": "8139dc8e7600737f363b2301399d730a8c016c19d8bde34a77280c3ac22ffeed",
+          "body_sha256": "a671d39444731fc386ca343357f13690b4f02cb3fae90ca495ca8b79556f4dfc",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-100012-336459:c37e2c539b76f7b2ee39:2dbf4ba82aa59eed6d3038d296a65dc66ac468bc5e2cdd89b82115954ff1d5b5:cambridge-english-games:1",
+            "run_id": "20270101-100012-336459",
+            "attempt_id": "20270101-100012-336459:c37e2c539b76f7b2ee39:2dbf4ba82aa59eed6d3038d296a65dc66ac468bc5e2cdd89b82115954ff1d5b5:cambridge-english-games:1:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-100012-336459:c37e2c539b76f7b2ee39:2dbf4ba82aa59eed6d3038d296a65dc66ac468bc5e2cdd89b82115954ff1d5b5:cambridge-english-games:1",
+            "parent_request_id": null,
+            "root_request_id": "20270101-100012-336459:c37e2c539b76f7b2ee39:2dbf4ba82aa59eed6d3038d296a65dc66ac468bc5e2cdd89b82115954ff1d5b5:cambridge-english-games:1",
+            "url": "https://www.cambridgeenglish.org/tr/teaching-english/higher-education-consortium/membership/",
+            "requested_url": "https://www.cambridgeenglish.org/tr/teaching-english/higher-education-consortium/membership/",
+            "final_url": "https://www.cambridgeenglish.org/educators-organisations/resources-for-teachers/",
+            "via": "direct",
+            "transport_url": "https://www.cambridgeenglish.org/educators-organisations/resources-for-teachers/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "70791",
+              "Last-Modified": "Fri, 01 Jan 2027 10:00:15 GMT",
+              "Date": "Fri, 01 Jan 2027 10:00:14 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "70791",
+              "Last-Modified": "Fri, 01 Jan 2027 10:00:15 GMT",
+              "Date": "Fri, 01 Jan 2027 10:00:14 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 70791,
+            "sha256": "a671d39444731fc386ca343357f13690b4f02cb3fae90ca495ca8b79556f4dfc",
+            "body_file": "/var/lib/megacatalog-kids-products/research/cambridge-english-games/gemini-runs/20270101-100012-336459/raw-http/20270101-100012-336459-c37e2c539b76f7b2ee39-2dbf4ba82aa59eed6d3038d296a65dc66ac4-8342148bdce2460d-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T10:00:15Z",
+            "elapsed_ms": 252,
+            "error": null,
+            "outcome": "received",
+            "url_id": "07483ea235f61aca00180ad46671d248bb67ceae6dd3ae181ebc0bb4bb3cb7b0",
+            "discovery_method": "robots_sitemap",
+            "source_sitemap_url": "https://www.cambridgeenglish.org/sitemap_seo.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Free online learning activities",
+        "candidate_name": "Free online learning activities",
+        "candidate_url": null,
+        "source_url": "https://www.cambridgeenglish.org/educators-organisations/resources-for-teachers/",
+        "checked_at": "2027-01-01T10:03:44Z",
+        "quote": "Explore our free learning activities to help students practise their English and prepare for their Cambridge English Qualifications.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

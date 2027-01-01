@@ -1,0 +1,106 @@
+{
+  "slug": "busuu-kids",
+  "itemName": "Busuu Kids",
+  "runId": "20270101-095854-625207",
+  "evaluatedAt": "2027-01-01T10:03:48Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 1,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 5,
+    "run_id": "20270101-095854-625207"
+  },
+  "publishable": false,
+  "supportedCount": 5,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 5,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 5,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Это цифровая платформа для изучения языков, которой пользуются всей семьей. Важно учесть правила безопасности: сервис не рассчитан на детей младше 13 лет.",
+    "pros": [
+      "Подходит для совместного семейного изучения языков",
+      "Помогает приобщить подростков к занятиям"
+    ],
+    "tradeoffs": [
+      "Детям младше 13 лет сервисом пользоваться нельзя, поэтому для малышей придется искать другие варианты.",
+      "Для детей до 18 лет кто-то из взрослых обязательно должен прочитать и принять все условия сервиса, то есть подключиться к процессу с самого начала.",
+      "Родителям самим нужно следить за тем, чтобы ребенок открывал только подходящий по возрасту контент, так как автоматических возрастных ограничений внутри нет."
+    ],
+    "verdict": "Сервис подойдет семьям с подростками от 13 лет, готовым заниматься под присмотром взрослых. Если дети младше, лучше выбрать другую платформу.",
+    "faq": [
+      {
+        "q": "Можно ли зарегистрировать в сервисе ребенка?",
+        "a": "Дети младше 13 лет пользоваться сервисом не могут по правилам платформы."
+      },
+      {
+        "q": "Что нужно сделать родителям перед началом?",
+        "a": "Взрослый должен обязательно прочитать и принять условия сервиса от имени ребенка, а также давать согласие на его использование, если подростку еще нет 18 лет."
+      },
+      {
+        "q": "Кто следит за тем, что именно ребенок смотрит в приложении?",
+        "a": "Ответственность за выбор подходящего по возрасту контента полностью лежит на родителях или опекунах."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 5. Подтверждённых шагов сценариев нет. Источников загружено: 23; проверено 2027-01-01.",
+    "claim_verification": {
+      "supported_claims": 5
+    },
+    "run_id": "20270101-095854-625207",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-busuu-kids-1",
+    "itemId": "busuu-kids",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Busuu Kids: draft v1 (5 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-f995bf545042",
+      "clm-54b7907b221e",
+      "clm-6454e9cb86c8",
+      "clm-3990862dae7b",
+      "clm-797d39b7539d"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2027-01-01T10:03:48Z"
+  }
+}

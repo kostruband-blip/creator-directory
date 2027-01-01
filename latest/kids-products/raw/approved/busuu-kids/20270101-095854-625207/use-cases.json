@@ -1,0 +1,177 @@
+{
+  "run_id": "20270101-095854-625207",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователь хочет учить иностранный язык самостоятельно, но ему важно иметь структуру занятий, удобные напоминания и подсказки о том, что и когда нужно повторить.",
+      "target_user": "Взрослый или самостоятельный учащийся, желающий освоить язык в удобном темпе",
+      "workflow": [
+        "Сделать учебный план и получить напоминания о времени занятий",
+        "Проходить созданные экспертами уроки",
+        "Использовать инструменты повторения для закрепления слов"
+      ],
+      "expected_output": "Персонализированный процесс обучения с подсказками по повторению материалов",
+      "required_features": [
+        "Study Plan",
+        "Review tool"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.25)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.busuu.com/en/about",
+          "source_type": "official",
+          "exact_quote": "Our combination of self-paced study and the chance to practise with native speakers around the world is proven to be the best way to learn a language.",
+          "supports": "Подтверждает наличие самостоятельного обучения (self-paced study)",
+          "request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+          "run_id": "20270101-095854-625207",
+          "material_id": "d4832e366e43625952fb6d9654de0858434a822a9c5cc95f37f1b1387ecbbcb6",
+          "body_sha256": "6a178abdd238d348ca817cf0cf32576559bacb6b60da9daf72d98295c006f4b1",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+            "run_id": "20270101-095854-625207",
+            "attempt_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+            "parent_request_id": null,
+            "root_request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+            "url": "https://www.busuu.com/en/about",
+            "requested_url": "https://www.busuu.com/en/about",
+            "final_url": "https://www.busuu.com/en/about",
+            "via": "direct",
+            "transport_url": "https://www.busuu.com/en/about",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "335081",
+              "ETag": "\"xur1smdla976gy\"",
+              "Date": "Fri, 01 Jan 2027 09:23:23 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "335081",
+              "ETag": "\"xur1smdla976gy\"",
+              "Date": "Fri, 01 Jan 2027 09:23:23 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 335081,
+            "sha256": "6a178abdd238d348ca817cf0cf32576559bacb6b60da9daf72d98295c006f4b1",
+            "body_file": "/var/lib/megacatalog-kids-products/research/busuu-kids/gemini-runs/20270101-095854-625207/raw-http/20270101-095854-625207-ff0ff2f163a0de0369f4-78d53afb47440f2c9a25383597391356f7b2-72703eed9114a0f0-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:58:58Z",
+            "elapsed_ms": 170,
+            "error": null,
+            "outcome": "received",
+            "url_id": "e4c75b10dab62caa9319dcd183eee0659252df9efc7cde13a528ec1e743b2d62",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.busuu.com/sitemap_en.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        },
+        {
+          "source_url": "https://www.busuu.com/en/about",
+          "source_type": "official",
+          "exact_quote": "Immerse yourself in another language with bite-sized lessons created by experts, video bites featuring native speakers and checkpoint quizzes to keep on track with your learning.",
+          "supports": "Подтверждает уроки от экспертов и тесты для контроля прогресса",
+          "request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+          "run_id": "20270101-095854-625207",
+          "material_id": "d4832e366e43625952fb6d9654de0858434a822a9c5cc95f37f1b1387ecbbcb6",
+          "body_sha256": "6a178abdd238d348ca817cf0cf32576559bacb6b60da9daf72d98295c006f4b1",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+            "run_id": "20270101-095854-625207",
+            "attempt_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+            "parent_request_id": null,
+            "root_request_id": "20270101-095854-625207:ff0ff2f163a0de0369f4:78d53afb47440f2c9a25383597391356f7b21c99fc5fd73ff02119d4496d8e97:busuu-kids:3",
+            "url": "https://www.busuu.com/en/about",
+            "requested_url": "https://www.busuu.com/en/about",
+            "final_url": "https://www.busuu.com/en/about",
+            "via": "direct",
+            "transport_url": "https://www.busuu.com/en/about",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "335081",
+              "ETag": "\"xur1smdla976gy\"",
+              "Date": "Fri, 01 Jan 2027 09:23:23 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "335081",
+              "ETag": "\"xur1smdla976gy\"",
+              "Date": "Fri, 01 Jan 2027 09:23:23 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 335081,
+            "sha256": "6a178abdd238d348ca817cf0cf32576559bacb6b60da9daf72d98295c006f4b1",
+            "body_file": "/var/lib/megacatalog-kids-products/research/busuu-kids/gemini-runs/20270101-095854-625207/raw-http/20270101-095854-625207-ff0ff2f163a0de0369f4-78d53afb47440f2c9a25383597391356f7b2-72703eed9114a0f0-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:58:58Z",
+            "elapsed_ms": 170,
+            "error": null,
+            "outcome": "received",
+            "url_id": "e4c75b10dab62caa9319dcd183eee0659252df9efc7cde13a528ec1e743b2d62",
+            "discovery_method": "sitemap_index",
+            "source_sitemap_url": "https://www.busuu.com/sitemap_en.xml",
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Изучение с преподавателями и сообществом",
+        "candidate_name": "Изучение с преподавателями и сообществом",
+        "candidate_url": null,
+        "source_url": "https://www.busuu.com/en/about",
+        "checked_at": "2027-01-01T10:03:40Z",
+        "quote": "Our combination of self-paced study and the chance to practise with native speakers around the world is proven to be the best way to learn a language.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

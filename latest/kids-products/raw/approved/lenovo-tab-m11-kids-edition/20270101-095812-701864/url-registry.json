@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-095812-701864",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [],
+    "uncovered_categories": [
+      "alternative",
+      "audience",
+      "capability",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about-us",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "711f81461ea559d5c37afb65e3d15e4b4a1043de43ef8a69d3eef5c2fd8fc6e6",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.728175+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793"
+        }
+      ]
+    },
+    {
+      "url_id": "2af43e3c061197d34b7c9d8e3aa3eca7b65963737988913da155429ef8e9dcda",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.937010+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about"
+        }
+      ]
+    },
+    {
+      "url_id": "febfb927d9394c498e36237f65208de46738a44bd0392d00ec842069790f6f75",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about-us",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about-us",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "candidates_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.937495+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/about-us"
+        }
+      ]
+    },
+    {
+      "url_id": "365f08e802a2d13ef434c70d637919cbab56610ea9ccf0ffebff46af3344b77f",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/categories",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "candidates_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.938313+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "059bd3d1a78cc6f847cca07121f165494e64b30455481c11b88e2f2c19180106",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/collections",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "candidates_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.937886+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "8bd6b0ae0a1cf462ce8944625cc65c86a86788bfa2740c30daee483d3db253ed",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/delivery",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "candidates_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.938580+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "d4f18de0b7688b3e04593c692acb5d242669ba3924da3dca05d2c2058d5a01a6",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/faq",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.939487+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "4e1b72fbf73845f181837d6a754ce26e438be266d844b51d0c4a7656af83045f",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/payment",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "candidates_exhausted",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.938819+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "0b6e5a6fd13b216f2b1056e8000580381d9a60b3008df33d716045e696ad2264",
+      "normalized_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/pricing",
+      "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:58:12.939734+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/lenovo-tab-series/lenovo-tab-m11/wwnl3tb0793/pricing"
+        }
+      ]
+    }
+  ]
+}

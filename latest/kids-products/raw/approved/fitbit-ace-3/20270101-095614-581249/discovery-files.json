@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://www.fitbit.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "c24c829ba9d794d74997956c77015007d18bae6670ea2d650368d7151f7e9a94",
+    "run_id": "20270101-095614-581249",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.fitbit.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "c24c829ba9d794d74997956c77015007d18bae6670ea2d650368d7151f7e9a94",
+        "root_request_id": "c24c829ba9d794d74997956c77015007d18bae6670ea2d650368d7151f7e9a94",
+        "attempt_request_id": "c24c829ba9d794d74997956c77015007d18bae6670ea2d650368d7151f7e9a94",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2027-01-01T09:56:14Z",
+        "elapsed_ms": 144,
+        "error": "UnsafeURL",
+        "outcome": "connection_error",
+        "error_detail": "host_not_allowed: https://healthapp.google/"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/fitbit-ace-3/gemini-runs/20270101-095614-581249/raw-http/c24c829ba9d794d74997956c77015007d18bae6670ea2d650368d7151f7e9a94-511ff4569d4b241b-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "robots_host_not_allowed",
+    "robots_state": "host_not_allowed",
+    "warnings": [
+      "robots fetch error: RuntimeError",
+      "robots policy: host_not_allowed: https://healthapp.google/"
+    ]
+  },
+  {
+    "url": "https://www.fitbit.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.fitbit.com"
+  },
+  {
+    "url": "https://www.fitbit.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.fitbit.com"
+  },
+  {
+    "url": "https://www.fitbit.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.fitbit.com"
+  }
+]

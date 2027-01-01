@@ -655,6 +655,11 @@
     "sha256": "6d7fe7ad80251d4c"
   },
   {
+    "path": "scripts/batch_alert.py",
+    "size": 4850,
+    "sha256": "96bb7601919adae3"
+  },
+  {
     "path": "scripts/batch_maintainer.py",
     "size": 5484,
     "sha256": "dc8d9119c92979c4"
@@ -736,8 +741,8 @@
   },
   {
     "path": "scripts/enqueue_batch.py",
-    "size": 15424,
-    "sha256": "48948cf00d2212b3"
+    "size": 16877,
+    "sha256": "111a58663c8d42c6"
   },
   {
     "path": "scripts/enqueue_one.py",
@@ -746,8 +751,8 @@
   },
   {
     "path": "scripts/export-approved-dataset.mjs",
-    "size": 11494,
-    "sha256": "c95dbd6f4cbf461d"
+    "size": 12351,
+    "sha256": "c0bb7db6e1bc3cce"
   },
   {
     "path": "scripts/export-cache.mjs",
@@ -831,8 +836,8 @@
   },
   {
     "path": "scripts/redeploy-site.sh",
-    "size": 8294,
-    "sha256": "d3e4a6acd631ad10"
+    "size": 9027,
+    "sha256": "6158e5ab9dbd35fb"
   },
   {
     "path": "scripts/replay_run_check.py",
@@ -846,8 +851,8 @@
   },
   {
     "path": "scripts/run-batch.sh",
-    "size": 13192,
-    "sha256": "f95c62e3099da191"
+    "size": 13975,
+    "sha256": "455173946ddd06d8"
   },
   {
     "path": "scripts/run-draft-pipeline.mjs",
@@ -855,9 +860,14 @@
     "sha256": "96c9944cc2c07d51"
   },
   {
+    "path": "scripts/run-identity.mjs",
+    "size": 2789,
+    "sha256": "977d171b423fddd4"
+  },
+  {
     "path": "scripts/run-requested-batch.sh",
-    "size": 14995,
-    "sha256": "027a2035337bb221"
+    "size": 15688,
+    "sha256": "b15ead6d43d0cb5e"
   },
   {
     "path": "scripts/scheduler.py",
@@ -1145,6 +1155,11 @@
     "sha256": "08b6bbf33be66c59"
   },
   {
+    "path": "tests/export-run-identity.test.mjs",
+    "size": 7025,
+    "sha256": "b8bba1451445b5fa"
+  },
+  {
     "path": "tests/fact-checker.test.mjs",
     "size": 4438,
     "sha256": "fa29c9ef0efeec1c"
@@ -1171,8 +1186,8 @@
   },
   {
     "path": "tests/publication-selection-single-owner.test.mjs",
-    "size": 2261,
-    "sha256": "14c451f82854ec1f"
+    "size": 2465,
+    "sha256": "564c2f64b19f47ea"
   },
   {
     "path": "tests/publication-selection.test.mjs",
@@ -1580,6 +1595,11 @@
     "sha256": "88fdda42a10d6a76"
   },
   {
+    "path": "tests/test_batch_alert.py",
+    "size": 12626,
+    "sha256": "205380111c2dd3c7"
+  },
+  {
     "path": "tests/test_batch_waves.py",
     "size": 29569,
     "sha256": "2d68d24263b5d409"
@@ -1645,6 +1665,11 @@
     "sha256": "9e4ce2e9939249fd"
   },
   {
+    "path": "tests/test_deploy_error_handling.py",
+    "size": 8624,
+    "sha256": "e6faf338276d46f4"
+  },
+  {
     "path": "tests/test_discovery_priority_discontinuation.py",
     "size": 6182,
     "sha256": "ab4cc50484e2eb60"
@@ -1683,6 +1708,11 @@
     "path": "tests/test_enqueue_exclusions.py",
     "size": 12307,
     "sha256": "bd5edfd80ea5b1c4"
+  },
+  {
+    "path": "tests/test_enqueue_parse_retry.py",
+    "size": 5540,
+    "sha256": "e0e951ecf59886ff"
   },
   {
     "path": "tests/test_evidence_excerpts.py",
@@ -1866,13 +1896,13 @@
   },
   {
     "path": "tests/test_run_requested_batch_done.py",
-    "size": 12993,
-    "sha256": "cd68712eaae1d2b9"
+    "size": 13513,
+    "sha256": "55c6c18eb87d4fcc"
   },
   {
     "path": "tests/test_run_requested_batch_errors.py",
-    "size": 9379,
-    "sha256": "aae7e031d86e0fae"
+    "size": 9476,
+    "sha256": "93cd1553d909b246"
   },
   {
     "path": "tests/test_scheduler_daily_slots.py",

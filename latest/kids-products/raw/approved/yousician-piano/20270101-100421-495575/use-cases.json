@@ -1,0 +1,203 @@
+{
+  "run_id": "20270101-100421-495575",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Новичок или опытный музыкант хочет научиться играть на фортепиано дома в комфортном темпе и получать обратную связь во время игры",
+      "target_user": "начинающий музыкант или профессионал, желающий освоить фортепиано дома",
+      "workflow": [
+        "Скачайте приложение Yousician на свое устройство (доступно для iOS, Android, macOS и Windows) и подготовьте реальный музыкальный инструмент — фортепиано.",
+        "Занимайтесь по персональному плану обучения, следуя урокам, упражнениям и видео от профессиональных преподавателей музыки.",
+        "Играйте под аккомпанемент приложения и получайте мгновенную обратную связь от award-winning технологии, которая слушает вашу игру и оценивает точность и тайминг."
+      ],
+      "expected_output": "Пользователь учится играть на реальном инструменте, отслеживает свой прогресс, достигает целей и всегда знает, попадает ли он в правильные ноты благодаря мгновенной обратной связи.",
+      "required_features": [
+        "интерактивные уроки",
+        "отслеживание прогресса",
+        "технология прослушивания и мгновенной обратной связи"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.07)",
+        "step_not_supported:claim_id_not_bound(lexical=0.18)",
+        "step_not_supported:claim_id_not_bound(lexical=0.12)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://yousician.com/",
+          "source_type": "official",
+          "exact_quote": "Yousician makes learning to play an instrument fun and easy, no matter your skill level. Follow lesson plans created by real music teachers, learn fast with interactive tutorials, and stay motivated with goals and progress tracking. Our award-winning technology listens to you play and gives instant feedback on your accuracy and timing. You always know when you’re hitting the right notes.",
+          "supports": "Описывает процесс обучения, использование планов уроков от преподавателей, интерактивные туториалы и технологию мгновенной обратной связи по точности и таймингу.",
+          "request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+          "run_id": "20270101-100421-495575",
+          "material_id": "5a8142f4b91184d04fd8f9915453abff3d15f5e8b2e734d515b453f176d5a184",
+          "body_sha256": "f2d5ed4884ef7cdd6da1815483e434a7edd6653161fbc0264f6f3271699dba61",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+            "run_id": "20270101-100421-495575",
+            "attempt_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+            "url": "https://yousician.com/",
+            "requested_url": "https://yousician.com/",
+            "final_url": "https://yousician.com/",
+            "via": "direct",
+            "transport_url": "https://yousician.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "201720",
+              "ETag": "\"8rluba24qz4ble\"",
+              "Date": "Fri, 01 Jan 2027 09:07:19 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "201720",
+              "ETag": "\"8rluba24qz4ble\"",
+              "Date": "Fri, 01 Jan 2027 09:07:19 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 201720,
+            "sha256": "f2d5ed4884ef7cdd6da1815483e434a7edd6653161fbc0264f6f3271699dba61",
+            "body_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/raw-http/20270101-100421-495575-adf91136cdf0c444cea4-de45ff48013b63c893fd602b31a6ab99e2a8-3d30cc4e8886609f-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T10:04:27Z",
+            "elapsed_ms": 26,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b742ab291a0087f0f4cd878139fd19b6f0065cb0b99e240fbc29c87e0c7782ed",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    },
+    {
+      "use_case_id": "uc-2",
+      "problem": "Семья хочет заниматься музыкой вместе и использовать несколько премиум-аккаунтов под одной подпиской",
+      "target_user": "глава семьи или члены одной семьи, желающие учиться играть на инструментах вместе",
+      "workflow": [
+        "Главный владелец аккаунта регистрируется и оформляет семейную подписку Premium+ Family, предоставляя необходимые платежные данные.",
+        "Владелец учетной записи добавляет до трех (3) дополнительных пользователей (членов семьи или проживающих по тому же адресу) в качестве участников семейного плана.",
+        "Все участники семейной подписки используют свои отдельные аккаунты для совместного обучения игре на инструменте."
+      ],
+      "expected_output": "До четырех учетных записей Premium+ под одной семейной подпишкой для совместного обучения.",
+      "required_features": [
+        "семейный план подписки (Family membership)",
+        "управление дополнительными аккаунтами"
+      ],
+      "limitations": [],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.15)",
+        "step_not_supported:claim_id_not_bound(lexical=0.06)",
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://yousician.com/",
+          "source_type": "official",
+          "exact_quote": "New Premium+ family membership Learn together with the Yousician Family membership Share the fun of learning to play with your family 4 Premium+ accounts under one membership",
+          "supports": "Подтверждает наличие семейного членства с 4 аккаунтами Premium+ в рамках одной подписки.",
+          "request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+          "run_id": "20270101-100421-495575",
+          "material_id": "5a8142f4b91184d04fd8f9915453abff3d15f5e8b2e734d515b453f176d5a184",
+          "body_sha256": "f2d5ed4884ef7cdd6da1815483e434a7edd6653161fbc0264f6f3271699dba61",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+            "run_id": "20270101-100421-495575",
+            "attempt_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-100421-495575:adf91136cdf0c444cea4:de45ff48013b63c893fd602b31a6ab99e2a86756dd8a34def2f548b96ecdc081:yousician-piano:0",
+            "url": "https://yousician.com/",
+            "requested_url": "https://yousician.com/",
+            "final_url": "https://yousician.com/",
+            "via": "direct",
+            "transport_url": "https://yousician.com/",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "201720",
+              "ETag": "\"8rluba24qz4ble\"",
+              "Date": "Fri, 01 Jan 2027 09:07:19 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Length": "201720",
+              "ETag": "\"8rluba24qz4ble\"",
+              "Date": "Fri, 01 Jan 2027 09:07:19 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 201720,
+            "sha256": "f2d5ed4884ef7cdd6da1815483e434a7edd6653161fbc0264f6f3271699dba61",
+            "body_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/raw-http/20270101-100421-495575-adf91136cdf0c444cea4-de45ff48013b63c893fd602b31a6ab99e2a8-3d30cc4e8886609f-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T10:04:27Z",
+            "elapsed_ms": 26,
+            "error": null,
+            "outcome": "received",
+            "url_id": "b742ab291a0087f0f4cd878139fd19b6f0065cb0b99e240fbc29c87e0c7782ed",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "GuitarTuna",
+        "candidate_name": "GuitarTuna",
+        "candidate_url": null,
+        "source_url": "https://yousician.com/",
+        "checked_at": "2027-01-01T10:08:52Z",
+        "quote": "Our other apps GuitarTuna Music & playing",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "no_independence_statement_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

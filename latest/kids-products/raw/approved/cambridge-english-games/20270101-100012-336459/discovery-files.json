@@ -1,0 +1,245 @@
+[
+  {
+    "url": "https://www.cambridgeenglish.org/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "44360a054aa1b4793c14a6f2ea400f0072699c66a3adca4212f07931f10c3175",
+    "run_id": "20270101-100012-336459",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.cambridgeenglish.org/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.cambridgeenglish.org/robots.txt",
+        "elapsed_ms": 92,
+        "outcome": "received",
+        "request_id": "44360a054aa1b4793c14a6f2ea400f0072699c66a3adca4212f07931f10c3175",
+        "root_request_id": "44360a054aa1b4793c14a6f2ea400f0072699c66a3adca4212f07931f10c3175",
+        "attempt_request_id": "44360a054aa1b4793c14a6f2ea400f0072699c66a3adca4212f07931f10c3175",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d12af54c117c7deb183bf6b17df6b890109f1f761e320281552ef7da1aa59944",
+      "body_file": "/var/lib/megacatalog-kids-products/research/cambridge-english-games/gemini-runs/20270101-100012-336459/raw-http/44360a054aa1b4793c14a6f2ea400f0072699c66a3adca4212f07931f10c3175-b31d8151f981eeab-0.body",
+      "bytes": 130,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 2
+  },
+  {
+    "url": "https://www.cambridgeenglish.org/sitemap_seo.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e4f9e732cf474d85cef94da4fd454dbbe7d54d6b057b84396b4bec86320c0d33",
+    "run_id": "20270101-100012-336459",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.cambridgeenglish.org/sitemap_seo.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.cambridgeenglish.org/sitemap_seo.xml",
+        "elapsed_ms": 190,
+        "outcome": "received",
+        "request_id": "e4f9e732cf474d85cef94da4fd454dbbe7d54d6b057b84396b4bec86320c0d33",
+        "root_request_id": "e4f9e732cf474d85cef94da4fd454dbbe7d54d6b057b84396b4bec86320c0d33",
+        "attempt_request_id": "e4f9e732cf474d85cef94da4fd454dbbe7d54d6b057b84396b4bec86320c0d33",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e7c9cb404b94e3d04a0b33f7e05d42fcdf0047d53fa879f48134b45161e38c28",
+      "body_file": "/var/lib/megacatalog-kids-products/research/cambridge-english-games/gemini-runs/20270101-100012-336459/raw-http/e4f9e732cf474d85cef94da4fd454dbbe7d54d6b057b84396b4bec86320c0d33-96a169ddfae73f88-0.body",
+      "bytes": 528917,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.cambridgeenglish.org/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 4182
+  },
+  {
+    "url": "https://www.cambridgeenglish.org/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "38a881b142c28258f1de0a271224d2f6e8df7d0b93282cd56779f948925f2c83",
+    "run_id": "20270101-100012-336459",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.cambridgeenglish.org/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "38a881b142c28258f1de0a271224d2f6e8df7d0b93282cd56779f948925f2c83",
+        "root_request_id": "38a881b142c28258f1de0a271224d2f6e8df7d0b93282cd56779f948925f2c83",
+        "attempt_request_id": "38a881b142c28258f1de0a271224d2f6e8df7d0b93282cd56779f948925f2c83",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.cambridgeenglish.org/sitemap.xml/",
+        "received_at": "2027-01-01T10:00:13Z",
+        "elapsed_ms": 199,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "4ab4ab6713526e53386262b0031dde8ca9bd04b24f4aa7f07cf444f7b63c09fd",
+      "body_file": "/var/lib/megacatalog-kids-products/research/cambridge-english-games/gemini-runs/20270101-100012-336459/raw-http/38a881b142c28258f1de0a271224d2f6e8df7d0b93282cd56779f948925f2c83-b2d6508c561748e4-1.body",
+      "bytes": 58226,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.cambridgeenglish.org",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.cambridgeenglish.org/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "135e82127793dc69e5baf0fa29cd3373e8a943996ff72d3367455b1013a9217b",
+    "run_id": "20270101-100012-336459",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.cambridgeenglish.org/sitemap_index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "135e82127793dc69e5baf0fa29cd3373e8a943996ff72d3367455b1013a9217b",
+        "root_request_id": "135e82127793dc69e5baf0fa29cd3373e8a943996ff72d3367455b1013a9217b",
+        "attempt_request_id": "135e82127793dc69e5baf0fa29cd3373e8a943996ff72d3367455b1013a9217b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.cambridgeenglish.org/sitemap_index.xml/",
+        "received_at": "2027-01-01T10:00:14Z",
+        "elapsed_ms": 248,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "4ab4ab6713526e53386262b0031dde8ca9bd04b24f4aa7f07cf444f7b63c09fd",
+      "body_file": "/var/lib/megacatalog-kids-products/research/cambridge-english-games/gemini-runs/20270101-100012-336459/raw-http/135e82127793dc69e5baf0fa29cd3373e8a943996ff72d3367455b1013a9217b-f14af1f0dedec9e5-1.body",
+      "bytes": 58226,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.cambridgeenglish.org",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.cambridgeenglish.org/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6ca00bd78565359a513b999d9c489c9b277d968d869f9b16dcdec72cd673e7a6",
+    "run_id": "20270101-100012-336459",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.cambridgeenglish.org/sitemap-index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "6ca00bd78565359a513b999d9c489c9b277d968d869f9b16dcdec72cd673e7a6",
+        "root_request_id": "6ca00bd78565359a513b999d9c489c9b277d968d869f9b16dcdec72cd673e7a6",
+        "attempt_request_id": "6ca00bd78565359a513b999d9c489c9b277d968d869f9b16dcdec72cd673e7a6",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://www.cambridgeenglish.org/sitemap-index.xml/",
+        "received_at": "2027-01-01T10:00:14Z",
+        "elapsed_ms": 227,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "4ab4ab6713526e53386262b0031dde8ca9bd04b24f4aa7f07cf444f7b63c09fd",
+      "body_file": "/var/lib/megacatalog-kids-products/research/cambridge-english-games/gemini-runs/20270101-100012-336459/raw-http/6ca00bd78565359a513b999d9c489c9b277d968d869f9b16dcdec72cd673e7a6-45a4de18d9b23673-1.body",
+      "bytes": 58226,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.cambridgeenglish.org",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "http://www.cambridgeenglish.org/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "d1887e878fa54050c86db87bab30563b925f4e580d7368d15b28b497ba079515",
+    "run_id": "20270101-100012-336459",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.cambridgeenglish.org/",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "http://www.cambridgeenglish.org/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.cambridgeenglish.org/",
+        "elapsed_ms": 120,
+        "outcome": "received",
+        "request_id": "d1887e878fa54050c86db87bab30563b925f4e580d7368d15b28b497ba079515",
+        "root_request_id": "d1887e878fa54050c86db87bab30563b925f4e580d7368d15b28b497ba079515",
+        "attempt_request_id": "d1887e878fa54050c86db87bab30563b925f4e580d7368d15b28b497ba079515",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ef5e5ba5dc71ef1079d104581a6881de3197aa486108a5870325d9efb5d104b4",
+      "body_file": "/var/lib/megacatalog-kids-products/research/cambridge-english-games/gemini-runs/20270101-100012-336459/raw-http/d1887e878fa54050c86db87bab30563b925f4e580d7368d15b28b497ba079515-6e0db398fba8b967-1.body",
+      "bytes": 74082,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "malformed",
+    "warnings": [
+      "robots response looks like HTML or block page"
+    ]
+  }
+]

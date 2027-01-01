@@ -1,0 +1,152 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "yousician-piano",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/capability.attempt-0.txt",
+      "response_hash": "f83222d09b276e2ce0849b7d2b8f8f2a421944adbf7523df65136dc57f443318",
+      "received_at": "2027-01-01T10:04:43Z",
+      "bytes": 4755,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "yousician-piano",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/pricing.attempt-0.txt",
+      "response_hash": "e7dfcb3100698f7c254c938e6d974615baa764f89176bf1c5039b71d59f3915d",
+      "received_at": "2027-01-01T10:04:49Z",
+      "bytes": 3362,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "yousician-piano",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/limit.attempt-0.txt",
+      "response_hash": "1bf9670191d6349ef2f3b05fa27c4dfb1c7df178cd719bc1d3295f49f4738bc6",
+      "received_at": "2027-01-01T10:05:03Z",
+      "bytes": 4640,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "yousician-piano",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/audience.attempt-0.txt",
+      "response_hash": "79e088edc035b75b26481523c4ca88336c48ea7b644395aba55b9ea58d31a3b5",
+      "received_at": "2027-01-01T10:05:09Z",
+      "bytes": 1873,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 3
+    },
+    {
+      "item_id": "yousician-piano",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/caveat.attempt-0.txt",
+      "response_hash": "053063f579166cbc156bf973e5cabca9c4c6d0caad2bf4458699cf50246a5270",
+      "received_at": "2027-01-01T10:05:54Z",
+      "bytes": 14162,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 4 errors: $.claims[0].statement: missing_required_field; $.claims[0].category: missing_required_field; $.claims[0].source_url: missing_required_field; $.claims[0].quote: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].category",
+          "reason": "missing_required_field",
+          "field": "category"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].source_url",
+          "reason": "missing_required_field",
+          "field": "source_url"
+        },
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[0].quote",
+          "reason": "missing_required_field",
+          "field": "quote"
+        }
+      ],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "yousician-piano",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/caveat.attempt-1.txt",
+      "response_hash": "1347340530feb2562f06d72e5ac20a28036c06f9e9648283575cf9feff72dcb9",
+      "received_at": "2027-01-01T10:06:17Z",
+      "bytes": 12825,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 14
+    },
+    {
+      "item_id": "yousician-piano",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/yousician-piano/gemini-runs/20270101-100421-495575/alternative.attempt-0.txt",
+      "response_hash": "21cc247ee005a8488d35c4f763f8721c11e19d3225327897190cb088af27f624",
+      "received_at": "2027-01-01T10:06:44Z",
+      "bytes": 1260,
+      "parse_status": "failed",
+      "parse_error": "Unterminated string starting at: line 1 column 1022 (char 1021)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: Unterminated string starting at: line 1 column 1022 (char 1021)"
+  }
+}

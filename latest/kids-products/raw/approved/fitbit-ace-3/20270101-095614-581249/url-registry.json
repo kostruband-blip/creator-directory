@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-095614-581249",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.fitbit.com/global/us/products/trackers/ace3/faq",
+        "targets": [
+          "limit",
+          "pricing",
+          "caveat"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.fitbit.com/global/us/products/trackers/ace3/pricing",
+        "targets": [
+          "pricing",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.fitbit.com/global/us/products/trackers/ace3/help",
+        "targets": [
+          "caveat"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/collections",
+      "/categories",
+      "/delivery",
+      "/payment",
+      "/return",
+      "/promo",
+      "/goods",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "4a43778ddd40023c905c56c639a8eaea4371ca1d91d940332b1d2ff0b82ee959",
+      "normalized_url": "https://www.fitbit.com/global/us/products/trackers/ace3",
+      "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.fitbit.com/global/us/products/trackers/ace3",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.607212+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3"
+        }
+      ]
+    },
+    {
+      "url_id": "3beba2c97692f7f3c49f96f054dc50e7fccec04cba531587711b726a3d439da0",
+      "normalized_url": "https://www.fitbit.com/global/us/products/trackers/ace3/faq",
+      "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.fitbit.com/global/us/products/trackers/ace3",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.777433+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "1ebd52b736010e9727306ae2df9e995d9d23a3a9df6e7988f4d9babc595a6fba",
+      "normalized_url": "https://www.fitbit.com/global/us/products/trackers/ace3/help",
+      "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3/help",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.fitbit.com/global/us/products/trackers/ace3",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.778241+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3/help"
+        }
+      ]
+    },
+    {
+      "url_id": "d9cc3c4ad67f9533ba9d4986652cc924d46538998398dfcf5a787009586928ff",
+      "normalized_url": "https://www.fitbit.com/global/us/products/trackers/ace3/pricing",
+      "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.fitbit.com/global/us/products/trackers/ace3",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T09:56:14.777848+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.fitbit.com/global/us/products/trackers/ace3/pricing"
+        }
+      ]
+    }
+  ]
+}

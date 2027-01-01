@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-100011-612299",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.pilipop.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.pilipop.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.pilipop.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.pilipop.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.pilipop.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.pilipop.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "a59edf14af53b70404cc9b6a7ecc0120ae77c686b8de81576b64b262fc9261bc",
+      "normalized_url": "https://www.pilipop.com/",
+      "requested_url": "https://www.pilipop.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.pilipop.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T10:00:11.640670+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.pilipop.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "363b84a9849b0bc0bc3b4747a6bc2b8293d79bac58ce5cf642cc3cd2e0393e53",
+      "normalized_url": "https://www.pilipop.com/categories",
+      "requested_url": "https://www.pilipop.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.pilipop.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T10:00:11.860027+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.pilipop.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "e5e786e945ee72273a4ced97ceb70bfc008f2c4d40912dcad4ac6ecd3d46caee",
+      "normalized_url": "https://www.pilipop.com/collections",
+      "requested_url": "https://www.pilipop.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.pilipop.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T10:00:11.859645+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.pilipop.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "40102f81c73a0cfb26b7dd55710fd3093a5bbc771af31f425137dbce9779b201",
+      "normalized_url": "https://www.pilipop.com/delivery",
+      "requested_url": "https://www.pilipop.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.pilipop.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T10:00:11.860298+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.pilipop.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "82930ae5abcf5b9f8581b6f4304b764bc4a35fbd0da29766a4f43a669680a67d",
+      "normalized_url": "https://www.pilipop.com/faq",
+      "requested_url": "https://www.pilipop.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.pilipop.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T10:00:11.860924+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.pilipop.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "21f3741820ea2e0bd32d45acbea0fc732bea40d7703a0ab9a2a420e283c546ae",
+      "normalized_url": "https://www.pilipop.com/payment",
+      "requested_url": "https://www.pilipop.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.pilipop.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T10:00:11.860495+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.pilipop.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "18cc3eb478bd7998711a1b40250fa853eb79c0a66e8bd08cfc58dda020d78bdc",
+      "normalized_url": "https://www.pilipop.com/pricing",
+      "requested_url": "https://www.pilipop.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.pilipop.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T10:00:11.861126+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.pilipop.com/pricing"
+        }
+      ]
+    }
+  ]
+}

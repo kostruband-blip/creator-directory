@@ -1,0 +1,122 @@
+{
+  "run_id": "20270101-095615-103479",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Родители хотят быстро и безопасно связаться с ребенком, отслеживать его местоположение на карте и оградить от незнакомцев или спама, используя надежную детскую умную смарт-часы альтернативу смартфону.",
+      "target_user": "Родители детей в возрасте от 3 до 12 лет",
+      "workflow": [
+        "Установите официальное приложение-компаньон (например, приложение TickTalk) на ваш смартфон и создайте учетную административную запись.",
+        "Включите часы и перейдите к экрану сопряжения или QR-коду, затем отсканируйте код с помощью приложения на телефоне, чтобы связать устройство.",
+        "Добавьте доверенные контакты через приложение, чтобы ребенок мог общаться только с одобренными людьми и блокировать нежелательные номера."
+      ],
+      "expected_output": "Установлена защищенная связь между смартфоном родителя и часами ребенка, активированы родительский контроль и GPS-трекинг.",
+      "required_features": [
+        "Real-time GPS",
+        "Voice calling",
+        "FaceTalk video calling",
+        "Parental Controls"
+      ],
+      "limitations": [
+        "Некоторые функции, такие как потоковая музыка iHeartRadio Family или Remote Answer, могут быть недоступны за пределами США из-за лицензионных ограничений."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.09)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.myticktalk.com/products/ticktalk-6",
+          "source_type": "official",
+          "exact_quote": "TickTalk 6 is a children’s GPS smartwatch and a safer phone alternative for ages 3–12, with real-time GPS, voice and FaceTalk™ video calling, real SMS, SOS and 911 calling, parental controls, a built-in eSIM, and no games, social media, or open internet.",
+          "supports": "Назначение устройства как безопасной альтернативы смартфону для детей 3-12 лет с GPS и вызовами.",
+          "request_id": "20270101-095615-103479:9f4b3e8da0bf26a2ba0b:bdc6bbb1fb989dd723ffb3b068685a07d4ac2314fb745ce196d5cfc61364348e:ticktalk-4:0",
+          "run_id": "20270101-095615-103479",
+          "material_id": "397c56119485e6aa3c756426680d32464b8d93b8a57ca6132114a61440708bdc",
+          "body_sha256": "3db844028c145716204d804ac98e3dee37f7294b528b468b532fc9c2f6508d54",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-095615-103479:9f4b3e8da0bf26a2ba0b:bdc6bbb1fb989dd723ffb3b068685a07d4ac2314fb745ce196d5cfc61364348e:ticktalk-4:0",
+            "run_id": "20270101-095615-103479",
+            "attempt_id": "20270101-095615-103479:9f4b3e8da0bf26a2ba0b:bdc6bbb1fb989dd723ffb3b068685a07d4ac2314fb745ce196d5cfc61364348e:ticktalk-4:0:1",
+            "attempt_index": 1,
+            "attempt_request_id": "20270101-095615-103479:9f4b3e8da0bf26a2ba0b:bdc6bbb1fb989dd723ffb3b068685a07d4ac2314fb745ce196d5cfc61364348e:ticktalk-4:0",
+            "parent_request_id": null,
+            "root_request_id": "20270101-095615-103479:9f4b3e8da0bf26a2ba0b:bdc6bbb1fb989dd723ffb3b068685a07d4ac2314fb745ce196d5cfc61364348e:ticktalk-4:0",
+            "url": "https://www.myticktalk.com/products/ticktalk-4",
+            "requested_url": "https://www.myticktalk.com/products/ticktalk-4",
+            "final_url": "https://www.myticktalk.com/products/ticktalk-6",
+            "via": "direct",
+            "transport_url": "https://www.myticktalk.com/products/ticktalk-6",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "ETag": "W/\"sfr:computation:v2:8208e78cad3cdc0e2997ee8e46daec870eee847f66265cfd9465e57ca47eb92a:62b1a0a3e6f38515e1ba729bee211379\"",
+              "Date": "Fri, 01 Jan 2027 09:56:16 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Language": "en-US",
+              "ETag": "W/\"sfr:computation:v2:8208e78cad3cdc0e2997ee8e46daec870eee847f66265cfd9465e57ca47eb92a:62b1a0a3e6f38515e1ba729bee211379\"",
+              "Date": "Fri, 01 Jan 2027 09:56:16 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 890113,
+            "sha256": "3db844028c145716204d804ac98e3dee37f7294b528b468b532fc9c2f6508d54",
+            "body_file": "/var/lib/megacatalog-kids-products/research/ticktalk-4/gemini-runs/20270101-095615-103479/raw-http/20270101-095615-103479-9f4b3e8da0bf26a2ba0b-bdc6bbb1fb989dd723ffb3b068685a07d4ac-d6cfedfe0726acf2-1.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T09:56:16Z",
+            "elapsed_ms": 380,
+            "error": null,
+            "outcome": "received",
+            "url_id": "de19eef8f046d61239998e5f878f0924ec6a3988bf396c5d4ba1c4ad74d022a4",
+            "discovery_method": "initial_url",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "TickTalk 6 / TickTalk 5",
+        "candidate_name": "TickTalk 6 / TickTalk 5",
+        "candidate_url": null,
+        "source_url": "https://www.myticktalk.com/products/ticktalk-6",
+        "checked_at": "2027-01-01T09:58:19Z",
+        "quote": "TickTalk 6 is a children’s GPS smartwatch and a safer phone alternative for ages 3–12, with real-time GPS, voice and FaceTalk™ video calling, real SMS, SOS and 911 calling, parental controls, a built-in eSIM, and no games, social media, or open internet.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "run_id": "20270101-100645-062992",
+  "evidence_status": "partial",
+  "use_cases": [
+    {
+      "use_case_id": "uc-1",
+      "problem": "Пользователю необходимо оформить возврат или обмен приобретенного устройства в интернет-магазине Apple.",
+      "target_user": "покупатель интернет-магазина Apple",
+      "workflow": [
+        "Убедитесь, что с момента получения товара прошло не более 14 дней.",
+        "Подготовьте товар в исходном состоянии со всеми входящими в комплект деталями, аксессуарами и упаковкой.",
+        "Обратитесь в службу поддержки или оформите возврат на странице заказов."
+      ],
+      "expected_output": "Возврат или обмен товара с оформлением возврата средств или выдачей подарочной карты.",
+      "required_features": [],
+      "limitations": [
+        "Возврат доступен только в течение 14 дней с даты получения продукта.",
+        "Товар должен быть в первоначальном состоянии."
+      ],
+      "missing_evidence": [
+        "step_not_supported:claim_id_not_bound(lexical=0.29)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "step_not_supported:claim_id_not_bound(lexical=0.00)",
+        "partial_workflow_0_of_3"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.apple.com/shop/help/payments",
+          "source_type": "docs",
+          "exact_quote": "In the unlikely event a product is not what you expected, you can return or exchange it with a receipt within 14 days of the date you receive the product from Apple. The product must be in its original condition with all of its included parts, accessories, and packaging and we’ll exchange it or offer a refund based on the payment method.",
+          "supports": "Подтверждает срок возврата 14 дней и требования к состоянию товара.",
+          "request_id": "20270101-100645-062992:40a9b62c3e20a68d0e4c:ca9a5f113e9db369aa5dd35893560c7595b9943603c70ab161e899e558382d54:garageband:3",
+          "run_id": "20270101-100645-062992",
+          "material_id": "37acf204e341d15daa9d22ab8e736b7df61347a8d600179477f604a8dbd48d38",
+          "body_sha256": "386ffa791c788d3992068d5ea540d0191ea316e7d92a407b361a149c28c24150",
+          "raw_http": {
+            "schema_version": 1,
+            "kind": "raw-http",
+            "request_id": "20270101-100645-062992:40a9b62c3e20a68d0e4c:ca9a5f113e9db369aa5dd35893560c7595b9943603c70ab161e899e558382d54:garageband:3",
+            "run_id": "20270101-100645-062992",
+            "attempt_id": "20270101-100645-062992:40a9b62c3e20a68d0e4c:ca9a5f113e9db369aa5dd35893560c7595b9943603c70ab161e899e558382d54:garageband:3:0",
+            "attempt_index": 0,
+            "attempt_request_id": "20270101-100645-062992:40a9b62c3e20a68d0e4c:ca9a5f113e9db369aa5dd35893560c7595b9943603c70ab161e899e558382d54:garageband:3",
+            "parent_request_id": null,
+            "root_request_id": "20270101-100645-062992:40a9b62c3e20a68d0e4c:ca9a5f113e9db369aa5dd35893560c7595b9943603c70ab161e899e558382d54:garageband:3",
+            "url": "https://www.apple.com/shop/help/payments",
+            "requested_url": "https://www.apple.com/shop/help/payments",
+            "final_url": "https://www.apple.com/shop/help/payments",
+            "via": "direct",
+            "transport_url": "https://www.apple.com/shop/help/payments",
+            "fallback_reason": null,
+            "http_status": 200,
+            "target_http_status": 200,
+            "proxy_http_status": null,
+            "content_type": "text/html",
+            "charset": "utf-8",
+            "headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Fri, 01 Jan 2027 09:55:37 GMT",
+              "ETag": "\"b0abea747d415858bea57ef491026f9a\"",
+              "Date": "Fri, 01 Jan 2027 10:06:55 GMT"
+            },
+            "response_headers": {
+              "Content-Type": "text/html;charset=utf-8",
+              "Content-Language": "en",
+              "Last-Modified": "Fri, 01 Jan 2027 09:55:37 GMT",
+              "ETag": "\"b0abea747d415858bea57ef491026f9a\"",
+              "Date": "Fri, 01 Jan 2027 10:06:55 GMT"
+            },
+            "body_truncated": false,
+            "bytes": 258159,
+            "sha256": "386ffa791c788d3992068d5ea540d0191ea316e7d92a407b361a149c28c24150",
+            "body_file": "/var/lib/megacatalog-kids-products/research/garageband/gemini-runs/20270101-100645-062992/raw-http/20270101-100645-062992-40a9b62c3e20a68d0e4c-ca9a5f113e9db369aa5dd35893560c7595b9-374e1e87e24f327f-0.body",
+            "body_representation": "response_bytes",
+            "received_at": "2027-01-01T10:06:55Z",
+            "elapsed_ms": 850,
+            "error": null,
+            "outcome": "received",
+            "url_id": "6aab70f7d978e87ef5a2d4ee85ccf3d9ed053d094b3f8ceab71febeef41186f0",
+            "discovery_method": "html_internal_link",
+            "source_sitemap_url": null,
+            "content_status": "valid_content",
+            "usable": true,
+            "reason": "ok"
+          }
+        }
+      ],
+      "evidence_status": "partial"
+    }
+  ],
+  "alternatives": [],
+  "alternative_diagnostics": {
+    "valid_count": 0,
+    "rejected_count": 1,
+    "rejected": [
+      {
+        "name": "Покупка у других ритейлеров",
+        "candidate_name": "Покупка у других ритейлеров",
+        "candidate_url": null,
+        "source_url": "https://www.apple.com/shop/help/payments",
+        "checked_at": "2027-01-01T10:08:59Z",
+        "quote": "Apple products purchased through other retailers must be returned to those retailers in accordance with their returns and refunds policies.",
+        "established_entity": null,
+        "relationship_type": "unverified",
+        "diagnostic_basis": "independence_unverified",
+        "relationship_evidence": [],
+        "decision": "rejected",
+        "final_decision": "pending_review",
+        "reason": "independence_unverified",
+        "evidence_kind": "candidate_not_in_quote",
+        "verification_status": "unverified"
+      }
+    ],
+    "zero_valid_alternatives": true
+  },
+  "missing_evidence": [
+    "No fully step-verified workflow found"
+  ]
+}

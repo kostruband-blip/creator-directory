@@ -1,0 +1,159 @@
+{
+  "slug": "ticktalk-4",
+  "itemName": "TickTalk 4",
+  "runId": "20270101-095615-103479",
+  "evaluatedAt": "2027-01-01T09:58:22Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 1,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 5,
+    "run_id": "20270101-095615-103479"
+  },
+  "publishable": false,
+  "supportedCount": 14,
+  "rejectedCount": 6,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: pricing"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: pricing",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 20,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 14,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Это умные часы для детей, которые подходят ребятам в возрасте от 3 до 12 лет. Они помогают ребёнку оставаться на связи с самыми близкими людьми.",
+    "pros": [
+      "Можно записать до 53 доверенных контактов",
+      "Есть бесплатная музыка от iHeartRadio Family",
+      "Брандмауэр блокирует вызовы с чужих номеров"
+    ],
+    "tradeoffs": [
+      "Экран иногда плохо реагирует на касания ближе к краям, поэтому ребёнку может быть непривычно нажимать на кнопки меню.",
+      "Дети не могут отправлять родителям видеосообщения прямо с часов.",
+      "Если задняя крышка для SIM-карты закрыта неплотно, на линзах камеры может появиться конденсат."
+    ],
+    "verdict": "Часы пригодятся тем, кто хочет контролировать круг общения ребёнка и оградить его от незнакомцев. Перед покупкой стоит учесть особенности сенсорного экрана и ограничения по отправке видео.",
+    "faq": [
+      {
+        "q": "Сколько времени дается на возврат, если часы не подойдут?",
+        "a": "Вернуть устройство можно в течение 30 дней с момента доставки."
+      },
+      {
+        "q": "Как сделать так, чтобы ребенок мог созваниваться по видео?",
+        "a": "Нужно, чтобы нужный человек установил бесплатное приложение и получил одобрение администратора."
+      },
+      {
+        "q": "Что делать, если пропала связь и часы пишут, что они offline?",
+        "a": "Такое сообщение появляется, когда устройство не подключено к сотовой сети или теряет соединение."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 14. Подтверждённых шагов сценариев нет. Источников загружено: 22; проверено 2027-01-01.",
+    "claim_verification": {
+      "supported_claims": 14
+    },
+    "run_id": "20270101-095615-103479",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-5f8c54a97e31",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Модель TickTalk 4 оснащена двумя отдельными фото- и видеокамерами с разрешением 5 МП для селфи и обычных снимков.",
+      "reason": "В отрывке упоминаются две камеры (для селфи и для обычных снимков), но отсутствует информация о разрешении 5 МП."
+    },
+    {
+      "id": "clm-1c97dc3bd4ce",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Часы TickTalk 4 поддерживают функцию вызова службы экстренной помощи 911 при определенной комбинации нажатия кнопок.",
+      "reason": "missing_numbers_in_excerpt:4,911"
+    },
+    {
+      "id": "clm-e76a3c958ba8",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Для работы сотовых функций смарт-часов требуется активный тарифный план беспроводной связи TickTalk Wireless. Пользователи могут выбрать один из доступных безконтрактных тарифов.",
+      "reason": "В отрывке упоминается необходимость тарифного плана TickTalk Wireless, но утверждение о возможности выбора из 'безконтрактных тарифов' отсутствует."
+    },
+    {
+      "id": "clm-b848aaf4ca51",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Некорректное отображение Caller ID на часах может быть вызвано практикой операторов связи повторно использовать телефонные номера предыдущих пользователей.",
+      "reason": "Выдержка говорит о повторном использовании номеров операторами, но в утверждении привязка к проблеме Caller ID отсутствует в тексте."
+    },
+    {
+      "id": "clm-6727db328f2e",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Все сообщения в системе TickTalk зашифрованы и не отображаются в стандартном центре SMS-сообщений телефона.",
+      "reason": "Выдержка подтверждает, что сообщения не появляются в центре SMS телефона, но утверждение добавляет термин 'зашифрованы', которого нет в тексте."
+    },
+    {
+      "id": "clm-bf3ef3c5498a",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Международным пользователям необходимо вручную вводить специфический APN-код своего местного оператора в настройках часов для работы сотовой связи.",
+      "reason": "В отрывке упоминается ввод APN-кода местного оператора для часов, но нет утверждения о том, что это требуется именно 'международным пользователям'."
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-ticktalk-4-1",
+    "itemId": "ticktalk-4",
+    "version": 1,
+    "locale": "ru",
+    "summary": "TickTalk 4: draft v1 (14 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-68b6b3140bc6",
+      "clm-5a1ad84c1b21",
+      "clm-5a427f405fba",
+      "clm-7ec740d27ad5",
+      "clm-9df7860b2f88",
+      "clm-6301ca60b89e",
+      "clm-9f50d95df7f0",
+      "clm-465f5d93a292",
+      "clm-dcd5456fb085",
+      "clm-3d8008d69586",
+      "clm-83619a85ce5f",
+      "clm-d6aa4550d2a1",
+      "clm-85102569140c",
+      "clm-42daaa66b26c"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2027-01-01T09:58:22Z"
+  }
+}

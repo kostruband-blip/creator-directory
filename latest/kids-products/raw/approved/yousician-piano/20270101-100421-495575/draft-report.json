@@ -1,0 +1,130 @@
+{
+  "slug": "yousician-piano",
+  "itemName": "Yousician Piano",
+  "runId": "20270101-100421-495575",
+  "evaluatedAt": "2027-01-01T10:09:03Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "content_quality_status": "complete",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "insufficient",
+    "reason": "no_supported_workflow",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 2,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 9,
+    "run_id": "20270101-100421-495575"
+  },
+  "publishable": true,
+  "supportedCount": 26,
+  "rejectedCount": 1,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 27,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 26,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Yousician — это приложение для занятий музыкой, которое помогает освоить фортепиано, гитару, бас, укулеле и вокал прямо на домашнем устройстве. Оно подходит как новичкам, так и тем, кто уже умеет играть.",
+    "pros": [
+      "Более 2000 песен и свыше 9000 уроков для занятий.",
+      "Не нужны провода и микрофоны — достаточно самого инструмента и приложения.",
+      "Можно заниматься на смартфонах, планшетах и компьютерах с iOS, Android, macOS и Windows."
+    ],
+    "tradeoffs": [
+      "Для работы нужен интернет, за который и за подключение которого отвечает пользователь.",
+      "Приложение может не работать или иметь ограничения на некоторых старых или неподдерживаемых устройствах.",
+      "Контент нельзя использовать для публичных выступлений — правила запрещают это делать."
+    ],
+    "verdict": "Сервис пригодится семьям, которые хотят учиться музыке дома в своем темпе. Тем не менее, стоит заранее проверить совместимость устройств и обеспечить стабильный интернет.",
+    "faq": [
+      {
+        "q": "Сколько стоит попробовать и можно ли оценить сервис перед покупкой?",
+        "a": "План Premium+ можно бесплатно протестировать в течение первых 7 дней."
+      },
+      {
+        "q": "Как подключить к занятиям всю семью?",
+        "a": "Семейный план объединяет до 4 учетных записей под одной подпиской для людей, проживающих по одному адресу."
+      },
+      {
+        "q": "Нужно ли покупать специальные кабели или микрофоны для занятий?",
+        "a": "Никакие дополнительные аксессуары не требуются, нужен только ваш музыкальный инструмент и само приложение."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 26. Подтверждённых шагов сценариев нет. Источников загружено: 22; проверено 2027-01-01.",
+    "claim_verification": {
+      "supported_claims": 26
+    },
+    "run_id": "20270101-100421-495575",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-77a00f387b5a",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Подарочная карта Yousician может быть погашена на подписку Yousician Premium Plus продолжительностью 3, 6, 12 или 24 месяца.",
+      "reason": "missing_numbers_in_excerpt:12,3,6"
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-yousician-piano-1",
+    "itemId": "yousician-piano",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Yousician Piano: draft v1 (26 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-f47eb29edf10",
+      "clm-a80bc8fd2084",
+      "clm-a1b1bdcaab5c",
+      "clm-1918a229312f",
+      "clm-9f3a6e0a9467",
+      "clm-ee6aa0f765b4",
+      "clm-359b7d116575",
+      "clm-3f9fea0833de",
+      "clm-ef52c79b43ca",
+      "clm-7886ce85d121",
+      "clm-5f78f0b4ff75",
+      "clm-fca9bf4479e1",
+      "clm-3a349c2f51f3",
+      "clm-d43775ac32b9",
+      "clm-991a7789b9f8",
+      "clm-461db2dbef75",
+      "clm-40ca37496c87",
+      "clm-972aa840af2c",
+      "clm-f4acb670361f",
+      "clm-18808658b069",
+      "clm-2f0da3ecf0be",
+      "clm-816d6d10c61f",
+      "clm-dfb51a6428cd",
+      "clm-62f1c2cb1cf9",
+      "clm-16575d207778",
+      "clm-5d0c53fe525d"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [],
+    "createdAt": "2027-01-01T10:09:03Z"
+  }
+}

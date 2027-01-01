@@ -1,0 +1,6 @@
+{
+  "stage": "collect",
+  "error_type": "TypeError",
+  "message": "can only concatenate str (not \"NoneType\") to str",
+  "traceback": "Traceback (most recent call last):\n  File \"/opt/megacatalog/research/gemini_pipeline.py\", line 1756, in process_one\n    pages, material, fetch_results, fetch_diagnostics = _collect_run_pages(\n  File \"/opt/megacatalog/research/gemini_pipeline.py\", line 1547, in _collect_run_pages\n    discovery.observe(url, page)\n  File \"/opt/megacatalog/research/sitemap_discovery.py\", line 897, in observe\n    parser.feed(page.get(\"html\") or \"\")\n  File \"/usr/lib/python3.10/html/parser.py\", line 167, in feed\n    self.goahead(0)\n  File \"/usr/lib/python3.10/html/parser.py\", line 259, in goahead\n    k = self.parse_starttag(i)\n  File \"/usr/lib/python3.10/html/parser.py\", line 481, in parse_starttag\n    self.handle_starttag(tag, attrs)\n  File \"/opt/megacatalog/research/sitemap_discovery.py\", line 365, in handle_starttag\n    elif \"breadcrumb\" in (a.get(\"aria-label\", \"\") + \" \" + a.get(\"itemtype\", \"\") + \" \" + a.get(\"class\", \"\")).lower():\nTypeError: can only concatenate str (not \"NoneType\") to str\n"
+}

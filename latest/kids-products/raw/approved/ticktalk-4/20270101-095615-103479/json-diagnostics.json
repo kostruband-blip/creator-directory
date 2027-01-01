@@ -1,0 +1,105 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "ticktalk-4",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ticktalk-4/gemini-runs/20270101-095615-103479/capability.attempt-0.txt",
+      "response_hash": "05eb1c9c214010bff7631443233acf1fe17f9441fb65f798d093442228ac7312",
+      "received_at": "2027-01-01T09:56:37Z",
+      "bytes": 3909,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "ticktalk-4",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ticktalk-4/gemini-runs/20270101-095615-103479/pricing.attempt-0.txt",
+      "response_hash": "8a0f92c792f14c65e2dacfa9ba9feade1ef11ac5827c1b1ca78692de2bb4e427",
+      "received_at": "2027-01-01T09:56:42Z",
+      "bytes": 995,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "ticktalk-4",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ticktalk-4/gemini-runs/20270101-095615-103479/limit.attempt-0.txt",
+      "response_hash": "a54d9fb23480d9960ae9070b7c6848975a8f27bfa0390221c82841dbd5d19f6e",
+      "received_at": "2027-01-01T09:56:57Z",
+      "bytes": 2724,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 3
+    },
+    {
+      "item_id": "ticktalk-4",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ticktalk-4/gemini-runs/20270101-095615-103479/audience.attempt-0.txt",
+      "response_hash": "4259fa093640c3fc1f5dbc1984ed9383171fb7df8ed21b7dea7012686604f450",
+      "received_at": "2027-01-01T09:57:05Z",
+      "bytes": 897,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "ticktalk-4",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ticktalk-4/gemini-runs/20270101-095615-103479/caveat.attempt-0.txt",
+      "response_hash": "51220d85facd3878de559655fe70e6c85c44c5228e25f719916c7d67960df381",
+      "received_at": "2027-01-01T09:57:44Z",
+      "bytes": 11768,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 15
+    },
+    {
+      "item_id": "ticktalk-4",
+      "section": "alternative",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/ticktalk-4/gemini-runs/20270101-095615-103479/alternative.attempt-0.txt",
+      "response_hash": "0441287e05e9fec6943ec2a0b97411065f9b037823663cbb14373f619dc13ae7",
+      "received_at": "2027-01-01T09:58:11Z",
+      "bytes": 1096,
+      "parse_status": "failed",
+      "parse_error": "Expecting ',' delimiter: line 1 column 1097 (char 1096)",
+      "recovered": true,
+      "fence_stripped": false,
+      "mutations": [
+        "control_chars_replaced"
+      ],
+      "structure_errors": [],
+      "claims_returned": null
+    }
+  ],
+  "sections_failed": {
+    "alternative": "JSON parse/structure failed for section 'alternative' after 0 retries: Expecting ',' delimiter: line 1 column 1097 (char 1096)"
+  }
+}
