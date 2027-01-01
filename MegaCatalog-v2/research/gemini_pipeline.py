@@ -26,7 +26,7 @@ from research.research_engine import (
 
 ALLOWED_CATEGORIES = {
     "capability", "limit", "pricing",
-    "audience", "alternative", "caveat"
+    "audience", "caveat"
 }
 # Evidence Recovery Fix #3: узкий словарь допустимых преобразований категорий.
 # Используют только близкие синонимы; `category` и другие неизвестные
@@ -684,38 +684,6 @@ def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = 
             break
     return out
 
-def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> list[dict]:
-    found: list[dict] = []
-    seen: set[str] = set()
-    for m in material:
-        if m.get("source_type") != "independent":
-            continue
-        text = str(m.get("text") or "")
-        url = str(m.get("url") or "")
-        for block in re.findall(r"(?:Suggested companies|People also looked at)(.*?)(?:\n## |\Z)", text, flags=re.S):
-            for pat in (
-                r"###\s+([^\n]+)\n\s*([a-z0-9.-]+\.[a-z]{2,})[^\n]*\n\s*(\d\.\d)\s*\n\s*\(([^)]+)\)",
-                r"####\s+([^\n]+)\n\s*([a-z0-9.-]+\.[a-z]{2,})\s*\n\s*?\s*([^\n]+)\n\s*####\s*(\d\.\d)",
-            ):
-                for match in re.finditer(pat, block):
-                    g = [x.strip() for x in match.groups()]
-                    name, dom = g[0], g[1]
-                    rating, cnt = (g[2], g[3]) if re.match(r"^\d\.\d$", g[2]) else (g[3], g[2])
-                    quote = match.group(0).strip()
-                    key = name.lower()
-                    if key in seen or key == item_name.lower() or quote not in text:
-                        continue
-                    seen.add(key)
-                    found.append({
-                        "category": "alternative",
-                        "statement": f" ???????? ???????????? {item_name} ?? Trustpilot ?????? ?????? {name} ({dom}) ? ????????? {rating} ({cnt}).",
-                        "source_url": url,
-                        "quote": quote,
-                        "volatile": True,
-                    })
-    return found
-
-
 _STAGE1_RAW_LOG: list[dict] = []
 _STAGE1_DROPPED: list[dict] = []
 # FIX-EVIDENCE-01 (Блок A): диагностика JSON-декодирования и обработки секций.
@@ -937,15 +905,9 @@ from scripts.pipeline_guards import parse_json_resilient as _mc_parse_json
 # карусель gemini_dispatcher.py — без платного резервного API.
 MAX_JSON_RETRIES = 2
 
-# Необязательные секции, для которых JSON/структурные ошибки не повторяются:
-# одна попытка, затем фиксируемый пропуск секции (см. process_one). Транспортные
-# ошибки (HTTP 429/503, таймауты) обрабатывает gemini_dispatcher и это не касается.
-NO_JSON_RETRY_SECTIONS = frozenset({"alternative"})
-
-
 def _json_attempts_for(cat: str) -> int:
     """Общее число запросов секции при JSON/структурных ошибках."""
-    return 1 if cat in NO_JSON_RETRY_SECTIONS else MAX_JSON_RETRIES + 1
+    return MAX_JSON_RETRIES + 1
 
 
 def _raw_claims_count(parsed):
@@ -1068,7 +1030,6 @@ def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
         "Write statement in Russian (1-2 calm sentences stating ONLY what is directly supported by quote, "
         "keeping all numbers, conditions, and examples; no marketing hype or first-person testing). "
         "Extract EVERY distinct verifiable fact with NO upper limit (one atomic fact per item). Take quote as 1-3 exact continuous sentences copied verbatim from a single paragraph. "
-        "For alternative claims include alternative_name: the exact candidate product name; do not infer independence from a directory listing. "
         "If a fact needs several non-contiguous fragments, split them into independent evidence_spans "
         "(1-4 fragments, each 1-3 exact sentences copied verbatim). Each fragment carries its own "
         "source_url — fragments may come from DIFFERENT sources when the fact is confirmed by several "
@@ -1206,8 +1167,7 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
 
     # Все попытки истощились: изоляция сбоя только этой секции — результаты
     # уже обработанных секций не теряются (обрабатывается вызывателем).
-    # Потеря обязательной секции/структуры — не успешная карточка; необязательная
-    # секция alternative пропускается вызывателем без падения кандидата.
+    # Потеря обязательной секции/структуры — не успешная карточка.
     _STAGE1_SECTION_FAILURES[cat] = f"json_parse_or_structure_failure: {last_error}"
     retries = _json_attempts_for(cat) - 1
     raise RuntimeError(
@@ -1231,7 +1191,7 @@ def _ask_gemini_prompt(material) -> str:
 
 Верни только JSON следующей структуры:
 {"claims":[
- {"category":"capability|limit|pricing|audience|alternative|caveat",
+ {"category":"capability|limit|pricing|audience|caveat",
   "statement":"Точное краткое утверждение на русском",
   "source_url":"полный URL источника",
   "quote":"Дословная непрерывная цитата из источника",
@@ -1776,7 +1736,6 @@ def process_one(candidate_id: str | None = None):
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
             ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats; count an age range, a required external device/OS, or a missing-in-box part as a limit ONLY when the verbatim quote directly ties it to being able to use the product (ordinary specifications without such impact are not limits)"),
             ("caveat", {"pricing", "docs", "official", "independent", "community"}, "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews"),
-            ("alternative", {"independent", "community"}, "any competing or similar product mentioned under Suggested companies, People also looked at, or in reviews (rating optional if absent)"),
         ]
         combined_claims, gemini_result = [], {}
         prof = _active_profile()
@@ -1828,7 +1787,6 @@ def process_one(candidate_id: str | None = None):
         # не для доказательности — доказательная часть — цитата-anchor).
         snippet_contexts = {page["url"]: {} for page in pages}
         accepted = []
-        alternative_diagnostics = []
         quote_match_exact = 0
         quote_match_fuzzy = 0
         # FIX-EVIDENCE-01 (Блок B/E): счётчики по типам совпадений цитат.
@@ -1975,25 +1933,6 @@ def process_one(candidate_id: str | None = None):
             if set(folded_quotes) <= existing_folded:
                 dropped_reasons["duplicate_quote"] += 1
                 continue
-            if category == "alternative":
-                from research.use_case_agent import classify_alternative
-                # Model supplies a candidate name, never an ownership verdict.
-                candidate_name = claim.get("alternative_name") or claim.get("name") or ""
-                source_checked_at = {
-                    p["url"]: p.get("fetched_at") or p.get("received_at")
-                    for p in pages if p.get("fetched_at") or p.get("received_at")
-                }
-                decision = classify_alternative(
-                    {"name":candidate_name, "exact_quote":quote, "source_url":url},
-                    item_name, item_name,
-                    {p["url"]:p["text"] for p in pages},
-                    official_sources={m["url"] for m in material if m["source_type"] in {"official","docs","pricing"}},
-                    source_checked_at=source_checked_at)
-                alternative_diagnostics.append(decision)
-                if decision["decision"] != "accepted":
-                    _STAGE1_DROPPED.append({"category":category, "statement":statement, **decision})
-                    dropped_reasons[decision["reason"]] = dropped_reasons.get(decision["reason"],0)+1
-                    continue
             for _r in span_records:
                 _su = _r.get("source_url") or url
                 if _fold_text(_r["normalized_quote"]) not in [
@@ -2170,7 +2109,6 @@ def process_one(candidate_id: str | None = None):
             "run_id": run_id,
             "fetch_results": fetch_results,
             "source_diagnostics": fetch_diagnostics,
-            "alternative_diagnostics": alternative_diagnostics,
             # Блок B/F: сводка по статусам получения.
             "fetch_summary": fetch_summary,
             "duplicate_text_pages_skipped": duplicate_text_count,
@@ -2292,18 +2230,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-def _extract_suggested_alternatives(text: str) -> list[tuple[str, str]]:
-    m = re.search(r"Suggested companies\s+(.{20,500}?)(?:Categories|Log in|Summary)", text, re.S | re.I)
-    if not m:
-        return []
-    chunk = re.sub(r"\s+", " ", m.group(1)).strip()
-    pairs = re.findall(r"([A-Za-z][A-Za-z0-9._-]{1,30})\s+([a-z0-9-]+\.(?:com|io|ai|pro|co|net|org))", chunk, re.I)
-    seen, out = set(), []
-    for name, dom in pairs:
-        k = dom.lower()
-        if k in seen:
-            continue
-        seen.add(k)
-        out.append((name, dom))
-    return out[:5]

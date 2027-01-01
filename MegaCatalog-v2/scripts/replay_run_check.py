@@ -29,12 +29,9 @@ from scripts.schema_version import CURRENT_SCHEMA_VERSION, validate_artifact_ver
 from scripts.pipeline_guards import validate_structure_result
 from scripts.atomic_io import read_jsonl_manifest
 from research.gemini_pipeline import (
-    _build_canonical_page_index,
     _match_claim_spans,
     _match_span,
 )
-from research.research_engine import canonicalize_url
-from research.use_case_agent import validate_use_case
 from scripts.independent_semantic_recheck import (
     independent_pass,
     compare_with_stored,
@@ -505,89 +502,6 @@ def replay_run(slug: str, run_dir: Path, fetcher: NetworkBlocked,
                "граница честности: model-semantic суждение не пересчитывается "
                "(платная модель в production, не имитируется); не_воспроизво"
                "димые бесплатно stored-вердикты учитываются отдельно"]))
-
-    # --- Stage: use-case research (validate_use_case + saved verifier) ---
-    use_cases = _load_json(run_dir / "use-cases.json")
-    uc_supported = uc_partial = uc_insufficient = 0
-    # AUD-05: конфликтующие URL исключаются из подтверждения claims.
-    pages_clean = {url: p["text"] for url, p in pages_by_url.items()
-                   if url not in conflicting_urls}
-    if isinstance(use_cases, dict):
-        canonical_index = _build_canonical_page_index(pages_clean)
-        # AUD-08: индекс claim -> {source_url, excerpt} по evidenceIds.
-        claims_by_id = {}
-        for c in claims:
-            if not isinstance(c, dict) or not c.get("id"):
-                continue
-            spans = []
-            for eid in (c.get("evidenceIds") or []):
-                ev = ev_by_id.get(eid)
-                if not isinstance(ev, dict):
-                    continue
-                src = src_by_id.get(ev.get("sourceId"))
-                su = (src or {}).get("url") if isinstance(src, dict) else ""
-                spans.append({"source_url": su, "excerpt": ev.get("excerpt", "")})
-            claims_by_id[c.get("id")] = {
-                "source_url": spans[0].get("source_url", "") if spans else "",
-                "excerpt": spans[0].get("excerpt", "") if spans else "",
-            }
-
-        def _verifier(statement, excerpt, source_url, claim_id=None):
-            """AUD-08: проверка связи step -> claim -> quote -> url.
-
-            Не возвращает вердикт чужого claim по совпадению текста шага.
-            Требует явной claim_id; проверяет, что claim принадлежит
-            source_url и что excerpt — доказательство этого claim.
-            """
-            if not claim_id:
-                # Без явной привязки — не подтвердить связь.
-                return None
-            claim = claims_by_id.get(claim_id)
-            if not claim:
-                return None
-            # Привязка claim -> source_url (каноническое представление).
-            claim_su = claim.get("source_url") or ""
-            if claim_su and source_url and canonicalize_url(claim_su) != canonicalize_url(source_url):
-                return None
-            # Excerpt должен быть доказательством claim (excerpt evidence).
-            claim_ex = claim.get("quote") or claim.get("excerpt") or ""
-            if excerpt and claim_ex and excerpt.strip().lower() != claim_ex.strip().lower():
-                return None
-            v = (as_map.get(claim_id) or {}).get("verdict")
-            return v if v in ("entailed", "inconclusive", "contradicted") else None
-
-        page_texts = [p["text"].lower() for url, p in pages_by_url.items()
-                      if url not in conflicting_urls]
-        for uc in use_cases.get("use_cases") or []:
-            if not isinstance(uc, dict):
-                continue
-            status, _ = validate_use_case(
-                uc, page_texts, canonical_index=canonical_index,
-                verifier=_verifier)
-            if status == "supported":
-                uc_supported += 1
-            elif status == "partial":
-                uc_partial += 1
-            else:
-                uc_insufficient += 1
-    # PASS только если хотя бы один сценарий supported и нет
-    # insufficient (недостаточные сценарии не дают PASS).
-    uc_total = uc_supported + uc_partial + uc_insufficient
-    if not use_cases:
-        uc_status = "MISSING"
-    elif uc_supported == 0:
-        uc_status = "ERROR"
-    elif uc_insufficient > 0:
-        uc_status = "PARTIAL"
-    else:
-        uc_status = "PASS"
-    stages.append(_stage(
-        "use-case-research", "research.use_case_agent.validate_use_case",
-        inputs={"use_cases": bool(use_cases)},
-        outputs={"supported": uc_supported, "partial": uc_partial,
-                 "insufficient": uc_insufficient},
-        accepted=uc_supported, rejected=uc_partial + uc_insufficient,
-        status=uc_status))
 
     # --- Stage: price classification (production detect_price) ---
     facts = [

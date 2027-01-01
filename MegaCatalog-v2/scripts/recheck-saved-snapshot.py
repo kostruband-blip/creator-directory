@@ -22,7 +22,6 @@ from urllib.parse import urlparse
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from research import automatic_pipeline as ap, gemini_pipeline as gp
 from research.source_materials import trusted_claim_ids
-from research.use_case_agent import classify_alternative, validate_use_case
 from research.research_engine import canonicalize_url
 
 SNAPSHOT = "cd5c3aa8f7914dc46a0a5d22cd43ee4aa83772b2"
@@ -156,9 +155,6 @@ def recheck(source, output, raw_dir):
         key=canonicalize_url(source_row["url"])
         matches=[p for p in pages if canonicalize_url(p["url"])==key]
         if len(matches)==1:pages_by_url[source_row["url"]]=matches[0]
-    official={u:p["text"] for u,p in pages_by_url.items()
-              if gp._classify_source_type(u,item["url"]) in {"official","pricing","docs"}}
-    all_text={u:p["text"] for u,p in pages_by_url.items()}
     sources={s["id"]:s for s in original_bundle["sources"]}
     evidence={e["id"]:e for e in original_bundle["evidence"]}
     accepted, dropped, alt_decisions = [], [], []
@@ -212,27 +208,6 @@ def recheck(source, output, raw_dir):
     sem["assessments"]={k:v for k,v in sem.get("assessments",{}).items() if k in trusted}
     sem["recheck_note"]="historical assessment, source/quote revalidated; no new model call"
     save(out/"semantic-assessments.json",sem)
-    saved_uc=load(source/"use-cases.json",{})
-    uc_results=[]
-    canonical_index=gp._build_canonical_page_index(all_text)
-    for uc in saved_uc.get("use_cases",[]):
-        copy_uc=copy.deepcopy(uc)
-        state,reasons=validate_use_case(copy_uc,[p["text"] for p in pages],canonical_index=canonical_index,verifier=None)
-        uc_results.append({**copy_uc,"evidence_status":state,"recheck_reasons":reasons})
-    for alt in saved_uc.get("alternatives",[]):
-        alt_decisions.append(classify_alternative(alt,item["name"],item["name"],all_text,official_sources=set(official)))
-    # Explicit user-requested candidates are audit inputs, not a production
-    # blacklist. Their decision is still made by the shared classifier.
-    audit_candidates=("Poio","Drops","Kahoot! Kids","Kahoot! Academy") if slug=="dragonbox" else ()
-    for name in audit_candidates:
-        found=next(((url,text) for url,text in official.items() if name.lower() in text.lower()),None)
-        quote="";url=""
-        if found:
-            url,text=found;pos=text.lower().find(name.lower());quote=text[max(0,pos-50):pos+len(name)+100]
-        alt_decisions.append(classify_alternative({"name":name,"source_url":url,"exact_quote":quote},
-            item["name"],item["name"],all_text,official_sources=set(official)))
-    save(out/"use-cases.json",{"use_cases":uc_results,"alternatives":[a for a in alt_decisions if a["decision"]=="accepted"],
-                             "alternative_diagnostics":alt_decisions,"new_semantic_verifier":"BLOCKED: no model calls"})
     proc=subprocess.run(["node",str(Path(__file__).with_name("review-saved-publication.mjs")),str(out.resolve()),"--recompose","--snapshot-time"],
                         capture_output=True,text=True)
     stage=json.loads(proc.stdout) if proc.returncode==0 else {"status":"ERROR","error_type":"node_stage_failed"}

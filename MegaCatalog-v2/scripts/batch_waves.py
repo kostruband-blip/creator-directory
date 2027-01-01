@@ -338,7 +338,6 @@ def run_batch(config, runner, registry, *, refill=True, decide=node_decide,
                     continue
                 wave_slugs.append(slug)
             if wave_slugs:
-                runner.prepare(wave_slugs)
                 if runner.run_draft(wave_slugs) != 0:
                     raise CriticalStageError("run-draft-pipeline failed")
                 for slug in wave_slugs:
@@ -458,21 +457,6 @@ class SubprocessRunner:
         cmd = ["nice", "-n", "15", "ionice", "-c", "3", self.python, "-u", "-m",
                "research.gemini_pipeline", "process-one", "--candidate-id", candidate_id]
         return subprocess.run(cmd, cwd=str(ROOT)).returncode
-
-    def prepare(self, slugs):
-        """Этап use-case (как раньше): статус + агент; сбой не останавливает запуск."""
-        status_file = self.data / "use-case-stage-status.json"
-        subprocess.run([self.python, "-u", "-m", "research.use_case_status", "init",
-                        str(status_file), *slugs], cwd=str(ROOT))
-        for slug in slugs:
-            proc = subprocess.run([self.python, "-u", "-m", "research.use_case_agent", slug],
-                                  cwd=str(ROOT), capture_output=True, text=True)
-            sys.stdout.write(proc.stdout or "")
-            run_id = subprocess.run([self.python, "-u", "-m", "research.use_case_status", "extract-run-id"],
-                                    input=proc.stdout or "", capture_output=True, text=True,
-                                    cwd=str(ROOT)).stdout.strip()
-            subprocess.run([self.python, "-u", "-m", "research.use_case_status", "record",
-                            str(status_file), slug, str(proc.returncode), run_id], cwd=str(ROOT))
 
     def run_draft(self, slugs):
         """Запуск конвейера ТОЛЬКО для явного списка slug волны.
