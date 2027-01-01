@@ -317,6 +317,8 @@ for (const entry of entries) {
     const failReport = buildEditorialFailureReport({
       slug, itemName: item.name, runId: latest, evaluatedAt: nowIso,
       editorialFailure, errorCode: guard.code, semanticFields,
+      seoDecision, seoReasons: (seo.review ?? seo).reasons,
+      qualityGateDecision: qgDecision, qualityGateReasons: (gate.review ?? gate).reasons,
     });
     writeJsonAtomic(path.join(runDir, "draft-report.json"), failReport);
     continue;
