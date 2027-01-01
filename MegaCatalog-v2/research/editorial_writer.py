@@ -4,6 +4,7 @@ import re
 import sys
 from pathlib import Path
 from research.gemini_dispatcher import generate_content
+from research.semantic_verdict_contract import normalize_verdict
 from scripts.pipeline_guards import parse_json_resilient
 
 # Явный код выхода: ответ редактора не разобран как JSON-объект после всех попыток.
@@ -179,7 +180,7 @@ def retry_preflight(run_dir: Path, run_id: str, candidate_id: str) -> dict:
         raise EditorialRetryError("EVIDENCE_INTEGRITY_FAILED", f"проверка доказательств: {type(exc).__name__}")
     integrity_broken = any(isinstance(d, dict) and _is_integrity_reason(d.get("reason")) for d in (diagnostics or []))
     entailed = [c for c in claims if isinstance(assessments.get(c["id"]), dict)
-                and assessments[c["id"]].get("verdict") == "entailed"]
+                and normalize_verdict(assessments[c["id"]].get("verdict")) == "entailed"]
     untrusted_entailed = [c["id"] for c in entailed if c["id"] not in trusted]
     if untrusted_entailed and integrity_broken:
         raise EditorialRetryError("EVIDENCE_INTEGRITY_FAILED", f"повреждены материалы для: {', '.join(untrusted_entailed)}")
@@ -409,7 +410,7 @@ def load_semantic_assessments(run_dir: Path, run_id: str, bundle: dict, payload:
     if not isinstance(assessments, dict):
         fail("ASSESSMENTS_SCHEMA", "нет объекта assessments")
     for cid, item in assessments.items():
-        if not isinstance(item, dict) or item.get("verdict") not in SEMANTIC_VERDICTS:
+        if not isinstance(item, dict) or normalize_verdict(item.get("verdict")) is None:
             fail("ASSESSMENTS_SCHEMA", f"некорректная оценка для claim {cid!r}")
     return assessments
 
@@ -549,7 +550,7 @@ def main(argv=None) -> int:
         return SEMANTIC_INTEGRITY_FAILED_EXIT
     from research.source_materials import trusted_claim_ids
     trusted, _ = trusted_claim_ids(bundle, run_dir)
-    sup = [c for c in bundle["claims"] if c["id"] in trusted and assessments.get(c["id"], {}).get("verdict") == "entailed"]
+    sup = [c for c in bundle["claims"] if c["id"] in trusted and normalize_verdict(assessments.get(c["id"], {}).get("verdict")) == "entailed"]
     if allow is not None:
         sup = [c for c in sup if c["id"] in allow]
         print(f"EDITORIAL_ALLOWLIST: {len(allow)} ids, used {len(sup)}", flush=True)

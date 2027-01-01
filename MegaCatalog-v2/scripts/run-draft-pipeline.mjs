@@ -9,6 +9,7 @@ import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selec
 import { defaultPython } from "./python-interpreter.mjs";
 import { decideApproval } from "./approval-decision.mjs";
 import { buildSemanticFields, SEMANTIC_STATUS } from "./semantic-state.mjs";
+import { verdictForVerifyClaim } from "./semantic-verdict.mjs";
 import { buildWriterPayload } from "./writer-contract.mjs";
 import { buildEditorialFailureReport, EDITORIAL_STATUS } from "./editorial-failure-report.mjs";
 import { parseDraftArgs } from "./draft-args.mjs";
@@ -186,7 +187,7 @@ for (const entry of entries) {
   const sources = [...bundle.sources];
   const evidence = [...bundle.evidence];
   const checked = bundle.claims.map((c) =>
-    fc.verifyClaim(c, evidence, sources, today, sem.assessments?.[c.id]?.verdict ?? "not_provided")
+    fc.verifyClaim(c, evidence, sources, today, verdictForVerifyClaim(sem, runDir, c.id))
   );
   // Тот же доверенный набор, что у editorial_writer.py и экспорта (trusted_claim_ids).
   const trustedIds = new Set(loadTrustedClaimIds(runDir));
