@@ -35,7 +35,18 @@ export interface QualityGateResult {
   blockingReasons: string[];
 }
 
-const REQUIRED_SECTIONS = ["capability", "limit", "pricing"] as const;
+// Обязательное покрытие: только подтверждённое capability. pricing, limit, caveat и alternative
+// необязательны: их отсутствие или unknownFields не блокируют APPROVE.
+const REQUIRED_SECTIONS = ["capability"] as const;
+
+/**
+ * Обратная совместимость сигнатуры: оговорка `caveat` поддерживает `limit`.
+ * Гейты больше не используют это правило: `limit` необязателен. Функция сохранена
+ * с прежним входом (набор поддержанных категорий) и выходом (boolean).
+ */
+export function hasLimitCaveat(supportedCategories: ReadonlySet<string>): boolean {
+  return supportedCategories.has("caveat");
+}
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -174,8 +185,7 @@ export function evaluateQualityGate(input: QualityGateInput): QualityGateResult 
       const hasUnknown = input.cardVersion.unknownFields.some(
         (u) => u.field === section || u.field.startsWith(section + ":")
       );
-      const hasLimitCaveat = section === "limit" && supportedCategories.has("caveat");
-      if (!(supportedCategories.has(section) || hasLimitCaveat) || (hasUnknown && !hasLimitCaveat)) {
+      if (!supportedCategories.has(section) || hasUnknown) {
         blockingReasons.push("Required section lacks current supported coverage: " + section);
       }
     }

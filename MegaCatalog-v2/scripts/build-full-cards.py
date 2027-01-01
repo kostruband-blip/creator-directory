@@ -688,8 +688,9 @@ for raw in ds.get("items") or []:
         if _ed_cons is not None and not isinstance(_ed_cons, list):
             _note_optional(slug, "editorial.tradeoffs", f"invalid_type:{type(_ed_cons).__name__}", seen)
             _ed_cons = None
-        pros = _ed_pros or [f.get("statement") for f in caps[:3]]
-        cons = _ed_cons or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]]
+        # Обязательны только capability; пустые списки показываются явной меткой, а не пустым блоком.
+        pros = _ed_pros or [f.get("statement") for f in caps[:3]] or ["Нет данных"]
+        cons = _ed_cons or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]] or ["Нет данных"]
         parts = [
             f'<nav class="mc-crumb"><a href="/ru/">← Все инструменты</a><span class="mc-crumb-sep">›</span><span>{esc(CAT_LBL.get(cat, cat))}</span></nav><main>',
             f'<div class="badges"><span class="b">{esc(CAT_LBL.get(cat, cat))}</span><span class="b p-{price}">{esc(PRICE_LBL[price])}</span></div>',
@@ -734,11 +735,21 @@ for raw in ds.get("items") or []:
                 f'<li>{esc(f.get("statement"))} <span class="meta">({esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "official", "источник"))})</span></li>'
                 for f in caps
             ) + "</ul>")
+        # Тарифы и лимиты необязательны: отсутствие показываем метками «Неизвестно» / «Нет данных».
+        _price_facts = [f for f in pr_rows if f.get("category") == "pricing"]
+        _limit_facts = [f for f in pr_rows if f.get("category") == "limit"]
         if pr_rows:
-            parts.append("<h2>Тарифы и лимиты</h2><table><thead><tr><th>Тип</th><th>Условие</th><th>Источник</th></tr></thead><tbody>" + "".join(
+            _rows = "".join(
                 f'<tr><td>{"Лимит" if f.get("category")=="limit" else "Тариф"}</td><td>{esc(f.get("statement"))}</td><td>{esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "pricing", "источник"))}</td></tr>'
                 for f in pr_rows
-            ) + "</tbody></table>")
+            )
+            if not _price_facts:
+                _rows = f'<tr><td>Тариф</td><td>{esc(PRICE_LBL[price])}</td><td>—</td></tr>' + _rows
+            if not _limit_facts:
+                _rows += '<tr><td>Лимит</td><td>Нет данных</td><td>—</td></tr>'
+            parts.append("<h2>Тарифы и лимиты</h2><table><thead><tr><th>Тип</th><th>Условие</th><th>Источник</th></tr></thead><tbody>" + _rows + "</tbody></table>")
+        else:
+            parts.append(f'<h2>Тарифы и лимиты</h2><p class="meta">Тариф: {esc(PRICE_LBL[price])} · Лимиты: Нет данных</p>')
         if cavs:
             parts.append("<h2>Оговорки и отзывы пользователей</h2>")
             for f in cavs:
