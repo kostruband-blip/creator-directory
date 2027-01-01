@@ -1,6 +1,5 @@
 """Повторы JSON/структурных ошибок по секциям Gemini-pipeline.
 
-- alternative (необязательная секция): 0 повторов JSON/структурных ошибок, пропуск секции;
 - остальные секции: прежнее число запросов (MAX_JSON_RETRIES + 1);
 - повтор после structure_validation_failed получает только ошибки текущего ответа;
 - claims_returned — длина распарсенного массива claims до фильтрации.
@@ -59,31 +58,6 @@ class _PassTestBase(unittest.TestCase):
         return mock_gen, err
 
 
-class AlternativeNoJsonRetryTest(_PassTestBase):
-
-    def test_alternative_json_error_is_one_request_and_recorded_skip(self):
-        gen, err = self._run_pass("alternative", [PARSE_ERROR] * 5)
-        self.assertEqual(gen.call_count, 1)
-        self.assertIsNotNone(err)
-        self.assertIn("after 0 retries", str(err))
-        self.assertIn("alternative", gp._STAGE1_SECTION_FAILURES)
-        self.assertTrue(gp._STAGE1_SECTION_FAILURES["alternative"].startswith(
-            "json_parse_or_structure_failure"))
-
-    def test_alternative_structure_error_is_one_request(self):
-        gen, err = self._run_pass("alternative", [_missing_field_response("quote")] * 5)
-        self.assertEqual(gen.call_count, 1)
-        self.assertIsNotNone(err)
-        self.assertIn("structure_validation_failed", str(err))
-        self.assertEqual(gen.call_count, 1)
-
-    def test_alternative_valid_empty_claims_keeps_prior_extra_request(self):
-        # (в) валидный JSON с пустым claims — прежняя логика: один дополнительный запрос.
-        gen, err = self._run_pass("alternative", [json.dumps({"claims": []}), _valid_response()])
-        self.assertIsNone(err)
-        self.assertEqual(gen.call_count, 2)
-
-
 class PricingRetryUnchangedTest(_PassTestBase):
 
     def test_other_sections_keep_three_requests_on_json_errors(self):
@@ -100,9 +74,9 @@ class PricingRetryUnchangedTest(_PassTestBase):
         gen = mock.Mock(side_effect=RuntimeError("All carousel cells failed"))
         with mock.patch.object(gp, "generate_content", gen):
             with self.assertRaisesRegex(RuntimeError, "All carousel cells failed"):
-                gp._ask_pass(MAT, "alternative", "focus", "Bark", item_id="test-item")
+                gp._ask_pass(MAT, "pricing", "focus", "Bark", item_id="test-item")
         self.assertEqual(gen.call_count, 1)
-        self.assertNotIn("alternative", gp._STAGE1_SECTION_FAILURES)
+        self.assertNotIn("pricing", gp._STAGE1_SECTION_FAILURES)
 
 
 class RetryPromptTest(_PassTestBase):
@@ -150,14 +124,14 @@ class ClaimsReturnedTest(_PassTestBase):
         self.assertEqual(s["claims_returned_unknown_attempts"], 1)
 
     def test_unparseable_json_gives_no_invented_number(self):
-        gen, err = self._run_pass("alternative", [PARSE_ERROR])
-        d = [x for x in gp._STAGE1_JSON_DIAG if x.get("section") == "alternative"][0]
+        gen, err = self._run_pass("pricing", [PARSE_ERROR] * (gp.MAX_JSON_RETRIES + 1))
+        d = [x for x in gp._STAGE1_JSON_DIAG if x.get("section") == "pricing"][0]
         self.assertIsNone(d["claims_returned"])
         self.assertEqual(d["parse_status"], "failed")
 
     def test_non_array_claims_gives_no_invented_number(self):
-        gen, err = self._run_pass("alternative", [json.dumps({"claims": "nope"})])
-        d = [x for x in gp._STAGE1_JSON_DIAG if x.get("section") == "alternative"][0]
+        gen, err = self._run_pass("pricing", [json.dumps({"claims": "nope"})] * (gp.MAX_JSON_RETRIES + 1))
+        d = [x for x in gp._STAGE1_JSON_DIAG if x.get("section") == "pricing"][0]
         self.assertIsNone(d["claims_returned"])
 
 
