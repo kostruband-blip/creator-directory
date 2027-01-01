@@ -1,0 +1,4382 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-134014-734838",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability",
+      "caveat",
+      "limit"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://procreate.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://procreate.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://procreate.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://procreate.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/delivery",
+      "/payment",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "481f5c756b37584126bf8eb13e5b9486652511630feb4fb35afff9e77d1c2e4b",
+      "normalized_url": "http://procreate.com/careers",
+      "requested_url": "http://procreate.com/careers",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "careers",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331861+00:00",
+          "discovery_seq": 191,
+          "requested_url": "http://procreate.com/careers"
+        }
+      ]
+    },
+    {
+      "url_id": "b8cf666b950e4984267430a9120e8f2abbb8cae9aee7cfe31a2ae82b0b39448e",
+      "normalized_url": "http://procreate.com/cookies-policy",
+      "requested_url": "http://procreate.com/cookies-policy",
+      "final_url": "https://procreate.com/cookies-policy",
+      "redirect_chain": [
+        {
+          "from": "http://procreate.com/cookies-policy",
+          "to": "https://procreate.com/cookies-policy"
+        }
+      ],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331705+00:00",
+          "discovery_seq": 190,
+          "requested_url": "http://procreate.com/cookies-policy"
+        }
+      ]
+    },
+    {
+      "url_id": "4f7ca0962fa2fb71c59d2fbac4c34eeb350a9933e930c1402e882641d0276969",
+      "normalized_url": "http://procreate.com/privacy-policy",
+      "requested_url": "http://procreate.com/privacy-policy",
+      "final_url": "https://procreate.com/privacy-policy",
+      "redirect_chain": [
+        {
+          "from": "http://procreate.com/privacy-policy",
+          "to": "https://procreate.com/privacy-policy"
+        }
+      ],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331539+00:00",
+          "discovery_seq": 189,
+          "requested_url": "http://procreate.com/privacy-policy"
+        }
+      ]
+    },
+    {
+      "url_id": "748fdf3adc9d71669aa4a2bbeb71020ba77366c5681b6117da8fb760a02e0ebe",
+      "normalized_url": "http://procreate.com/terms-conditions",
+      "requested_url": "http://procreate.com/terms-conditions",
+      "final_url": "https://procreate.com/terms-conditions",
+      "redirect_chain": [
+        {
+          "from": "http://procreate.com/terms-conditions",
+          "to": "https://procreate.com/terms-conditions"
+        }
+      ],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331351+00:00",
+          "discovery_seq": 188,
+          "requested_url": "http://procreate.com/terms-conditions"
+        }
+      ]
+    },
+    {
+      "url_id": "bc0dd935cb7323ee7f9ee145e84b643893e3ca2cb1f801d5b8f06d3b8b7a897e",
+      "normalized_url": "https://apps.apple.com/app/apple-store/id1595520602?pt=345446&ct=procreate.com&mt=8",
+      "requested_url": "https://apps.apple.com/app/apple-store/id1595520602?pt=345446&ct=procreate.com&mt=8",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458404+00:00",
+          "discovery_seq": 69,
+          "requested_url": "https://apps.apple.com/app/apple-store/id1595520602?pt=345446&ct=procreate.com&mt=8"
+        }
+      ]
+    },
+    {
+      "url_id": "cda9960207815b2bc1a4c878b5fbe0b7500f4dde22b0f9bcb3c0e27f96e26fa2",
+      "normalized_url": "https://apps.apple.com/app/apple-store/id425073498?pt=345446&ct=procreate.com&mt=8",
+      "requested_url": "https://apps.apple.com/app/apple-store/id425073498?pt=345446&ct=procreate.com&mt=8",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457681+00:00",
+          "discovery_seq": 63,
+          "requested_url": "https://apps.apple.com/app/apple-store/id425073498?pt=345446&ct=procreate.com&mt=8"
+        }
+      ]
+    },
+    {
+      "url_id": "6780312681f3af940b33d986fafd15c45b47364a6c1ddfab535a0df47147c1dc",
+      "normalized_url": "https://apps.apple.com/app/apple-store/id916366645?pt=345446&ct=procreate.com&mt=8",
+      "requested_url": "https://apps.apple.com/app/apple-store/id916366645?pt=345446&ct=procreate.com&mt=8",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458018+00:00",
+          "discovery_seq": 66,
+          "requested_url": "https://apps.apple.com/app/apple-store/id916366645?pt=345446&ct=procreate.com&mt=8"
+        }
+      ]
+    },
+    {
+      "url_id": "b98e774337b065ac1d0e8899ce52b36707ec368a60f6fcee3b6c5aea68b213fe",
+      "normalized_url": "https://education.procreate.com/",
+      "requested_url": "https://education.procreate.com/",
+      "final_url": "https://education.procreate.com/",
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457341+00:00",
+          "discovery_seq": 60,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458806+00:00",
+          "discovery_seq": 73,
+          "requested_url": "https://education.procreate.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460984+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.320998+00:00",
+          "discovery_seq": 109,
+          "requested_url": "https://education.procreate.com/#page-content"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.321108+00:00",
+          "discovery_seq": 110,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763923+00:00",
+          "discovery_seq": 203,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765380+00:00",
+          "discovery_seq": 220,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024322+00:00",
+          "discovery_seq": 247,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025769+00:00",
+          "discovery_seq": 265,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515084+00:00",
+          "discovery_seq": 292,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516526+00:00",
+          "discovery_seq": 309,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767668+00:00",
+          "discovery_seq": 336,
+          "requested_url": "https://education.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769023+00:00",
+          "discovery_seq": 353,
+          "requested_url": "https://education.procreate.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "6d868dfa5f81d145a798506dd2becff3e4e000f20508e2e85a79e69bade0d728",
+      "normalized_url": "https://education.procreate.com/beginners-series",
+      "requested_url": "https://education.procreate.com/beginners-series",
+      "final_url": "https://education.procreate.com/beginners-series",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.321453+00:00",
+          "discovery_seq": 112,
+          "requested_url": "https://education.procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.322039+00:00",
+          "discovery_seq": 115,
+          "requested_url": "https://education.procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.322277+00:00",
+          "discovery_seq": 118,
+          "requested_url": "https://education.procreate.com/beginners-series"
+        }
+      ]
+    },
+    {
+      "url_id": "19fb2861432a9018ee39bdec40a9ed01f5ccc9cbf637938953096ef24ac8390c",
+      "normalized_url": "https://education.procreate.com/lessons",
+      "requested_url": "https://education.procreate.com/lessons",
+      "final_url": "https://education.procreate.com/lessons",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.321211+00:00",
+          "discovery_seq": 111,
+          "requested_url": "https://education.procreate.com/lessons"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.321948+00:00",
+          "discovery_seq": 114,
+          "requested_url": "https://education.procreate.com/lessons"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.322196+00:00",
+          "discovery_seq": 117,
+          "requested_url": "https://education.procreate.com/lessons"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.323962+00:00",
+          "discovery_seq": 125,
+          "requested_url": "https://education.procreate.com/lessons"
+        }
+      ]
+    },
+    {
+      "url_id": "5ac4674c198b9c2393907f061065e55956184d0fbc557603f3ee7698834ca4be",
+      "normalized_url": "https://education.procreate.com/lessons/3d-product-design",
+      "requested_url": "https://education.procreate.com/lessons/3d-product-design",
+      "final_url": "https://education.procreate.com/lessons/3d-product-design",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.323439+00:00",
+          "discovery_seq": 123,
+          "requested_url": "https://education.procreate.com/lessons/3d-product-design"
+        }
+      ]
+    },
+    {
+      "url_id": "254d67505caf7d00fad7ef795a7d257a46a63a2938de4c237c8774987478074c",
+      "normalized_url": "https://education.procreate.com/lessons/cell-diagram",
+      "requested_url": "https://education.procreate.com/lessons/cell-diagram",
+      "final_url": "https://education.procreate.com/lessons/cell-diagram",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.322357+00:00",
+          "discovery_seq": 119,
+          "requested_url": "https://education.procreate.com/lessons/cell-diagram"
+        }
+      ]
+    },
+    {
+      "url_id": "9b00c14dd7991c15c98c05c704fda06b5203f3c15e59e2e284ffaed15de84872",
+      "normalized_url": "https://education.procreate.com/lessons/microscopic-marvels",
+      "requested_url": "https://education.procreate.com/lessons/microscopic-marvels",
+      "final_url": "https://education.procreate.com/lessons/microscopic-marvels",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.323707+00:00",
+          "discovery_seq": 124,
+          "requested_url": "https://education.procreate.com/lessons/microscopic-marvels"
+        }
+      ]
+    },
+    {
+      "url_id": "7c943d9bcb1f2bf79615f7424e86fdcda38080c4318b9c74cea0644187848b77",
+      "normalized_url": "https://education.procreate.com/lessons/mindful-designs",
+      "requested_url": "https://education.procreate.com/lessons/mindful-designs",
+      "final_url": "https://education.procreate.com/lessons/mindful-designs",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.323161+00:00",
+          "discovery_seq": 122,
+          "requested_url": "https://education.procreate.com/lessons/mindful-designs"
+        }
+      ]
+    },
+    {
+      "url_id": "6ba11be996de2573c10fe684e04461e917d10c6614ce79c8223dbc19e6e32059",
+      "normalized_url": "https://education.procreate.com/lessons/observing-time",
+      "requested_url": "https://education.procreate.com/lessons/observing-time",
+      "final_url": "https://education.procreate.com/lessons/observing-time",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.322634+00:00",
+          "discovery_seq": 120,
+          "requested_url": "https://education.procreate.com/lessons/observing-time"
+        }
+      ]
+    },
+    {
+      "url_id": "b2543638400c9b0f9df070ab7c1261940dfb790c9cc7b16d291ed764b072fdcc",
+      "normalized_url": "https://education.procreate.com/lessons/visual-story-report",
+      "requested_url": "https://education.procreate.com/lessons/visual-story-report",
+      "final_url": "https://education.procreate.com/lessons/visual-story-report",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.322886+00:00",
+          "discovery_seq": 121,
+          "requested_url": "https://education.procreate.com/lessons/visual-story-report"
+        }
+      ]
+    },
+    {
+      "url_id": "8e22c41924e39449dab2153c3f49426fd23ab7f09b9e0932c87c5aa7471cd8a2",
+      "normalized_url": "https://education.procreate.com/support",
+      "requested_url": "https://education.procreate.com/support",
+      "final_url": "https://education.procreate.com/support",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.321691+00:00",
+          "discovery_seq": 113,
+          "requested_url": "https://education.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.322108+00:00",
+          "discovery_seq": 116,
+          "requested_url": "https://education.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.328235+00:00",
+          "discovery_seq": 152,
+          "requested_url": "https://education.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.328429+00:00",
+          "discovery_seq": 154,
+          "requested_url": "https://education.procreate.com/support#faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331031+00:00",
+          "discovery_seq": 184,
+          "requested_url": "https://education.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331198+00:00",
+          "discovery_seq": 186,
+          "requested_url": "https://education.procreate.com/support#faq"
+        }
+      ]
+    },
+    {
+      "url_id": "c3b945d1699350a2f567272d1d331a53b9b71072a78a012c277308e15110f88e",
+      "normalized_url": "https://folio.procreate.art/discussions",
+      "requested_url": "https://folio.procreate.art/discussions",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.326678+00:00",
+          "discovery_seq": 143,
+          "requested_url": "https://folio.procreate.art/discussions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330397+00:00",
+          "discovery_seq": 175,
+          "requested_url": "https://folio.procreate.art/discussions"
+        }
+      ]
+    },
+    {
+      "url_id": "5e474ba4d62d971f91c9d5ad6ab9e01195258614b07db20ab493f9498e2cc236",
+      "normalized_url": "https://folio.procreate.art/discussions/10",
+      "requested_url": "https://folio.procreate.art/discussions/10",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.327377+00:00",
+          "discovery_seq": 147,
+          "requested_url": "https://folio.procreate.art/discussions/10"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330668+00:00",
+          "discovery_seq": 179,
+          "requested_url": "https://folio.procreate.art/discussions/10"
+        }
+      ]
+    },
+    {
+      "url_id": "fc0157156280a9c2e268cdc9808e8109e37ac77da2572b11870e84d8cb903cc4",
+      "normalized_url": "https://folio.procreate.art/discussions/11",
+      "requested_url": "https://folio.procreate.art/discussions/11",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.328014+00:00",
+          "discovery_seq": 151,
+          "requested_url": "https://folio.procreate.art/discussions/11"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330958+00:00",
+          "discovery_seq": 183,
+          "requested_url": "https://folio.procreate.art/discussions/11"
+        }
+      ]
+    },
+    {
+      "url_id": "f44d57262adceb4d746fc024896535dc2ebbe4420ce06799a966537339a21b43",
+      "normalized_url": "https://folio.procreate.art/discussions/12",
+      "requested_url": "https://folio.procreate.art/discussions/12",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.327207+00:00",
+          "discovery_seq": 146,
+          "requested_url": "https://folio.procreate.art/discussions/12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330603+00:00",
+          "discovery_seq": 178,
+          "requested_url": "https://folio.procreate.art/discussions/12"
+        }
+      ]
+    },
+    {
+      "url_id": "bdc88224607a6cf7f0c0696b4d66a5eb0e9c9b88e5d36495a498b028fa0aee15",
+      "normalized_url": "https://folio.procreate.art/discussions/3",
+      "requested_url": "https://folio.procreate.art/discussions/3",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.326837+00:00",
+          "discovery_seq": 144,
+          "requested_url": "https://folio.procreate.art/discussions/3"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330464+00:00",
+          "discovery_seq": 176,
+          "requested_url": "https://folio.procreate.art/discussions/3"
+        }
+      ]
+    },
+    {
+      "url_id": "58511030d645cdfd6af9a29e0f6404c653fe6d56a4ea057c6ac792cb8545acad",
+      "normalized_url": "https://folio.procreate.art/discussions/4",
+      "requested_url": "https://folio.procreate.art/discussions/4",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.327016+00:00",
+          "discovery_seq": 145,
+          "requested_url": "https://folio.procreate.art/discussions/4"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330536+00:00",
+          "discovery_seq": 177,
+          "requested_url": "https://folio.procreate.art/discussions/4"
+        }
+      ]
+    },
+    {
+      "url_id": "6501983184045fd4e813ec5170e5aefa2eaee061d614cee5154572e64371ce66",
+      "normalized_url": "https://folio.procreate.art/discussions/5",
+      "requested_url": "https://folio.procreate.art/discussions/5",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.327550+00:00",
+          "discovery_seq": 148,
+          "requested_url": "https://folio.procreate.art/discussions/5"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330732+00:00",
+          "discovery_seq": 180,
+          "requested_url": "https://folio.procreate.art/discussions/5"
+        }
+      ]
+    },
+    {
+      "url_id": "5e3cc4ca2e9b691c546e00845a90bff85fa8fb0e7552d3ec49d4d6e532319f84",
+      "normalized_url": "https://folio.procreate.art/discussions/7",
+      "requested_url": "https://folio.procreate.art/discussions/7",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.327859+00:00",
+          "discovery_seq": 150,
+          "requested_url": "https://folio.procreate.art/discussions/7"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330873+00:00",
+          "discovery_seq": 182,
+          "requested_url": "https://folio.procreate.art/discussions/7"
+        }
+      ]
+    },
+    {
+      "url_id": "8aa46e6f517e75837215049ca0d9be5ec171e382b7a4c7bde5e26eea65900af8",
+      "normalized_url": "https://folio.procreate.art/discussions/8",
+      "requested_url": "https://folio.procreate.art/discussions/8",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.327704+00:00",
+          "discovery_seq": 149,
+          "requested_url": "https://folio.procreate.art/discussions/8"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330802+00:00",
+          "discovery_seq": 181,
+          "requested_url": "https://folio.procreate.art/discussions/8"
+        }
+      ]
+    },
+    {
+      "url_id": "fbb3f2e52e18eb021b382f4b1996be2672c5035ecb99d5634a3f1e0c28a49a2d",
+      "normalized_url": "https://folio.procreate.art/showcase",
+      "requested_url": "https://folio.procreate.art/showcase",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.324859+00:00",
+          "discovery_seq": 132,
+          "requested_url": "https://folio.procreate.art/showcase"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330068+00:00",
+          "discovery_seq": 171,
+          "requested_url": "https://folio.procreate.art/showcase"
+        }
+      ]
+    },
+    {
+      "url_id": "23db2d4b9a180330cfd882dfac731ada9546b820ba2acb715763a6f878152664",
+      "normalized_url": "https://folio.procreate.art/showcase/featured",
+      "requested_url": "https://folio.procreate.art/showcase/featured",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.325017+00:00",
+          "discovery_seq": 133,
+          "requested_url": "https://folio.procreate.art/showcase/featured"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330170+00:00",
+          "discovery_seq": 172,
+          "requested_url": "https://folio.procreate.art/showcase/featured"
+        }
+      ]
+    },
+    {
+      "url_id": "2dc1a835a2959095ac40ee2c142bbe35e92f47ce4058ccccbb4982a17f5958e8",
+      "normalized_url": "https://folio.procreate.art/showcase/popular",
+      "requested_url": "https://folio.procreate.art/showcase/popular",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.325219+00:00",
+          "discovery_seq": 134,
+          "requested_url": "https://folio.procreate.art/showcase/popular"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330251+00:00",
+          "discovery_seq": 173,
+          "requested_url": "https://folio.procreate.art/showcase/popular"
+        }
+      ]
+    },
+    {
+      "url_id": "4586471bfc141989a8a9120e6f5a1ddb54e649b2fa94faaf443aa2d84fd746f5",
+      "normalized_url": "https://folio.procreate.art/showcase/recent",
+      "requested_url": "https://folio.procreate.art/showcase/recent",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.325392+00:00",
+          "discovery_seq": 135,
+          "requested_url": "https://folio.procreate.art/showcase/recent"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.330327+00:00",
+          "discovery_seq": 174,
+          "requested_url": "https://folio.procreate.art/showcase/recent"
+        }
+      ]
+    },
+    {
+      "url_id": "82f9cf2363998b50832b26c0dc3558f5896826779571e827839570860675d10a",
+      "normalized_url": "https://folio.procreate.com/",
+      "requested_url": "https://folio.procreate.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_22",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457036+00:00",
+          "discovery_seq": 58,
+          "requested_url": "https://folio.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763771+00:00",
+          "discovery_seq": 201,
+          "requested_url": "https://folio.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024108+00:00",
+          "discovery_seq": 245,
+          "requested_url": "https://folio.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514944+00:00",
+          "discovery_seq": 290,
+          "requested_url": "https://folio.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767532+00:00",
+          "discovery_seq": 334,
+          "requested_url": "https://folio.procreate.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "e5c67207caa7259f0262d462e80a13def72e17e9e1068d427bf361aac5558cf5",
+      "normalized_url": "https://folio.procreate.com/discussions",
+      "requested_url": "https://folio.procreate.com/discussions",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "js_only_shell_text_too_short_22",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.461058+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://folio.procreate.com/discussions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765455+00:00",
+          "discovery_seq": 221,
+          "requested_url": "https://folio.procreate.com/discussions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025850+00:00",
+          "discovery_seq": 266,
+          "requested_url": "https://folio.procreate.com/discussions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516602+00:00",
+          "discovery_seq": 310,
+          "requested_url": "https://folio.procreate.com/discussions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769088+00:00",
+          "discovery_seq": 354,
+          "requested_url": "https://folio.procreate.com/discussions"
+        }
+      ]
+    },
+    {
+      "url_id": "a4e9be22a0162240e9487232c1207d18601d2b56dac2d1e566fce27a747b3572",
+      "normalized_url": "https://help.procreate.com/",
+      "requested_url": "https://help.procreate.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456794+00:00",
+          "discovery_seq": 57,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458583+00:00",
+          "discovery_seq": 70,
+          "requested_url": "https://help.procreate.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458654+00:00",
+          "discovery_seq": 71,
+          "requested_url": "https://help.procreate.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460569+00:00",
+          "discovery_seq": 90,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.328338+00:00",
+          "discovery_seq": 153,
+          "requested_url": "https://help.procreate.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331098+00:00",
+          "discovery_seq": 185,
+          "requested_url": "https://help.procreate.com"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763693+00:00",
+          "discovery_seq": 200,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765104+00:00",
+          "discovery_seq": 217,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024037+00:00",
+          "discovery_seq": 244,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025570+00:00",
+          "discovery_seq": 262,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514866+00:00",
+          "discovery_seq": 289,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516290+00:00",
+          "discovery_seq": 306,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767460+00:00",
+          "discovery_seq": 333,
+          "requested_url": "https://help.procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768821+00:00",
+          "discovery_seq": 350,
+          "requested_url": "https://help.procreate.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "51888e89e452fa258830a4a4afe8072f9f377aed97d3eefca986e272b9d6a5ca",
+      "normalized_url": "https://help.procreate.com/dreams/handbook",
+      "requested_url": "https://help.procreate.com/dreams/handbook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459693+00:00",
+          "discovery_seq": 82,
+          "requested_url": "https://help.procreate.com/dreams/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764440+00:00",
+          "discovery_seq": 209,
+          "requested_url": "https://help.procreate.com/dreams/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024855+00:00",
+          "discovery_seq": 254,
+          "requested_url": "https://help.procreate.com/dreams/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515614+00:00",
+          "discovery_seq": 298,
+          "requested_url": "https://help.procreate.com/dreams/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768214+00:00",
+          "discovery_seq": 342,
+          "requested_url": "https://help.procreate.com/dreams/handbook"
+        }
+      ]
+    },
+    {
+      "url_id": "85a3ba3ccdd1b1eae747576f1c6c05eb4bce8dc4ef96b5ec730349ca19677e3e",
+      "normalized_url": "https://help.procreate.com/pocket/handbook",
+      "requested_url": "https://help.procreate.com/pocket/handbook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459946+00:00",
+          "discovery_seq": 84,
+          "requested_url": "https://help.procreate.com/pocket/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764593+00:00",
+          "discovery_seq": 211,
+          "requested_url": "https://help.procreate.com/pocket/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024984+00:00",
+          "discovery_seq": 256,
+          "requested_url": "https://help.procreate.com/pocket/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515793+00:00",
+          "discovery_seq": 300,
+          "requested_url": "https://help.procreate.com/pocket/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768391+00:00",
+          "discovery_seq": 344,
+          "requested_url": "https://help.procreate.com/pocket/handbook"
+        }
+      ]
+    },
+    {
+      "url_id": "ec95c6a8c847d26666318acd08e19633de51cab155185570548a7b776ae7fa73",
+      "normalized_url": "https://help.procreate.com/procreate/handbook",
+      "requested_url": "https://help.procreate.com/procreate/handbook",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459385+00:00",
+          "discovery_seq": 79,
+          "requested_url": "https://help.procreate.com/procreate/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764213+00:00",
+          "discovery_seq": 206,
+          "requested_url": "https://help.procreate.com/procreate/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024660+00:00",
+          "discovery_seq": 251,
+          "requested_url": "https://help.procreate.com/procreate/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515340+00:00",
+          "discovery_seq": 295,
+          "requested_url": "https://help.procreate.com/procreate/handbook"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767931+00:00",
+          "discovery_seq": 339,
+          "requested_url": "https://help.procreate.com/procreate/handbook"
+        }
+      ]
+    },
+    {
+      "url_id": "32f6407f8ee25a52a2eb493e0c6a95001eaf5d26ab08ac17b64473994b3f042f",
+      "normalized_url": "https://help.procreate.com/support",
+      "requested_url": "https://help.procreate.com/support",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460696+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://help.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765215+00:00",
+          "discovery_seq": 218,
+          "requested_url": "https://help.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025638+00:00",
+          "discovery_seq": 263,
+          "requested_url": "https://help.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516372+00:00",
+          "discovery_seq": 307,
+          "requested_url": "https://help.procreate.com/support"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768890+00:00",
+          "discovery_seq": 351,
+          "requested_url": "https://help.procreate.com/support"
+        }
+      ]
+    },
+    {
+      "url_id": "f8a15a114ecf250cbb7d521f64c03298e4f981d8d097a4c8cac2aad8ac1d9ad2",
+      "normalized_url": "https://instagram.com/Procreate",
+      "requested_url": "https://instagram.com/Procreate",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.325555+00:00",
+          "discovery_seq": 136,
+          "requested_url": "https://instagram.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329362+00:00",
+          "discovery_seq": 162,
+          "requested_url": "https://instagram.com/Procreate"
+        }
+      ]
+    },
+    {
+      "url_id": "4e0968cf76c7a7af920ef3a9d36fbee6d36fa77bc45b6eee66cc6833eb4afb88",
+      "normalized_url": "https://line.me/R/ti/p/@procreate?from=page",
+      "requested_url": "https://line.me/R/ti/p/@procreate?from=page",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.326499+00:00",
+          "discovery_seq": 142,
+          "requested_url": "https://line.me/R/ti/p/@procreate?from=page"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329819+00:00",
+          "discovery_seq": 168,
+          "requested_url": "https://line.me/R/ti/p/@procreate?from=page"
+        }
+      ]
+    },
+    {
+      "url_id": "08d89a5934e21208cf3e149b4fe1cb278ccf6de8c36efb7eb8ae7a0246951dc6",
+      "normalized_url": "https://procre.at/vpat",
+      "requested_url": "https://procre.at/vpat",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.324333+00:00",
+          "discovery_seq": 127,
+          "requested_url": "https://procre.at/vpat"
+        }
+      ]
+    },
+    {
+      "url_id": "e862b2d572c67b4d81f89f91a5bbf29cbca6b2b5f505b6afc76562ba11db6c25",
+      "normalized_url": "https://procreate.com/",
+      "requested_url": "https://procreate.com",
+      "final_url": "https://procreate.com/",
+      "redirect_chain": [],
+      "classification": "plans",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://procreate.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:14.764038+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://procreate.com"
+        },
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.874377+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.455960+00:00",
+          "discovery_seq": 49,
+          "requested_url": "https://procreate.com/#page-content"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456088+00:00",
+          "discovery_seq": 50,
+          "requested_url": "https://procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763120+00:00",
+          "discovery_seq": 193,
+          "requested_url": "https://procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023471+00:00",
+          "discovery_seq": 237,
+          "requested_url": "https://procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514313+00:00",
+          "discovery_seq": 282,
+          "requested_url": "https://procreate.com/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.766834+00:00",
+          "discovery_seq": 326,
+          "requested_url": "https://procreate.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "ae47f56a5eb596f37e9707fef9960ce861e1df12dcf7fbdbc853ab024a72d517",
+      "normalized_url": "https://procreate.com/about-ideas-suggestions",
+      "requested_url": "https://procreate.com/about-ideas-suggestions",
+      "final_url": "https://procreate.com/about-ideas-suggestions",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.874563+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://procreate.com/about-ideas-suggestions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763014+00:00",
+          "discovery_seq": 192,
+          "requested_url": "https://procreate.com/about-ideas-suggestions#page-content"
+        }
+      ]
+    },
+    {
+      "url_id": "38af5f62f8ed6cd936313620cfdf758e0bf2f3f3a316098b73991d254662ef17",
+      "normalized_url": "https://procreate.com/ai",
+      "requested_url": "https://procreate.com/ai",
+      "final_url": "https://procreate.com/ai",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.874786+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://procreate.com/ai"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460503+00:00",
+          "discovery_seq": 89,
+          "requested_url": "https://procreate.com/ai"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765014+00:00",
+          "discovery_seq": 216,
+          "requested_url": "https://procreate.com/ai"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025501+00:00",
+          "discovery_seq": 261,
+          "requested_url": "https://procreate.com/ai"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514185+00:00",
+          "discovery_seq": 281,
+          "requested_url": "https://procreate.com/ai#page-content"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516131+00:00",
+          "discovery_seq": 305,
+          "requested_url": "https://procreate.com/ai"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768750+00:00",
+          "discovery_seq": 349,
+          "requested_url": "https://procreate.com/ai"
+        }
+      ]
+    },
+    {
+      "url_id": "624754ace652e711d155ccac86ccfd770bb34fa68b44d0796d0c3996df3e0a43",
+      "normalized_url": "https://procreate.com/app/privacy-policy",
+      "requested_url": "https://procreate.com/app/privacy-policy",
+      "final_url": "https://procreate.com/app/privacy-policy",
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.877290+00:00",
+          "discovery_seq": 19,
+          "requested_url": "https://procreate.com/app/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023361+00:00",
+          "discovery_seq": 236,
+          "requested_url": "https://procreate.com/app/privacy-policy#page-content"
+        }
+      ]
+    },
+    {
+      "url_id": "0627418fa3947a7e7131f40c03d05839ef0fb27bb32e8142ee3ec8bd3ef77c84",
+      "normalized_url": "https://procreate.com/beginners-series",
+      "requested_url": "https://procreate.com/beginners-series",
+      "final_url": "https://procreate.com/beginners-series",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.874946+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457245+00:00",
+          "discovery_seq": 59,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458721+00:00",
+          "discovery_seq": 72,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460893+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763850+00:00",
+          "discovery_seq": 202,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765299+00:00",
+          "discovery_seq": 219,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024239+00:00",
+          "discovery_seq": 246,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025704+00:00",
+          "discovery_seq": 264,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515016+00:00",
+          "discovery_seq": 291,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516446+00:00",
+          "discovery_seq": 308,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.766728+00:00",
+          "discovery_seq": 325,
+          "requested_url": "https://procreate.com/beginners-series#page-content"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767600+00:00",
+          "discovery_seq": 335,
+          "requested_url": "https://procreate.com/beginners-series"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768953+00:00",
+          "discovery_seq": 352,
+          "requested_url": "https://procreate.com/beginners-series"
+        }
+      ]
+    },
+    {
+      "url_id": "e7610c3dc753c62b3ab7066f1d357652eed08eadc5b54d613b11bd0f63de1099",
+      "normalized_url": "https://procreate.com/beta",
+      "requested_url": "https://procreate.com/beta",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.875106+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://procreate.com/beta"
+        }
+      ]
+    },
+    {
+      "url_id": "957f7d8e7a5b70da26b690d06ed12d81431e5b0d5fd5bb36220213d3fb7a5ce5",
+      "normalized_url": "https://procreate.com/brand-use",
+      "requested_url": "https://procreate.com/brand-use",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.875338+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://procreate.com/brand-use"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460437+00:00",
+          "discovery_seq": 88,
+          "requested_url": "https://procreate.com/brand-use"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764892+00:00",
+          "discovery_seq": 215,
+          "requested_url": "https://procreate.com/brand-use"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025428+00:00",
+          "discovery_seq": 260,
+          "requested_url": "https://procreate.com/brand-use"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516069+00:00",
+          "discovery_seq": 304,
+          "requested_url": "https://procreate.com/brand-use"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768675+00:00",
+          "discovery_seq": 348,
+          "requested_url": "https://procreate.com/brand-use"
+        }
+      ]
+    },
+    {
+      "url_id": "7f033bbf919937edddc1223628f22583b9d759543f2dc72bbcc2bf2f9a491467",
+      "normalized_url": "https://procreate.com/careers",
+      "requested_url": "https://procreate.com/careers",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "careers",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.875509+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456708+00:00",
+          "discovery_seq": 56,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458882+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458953+00:00",
+          "discovery_seq": 75,
+          "requested_url": "https://procreate.com/careers#jobs"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460363+00:00",
+          "discovery_seq": 87,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763618+00:00",
+          "discovery_seq": 199,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764822+00:00",
+          "discovery_seq": 214,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023960+00:00",
+          "discovery_seq": 243,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025335+00:00",
+          "discovery_seq": 259,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514794+00:00",
+          "discovery_seq": 288,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515998+00:00",
+          "discovery_seq": 303,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767382+00:00",
+          "discovery_seq": 332,
+          "requested_url": "https://procreate.com/careers"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768592+00:00",
+          "discovery_seq": 347,
+          "requested_url": "https://procreate.com/careers"
+        }
+      ]
+    },
+    {
+      "url_id": "a5b21555d92d838d9ac2a4cd420b5dcb0459f59d4019d89c8a3f04018cd2dd05",
+      "normalized_url": "https://procreate.com/categories",
+      "requested_url": "https://procreate.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://procreate.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.213683+00:00",
+          "discovery_seq": 46,
+          "requested_url": "https://procreate.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "efb129775bbed5890802428d410b21df62beedec88cc61f6abf4cce8da85f5f1",
+      "normalized_url": "https://procreate.com/cn",
+      "requested_url": "https://procreate.com/cn",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.204995+00:00",
+          "discovery_seq": 34,
+          "requested_url": "https://procreate.com/cn"
+        }
+      ]
+    },
+    {
+      "url_id": "4aae9dfd797cbcdbcfb0df49df6ec40ce69142e020936658b532ca03981d1611",
+      "normalized_url": "https://procreate.com/cn/ai",
+      "requested_url": "https://procreate.com/cn/ai",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.205322+00:00",
+          "discovery_seq": 35,
+          "requested_url": "https://procreate.com/cn/ai"
+        }
+      ]
+    },
+    {
+      "url_id": "a1170ffef4a78732cbd9a7ddc1dcf3b352a3569ce8199f50d054b9b596848dd0",
+      "normalized_url": "https://procreate.com/cn/beginners-series",
+      "requested_url": "https://procreate.com/cn/beginners-series",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.205517+00:00",
+          "discovery_seq": 36,
+          "requested_url": "https://procreate.com/cn/beginners-series"
+        }
+      ]
+    },
+    {
+      "url_id": "880f27b9a8ef829d3e93156f49bf2409c40e5a69eebd76c0b2e8c4b1f26eb425",
+      "normalized_url": "https://procreate.com/cn/beta",
+      "requested_url": "https://procreate.com/cn/beta",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.205693+00:00",
+          "discovery_seq": 37,
+          "requested_url": "https://procreate.com/cn/beta"
+        }
+      ]
+    },
+    {
+      "url_id": "1719d54f25d166f150378731fc4dbeb11341aaa3b57b31c12dd2ee38117fd57f",
+      "normalized_url": "https://procreate.com/cn/dreams",
+      "requested_url": "https://procreate.com/cn/dreams",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.205853+00:00",
+          "discovery_seq": 38,
+          "requested_url": "https://procreate.com/cn/dreams"
+        }
+      ]
+    },
+    {
+      "url_id": "94c147cc368f1a6c31a5751b9207423437a663fdeed3b6aba8f9c770162e8d21",
+      "normalized_url": "https://procreate.com/cn/dreams/whats-new",
+      "requested_url": "https://procreate.com/cn/dreams/whats-new",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.206831+00:00",
+          "discovery_seq": 44,
+          "requested_url": "https://procreate.com/cn/dreams/whats-new"
+        }
+      ]
+    },
+    {
+      "url_id": "aebd9ece676b5bee624409178e5fc41f45a9c722d46198eee0fd7be71a58601b",
+      "normalized_url": "https://procreate.com/cn/insight",
+      "requested_url": "https://procreate.com/cn/insight",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.206013+00:00",
+          "discovery_seq": 39,
+          "requested_url": "https://procreate.com/cn/insight"
+        }
+      ]
+    },
+    {
+      "url_id": "2481c100dfced367b5e62676139fe356228453311d75ff418f834ce33342fbe9",
+      "normalized_url": "https://procreate.com/cn/pocket",
+      "requested_url": "https://procreate.com/cn/pocket",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.206187+00:00",
+          "discovery_seq": 40,
+          "requested_url": "https://procreate.com/cn/pocket"
+        }
+      ]
+    },
+    {
+      "url_id": "4cff0f26bdf993398010ca387c65ce333807f011be2acf3c538beb21af5a22b6",
+      "normalized_url": "https://procreate.com/cn/procreate",
+      "requested_url": "https://procreate.com/cn/procreate",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.206359+00:00",
+          "discovery_seq": 41,
+          "requested_url": "https://procreate.com/cn/procreate"
+        }
+      ]
+    },
+    {
+      "url_id": "08c3e77b60b781a11df48c2111a290a9b18b0342d62f265b085849a5e76c76ee",
+      "normalized_url": "https://procreate.com/cn/support",
+      "requested_url": "https://procreate.com/cn/support",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.206513+00:00",
+          "discovery_seq": 42,
+          "requested_url": "https://procreate.com/cn/support"
+        }
+      ]
+    },
+    {
+      "url_id": "15b0039c1a28f4b4dd2fc787ae390b00c8d9c441298687215cded4438c583a07",
+      "normalized_url": "https://procreate.com/cn/who-we-are",
+      "requested_url": "https://procreate.com/cn/who-we-are",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/zh-CN.xml",
+          "discovered_at": "2027-01-01T13:40:16.206673+00:00",
+          "discovery_seq": 43,
+          "requested_url": "https://procreate.com/cn/who-we-are"
+        }
+      ]
+    },
+    {
+      "url_id": "d70c2f451173f6ea4fd74c310e38b4699dd5b4bd4bc0a2ae9339054af4d31ae2",
+      "normalized_url": "https://procreate.com/code-of-conduct",
+      "requested_url": "https://procreate.com/code-of-conduct",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.875661+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://procreate.com/code-of-conduct"
+        }
+      ]
+    },
+    {
+      "url_id": "51e99833df4ecbb36b6b96f8816407525f7749dfb9aed31e0bea3cc89e25cb5a",
+      "normalized_url": "https://procreate.com/collections",
+      "requested_url": "https://procreate.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://procreate.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.213298+00:00",
+          "discovery_seq": 45,
+          "requested_url": "https://procreate.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "eb992b2ebbd4c608e14d5f5fdffaf8bc4cd4dd476b05782caa5724b259aa0e4b",
+      "normalized_url": "https://procreate.com/cookies-policy",
+      "requested_url": "https://procreate.com/cookies-policy",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.875811+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462163+00:00",
+          "discovery_seq": 101,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462727+00:00",
+          "discovery_seq": 108,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766033+00:00",
+          "discovery_seq": 228,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766500+00:00",
+          "discovery_seq": 235,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026446+00:00",
+          "discovery_seq": 273,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026927+00:00",
+          "discovery_seq": 280,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517174+00:00",
+          "discovery_seq": 317,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517653+00:00",
+          "discovery_seq": 324,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769677+00:00",
+          "discovery_seq": 361,
+          "requested_url": "https://procreate.com/cookies-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.770156+00:00",
+          "discovery_seq": 368,
+          "requested_url": "https://procreate.com/cookies-policy"
+        }
+      ]
+    },
+    {
+      "url_id": "b870c01a1a2a4f407a012fc694844fc53b13894e436539d7dc826bea9a9db769",
+      "normalized_url": "https://procreate.com/dreams",
+      "requested_url": "https://procreate.com/dreams",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.875974+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456393+00:00",
+          "discovery_seq": 52,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458216+00:00",
+          "discovery_seq": 67,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.458313+00:00",
+          "discovery_seq": 68,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459550+00:00",
+          "discovery_seq": 80,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763323+00:00",
+          "discovery_seq": 195,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764297+00:00",
+          "discovery_seq": 207,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023648+00:00",
+          "discovery_seq": 239,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024725+00:00",
+          "discovery_seq": 252,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514483+00:00",
+          "discovery_seq": 284,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515409+00:00",
+          "discovery_seq": 296,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767027+00:00",
+          "discovery_seq": 328,
+          "requested_url": "https://procreate.com/dreams"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768014+00:00",
+          "discovery_seq": 340,
+          "requested_url": "https://procreate.com/dreams"
+        }
+      ]
+    },
+    {
+      "url_id": "169674bd37502a9e902ee052fb2fc63a7e0f0ae07f264086dd37b8f504d6e9b4",
+      "normalized_url": "https://procreate.com/dreams/whats-new",
+      "requested_url": "https://procreate.com/dreams/whats-new",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.877539+00:00",
+          "discovery_seq": 20,
+          "requested_url": "https://procreate.com/dreams/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459624+00:00",
+          "discovery_seq": 81,
+          "requested_url": "https://procreate.com/dreams/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764367+00:00",
+          "discovery_seq": 208,
+          "requested_url": "https://procreate.com/dreams/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024790+00:00",
+          "discovery_seq": 253,
+          "requested_url": "https://procreate.com/dreams/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515497+00:00",
+          "discovery_seq": 297,
+          "requested_url": "https://procreate.com/dreams/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768083+00:00",
+          "discovery_seq": 341,
+          "requested_url": "https://procreate.com/dreams/whats-new"
+        }
+      ]
+    },
+    {
+      "url_id": "6c3b69dd3cf96206091d8b5058fdbff4c2a4fb58a1d6dd252fc6dc09eb1cfaa1",
+      "normalized_url": "https://procreate.com/faq",
+      "requested_url": "https://procreate.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://procreate.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.214343+00:00",
+          "discovery_seq": 47,
+          "requested_url": "https://procreate.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "bd0d0a735b08b1892de4853848ec072ac6fdaf96b57a7c2a110d62df59036eca",
+      "normalized_url": "https://procreate.com/handbook/introduction",
+      "requested_url": "https://procreate.com/handbook/introduction",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.328677+00:00",
+          "discovery_seq": 156,
+          "requested_url": "https://procreate.com/handbook/introduction"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329887+00:00",
+          "discovery_seq": 169,
+          "requested_url": "https://procreate.com/handbook/introduction"
+        }
+      ]
+    },
+    {
+      "url_id": "c603cf6a93e037161ad8b12cc11d7eebd518715ec39fc0cdf674af1f68752eff",
+      "normalized_url": "https://procreate.com/handbook/pocket/introduction/",
+      "requested_url": "https://procreate.com/handbook/pocket/introduction/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.328845+00:00",
+          "discovery_seq": 157,
+          "requested_url": "https://procreate.com/handbook/pocket/introduction/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329952+00:00",
+          "discovery_seq": 170,
+          "requested_url": "https://procreate.com/handbook/pocket/introduction/"
+        }
+      ]
+    },
+    {
+      "url_id": "01437fd7060c443e60bd1e1b9f51a87337d86da4e2fc535658c2e29e7d86dbcd",
+      "normalized_url": "https://procreate.com/insight",
+      "requested_url": "https://procreate.com/insight",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.876122+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456642+00:00",
+          "discovery_seq": 55,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459025+00:00",
+          "discovery_seq": 76,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460272+00:00",
+          "discovery_seq": 86,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.324786+00:00",
+          "discovery_seq": 131,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329280+00:00",
+          "discovery_seq": 161,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763544+00:00",
+          "discovery_seq": 198,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764732+00:00",
+          "discovery_seq": 213,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023883+00:00",
+          "discovery_seq": 242,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025241+00:00",
+          "discovery_seq": 258,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514717+00:00",
+          "discovery_seq": 287,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515928+00:00",
+          "discovery_seq": 302,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767313+00:00",
+          "discovery_seq": 331,
+          "requested_url": "https://procreate.com/insight"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768523+00:00",
+          "discovery_seq": 346,
+          "requested_url": "https://procreate.com/insight"
+        }
+      ]
+    },
+    {
+      "url_id": "f1a815d35e8dc421df615988a7aab93574dbd8843d436926736905099697618d",
+      "normalized_url": "https://procreate.com/jp",
+      "requested_url": "https://procreate.com/jp",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.024968+00:00",
+          "discovery_seq": 23,
+          "requested_url": "https://procreate.com/jp"
+        }
+      ]
+    },
+    {
+      "url_id": "8a92fa1c24bc633bc9bf01b3af624d0e4996deb8e7eb562061740e6f6143e5f1",
+      "normalized_url": "https://procreate.com/jp/ai",
+      "requested_url": "https://procreate.com/jp/ai",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.025271+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://procreate.com/jp/ai"
+        }
+      ]
+    },
+    {
+      "url_id": "19b55c673e3053310f0ae556579fd0481f4559105d96e26ddfab439feeb3e383",
+      "normalized_url": "https://procreate.com/jp/beginners-series",
+      "requested_url": "https://procreate.com/jp/beginners-series",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.025449+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://procreate.com/jp/beginners-series"
+        }
+      ]
+    },
+    {
+      "url_id": "88cfa125722c154f41abdd2ff3ad62232f3a5ccff766101f9efd5bb886276065",
+      "normalized_url": "https://procreate.com/jp/beta",
+      "requested_url": "https://procreate.com/jp/beta",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.025619+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://procreate.com/jp/beta"
+        }
+      ]
+    },
+    {
+      "url_id": "2bc36ea45465483d87852754704fbd556f55d7fba2b5dff9d50d095c250e5405",
+      "normalized_url": "https://procreate.com/jp/dreams",
+      "requested_url": "https://procreate.com/jp/dreams",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.025783+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://procreate.com/jp/dreams"
+        }
+      ]
+    },
+    {
+      "url_id": "a9f040365c130fec20bc17e1e29614211878216a3cff0771472a94f8dc0b9da7",
+      "normalized_url": "https://procreate.com/jp/dreams/whats-new",
+      "requested_url": "https://procreate.com/jp/dreams/whats-new",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.026759+00:00",
+          "discovery_seq": 33,
+          "requested_url": "https://procreate.com/jp/dreams/whats-new"
+        }
+      ]
+    },
+    {
+      "url_id": "14baa05629a12355e10ea78a7df991fb832b2457c383a4d0c3a69ea98e9c5647",
+      "normalized_url": "https://procreate.com/jp/insight",
+      "requested_url": "https://procreate.com/jp/insight",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.025940+00:00",
+          "discovery_seq": 28,
+          "requested_url": "https://procreate.com/jp/insight"
+        }
+      ]
+    },
+    {
+      "url_id": "3a166ab5d763850d06340d3596d142dadbf88f3d3e531a691ed80777bc3233b6",
+      "normalized_url": "https://procreate.com/jp/pocket",
+      "requested_url": "https://procreate.com/jp/pocket",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.026093+00:00",
+          "discovery_seq": 29,
+          "requested_url": "https://procreate.com/jp/pocket"
+        }
+      ]
+    },
+    {
+      "url_id": "0fd32209f3ff9a1f2a39231cd87955d235e7a3964d0eefe6be330ea3fa8dae3d",
+      "normalized_url": "https://procreate.com/jp/procreate",
+      "requested_url": "https://procreate.com/jp/procreate",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.026277+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://procreate.com/jp/procreate"
+        }
+      ]
+    },
+    {
+      "url_id": "dd784729199bb0afd4dde052b186499fc02e357563eefe1decbe0d24cbc43c8b",
+      "normalized_url": "https://procreate.com/jp/support",
+      "requested_url": "https://procreate.com/jp/support",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.026444+00:00",
+          "discovery_seq": 31,
+          "requested_url": "https://procreate.com/jp/support"
+        }
+      ]
+    },
+    {
+      "url_id": "293d1600fabe9bda18da02ac1415e8ac018d804e5e4b35199cd7061e0cccf314",
+      "normalized_url": "https://procreate.com/jp/who-we-are",
+      "requested_url": "https://procreate.com/jp/who-we-are",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/ja.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/ja.xml",
+          "discovered_at": "2027-01-01T13:40:16.026603+00:00",
+          "discovery_seq": 32,
+          "requested_url": "https://procreate.com/jp/who-we-are"
+        }
+      ]
+    },
+    {
+      "url_id": "a7645f7659a17dcb84694a447d662e6930d51c1abc4505aeefd8e06f28c9ea1c",
+      "normalized_url": "https://procreate.com/legal/trademark-guidelines",
+      "requested_url": "https://procreate.com/legal/trademark-guidelines",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.877731+00:00",
+          "discovery_seq": 21,
+          "requested_url": "https://procreate.com/legal/trademark-guidelines"
+        }
+      ]
+    },
+    {
+      "url_id": "b9d19428478c37418e2b2161c6fac162f759f45cdd3398a78ee996c1844896bb",
+      "normalized_url": "https://procreate.com/legal/trademark-use-application",
+      "requested_url": "https://procreate.com/legal/trademark-use-application",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.877894+00:00",
+          "discovery_seq": 22,
+          "requested_url": "https://procreate.com/legal/trademark-use-application"
+        }
+      ]
+    },
+    {
+      "url_id": "5be54fd740a43da95ccd5288e315b1c0a4c7c698cd8f7f8235f7575fc4c2e581",
+      "normalized_url": "https://procreate.com/pocket",
+      "requested_url": "https://procreate.com/pocket",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.876333+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456496+00:00",
+          "discovery_seq": 53,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457869+00:00",
+          "discovery_seq": 64,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457938+00:00",
+          "discovery_seq": 65,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459855+00:00",
+          "discovery_seq": 83,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.324719+00:00",
+          "discovery_seq": 130,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329200+00:00",
+          "discovery_seq": 160,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763396+00:00",
+          "discovery_seq": 196,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764513+00:00",
+          "discovery_seq": 210,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023727+00:00",
+          "discovery_seq": 240,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024920+00:00",
+          "discovery_seq": 255,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514565+00:00",
+          "discovery_seq": 285,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515710+00:00",
+          "discovery_seq": 299,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767117+00:00",
+          "discovery_seq": 329,
+          "requested_url": "https://procreate.com/pocket"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768317+00:00",
+          "discovery_seq": 343,
+          "requested_url": "https://procreate.com/pocket"
+        }
+      ]
+    },
+    {
+      "url_id": "f288b05cb4291be6664abda0f54d5d7e424f0fa2e17884dceca5035052751863",
+      "normalized_url": "https://procreate.com/press",
+      "requested_url": "https://procreate.com/press",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "news",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.328509+00:00",
+          "discovery_seq": 155,
+          "requested_url": "https://procreate.com/press"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.331279+00:00",
+          "discovery_seq": 187,
+          "requested_url": "https://procreate.com/press"
+        }
+      ]
+    },
+    {
+      "url_id": "e57f08b0701ea0ef94e06359ae540750633c2d4ebae95d165720304c88a4f3f4",
+      "normalized_url": "https://procreate.com/pricing",
+      "requested_url": "https://procreate.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "RuntimeError",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://procreate.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.214542+00:00",
+          "discovery_seq": 48,
+          "requested_url": "https://procreate.com/pricing"
+        }
+      ]
+    },
+    {
+      "url_id": "ef412dad43bc6d96291e05b618f705e89fb55b8d436b1b379b54fbf7b75046d4",
+      "normalized_url": "https://procreate.com/privacy-policy",
+      "requested_url": "https://procreate.com/privacy-policy",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "privacy",
+      "expected_categories": [
+        "caveat"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.876483+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.461988+00:00",
+          "discovery_seq": 99,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462595+00:00",
+          "discovery_seq": 106,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765896+00:00",
+          "discovery_seq": 226,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766375+00:00",
+          "discovery_seq": 233,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024404+00:00",
+          "discovery_seq": 248,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026291+00:00",
+          "discovery_seq": 271,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026806+00:00",
+          "discovery_seq": 278,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517018+00:00",
+          "discovery_seq": 315,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517521+00:00",
+          "discovery_seq": 322,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769541+00:00",
+          "discovery_seq": 359,
+          "requested_url": "https://procreate.com/privacy-policy"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.770020+00:00",
+          "discovery_seq": 366,
+          "requested_url": "https://procreate.com/privacy-policy"
+        }
+      ]
+    },
+    {
+      "url_id": "25ca57278bee54f79dba18ad17d5cdd3b9b8189ac29497430ce73a507f0925f7",
+      "normalized_url": "https://procreate.com/procreate",
+      "requested_url": "https://procreate.com/procreate",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.876640+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456244+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457527+00:00",
+          "discovery_seq": 61,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.457597+00:00",
+          "discovery_seq": 62,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459093+00:00",
+          "discovery_seq": 77,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.324642+00:00",
+          "discovery_seq": 129,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329106+00:00",
+          "discovery_seq": 159,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763238+00:00",
+          "discovery_seq": 194,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763992+00:00",
+          "discovery_seq": 204,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023558+00:00",
+          "discovery_seq": 238,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024515+00:00",
+          "discovery_seq": 249,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514405+00:00",
+          "discovery_seq": 283,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515172+00:00",
+          "discovery_seq": 293,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.766924+00:00",
+          "discovery_seq": 327,
+          "requested_url": "https://procreate.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767735+00:00",
+          "discovery_seq": 337,
+          "requested_url": "https://procreate.com/procreate"
+        }
+      ]
+    },
+    {
+      "url_id": "09e38a862dda2f2571d2554df6187a3157e9e861cdc39bd629af62d4dbdcf281",
+      "normalized_url": "https://procreate.com/procreate/whats-new",
+      "requested_url": "https://procreate.com/procreate/whats-new",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.459181+00:00",
+          "discovery_seq": 78,
+          "requested_url": "https://procreate.com/procreate/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.324559+00:00",
+          "discovery_seq": 128,
+          "requested_url": "https://procreate.com/procreate/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329014+00:00",
+          "discovery_seq": 158,
+          "requested_url": "https://procreate.com/procreate/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764071+00:00",
+          "discovery_seq": 205,
+          "requested_url": "https://procreate.com/procreate/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.024592+00:00",
+          "discovery_seq": 250,
+          "requested_url": "https://procreate.com/procreate/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515264+00:00",
+          "discovery_seq": 294,
+          "requested_url": "https://procreate.com/procreate/whats-new"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767806+00:00",
+          "discovery_seq": 338,
+          "requested_url": "https://procreate.com/procreate/whats-new"
+        }
+      ]
+    },
+    {
+      "url_id": "743b69bcca13d40f6461136005d4f6d0108f74fec671962cbb9303d100ea8094",
+      "normalized_url": "https://procreate.com/support",
+      "requested_url": "https://procreate.com/support",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.876791+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://procreate.com/support"
+        }
+      ]
+    },
+    {
+      "url_id": "535ce24c9ac95c0821186fc2181554daa20acaa8a95026a5228c17732e1ea33f",
+      "normalized_url": "https://procreate.com/terms-conditions",
+      "requested_url": "https://procreate.com/terms-conditions",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.876942+00:00",
+          "discovery_seq": 17,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462062+00:00",
+          "discovery_seq": 100,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462665+00:00",
+          "discovery_seq": 107,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765966+00:00",
+          "discovery_seq": 227,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766435+00:00",
+          "discovery_seq": 234,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026363+00:00",
+          "discovery_seq": 272,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026868+00:00",
+          "discovery_seq": 279,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517087+00:00",
+          "discovery_seq": 316,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517588+00:00",
+          "discovery_seq": 323,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769613+00:00",
+          "discovery_seq": 360,
+          "requested_url": "https://procreate.com/terms-conditions"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.770081+00:00",
+          "discovery_seq": 367,
+          "requested_url": "https://procreate.com/terms-conditions"
+        }
+      ]
+    },
+    {
+      "url_id": "855617f06844d8cb467447125425f78bd3d6d0f498ffd16d6f0c71760a026980",
+      "normalized_url": "https://procreate.com/who-we-are",
+      "requested_url": "https://procreate.com/who-we-are",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "sitemap_index",
+          "discovery_source_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "source_sitemap_url": "https://procreate.com/__sitemap__/en-US.xml",
+          "discovered_at": "2027-01-01T13:40:15.877105+00:00",
+          "discovery_seq": 18,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.456572+00:00",
+          "discovery_seq": 54,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.460127+00:00",
+          "discovery_seq": 85,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.763467+00:00",
+          "discovery_seq": 197,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.764667+00:00",
+          "discovery_seq": 212,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.023803+00:00",
+          "discovery_seq": 241,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025106+00:00",
+          "discovery_seq": 257,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.514645+00:00",
+          "discovery_seq": 286,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.515862+00:00",
+          "discovery_seq": 301,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.767227+00:00",
+          "discovery_seq": 330,
+          "requested_url": "https://procreate.com/who-we-are"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.768459+00:00",
+          "discovery_seq": 345,
+          "requested_url": "https://procreate.com/who-we-are"
+        }
+      ]
+    },
+    {
+      "url_id": "3e47fef712a0cfd3f0ff7217f25063be388887ebb271f704e142e5a66e39f1da",
+      "normalized_url": "https://support.apple.com/en-au/guide/deployment-education/welcome/web",
+      "requested_url": "https://support.apple.com/en-au/guide/deployment-education/welcome/web",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.324047+00:00",
+          "discovery_seq": 126,
+          "requested_url": "https://support.apple.com/en-au/guide/deployment-education/welcome/web"
+        }
+      ]
+    },
+    {
+      "url_id": "3aa87f446addeeb0bbb4533a94e74ff33179804ccdaf5b9a1d023038ec3e4a1d",
+      "normalized_url": "https://twitter.com/Procreate",
+      "requested_url": "https://twitter.com/Procreate",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.461633+00:00",
+          "discovery_seq": 97,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462428+00:00",
+          "discovery_seq": 104,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.325891+00:00",
+          "discovery_seq": 138,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329520+00:00",
+          "discovery_seq": 164,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765729+00:00",
+          "discovery_seq": 224,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766244+00:00",
+          "discovery_seq": 231,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026082+00:00",
+          "discovery_seq": 269,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026667+00:00",
+          "discovery_seq": 276,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516858+00:00",
+          "discovery_seq": 313,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517384+00:00",
+          "discovery_seq": 320,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769371+00:00",
+          "discovery_seq": 357,
+          "requested_url": "https://twitter.com/Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769883+00:00",
+          "discovery_seq": 364,
+          "requested_url": "https://twitter.com/Procreate"
+        }
+      ]
+    },
+    {
+      "url_id": "39c2bf93e9679fdec8a12b8617ba71c8b63764a0cdf14a21e0eb259f3a88f197",
+      "normalized_url": "https://www.facebook.com/procreate",
+      "requested_url": "https://www.facebook.com/procreate",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.325965+00:00",
+          "discovery_seq": 139,
+          "requested_url": "https://www.facebook.com/procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329604+00:00",
+          "discovery_seq": 165,
+          "requested_url": "https://www.facebook.com/procreate"
+        }
+      ]
+    },
+    {
+      "url_id": "c43827c6848057d9adda0d7e8aabbd299e00ab268a4312845f9b7b41214d20c7",
+      "normalized_url": "https://www.instagram.com/Procreate/",
+      "requested_url": "https://www.instagram.com/Procreate/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.461254+00:00",
+          "discovery_seq": 95,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462252+00:00",
+          "discovery_seq": 102,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765536+00:00",
+          "discovery_seq": 222,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766094+00:00",
+          "discovery_seq": 229,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.025923+00:00",
+          "discovery_seq": 267,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026527+00:00",
+          "discovery_seq": 274,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516671+00:00",
+          "discovery_seq": 311,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517247+00:00",
+          "discovery_seq": 318,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769189+00:00",
+          "discovery_seq": 355,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769744+00:00",
+          "discovery_seq": 362,
+          "requested_url": "https://www.instagram.com/Procreate/"
+        }
+      ]
+    },
+    {
+      "url_id": "985d1dc40944144c2c7e9bcf96aaa22fd0b3a527cb9bf365601d1630b6ebad08",
+      "normalized_url": "https://www.tiktok.com/%7B'@'%7Dprocreate?lang=en",
+      "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.461817+00:00",
+          "discovery_seq": 98,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462509+00:00",
+          "discovery_seq": 105,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765812+00:00",
+          "discovery_seq": 225,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766313+00:00",
+          "discovery_seq": 232,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026201+00:00",
+          "discovery_seq": 270,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026740+00:00",
+          "discovery_seq": 277,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516939+00:00",
+          "discovery_seq": 314,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517453+00:00",
+          "discovery_seq": 321,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769465+00:00",
+          "discovery_seq": 358,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769954+00:00",
+          "discovery_seq": 365,
+          "requested_url": "https://www.tiktok.com/{'@'}procreate?lang=en"
+        }
+      ]
+    },
+    {
+      "url_id": "b2473a17557f2bc1fe167c25ff893352a5a8964c10d93763dddaf15558ce54ba",
+      "normalized_url": "https://www.weibo.com/procreateofficial",
+      "requested_url": "https://www.weibo.com/procreateofficial",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.326118+00:00",
+          "discovery_seq": 140,
+          "requested_url": "https://www.weibo.com/procreateofficial"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329678+00:00",
+          "discovery_seq": 166,
+          "requested_url": "https://www.weibo.com/procreateofficial"
+        }
+      ]
+    },
+    {
+      "url_id": "a9618815a29b7168631894852e47f9481d044217e61eb74fb3e3541c8e4a6635",
+      "normalized_url": "https://www.xiaohongshu.com/user/profile/5d0712d4000000001000a6fc",
+      "requested_url": "https://www.xiaohongshu.com/user/profile/5d0712d4000000001000a6fc",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.326320+00:00",
+          "discovery_seq": 141,
+          "requested_url": "https://www.xiaohongshu.com/user/profile/5d0712d4000000001000a6fc"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329745+00:00",
+          "discovery_seq": 167,
+          "requested_url": "https://www.xiaohongshu.com/user/profile/5d0712d4000000001000a6fc"
+        }
+      ]
+    },
+    {
+      "url_id": "39b2f9a8b837f62b937ee33bd4f6391d3769684c9e26de3b0d6d24172bbcde64",
+      "normalized_url": "https://www.youtube.com/%7B'@'%7DProcreate",
+      "requested_url": "https://www.youtube.com/{'@'}Procreate",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.461454+00:00",
+          "discovery_seq": 96,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:16.462337+00:00",
+          "discovery_seq": 103,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.765653+00:00",
+          "discovery_seq": 223,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/about-ideas-suggestions",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:23.766175+00:00",
+          "discovery_seq": 230,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026012+00:00",
+          "discovery_seq": 268,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/app/privacy-policy",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:24.026595+00:00",
+          "discovery_seq": 275,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.516786+00:00",
+          "discovery_seq": 312,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/ai",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.517317+00:00",
+          "discovery_seq": 319,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769297+00:00",
+          "discovery_seq": 356,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://procreate.com/beginners-series",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:30.769819+00:00",
+          "discovery_seq": 363,
+          "requested_url": "https://www.youtube.com/{'@'}Procreate"
+        }
+      ]
+    },
+    {
+      "url_id": "9b11e8d94fa922b48b9c62870b34ed38b2680692ba1ce8f2e760e75d76f8416d",
+      "normalized_url": "https://www.youtube.com/channel/UCU88WY0qX2bzDjjOLOj-Gng",
+      "requested_url": "https://www.youtube.com/channel/UCU88WY0qX2bzDjjOLOj-Gng",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.325718+00:00",
+          "discovery_seq": 137,
+          "requested_url": "https://www.youtube.com/channel/UCU88WY0qX2bzDjjOLOj-Gng"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://education.procreate.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:18.329446+00:00",
+          "discovery_seq": 163,
+          "requested_url": "https://www.youtube.com/channel/UCU88WY0qX2bzDjjOLOj-Gng"
+        }
+      ]
+    }
+  ]
+}

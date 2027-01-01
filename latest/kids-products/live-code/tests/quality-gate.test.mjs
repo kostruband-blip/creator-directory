@@ -223,7 +223,7 @@ test("R8-03: rejects duplicate/malformed entries, blocks empty/unsupported/unkno
     reviewId: "rev-qg-unk",
     item,
     cardVersion: makeCard(claims.map((c) => c.id), {
-      unknownFields: [{ field: "pricing", reason: "Pending confirmation" }]
+      unknownFields: [{ field: "capability", reason: "Pending confirmation" }]
     }),
     claims,
     validEvidenceIds: validEv,
@@ -231,6 +231,19 @@ test("R8-03: rejects duplicate/malformed entries, blocks empty/unsupported/unkno
     evaluatedAt: "2026-12-18T13:00:00Z"
   });
   assert.equal(rUnknown.decision, "REVISE");
+  // unknownFields по необязательному pricing не блокируют.
+  const rUnknownOpt = evaluateQualityGate({
+    reviewId: "rev-qg-unk-opt",
+    item,
+    cardVersion: makeCard(claims.map((c) => c.id), {
+      unknownFields: [{ field: "pricing", reason: "Pending confirmation" }]
+    }),
+    claims,
+    validEvidenceIds: validEv,
+    reviews: [seoApprove()],
+    evaluatedAt: "2026-12-18T13:00:00Z"
+  });
+  assert.equal(rUnknownOpt.decision, "APPROVE");
 
   for (const synCase of [
     { item: { ...item, slug: "demo-clip" }, cardVersion: card, claims },

@@ -1239,28 +1239,14 @@ def detect_price(raw, facts):
     _trusted_price_tier() вызывается только внутри classify_price() как
     вето-проверка, а не как ранний приоритетный источник результата.
 
-    Приоритет:
-    1. Противоречие по всем допустимым pricing-claims: подтверждённая
-       бесплатность всего продукта + подтверждённая обязательная оплата
-       → unknown — независимо от slug.
-    2. Строгая классификация по подтверждённым pricing-claims
-       (classify_price: агрегация сигналов + вето price_tier).
+    Противоречие «подтверждённая бесплатность всего продукта + подтверждённая
+    обязательная оплата» → unknown, независимо от slug, обрабатывает
+    _classify_from_signals() внутри classify_price(): это тот же набор
+    допустимых claims и те же агрегированные сигналы, поэтому отдельная
+    предварительная агрегация здесь не нужна.
 
     Запрещён дефолт paid.
     """
-    # Допустимые pricing-claims (общая агрегация для всех этапов).
-    pricing = _admissible_pricing_claims(facts)
-
-    # 1. Противоречие: подтверждённая бесплатность всего продукта +
-    #    подтверждённая обязательная оплата → unknown, независимо от
-    #    slug.
-    free_any = any(_classify_claim(f)["free"] for f in pricing)
-    mandatory_any = any(
-        _classify_claim(f)["mandatory_payment"] for f in pricing)
-    if free_any and mandatory_any:
-        return "unknown"
-
-    # 2. Строгая классификация по claims (агрегация + вето price_tier).
     return classify_price(facts)
 
 

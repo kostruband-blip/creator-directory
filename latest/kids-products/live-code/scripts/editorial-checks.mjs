@@ -6,7 +6,10 @@
 //               из источников/claims (защита от выдумки цен и лимитов).
 //   warnings  — форматные и стилистические сигналы: попадают в editorial_warnings
 //               отчёта, карточку не блокируют: короткий текст, marketing-слова,
-//               мало FAQ, шаблонные фразы, вопросы без «?».
+//               мало FAQ, шаблонные фразы.
+//
+// Структуру FAQ (непустой q, вопрос с «?») проверяет и фильтрует scripts/faq-sanitize.mjs
+// до вызова этой функции; здесь она не дублируется.
 //
 // Строгая проверка run_id и целостность claims живут в других модулях
 // (editorial-run-guard.mjs, quality gate) и здесь не дублируются.
@@ -53,11 +56,6 @@ export function checkEditorialFields(ed, { supportedClaims, sourcesCount }) {
   if (faqCount < 2) warnings.push("insufficient_faq_for_indexability");
   for (const ph of SOFT_PHRASES) {
     if (lower.includes(ph)) warnings.push(`template_phrase:${ph}`);
-  }
-  for (const [i, f] of (ed.faq || []).entries()) {
-    const q = String((f && f.q) || "").trim();
-    if (!q) warnings.push(`empty_faq_q:${i}`);
-    else if (!q.endsWith("?") && !q.endsWith("？")) warnings.push(`faq_not_question:${i}`);
   }
   return { blocking, warnings };
 }

@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-134011-146048",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.autodraw.com/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.autodraw.com/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.autodraw.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.autodraw.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.autodraw.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.autodraw.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "7febaa170af55f96570fe157959f46d929ea57453e0158683b003fd4fd4d8ce2",
+      "normalized_url": "https://www.autodraw.com/",
+      "requested_url": "https://www.autodraw.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.autodraw.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:11.185509+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.autodraw.com"
+        },
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://www.autodraw.com/sitemap.xml",
+          "source_sitemap_url": "https://www.autodraw.com/sitemap.xml",
+          "discovered_at": "2027-01-01T13:40:11.539684+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.autodraw.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "501aba0e17450f5d5cc631e376dfbb352caeafe798006cf4932b616a1f0ee9ba",
+      "normalized_url": "https://www.autodraw.com/artists",
+      "requested_url": "https://www.autodraw.com/artists",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "robots_sitemap",
+          "discovery_source_url": "https://www.autodraw.com/sitemap.xml",
+          "source_sitemap_url": "https://www.autodraw.com/sitemap.xml",
+          "discovered_at": "2027-01-01T13:40:11.539866+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.autodraw.com/artists"
+        }
+      ]
+    },
+    {
+      "url_id": "1635ce4861df8a5521ac8553b90e21cd0af27585471d2d979a4854c4a9745f5f",
+      "normalized_url": "https://www.autodraw.com/categories",
+      "requested_url": "https://www.autodraw.com/categories",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.autodraw.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:12.215712+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.autodraw.com/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "89c0cb2d8d17df23d808e3227b2bcd711083f75c110b1137b3a49ce5e68ddf6d",
+      "normalized_url": "https://www.autodraw.com/collections",
+      "requested_url": "https://www.autodraw.com/collections",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.autodraw.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:12.215327+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.autodraw.com/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "d2b050a5640910c51658cd51971349cf9429ed099d148239dab4faf8666cb3f9",
+      "normalized_url": "https://www.autodraw.com/delivery",
+      "requested_url": "https://www.autodraw.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.autodraw.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:12.215906+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.autodraw.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "cc3840995f7b83eb44eef3589798057753973517cb2429a3544b946bd4171a1d",
+      "normalized_url": "https://www.autodraw.com/faq",
+      "requested_url": "https://www.autodraw.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.autodraw.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:12.216588+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://www.autodraw.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "49ce1238d8a2f68146ac307e00b72f9f203f9ca4ab7d5ab109ce04270546b72b",
+      "normalized_url": "https://www.autodraw.com/payment",
+      "requested_url": "https://www.autodraw.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.autodraw.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:12.216116+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.autodraw.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "3729bf80b73b4b5cce9ccf14e9bc768cf176f4ffcbf3ed37b01639ebdea3eb63",
+      "normalized_url": "https://www.autodraw.com/pricing",
+      "requested_url": "https://www.autodraw.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_8",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.autodraw.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:40:12.216761+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://www.autodraw.com/pricing"
+        }
+      ]
+    }
+  ]
+}

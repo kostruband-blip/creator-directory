@@ -1,0 +1,2678 @@
+{
+  "schema_version": 1,
+  "run_id": "20270101-134218-309932",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "caveat",
+      "limit"
+    ],
+    "uncovered_categories": [
+      "alternative",
+      "audience",
+      "capability",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.infinitestudio.art/painter.php/about",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.infinitestudio.art/painter.php/about-us",
+        "targets": [
+          "capability",
+          "audience"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.infinitestudio.art/painter.php/collections",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.infinitestudio.art/painter.php/categories",
+        "targets": [
+          "alternative"
+        ],
+        "reason": "uncovered_category_generic_probe"
+      },
+      {
+        "url": "https://www.infinitestudio.art/painter.php/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.infinitestudio.art/painter.php/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/catalog",
+      "/delivery",
+      "/payment",
+      "/return",
+      "/promo",
+      "/goods",
+      "/help",
+      "/getting-started",
+      "/parent-guide"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "4199fa16f5c02a4f8ed793fa3539f0e84dc9c8813d00c4f6e894ac9c67e663bb",
+      "normalized_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200",
+      "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.031005+00:00",
+          "discovery_seq": 18,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.656595+00:00",
+          "discovery_seq": 32,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.286882+00:00",
+          "discovery_seq": 46,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900234+00:00",
+          "discovery_seq": 60,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.515857+00:00",
+          "discovery_seq": 74,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474498+00:00",
+          "discovery_seq": 88,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.106700+00:00",
+          "discovery_seq": 102,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196362+00:00",
+          "discovery_seq": 142,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821152+00:00",
+          "discovery_seq": 156,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946501+00:00",
+          "discovery_seq": 173,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561076+00:00",
+          "discovery_seq": 187,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.177652+00:00",
+          "discovery_seq": 201,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.807836+00:00",
+          "discovery_seq": 215,
+          "requested_url": "https://apps.apple.com/us/app/infinite-painter/id1146543227?itsct=apps_box_badge&itscg=30200"
+        }
+      ]
+    },
+    {
+      "url_id": "f744a6ee5d85077704a0241d1b09d643c0b133691aa5d52fdacc940e8a0e35fd",
+      "normalized_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42",
+      "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.030784+00:00",
+          "discovery_seq": 17,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.656503+00:00",
+          "discovery_seq": 31,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.286790+00:00",
+          "discovery_seq": 45,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900084+00:00",
+          "discovery_seq": 59,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.515766+00:00",
+          "discovery_seq": 73,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474392+00:00",
+          "discovery_seq": 87,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.106611+00:00",
+          "discovery_seq": 101,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196262+00:00",
+          "discovery_seq": 141,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821043+00:00",
+          "discovery_seq": 155,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946409+00:00",
+          "discovery_seq": 172,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.560964+00:00",
+          "discovery_seq": 186,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.177562+00:00",
+          "discovery_seq": 200,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.807745+00:00",
+          "discovery_seq": 214,
+          "requested_url": "https://apps.chrome/getit/c2a9790e-f73f-4cd8-b85b-9b2d6de15f42"
+        }
+      ]
+    },
+    {
+      "url_id": "cdf62eb71a138f0d7692c08200df31748b4b48b03354f9a585ee76d40884d178",
+      "normalized_url": "https://jamajurabaev.com/",
+      "requested_url": "https://jamajurabaev.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.575415+00:00",
+          "discovery_seq": 124,
+          "requested_url": "https://jamajurabaev.com"
+        }
+      ]
+    },
+    {
+      "url_id": "935058f0139908d08fd83f09d3b8f36c9a4abc6b2812a8b9128c359b8ca14555",
+      "normalized_url": "https://jojuki1010.wixsite.com/jojuki",
+      "requested_url": "https://jojuki1010.wixsite.com/jojuki",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576026+00:00",
+          "discovery_seq": 128,
+          "requested_url": "https://jojuki1010.wixsite.com/jojuki"
+        }
+      ]
+    },
+    {
+      "url_id": "e0b56af8992831d9727718b24cb4effb6c1c44143abb5ff72cddad2b4a40e404",
+      "normalized_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
+      "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.031388+00:00",
+          "discovery_seq": 20,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.656884+00:00",
+          "discovery_seq": 34,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287054+00:00",
+          "discovery_seq": 48,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900496+00:00",
+          "discovery_seq": 62,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.516220+00:00",
+          "discovery_seq": 76,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474679+00:00",
+          "discovery_seq": 90,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.106883+00:00",
+          "discovery_seq": 104,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576359+00:00",
+          "discovery_seq": 130,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196546+00:00",
+          "discovery_seq": 144,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821359+00:00",
+          "discovery_seq": 158,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946697+00:00",
+          "discovery_seq": 175,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561298+00:00",
+          "discovery_seq": 189,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.177839+00:00",
+          "discovery_seq": 203,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.807999+00:00",
+          "discovery_seq": 217,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.idfree&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        }
+      ]
+    },
+    {
+      "url_id": "2d2423dac1838154e973e606c65e3f938708f58768be78c971ab801b8dd998be",
+      "normalized_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
+      "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.030551+00:00",
+          "discovery_seq": 16,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.656400+00:00",
+          "discovery_seq": 30,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.286697+00:00",
+          "discovery_seq": 44,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900000+00:00",
+          "discovery_seq": 58,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.515671+00:00",
+          "discovery_seq": 72,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474283+00:00",
+          "discovery_seq": 86,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.106524+00:00",
+          "discovery_seq": 100,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196105+00:00",
+          "discovery_seq": 140,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.820957+00:00",
+          "discovery_seq": 154,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946312+00:00",
+          "discovery_seq": 171,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.560878+00:00",
+          "discovery_seq": 185,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.177476+00:00",
+          "discovery_seq": 199,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.807650+00:00",
+          "discovery_seq": 213,
+          "requested_url": "https://play.google.com/store/apps/details?id=com.brakefield.painter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+        }
+      ]
+    },
+    {
+      "url_id": "64c0d2f1786210f7cd3190cad5479816ba112c4791ffcafc5060d5cd81995e21",
+      "normalized_url": "https://stefanmarjoram.com/",
+      "requested_url": "https://stefanmarjoram.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.575082+00:00",
+          "discovery_seq": 122,
+          "requested_url": "https://stefanmarjoram.com"
+        }
+      ]
+    },
+    {
+      "url_id": "52d7bdde255234181c89293b3bacba4319ee7277b9993016542e5a8e2bd1ddea",
+      "normalized_url": "https://theonidas.artstation.com/",
+      "requested_url": "https://theonidas.artstation.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.573762+00:00",
+          "discovery_seq": 114,
+          "requested_url": "https://theonidas.artstation.com"
+        }
+      ]
+    },
+    {
+      "url_id": "f6bf79d37b571bc230bf49490cebd762c58e2e3bc04a0d85fb63ee151d4ca88a",
+      "normalized_url": "https://tiffaniemang.com/",
+      "requested_url": "https://tiffaniemang.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.574080+00:00",
+          "discovery_seq": 116,
+          "requested_url": "https://tiffaniemang.com"
+        }
+      ]
+    },
+    {
+      "url_id": "c035993742a8b8c1ac6e31af5f3848dfd0bce64ccde592f5300f273ad378f6ab",
+      "normalized_url": "https://twitter.com/InfinitePaintr",
+      "requested_url": "https://twitter.com/InfinitePaintr",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.032198+00:00",
+          "discovery_seq": 25,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.657547+00:00",
+          "discovery_seq": 39,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287551+00:00",
+          "discovery_seq": 53,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900924+00:00",
+          "discovery_seq": 67,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.516939+00:00",
+          "discovery_seq": 81,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.475078+00:00",
+          "discovery_seq": 95,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.107378+00:00",
+          "discovery_seq": 109,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576741+00:00",
+          "discovery_seq": 135,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196946+00:00",
+          "discovery_seq": 149,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821763+00:00",
+          "discovery_seq": 163,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.947102+00:00",
+          "discovery_seq": 180,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561713+00:00",
+          "discovery_seq": 194,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.178267+00:00",
+          "discovery_seq": 208,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808503+00:00",
+          "discovery_seq": 222,
+          "requested_url": "https://twitter.com/InfinitePaintr"
+        }
+      ]
+    },
+    {
+      "url_id": "11851971b03ec7aae4d8298fe8638776da0a9e6d4ff180844695d70d491e64ba",
+      "normalized_url": "https://www.facebook.com/infinite.painter",
+      "requested_url": "https://www.facebook.com/infinite.painter",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.032400+00:00",
+          "discovery_seq": 26,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.657623+00:00",
+          "discovery_seq": 40,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287626+00:00",
+          "discovery_seq": 54,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900994+00:00",
+          "discovery_seq": 68,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.517015+00:00",
+          "discovery_seq": 82,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.475172+00:00",
+          "discovery_seq": 96,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.107464+00:00",
+          "discovery_seq": 110,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576808+00:00",
+          "discovery_seq": 136,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.197014+00:00",
+          "discovery_seq": 150,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821834+00:00",
+          "discovery_seq": 164,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.947200+00:00",
+          "discovery_seq": 181,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561783+00:00",
+          "discovery_seq": 195,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.178343+00:00",
+          "discovery_seq": 209,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808577+00:00",
+          "discovery_seq": 223,
+          "requested_url": "https://www.facebook.com/infinite.painter"
+        }
+      ]
+    },
+    {
+      "url_id": "6f59ab26433a98b02e8267ebcb9d1af7c1393f984f9b57cec7bb86c5a8dc56c7",
+      "normalized_url": "https://www.google.com/url?q=http://www.adr.org&sa=D&source=editors&ust=1615045250863000&usg=AOvVaw1m9ARqQB1D2jGzS2PT0vVa",
+      "requested_url": "https://www.google.com/url?q=http://www.adr.org&sa=D&source=editors&ust=1615045250863000&usg=AOvVaw1m9ARqQB1D2jGzS2PT0vVa",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:37.207906+00:00",
+          "discovery_seq": 229,
+          "requested_url": "https://www.google.com/url?q=http://www.adr.org&sa=D&source=editors&ust=1615045250863000&usg=AOvVaw1m9ARqQB1D2jGzS2PT0vVa"
+        }
+      ]
+    },
+    {
+      "url_id": "5ca202359c7a0d48deb31b7a6277b615519e68f317bdc5ac661eadd6bb0b4956",
+      "normalized_url": "https://www.infinitestudio.art/artists.php",
+      "requested_url": "https://www.infinitestudio.art/artists.php",
+      "final_url": "https://www.infinitestudio.art/artists.php",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "homepage_fallback",
+          "discovery_source_url": "https://www.infinitestudio.art/discover.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.398560+00:00",
+          "discovery_seq": 7,
+          "requested_url": "https://www.infinitestudio.art/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.032568+00:00",
+          "discovery_seq": 27,
+          "requested_url": "https://www.infinitestudio.art/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576888+00:00",
+          "discovery_seq": 137,
+          "requested_url": "https://www.infinitestudio.art/artists.php"
+        }
+      ]
+    },
+    {
+      "url_id": "b3677b5d9887135e40f807a5aa8d77368ac11c6fd56db798ffd5f671396279e8",
+      "normalized_url": "https://www.infinitestudio.art/painter.php",
+      "requested_url": "https://www.infinitestudio.art/painter.php",
+      "final_url": "https://www.infinitestudio.art/painter.php",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:18.337212+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.infinitestudio.art/painter.php"
+        },
+        {
+          "discovery_method": "homepage_fallback",
+          "discovery_source_url": "https://www.infinitestudio.art/discover.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.397588+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.infinitestudio.art/painter.php"
+        },
+        {
+          "discovery_method": "homepage_fallback",
+          "discovery_source_url": "https://www.infinitestudio.art/discover.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.397761+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.infinitestudio.art/painter.php"
+        },
+        {
+          "discovery_method": "homepage_fallback",
+          "discovery_source_url": "https://www.infinitestudio.art/discover.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.397923+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.infinitestudio.art/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.031242+00:00",
+          "discovery_seq": 19,
+          "requested_url": "https://www.infinitestudio.art/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576228+00:00",
+          "discovery_seq": 129,
+          "requested_url": "https://www.infinitestudio.art/painter.php"
+        }
+      ]
+    },
+    {
+      "url_id": "247676dd8b94249ce0db8032a2f12feb7f44447f0e84172f141abc918d2e3b28",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/about",
+      "requested_url": "https://www.infinitestudio.art/painter.php/about",
+      "final_url": "https://www.infinitestudio.art/painter.php/about",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.403449+00:00",
+          "discovery_seq": 9,
+          "requested_url": "https://www.infinitestudio.art/painter.php/about"
+        }
+      ]
+    },
+    {
+      "url_id": "ae258f80a3223ee969a1382749dea5e52c002771b692b93d10fc5abb03982cc3",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/about-us",
+      "requested_url": "https://www.infinitestudio.art/painter.php/about-us",
+      "final_url": "https://www.infinitestudio.art/painter.php/about-us",
+      "redirect_chain": [],
+      "classification": "product_overview",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.403820+00:00",
+          "discovery_seq": 10,
+          "requested_url": "https://www.infinitestudio.art/painter.php/about-us"
+        }
+      ]
+    },
+    {
+      "url_id": "705bab07bd1cff67960fe4ac7d919605a63f5088d6de17d70332b3d6b77c0e7c",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/artists.php",
+      "requested_url": "https://www.infinitestudio.art/painter.php/artists.php",
+      "final_url": "https://www.infinitestudio.art/painter.php/artists.php",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.657705+00:00",
+          "discovery_seq": 41,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287707+00:00",
+          "discovery_seq": 55,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.901072+00:00",
+          "discovery_seq": 69,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.475261+00:00",
+          "discovery_seq": 97,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.107546+00:00",
+          "discovery_seq": 111,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.197099+00:00",
+          "discovery_seq": 151,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821905+00:00",
+          "discovery_seq": 165,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.947281+00:00",
+          "discovery_seq": 182,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561870+00:00",
+          "discovery_seq": 196,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.178468+00:00",
+          "discovery_seq": 210,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808649+00:00",
+          "discovery_seq": 224,
+          "requested_url": "https://www.infinitestudio.art/painter.php/artists.php"
+        }
+      ]
+    },
+    {
+      "url_id": "303daee972366608494b6ea975d29dfba578ff68b49b158628f4ffc75fb9af2f",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/categories",
+      "requested_url": "https://www.infinitestudio.art/painter.php/categories",
+      "final_url": "https://www.infinitestudio.art/painter.php/categories",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.404415+00:00",
+          "discovery_seq": 12,
+          "requested_url": "https://www.infinitestudio.art/painter.php/categories"
+        }
+      ]
+    },
+    {
+      "url_id": "1afdad23f1845d83b3dd80e6145dd47507a54fdf4c7ddc50a267d0467af13130",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/collections",
+      "requested_url": "https://www.infinitestudio.art/painter.php/collections",
+      "final_url": "https://www.infinitestudio.art/painter.php/collections",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.404210+00:00",
+          "discovery_seq": 11,
+          "requested_url": "https://www.infinitestudio.art/painter.php/collections"
+        }
+      ]
+    },
+    {
+      "url_id": "f2f295a12b0fe12598a862f93527ad6ec1faf38b073afa33536ed24f9befc304",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/faq",
+      "requested_url": "https://www.infinitestudio.art/painter.php/faq",
+      "final_url": "https://www.infinitestudio.art/painter.php/faq",
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.405055+00:00",
+          "discovery_seq": 13,
+          "requested_url": "https://www.infinitestudio.art/painter.php/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "75a938c6ba6446e7bc6d495fac6ed4f76b46e62b14ce0390d6655f93da7dfdc2",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter.php",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter.php",
+      "final_url": "https://www.infinitestudio.art/painter.php/painter.php",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.656676+00:00",
+          "discovery_seq": 33,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.286963+00:00",
+          "discovery_seq": 47,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900341+00:00",
+          "discovery_seq": 61,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474589+00:00",
+          "discovery_seq": 89,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.106789+00:00",
+          "discovery_seq": 103,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196456+00:00",
+          "discovery_seq": 143,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821265+00:00",
+          "discovery_seq": 157,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946605+00:00",
+          "discovery_seq": 174,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561195+00:00",
+          "discovery_seq": 188,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.177731+00:00",
+          "discovery_seq": 202,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.807912+00:00",
+          "discovery_seq": 216,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter.php"
+        }
+      ]
+    },
+    {
+      "url_id": "e33287a9aebe6a4861c7689da8361ab6e37dc9c8acae7ca6f9bbb854e6c4d5d7",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter/help/artists.php",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/artists.php",
+      "final_url": "https://www.infinitestudio.art/painter.php/painter/help/artists.php",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.517097+00:00",
+          "discovery_seq": 83,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/artists.php"
+        }
+      ]
+    },
+    {
+      "url_id": "88beed2d8988159c50ef454a2dec2e79515bc2a15a0e4877ad9b73342c229631",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+      "final_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.656078+00:00",
+          "discovery_seq": 29,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.286566+00:00",
+          "discovery_seq": 43,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.899869+00:00",
+          "discovery_seq": 57,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474114+00:00",
+          "discovery_seq": 85,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.106394+00:00",
+          "discovery_seq": 99,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.195960+00:00",
+          "discovery_seq": 139,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.820817+00:00",
+          "discovery_seq": 153,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946128+00:00",
+          "discovery_seq": 170,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.560750+00:00",
+          "discovery_seq": 184,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.177342+00:00",
+          "discovery_seq": 198,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.807519+00:00",
+          "discovery_seq": 212,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php"
+        }
+      ]
+    },
+    {
+      "url_id": "b1630559257491e071af6d070320091cff55af29a6babf722e0541a83f0028c5",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter/help/painter.php",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/painter.php",
+      "final_url": "https://www.infinitestudio.art/painter.php/painter/help/painter.php",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.515941+00:00",
+          "discovery_seq": 75,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/painter.php"
+        }
+      ]
+    },
+    {
+      "url_id": "446454f83b6f5c4724398fa66eab70634a0fac70bb8c86f8e2128d42471e7f6c",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter/help/painter/help/manual.php",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/painter/help/manual.php",
+      "final_url": "https://www.infinitestudio.art/painter.php/painter/help/painter/help/manual.php",
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.515398+00:00",
+          "discovery_seq": 71,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/painter/help/manual.php"
+        }
+      ]
+    },
+    {
+      "url_id": "6536777478fde5113f6d220d29ba7df27faf5770dc53ca8310a1c42013b4e9b2",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter/help/posts.php?discussion=12",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/posts.php?discussion=12",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.516564+00:00",
+          "discovery_seq": 78,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/posts.php?discussion=12"
+        }
+      ]
+    },
+    {
+      "url_id": "6988e0831fd440ebe3c8b170ef804b68157580c37f1fda43838799b2160d4151",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter/help/posts.php?discussion=2",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/posts.php?discussion=2",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.516332+00:00",
+          "discovery_seq": 77,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/posts.php?discussion=2"
+        }
+      ]
+    },
+    {
+      "url_id": "8a98fc437467c5c431116ebaf224aa5d181355832acf35d7704f46e819cc7680",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/painter/help/terms-of-use.html",
+      "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/terms-of-use.html",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "not_selected",
+      "exclusion_reason": "fetch_budget_exhausted_coverage_may_be_incomplete",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.517321+00:00",
+          "discovery_seq": 84,
+          "requested_url": "https://www.infinitestudio.art/painter.php/painter/help/terms-of-use.html"
+        }
+      ]
+    },
+    {
+      "url_id": "c0c73e4e6f5197af1601dbf34ad8222f511e2fbe13936ec2b3c5f8455e215934",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+      "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+      "final_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.657189+00:00",
+          "discovery_seq": 36,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287291+00:00",
+          "discovery_seq": 50,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900687+00:00",
+          "discovery_seq": 64,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474850+00:00",
+          "discovery_seq": 92,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.107071+00:00",
+          "discovery_seq": 106,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196724+00:00",
+          "discovery_seq": 146,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821525+00:00",
+          "discovery_seq": 160,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946869+00:00",
+          "discovery_seq": 177,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561486+00:00",
+          "discovery_seq": 191,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.178007+00:00",
+          "discovery_seq": 205,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808239+00:00",
+          "discovery_seq": 219,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12"
+        }
+      ]
+    },
+    {
+      "url_id": "b435f9e9a621cf61c195478fbb003ad2313576dff9c2fbf9d3b89119a68874ce",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+      "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+      "final_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.656971+00:00",
+          "discovery_seq": 35,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287133+00:00",
+          "discovery_seq": 49,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900598+00:00",
+          "discovery_seq": 63,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474767+00:00",
+          "discovery_seq": 91,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.106981+00:00",
+          "discovery_seq": 105,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196642+00:00",
+          "discovery_seq": 145,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821444+00:00",
+          "discovery_seq": 159,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946782+00:00",
+          "discovery_seq": 176,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561391+00:00",
+          "discovery_seq": 190,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.177927+00:00",
+          "discovery_seq": 204,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808080+00:00",
+          "discovery_seq": 218,
+          "requested_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2"
+        }
+      ]
+    },
+    {
+      "url_id": "1fdbea75156ef0391c53396e6d6e7ce78419882b0dac066096a02c0ffa6b00df",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/pricing",
+      "requested_url": "https://www.infinitestudio.art/painter.php/pricing",
+      "final_url": "https://www.infinitestudio.art/painter.php/pricing",
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.405300+00:00",
+          "discovery_seq": 14,
+          "requested_url": "https://www.infinitestudio.art/painter.php/pricing"
+        }
+      ]
+    },
+    {
+      "url_id": "db9f7643586a96444cc910f63e5938378f76571f31c497af47d61a743b6781ec",
+      "normalized_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+      "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+      "final_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "duplicate_content",
+      "exclusion_reason": "identical_text_as_earlier_page",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.657888+00:00",
+          "discovery_seq": 42,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287779+00:00",
+          "discovery_seq": 56,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.901170+00:00",
+          "discovery_seq": 70,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.475346+00:00",
+          "discovery_seq": 98,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.107620+00:00",
+          "discovery_seq": 112,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.197194+00:00",
+          "discovery_seq": 152,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.822027+00:00",
+          "discovery_seq": 166,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.947364+00:00",
+          "discovery_seq": 183,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561953+00:00",
+          "discovery_seq": 197,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.178562+00:00",
+          "discovery_seq": 211,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808727+00:00",
+          "discovery_seq": 225,
+          "requested_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html"
+        }
+      ]
+    },
+    {
+      "url_id": "d7c6f668266e8be358f6a846bbba3c349341d0b057145e0c961ecd38f0aaba0a",
+      "normalized_url": "https://www.infinitestudio.art/painter/faq",
+      "requested_url": "https://www.infinitestudio.art/painter/faq",
+      "final_url": "https://www.infinitestudio.art/painter/faq/",
+      "redirect_chain": [
+        {
+          "from": "https://www.infinitestudio.art/painter/faq",
+          "to": "https://www.infinitestudio.art/painter/faq/"
+        }
+      ],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:31.293731+00:00",
+          "discovery_seq": 169,
+          "requested_url": "https://www.infinitestudio.art/painter/faq"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:36.273422+00:00",
+          "discovery_seq": 228,
+          "requested_url": "https://www.infinitestudio.art/painter/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "1a3424d87377a65f5021e7194d4c0dcdbfd6dd3b535c442e713a7bcb8bd58ac3",
+      "normalized_url": "https://www.infinitestudio.art/painter/help/manual.php",
+      "requested_url": "https://www.infinitestudio.art/painter/help/manual.php",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_71",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.030228+00:00",
+          "discovery_seq": 15,
+          "requested_url": "https://www.infinitestudio.art/painter/help/manual.php"
+        }
+      ]
+    },
+    {
+      "url_id": "5f1a5df1dc5e11ab26b7c8063fa248ef7c1c6f79896fa1387808e0a36e475e17",
+      "normalized_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=android",
+      "requested_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=android",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_71",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:31.293279+00:00",
+          "discovery_seq": 167,
+          "requested_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=android"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:36.273190+00:00",
+          "discovery_seq": 226,
+          "requested_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=android"
+        }
+      ]
+    },
+    {
+      "url_id": "3386ed086897cf3099ea8feb427d3e97032059bf32707956dce3236f32e9a8d5",
+      "normalized_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=ios",
+      "requested_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=ios",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "documentation",
+      "expected_categories": [
+        "capability",
+        "limit"
+      ],
+      "fetch_status": "empty_content",
+      "exclusion_reason": "text_too_short_71",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:31.293524+00:00",
+          "discovery_seq": 168,
+          "requested_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=ios"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:36.273331+00:00",
+          "discovery_seq": 227,
+          "requested_url": "https://www.infinitestudio.art/painter/help/manual.php?platform=ios"
+        }
+      ]
+    },
+    {
+      "url_id": "aa77d2d9a377f15a83d50b41f2ef1bc0afad98c243b4c65ba01ac3990b98d7ce",
+      "normalized_url": "https://www.infinitestudio.art/posts.php?discussion=12",
+      "requested_url": "https://www.infinitestudio.art/posts.php?discussion=12",
+      "final_url": "https://www.infinitestudio.art/posts.php?discussion=12",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "homepage_fallback",
+          "discovery_source_url": "https://www.infinitestudio.art/discover.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.398297+00:00",
+          "discovery_seq": 6,
+          "requested_url": "https://www.infinitestudio.art/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.031687+00:00",
+          "discovery_seq": 22,
+          "requested_url": "https://www.infinitestudio.art/posts.php?discussion=12"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576532+00:00",
+          "discovery_seq": 132,
+          "requested_url": "https://www.infinitestudio.art/posts.php?discussion=12"
+        }
+      ]
+    },
+    {
+      "url_id": "3827d9ee8210b741079f724787af804dc5799257bee3dfbc5b7b5fb3ce8a982e",
+      "normalized_url": "https://www.infinitestudio.art/posts.php?discussion=2",
+      "requested_url": "https://www.infinitestudio.art/posts.php?discussion=2",
+      "final_url": "https://www.infinitestudio.art/posts.php?discussion=2",
+      "redirect_chain": [],
+      "classification": "help_center",
+      "expected_categories": [
+        "limit",
+        "caveat"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "homepage_fallback",
+          "discovery_source_url": "https://www.infinitestudio.art/discover.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.398032+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.infinitestudio.art/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.031597+00:00",
+          "discovery_seq": 21,
+          "requested_url": "https://www.infinitestudio.art/posts.php?discussion=2"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576452+00:00",
+          "discovery_seq": 131,
+          "requested_url": "https://www.infinitestudio.art/posts.php?discussion=2"
+        }
+      ]
+    },
+    {
+      "url_id": "28340e80da55adca9f2db867794a5939caa52d89b3d3391fdb59b8c0b68985ba",
+      "normalized_url": "https://www.infinitestudio.art/terms-of-use.html",
+      "requested_url": "https://www.infinitestudio.art/terms-of-use.html",
+      "final_url": "https://www.infinitestudio.art/terms-of-use.html",
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "validated",
+      "exclusion_reason": null,
+      "discovery_sources": [
+        {
+          "discovery_method": "homepage_fallback",
+          "discovery_source_url": "https://www.infinitestudio.art/discover.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:22.398734+00:00",
+          "discovery_seq": 8,
+          "requested_url": "https://www.infinitestudio.art/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.032647+00:00",
+          "discovery_seq": 28,
+          "requested_url": "https://www.infinitestudio.art/terms-of-use.html"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576967+00:00",
+          "discovery_seq": 138,
+          "requested_url": "https://www.infinitestudio.art/terms-of-use.html"
+        }
+      ]
+    },
+    {
+      "url_id": "d984cd1cb75a9857eb38e0e529090f3fdc17dcc74c86315009c2b3bc0372ed16",
+      "normalized_url": "https://www.instagram.com/infinite.painter",
+      "requested_url": "https://www.instagram.com/infinite.painter",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.031764+00:00",
+          "discovery_seq": 23,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.657388+00:00",
+          "discovery_seq": 37,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287392+00:00",
+          "discovery_seq": 51,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900783+00:00",
+          "discovery_seq": 65,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.516765+00:00",
+          "discovery_seq": 79,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.474930+00:00",
+          "discovery_seq": 93,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.107165+00:00",
+          "discovery_seq": 107,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576604+00:00",
+          "discovery_seq": 133,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196800+00:00",
+          "discovery_seq": 147,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821612+00:00",
+          "discovery_seq": 161,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.946943+00:00",
+          "discovery_seq": 178,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561560+00:00",
+          "discovery_seq": 192,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.178080+00:00",
+          "discovery_seq": 206,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808345+00:00",
+          "discovery_seq": 220,
+          "requested_url": "https://www.instagram.com/infinite.painter"
+        }
+      ]
+    },
+    {
+      "url_id": "021b9d6c41bd3bf0e0685b9a03e96c6c2247227cfad61e4e910c8cc94e1ad259",
+      "normalized_url": "https://www.instagram.com/jamajurabaev/",
+      "requested_url": "https://www.instagram.com/jamajurabaev/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.575256+00:00",
+          "discovery_seq": 123,
+          "requested_url": "https://www.instagram.com/jamajurabaev/"
+        }
+      ]
+    },
+    {
+      "url_id": "1cc72595b8263d6c560d1e1f2386a047a2a31167e81576e3a24f446c5d72cabc",
+      "normalized_url": "https://www.instagram.com/jonhardesty/",
+      "requested_url": "https://www.instagram.com/jonhardesty/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.574613+00:00",
+          "discovery_seq": 119,
+          "requested_url": "https://www.instagram.com/jonhardesty/"
+        }
+      ]
+    },
+    {
+      "url_id": "025ea761c4186e485bcabd035690efe3d39ceb827341ad98dc92e4e55252d075",
+      "normalized_url": "https://www.instagram.com/robotpencil/",
+      "requested_url": "https://www.instagram.com/robotpencil/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.574289+00:00",
+          "discovery_seq": 117,
+          "requested_url": "https://www.instagram.com/robotpencil/"
+        }
+      ]
+    },
+    {
+      "url_id": "72e40144f59d1d40fc9a143a0ba1547386f7bf3ec3cbb3637900338c6b4984e0",
+      "normalized_url": "https://www.instagram.com/s0juyum/",
+      "requested_url": "https://www.instagram.com/s0juyum/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.575876+00:00",
+          "discovery_seq": 127,
+          "requested_url": "https://www.instagram.com/s0juyum/"
+        }
+      ]
+    },
+    {
+      "url_id": "a99fa83c0daf05ff7d1a9ad75d18503d5879af419b7e80c33ef2608f84a75fd1",
+      "normalized_url": "https://www.instagram.com/stefan.marjoram/",
+      "requested_url": "https://www.instagram.com/stefan.marjoram/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.574932+00:00",
+          "discovery_seq": 121,
+          "requested_url": "https://www.instagram.com/stefan.marjoram/"
+        }
+      ]
+    },
+    {
+      "url_id": "7457814c7ec895d629166b225519e141844b191ff15e521dd99475373bf66afb",
+      "normalized_url": "https://www.instagram.com/theonides/",
+      "requested_url": "https://www.instagram.com/theonides/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.573561+00:00",
+          "discovery_seq": 113,
+          "requested_url": "https://www.instagram.com/theonides/"
+        }
+      ]
+    },
+    {
+      "url_id": "c81e976ae5c9332585b31dbd9f2d4743c696b50774edfc9cf2893e4bfeab1227",
+      "normalized_url": "https://www.instagram.com/tiffaniemangart/",
+      "requested_url": "https://www.instagram.com/tiffaniemangart/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.573925+00:00",
+          "discovery_seq": 115,
+          "requested_url": "https://www.instagram.com/tiffaniemangart/"
+        }
+      ]
+    },
+    {
+      "url_id": "7b707dedbfdbdfcd0176c2454bbc81942aaeb29e28d208f4ae0a313ddfcc2010",
+      "normalized_url": "https://www.instagram.com/udi_kalmanovitz/",
+      "requested_url": "https://www.instagram.com/udi_kalmanovitz/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.575562+00:00",
+          "discovery_seq": 125,
+          "requested_url": "https://www.instagram.com/udi_kalmanovitz/"
+        }
+      ]
+    },
+    {
+      "url_id": "11f8a069e783b4e8afa9e3a892a4a4122ba6044ed2fef0d55021e599f8833c92",
+      "normalized_url": "https://www.jonathanhardesty.com/",
+      "requested_url": "https://www.jonathanhardesty.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.574774+00:00",
+          "discovery_seq": 120,
+          "requested_url": "https://www.jonathanhardesty.com"
+        }
+      ]
+    },
+    {
+      "url_id": "f0de60bfbc9cd1ead525ac6850915d09f0599839bda5f521d53134cf8feb6f5c",
+      "normalized_url": "https://www.robotpencil.net/",
+      "requested_url": "https://www.robotpencil.net",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.574460+00:00",
+          "discovery_seq": 118,
+          "requested_url": "https://www.robotpencil.net"
+        }
+      ]
+    },
+    {
+      "url_id": "29adaad4febd4fd654956f0509e213369889e32b3d49896c700301b28427ba56",
+      "normalized_url": "https://www.udi-k.com/",
+      "requested_url": "https://www.udi-k.com",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.575718+00:00",
+          "discovery_seq": 126,
+          "requested_url": "https://www.udi-k.com"
+        }
+      ]
+    },
+    {
+      "url_id": "429b9eea2bb6712743677f712b6075fbb5bd506d79f899174b04d1c3fd76ce5c",
+      "normalized_url": "https://www.youtube.com/@InfinitePainter",
+      "requested_url": "https://www.youtube.com/@InfinitePainter",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "unknown",
+      "expected_categories": [],
+      "fetch_status": "excluded",
+      "exclusion_reason": "non_official_host",
+      "discovery_sources": [
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.031935+00:00",
+          "discovery_seq": 24,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/pricing",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:23.657469+00:00",
+          "discovery_seq": 38,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.287472+00:00",
+          "discovery_seq": 52,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/faq",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:24.900854+00:00",
+          "discovery_seq": 66,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter/help/manual.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:25.516855+00:00",
+          "discovery_seq": 80,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/about-us",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:28.475007+00:00",
+          "discovery_seq": 94,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=12",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.107248+00:00",
+          "discovery_seq": 108,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:29.576673+00:00",
+          "discovery_seq": 134,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/posts.php?discussion=2",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.196875+00:00",
+          "discovery_seq": 148,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/terms-of-use.html",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:30.821692+00:00",
+          "discovery_seq": 162,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/artists.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:33.947022+00:00",
+          "discovery_seq": 179,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/categories",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:34.561636+00:00",
+          "discovery_seq": 193,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/collections",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.178180+00:00",
+          "discovery_seq": 207,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        },
+        {
+          "discovery_method": "html_internal_link",
+          "discovery_source_url": "https://www.infinitestudio.art/painter.php/painter.php",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-01T13:42:35.808424+00:00",
+          "discovery_seq": 221,
+          "requested_url": "https://www.youtube.com/@InfinitePainter"
+        }
+      ]
+    }
+  ]
+}

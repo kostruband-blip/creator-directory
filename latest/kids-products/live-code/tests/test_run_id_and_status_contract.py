@@ -202,39 +202,12 @@ class UcRunIdChainTests(unittest.TestCase):
 
     def setUp(self):
         from research import use_case_status as m
-        from research import use_case_agent as agent
-        self.m, self.agent = m, agent
+        self.m = m
         self._tmp = tempfile.TemporaryDirectory()
         self.root = pathlib.Path(self._tmp.name)
 
     def tearDown(self):
         self._tmp.cleanup()
-
-    def test_print_parse_record_chain_writes_status_for_this_run(self):
-        from contextlib import redirect_stdout
-        d = self.root / "research" / "s1" / "gemini-runs" / self.RUN
-        d.mkdir(parents=True)
-        (d / "use-cases.json").write_text(json.dumps({"run_id": self.RUN, "use_cases": [
-            {"evidence_status": "supported", "missing_evidence": []}]}), encoding="utf-8")
-        out = io.StringIO()
-        with mock.patch.object(self.agent, "run_for_slug", return_value={"slug": "s1", "run_id": self.RUN}), redirect_stdout(out):
-            self.assertEqual(self.agent.main(["s1"]), 0)
-        run_id = self.m.extract_run_id(out.getvalue())
-        self.assertEqual(run_id, self.RUN)
-        status = self.root / "use-case-stage-status.json"
-        self.m.init_statuses(status, ["s1"])
-        self.m.record(status, "s1", 0, self.root, run_id)
-        entry = json.loads(status.read_text(encoding="utf-8"))["cards"]["s1"]
-        self.assertEqual(entry["research"]["run_id"], self.RUN)
-        self.assertEqual(entry["research"]["status"], "complete")
-
-    def test_no_run_result_prints_nothing_and_extracts_empty(self):
-        from contextlib import redirect_stdout
-        out = io.StringIO()
-        with mock.patch.object(self.agent, "run_for_slug", return_value={"slug": "s1", "status": "no_bundle"}), redirect_stdout(out):
-            self.agent.main(["s1"])
-        self.assertEqual(out.getvalue(), "")
-        self.assertEqual(self.m.extract_run_id(out.getvalue()), "")
 
     def test_extraction_cases(self):
         cases = {

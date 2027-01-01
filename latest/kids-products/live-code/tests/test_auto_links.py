@@ -112,11 +112,12 @@ class CollectCandidateUrlsRegressionTests(unittest.TestCase):
         self.assertIn("https://example.org/pricing", urls)
         self.assertIn("https://example.org/docs", urls)
 
-    def test_extra_urls_and_tg_still_collected(self) -> None:
+    def test_same_domain_extra_urls_collected_and_external_tg_not(self) -> None:
+        # Активный сбор: только официальный домен. Telegram-вход не попадает в кандидаты.
         item = {"url": "https://example.org/", "name": "Example"}
         record = {"tg": "https://t.me/example", "extra_urls": ["https://example.org/faq"]}
         urls = _collect_candidate_urls(item, record)
-        self.assertIn("https://t.me/example", urls)
+        self.assertNotIn("https://t.me/example", urls)
         self.assertIn("https://example.org/faq", urls)
 
 

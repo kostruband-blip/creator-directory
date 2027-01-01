@@ -16,7 +16,6 @@ from research import automatic_pipeline as ap
 from research import gemini_pipeline as gp
 from research.content_validator import EMPTY_CONTENT, SOFT_404, classify_page, detect_empty_content
 from research.sitemap_discovery import CATEGORIES, Discovery, Robots
-from research.use_case_agent import classify_alternative
 from scripts.price_classifier import (
     classify_product_pipeline,
     classify_product_type,
@@ -494,38 +493,6 @@ class CuriousUniverseClassificationTests(unittest.TestCase):
             self.assertIn("no_revalidated_facts", dataset["quarantined"][0]["reasons"])
             self.assertEqual(dataset["approvedCount"], 0)
             self.assertEqual(dataset["publishedCount"], 0)
-
-
-class AlternativeEvidenceSchemaTests(unittest.TestCase):
-    def test_no_hardcoded_brands_and_structured_decision_fields(self):
-        # Without explicit official ownership statement, even Piknik / Sago Mini / Toca Boca
-        # are NOT rejected via hardcoded brand lists; marked independence_unverified.
-        res = classify_alternative(
-            {"name": "Toca Boca", "exact_quote": "Toca Boca is included with Piknik subscription", "source_url": "https://sagomini.com/"},
-            "Sago Mini World",
-            "Sago Mini",
-            {"https://sagomini.com/": "Toca Boca is included with Piknik subscription."},
-            source_checked_at={"https://sagomini.com/": "2026-12-28T20:08:35Z"},
-        )
-        self.assertEqual(res["diagnostic_basis"], "independence_unverified")
-        self.assertEqual(res["checked_at"], "2026-12-28T20:08:35Z")
-        self.assertEqual(res["final_decision"], "pending_review")
-        self.assertNotEqual(res["diagnostic_basis"], "same_company_product")
-
-    def test_explicit_same_company_evidence_with_separate_final_decision(self):
-        text = "AlphaKid is a product of ParentCo. BetaKid is a product of ParentCo."
-        res = classify_alternative(
-            {"name": "BetaKid", "exact_quote": "BetaKid is a product of ParentCo", "source_url": "https://alphakid.example/about"},
-            "AlphaKid",
-            "AlphaKid",
-            {"https://alphakid.example/about": text},
-            source_checked_at={"https://alphakid.example/about": "2026-12-28T10:00:00Z"},
-        )
-        self.assertEqual(res["diagnostic_basis"], "same_company_product")
-        self.assertEqual(res["relationship_type"], "same_company_product")
-        self.assertEqual(res["final_decision"], "exclude")
-        self.assertEqual(res["checked_at"], "2026-12-28T10:00:00Z")
-        self.assertTrue(res["relationship_evidence"])
 
 
 if __name__ == "__main__":

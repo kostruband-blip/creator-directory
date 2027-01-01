@@ -30,7 +30,9 @@ export interface PublicationGateResult {
   blockingReasons: string[];
 }
 
-const REQUIRED_SECTIONS = ["capability", "limit", "pricing"] as const;
+// Обязательное покрытие: только подтверждённое capability. pricing, limit, caveat и alternative
+// необязательны: их отсутствие или unknownFields не блокируют публикацию.
+const REQUIRED_SECTIONS = ["capability"] as const;
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

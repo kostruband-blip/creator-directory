@@ -1,0 +1,302 @@
+[
+  {
+    "url": "https://melscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "7e611084dd59019f6bdfab44bc726efb54ce83256e71c35e12db73799ce309da",
+    "run_id": "20270101-134547-609246",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://melscience.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://melscience.com/robots.txt",
+        "elapsed_ms": 54,
+        "outcome": "received",
+        "request_id": "7e611084dd59019f6bdfab44bc726efb54ce83256e71c35e12db73799ce309da",
+        "root_request_id": "7e611084dd59019f6bdfab44bc726efb54ce83256e71c35e12db73799ce309da",
+        "attempt_request_id": "7e611084dd59019f6bdfab44bc726efb54ce83256e71c35e12db73799ce309da",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5bba27771b53bba02bd71542a03e324cc9f63695cb84c8631a2b3b3de7d95c27",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/7e611084dd59019f6bdfab44bc726efb54ce83256e71c35e12db73799ce309da-07251f5201cc54d8-0.body",
+      "bytes": 365,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 7
+  },
+  {
+    "url": "https://melscience.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "0f7190553b624b1d915254ad503e91fc0a67a31a02b84fdd13707756bf8e1878",
+    "run_id": "20270101-134547-609246",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://melscience.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://melscience.com/sitemap.xml",
+        "elapsed_ms": 215,
+        "outcome": "received",
+        "request_id": "0f7190553b624b1d915254ad503e91fc0a67a31a02b84fdd13707756bf8e1878",
+        "root_request_id": "0f7190553b624b1d915254ad503e91fc0a67a31a02b84fdd13707756bf8e1878",
+        "attempt_request_id": "0f7190553b624b1d915254ad503e91fc0a67a31a02b84fdd13707756bf8e1878",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f7249e8752e3a51cdae4de3c46288e33326513932ae654d0701b032beac36ca7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/0f7190553b624b1d915254ad503e91fc0a67a31a02b84fdd13707756bf8e1878-6c21f2a75c18790b-0.body",
+      "bytes": 516400,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://melscience.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 2360
+  },
+  {
+    "url": "https://melscience.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "dbb0434fdea05e02ef224a2809e0a1ffdd6dd53d144ecf93cd9fc738b31f54a8",
+    "run_id": "20270101-134547-609246",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "dbb0434fdea05e02ef224a2809e0a1ffdd6dd53d144ecf93cd9fc738b31f54a8",
+        "root_request_id": "dbb0434fdea05e02ef224a2809e0a1ffdd6dd53d144ecf93cd9fc738b31f54a8",
+        "attempt_request_id": "dbb0434fdea05e02ef224a2809e0a1ffdd6dd53d144ecf93cd9fc738b31f54a8",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://melscience.com/sitemap_index.xml",
+        "received_at": "2027-01-01T13:45:48Z",
+        "elapsed_ms": 57,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "c2ee53ff9aab47873a7d431fa0f97d712634d278d594fd368a19df707365ab77",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/dbb0434fdea05e02ef224a2809e0a1ffdd6dd53d144ecf93cd9fc738b31f54a8-807915a5a340f2cb-0.body",
+      "bytes": 34235,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://melscience.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://melscience.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "268b993def4d13607208b50facdfafc5f9dfd94a7ed60a80e97a6ddf163b420b",
+    "run_id": "20270101-134547-609246",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "268b993def4d13607208b50facdfafc5f9dfd94a7ed60a80e97a6ddf163b420b",
+        "root_request_id": "268b993def4d13607208b50facdfafc5f9dfd94a7ed60a80e97a6ddf163b420b",
+        "attempt_request_id": "268b993def4d13607208b50facdfafc5f9dfd94a7ed60a80e97a6ddf163b420b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=utf-8",
+        "final_url": "https://melscience.com/sitemap-index.xml",
+        "received_at": "2027-01-01T13:45:48Z",
+        "elapsed_ms": 273,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e5345f9c8298b14f8f0bf5e715e5f46ac66333441ec9c6171c00b3cab1a1d540",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/268b993def4d13607208b50facdfafc5f9dfd94a7ed60a80e97a6ddf163b420b-7ed287701826a9a7-0.body",
+      "bytes": 34240,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://melscience.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "http://www.melscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "93bbd66ac2c2496bd606635a707d89876ab26e7db4910f7ff14090c94e54f52e",
+    "run_id": "20270101-134547-609246",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://melscience.com:443/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "http://www.melscience.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.melscience.com:443/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://melscience.com:443/robots.txt",
+        "elapsed_ms": 257,
+        "outcome": "received",
+        "request_id": "93bbd66ac2c2496bd606635a707d89876ab26e7db4910f7ff14090c94e54f52e",
+        "root_request_id": "93bbd66ac2c2496bd606635a707d89876ab26e7db4910f7ff14090c94e54f52e",
+        "attempt_request_id": "93bbd66ac2c2496bd606635a707d89876ab26e7db4910f7ff14090c94e54f52e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5bba27771b53bba02bd71542a03e324cc9f63695cb84c8631a2b3b3de7d95c27",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/93bbd66ac2c2496bd606635a707d89876ab26e7db4910f7ff14090c94e54f52e-1ebe595a57e9315f-2.body",
+      "bytes": 365,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 7
+  },
+  {
+    "url": "https://www.melscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "edf4fd7d6752d5746d7d8c433889e08bdc232a0577f31cb017948c528695c422",
+    "run_id": "20270101-134547-609246",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://melscience.com:443/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.melscience.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://melscience.com:443/robots.txt",
+        "elapsed_ms": 119,
+        "outcome": "received",
+        "request_id": "edf4fd7d6752d5746d7d8c433889e08bdc232a0577f31cb017948c528695c422",
+        "root_request_id": "edf4fd7d6752d5746d7d8c433889e08bdc232a0577f31cb017948c528695c422",
+        "attempt_request_id": "edf4fd7d6752d5746d7d8c433889e08bdc232a0577f31cb017948c528695c422",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5bba27771b53bba02bd71542a03e324cc9f63695cb84c8631a2b3b3de7d95c27",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/edf4fd7d6752d5746d7d8c433889e08bdc232a0577f31cb017948c528695c422-53b3ef7572461b9a-1.body",
+      "bytes": 365,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 7
+  },
+  {
+    "url": "https://education.melscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "7f382b1ad76c38057c7d207b88cd08e5e1f8a48c2e623e68c0afdbce486a85aa",
+    "run_id": "20270101-134547-609246",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://education.melscience.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://education.melscience.com/robots.txt",
+        "elapsed_ms": 111,
+        "outcome": "received",
+        "request_id": "7f382b1ad76c38057c7d207b88cd08e5e1f8a48c2e623e68c0afdbce486a85aa",
+        "root_request_id": "7f382b1ad76c38057c7d207b88cd08e5e1f8a48c2e623e68c0afdbce486a85aa",
+        "attempt_request_id": "7f382b1ad76c38057c7d207b88cd08e5e1f8a48c2e623e68c0afdbce486a85aa",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "dbb70f0ba0b06c4cac3a98e88b9c8bf38fb0c70590c42f3c63a4db763563a67f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/7f382b1ad76c38057c7d207b88cd08e5e1f8a48c2e623e68c0afdbce486a85aa-714e471040993f37-0.body",
+      "bytes": 3754,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 65
+  },
+  {
+    "url": "https://shop.melscience.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "ad437cf08bcf94b3fa274c02c31e0e623687b456ffb102e5ca7eb78178c10701",
+    "run_id": "20270101-134547-609246",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://shop.melscience.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://shop.melscience.com/robots.txt",
+        "elapsed_ms": 157,
+        "outcome": "received",
+        "request_id": "ad437cf08bcf94b3fa274c02c31e0e623687b456ffb102e5ca7eb78178c10701",
+        "root_request_id": "ad437cf08bcf94b3fa274c02c31e0e623687b456ffb102e5ca7eb78178c10701",
+        "attempt_request_id": "ad437cf08bcf94b3fa274c02c31e0e623687b456ffb102e5ca7eb78178c10701",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "53f4a3bdbeacd57db7f3e238fb023e61c651b5ae8ee8e4f4171841da57424232",
+      "body_file": "/var/lib/megacatalog-kids-products/research/mel-science-physics/gemini-runs/20270101-134547-609246/raw-http/ad437cf08bcf94b3fa274c02c31e0e623687b456ffb102e5ca7eb78178c10701-f02a148e957f207e-0.body",
+      "bytes": 3729,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 65
+  }
+]
