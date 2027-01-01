@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 from research.gemini_dispatcher import generate_content
 from scripts.atomic_io import atomic_replace
+from research.semantic_summary import summarize_assessments
 
 ALLOWED = {"entailed", "inconclusive", "contradicted"}
 
@@ -176,11 +177,14 @@ def _read_existing(run_dir: Path) -> dict:
     }
 
 
-def _save(out_path: Path, model, counts, assessments, diagnostics=None):
+def _save(out_path: Path, model, counts, assessments, diagnostics=None, claim_ids=None):
     """Атомарная запись штатным scripts.atomic_io.atomic_replace (tmp -> fsync -> os.replace).
 
     При ошибке записи исключение поднимается до os.replace: на диске остаётся прежний
     файл целиком (старые вердикты и история), частичного JSON не возникает.
+
+    claim_ids — уникальные id claim текущего bundle. Если переданы, пишутся согласованные
+    счётчики claim_count / unassessed_count / assessment_failed_count (см. semantic_summary).
     """
     payload = {
         "model": model,
@@ -190,6 +194,11 @@ def _save(out_path: Path, model, counts, assessments, diagnostics=None):
         # счётчики — отдельно от контракта ClaimStatus.
         "diagnostics": diagnostics or {},
     }
+    if claim_ids is not None:
+        summary = summarize_assessments(claim_ids, payload)
+        payload["claim_count"] = summary["claim_count"]
+        payload["unassessed_count"] = summary["unassessed_count"]
+        payload["assessment_failed_count"] = summary["assessment_failed_count"]
     data = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
     if not atomic_replace(out_path, data):
         print(f"SEMANTIC_SAVE_DURABILITY_UNCONFIRMED file={out_path.name}", flush=True)
@@ -417,7 +426,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
 
     if not pending:
         if normalized:
-            _save(out_path, model_used, counts, assessments, diagnostics)
+            _save(out_path, model_used, counts, assessments, diagnostics, claim_ids=ids)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): all claims already assessed "
             f"({len(assessments)}) {summary} -> {out_path.name}",
@@ -450,7 +459,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
                      "reason": f"chunk_error:{type(exc).__name__}:{str(exc)[:200]}"},
                     diagnostics.get(cid),
                 )
-            _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics)
+            _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics, claim_ids=ids)
             print(
                 f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
                 f"{start // CHUNK_SIZE + 1} error {type(exc).__name__} — "
@@ -494,7 +503,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             chunk_ok += 1
 
         # Сохраняем после каждого успешного чанка (добор при повторе).
-        _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics)
+        _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics, claim_ids=ids)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
             f"{start // CHUNK_SIZE + 1} ({len(chunk)} claims, {chunk_ok} assessed) "
@@ -506,7 +515,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # прогоне, получают диагностический статус not_assessed.
     diagnostics, diag_counts = _finalize_diagnostics(pending, assessments, diagnostics)
     counts = _counts_of(assessments, ids)
-    _save(out_path, model_used, counts, assessments, diagnostics)
+    _save(out_path, model_used, counts, assessments, diagnostics, claim_ids=ids)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
         f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "
