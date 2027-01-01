@@ -36,7 +36,9 @@ export interface SeoReviewResult {
   publishable: false;
 }
 
-const REQUIRED_SECTIONS = ["capability", "limit", "pricing"] as const;
+// Обязательное покрытие: только подтверждённое capability. pricing, limit, caveat и alternative
+// необязательны: их отсутствие или unknownFields не дают REVISE.
+const REQUIRED_SECTIONS = ["capability"] as const;
 const MIN_SUMMARY_LENGTH = 30;
 const MAX_SUMMARY_LENGTH = 240;
 
@@ -165,8 +167,7 @@ export function reviewCardSeo(input: SeoReviewInput): SeoReviewResult {
     const hasGap = input.cardVersion.unknownFields.some(
       (u) => u.field === section || u.field.startsWith(section + ":")
     );
-    const hasLimitCaveat = section === "limit" && supportedCategories.has("caveat");
-    if (!(supportedCategories.has(section) || hasLimitCaveat) || (hasGap && !hasLimitCaveat)) {
+    if (!supportedCategories.has(section) || hasGap) {
       missingSections.push(section);
     }
   }

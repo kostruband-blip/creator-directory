@@ -76,13 +76,35 @@ test("R7-01..R7-04: boundary reviewAfter === date(reviewedAt) and non-volatile c
   assert.equal(res.publishable, false);
 });
 
-test("R7-04 & R7-05: expired volatile claim and synthetic supported claim do not cover sections", () => {
-  const expiredClaim = Object.freeze(
+test("R7-04 & R7-05: expired or synthetic optional sections do not block; expired or synthetic capability does", () => {
+  // Просроченный volatile limit: секция необязательна (не в missingSections), но сама просрочка
+  // по-прежнему блокирует (REVISE), как и раньше.
+  const expiredLimit = Object.freeze(
     makeClaim("clm-lim", "limit", "supported", "item-ai-1", { volatile: true, reviewAfter: "2026-12-17" })
   );
-  const claimsExp = [
+  const claimsOpt = [
     makeClaim("clm-cap", "capability"),
-    expiredClaim,
+    expiredLimit,
+    makeClaim("clm-prc", "pricing"),
+    makeClaim("clm-alt", "alternative")
+  ];
+  const rOpt = reviewCardSeo({
+    reviewId: "rev-seo-exp-opt",
+    item,
+    cardVersion: makeCard(claimsOpt.map((c) => c.id)),
+    claims: claimsOpt,
+    validEvidenceIds: validEvSet(claimsOpt),
+    reviewedAt: "2026-12-18T12:30:00Z"
+  });
+  assert.equal(rOpt.decision, "REVISE");
+  assert.deepEqual(rOpt.missingSections, []);
+  assert.ok(rOpt.review.reasons.some((r) => r.includes("Expired volatile Claim(s)") && r.includes("clm-lim")));
+  assert.equal(expiredLimit.status, "supported");
+
+  // Просроченный volatile capability — обязательная секция: REVISE.
+  const claimsExp = [
+    makeClaim("clm-cap", "capability", "supported", "item-ai-1", { volatile: true, reviewAfter: "2026-12-17" }),
+    makeClaim("clm-lim", "limit"),
     makeClaim("clm-prc", "pricing"),
     makeClaim("clm-alt", "alternative")
   ];
@@ -95,14 +117,14 @@ test("R7-04 & R7-05: expired volatile claim and synthetic supported claim do not
     reviewedAt: "2026-12-18T12:30:00Z"
   });
   assert.equal(rExp.decision, "REVISE");
-  assert.deepEqual(rExp.missingSections, ["limit"]);
-  assert.equal(expiredClaim.status, "supported");
+  assert.deepEqual(rExp.missingSections, ["capability"]);
   assert.equal(rExp.publishable, false);
 
+  // Синтетическое capability не покрывает секцию: REVISE.
   const claimsSyn = [
-    makeClaim("clm-cap", "capability"),
+    makeClaim("clm-cap", "capability", "supported", "item-ai-1", { synthetic: true }),
     makeClaim("clm-lim", "limit"),
-    makeClaim("clm-prc", "pricing", "supported", "item-ai-1", { synthetic: true }),
+    makeClaim("clm-prc", "pricing"),
     makeClaim("clm-alt", "alternative")
   ];
   const rSyn = reviewCardSeo({
@@ -114,8 +136,23 @@ test("R7-04 & R7-05: expired volatile claim and synthetic supported claim do not
     reviewedAt: "2026-12-18T12:30:00Z"
   });
   assert.equal(rSyn.decision, "REVISE");
-  assert.deepEqual(rSyn.missingSections, ["pricing"]);
+  assert.deepEqual(rSyn.missingSections, ["capability"]);
   assert.equal(rSyn.publishable, false);
+
+  // Синтетическое pricing: секция необязательна (не в missingSections), но наличие синтетического
+  // утверждения по-прежнему фиксируется как причина REVISE.
+  const claimsSynOpt = [makeClaim("clm-cap", "capability"), makeClaim("clm-prc", "pricing", "supported", "item-ai-1", { synthetic: true })];
+  const rSynOpt = reviewCardSeo({
+    reviewId: "rev-seo-syn-opt",
+    item,
+    cardVersion: makeCard(claimsSynOpt.map((c) => c.id)),
+    claims: claimsSynOpt,
+    validEvidenceIds: validEvSet(claimsSynOpt),
+    reviewedAt: "2026-12-18T12:30:00Z"
+  });
+  assert.equal(rSynOpt.decision, "REVISE");
+  assert.deepEqual(rSynOpt.missingSections, []);
+  assert.ok(rSynOpt.review.reasons.some((r) => r.includes("Synthetic Claim(s) excluded")));
 });
 
 test("R7-06 & R7-02: validates independent validEvidenceIds (support + contradicting), Claim consistency, and synthetic card REJECT", () => {
@@ -241,7 +278,7 @@ test("R7-08 (R7-02): enforces all Claim reference integrity and malformed elemen
   });
   assert.equal(emptyRes.decision, "REVISE");
   assert.equal(emptyRes.indexable, false);
-  assert.deepEqual(emptyRes.missingSections, ["capability", "limit", "pricing"]);
+  assert.deepEqual(emptyRes.missingSections, ["capability"]);
   assert.equal(emptyRes.publishable, false);
 
   for (const badEntry of [null, "not-an-object", { id: "clm-bad", category: "capability" }]) {
