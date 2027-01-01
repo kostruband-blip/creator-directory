@@ -1506,5 +1506,124 @@ class PaidPeriodTierTests(unittest.TestCase):
                 self.assertTrue(s["paid_weak"])
 
 
+# Реальные pricing-факты из снимка 697a0a73 (exports/auto-approved-dataset.json), встроены как фикстуры.
+KIWICO_KIWI_CRATE_PRICING = [
+    {
+        "id": 'clm-84ca193a0f18',
+        "category": "pricing",
+        "statement": 'Для подписчиков из США предоставляется бесплатная доставка.',
+        "excerpt": 'FREE shipping for U.S. subscribers',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+    {
+        "id": 'clm-f632202c9e85',
+        "category": "pricing",
+        "statement": 'Бесплатная доставка по США доступна для всех заказов по подписке и для заказов в магазине на сумму более 75 долларов.',
+        "excerpt": 'Free U.S. shipping is available on all subscription orders and on store orders over $ 75 .',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+    {
+        "id": 'clm-6f031aec2713',
+        "category": "pricing",
+        "statement": 'Активные участники пользуются бесплатной стандартной доставкой по США для всех заказов KiwiCo.',
+        "excerpt": 'Active members enjoy free standard U.S. shipping on all KiwiCo orders.',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+    {
+        "id": 'clm-74c580401a35',
+        "category": "pricing",
+        "statement": 'Для Гавайев, Аляски, адресов APO/FPO/DPO AE и Пуэрто-Рико доставка бесплатная при соблюдении праздничного графика.',
+        "excerpt": 'Hawaii, Alaska Dec 16, 8:59pm PST / 11:59pm EST FREE',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+    {
+        "id": 'clm-d57b0124026a',
+        "category": "pricing",
+        "statement": 'Участники клуба Kiwi Crate получают скидку 10% на каждый заказ.',
+        "excerpt": '10% off every order',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+    {
+        "id": 'clm-83b25bde9785',
+        "category": "pricing",
+        "statement": 'Участники клуба Kiwi Crate получают бесплатную доставку для любых заказов в США.',
+        "excerpt": 'Free shipping on any U.S. order',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+]
+
+TODOIST_PRICING = [
+    {
+        "id": 'clm-e1e88775559c',
+        "category": "pricing",
+        "statement": 'Тариф Beginner в Todoist является бесплатным и обойдется пользователям в 0 долларов США.',
+        "excerpt": 'Beginner US $0 US $0 Get started Manage subscription',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+    {
+        "id": 'clm-d208ec335fcc',
+        "category": "pricing",
+        "statement": 'Тариф Pro стоит 5 долларов США в месяц при условии ежегодного выставления счетов (60 долларов в год) или 7 долларов США при ежемесячной оплате.',
+        "excerpt": 'Pro US $5 per month $60 billed yearly US $7 per month billed monthly',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+    {
+        "id": 'clm-a9f4c5e97121',
+        "category": "pricing",
+        "statement": 'Тариф Business стоит 8 долларов США плюс местный налог за пользователя в месяц при ежегодном выставлении счетов (96 долларов в год) или 10 долларов США плюс местный налог за пользователя при ежемесячной оплате.',
+        "excerpt": 'Business US $8 plus local tax per user/month, $96 billed yearly US $10 plus local tax per user/month, billed monthly',
+        "evidenceClass": "fact",
+        "semanticAssessment": 'entailed',
+    },
+]
+
+class RealSnapshotRegressionTests(unittest.TestCase):
+    """Регрессия на реальные pricing-факты (встроены, без чтения ветки server-status).
+
+    kiwico-kiwi-crate: единственный free-сигнал был в хвосте графика доставки («… EST FREE»),
+    итог должен быть unknown, а не free.
+    todoist: бесплатный Beginner + именованные платные тарифы Pro/Business с ценой и периодом → freemium.
+    """
+
+    def test_kiwico_kiwi_crate_delivery_schedule_is_not_free(self):
+        self.assertEqual(classify_price(KIWICO_KIWI_CRATE_PRICING), "unknown")
+
+    def test_todoist_free_plus_named_paid_tiers_is_freemium(self):
+        self.assertEqual(classify_price(TODOIST_PRICING), "freemium")
+
+    def test_synthetic_free_delivery_and_free_tariff_stays_free(self):
+        facts = [claim("s1", "Бесплатная доставка и бесплатный тариф Beginner.")]
+        self.assertEqual(classify_price(facts), "free")
+        self.assertTrue(_classify_claim({"statement": "Доставка и бесплатный тариф Beginner."})["free"])
+
+    def test_inverted_delivery_phrase_and_schedule_tail_are_not_free(self):
+        self.assertFalse(_classify_claim({"statement": "Доставка в США бесплатная."})["free"])
+        tail = "Hawaii, Alaska Dec 16, 8:59pm PST / 11:59pm EST FREE"
+        self.assertFalse(_classify_claim({"statement": tail, "excerpt": tail, "evidenceClass": "fact"})["free"])
+
+    def test_named_paid_tier_alone_does_not_make_freemium(self):
+        facts = [claim("p1", "Pro US $5 per month billed yearly.")]
+        self.assertNotEqual(classify_price(facts), "freemium")
+
+    def test_named_tier_needs_nonzero_price_and_billing_period(self):
+        # Ноль в цене и отсутствие периода оплаты не дают именованного платного тарифа.
+        zero = [claim("z1", "The plan is free."), claim("z2", "Pro US $0 billed yearly.")]
+        self.assertEqual(classify_price(zero), "free")
+        no_period = [claim("n1", "The plan is free."), claim("n2", "Pro costs $5 for the team.")]
+        self.assertEqual(classify_price(no_period), "free")
+
+    def test_general_per_month_rule_is_unchanged(self):
+        facts = [claim("g1", "A free plan is available."), claim("g2", "Pro plan is $5 per month.")]
+        self.assertEqual(classify_price(facts), "free")
+
+
 if __name__ == "__main__":
     unittest.main()
