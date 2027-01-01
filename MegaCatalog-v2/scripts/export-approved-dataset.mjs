@@ -7,30 +7,10 @@ import { publicationCounts } from "./publication-status.mjs";
 import { selectRevalidatedFacts } from "./claim-selection.mjs";
 import { loadCanonicalVerdicts, semanticFactFields } from "./semantic-verdict.mjs";
 import { selectForExport, isAutomaticallyApproved, automaticRejectReasons } from "./publication-selection.mjs";
+// PR-3: атомарная замена файла (временный файл в том же каталоге, fsync, rename) — в export-cache.mjs.
+import { writeFileAtomic, readExportCache, diffExportCache, writeExportCache } from "./export-cache.mjs";
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
-
-// PR-3: атомарная замена файла — временный файл в том же каталоге, fsync, затем rename.
-// Читатель видит либо прежний целый файл, либо новый целый файл (никогда частичный).
-function writeFileAtomic(filePath, data) {
-  const tmp = `${filePath}.tmp-${process.pid}`;
-  const fd = fs.openSync(tmp, "w");
-  try {
-    fs.writeSync(fd, data, 0, "utf8");
-    fs.fsyncSync(fd);
-  } catch (err) {
-    fs.closeSync(fd);
-    fs.rmSync(tmp, { force: true });
-    throw err;
-  }
-  fs.closeSync(fd);
-  try {
-    fs.renameSync(tmp, filePath);
-  } catch (err) {
-    fs.rmSync(tmp, { force: true });
-    throw err;
-  }
-}
 
 function runProductClassifier(raw, facts, profileTabs, category) {
   const pyCode = [
@@ -218,25 +198,24 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   items.push(itemPayload);
 }
 
+// PR 10: кэш — только диагностика (EXPORT_NEW / EXPORT_CACHE). Состав items и одобрение от него
+// не зависят. Битый, пустой или несовместимый кэш игнорируется. Запись кэша — после основного датасета.
 const _cacheFile = path.join(outDir, ".export-cache.json");
-const _prevCache = fs.existsSync(_cacheFile) ? JSON.parse(fs.readFileSync(_cacheFile, "utf8")) : {};
-const _nextCache = {};
-let _freshCount = 0;
-let _cachedCount = 0;
-for (const _it of items) {
-  if (!_it || !_it.slug) continue;
-  _nextCache[_it.slug] = _it.runId || "";
-  if (_prevCache[_it.slug] && _prevCache[_it.slug] === (_it.runId || "")) {
-    _cachedCount++;
-  } else {
-    _freshCount++;
-    console.log(`EXPORT_NEW: ${_it.slug} (runId=${_it.runId || "n/a"}, facts=${(_it.facts || []).length})`);
-  }
+const _cacheRead = readExportCache(_cacheFile);
+console.log(`EXPORT_CACHE_READ: status=${_cacheRead.status}`);
+const _diff = diffExportCache(_cacheRead.entries, items);
+for (const _n of _diff.newSlugs) {
+  console.log(`EXPORT_NEW: ${_n.slug} (runId=${_n.runId}, facts=${_n.facts})`);
 }
-fs.writeFileSync(_cacheFile, JSON.stringify(_nextCache, null, 2) + "\n", "utf8");
-console.log(`EXPORT_CACHE: cached=${_cachedCount} new_or_updated=${_freshCount}`);
 const outPath = path.join(outDir, "auto-approved-dataset.json");
 writeFileAtomic(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), ...publicationCounts(items), datasetStage: "automatic_review_candidates_not_publication_release", quarantinedCount: quarantined.length, items, quarantined }, null, 2), "utf8");
+// Кэш пишется только после успешной записи датасета. Сбой записи кэша не меняет датасет.
+try {
+  writeExportCache(_cacheFile, _diff.nextEntries);
+  console.log(`EXPORT_CACHE: cached=${_diff.cached} new_or_updated=${_diff.fresh}`);
+} catch (err) {
+  console.warn(`EXPORT_CACHE_WRITE_FAILED: ${err?.code || err?.message || String(err)} (dataset unaffected)`);
+}
 console.log(`EXPORT_OK: auto_approved=${items.length} publication_approved=${publicationCounts(items).approvedCount} quarantined=${quarantined.length} -> ${outPath}`);
 // Do not repopulate facts from cached entailed assessments here. Every fact
 // above has passed current-run source/quote revalidation through the adapter.
