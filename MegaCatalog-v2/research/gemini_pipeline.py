@@ -16,7 +16,7 @@ from discovery.candidate_queue import CandidateQueue
 from discovery.discovery_collector import collect_one
 from research.automatic_pipeline import (
     app_data_root, fetch_page, safe_filename, host_not_allowed_diagnostics,
-    stop_reason_code, utc_now,
+    stop_reason_code, utc_now, fetch_failure_fields,
 )
 from research.gemini_dispatcher import generate_content
 from research.research_engine import (
@@ -1506,6 +1506,9 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             host_failure = host_not_allowed_diagnostics(url, failed_page)
             if host_failure:
                 info.update(host_failure)
+            # PR 7: тип причины, безопасное сообщение и этап; существующие поля не перезаписываются.
+            for key, value in fetch_failure_fields(error).items():
+                info.setdefault(key, value)
             rid = getattr(error,"request_id",rid)
             archive = write_raw_http(root,rid,{**base,**failed_page,**info},"fetch_failed",run_id)
             results.append({**base,**info,"request_id":rid,"status":"failed","raw_http":archive})
