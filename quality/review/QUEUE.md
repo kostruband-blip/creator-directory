@@ -34,3 +34,6 @@
 | [Reading Eggs](items/tales--reading-eggs.md) | tales | источники противоречат друг другу; источники противоречат друг другу | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Ukrainian Fairy Tales](items/tales--ukrainian-fairy-tales.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
 | [Ukrainian Lessons](items/tales--ukrainian-lessons.md) | tales | спорный возраст: издатель его не подтверждает; спорный возраст: издатель его не подтверждает | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Chess Wizards](items/classes--chess-wizards.md) | classes | сомнительные сведения о безопасности или обучающие обещания; сомнительные сведения о безопасности или обучающие обещания | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Creativebug](items/classes--creativebug.md) | classes | источники противоречат друг другу; источники противоречат друг другу | HUMAN_REVIEW_REQUIRED | ждёт |
+| [Komodo Math](items/classes--komodo-math.md) | classes | неподтверждённые существенные утверждения или низкая уверенность проверки фактов; сомнительные сведения о безопасности или обучающие обещания; неподтверждённые существенные утверждения или низкая уверенность проверки фактов | HUMAN_REVIEW_REQUIRED | ждёт |
