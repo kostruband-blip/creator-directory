@@ -1392,6 +1392,29 @@ def _gemini_dedup_key(page: dict, url: str) -> tuple:
     return canon_final, content_hash
 
 
+# PR 6: одинаковая техническая оболочка (SPA-shell) с HTTP 200 и одним SHA-256 тела,
+# полученная подряд с разных URL этого же кандидата, прекращает обход оставшихся страниц.
+# Порог — число подряд идущих одинаковых оболочек; длина и процент похожести не используются.
+SHELL_REPEAT_STOP = 3
+SHELL_REPEAT_REASON = "repeated_identical_shell_response"
+
+
+def _shell_repeat_key(page: dict):
+    """SHA-256 тела страницы, если она HTTP 200 и классифицирована валидатором как техническая оболочка.
+
+    Оболочка: content_status empty_content с признаком js_only_shell или html_heavy_empty_text.
+    Пустое тело (empty_page_text), HTTP-ошибки и полезные страницы ключа не дают.
+    """
+    from research.content_validator import EMPTY_CONTENT
+    if page.get("target_http_status") != 200 or page.get("content_status") != EMPTY_CONTENT:
+        return None
+    signals = page.get("empty_content_signals") or {}
+    if not (signals.get("js_only_shell") or signals.get("html_heavy_empty_text")):
+        return None
+    sha = page.get("body_sha256")
+    return sha if isinstance(sha, str) and sha else None
+
+
 def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
     """Existing production fetch/material stage, separated for transport integration tests.
 
@@ -1431,6 +1454,7 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
     attempted = set()
     index = -1
     stop_reason = "candidates_exhausted"
+    shell_run_key, shell_run_len = None, 0  # серия подряд идущих одинаковых оболочек
     budget = (discovery_config["base_fetch_budget"] + discovery_config["additional_fetch_budget"]) if discovery else MAX_TOTAL_FETCH
     while True:
         index += 1
@@ -1459,12 +1483,14 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
                 results.append({**base,"status":code,"content_status":"not_fetched","reason":code})
                 # A denied URL does not consume the HTML request budget.
                 index -= 1
+                shell_run_key, shell_run_len = None, 0
                 continue
         if is_static_asset(url):
             results.append({**base,"status":"static_asset","content_status":"static_asset","reason":"static_asset_filtered_before_fetch"})
             if discovery:
                 discovery.update(url,fetch_status="excluded",exclusion_reason="static_asset")
                 index -= 1
+            shell_run_key, shell_run_len = None, 0
             continue
         try:
             if discovery:
@@ -1485,6 +1511,7 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
             results.append({**base,**info,"request_id":rid,"status":"failed","raw_http":archive})
             if discovery:
                 discovery.update(url,fetch_status="fetch_failed",exclusion_reason=info.get("reason", "fetch_failed"))
+            shell_run_key, shell_run_len = None, 0
             continue
         rid = page.get("request_id") or rid
         page.update(request_id=rid, run_id=run_id, requested_url=url)
@@ -1542,6 +1569,16 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
                     if candidate not in urls:urls.append(candidate)
         else:
             rejected.append(page)
+        key = _shell_repeat_key(page)
+        if key and key == shell_run_key:
+            shell_run_len += 1
+        else:
+            shell_run_key, shell_run_len = (key, 1) if key else (None, 0)
+        if shell_run_len >= SHELL_REPEAT_STOP:
+            # Оставшиеся URL кандидата не запрашиваются; причина уходит в exclusion_reason
+            # через существующий discovery.finish(stop_reason).
+            stop_reason = SHELL_REPEAT_REASON
+            break
     for entries in versions.values():
         if len({digest for digest,_ in entries}) > 1:
             for _,page in entries:
