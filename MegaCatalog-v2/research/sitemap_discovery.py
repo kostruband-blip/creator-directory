@@ -39,6 +39,29 @@ def _unavailable_by_network(info) -> bool:
     )
 
 
+def _robots_failure_state(info):
+    """(robots_state, state) для robots.txt, который не удалось получить.
+
+    Причина берётся из попыток (attempts), а не из имени исключения: fetch_page в режиме
+    direct_only заворачивает исключение транспорта или политики в RuntimeError, поэтому
+    info["error"] там всегда RuntimeError и не несёт причину.
+    Отказ политики хоста (UnsafeURL, host_not_allowed) и прочие отказы политики остаются
+    fail-closed со state, отличным от blocked_by_unknown_robots: это не сетевая неопределённость.
+    """
+    failed = [a for a in (info or {}).get("attempts") or [] if isinstance(a, dict) and a.get("error")]
+    if any(str(a.get("error_detail") or "").startswith("host_not_allowed:") for a in failed):
+        return "host_not_allowed", "host_not_allowed"
+    if any(a.get("error") == "UnsafeURL" for a in failed):
+        return "policy_refused", "policy_refused"
+    if _unavailable_by_network(info):
+        return "network_error", BLOCKED_UNKNOWN_ROBOTS
+    if (info or {}).get("target_http_status") is not None:
+        return "http_error", "unknown"  # HTTP 5xx, цикл редиректов и пр.: не сеть, fail-closed
+    if (info or {}).get("error") in NETWORK_UNAVAILABLE_ERRORS:
+        return "network_error", "unknown"  # сетевое исключение без попыток (прежний путь)
+    return "fetch_error", "unknown"  # схема, парсинг, программная ошибка: fail-closed без нового кода
+
+
 CATEGORIES = ("capability", "pricing", "limit", "audience", "alternative", "caveat")
 TYPE_CATEGORIES = {
     "homepage": ["capability", "audience"], "product_overview": ["capability", "audience"],
@@ -555,11 +578,14 @@ class Discovery:
             state = "denied"
             robots_state = "denied"
         elif info.get("error"):
-            robots_state = "network_error"
-            # Только таймаут/сетевая недоступность получают отдельный код; прочие
-            # исключения (парсинг, конфигурация, программные) остаются unknown.
-            state = BLOCKED_UNKNOWN_ROBOTS if _unavailable_by_network(info) else "unknown"
+            # Только таймаут/сетевая недоступность получают blocked_by_unknown_robots; отказ
+            # политики хоста, HTTP-ошибки и прочие исключения остаются fail-closed со своей меткой.
+            robots_state, state = _robots_failure_state(info)
             warnings.append(f"robots fetch error: {info['error']}")
+            detail = next((a.get("error_detail") for a in info.get("attempts") or []
+                           if isinstance(a, dict) and a.get("error_detail")), None)
+            if detail:
+                warnings.append(f"robots policy: {detail}")  # уже санитизировано unsafe_error_detail
         elif info["status"] == "received_unvalidated":
             try:
                 text = data.decode(info.get("charset") or "utf-8-sig", errors="strict").lstrip("\ufeff")
