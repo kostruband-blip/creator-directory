@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "run_id": "20270102-021148-260913",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.haba.de/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.haba.de/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.haba.de/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.haba.de/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/help",
+      "/parent-guide"
+    ],
+    "skipped_unclassified_suffixes": [
+      "/collections",
+      "/categories",
+      "/promo",
+      "/goods",
+      "/getting-started"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "613b9d1ba4a4b5e9ed85d515bba4d77d5b6eea1bf598a44feb922b3312514cbb",
+      "normalized_url": "https://www.haba.de/",
+      "requested_url": "https://www.haba.de/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.haba.de/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.287957+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.haba.de/"
+        }
+      ]
+    },
+    {
+      "url_id": "5feaf2c14c99150eb5fb8fd3f2fff8556ba1a36fc5fe261c94dbe57c8b5d09ee",
+      "normalized_url": "https://www.haba.de/delivery",
+      "requested_url": "https://www.haba.de/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.haba.de",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.351025+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.haba.de/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "accb3c33b8f55c80a49e64af0ac27fd2258ed126aa66932c5db90e2c7e0f5d07",
+      "normalized_url": "https://www.haba.de/faq",
+      "requested_url": "https://www.haba.de/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.haba.de",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.351851+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.haba.de/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "656a403c5d056d95ccd2d6b03458d54e86a92c25c60b4a2bca452d9406d96f68",
+      "normalized_url": "https://www.haba.de/payment",
+      "requested_url": "https://www.haba.de/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.haba.de",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.351438+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.haba.de/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "7f9fbef1e445f00d854932882aee058cc08bee57a8389e3afa61e47ff09fa0a2",
+      "normalized_url": "https://www.haba.de/pricing",
+      "requested_url": "https://www.haba.de/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.haba.de",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.352035+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.haba.de/pricing"
+        }
+      ]
+    }
+  ]
+}

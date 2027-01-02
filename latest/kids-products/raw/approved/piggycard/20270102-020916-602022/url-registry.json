@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "run_id": "20270102-020916-602022",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://piggycard.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://piggycard.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://piggycard.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://piggycard.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/help",
+      "/parent-guide"
+    ],
+    "skipped_unclassified_suffixes": [
+      "/collections",
+      "/categories",
+      "/promo",
+      "/goods",
+      "/getting-started"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "f8e8a42adcb1876a424078382bbe59c09f0388b03021dccda3252087e4d4853b",
+      "normalized_url": "https://piggycard.com/",
+      "requested_url": "https://piggycard.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://piggycard.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:09:16.630286+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://piggycard.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "659edad8281ede15d0dbd117150539421402dc6fb554168fbf945cd7aaf881ac",
+      "normalized_url": "https://piggycard.com/delivery",
+      "requested_url": "https://piggycard.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://piggycard.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:09:17.950711+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://piggycard.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "a12267128aad0bde8b30a3ac4bc60a428697207f7c76902951ab4fc3dc0df6c4",
+      "normalized_url": "https://piggycard.com/faq",
+      "requested_url": "https://piggycard.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://piggycard.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:09:17.951580+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://piggycard.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "5bfbea43f2ef6a58d76a98176d7f5d14552d740f2721355153cf09c5afb12ac1",
+      "normalized_url": "https://piggycard.com/payment",
+      "requested_url": "https://piggycard.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://piggycard.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:09:17.951116+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://piggycard.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "13f960509fdd154f9874e635962cd430966618fe6897735dd00c7b60ec4be80b",
+      "normalized_url": "https://piggycard.com/pricing",
+      "requested_url": "https://piggycard.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://piggycard.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:09:17.951762+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://piggycard.com/pricing"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+[
+  {
+    "url": "https://www.zmangames.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "aa41a3f07dd7efc6a8e53f3cfe7452ed901319d85e0372307269ec9405d43954",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/robots.txt",
+        "elapsed_ms": 40,
+        "outcome": "received",
+        "request_id": "aa41a3f07dd7efc6a8e53f3cfe7452ed901319d85e0372307269ec9405d43954",
+        "root_request_id": "aa41a3f07dd7efc6a8e53f3cfe7452ed901319d85e0372307269ec9405d43954",
+        "attempt_request_id": "aa41a3f07dd7efc6a8e53f3cfe7452ed901319d85e0372307269ec9405d43954",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d405e673b97dfca7cfbffd22b3c0eabef545981440432f9461598fd0f0d40460",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/aa41a3f07dd7efc6a8e53f3cfe7452ed901319d85e0372307269ec9405d43954-5ee6e268f6240833-0.body",
+      "bytes": 274,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 6
+  },
+  {
+    "url": "https://www.zmangames.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "de79a8a803a284b12b3f208678a29f2344e83d27c9388a22dd6b89b3be485c51",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/sitemap_index.xml",
+        "elapsed_ms": 468,
+        "outcome": "received",
+        "request_id": "de79a8a803a284b12b3f208678a29f2344e83d27c9388a22dd6b89b3be485c51",
+        "root_request_id": "de79a8a803a284b12b3f208678a29f2344e83d27c9388a22dd6b89b3be485c51",
+        "attempt_request_id": "de79a8a803a284b12b3f208678a29f2344e83d27c9388a22dd6b89b3be485c51",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "38ebe7a0f0815c2c8077062b12f568a2aac8da37e57526814d74f0c60fa22808",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/de79a8a803a284b12b3f208678a29f2344e83d27c9388a22dd6b89b3be485c51-a806d4e4c2fbc620-0.body",
+      "bytes": 1308,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 8
+  },
+  {
+    "url": "https://www.zmangames.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "5c2d395c3f74dbce9e660839fcca1a5d0497a90b8744a5589f1867130aebe3ec",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.zmangames.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/sitemap_index.xml",
+        "elapsed_ms": 423,
+        "outcome": "received",
+        "request_id": "5c2d395c3f74dbce9e660839fcca1a5d0497a90b8744a5589f1867130aebe3ec",
+        "root_request_id": "5c2d395c3f74dbce9e660839fcca1a5d0497a90b8744a5589f1867130aebe3ec",
+        "attempt_request_id": "5c2d395c3f74dbce9e660839fcca1a5d0497a90b8744a5589f1867130aebe3ec",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "38ebe7a0f0815c2c8077062b12f568a2aac8da37e57526814d74f0c60fa22808",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/5c2d395c3f74dbce9e660839fcca1a5d0497a90b8744a5589f1867130aebe3ec-19dd94013b7c959a-1.body",
+      "bytes": 1308,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 8
+  },
+  {
+    "url": "https://www.zmangames.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "34a4852866130aa99596ee917f740b55811e0a1072b825791e0d6cade1ce0420",
+    "run_id": "20270102-020959-012594",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "34a4852866130aa99596ee917f740b55811e0a1072b825791e0d6cade1ce0420",
+        "root_request_id": "34a4852866130aa99596ee917f740b55811e0a1072b825791e0d6cade1ce0420",
+        "attempt_request_id": "34a4852866130aa99596ee917f740b55811e0a1072b825791e0d6cade1ce0420",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html",
+        "final_url": "https://www.zmangames.com/sitemap-index.xml",
+        "received_at": "2027-01-02T02:10:00Z",
+        "elapsed_ms": 426,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/34a4852866130aa99596ee917f740b55811e0a1072b825791e0d6cade1ce0420-3942ab06318fcad3-0.body",
+      "bytes": 146,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.zmangames.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.zmangames.com/post-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "fa2fd96e6f4d14af459e9447d0f2e6e1be78fc5069e17e14ebdf5712b5a55209",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/post-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/post-sitemap.xml",
+        "elapsed_ms": 375,
+        "outcome": "received",
+        "request_id": "fa2fd96e6f4d14af459e9447d0f2e6e1be78fc5069e17e14ebdf5712b5a55209",
+        "root_request_id": "fa2fd96e6f4d14af459e9447d0f2e6e1be78fc5069e17e14ebdf5712b5a55209",
+        "attempt_request_id": "fa2fd96e6f4d14af459e9447d0f2e6e1be78fc5069e17e14ebdf5712b5a55209",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "fdbe2d78072bdfede57b83eb3f85487e21cb89106eb72be54281eade32529f38",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/fa2fd96e6f4d14af459e9447d0f2e6e1be78fc5069e17e14ebdf5712b5a55209-68a90dfab239603d-0.body",
+      "bytes": 10302,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 22
+  },
+  {
+    "url": "https://www.zmangames.com/page-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "b67905601c6d715dc8e16f55b4922330aff9ce27180c33b031c0486664373eac",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/page-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/page-sitemap.xml",
+        "elapsed_ms": 271,
+        "outcome": "received",
+        "request_id": "b67905601c6d715dc8e16f55b4922330aff9ce27180c33b031c0486664373eac",
+        "root_request_id": "b67905601c6d715dc8e16f55b4922330aff9ce27180c33b031c0486664373eac",
+        "attempt_request_id": "b67905601c6d715dc8e16f55b4922330aff9ce27180c33b031c0486664373eac",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "5298ba31533e85ab560068a2aa2a8898a78a1ef7cc3c1461c6e4892c703ba453",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/b67905601c6d715dc8e16f55b4922330aff9ce27180c33b031c0486664373eac-49ef20115b81daf8-0.body",
+      "bytes": 3351,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12
+  },
+  {
+    "url": "https://www.zmangames.com/game-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "83fa288b50502097022edf08778d5891aa153a06aa58aae447ad379f04f5b15e",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/game-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/game-sitemap.xml",
+        "elapsed_ms": 569,
+        "outcome": "received",
+        "request_id": "83fa288b50502097022edf08778d5891aa153a06aa58aae447ad379f04f5b15e",
+        "root_request_id": "83fa288b50502097022edf08778d5891aa153a06aa58aae447ad379f04f5b15e",
+        "attempt_request_id": "83fa288b50502097022edf08778d5891aa153a06aa58aae447ad379f04f5b15e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7e18d92e75bd99306ba7690ece938ecb95ad5c14590430d4051576636495c72f",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/83fa288b50502097022edf08778d5891aa153a06aa58aae447ad379f04f5b15e-89513687741229c8-0.body",
+      "bytes": 19208,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 63
+  },
+  {
+    "url": "https://www.zmangames.com/category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d29c60d3ff87ec241007afad3474da1353f8e6e9d34165af6d1683db271348cc",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/category-sitemap.xml",
+        "elapsed_ms": 255,
+        "outcome": "received",
+        "request_id": "d29c60d3ff87ec241007afad3474da1353f8e6e9d34165af6d1683db271348cc",
+        "root_request_id": "d29c60d3ff87ec241007afad3474da1353f8e6e9d34165af6d1683db271348cc",
+        "attempt_request_id": "d29c60d3ff87ec241007afad3474da1353f8e6e9d34165af6d1683db271348cc",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8a11dafbd640a1500c399622d1e929a9507f06e06d17ec8d027a385059be1b8b",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/d29c60d3ff87ec241007afad3474da1353f8e6e9d34165af6d1683db271348cc-533345b69b8d52ad-0.body",
+      "bytes": 1108,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 4
+  },
+  {
+    "url": "https://www.zmangames.com/post_tag-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f20bb731657e0ab9bd6e035727d11a8e7bf816aac05bf2dfeb4b219e5a906cd1",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/post_tag-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/post_tag-sitemap.xml",
+        "elapsed_ms": 323,
+        "outcome": "received",
+        "request_id": "f20bb731657e0ab9bd6e035727d11a8e7bf816aac05bf2dfeb4b219e5a906cd1",
+        "root_request_id": "f20bb731657e0ab9bd6e035727d11a8e7bf816aac05bf2dfeb4b219e5a906cd1",
+        "attempt_request_id": "f20bb731657e0ab9bd6e035727d11a8e7bf816aac05bf2dfeb4b219e5a906cd1",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "d43ad65526d3baeb3d2e32978d4759d061b26a522f8466147afcb2c51f743cd7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/f20bb731657e0ab9bd6e035727d11a8e7bf816aac05bf2dfeb4b219e5a906cd1-2690508f486d7de2-0.body",
+      "bytes": 1823,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 10
+  },
+  {
+    "url": "https://www.zmangames.com/game_author-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "9ba770a8ed86490e9a1cb6ce64704413ed2b10777aeb901f0670de9902a1961f",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/game_author-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/game_author-sitemap.xml",
+        "elapsed_ms": 358,
+        "outcome": "received",
+        "request_id": "9ba770a8ed86490e9a1cb6ce64704413ed2b10777aeb901f0670de9902a1961f",
+        "root_request_id": "9ba770a8ed86490e9a1cb6ce64704413ed2b10777aeb901f0670de9902a1961f",
+        "attempt_request_id": "9ba770a8ed86490e9a1cb6ce64704413ed2b10777aeb901f0670de9902a1961f",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c97e5a05fffa58993bc00bd41667514bab6b7e744e7efe4416917a6eed0f7322",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/9ba770a8ed86490e9a1cb6ce64704413ed2b10777aeb901f0670de9902a1961f-6b4af0f8fe1c2d68-0.body",
+      "bytes": 3884,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 25
+  },
+  {
+    "url": "https://www.zmangames.com/genre-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "eb890e2ace0a710dedf9c45409e1f2d8306e958646f9085ad638c8f1975a4f00",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/genre-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/genre-sitemap.xml",
+        "elapsed_ms": 296,
+        "outcome": "received",
+        "request_id": "eb890e2ace0a710dedf9c45409e1f2d8306e958646f9085ad638c8f1975a4f00",
+        "root_request_id": "eb890e2ace0a710dedf9c45409e1f2d8306e958646f9085ad638c8f1975a4f00",
+        "attempt_request_id": "eb890e2ace0a710dedf9c45409e1f2d8306e958646f9085ad638c8f1975a4f00",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "a355a82aa84996f36a503aede229a8390b3dfbdd41a850ac107be63f9a4c603d",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/eb890e2ace0a710dedf9c45409e1f2d8306e958646f9085ad638c8f1975a4f00-f05c241670670ed9-0.body",
+      "bytes": 1693,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 9
+  },
+  {
+    "url": "https://www.zmangames.com/universe-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1834b9dc2e16a19b09325deb7d0e56e63e58db731a3985e346b1b59546c5ae5b",
+    "run_id": "20270102-020959-012594",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.zmangames.com/universe-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.zmangames.com/universe-sitemap.xml",
+        "elapsed_ms": 383,
+        "outcome": "received",
+        "request_id": "1834b9dc2e16a19b09325deb7d0e56e63e58db731a3985e346b1b59546c5ae5b",
+        "root_request_id": "1834b9dc2e16a19b09325deb7d0e56e63e58db731a3985e346b1b59546c5ae5b",
+        "attempt_request_id": "1834b9dc2e16a19b09325deb7d0e56e63e58db731a3985e346b1b59546c5ae5b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "a729066a3aeb36060d4e6c65422bab675d129676933075ea15c82464bbf05d06",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ghost-blitz-junior/gemini-runs/20270102-020959-012594/raw-http/1834b9dc2e16a19b09325deb7d0e56e63e58db731a3985e346b1b59546c5ae5b-eb86c9bcfa98b615-0.body",
+      "bytes": 1248,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.zmangames.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 5
+  }
+]

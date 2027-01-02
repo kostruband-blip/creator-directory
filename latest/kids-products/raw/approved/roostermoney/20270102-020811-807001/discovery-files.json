@@ -1,0 +1,433 @@
+[
+  {
+    "url": "https://roostermoney.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "1690c86bff6d6acc3345b99b76df50aa46e5dcc6f35b20f602996cb5d5065755",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/robots.txt",
+        "elapsed_ms": 107,
+        "outcome": "received",
+        "request_id": "1690c86bff6d6acc3345b99b76df50aa46e5dcc6f35b20f602996cb5d5065755",
+        "root_request_id": "1690c86bff6d6acc3345b99b76df50aa46e5dcc6f35b20f602996cb5d5065755",
+        "attempt_request_id": "1690c86bff6d6acc3345b99b76df50aa46e5dcc6f35b20f602996cb5d5065755",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e5d0afd64bdbeba8a767517ebbda59d114309298cc9058f21c567d87cf3f7fb0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/1690c86bff6d6acc3345b99b76df50aa46e5dcc6f35b20f602996cb5d5065755-d2d8a9f102cc4511-0.body",
+      "bytes": 137,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 3
+  },
+  {
+    "url": "http://roostermoney.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "f71b83f82e115b59f9c87b1090224331a5cabb1bb7c0885a940db16fc43d3551",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "http://roostermoney.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/robots.txt",
+        "elapsed_ms": 38,
+        "outcome": "received",
+        "request_id": "f71b83f82e115b59f9c87b1090224331a5cabb1bb7c0885a940db16fc43d3551",
+        "root_request_id": "f71b83f82e115b59f9c87b1090224331a5cabb1bb7c0885a940db16fc43d3551",
+        "attempt_request_id": "f71b83f82e115b59f9c87b1090224331a5cabb1bb7c0885a940db16fc43d3551",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e5d0afd64bdbeba8a767517ebbda59d114309298cc9058f21c567d87cf3f7fb0",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/f71b83f82e115b59f9c87b1090224331a5cabb1bb7c0885a940db16fc43d3551-c60c890d2db2f125-1.body",
+      "bytes": 137,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 3
+  },
+  {
+    "url": "http://roostermoney.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c7415d11d85b32a1b19667009ae6ea845cc879ddd853d136442ef97de0d39965",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "http://roostermoney.com/sitemap_index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/sitemap_index.xml",
+        "elapsed_ms": 314,
+        "outcome": "received",
+        "request_id": "c7415d11d85b32a1b19667009ae6ea845cc879ddd853d136442ef97de0d39965",
+        "root_request_id": "c7415d11d85b32a1b19667009ae6ea845cc879ddd853d136442ef97de0d39965",
+        "attempt_request_id": "c7415d11d85b32a1b19667009ae6ea845cc879ddd853d136442ef97de0d39965",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "10c913c4d73ecfdb5ca95ddd2a369af6c4a5d99f6c8e64bf685b0fe3e85faf83",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/c7415d11d85b32a1b19667009ae6ea845cc879ddd853d136442ef97de0d39965-2b4d88e06833c42b-1.body",
+      "bytes": 1042,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://roostermoney.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 6
+  },
+  {
+    "url": "https://roostermoney.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ef2b607d77faf4ed11068edd5a8c457e55dbd817c03849279dd60f8ba0275439",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://roostermoney.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/sitemap_index.xml",
+        "elapsed_ms": 307,
+        "outcome": "received",
+        "request_id": "ef2b607d77faf4ed11068edd5a8c457e55dbd817c03849279dd60f8ba0275439",
+        "root_request_id": "ef2b607d77faf4ed11068edd5a8c457e55dbd817c03849279dd60f8ba0275439",
+        "attempt_request_id": "ef2b607d77faf4ed11068edd5a8c457e55dbd817c03849279dd60f8ba0275439",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "10c913c4d73ecfdb5ca95ddd2a369af6c4a5d99f6c8e64bf685b0fe3e85faf83",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/ef2b607d77faf4ed11068edd5a8c457e55dbd817c03849279dd60f8ba0275439-1366641ec9898ab0-1.body",
+      "bytes": 1042,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://roostermoney.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 6
+  },
+  {
+    "url": "https://roostermoney.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "8c44b89665925c45e51eab25aed94025cedca99d7e430a938de5d1723f58444e",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/sitemap_index.xml",
+        "elapsed_ms": 18,
+        "outcome": "received",
+        "request_id": "8c44b89665925c45e51eab25aed94025cedca99d7e430a938de5d1723f58444e",
+        "root_request_id": "8c44b89665925c45e51eab25aed94025cedca99d7e430a938de5d1723f58444e",
+        "attempt_request_id": "8c44b89665925c45e51eab25aed94025cedca99d7e430a938de5d1723f58444e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "10c913c4d73ecfdb5ca95ddd2a369af6c4a5d99f6c8e64bf685b0fe3e85faf83",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/8c44b89665925c45e51eab25aed94025cedca99d7e430a938de5d1723f58444e-9f29b73bb37fb444-0.body",
+      "bytes": 1042,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://roostermoney.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 6
+  },
+  {
+    "url": "https://roostermoney.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d42a9ae4f9f26c76995ae2f8ff927f0fadc16869d980869e1e8f3740af618cda",
+    "run_id": "20270102-020811-807001",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "d42a9ae4f9f26c76995ae2f8ff927f0fadc16869d980869e1e8f3740af618cda",
+        "root_request_id": "d42a9ae4f9f26c76995ae2f8ff927f0fadc16869d980869e1e8f3740af618cda",
+        "attempt_request_id": "d42a9ae4f9f26c76995ae2f8ff927f0fadc16869d980869e1e8f3740af618cda",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://roostermoney.com/sitemap-index.xml",
+        "received_at": "2027-01-02T02:08:13Z",
+        "elapsed_ms": 458,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "c5aa4f34490b68d771021629e08582a952576b428935ce084ddb7d7b09a89d89",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/d42a9ae4f9f26c76995ae2f8ff927f0fadc16869d980869e1e8f3740af618cda-92c70d11497db337-0.body",
+      "bytes": 57757,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://roostermoney.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://roostermoney.com/post-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "514e7f1db285704d84ffd1775164cc85c56c0a57ca6bd9e67277f0adb3d9fc59",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/post-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/post-sitemap.xml",
+        "elapsed_ms": 1140,
+        "outcome": "received",
+        "request_id": "514e7f1db285704d84ffd1775164cc85c56c0a57ca6bd9e67277f0adb3d9fc59",
+        "root_request_id": "514e7f1db285704d84ffd1775164cc85c56c0a57ca6bd9e67277f0adb3d9fc59",
+        "attempt_request_id": "514e7f1db285704d84ffd1775164cc85c56c0a57ca6bd9e67277f0adb3d9fc59",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "cb8c591f2e0a928e3d108c7b4187021dd0b09ae4c86bfa27f034b142a3395dbf",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/514e7f1db285704d84ffd1775164cc85c56c0a57ca6bd9e67277f0adb3d9fc59-a6a3d3f87bf629dc-0.body",
+      "bytes": 98485,
+      "save_error": null
+    },
+    "status": "invalid_or_unsafe_xml_partial_results_retained",
+    "source_origin": "http://roostermoney.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 29
+  },
+  {
+    "url": "https://roostermoney.com/page-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d9e69073bf75d5d419e4fd53931a155824b99a32a2fef8696fae0daac6ae3043",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/page-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/page-sitemap.xml",
+        "elapsed_ms": 987,
+        "outcome": "received",
+        "request_id": "d9e69073bf75d5d419e4fd53931a155824b99a32a2fef8696fae0daac6ae3043",
+        "root_request_id": "d9e69073bf75d5d419e4fd53931a155824b99a32a2fef8696fae0daac6ae3043",
+        "attempt_request_id": "d9e69073bf75d5d419e4fd53931a155824b99a32a2fef8696fae0daac6ae3043",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "f839b891025b4a84c0c8518b337dffb629467c014b705140a3070da9035e6799",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/d9e69073bf75d5d419e4fd53931a155824b99a32a2fef8696fae0daac6ae3043-b92f96b1dc53323c-0.body",
+      "bytes": 40459,
+      "save_error": null
+    },
+    "status": "invalid_or_unsafe_xml_partial_results_retained",
+    "source_origin": "http://roostermoney.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 103
+  },
+  {
+    "url": "https://roostermoney.com/feature-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7f733b5a5215303ccde7b24462e7f4fb0dea065352ef5c6f60eb163805b405cf",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/feature-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/feature-sitemap.xml",
+        "elapsed_ms": 372,
+        "outcome": "received",
+        "request_id": "7f733b5a5215303ccde7b24462e7f4fb0dea065352ef5c6f60eb163805b405cf",
+        "root_request_id": "7f733b5a5215303ccde7b24462e7f4fb0dea065352ef5c6f60eb163805b405cf",
+        "attempt_request_id": "7f733b5a5215303ccde7b24462e7f4fb0dea065352ef5c6f60eb163805b405cf",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0f80f933bc1b16c65244e2f0ab16f829fee3113b7da07b3d1ffb27deb3c9d2b2",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/7f733b5a5215303ccde7b24462e7f4fb0dea065352ef5c6f60eb163805b405cf-785a16cc208e0f35-0.body",
+      "bytes": 7664,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "http://roostermoney.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 19
+  },
+  {
+    "url": "https://roostermoney.com/category-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "90027c2d405aa55f47709996338dd925a56dee4a8f44e40e3a2ee0a08994e11e",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/category-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/category-sitemap.xml",
+        "elapsed_ms": 379,
+        "outcome": "received",
+        "request_id": "90027c2d405aa55f47709996338dd925a56dee4a8f44e40e3a2ee0a08994e11e",
+        "root_request_id": "90027c2d405aa55f47709996338dd925a56dee4a8f44e40e3a2ee0a08994e11e",
+        "attempt_request_id": "90027c2d405aa55f47709996338dd925a56dee4a8f44e40e3a2ee0a08994e11e",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "326071efb0293fecc958399f11b3b149c5ff566ed29903af5b064b106b9eab69",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/90027c2d405aa55f47709996338dd925a56dee4a8f44e40e3a2ee0a08994e11e-32eb4595388b9af9-0.body",
+      "bytes": 18135,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "http://roostermoney.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 58
+  },
+  {
+    "url": "https://roostermoney.com/post_tag-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e9fdbd6fe11ac6061f97743be097bb70d245f7209007638f17b3d70bbc16f1fa",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/post_tag-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/post_tag-sitemap.xml",
+        "elapsed_ms": 556,
+        "outcome": "received",
+        "request_id": "e9fdbd6fe11ac6061f97743be097bb70d245f7209007638f17b3d70bbc16f1fa",
+        "root_request_id": "e9fdbd6fe11ac6061f97743be097bb70d245f7209007638f17b3d70bbc16f1fa",
+        "attempt_request_id": "e9fdbd6fe11ac6061f97743be097bb70d245f7209007638f17b3d70bbc16f1fa",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e454642621098b43106db6b98466cc03684ad70735fd51d71b79bacabce8f7f7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/e9fdbd6fe11ac6061f97743be097bb70d245f7209007638f17b3d70bbc16f1fa-abff9c24e18e62d4-0.body",
+      "bytes": 31297,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "http://roostermoney.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 111
+  },
+  {
+    "url": "https://roostermoney.com/author-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "fafaff26506ec989e1e411124dd65f8b05eaf77b9d4c454d7af7f13b00275e21",
+    "run_id": "20270102-020811-807001",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://roostermoney.com/author-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://roostermoney.com/author-sitemap.xml",
+        "elapsed_ms": 275,
+        "outcome": "received",
+        "request_id": "fafaff26506ec989e1e411124dd65f8b05eaf77b9d4c454d7af7f13b00275e21",
+        "root_request_id": "fafaff26506ec989e1e411124dd65f8b05eaf77b9d4c454d7af7f13b00275e21",
+        "attempt_request_id": "fafaff26506ec989e1e411124dd65f8b05eaf77b9d4c454d7af7f13b00275e21",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "8158bf775dcdceb4debef652374f1aaab4f243604adfd72ebf69f68a9d40c101",
+      "body_file": "/var/lib/megacatalog-kids-products/research/roostermoney/gemini-runs/20270102-020811-807001/raw-http/fafaff26506ec989e1e411124dd65f8b05eaf77b9d4c454d7af7f13b00275e21-5863d5a0bfccfdf6-0.body",
+      "bytes": 4393,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "http://roostermoney.com/sitemap_index.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12
+  }
+]

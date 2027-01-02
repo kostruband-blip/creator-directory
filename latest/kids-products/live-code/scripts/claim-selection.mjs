@@ -29,17 +29,24 @@ export function selectTrustedSupportedClaims(checked, trustedIds) {
     .map((r) => r.claim);
 }
 
-// Fail-closed: при ошибке CLI или неверном JSON доверенных нет.
+// Возвращает:
+//   null  — технический сбой проверки доверия (запуск, ненулевой exit, пустой stdout,
+//           невалидный JSON, не-массив или не-строковые элементы). Вызывающий обязан
+//           перевести кандидата в карантин trust_check_failed; null нельзя превращать в [].
+//   []    — успешная проверка без доверенных claim (штатный путь, без trust_check_failed).
+//   [...] — список доверенных ID.
 export function loadTrustedClaimIds(runDir, { python = defaultPython(), project } = {}) {
   const cwd = project ?? path.resolve(import.meta.dirname, "..");
   const proc = spawnSync(python, ["-m", "research.source_materials", runDir], {
     cwd, encoding: "utf8", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
   });
-  if (proc.status !== 0) return [];
+  if (proc.status !== 0 || typeof proc.stdout !== "string" || proc.stdout.trim() === "") return null;
+  let ids;
   try {
-    const ids = JSON.parse(proc.stdout).trusted_claim_ids;
-    return Array.isArray(ids) ? ids : [];
+    ids = JSON.parse(proc.stdout).trusted_claim_ids;
   } catch {
-    return [];
+    return null;
   }
+  if (!Array.isArray(ids) || !ids.every((x) => typeof x === "string")) return null;
+  return ids;
 }

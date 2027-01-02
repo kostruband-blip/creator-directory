@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://www.blueorangegames.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "b89da4ab15b305e44d0571aa501b92dfa4421d86f5921c3bea32cb4064f67046",
+    "run_id": "20270102-020958-336206",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.blueorangegames.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.blueorangegames.com/robots.txt",
+        "elapsed_ms": 502,
+        "outcome": "received",
+        "request_id": "b89da4ab15b305e44d0571aa501b92dfa4421d86f5921c3bea32cb4064f67046",
+        "root_request_id": "b89da4ab15b305e44d0571aa501b92dfa4421d86f5921c3bea32cb4064f67046",
+        "attempt_request_id": "b89da4ab15b305e44d0571aa501b92dfa4421d86f5921c3bea32cb4064f67046",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "3d641841de609ff06aaad7e7b35c7c50d10d0f43c74a541c428915037990d288",
+      "body_file": "/var/lib/megacatalog-kids-products/research/dr-eureka/gemini-runs/20270102-020958-336206/raw-http/b89da4ab15b305e44d0571aa501b92dfa4421d86f5921c3bea32cb4064f67046-a6e6c90039b2a9c8-0.body",
+      "bytes": 46102,
+      "save_error": null
+    },
+    "status": "robots_unknown",
+    "robots_state": "malformed",
+    "warnings": [
+      "robots response looks like HTML or block page"
+    ]
+  },
+  {
+    "url": "https://www.blueorangegames.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.blueorangegames.com"
+  },
+  {
+    "url": "https://www.blueorangegames.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.blueorangegames.com"
+  },
+  {
+    "url": "https://www.blueorangegames.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.blueorangegames.com"
+  }
+]

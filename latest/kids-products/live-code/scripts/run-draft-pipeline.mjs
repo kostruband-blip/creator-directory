@@ -6,12 +6,14 @@ import { sanitizeFaqList } from "./faq-sanitize.mjs";
 import { ensureCurrentEditorial, runEditorialRetry, readEditorialState, writeJsonAtomic, EDITORIAL_VALIDATION_FAILURE_CODE } from "./editorial-run-guard.mjs";
 import { checkEditorialFields } from "./editorial-checks.mjs";
 import { loadTrustedClaimIds, selectTrustedSupportedClaims } from "./claim-selection.mjs";
+import { TRUST_CHECK_FAILED } from "./publication-selection.mjs";
 import { defaultPython } from "./python-interpreter.mjs";
 import { decideApproval } from "./approval-decision.mjs";
 import { buildSemanticFields, SEMANTIC_STATUS, summarizeSemanticAssessments } from "./semantic-state.mjs";
 import { verdictForVerifyClaim } from "./semantic-verdict.mjs";
 import { buildWriterPayload } from "./writer-contract.mjs";
 import { buildEditorialFailureReport, EDITORIAL_STATUS } from "./editorial-failure-report.mjs";
+import { runSemanticVerifierAttempts, verifierReasonFor } from "./semantic-verifier-error.mjs";
 import { parseDraftArgs } from "./draft-args.mjs";
 
 const MC_DATA_DIR = process.env.MC_DATA || "/var/lib/megacatalog";
@@ -157,16 +159,18 @@ for (const slug of slugs) {
     // Пробрасываем --reverify в verifier: при явном принудительном пересчёте
     // он очищает старые вердикты для этого прогона.
     const forceFlags = args.includes("--reverify") ? ["--reverify"] : [];
-    for (let _try = 1; _try <= 3; _try++) {
-      spawnSync(defaultPython(), ["-u", "-m", "research.semantic_verifier", slug, ...forceFlags], { stdio: "inherit" });
-      if (_hasValidSem()) break;
-      console.log(`SEMANTIC_RETRY: ${slug} attempt=${_try}/3`);
-      spawnSync(defaultPython(), ["-c", "import time; time.sleep(3)"]);
-    }
-    // Если после всех 3 попыток assessments всё равно пуст — явная диагностика (технический сбой).
-    if (!_hasValidSem()) {
+    // Файл ошибки удаляется перед каждой попыткой (semantic-verifier-error.mjs).
+    const sv = runSemanticVerifierAttempts({
+      runDir,
+      runAttempt: () => spawnSync(defaultPython(), ["-u", "-m", "research.semantic_verifier", slug, "--run", latest, ...forceFlags], { stdio: "inherit" }),
+      hasValidSem: _hasValidSem,
+      onRetry: (n, total) => console.log(`SEMANTIC_RETRY: ${slug} attempt=${n}/${total}`),
+      sleep: () => spawnSync(defaultPython(), ["-c", "import time; time.sleep(3)"]),
+    });
+    // Финальный провал: код причины из файла; при отсутствии или повреждении — unknown.
+    if (!sv.ok) {
       verifierFailed = true;
-      verifierReason = "semantic-assessments.json не создан/остался пустым после 3 попыток (probable model timeout or unrecoverable JSON truncation)";
+      verifierReason = verifierReasonFor(sv.code);
       console.log(`SEMANTIC_VERIFIER_FAILED: ${slug} — ${verifierReason}`);
     }
   }
@@ -216,7 +220,18 @@ for (const entry of entries) {
     fc.verifyClaim(c, evidence, sources, today, verdictForVerifyClaim(sem, runDir, c.id))
   );
   // Тот же доверенный набор, что у editorial_writer.py и экспорта (trusted_claim_ids).
-  const trustedIds = new Set(loadTrustedClaimIds(runDir));
+  // null — технический сбой проверки доверия: карантин до редактора (без AUTO_APPROVED).
+  // [] — штатный пустой набор: поведение прежнее (untrusted_source_materials).
+  const trustedList = loadTrustedClaimIds(runDir);
+  if (trustedList === null) {
+    console.log(`TRUST_CHECK_FAILED: ${slug} — ${TRUST_CHECK_FAILED}`);
+    writeJsonAtomic(path.join(runDir, "draft-report.json"), {
+      slug, itemName: item.name, runId: latest, evaluatedAt: nowIso, reviewer: "auto_policy",
+      status: "QUARANTINED", reason: TRUST_CHECK_FAILED, publishable: false,
+    });
+    continue;
+  }
+  const trustedIds = new Set(trustedList);
   const supportedClaims = selectTrustedSupportedClaims(checked, trustedIds);
   const supportedIdSet = new Set(supportedClaims.map((c) => c.id));
   const rejectedClaims = checked
@@ -317,6 +332,8 @@ for (const entry of entries) {
     const failReport = buildEditorialFailureReport({
       slug, itemName: item.name, runId: latest, evaluatedAt: nowIso,
       editorialFailure, errorCode: guard.code, semanticFields,
+      seoDecision, seoReasons: (seo.review ?? seo).reasons,
+      qualityGateDecision: qgDecision, qualityGateReasons: (gate.review ?? gate).reasons,
     });
     writeJsonAtomic(path.join(runDir, "draft-report.json"), failReport);
     continue;

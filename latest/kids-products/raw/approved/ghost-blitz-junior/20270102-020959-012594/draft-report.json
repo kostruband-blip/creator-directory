@@ -1,0 +1,111 @@
+{
+  "slug": "ghost-blitz-junior",
+  "itemName": "Ghost Blitz Junior",
+  "runId": "20270102-020959-012594",
+  "evaluatedAt": "2027-01-02T02:11:37Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "not_evaluated",
+    "reason": "use_cases_missing_or_invalid",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 0,
+    "run_id": "20270102-020959-012594"
+  },
+  "publishable": false,
+  "supportedCount": 3,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 3,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 3,
+  "semantic_unassessed_count": 0,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Это игра «Ghost Blitz Junior», которая отлично подойдёт для детей постарше и всей семьи. Для покупки и использования сайта действуют определённые возрастные правила.",
+    "pros": [
+      "Увлекательная семейная игра",
+      "Понятные правила для детей"
+    ],
+    "tradeoffs": [
+      "Сам веб-сайт Z-Man Games закрыт для детей до 13 лет — это значит, что ребёнок не сможет самостоятельно зайти туда за информацией.",
+      "Чтобы пользоваться сайтом или совершать покупки, нужно быть старше 18 лет, эмансированным или иметь согласие родителей — это значит, что взрослым придётся самим оформлять всё необходимое.",
+      "Если в коробке что-то сломалось или потерялось, за заменой нужно идти туда, где вы покупали игру — это значит, что вопрос с деталями решается через конкретный магазин."
+    ],
+    "verdict": "Игра подойдёт для семейного досуга, но родителям нужно помнить про возрастные ограничения на сайте издателя. Если возникнут вопросы по деталям, придётся обращаться в магазин покупки.",
+    "faq": [
+      {
+        "q": "Можно ли моему ребёнку зайти на сайт игры?",
+        "a": "Сайт Z-Man Games не предназначен для детей младше 13 лет, им запрещено им пользоваться."
+      },
+      {
+        "q": "С какого возраста разрешено пользоваться сайтом?",
+        "a": "Нужно быть не младше 18 лет, эмансированным несовершеннолетним или иметь согласие родителей."
+      },
+      {
+        "q": "Куда бежать, если потерялась или сломалась деталь?",
+        "a": "Обращайтесь за помощью туда, где приобрели игру."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 3. Подтверждённых шагов сценариев нет. Источников загружено: 22; проверено 2027-01-02.",
+    "claim_verification": {
+      "supported_claims": 3
+    },
+    "run_id": "20270102-020959-012594",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [
+    "template_phrase:предназначен"
+  ],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-ghost-blitz-junior-1",
+    "itemId": "ghost-blitz-junior",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Ghost Blitz Junior: draft v1 (3 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-fa8842926c6f",
+      "clm-74e859a68778",
+      "clm-f208c8390a4e"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2027-01-02T02:11:37Z"
+  }
+}

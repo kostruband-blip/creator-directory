@@ -6,7 +6,7 @@ import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
 import { selectRevalidatedFacts } from "./claim-selection.mjs";
 import { loadCanonicalVerdicts, semanticFactFields } from "./semantic-verdict.mjs";
-import { selectForExport } from "./publication-selection.mjs";
+import { selectForExport, trustRejection } from "./publication-selection.mjs";
 import { checkRunIdentity } from "./run-identity.mjs";
 // PR-3: атомарная замена файла (временный файл в том же каталоге, fsync, rename) — в export-cache.mjs.
 import { writeFileAtomic, readExportCache, diffExportCache, writeExportCache } from "./export-cache.mjs";
@@ -88,6 +88,12 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   if (runs.length === 0) continue;
   const runDir = path.join(runsDir, runs.at(-1));
   const rep = JSON.parse(fs.readFileSync(path.join(runDir, "draft-report.json"), "utf8"));
+  // Карантин доверия, записанный пайплайном (trust_check_failed), — до любой другой проверки.
+  const trustEarly = trustRejection(rep, null);
+  if (trustEarly) {
+    quarantined.push({ slug: rep.slug, reasons: trustEarly.reasons });
+    continue;
+  }
   // Единая точка принятия решения — selectForExport. Здесь режим Publication Gate выключен:
   // это ранний выход до чтения bundle, повторной ревизии и классификатора. Итоговый отбор с gate — ниже.
   const early = selectForExport(rep, null, { requirePublicationGate: false });
@@ -110,6 +116,12 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const supportedIds = new Set(rep.cardVersion?.claimIds
     ?? Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
   const publication = reviewSavedPublication(runDir);
+  // Сбой проверки доверия при пересчёте отклоняет кандидата независимо от режима Publication Gate.
+  const trustLate = trustRejection(rep, publication);
+  if (trustLate) {
+    quarantined.push({ slug: rep.slug, reasons: trustLate.reasons });
+    continue;
+  }
   // Явный контракт режима Publication Gate (MC_REQUIRE_PUBLICATION_GATE=1 требует readyForPublication === true).
   const selection = selectForExport(rep, publication);
   if (!selection.accepted) {

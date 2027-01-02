@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { spawnSync } from "node:child_process";
+import { loadTrustedClaimIds } from "./claim-selection.mjs";
 import { composeCardDraft } from "../src/lib/card-composer.mjs";
 import { verifyClaim } from "../src/lib/fact-checker.mjs";
 import { reviewCardSeo } from "../src/lib/seo-reviewer.mjs";
@@ -23,12 +23,16 @@ export function reviewSavedPublication(runDir, { trustedIds, evaluatedAt, recomp
   const sem = read(runDir, "semantic-assessments.json", { assessments: {} });
   const time = evaluatedAt ?? new Date().toISOString();
   if (trustedIds === undefined) {
-    const project = path.resolve(import.meta.dirname, "..");
-    const proc = spawnSync(process.env.MC_PYTHON || "python3", ["-m", "research.source_materials", runDir], {
-      cwd: project, encoding: "utf8", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
-    });
-    if (proc.status !== 0) trustedIds = [];
-    else trustedIds = JSON.parse(proc.stdout).trusted_claim_ids;
+    trustedIds = loadTrustedClaimIds(runDir, { python: process.env.MC_PYTHON || "python3" });
+  }
+  // Технический сбой проверки доверия: fail-closed до SEO/QG, автоодобрения нет, человеческого решения не синтезируем.
+  if (trustedIds === null) {
+    return {
+      runId: path.basename(runDir), cardVersionId: draft.cardVersion?.id ?? null,
+      automaticApproved: false, readyForPublication: false, published: false,
+      sourceMaterialsVerified: false, stage: "awaiting_corrections", humanReview: "not_verified",
+      deploymentMeansPublicationApproval: false, reason: "trust_check_failed",
+    };
   }
   const trusted = new Set(trustedIds);
   const item = { ...dossier.item, slug: dossier.item?.slug ?? dossier.item?.id,

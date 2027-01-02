@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "run_id": "20270102-021148-057700",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://playdoh.hasbro.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://playdoh.hasbro.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/help",
+      "/parent-guide"
+    ],
+    "skipped_unclassified_suffixes": [
+      "/collections",
+      "/categories",
+      "/promo",
+      "/goods",
+      "/getting-started"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "afffe4f690b021be1384bf8adcd9639c04b30a5bad58838d4e49bfdc3d6d30a8",
+      "normalized_url": "https://playdoh.hasbro.com/",
+      "requested_url": "https://playdoh.hasbro.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://playdoh.hasbro.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.085267+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://playdoh.hasbro.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "dd46c734495aa801700062f462d6d443cd93cf2fd59c06c93f7bb3afcebe996c",
+      "normalized_url": "https://playdoh.hasbro.com/delivery",
+      "requested_url": "https://playdoh.hasbro.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://playdoh.hasbro.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.138379+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://playdoh.hasbro.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "0742efe5b6a4e02a31b03c37acfd2712b2533e44fb959b7a12354c6d6578a781",
+      "normalized_url": "https://playdoh.hasbro.com/faq",
+      "requested_url": "https://playdoh.hasbro.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://playdoh.hasbro.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.139196+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://playdoh.hasbro.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "76c30f0fbc33a7102e8db31157de2a4b450df2208a1726d77875b890b5e225a7",
+      "normalized_url": "https://playdoh.hasbro.com/payment",
+      "requested_url": "https://playdoh.hasbro.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://playdoh.hasbro.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.138767+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://playdoh.hasbro.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "fc3e0ba0cf2929914054d468ac18a74f0ea20de3ef0db404f74c3f5bce66cacc",
+      "normalized_url": "https://playdoh.hasbro.com/pricing",
+      "requested_url": "https://playdoh.hasbro.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://playdoh.hasbro.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T02:11:48.139378+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://playdoh.hasbro.com/pricing"
+        }
+      ]
+    }
+  ]
+}

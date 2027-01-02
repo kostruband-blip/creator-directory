@@ -72,10 +72,46 @@ test("JSON-ошибка Editorial -> generation_failed, EDITORIAL_JSON_DECODE_ER
   assert.equal(r.publishable, false);
   assert.equal(r.status, "QUARANTINED");
   assert.notEqual(r.status, "AUTO_APPROVED");
-  // Quality Gate и SEO не запускались: решений нет, отсутствие Editorial не даёт успеха.
+  // Решения SEO/QG не переданы: поля не появляются, значения не выдумываются.
   assert.equal(r.qualityGateDecision, undefined);
   assert.equal(r.seoDecision, undefined);
+  assert.equal(r.seoReasons, undefined);
+  assert.equal(r.qualityGateReasons, undefined);
   assert.equal(r.content_quality_status, "missing");
+});
+
+test("свежие решения SEO и QG текущего запуска переносятся, статус остаётся QUARANTINED", () => {
+  const semanticFields = buildSemanticFields({ claimCount: 2, structurallyEligibleCount: 2, verifierRan: true, entailedCount: 2 });
+  const r = buildEditorialFailureReport({
+    slug: "x3", itemName: "Z", runId: "run-3", evaluatedAt: "2026-12-29T00:00:00Z",
+    editorialFailure: "editorial response could not be parsed as JSON object (technical)",
+    errorCode: "EDITORIAL_JSON_DECODE_ERROR", semanticFields,
+    seoDecision: "APPROVE", seoReasons: ["seo-ok"],
+    qualityGateDecision: "APPROVE", qualityGateReasons: ["qg-ok"],
+  });
+  assert.equal(r.seoDecision, "APPROVE");
+  assert.deepEqual(r.seoReasons, ["seo-ok"]);
+  assert.equal(r.qualityGateDecision, "APPROVE");
+  assert.deepEqual(r.qualityGateReasons, ["qg-ok"]);
+  // APPROVE от SEO/QG не превращается в публикацию: карточка остаётся в карантине.
+  assert.equal(r.status, "QUARANTINED");
+  assert.equal(r.publishable, false);
+  assert.equal(r.editorial_status, EDITORIAL_STATUS.GENERATION_FAILED);
+  assert.equal(r.editorial_error_code, "EDITORIAL_JSON_DECODE_ERROR");
+  assert.notEqual(r.status, "AUTO_APPROVED");
+});
+
+test("частично переданные решения: непереданные поля не появляются", () => {
+  const r = buildEditorialFailureReport({
+    slug: "x4", itemName: "W", runId: "run-4", evaluatedAt: "2026-12-29T00:00:00Z",
+    editorialFailure: "f", errorCode: "EDITORIAL_WRITER_FAILED", semanticFields: {},
+    seoDecision: "REVISE",
+  });
+  assert.equal(r.seoDecision, "REVISE");
+  assert.equal("seoReasons" in r, false);
+  assert.equal("qualityGateDecision" in r, false);
+  assert.equal("qualityGateReasons" in r, false);
+  assert.equal(r.status, "QUARANTINED");
 });
 
 test("сбой Editorial не маскирует реальный сбой Semantic Verifier", () => {

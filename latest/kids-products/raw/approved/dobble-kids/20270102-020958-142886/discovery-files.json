@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://www.asmodee.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "79cded067a99eed3256074bab21bd60e3a16f787479a286011388bb43b1019ad",
+    "run_id": "20270102-020958-142886",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://www.asmodee.com/robots.txt",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "79cded067a99eed3256074bab21bd60e3a16f787479a286011388bb43b1019ad",
+        "root_request_id": "79cded067a99eed3256074bab21bd60e3a16f787479a286011388bb43b1019ad",
+        "attempt_request_id": "79cded067a99eed3256074bab21bd60e3a16f787479a286011388bb43b1019ad",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2027-01-02T02:09:58Z",
+        "elapsed_ms": 13,
+        "error": "UnsafeURL",
+        "outcome": "connection_error",
+        "error_detail": "host_not_allowed: https://corporate.asmodee.com/robots.txt"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/dobble-kids/gemini-runs/20270102-020958-142886/raw-http/79cded067a99eed3256074bab21bd60e3a16f787479a286011388bb43b1019ad-44b84f4e8c6cc7f9-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "robots_host_not_allowed",
+    "robots_state": "host_not_allowed",
+    "warnings": [
+      "robots fetch error: RuntimeError",
+      "robots policy: host_not_allowed: https://corporate.asmodee.com/robots.txt"
+    ]
+  },
+  {
+    "url": "https://www.asmodee.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.asmodee.com"
+  },
+  {
+    "url": "https://www.asmodee.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.asmodee.com"
+  },
+  {
+    "url": "https://www.asmodee.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "status": "robots_blocked_or_unknown",
+    "source_origin": "https://www.asmodee.com"
+  }
+]
