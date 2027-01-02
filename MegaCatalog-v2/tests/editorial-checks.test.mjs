@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkEditorialFields, MIN_EDITORIAL_TEXT_LENGTH } from "../scripts/editorial-checks.mjs";
+import { sanitizeFaqList } from "../scripts/faq-sanitize.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const LONG = "Игра помогает ребёнку тренировать счёт и логику без экрана, а родитель видит прогресс в простой таблице. ".repeat(3);
@@ -68,7 +69,19 @@ test("all format issues together: only numbers block", () => {
   assert.ok(r.warnings.includes("editorial_too_short"));
   assert.ok(r.warnings.some((w) => w.startsWith("marketing_slop:")));
   assert.ok(r.warnings.includes("insufficient_faq_for_indexability"));
-  assert.ok(r.warnings.includes("faq_not_question:0"));
+  // Вопрос без «?» проверяет санитизация FAQ (faq-sanitize.mjs), а не editorial-checks.
+  assert.equal(r.warnings.some((w) => w.startsWith("faq_not_question") || w.startsWith("empty_faq_q")), false);
+});
+
+test("FAQ structure is enforced by sanitizeFaqList before checks; no faq_* warnings on the pipeline path", () => {
+  const raw = [{ q: "Нет вопроса", a: "да" }, { q: "Сколько стоит?", a: "Есть бесплатный старт." }, { q: "", a: "пусто" }];
+  const { faq, removed } = sanitizeFaqList(raw);
+  assert.deepEqual(faq, [{ q: "Сколько стоит?", a: "Есть бесплатный старт." }]);
+  assert.deepEqual(removed.map((r) => r.reason).sort(), ["empty_q", "q_not_question"]);
+  const ed = { ...goodEd(), faq };
+  const r = checkEditorialFields(ed, ctx);
+  assert.equal(r.warnings.some((w) => w.startsWith("faq_not_question") || w.startsWith("empty_faq_q")), false);
+  assert.deepEqual(r.blocking, []);
 });
 
 test("template phrase is a warning", () => {

@@ -26,7 +26,7 @@ from research.research_engine import (
 
 ALLOWED_CATEGORIES = {
     "capability", "limit", "pricing",
-    "audience", "alternative", "caveat"
+    "audience", "caveat"
 }
 # Evidence Recovery Fix #3: узкий словарь допустимых преобразований категорий.
 # Используют только близкие синонимы; `category` и другие неизвестные
@@ -573,14 +573,29 @@ def _quote_match(quote: str, page_text: str):
     return res["mode"], res["matched"]
 
 
+# Активный сбор только официального домена продукта и его документации.
+# Внешние хосты (в т.ч. соцсети и сторонние отзывы) не запрашиваются и не классифицируются.
+ACTIVE_SOURCE_TYPES = frozenset({"official", "docs", "pricing"})
+
+
+def is_official_host(host: str, base_host: str) -> bool:
+    """Официальный хост: сам домен продукта или его поддомен (docs., www.)."""
+    h = (host or "").lower().removeprefix("www.")
+    b = (base_host or "").lower().removeprefix("www.")
+    return bool(h and b) and (h == b or h.endswith("." + b))
+
+
+def official_url_allowed(url: str, item_url: str) -> bool:
+    return is_official_host(urlparse(str(url or "")).hostname or "", urlparse(str(item_url or "")).hostname or "")
+
+
 def _classify_source_type(source_url: str, candidate_url: str) -> str:
     sh = (urlparse(str(source_url or "")).hostname or "").lower().removeprefix("www.")
     bh = (urlparse(str(candidate_url or "")).hostname or "").lower().removeprefix("www.")
     path = (urlparse(str(source_url or "")).path or "").lower()
-    if any(sh == d or sh.endswith("." + d) for d in ("t.me", "telegram.me", "reddit.com", "discord.com", "discord.gg")):
-        return "community"
-    if not sh or not bh or not (sh == bh or sh.endswith("." + bh)):
-        return "independent"
+    if not is_official_host(sh, bh):
+        # Не официальный хост: не используется как источник (ни official, ни independent).
+        return "external"
     if any(seg in path for seg in ("/pricing", "/plans", "/billing")):
         return "pricing"
     if sh.startswith("docs.") or any(seg in path for seg in ("/docs", "/documentation", "/help", "/api")):
@@ -604,7 +619,7 @@ def _active_profile() -> dict:
     return {
         "profile_id": "saas",
         "url_suffixes": ["/pricing", "/docs"],
-        "external_sources": ["https://" + ".".join(("www", "trustpilot", "com")) + "/review/{domain}"],
+        "external_sources": [],
         "content_rules": "",
         "passes": [],
     }
@@ -613,7 +628,8 @@ def _active_profile() -> dict:
 def _collect_candidate_urls(item: dict, record: dict) -> list[str]:
     base = str(item.get("url") or "").strip()
     out: list[str] = []
-    add = lambda u: out.append(s) if (s := str(u or "").strip()) and s not in out else None
+    # Только официальный домен продукта: соцсети и сторонние отзывы не попадают в кандидаты.
+    add = lambda u: out.append(s) if (s := str(u or "").strip()) and s not in out and (s == base or official_url_allowed(s, base)) else None
     add(base)
     parsed = urlparse(base)
     if parsed.scheme in {"http", "https"} and parsed.netloc:
@@ -683,38 +699,6 @@ def _extract_discoverable_links(html_text: str, base_url: str, max_links: int = 
         if len(out) >= max_links:
             break
     return out
-
-def _extract_trustpilot_alternatives(material: list[dict], item_name: str) -> list[dict]:
-    found: list[dict] = []
-    seen: set[str] = set()
-    for m in material:
-        if m.get("source_type") != "independent":
-            continue
-        text = str(m.get("text") or "")
-        url = str(m.get("url") or "")
-        for block in re.findall(r"(?:Suggested companies|People also looked at)(.*?)(?:\n## |\Z)", text, flags=re.S):
-            for pat in (
-                r"###\s+([^\n]+)\n\s*([a-z0-9.-]+\.[a-z]{2,})[^\n]*\n\s*(\d\.\d)\s*\n\s*\(([^)]+)\)",
-                r"####\s+([^\n]+)\n\s*([a-z0-9.-]+\.[a-z]{2,})\s*\n\s*?\s*([^\n]+)\n\s*####\s*(\d\.\d)",
-            ):
-                for match in re.finditer(pat, block):
-                    g = [x.strip() for x in match.groups()]
-                    name, dom = g[0], g[1]
-                    rating, cnt = (g[2], g[3]) if re.match(r"^\d\.\d$", g[2]) else (g[3], g[2])
-                    quote = match.group(0).strip()
-                    key = name.lower()
-                    if key in seen or key == item_name.lower() or quote not in text:
-                        continue
-                    seen.add(key)
-                    found.append({
-                        "category": "alternative",
-                        "statement": f" ???????? ???????????? {item_name} ?? Trustpilot ?????? ?????? {name} ({dom}) ? ????????? {rating} ({cnt}).",
-                        "source_url": url,
-                        "quote": quote,
-                        "volatile": True,
-                    })
-    return found
-
 
 _STAGE1_RAW_LOG: list[dict] = []
 _STAGE1_DROPPED: list[dict] = []
@@ -937,15 +921,9 @@ from scripts.pipeline_guards import parse_json_resilient as _mc_parse_json
 # карусель gemini_dispatcher.py — без платного резервного API.
 MAX_JSON_RETRIES = 2
 
-# Необязательные секции, для которых JSON/структурные ошибки не повторяются:
-# одна попытка, затем фиксируемый пропуск секции (см. process_one). Транспортные
-# ошибки (HTTP 429/503, таймауты) обрабатывает gemini_dispatcher и это не касается.
-NO_JSON_RETRY_SECTIONS = frozenset({"alternative"})
-
-
 def _json_attempts_for(cat: str) -> int:
     """Общее число запросов секции при JSON/структурных ошибках."""
-    return 1 if cat in NO_JSON_RETRY_SECTIONS else MAX_JSON_RETRIES + 1
+    return MAX_JSON_RETRIES + 1
 
 
 def _raw_claims_count(parsed):
@@ -1068,7 +1046,6 @@ def _ask_pass_prompt(cat: str, foc: str, name: str, mat: list[dict]) -> str:
         "Write statement in Russian (1-2 calm sentences stating ONLY what is directly supported by quote, "
         "keeping all numbers, conditions, and examples; no marketing hype or first-person testing). "
         "Extract EVERY distinct verifiable fact with NO upper limit (one atomic fact per item). Take quote as 1-3 exact continuous sentences copied verbatim from a single paragraph. "
-        "For alternative claims include alternative_name: the exact candidate product name; do not infer independence from a directory listing. "
         "If a fact needs several non-contiguous fragments, split them into independent evidence_spans "
         "(1-4 fragments, each 1-3 exact sentences copied verbatim). Each fragment carries its own "
         "source_url — fragments may come from DIFFERENT sources when the fact is confirmed by several "
@@ -1206,8 +1183,7 @@ def _ask_pass(mat: list[dict], cat: str, foc: str, name: str, *, item_id: str = 
 
     # Все попытки истощились: изоляция сбоя только этой секции — результаты
     # уже обработанных секций не теряются (обрабатывается вызывателем).
-    # Потеря обязательной секции/структуры — не успешная карточка; необязательная
-    # секция alternative пропускается вызывателем без падения кандидата.
+    # Потеря обязательной секции/структуры — не успешная карточка.
     _STAGE1_SECTION_FAILURES[cat] = f"json_parse_or_structure_failure: {last_error}"
     retries = _json_attempts_for(cat) - 1
     raise RuntimeError(
@@ -1231,7 +1207,7 @@ def _ask_gemini_prompt(material) -> str:
 
 Верни только JSON следующей структуры:
 {"claims":[
- {"category":"capability|limit|pricing|audience|alternative|caveat",
+ {"category":"capability|limit|pricing|audience|caveat",
   "statement":"Точное краткое утверждение на русском",
   "source_url":"полный URL источника",
   "quote":"Дословная непрерывная цитата из источника",
@@ -1392,27 +1368,74 @@ def _gemini_dedup_key(page: dict, url: str) -> tuple:
     return canon_final, content_hash
 
 
-# PR 6: одинаковая техническая оболочка (SPA-shell) с HTTP 200 и одним SHA-256 тела,
-# полученная подряд с разных URL этого же кандидата, прекращает обход оставшихся страниц.
-# Порог — число подряд идущих одинаковых оболочек; длина и процент похожести не используются.
+# PR 6: повторяющийся пустой ответ (empty_content, HTTP 200) с одним непустым SHA-256 тела,
+# полученный подряд с разных URL этого же кандидата, прекращает обход оставшихся URL кандидата.
+# Учитываются все причины empty_content, включая text_too_short_* (как у AutoDraw).
+# Классификация text_too_short_* в js_only_shell НЕ меняется. Порог — число подряд идущих
+# одинаковых ответов; длина и процент похожести не используются.
 SHELL_REPEAT_STOP = 3
 SHELL_REPEAT_REASON = "repeated_identical_shell_response"
 
 
 def _shell_repeat_key(page: dict):
-    """SHA-256 тела страницы, если она HTTP 200 и классифицирована валидатором как техническая оболочка.
+    """Непустой SHA-256 тела, если страница HTTP 200 и content_status == empty_content.
 
-    Оболочка: content_status empty_content с признаком js_only_shell или html_heavy_empty_text.
-    Пустое тело (empty_page_text), HTTP-ошибки и полезные страницы ключа не дают.
+    Любой другой исход (valid_content, HTTP-ошибка, отсутствующий body_sha256) ключа не даёт и
+    сбрасывает серию в вызывающем коде.
     """
     from research.content_validator import EMPTY_CONTENT
     if page.get("target_http_status") != 200 or page.get("content_status") != EMPTY_CONTENT:
         return None
-    signals = page.get("empty_content_signals") or {}
-    if not (signals.get("js_only_shell") or signals.get("html_heavy_empty_text")):
-        return None
     sha = page.get("body_sha256")
     return sha if isinstance(sha, str) and sha else None
+
+
+_TEMPORAL_PHRASE_RE = re.compile(
+    r"holiday shipping|christmas delivery|last day to order|shipping deadline|"
+    r"valid (?:through|until|till)|limited-time|\bexpires?\b|"
+    r"праздничн\w* доставк|срок\w* заказа|действует до",
+    re.IGNORECASE,
+)
+_MONTH_RE = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+             r"|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+_CALENDAR_DATE_RE = re.compile(
+    rf"\b{_MONTH_RE}\.?\s+\d{{1,2}}(?!\d)"
+    rf"|\b\d{{1,2}}\s+{_MONTH_RE}\b"
+    r"|\b(?:0?[1-9]|1[0-2])/(?:0?[1-9]|[12]\d|3[01])\b",
+    re.IGNORECASE,
+)
+# Дата считается временным сроком только рядом с контекстом доставки, заказа или акции.
+_DATE_CONTEXT_RE = re.compile(
+    r"deliver|shipping|ship by|order|promo|sale|offer|deadline|доставк|заказ|акци|срок",
+    re.IGNORECASE,
+)
+
+
+def _is_temporally_sensitive(statement, quote) -> bool:
+    """True для явных сезонных/праздничных сроков и дедлайнов (EN/RU) в statement или quote.
+
+    Постоянные формулировки (возраст, бесплатная доставка без даты, числовые описания без
+    временного контекста) не срабатывают. None и нестроковые значения безопасны.
+    """
+    text = " ".join(s for s in (statement, quote) if isinstance(s, str) and s.strip())
+    if not text:
+        return False
+    if _TEMPORAL_PHRASE_RE.search(text):
+        return True
+    return bool(_CALENDAR_DATE_RE.search(text) and _DATE_CONTEXT_RE.search(text))
+
+
+def _claim_volatile(claim: dict, category, statement, quote) -> bool:
+    """Итоговый volatile: булев флаг модели, иначе категорийный default, плюс временной маркер.
+
+    Небулевые значения (например, строка "false") игнорируются и заменяются категорийным default.
+    """
+    model_value = claim.get("volatile")
+    if type(model_value) is bool:
+        model_volatile = model_value
+    else:
+        model_volatile = category in {"pricing", "limit"}
+    return model_volatile or _is_temporally_sensitive(statement, quote)
 
 
 def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
@@ -1474,6 +1497,15 @@ def _collect_run_pages(item: dict, record: dict, root: Path, run_id: str):
         base = {"run_id":run_id,"request_id":rid,"url":url,"requested_url":url,
                 "final_url":None,"target_http_status":None,"proxy_http_status":None,
                 "usable":False}
+        if not official_url_allowed(url, item["url"]):
+            # Внешний хост: запрос не выполняется, страница не становится источником.
+            results.append({**base,"status":"non_official_host","content_status":"not_fetched",
+                            "reason":"non_official_host_not_collected"})
+            if discovery:
+                discovery.update(url,fetch_status="excluded",exclusion_reason="non_official_host")
+                index -= 1
+            shell_run_key, shell_run_len = None, 0
+            continue
         if discovery:
             base.update(discovery.metadata(url))
             if not discovery.allowed(url):
@@ -1772,11 +1804,10 @@ def process_one(candidate_id: str | None = None):
 
         stage = "process"
         pass_specs = [
-            ("capability", {"official", "docs", "independent"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
+            ("capability", {"official", "docs"}, "concrete product capabilities, editing tools, captions/subtitles, transcription, voice/dubbing, AI generation, templates, screen recording, export options, supported formats, languages, platforms, APIs, or integrations (return 5-8 distinct atomic facts; quote may be any exact contiguous phrase, heading, or bullet item copied verbatim from the page)"),
             ("pricing", {"pricing", "official"}, "any pricing, free start, trial, billing model, per-seat charging, payment methods, currency, education plans, or credit refresh terms (even when exact dollar tiers are omitted)"),
             ("limit", {"pricing", "docs", "official"}, "any numeric, policy, input, or output scope limits, fair-use caps, minute allowances, non-rollover rules, fixed output counts (e.g. top 5 competitors, 10 ideas, 5 posts), required link types, no-signup constraints, or accuracy caveats; count an age range, a required external device/OS, or a missing-in-box part as a limit ONLY when the verbatim quote directly ties it to being able to use the product (ordinary specifications without such impact are not limits)"),
-            ("caveat", {"pricing", "docs", "official", "independent", "community"}, "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews"),
-            ("alternative", {"independent", "community"}, "any competing or similar product mentioned under Suggested companies, People also looked at, or in reviews (rating optional if absent)"),
+            ("caveat", {"pricing", "docs", "official"}, "caveats, billing complaints, bugs, and limitations stated on official or documentation pages"),
         ]
         combined_claims, gemini_result = [], {}
         prof = _active_profile()
@@ -1789,6 +1820,8 @@ def process_one(candidate_id: str | None = None):
         # к карточке, секции и попытке.
 
         for p_cat, p_types, p_foc in pass_specs:
+            # Новые запуски никогда не запрашивают community/independent, даже если профиль их перечислит.
+            p_types = set(p_types) & ACTIVE_SOURCE_TYPES
             p_mat = [m for m in material if m["source_type"] in p_types]
             if not p_mat:
                 continue
@@ -1828,7 +1861,6 @@ def process_one(candidate_id: str | None = None):
         # не для доказательности — доказательная часть — цитата-anchor).
         snippet_contexts = {page["url"]: {} for page in pages}
         accepted = []
-        alternative_diagnostics = []
         quote_match_exact = 0
         quote_match_fuzzy = 0
         # FIX-EVIDENCE-01 (Блок B/E): счётчики по типам совпадений цитат.
@@ -1975,25 +2007,6 @@ def process_one(candidate_id: str | None = None):
             if set(folded_quotes) <= existing_folded:
                 dropped_reasons["duplicate_quote"] += 1
                 continue
-            if category == "alternative":
-                from research.use_case_agent import classify_alternative
-                # Model supplies a candidate name, never an ownership verdict.
-                candidate_name = claim.get("alternative_name") or claim.get("name") or ""
-                source_checked_at = {
-                    p["url"]: p.get("fetched_at") or p.get("received_at")
-                    for p in pages if p.get("fetched_at") or p.get("received_at")
-                }
-                decision = classify_alternative(
-                    {"name":candidate_name, "exact_quote":quote, "source_url":url},
-                    item_name, item_name,
-                    {p["url"]:p["text"] for p in pages},
-                    official_sources={m["url"] for m in material if m["source_type"] in {"official","docs","pricing"}},
-                    source_checked_at=source_checked_at)
-                alternative_diagnostics.append(decision)
-                if decision["decision"] != "accepted":
-                    _STAGE1_DROPPED.append({"category":category, "statement":statement, **decision})
-                    dropped_reasons[decision["reason"]] = dropped_reasons.get(decision["reason"],0)+1
-                    continue
             for _r in span_records:
                 _su = _r.get("source_url") or url
                 if _fold_text(_r["normalized_quote"]) not in [
@@ -2041,9 +2054,7 @@ def process_one(candidate_id: str | None = None):
                 # итоговую claim-структуру (всё evidence_spans тоже).
                 "ambiguous_quote": any(
                     r.get("ambiguous_quote") for r in span_records),
-                "volatile": bool(
-                    claim.get("volatile", category in {"pricing", "limit"})
-                )
+                "volatile": _claim_volatile(claim, category, statement, quote),
             })
 
         raw_sources = _build_raw_sources(pages, snippets_by_url, snippet_contexts, item)
@@ -2170,7 +2181,6 @@ def process_one(candidate_id: str | None = None):
             "run_id": run_id,
             "fetch_results": fetch_results,
             "source_diagnostics": fetch_diagnostics,
-            "alternative_diagnostics": alternative_diagnostics,
             # Блок B/F: сводка по статусам получения.
             "fetch_summary": fetch_summary,
             "duplicate_text_pages_skipped": duplicate_text_count,
@@ -2292,18 +2302,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-def _extract_suggested_alternatives(text: str) -> list[tuple[str, str]]:
-    m = re.search(r"Suggested companies\s+(.{20,500}?)(?:Categories|Log in|Summary)", text, re.S | re.I)
-    if not m:
-        return []
-    chunk = re.sub(r"\s+", " ", m.group(1)).strip()
-    pairs = re.findall(r"([A-Za-z][A-Za-z0-9._-]{1,30})\s+([a-z0-9-]+\.(?:com|io|ai|pro|co|net|org))", chunk, re.I)
-    seen, out = set(), []
-    for name, dom in pairs:
-        k = dom.lower()
-        if k in seen:
-            continue
-        seen.add(k)
-        out.append((name, dom))
-    return out[:5]

@@ -34,6 +34,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from research import semantic_summary
 from scripts.approved_dataset import ApprovedDatasetError, canon_slug, load_approved_slugs
 from scripts.paths_cfg import mc_dataset
 
@@ -195,6 +196,11 @@ def classify_report(report, latest_run_id, run_started_at, decide=node_decide):
     svf = report.get("semanticVerifierFailed") is True
     if svf:
         return "unresolved", "semantic_verifier_failed"
+    # partial допустим: блокирует только отсутствие entailed по capability, что проверяет Quality Gate
+    # по supportedClaims. Неизвестный semantic_status не считается успехом.
+    sem_status = report.get("semantic_status")
+    if sem_status is not None and sem_status not in KNOWN_SEMANTIC_STATUSES:
+        return "unresolved", "semantic_status_unknown"
     verdict = decide({
         "seoDecision": report.get("seoDecision"),
         "qgDecision": report.get("qualityGateDecision"),
@@ -338,7 +344,6 @@ def run_batch(config, runner, registry, *, refill=True, decide=node_decide,
                     continue
                 wave_slugs.append(slug)
             if wave_slugs:
-                runner.prepare(wave_slugs)
                 if runner.run_draft(wave_slugs) != 0:
                     raise CriticalStageError("run-draft-pipeline failed")
                 for slug in wave_slugs:
@@ -459,21 +464,6 @@ class SubprocessRunner:
                "research.gemini_pipeline", "process-one", "--candidate-id", candidate_id]
         return subprocess.run(cmd, cwd=str(ROOT)).returncode
 
-    def prepare(self, slugs):
-        """Этап use-case (как раньше): статус + агент; сбой не останавливает запуск."""
-        status_file = self.data / "use-case-stage-status.json"
-        subprocess.run([self.python, "-u", "-m", "research.use_case_status", "init",
-                        str(status_file), *slugs], cwd=str(ROOT))
-        for slug in slugs:
-            proc = subprocess.run([self.python, "-u", "-m", "research.use_case_agent", slug],
-                                  cwd=str(ROOT), capture_output=True, text=True)
-            sys.stdout.write(proc.stdout or "")
-            run_id = subprocess.run([self.python, "-u", "-m", "research.use_case_status", "extract-run-id"],
-                                    input=proc.stdout or "", capture_output=True, text=True,
-                                    cwd=str(ROOT)).stdout.strip()
-            subprocess.run([self.python, "-u", "-m", "research.use_case_status", "record",
-                            str(status_file), slug, str(proc.returncode), run_id], cwd=str(ROOT))
-
     def run_draft(self, slugs):
         """Запуск конвейера ТОЛЬКО для явного списка slug волны.
 
@@ -570,6 +560,10 @@ STAGE_OK, STAGE_FAILED, STAGE_NOT_RUN, STAGE_UNKNOWN, STAGE_PENDING = (
     "ok", "failed", "not_run", "unknown", "pending")
 EDITORIAL_RETRY_CODE = "EDITORIAL_JSON_DECODE_ERROR"
 ALLOWED_VERDICTS = frozenset({"entailed", "inconclusive", "contradicted"})
+KNOWN_SEMANTIC_STATUSES = frozenset({
+    "not_required", "verified", "verified_zero_entailed", "partial",
+    "verifier_technical_failure", "all_rejected_pre_verifier",
+})
 RUN_STAGE_ARTIFACTS = ("discovery-manifest.json", "report.json", "source-materials.json",
                        "evidence-store-bundle.json", "semantic-assessments.json", "editorial.json",
                        "draft-report.json", "human-reviews.json")
@@ -655,6 +649,13 @@ def _stage_research(run_dir):
 
 
 def _stage_semantic(run_dir, bundle_claim_ids):
+    """Стадия semantic_verification по уникальным claim bundle.
+
+    ok        — все claim с пригодным вердиктом;
+    ok+partial — есть пригодные вердикты, часть claim assessment_failed/не оценена (статус partial);
+    failed    — ни одного пригодного вердикта, есть assessment_failed;
+    unknown   — нечитаемый/противоречивый файл, неизвестный вердикт, расхождение счётчиков.
+    """
     state, sem = _read_artifact(run_dir / "semantic-assessments.json")
     if state == "absent":
         return _absent_status(run_dir)
@@ -663,15 +664,27 @@ def _stage_semantic(run_dir, bundle_claim_ids):
     if bundle_claim_ids is None:
         return {"status": STAGE_UNKNOWN, "reason": "claims_unavailable"}
     assessments = sem["assessments"]
-    verdicts = {cid: (a.get("verdict") if isinstance(a, dict) else None) for cid, a in assessments.items()}
-    if any(v == "assessment_failed" for v in verdicts.values()):
-        return {"status": STAGE_FAILED, "code": "assessment_failed"}
-    if any(v not in ALLOWED_VERDICTS for v in verdicts.values()):
-        return {"status": STAGE_UNKNOWN, "reason": "verdict_unknown_or_invalid"}
-    if set(bundle_claim_ids) - set(verdicts):
-        return {"status": STAGE_UNKNOWN, "reason": "verdicts_incomplete"}
-    if not verdicts:
+    for a in assessments.values():
+        v = a.get("verdict") if isinstance(a, dict) else None
+        if v not in ALLOWED_VERDICTS and v != "assessment_failed":
+            return {"status": STAGE_UNKNOWN, "reason": "verdict_unknown_or_invalid"}
+    summary = semantic_summary.summarize_assessments(bundle_claim_ids, sem)
+    if summary["inconsistent"]:
+        return {"status": STAGE_UNKNOWN, "reason": "counts_inconsistent:" + str(summary["inconsistent_reason"])[:60]}
+    if summary["claim_count"] == 0:
         return {"status": STAGE_UNKNOWN, "reason": "assessments_empty"}
+    assessed = summary["claim_count"] - summary["unassessed_count"]
+    if assessed == 0:
+        if summary["assessment_failed_count"] > 0:
+            return {"status": STAGE_FAILED, "code": "assessment_failed"}
+        return {"status": STAGE_UNKNOWN, "reason": "verdicts_incomplete"}
+    if summary["unassessed_count"] > summary["assessment_failed_count"]:
+        # claim без вердикта и без записи об ошибке: неполный артефакт, не partial
+        return {"status": STAGE_UNKNOWN, "reason": "verdicts_incomplete"}
+    if summary["unassessed_count"] > 0:
+        return {"status": STAGE_OK, "partial": True,
+                "unassessed_count": summary["unassessed_count"],
+                "assessment_failed_count": summary["assessment_failed_count"]}
     return {"status": STAGE_OK}
 
 
@@ -759,7 +772,7 @@ def summarize_run(run_dir, *, run_id, expected_candidate_id=None):
     if claims_ok:
         _, sem = _read_artifact(run_dir / "semantic-assessments.json")
         assessments = sem.get("assessments") if isinstance(sem, dict) and isinstance(sem.get("assessments"), dict) else {}
-        confirmed = sum(1 for cid_ in claim_ids
+        confirmed = sum(1 for cid_ in dict.fromkeys(claim_ids)
                         if isinstance(assessments.get(cid_), dict) and assessments[cid_].get("verdict") == "entailed")
     blockers = _editorial_retry_blockers(stages, identity, rep, claims_ok, confirmed)
     retryable = (not blockers and stages["editorial"]["status"] == STAGE_FAILED

@@ -1,0 +1,1630 @@
+{
+  "schema_version": "1.0",
+  "item_id": "brand24",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2027-01-02T08:42:56Z",
+  "checked_at": "2027-01-02T08:47:02Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://brand24.com",
+      "title": "Brand24 - #1 AI Social Listening Tool",
+      "type": "official_website",
+      "retrieved_at": "2027-01-02T08:42:56Z",
+      "last_checked_at": "2027-01-02T08:42:56Z",
+      "http_status": 200,
+      "final_url": "https://brand24.com",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Brand24 - #1 AI Social Listening Tool"
+        },
+        {
+          "id": "s2",
+          "text": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more."
+        },
+        {
+          "id": "s3",
+          "text": "… Media Monitoring: Definition, Benefits & Strategy Best Media Monitoring Tools How to Track Media Mentions Copyrights © 2027 Brand24 Global, Inc. All rights reserved."
+        }
+      ],
+      "content_sha256": "8432b0a6204c622e1e5f842f09a294a0772d4b86c5ccdf4d7f0cd888a8654a8c"
+    },
+    {
+      "id": "src-002",
+      "url": "https://brand24.com/prices/",
+      "title": "Pricing and Plans | Brand24",
+      "type": "official_pricing",
+      "retrieved_at": "2027-01-02T08:42:56Z",
+      "last_checked_at": "2027-01-02T08:42:56Z",
+      "http_status": 200,
+      "final_url": "https://brand24.com/prices/",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… free 14-day trial! START FREE TRIAL Monthly Annually Up to 3 months free USD Individual Ideal for tracking a small brand $ 249 per month $ 199 per month, billed annually 3 keywords 2K mentions / mo 1 user Update every 12h AI Sentiment Analysis Team Ideal …"
+        },
+        {
+          "id": "s2",
+          "text": "… Brand Mentions Tool Brand Awareness Tracker EN EN ES PT FR Login Start Trial! Find your perfect plan Try our free 14-day trial! START FREE TRIAL Monthly Annually Up to 3 months free USD Individual Ideal for tracking a small brand $ 249 per month $ …"
+        },
+        {
+          "id": "s3",
+          "text": "… START FREE TRIAL Monthly Annually Up to 3 months free USD Individual Ideal for tracking a small brand $ 249 per month $ 199 per month, billed annually 3 keywords 2K mentions / mo 1 user Update every 12h AI Sentiment Analysis Team Ideal for startups and …"
+        }
+      ],
+      "content_sha256": "3af99eb1645ba2e90c84972c59d7495e7450d56228a9d511325e3e72b133a8dd"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "Brand24",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:42:56Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "pricing.paid_from",
+      "value": "$ 199 per month",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s3"
+      ],
+      "checked_at": "2027-01-02T08:42:56Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.trial",
+      "value": "14-day trial",
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2027-01-02T08:42:56Z",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s1"
+      ],
+      "checked_at": "2027-01-02T08:42:56Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "publisher",
+      "value": "Brand",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2027-01-02T08:42:56Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "purpose",
+      "value": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2027-01-02T08:42:56Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://brand24.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:42:56Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2027-01-02T08:43:28Z",
+    "profile": "creators",
+    "model_version": "gemini-helium",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "b2c7926b614eaf876a39222f9c9865b362cf5068fcbe532c828c947afcd7af79",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Brand24 provides access to mentions and insights across social media, news, blogs, videos, forums, podcasts, reviews, and other online platforms.",
+          "claims": [
+            "claim-001",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "According to the pricing page, it is intended for tracking small brands and startups.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Tracking brand mentions and gathering insights across social media, blogs, news, podcasts, forums, and reviews.",
+            "claims": [
+              "claim-006"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Provides coverage of mentions and insights across social media, news, blogs, videos, forums, podcasts, and reviews.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "According to the pricing page, features include AI sentiment analysis and keyword tracking.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Brand24 offers a 14-day trial. According to the pricing page, it is a paid service starting at $199 per month when billed annually.",
+          "claims": [
+            "claim-002",
+            "claim-003",
+            "claim-004"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Monitors mentions across diverse sources including social media, news, blogs, videos, forums, podcasts, and reviews.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Provides a 14-day trial to test the service.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "According to the pricing page, it is a paid service starting at $199 per month when billed annually.",
+            "claims": [
+              "claim-002",
+              "claim-004"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "When needing to track mentions and insights across multiple media channels including videos, blogs, podcasts, and reviews.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "According to the pricing page, when looking for a tool to track a small brand or startup.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "When a lower cost is needed, as the pricing page lists paid plans starting at $199 per month when billed annually.",
+            "claims": [
+              "claim-002",
+              "claim-004"
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Brand24 предоставляет доступ к упоминаниям и инсайтам в социальных сетях, новостях, блогах, видео, на форумах, в подкастах, отзывах и на других онлайн-платформах.",
+          "claims": [
+            "claim-001",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Согласно странице с тарифами, он предназначен для отслеживания небольших брендов и стартапов.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Отслеживание упоминаний бренда и сбор инсайтов в социальных сетях, блогах, новостях, подкастах, на форумах и в отзывах.",
+            "claims": [
+              "claim-006"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Обеспечивает охват упоминаний и инсайтов в социальных сетях, новостях, блогах, видео, на форумах, в подкастах и отзывах.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Согласно странице с тарифами, функции включают ИИ-анализ тональности и отслеживание ключевых слов.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Brand24 предлагает 14-дневный пробный период. Согласно странице с тарифами, это платный сервис стоимостью от $199 в месяц при годовой оплате.",
+          "claims": [
+            "claim-002",
+            "claim-003",
+            "claim-004"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Отслеживает упоминания в различных источниках, включая социальные сети, новости, блоги, видео, форумы, подкасты и отзывы.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Предоставляет 14-дневный пробный период для тестирования сервиса.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Согласно странице с тарифами, это платный сервис стоимостью от $199 в месяц при годовой оплате.",
+            "claims": [
+              "claim-002",
+              "claim-004"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Когда необходимо отслеживать упоминания и инсайты в нескольких медиаканалах, включая видео, блоги, подкасты и отзывы.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Согласно странице с тарифами, при поиске инструмента для отслеживания небольшого бренда или стартапа.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Когда нужна более низкая стоимость, так как на странице с тарифами указаны платные планы от $199 в месяц при годовой оплате.",
+            "claims": [
+              "claim-002",
+              "claim-004"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Brand24 надає доступ до згадок та інсайтів у соціальних мережах, новинах, блогах, відео, на форумах, у подкастах, відгуках та на інших онлайн-платформах.",
+          "claims": [
+            "claim-001",
+            "claim-006"
+          ]
+        },
+        "audience": [
+          {
+            "text": "Згідно зі сторінкою з тарифами, він призначений для відстеження невеликих брендів і стартапів.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "use_cases": [
+          {
+            "text": "Відстеження згадок бренду та збір інсайтів у соціальних мережах, блогах, новинах, подкастах, на форумах та у відгуках.",
+            "claims": [
+              "claim-006"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Забезпечує охоплення згадок та інсайтів у соціальних мережах, новинах, блогах, відео, на форумах, у подкастах і відгуках.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з тарифами, функції включають ШІ-аналіз тональності та відстеження ключових слів.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Brand24 пропонує 14-денний пробний період. Згідно зі сторінкою з тарифами, це платний сервіс вартістю від $199 на місяць за річної оплати.",
+          "claims": [
+            "claim-002",
+            "claim-003",
+            "claim-004"
+          ]
+        },
+        "advantages": [
+          {
+            "text": "Відстежує згадки в різних джерелах, включно із соціальними мережами, новинами, блогами, відео, форумами, подкастами та відгуками.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Надає 14-денний пробний період для тестування сервісу.",
+            "claims": [
+              "claim-003"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Згідно зі сторінкою з тарифами, це платний сервіс вартістю від $199 на місяць за річної оплати.",
+            "claims": [
+              "claim-002",
+              "claim-004"
+            ]
+          }
+        ],
+        "when_to_choose": [
+          {
+            "text": "Коли потрібно відстежувати згадки та інсайти в кількох медіаканалах, включно з відео, блогами, подкастами та відгуками.",
+            "claims": [
+              "claim-006"
+            ]
+          },
+          {
+            "text": "Згідно зі сторінкою з тарифами, під час пошуку інструмента для відстеження невеликого бренду або стартапу.",
+            "claims": [
+              "claim-002"
+            ]
+          }
+        ],
+        "when_alternative": [
+          {
+            "text": "Коли потрібна нижча вартість, оскільки на сторінці з тарифами вказані платні плани від $199 на місяць за річної оплати.",
+            "claims": [
+              "claim-002",
+              "claim-004"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": [],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: pricing.free_plan, platforms, audience, features",
+      "partially verified (hedged in the text): pricing.paid_from, pricing.type, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-006"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2027-01-02T08:46:47Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3.1-flash-lite",
+      "writer_model_version": "gemini-helium",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "b2c7926b614eaf876a39222f9c9865b362cf5068fcbe532c828c947afcd7af79",
+      "summary": {
+        "verified": 5,
+        "partially_verified": 6,
+        "unverified": 1,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 12
+      },
+      "critical_errors": [
+        {
+          "id": "pricing",
+          "kind": "unsupported",
+          "text": "pricing: the words it copied are not in the named quote - a model's own words are not proof"
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "pricing: remove it or leave the field empty ('not established') until a source confirms it; a new text version is checked again"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "Brand24 provides access to mentions and insights across social media, news, blogs, videos, forums, podcasts, reviews, and other online platforms.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-001",
+            "claim-006"
+          ],
+          "values": [
+            "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://brand24.com"
+          ],
+          "evidence_quote": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly lists the platforms mentioned in the statement.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "audience.1",
+          "section": "audience",
+          "lang": "en",
+          "text": "According to the pricing page, it is intended for tracking small brands and startups.",
+          "type": "audience_claim",
+          "types": [
+            "audience_claim"
+          ],
+          "critical": false,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            "$ 199 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://brand24.com/prices/"
+          ],
+          "evidence_quote": "Individual Ideal for tracking a small brand ... Team Ideal for startups",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page explicitly states the tool is ideal for small brands and startups.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Tracking brand mentions and gathering insights across social media, blogs, news, podcasts, forums, and reviews.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-006"
+          ],
+          "values": [
+            "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://brand24.com"
+          ],
+          "evidence_quote": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms the tool gathers insights across these specific platforms.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "Provides coverage of mentions and insights across social media, news, blogs, videos, forums, podcasts, and reviews.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim",
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-006"
+          ],
+          "values": [
+            "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://brand24.com"
+          ],
+          "evidence_quote": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews",
+          "checker_verdict": "supported",
+          "explanation": "The quote lists these specific platforms for mentions and insights.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.2",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the pricing page, features include AI sentiment analysis and keyword tracking.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            "$ 199 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://brand24.com/prices/"
+          ],
+          "evidence_quote": "3 keywords ... AI Sentiment Analysis",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page lists AI sentiment analysis and keyword tracking as features.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "Brand24 offers a 14-day trial. According to the pricing page, it is a paid service starting at $199 per month when billed annually.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [
+            "claim-002",
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-003",
+            "claim-004"
+          ],
+          "values": [
+            "14-day trial",
+            "$ 199 per month"
+          ],
+          "source_refs": [
+            "src-002#s2",
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://brand24.com/prices/"
+          ],
+          "evidence_quote": "",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page confirms the 14-day trial and the $199/month annual billing rate.",
+          "rule_notes": [
+            "the words it copied are not in the named quote - a model's own words are not proof"
+          ],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.1",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Monitors mentions across diverse sources including social media, news, blogs, videos, forums, podcasts, and reviews.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-006"
+          ],
+          "values": [
+            "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://brand24.com"
+          ],
+          "evidence_quote": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms monitoring across these sources.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "advantages.2",
+          "section": "advantages",
+          "lang": "en",
+          "text": "Provides a 14-day trial to test the service.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003"
+          ],
+          "writer_claims": [
+            "claim-003"
+          ],
+          "values": [
+            "14-day trial"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://brand24.com/prices/"
+          ],
+          "evidence_quote": "Try our free 14-day trial!",
+          "checker_verdict": "supported",
+          "explanation": "The quote confirms the availability of a 14-day trial.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "limitations.1",
+          "section": "limitations",
+          "lang": "en",
+          "text": "According to the pricing page, it is a paid service starting at $199 per month when billed annually.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-004"
+          ],
+          "values": [
+            "$ 199 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://brand24.com/prices/"
+          ],
+          "evidence_quote": "$ 199 per month, billed annually",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page confirms the starting price for annual billing.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.1",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "When needing to track mentions and insights across multiple media channels including videos, blogs, podcasts, and reviews.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim",
+            "platform_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-006"
+          ],
+          "values": [
+            "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://brand24.com"
+          ],
+          "evidence_quote": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews",
+          "checker_verdict": "supported",
+          "explanation": "The quote supports the utility of the tool for tracking these specific channels.",
+          "rule_notes": [
+            "an educational statement is at most partially verified by the product's own pages"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_to_choose.2",
+          "section": "when_to_choose",
+          "lang": "en",
+          "text": "According to the pricing page, when looking for a tool to track a small brand or startup.",
+          "type": "educational_claim",
+          "types": [
+            "educational_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002"
+          ],
+          "values": [
+            "$ 199 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://brand24.com/prices/"
+          ],
+          "evidence_quote": "Individual Ideal for tracking a small brand ... Team Ideal for startups",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page explicitly identifies these target audiences.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "when_alternative.1",
+          "section": "when_alternative",
+          "lang": "en",
+          "text": "When a lower cost is needed, as the pricing page lists paid plans starting at $199 per month when billed annually.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "editorial_interpretation"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-002"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-004"
+          ],
+          "values": [
+            "$ 199 per month"
+          ],
+          "source_refs": [
+            "src-002#s3"
+          ],
+          "source_urls": [
+            "https://brand24.com/prices/"
+          ],
+          "evidence_quote": "$ 199 per month, billed annually",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page confirms the annual billing rate.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "paid",
+          "evidence_values": [
+            "paid"
+          ],
+          "claim_ids": [
+            "claim-004"
+          ],
+          "status": "PARTIALLY_VERIFIED",
+          "critical": false,
+          "explanation": ""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Brand24 is a media monitoring and social listening tool that tracks brand mentions across social channels, blogs, and news.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://brand24.com"
+          ],
+          "evidence_quote": "Get instant access to mentions & insights across social media, news, blogs",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quote confirms these sources but does not explicitly define the tool as 'social listening' (though it is called an AI Social Listening Tool in src-001#s1).",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "medium",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "It helps creators measure reach, sentiment, and trend engagement across platforms in real time.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "UNVERIFIED",
+          "kind": "unsupported",
+          "claim_ids": [],
+          "writer_claims": [],
+          "values": [],
+          "source_refs": [],
+          "source_urls": [],
+          "evidence_quote": "",
+          "checker_verdict": "not_found",
+          "explanation": "No quote explicitly mentions measuring 'reach' or 'trend engagement' in real time.",
+          "rule_notes": [],
+          "confidence": "low",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 1,
+        "unverified": 1
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "audience.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "advantages.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "limitations.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.2",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_to_choose.2",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "when_alternative.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2027-01-02T08:47:02Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "b2c7926b614eaf876a39222f9c9865b362cf5068fcbe532c828c947afcd7af79",
+      "fact_check_version": 1,
+      "review_key": "1:b2c7926b614eaf87:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.1,
+          "explanation": "closest card: BuzzSumo, 9% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 13 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 10.0,
+          "explanation": "197 words, 9 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 10.0,
+          "explanation": "answers 6 of 6 questions of a visitor",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 10.0,
+          "explanation": "clear and concrete",
+          "issues": []
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 5 of 12 statements verified, 6 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: pricing: the words it copied are not in the named quote - a model's own words ar"
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 7.9,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: pricing: the words it copied are not in the named quote - a model's own words ar"
+        }
+      ],
+      "human_review": [],
+      "warnings": [],
+      "weak_criteria": [
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more",
+        "fix the Fact Checker's critical errors first"
+      ],
+      "similar_cards": [
+        {
+          "id": "buzzsumo",
+          "name": "BuzzSumo",
+          "similarity": 0.093,
+          "compared_with": "text"
+        },
+        {
+          "id": "memberful",
+          "name": "Memberful",
+          "similarity": 0.08,
+          "compared_with": "text"
+        },
+        {
+          "id": "feedhive",
+          "name": "FeedHive",
+          "similarity": 0.055,
+          "compared_with": "text"
+        },
+        {
+          "id": "subtitlebee",
+          "name": "SubtitleBee",
+          "similarity": 0.028,
+          "compared_with": "text"
+        },
+        {
+          "id": "kits-ai",
+          "name": "Kits.ai",
+          "similarity": 0.019,
+          "compared_with": "text"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/brand24/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/brand24/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/brand24/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2027-01-02T08:42:56Z",
+      "pages": [
+        {
+          "url": "https://brand24.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://brand24.com/prices/",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007"
+      ]
+    },
+    "controller": {
+      "item_id": "brand24",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2027-01-02T08:47:02Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REVISE",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:b2c7926b614e:eee209887226:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 84,
+        "parts": {
+          "facts": 67,
+          "value": 80,
+          "editing": 100,
+          "originality": 91,
+          "technical": 100,
+          "structure": 100
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "fact_errors",
+          "route": "revise",
+          "severity": "blocking",
+          "text": "pricing: the words it copied are not in the named quote - a model's own words are not proof",
+          "action": "a new text version without the unsupported / wrong statements"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "a new text version without the unsupported / wrong statements"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2027-01-02T08:42:56Z",
+          "sources": 2,
+          "claims": 7,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-helium",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3.1-flash-lite",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/brand24.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {
+        "requested": true,
+        "attempt": 1,
+        "for_version": 1,
+        "fact_base_sha256": "b2c7926b614eaf876a39222f9c9865b362cf5068fcbe532c828c947afcd7af79",
+        "requested_at": "2027-01-02T08:47:02Z",
+        "problems": [
+          "fact_errors: pricing: the words it copied are not in the named quote - a model's own words are not proof",
+          "fix the Fact Checker's critical errors first"
+        ]
+      },
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "created",
+      "target": "brand24"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://brand24.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://brand24.com/prices/",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "Brand24",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$ 199 per month",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.trial",
+        "value": "14-day trial",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "publisher",
+        "value": "Brand",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "purpose",
+        "value": "Get instant access to mentions & insights across social media, news, blogs, videos, forums, podcasts, reviews, and more.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://brand24.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:56Z",
+      "event": "status_changed",
+      "target": "brand24",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:28Z",
+      "event": "enrichment_saved",
+      "target": "brand24",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-helium",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2027-01-02T08:43:28Z",
+      "event": "status_changed",
+      "target": "brand24",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2027-01-02T08:46:47Z",
+      "event": "fact_check_saved",
+      "target": "brand24",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2027-01-02T08:47:02Z",
+      "event": "seo_review_saved",
+      "target": "brand24",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2027-01-02T08:47:02Z",
+      "event": "quality_decision",
+      "target": "brand24",
+      "new": {
+        "decision": "REVISE",
+        "score": 84
+      },
+      "reason": "Quality Controller (quality-1): fact_errors"
+    }
+  ]
+}

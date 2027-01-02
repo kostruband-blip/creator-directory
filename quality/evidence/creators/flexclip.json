@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "item_id": "flexclip",
+  "catalog": "creators",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2027-01-02T08:42:50Z",
+  "checked_at": "2027-01-02T08:47:02Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://www.flexclip.com",
+      "title": "AI Video Maker & Editor - Create with Templates & AI | FlexClip",
+      "type": "official_website",
+      "retrieved_at": "2027-01-02T08:42:50Z",
+      "last_checked_at": "2027-01-02T08:42:50Z",
+      "http_status": 200,
+      "final_url": "https://www.flexclip.com",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "AI Video Maker & Editor - Create with Templates & AI | FlexClip"
+        },
+        {
+          "id": "s2",
+          "text": "FlexClip is an AI-powered online video maker and editor. It helps anyone create videos faster with editable templates, powerful editing tools and AI. No steep learning curve. Try it free today."
+        }
+      ],
+      "content_sha256": "d5f8aef9278cb91444bff7a32526a1c78653755d4c0170607f27b99a4618aa91"
+    },
+    {
+      "id": "src-002",
+      "url": "https://www.flexclip.com/pricing.html",
+      "title": "Pricing - FlexClip",
+      "type": "official_pricing",
+      "retrieved_at": "2027-01-02T08:42:50Z",
+      "last_checked_at": "2027-01-02T08:42:50Z",
+      "http_status": 200,
+      "final_url": "https://www.flexclip.com/pricing.html",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [],
+      "content_sha256": "a2f49d02d6480ea1dcbc4ee282085d9f1c6087919f10dc189379238be58a368b"
+    },
+    {
+      "id": "src-003",
+      "url": "https://www.flexclip.com/about.html",
+      "title": "About FlexClip | AI-Powered Online Video Editor",
+      "type": "official_website",
+      "retrieved_at": "2027-01-02T08:42:50Z",
+      "last_checked_at": "2027-01-02T08:42:50Z",
+      "http_status": 200,
+      "final_url": "https://www.flexclip.com/about.html",
+      "available": true,
+      "language": "en-US",
+      "primary": true,
+      "published_at": null,
+      "snippets": [],
+      "content_sha256": "54f2669013502b0300974e6fea75622a39d5b23eff6a77ad4fef72887c520a6e"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "FlexClip",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:42:50Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "purpose",
+      "value": "FlexClip is an AI-powered online video maker and editor. It helps anyone create videos faster with editable templates, powerful editing tools and AI. No steep learning curve. Try it free today.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2027-01-02T08:42:50Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "url",
+      "value": "https://www.flexclip.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:42:50Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2027-01-02T08:42:50Z",
+      "pages": [
+        {
+          "url": "https://www.flexclip.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.flexclip.com/pricing.html",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://www.flexclip.com/about.html",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [
+        "pricing.type"
+      ],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003"
+      ]
+    },
+    "controller": {
+      "item_id": "flexclip",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2027-01-02T08:47:02Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:43cc81f06d39:1051d017ecfd:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "research_incomplete",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "required facts not confirmed: pricing.type",
+          "action": "research again: required facts are not confirmed"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "research again: required facts are not confirmed"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2027-01-02T08:42:50Z",
+          "sources": 3,
+          "claims": 3,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/flexclip.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "created",
+      "target": "flexclip"
+    },
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://www.flexclip.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://www.flexclip.com/pricing.html",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://www.flexclip.com/about.html",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "FlexClip",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "purpose",
+        "value": "FlexClip is an AI-powered online video maker and editor. It helps anyone create videos faster with editable templates, powerful editing tools and AI. No steep learning curve. Try it free today.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "url",
+        "value": "https://www.flexclip.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:42:50Z",
+      "event": "status_changed",
+      "target": "flexclip",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:47:02Z",
+      "event": "quality_decision",
+      "target": "flexclip",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): research_incomplete"
+    }
+  ]
+}

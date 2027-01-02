@@ -132,6 +132,14 @@ _NON_PRICE_FREE_RE = re.compile(
         r"\bбесплатн\w*[\s-]+доставл\w*",
         r"\bбесплатн\w*[\s-]+доставим\w*",
         r"\bдоставим\w*[\s-]+(?:\w+[\s-]+)?бесплатн\w*",
+        # Инвертированная русская доставка: «доставка [в/по/для …] бесплатная». Между словами
+        # не допускаются союзы и слова тарифа/плана, поэтому «доставка и бесплатный тариф»
+        # не затрагивается; «бесплатный тариф/план» после доставки тоже сохраняется.
+        r"\bдоставк\w*(?:[\s-]+(?!(?:и|или|а|но|тариф\w*|план\w*|подписк\w*)\b)[\w-]+){0,3}"
+        r"[\s-]+бесплатн\w*(?![\s-]+(?:тариф|план|подписк))",
+        # Хвостовой FREE в строке праздничного графика доставки («8:59pm PST / 11:59pm EST FREE»).
+        r"\d{1,2}:\d{2}\s*[ap]m\s+(?:pst|pdt|est|edt|cst|cdt|mst|mdt|utc|gmt)\s*/\s*"
+        r"\d{1,2}:\d{2}\s*[ap]m\s+(?:pst|pdt|est|edt|cst|cdt|mst|mdt|utc|gmt)\s+free\b",
         # Бесплатный возврат (англ.)
         r"\bfree[\s-]+returns?\b",
         r"\breturns?[\s-]+(?:are|is)[\s-]+free\b",
@@ -294,6 +302,9 @@ _PAID_PLANS_PATTERNS = (
     re.compile(r"есть\s+(?<!бес)платные", re.I),
     re.compile(r"предлагает\s+(?<!бес)платные", re.I),
     re.compile(r"продукт\s+предлагает\s+(?<!бес)платн", re.I),
+    # Платный тариф с периодом без слэша и без «per»: «$ 125 Year», «$ 1,495 Month».
+    # Валюта, сумма и период идут подряд; «$5 per month» и «$5/year» сюда не входят.
+    re.compile(r"[$€£]\s*\d[\d,]*(?:\.\d+)?\s+(?:year|month)s?\b", re.I),
 )
 
 # Платные дополнительные функции (paid_features): платные функции
@@ -568,6 +579,21 @@ _NEGATED_PRODUCT_FREE_PATTERNS = (
 SEMANTIC_ENTAILED = "entailed"
 SEMANTIC_CONTRADICTED = "contradicted"
 SEMANTIC_INSUFFICIENT = "insufficient"
+
+
+# Именованный платный тариф: название тарифа + ненулевая цена + явный период оплаты.
+# Используется ТОЛЬКО для freemium при уже подтверждённом бесплатном тарифе того же элемента.
+# Общее правило «$N per month» (paid_weak) НЕ меняется: см. test_period_with_per_or_slash_*.
+_NAMED_TIER_NAME_RE = re.compile(r"\b(?:pro|business|plus|premium|team|enterprise)\b", re.I)
+_NAMED_TIER_PRICE_RE = re.compile(r"\$\s*[1-9]|\b[1-9]\d*(?:[.,]\d+)?\s*(?:долл\w*|dollars?|usd)\b", re.I)
+_NAMED_TIER_PERIOD_RE = re.compile(
+    r"billed\s+(?:yearly|monthly|annually)\b"
+    r"|per\s+user\s*(?:/|per\s+)\s*(?:month|year)\b"
+    r"|/\s*user\s*/\s*(?:month|year)\b"
+    r"|\bв\s+месяц\b|\bв\s+год\b"
+    r"|ежегодн\w*\s+выставлен\w*\s+счет\w*|ежемесячн\w*\s+оплат\w*",
+    re.I,
+)
 
 
 def _has_any(patterns, text: str) -> bool:
@@ -868,6 +894,7 @@ def _classify_claim(fact: dict) -> dict:
         "product_subscription": False,
         "product_one_time": False,
         "negated_product_free": False,
+        "named_paid_tier": False,
     }
 
     if _has_any(_TRIAL_PATTERNS, text):
@@ -889,6 +916,10 @@ def _classify_claim(fact: dict) -> dict:
         signals["product_one_time"] = True
     if _has_any(_NEGATED_PRODUCT_FREE_PATTERNS, text):
         signals["negated_product_free"] = True
+    # Именованный платный тариф с ценой и периодом оплаты (см. _NAMED_TIER_*).
+    if (_NAMED_TIER_NAME_RE.search(text) and _NAMED_TIER_PRICE_RE.search(text)
+            and _NAMED_TIER_PERIOD_RE.search(text)):
+        signals["named_paid_tier"] = True
 
     # «Tax-Free Childcare» — льгота на оплату ухода, а не бесплатный продукт:
     # фраза убирается из проверки free и даёт только scope.
@@ -1112,6 +1143,7 @@ def _aggregate_signals(pricing: list) -> dict:
         "product_subscription": False,
         "product_one_time": False,
         "negated_product_free": False,
+        "named_paid_tier": False,
     }
     for fact in pricing:
         s = _classify_claim(fact)
@@ -1162,6 +1194,9 @@ def _classify_from_signals(signals: dict) -> str:
     if signals["free"]:
         if signals["paid_plans"] or signals["paid_features"]:
             # Бесплатный доступ + платные функции/тарифы → freemium.
+            return "freemium"
+        # Бесплатный тариф + именованный платный тариф с ценой и периодом оплаты → freemium.
+        if signals.get("named_paid_tier"):
             return "freemium"
         return "free"
 
@@ -1236,28 +1271,14 @@ def detect_price(raw, facts):
     _trusted_price_tier() вызывается только внутри classify_price() как
     вето-проверка, а не как ранний приоритетный источник результата.
 
-    Приоритет:
-    1. Противоречие по всем допустимым pricing-claims: подтверждённая
-       бесплатность всего продукта + подтверждённая обязательная оплата
-       → unknown — независимо от slug.
-    2. Строгая классификация по подтверждённым pricing-claims
-       (classify_price: агрегация сигналов + вето price_tier).
+    Противоречие «подтверждённая бесплатность всего продукта + подтверждённая
+    обязательная оплата» → unknown, независимо от slug, обрабатывает
+    _classify_from_signals() внутри classify_price(): это тот же набор
+    допустимых claims и те же агрегированные сигналы, поэтому отдельная
+    предварительная агрегация здесь не нужна.
 
     Запрещён дефолт paid.
     """
-    # Допустимые pricing-claims (общая агрегация для всех этапов).
-    pricing = _admissible_pricing_claims(facts)
-
-    # 1. Противоречие: подтверждённая бесплатность всего продукта +
-    #    подтверждённая обязательная оплата → unknown, независимо от
-    #    slug.
-    free_any = any(_classify_claim(f)["free"] for f in pricing)
-    mandatory_any = any(
-        _classify_claim(f)["mandatory_payment"] for f in pricing)
-    if free_any and mandatory_any:
-        return "unknown"
-
-    # 2. Строгая классификация по claims (агрегация + вето price_tier).
     return classify_price(facts)
 
 

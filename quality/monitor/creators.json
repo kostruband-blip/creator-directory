@@ -492,11 +492,128 @@
       "final_url": "https://www.heygen.com/",
       "http_status": 200,
       "ok": true
+    },
+    "hootsuite": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://www.hootsuite.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "ideogram": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://ideogram.ai/",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://ideogram.ai/",
+      "http_status": 200,
+      "ok": false
+    },
+    "impact": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://impact.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "invideo": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://invideo.io/",
+      "http_status": 200,
+      "ok": true
+    },
+    "jasper": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://www.jasper.ai/",
+      "http_status": 200,
+      "ok": true
+    },
+    "kapwing": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://www.kapwing.com/",
+      "http_status": 200,
+      "ok": true
+    },
+    "keyword-tool": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://keywordtool.io/youtube",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://keywordtool.io/youtube",
+      "http_status": 200,
+      "ok": false
+    },
+    "kling": {
+      "action": "UPDATE_REQUIRED",
+      "changes": [
+        {
+          "kind": "url_moved",
+          "new": "https://kling.ai/",
+          "target": "https://klingai.com/"
+        }
+      ],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://kling.ai/",
+      "http_status": 200,
+      "ok": true
+    },
+    "ko-fi": {
+      "action": "RECHECK_REQUIRED",
+      "changes": [
+        {
+          "kind": "not_checked",
+          "new": 200,
+          "target": "https://ko-fi.com/",
+          "why": "CAPTCHA / bot check: not bypassed, no more requests to this site"
+        }
+      ],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://ko-fi.com/",
+      "http_status": 200,
+      "ok": false
+    },
+    "kokoro": {
+      "action": "NO_ACTION",
+      "changes": [],
+      "checked_at": "2027-01-02T08:47:05Z",
+      "failures": 0,
+      "final_url": "https://github.com/hexgrad/kokoro",
+      "http_status": 200,
+      "ok": true
     }
   },
   "monitor_version": "monitor-1",
   "pages": {
-    "checked_at": "2026-12-30T08:46:57Z",
+    "checked_at": "2027-01-02T08:47:05Z",
     "duplicates": [],
     "issues": {},
     "language_gaps": {},
@@ -531,6 +648,13 @@
       "duplicates": 0,
       "pages_with_issues": 0,
       "problem_cards": 7
+    },
+    {
+      "avg_score": 81.8,
+      "date": "2027-01-02",
+      "duplicates": 0,
+      "pages_with_issues": 0,
+      "problem_cards": 12
     }
   ]
 }

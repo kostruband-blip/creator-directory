@@ -7,7 +7,7 @@ research  — полнота исследования, вычисляется п
 CLI:
   python3 -m research.use_case_status init   <status_file> <slug> [<slug> ...]
   python3 -m research.use_case_status record <status_file> <slug> <exit_code> [<run_id>]
-  python3 -m research.use_case_status extract-run-id   (stdin: stdout use_case_agent)
+  python3 -m research.use_case_status extract-run-id   (stdin: stdout with UC_RUN_ID lines)
 
 Запись статусного файла атомарная (tmp + os.replace) и выполняется под
 блокировкой flock, чтобы параллельные batch не теряли записи друг друга.
@@ -100,7 +100,7 @@ def research_for_run(slug: str, run_id: str | None, data_root: Path) -> dict:
 
 
 def extract_run_id(stdout_text: str) -> str:
-    """Извлекает UC_RUN_ID=<run_id> из stdout use_case_agent.
+    """Извлекает UC_RUN_ID=<run_id> из текстового вывода.
 
     Отсутствие строки, пустое значение, невалидный формат и конфликтующие дубли
     дают пустую строку (fail-closed). Одинаковые повторы допустимы.
@@ -146,7 +146,7 @@ def init_statuses(status_file: Path, slugs: list[str]) -> None:
 def record(status_file: Path, slug: str, exit_code: int, data_root: Path, run_id: str | None = None) -> None:
     execution = {"status": "succeeded" if exit_code == 0 else "failed",
                  "exit_code": int(exit_code),
-                 "failure_reason": None if exit_code == 0 else f"use_case_agent exited with code {exit_code}"}
+                 "failure_reason": None if exit_code == 0 else f"use-case stage exited with code {exit_code}"}
     if exit_code != 0:
         research = {"run_id": run_id, "status": "failed", "reason": "execution_failed", **_EMPTY}
     else:
@@ -161,7 +161,7 @@ def main(argv: list[str]) -> int:
         init_statuses(Path(argv[1]), argv[2:])
         return 0
     if len(argv) == 1 and argv[0] == "extract-run-id":
-        # stdin: stdout use_case_agent -> печатает валидный run_id или пусто
+        # stdin: текстовый вывод -> печатает валидный run_id или пусто
         print(extract_run_id(sys.stdin.read()))
         return 0
     if len(argv) in (4, 5) and argv[0] == "record":

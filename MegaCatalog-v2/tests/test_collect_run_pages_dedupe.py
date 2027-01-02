@@ -24,9 +24,9 @@ PROSE = (
     "The service sends weekly summaries and alerts about risky conversations to the family."
 )
 URL_A = "https://a.example/one"
-URL_B = "https://b.example/two"
-URL_C = "https://c.example/three"
-URL_D = "https://d.example/four"
+URL_B = "https://a.example/two"
+URL_C = "https://a.example/three"
+URL_D = "https://a.example/four"
 TEXT_A = PROSE + " " + URL_A
 TEXT_B = PROSE + " " + URL_B
 TEXTS = {URL_A: TEXT_A, URL_B: TEXT_B, URL_C: TEXT_B, URL_D: TEXT_A}

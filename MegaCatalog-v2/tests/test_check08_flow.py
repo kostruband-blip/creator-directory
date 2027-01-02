@@ -18,7 +18,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research import automatic_pipeline as ap, gemini_pipeline as gp
 from research.content_validator import classify_page
 from research.source_materials import load_run_materials
-from research.use_case_agent import classify_alternative
 
 URL = "https://product.example/about"
 TEXT = "The product provides documented educational tools and exercises for families. " * 35
@@ -260,18 +259,6 @@ class FlowTests(unittest.TestCase):
                 trusted,_=trusted_claim_ids(bundle,root)
                 self.assertEqual(trusted,set())
 
-    def test_rejected_use_case_fetches_are_archived_too(self):
-        from research.use_case_agent import _collect_pages
-        with tempfile.TemporaryDirectory() as d, self.transport(), mock.patch("research.use_case_agent._SUBPATHS",[]):
-            root=Path(d)
-            pages=_collect_pages(URL,{"sources":[{"url":URL}]},run_dir=root)
-            self.assertEqual(pages,[])
-            records=[json.loads(line) for line in (root/"raw-http/index.jsonl").read_text().splitlines()]
-            self.assertEqual(len(records),2)
-            self.assertTrue(all(record["usable"] is False for record in records))
-            diagnostics=json.loads((root/"use-case-fetch-results.json").read_text())
-            self.assertEqual(diagnostics[0]["content_status"],"soft_404")
-
     def test_archive_durability_failure_is_not_reclassified_as_network_failure(self):
         from scripts.atomic_io import DurabilityError
         with tempfile.TemporaryDirectory() as d, self.transport(), \
@@ -292,76 +279,6 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(page["target_http_status"],200)
         self.assertEqual(page["_attempt_pages"][0]["raw_bytes"],data)
         self.assertEqual(page["_attempt_pages"][0]["outcome"],"response_rejected")
-
-
-
-class AlternativeTests(unittest.TestCase):
-    def classify(self,name,relationship,quote=None,item="DragonBox"):
-        quote=quote or name+" is an alternative to "+item+"."
-        source={"https://official.example":relationship+"\n"+quote}
-        return classify_alternative({"name":name,"exact_quote":quote,"source_url":"https://official.example"},
-                                    item,item,source,official_sources=set(source))
-
-    def test_common_parent_products_require_two_bound_official_statements(self):
-        for name in ("Poio","Drops","Kahoot! Kids","Kahoot! Academy"):
-            with self.subTest(name=name):
-                result=self.classify(name,"DragonBox is a Kahoot! company. "+name+" is a product of Kahoot!.")
-                self.assertEqual(result["reason"],"same_company_product")
-                self.assertEqual(len(result["relationship_evidence"]),2)
-
-    def test_no_product_name_blacklist(self):
-        result=self.classify("Drops","Drops is a product of OtherOwner. DragonBox is a product of ParentOwner.")
-        self.assertEqual(result["decision"],"accepted")
-
-    def test_explicit_feature_white_label_and_partner_program(self):
-        for reason,sentence in (("own_feature","Studio is a feature of Platform."),
-                                ("white_label","Studio is a white-label solution for Platform."),
-                                ("partner_program","Studio is part of Platform partner program.")):
-            with self.subTest(reason=reason):
-                self.assertEqual(self.classify("Studio",sentence,item="Platform")["reason"],reason)
-
-    def test_independent_alternative_similar_name_integration_common_partner_preserved(self):
-        result=self.classify("Platform Studio","Platform Studio integrates with Platform. Both use VendorCloud and partner with VendorCo.",item="Platform")
-        self.assertEqual(result["decision"],"accepted")
-
-    def test_unverified_not_falsely_same_company(self):
-        result=self.classify("Other","Other integrates with DragonBox.",quote="Other integrates with DragonBox.")
-        self.assertEqual(result["reason"],"independence_unverified")
-        self.assertNotIn("relationship",result)
-
-    def test_third_party_directory_not_official_ownership_evidence(self):
-        source={"https://directory.example":"Other is a product of DragonBox."}
-        result=classify_alternative({"name":"Other","exact_quote":source[next(iter(source))],
-            "source_url":next(iter(source))},"DragonBox","DragonBox",source,official_sources=set())
-        self.assertEqual(result["reason"],"independence_unverified")
-
-    def test_primary_gemini_alternative_claims_use_shared_relationship_classifier(self):
-        quotes={"Poio":"Poio is an alternative to DragonBox.",
-                "IndependentTool":"IndependentTool is an alternative to DragonBox."}
-        content="DragonBox is a product of ParentCo. Poio is a product of ParentCo. "+" ".join(quotes.values())+" "+TEXT
-        class Queue:
-            def claim_next(self):
-                return {"candidate_id":"candidate","name":"DragonBox","url":URL,
-                        "discovered_data":{"source_record":{"id":"product"}}}
-            def set_status(self,*args,**kwargs):pass
-        claims=[{"category":"alternative","alternative_name":name,"source_url":URL,
-                 "quote":quote,"statement":name+" alternative"} for name,quote in quotes.items()]
-        with tempfile.TemporaryDirectory() as d, \
-             mock.patch.object(gp,"CandidateQueue",return_value=Queue()), \
-             mock.patch.object(gp,"app_data_root",return_value=Path(d)), \
-             mock.patch.object(gp,"_collect_candidate_urls",return_value=[URL]), \
-             mock.patch.object(gp,"_active_profile",return_value={"passes":[["alternative",["official"],"alternatives"]]}), \
-             mock.patch.object(gp,"_ask_pass",return_value=({"claims":claims},{"model":"mock"})), \
-             mock.patch("urllib.request.urlopen",side_effect=lambda *a,**k:Response(content.encode())):
-            gp._STAGE1_DROPPED.clear()
-            self.assertEqual(gp.process_one(),0)
-            root=next((Path(d)/"product/gemini-runs").iterdir())
-            report=json.loads((root/"report.json").read_text())
-            decisions={decision["candidate_name"]:decision for decision in report["alternative_diagnostics"]}
-            self.assertEqual(decisions["Poio"]["reason"],"same_company_product")
-            self.assertEqual(decisions["IndependentTool"]["decision"],"accepted")
-            bundle=json.loads((root/"evidence-store-bundle.json").read_text())
-            self.assertEqual([claim["statement"] for claim in bundle["claims"]],["IndependentTool alternative"])
 
 
 

@@ -145,7 +145,8 @@ BRS_PY="$MC_ROOT/.venv/bin/python"
 BRS="$MC_ROOT/scripts/batch_run_state.py"
 # Лимит попыток и пауза между повторами неуспешной заявки: cron запускается каждые 2 минуты,
 # без ограничения один сбой партии перезапускал бы её бесконечно (расход квот Gemini).
-BATCH_MAX_ATTEMPTS="${MC_BATCH_MAX_ATTEMPTS:-2}"
+# По умолчанию 1: после первого сбоя заявка сразу EXHAUSTED (без повтора через cooldown).
+BATCH_MAX_ATTEMPTS="${MC_BATCH_MAX_ATTEMPTS:-1}"
 BATCH_RETRY_COOLDOWN_SEC="${MC_BATCH_RETRY_COOLDOWN_SEC:-1800}"
 
 PREV=$(cat "$DONE" 2>/dev/null || true)
@@ -211,6 +212,11 @@ flock -n "$MC_DATA/megacatalog.lock" bash -c "
     \"$BRS_PY\" \"$BRS\" write \"$STATE_FILE\" \"$REQ_ID\" finished failed \"\$_attempt\" \$\$ || echo \"BATCH_STATE_ERROR: write finished/failed request_id=$REQ_ID\"
   fi
   echo \"BATCH_FINALIZE: request_id=$REQ_ID outcome=\$_run_outcome batch_rc=\$BATCH_RC publish_rc=\$_pub_rc\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  # Оповещение о сбое: только при outcome=failed; секреты берутся из окружения, не из argv.
+  # Код партии/публикации не меняется: вывод помощника уходит в журнал, его сбой не прерывает скрипт.
+  if [ \"\$_run_outcome\" != ok ]; then
+    \"$MC_ROOT/.venv/bin/python\" \"$MC_ROOT/scripts/batch_alert.py\" \"$REQ_ID\" \"${MC_CATALOG:-main}\" \"\$BATCH_RC\" \"\$_pub_rc\" 2>&1 | tee -a \"$MC_DATA/run-$REQ_ID.log\"
+  fi
   if [ \"\$BATCH_RC\" -ne 0 ]; then
     echo \"RUN_RESULT: failed batch_rc=\$BATCH_RC publish_rc=\$_pub_rc request_id=$REQ_ID\" | tee -a \"$MC_DATA/run-$REQ_ID.log\"
     exit \"\$BATCH_RC\"

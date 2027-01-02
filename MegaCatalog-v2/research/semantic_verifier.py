@@ -5,8 +5,58 @@ import sys
 from pathlib import Path
 from research.gemini_dispatcher import generate_content
 from scripts.atomic_io import atomic_replace
+from research.semantic_summary import summarize_assessments
 
 ALLOWED = {"entailed", "inconclusive", "contradicted"}
+
+# Файл машинного кода сбоя верификатора (читает run-draft-pipeline.mjs). Без текста исключений.
+ERROR_FILE_NAME = "semantic-verifier-error.json"
+UNKNOWN_ERROR_CODE = "unknown"
+# Точные классы исключений (сравнение `type(exc) is ...`). Реальные сбои gemini_dispatcher
+# уходят наружу как RuntimeError("All carousel cells failed") и RuntimeError("No ... keys/models").
+SAFE_ERROR_TYPES = frozenset({TimeoutError, OSError, ValueError, RuntimeError, KeyError, json.JSONDecodeError})
+SAFE_ERROR_CODES = ("TimeoutError", "OSError", "ValueError", "RuntimeError", "KeyError", "JSONDecodeError", "unknown")
+
+
+def error_code_for(exc: BaseException) -> str:
+    """Код из закрытого списка по точному типу исключения; иначе unknown. Текст не используется."""
+    t = type(exc)
+    return t.__name__ if t in SAFE_ERROR_TYPES else UNKNOWN_ERROR_CODE
+
+
+def _clear_error_code(run_dir: Path) -> None:
+    try:
+        (run_dir / ERROR_FILE_NAME).unlink()
+    except FileNotFoundError:
+        pass
+
+
+def _write_error_code(run_dir: Path, code: str) -> None:
+    safe = code if code in SAFE_ERROR_CODES else UNKNOWN_ERROR_CODE
+    atomic_replace(run_dir / ERROR_FILE_NAME, json.dumps({"code": safe}).encode("utf-8"))
+
+
+def _write_error_code_quietly(run_dir: Path, code: str) -> None:
+    try:
+        _write_error_code(run_dir, code)
+    except OSError:
+        pass  # каталога запуска нет: пайплайн прочитает unknown
+
+
+def _finalize_error_state(run_dir: Path, assessments: dict, failure_code) -> None:
+    """Пригодный вердикт есть — файла ошибки нет. Иначе — код первого сбоя (или unknown)."""
+    if assessments:
+        _clear_error_code(run_dir)
+    else:
+        _write_error_code(run_dir, failure_code or UNKNOWN_ERROR_CODE)
+
+
+def latest_run_dir(runs_root: Path):
+    """Тот же выбор, что в run-draft-pipeline.mjs: последний по имени каталог с evidence-store-bundle.json."""
+    if not runs_root.is_dir():
+        return None
+    names = sorted(p.name for p in runs_root.iterdir() if (p / "evidence-store-bundle.json").is_file())
+    return runs_root / names[-1] if names else None
 
 # Чанк размер для одного вызова generate_content. 8-10 claim на вызов keeps
 # ответ в пределах max_output_tokens и предотвращает обрыв JSON для карточек
@@ -176,11 +226,14 @@ def _read_existing(run_dir: Path) -> dict:
     }
 
 
-def _save(out_path: Path, model, counts, assessments, diagnostics=None):
+def _save(out_path: Path, model, counts, assessments, diagnostics=None, claim_ids=None):
     """Атомарная запись штатным scripts.atomic_io.atomic_replace (tmp -> fsync -> os.replace).
 
     При ошибке записи исключение поднимается до os.replace: на диске остаётся прежний
     файл целиком (старые вердикты и история), частичного JSON не возникает.
+
+    claim_ids — уникальные id claim текущего bundle. Если переданы, пишутся согласованные
+    счётчики claim_count / unassessed_count / assessment_failed_count (см. semantic_summary).
     """
     payload = {
         "model": model,
@@ -190,6 +243,11 @@ def _save(out_path: Path, model, counts, assessments, diagnostics=None):
         # счётчики — отдельно от контракта ClaimStatus.
         "diagnostics": diagnostics or {},
     }
+    if claim_ids is not None:
+        summary = summarize_assessments(claim_ids, payload)
+        payload["claim_count"] = summary["claim_count"]
+        payload["unassessed_count"] = summary["unassessed_count"]
+        payload["assessment_failed_count"] = summary["assessment_failed_count"]
     data = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
     if not atomic_replace(out_path, data):
         print(f"SEMANTIC_SAVE_DURABILITY_UNCONFIRMED file={out_path.name}", flush=True)
@@ -317,7 +375,7 @@ def _json_parses(raw_text) -> bool:
     return True
 
 
-def _retry_missing_verdicts(missing: list, ev_map: dict) -> tuple[dict, str | None, dict]:
+def _retry_missing_verdicts(missing: list, ev_map: dict, errors: list | None = None) -> tuple[dict, str | None, dict]:
     """Ровно один уровень дозапроса для пропущенных в батче claim.
 
     Пропущенные claim отправляются группами по <= RETRY_GROUP_SIZE; в промпт
@@ -347,6 +405,8 @@ def _retry_missing_verdicts(missing: list, ev_map: dict) -> tuple[dict, str | No
                 system_instruction="Return valid JSON only.",
             )
         except Exception as exc:
+            if errors is not None:
+                errors.append(error_code_for(exc))
             for cid in ids:
                 causes[cid] = f"retry_exception:{type(exc).__name__}"
             continue
@@ -363,6 +423,7 @@ def _retry_missing_verdicts(missing: list, ev_map: dict) -> tuple[dict, str | No
 
 
 def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
+    _clear_error_code(run_dir)
     bundle = json.loads((run_dir / "evidence-store-bundle.json").read_text(encoding="utf-8"))
     # AUD-09: schema gate до использования содержимого.
     from scripts.schema_version import validate_artifact_version
@@ -412,12 +473,14 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     model_used = state["model"]
     # Конфликтующие повторы без валидного вердикта в модель не отправляются.
     pending = [c for c in claims if c["id"] not in assessments and c["id"] not in conflicts]
+    failure_code = None  # код первого сбоя чанка/дозапроса в этом прогоне
     summary = (f"dropped_foreign={foreign_dropped} duplicate_claims={repeats} "
                f"conflicting_claims={len(conflicts)}")
 
     if not pending:
         if normalized:
-            _save(out_path, model_used, counts, assessments, diagnostics)
+            _save(out_path, model_used, counts, assessments, diagnostics, claim_ids=ids)
+        _finalize_error_state(run_dir, assessments, failure_code)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): all claims already assessed "
             f"({len(assessments)}) {summary} -> {out_path.name}",
@@ -440,6 +503,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
                 system_instruction="Return valid JSON only.",
             )
         except Exception as exc:
+            failure_code = failure_code or error_code_for(exc)
             # FIX-EVIDENCE-01 (Блок C): сбой чанка не роняет прогон —
             # claim чанка отмечены assessment_failed (диагностика, не
             # ClaimStatus), остальные чанки продолжаются.
@@ -450,7 +514,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
                      "reason": f"chunk_error:{type(exc).__name__}:{str(exc)[:200]}"},
                     diagnostics.get(cid),
                 )
-            _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics)
+            _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics, claim_ids=ids)
             print(
                 f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
                 f"{start // CHUNK_SIZE + 1} error {type(exc).__name__} — "
@@ -469,7 +533,10 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
         missing = [c for c in chunk if c["id"] not in by_id]
         retry_causes = {}
         if missing and len(chunk) > 1:
-            retry_by_id, retry_model, retry_causes = _retry_missing_verdicts(missing, ev_map)
+            retry_errors: list = []
+            retry_by_id, retry_model, retry_causes = _retry_missing_verdicts(missing, ev_map, errors=retry_errors)
+            if retry_errors:
+                failure_code = failure_code or retry_errors[0]
             by_id = {**by_id, **retry_by_id}
             model_used = retry_model or model_used
 
@@ -494,7 +561,7 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
             chunk_ok += 1
 
         # Сохраняем после каждого успешного чанка (добор при повторе).
-        _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics)
+        _save(out_path, model_used, _counts_of(assessments, ids), assessments, diagnostics, claim_ids=ids)
         print(
             f"{run_dir.parent.parent.name} ({run_dir.name}): chunk "
             f"{start // CHUNK_SIZE + 1} ({len(chunk)} claims, {chunk_ok} assessed) "
@@ -506,25 +573,51 @@ def verify_run_dir(run_dir: Path, force: bool = False) -> Path:
     # прогоне, получают диагностический статус not_assessed.
     diagnostics, diag_counts = _finalize_diagnostics(pending, assessments, diagnostics)
     counts = _counts_of(assessments, ids)
-    _save(out_path, model_used, counts, assessments, diagnostics)
+    _save(out_path, model_used, counts, assessments, diagnostics, claim_ids=ids)
     print(
         f"{run_dir.parent.parent.name} ({run_dir.name}): model={model_used} "
         f"counts={counts} assessed={len(assessments)} diagnostics={diag_counts} "
         f"{summary} -> {out_path.name}",
         flush=True,
     )
+    _finalize_error_state(run_dir, assessments, failure_code)
     return out_path
 
 
-def main() -> None:
-    argv = sys.argv[1:]
+def _parse_cli(argv: list) -> tuple:
     force = "--reverify" in argv
-    slugs = [a for a in argv if a != "--reverify"] or ["rev", "shotcut", "veed-io"]
+    run_id = None
+    slugs = []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--run":
+            if i + 1 >= len(argv):
+                raise SystemExit("semantic_verifier: --run requires a run id")
+            run_id = argv[i + 1]
+            if run_id in ("", ".", "..") or Path(run_id).name != run_id:
+                raise SystemExit("semantic_verifier: invalid run id")
+            i += 2
+            continue
+        if a != "--reverify":
+            slugs.append(a)
+        i += 1
+    return force, run_id, slugs or ["rev", "shotcut", "veed-io"]
+
+
+def main() -> None:
+    force, run_id, slugs = _parse_cli(sys.argv[1:])
     base = Path(os.environ.get("MC_DATA") or (Path(os.environ["LOCALAPPDATA"]) / "MegaCatalog-v2")) / "research"
     for slug in slugs:
-        runs = sorted((base / slug / "gemini-runs").iterdir())
-        if runs:
-            verify_run_dir(runs[-1], force=force)
+        runs_root = base / slug / "gemini-runs"
+        run_dir = runs_root / run_id if run_id else latest_run_dir(runs_root)
+        if run_dir is None:
+            continue
+        try:
+            verify_run_dir(run_dir, force=force)
+        except Exception as exc:
+            _write_error_code_quietly(run_dir, error_code_for(exc))
+            raise
 
 
 if __name__ == "__main__":

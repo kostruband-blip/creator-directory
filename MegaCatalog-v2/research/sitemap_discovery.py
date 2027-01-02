@@ -62,16 +62,18 @@ def _robots_failure_state(info):
     return "fetch_error", "unknown"  # схема, парсинг, программная ошибка: fail-closed без нового кода
 
 
-CATEGORIES = ("capability", "pricing", "limit", "audience", "alternative", "caveat")
+CATEGORIES = ("capability", "pricing", "limit", "audience", "caveat")
+# alternatives/comparison классифицируются, но не дают категории: категория alternative
+# из активного discovery удалена. Такие URL не попадают в fallback-пути и не получают targets.
 TYPE_CATEGORIES = {
     "homepage": ["capability", "audience"], "product_overview": ["capability", "audience"],
     "features": ["capability"], "pricing": ["pricing", "limit"], "plans": ["pricing", "limit"],
     "limits": ["limit", "caveat"], "faq": ["limit", "pricing", "caveat"],
     "documentation": ["capability", "limit"], "help_center": ["limit", "caveat"],
-    "integrations": ["capability"], "alternatives": ["alternative"], "comparison": ["alternative"],
+    "integrations": ["capability"], "alternatives": [], "comparison": [],
     "audience": ["audience"], "use_cases": ["audience", "capability"],
     "security": ["caveat"], "terms": ["caveat", "limit"], "privacy": ["caveat"],
-    "blog": [], "news": [], "careers": [], "community": [], "other": [], "unknown": [],
+    "blog": [], "news": [], "careers": [], "other": [], "unknown": [],
 }
 WORDS = {
     "blog": r"blog|articles?|journal", "news": r"news|press", "careers": r"careers?|jobs?",
@@ -85,7 +87,6 @@ WORDS = {
     "comparison": r"comparisons?|compare|versus|vs", "audience": r"families|parents|students|teachers|teams|kids|children",
     "use_cases": r"use.cases?|workflows?|industries", "security": r"security|trust|compliance",
     "terms": r"terms|refund|returns?|delivery|payment", "privacy": r"privacy|gdpr",
-    "community": r"community|forum",
 }
 DEFAULTS = {
     "enabled": False, "max_sitemaps": 32, "max_sitemap_depth": 4,
@@ -683,6 +684,7 @@ class Discovery:
             "added_urls": [],
             "skipped_existing_urls": [],
             "skipped_covered_suffixes": [],
+            "skipped_unclassified_suffixes": [],
             "reason": "",
         }
         if not self.config.get("profile_paths"):
@@ -696,8 +698,6 @@ class Discovery:
             self.event("profile_paths_fallback", fallback_reason=diag["reason"], **{k: v for k, v in diag.items() if k != "reason"})
             return diag
         added_per_cat = {c: 0 for c in uncovered}
-        generic_added = 0
-        max_generic = 2
         for suffix in (suffixes or []):
             s = str(suffix or "").strip()
             if not s:
@@ -713,15 +713,16 @@ class Discovery:
             kind, _score, _reasons = classify(norm)
             targets = [c for c in TYPE_CATEGORIES.get(kind, []) if c in added_per_cat and added_per_cat[c] < max_per_category]
             if not targets:
-                if not TYPE_CATEGORIES.get(kind) and uncovered and generic_added < max_generic:
-                    targets = uncovered[:1]
-                    generic_added += 1
-                    fallback_kind = "uncovered_category_generic_probe"
+                if not TYPE_CATEGORIES.get(kind):
+                    # Неклассифицированный или неинформационный путь (/collections, /categories,
+                    # /alternatives, /comparison, blog, news) не получает категорию. Прежний
+                    # generic probe назначал его первой непокрытой категории по алфавиту,
+                    # что для alternative давало фиктивные targets.
+                    diag["skipped_unclassified_suffixes"].append(s)
                 else:
                     diag["skipped_covered_suffixes"].append(s)
-                    continue
-            else:
-                fallback_kind = "uncovered_category_fallback"
+                continue
+            fallback_kind = "uncovered_category_fallback"
             self.add(candidate, "profile_path", base)
             existing_urls.add(norm)
             diag["added_urls"].append({"url": norm, "targets": targets, "reason": fallback_kind})

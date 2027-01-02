@@ -17,26 +17,6 @@ def _no_network(*_a, **_k):
     raise AssertionError("network access attempted")
 
 
-class SavedRunPagesTests(unittest.TestCase):
-    def test_no_http_when_raw_index_missing(self):
-        from research import use_case_agent
-        with tempfile.TemporaryDirectory() as d:
-            run = Path(d) / "20261228-000000-000001"
-            run.mkdir()
-            (run / "source-materials.json").write_text(json.dumps([{
-                "url": "https://example.test/a", "requested_url": "https://example.test/a",
-                "final_url": "https://example.test/a", "text": "x" * 500, "usable": True,
-                "request_id": "r1", "run_id": run.name,
-                "raw_http": {"request_id": "r1", "sha256": "0" * 64, "body_file": "missing.body"},
-            }]), encoding="utf-8")
-            with mock.patch("urllib.request.urlopen", side_effect=_no_network), \
-                 mock.patch("research.gemini_pipeline._fetch_with_fallback", side_effect=_no_network):
-                pages, diag = use_case_agent._pages_from_saved_run(run)
-            self.assertEqual(pages, [])
-            self.assertEqual(diag["materials_loaded"], 0)
-            self.assertTrue(diag["rejected"], "unverifiable material must be rejected with a reason")
-
-
 class EditorialDisclosureTests(unittest.TestCase):
     def _run(self, use_cases_payload, run_name="20261228-000000-000002"):
         from research import editorial_writer

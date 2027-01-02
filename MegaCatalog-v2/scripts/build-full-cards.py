@@ -415,11 +415,51 @@ def detect_cat(raw):
             best_cat, best_score = key, score
     return best_cat
 
+# Служебная строка версии из card-composer.ts (summary CardVersion):
+#   "<name>: draft vN (X supported, Y unverified claims)."
+# Распознаётся только этот шаблон; обычный текст со словами draft/supported/unverified не совпадает.
+_SERVICE_SUMMARY_RE = re.compile(
+    r"^.*:\s*draft\s+v\d+\s*\(\s*\d+\s+supported,\s*\d+\s+unverified\s+claims?\s*\)\.?\s*$",
+    re.IGNORECASE | re.DOTALL,
+)
+# Явно неподтверждённые статусы факта. Отсутствие статуса (после фильтрации экспорта) не исключает факт.
+_UNCONFIRMED_FACT_STATUSES = frozenset({
+    "unverified", "unsupported", "not_supported", "rejected", "contradicted",
+    "expired", "stale", "pending", "unknown",
+})
+
+def _is_service_summary(text):
+    return bool(_SERVICE_SUMMARY_RE.match(text or ""))
+
+def _capability_statement(facts):
+    for f in facts:
+        if f.get("category") != "capability":
+            continue
+        statement = str(f.get("statement") or "").strip()
+        if not statement:
+            continue
+        status = f.get("status")
+        if isinstance(status, str) and status.strip().lower() in _UNCONFIRMED_FACT_STATUSES:
+            continue
+        return statement
+    return ""
+
 def clean_lead(raw, facts):
-    lead = str((raw.get("editorial") or {}).get("lead") or raw.get("summary") or "").strip()
-    if lead and "позиция каталога" not in lead.lower():
-        return lead
-    return str(next((f.get("statement") for f in facts if f.get("category") == "capability"), facts[0].get("statement") if facts else "")).strip()
+    """Публичный лид: editorial.lead -> summary -> подтверждённое capability -> CardDataError.
+
+    Служебная строка версии (draft vN ... claims) никогда не становится лидом.
+    """
+    ed = raw.get("editorial")
+    ed = ed if isinstance(ed, dict) else {}
+    for candidate in (ed.get("lead"), raw.get("summary")):
+        text = str(candidate or "").strip()
+        if not text or _is_service_summary(text) or "позиция каталога" in text.lower():
+            continue
+        return text
+    statement = _capability_statement(facts)
+    if statement:
+        return statement
+    raise CardDataError("no_public_lead")
 
 def fact_date(f):
     sd = f.get("sourceDate") or f.get("source_date")
@@ -688,8 +728,9 @@ for raw in ds.get("items") or []:
         if _ed_cons is not None and not isinstance(_ed_cons, list):
             _note_optional(slug, "editorial.tradeoffs", f"invalid_type:{type(_ed_cons).__name__}", seen)
             _ed_cons = None
-        pros = _ed_pros or [f.get("statement") for f in caps[:3]]
-        cons = _ed_cons or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]]
+        # Обязательны только capability; пустые списки показываются явной меткой, а не пустым блоком.
+        pros = _ed_pros or [f.get("statement") for f in caps[:3]] or ["Нет данных"]
+        cons = _ed_cons or [f.get("statement") for f in (cavs + [x for x in facts if x.get("category") == "limit"])[:3]] or ["Нет данных"]
         parts = [
             f'<nav class="mc-crumb"><a href="/ru/">← Все инструменты</a><span class="mc-crumb-sep">›</span><span>{esc(CAT_LBL.get(cat, cat))}</span></nav><main>',
             f'<div class="badges"><span class="b">{esc(CAT_LBL.get(cat, cat))}</span><span class="b p-{price}">{esc(PRICE_LBL[price])}</span></div>',
@@ -734,11 +775,21 @@ for raw in ds.get("items") or []:
                 f'<li>{esc(f.get("statement"))} <span class="meta">({esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "official", "источник"))})</span></li>'
                 for f in caps
             ) + "</ul>")
+        # Тарифы и лимиты необязательны: отсутствие показываем метками «Неизвестно» / «Нет данных».
+        _price_facts = [f for f in pr_rows if f.get("category") == "pricing"]
+        _limit_facts = [f for f in pr_rows if f.get("category") == "limit"]
         if pr_rows:
-            parts.append("<h2>Тарифы и лимиты</h2><table><thead><tr><th>Тип</th><th>Условие</th><th>Источник</th></tr></thead><tbody>" + "".join(
+            _rows = "".join(
                 f'<tr><td>{"Лимит" if f.get("category")=="limit" else "Тариф"}</td><td>{esc(f.get("statement"))}</td><td>{esc(SRC_LBL.get(f.get("sourceType") or f.get("source_type") or "pricing", "источник"))}</td></tr>'
                 for f in pr_rows
-            ) + "</tbody></table>")
+            )
+            if not _price_facts:
+                _rows = f'<tr><td>Тариф</td><td>{esc(PRICE_LBL[price])}</td><td>—</td></tr>' + _rows
+            if not _limit_facts:
+                _rows += '<tr><td>Лимит</td><td>Нет данных</td><td>—</td></tr>'
+            parts.append("<h2>Тарифы и лимиты</h2><table><thead><tr><th>Тип</th><th>Условие</th><th>Источник</th></tr></thead><tbody>" + _rows + "</tbody></table>")
+        else:
+            parts.append(f'<h2>Тарифы и лимиты</h2><p class="meta">Тариф: {esc(PRICE_LBL[price])} · Лимиты: Нет данных</p>')
         if cavs:
             parts.append("<h2>Оговорки и отзывы пользователей</h2>")
             for f in cavs:
@@ -971,6 +1022,34 @@ def _mc_translate_batch(texts, target_lang):
         cache_p.write_text(_json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {t: lang_map.get(keys[t], t) for t in uniq}
 
+def _mc_translate_page_text(page, lang_code):
+    """Переводит русские текстовые узлы страницы одним проходом.
+
+    Узлы собираются из исходной страницы, уникальные тексты уходят в _mc_translate_batch
+    одним вызовом, результат подставляется однократной заменой. Уже переведённый текст
+    повторно не отправляется и не сканируется.
+    """
+    import re as _re
+    _pat = _re.compile(r'>([^<>]*[А-Яа-яЁё][^<>]*)<')
+    _segs = []
+    for _raw in _pat.findall(page):
+        _s = _raw.strip()
+        if _s and "{" not in _s and _s not in _segs:
+            _segs.append(_s)
+    if not _segs:
+        return page
+    _tr = _mc_translate_batch(_segs, lang_code)
+
+    def _sub(m):
+        _inner = m.group(1)
+        _s = _inner.strip()
+        _dst = _tr.get(_s, _s) if "{" not in _s else _s
+        if not _dst or _dst == _s:
+            return m.group(0)
+        return ">" + _inner.replace(_s, _dst, 1) + "<"
+
+    return _pat.sub(_sub, page)
+
 # MC_I18N_POST_HOOK
 def _mc_build_i18n():
     import datetime as _dt, html as _html, os as _os, pathlib as _pl, re as _re
@@ -1084,41 +1163,8 @@ def _mc_build_i18n():
             for old_s, new_s in repls:
                 page = page.replace(old_s, new_s)
             if lang_code in ("uk", "en"):
-                _cds = _re.findall(r'<div class="cd">(.*?)</div>', page, flags=_re.S)
-                if _cds:
-                    _tr_cd = _mc_translate_batch(_cds, lang_code)
-                    page = _re.sub(
-                        r'(<div class="cd">)(.*?)(</div>)',
-                        lambda m: m.group(1) + _tr_cd.get(m.group(2), m.group(2)) + m.group(3),
-                        page,
-                        flags=_re.S,
-                    )
-                _nodes = [
-                    _t for _t in _re.findall(r'>([^<>]*[А-Яа-яЁё][^<>]*)<', page)
-                    if _t.strip() and "{" not in _t
-                ]
-                if _nodes:
-                    _tr_bl = _mc_translate_batch([_t.strip() for _t in _nodes], lang_code)
-                    for _src_t, _dst_t in _tr_bl.items():
-                        if _dst_t and _dst_t != _src_t:
-                            page = page.replace(f">{_src_t}<", f">{_dst_t}<")
-            if lang_code in ("uk", "en"):
-                _cds = _re.findall(r'<div class="cd">(.*?)</div>', page, flags=_re.S)
-                if _cds:
-                    _tr_cd = _mc_translate_batch(_cds, lang_code)
-                    page = _re.sub(
-                        r'(<div class="cd">)(.*?)(</div>)',
-                        lambda m: m.group(1) + _tr_cd.get(m.group(2), m.group(2)) + m.group(3),
-                        page,
-                        flags=_re.S,
-                    )
-                _item_blocks = _re.findall(r'<(p|li|h2|div class="verdict")>(.*?)</(?:p|li|h2|div)>', page, flags=_re.S)
-                _plain_texts = [b[1] for b in _item_blocks if _re.search(r'[А-Яа-яЁё]', b[1]) and "<a " not in b[1]]
-                if _plain_texts:
-                    _tr_bl = _mc_translate_batch(_plain_texts, lang_code)
-                    for _src_t, _dst_t in _tr_bl.items():
-                        if _dst_t and _dst_t != _src_t:
-                            page = page.replace(f">{_src_t}<", f">{_dst_t}<")
+                # Один проход: каждый текстовый узел переводится ровно один раз (см. _mc_translate_page_text).
+                page = _mc_translate_page_text(page, lang_code)
             sw = (
                 '<nav class="mc-lang">'
                 f'<a class="{"mc-lang-on" if lang_code == "ru" else ""}" href="/ru/{suffix}">RU</a>'

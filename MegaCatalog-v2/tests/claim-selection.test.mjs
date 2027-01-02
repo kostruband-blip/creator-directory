@@ -85,25 +85,52 @@ test("trusted loader: parses trusted_claim_ids from the CLI output", () => {
   assert.deepEqual(loadTrustedClaimIds("/any/run", { python: py }), ["t1", "t2"]);
 });
 
-test("trusted loader: non-zero exit is fail-closed (empty set)", () => {
+function fakePython(body) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cs-"));
   const py = path.join(dir, "fakepy");
-  fs.writeFileSync(py, "#!/bin/sh\necho '{\"trusted_claim_ids\": [\"t1\"]}'\nexit 3\n");
+  fs.writeFileSync(py, "#!/bin/sh\n" + body + "\n");
   fs.chmodSync(py, 0o755);
+  return py;
+}
+
+test("trusted loader: non-zero exit is a technical failure (null, not empty set)", () => {
+  const py = fakePython("echo '{\"trusted_claim_ids\": [\"t1\"]}'\nexit 3");
+  assert.equal(loadTrustedClaimIds("/any/run", { python: py }), null);
+});
+
+test("trusted loader: invalid JSON is a technical failure (null)", () => {
+  const py = fakePython("echo 'not json'");
+  assert.equal(loadTrustedClaimIds("/any/run", { python: py }), null);
+});
+
+test("trusted loader: empty stdout is a technical failure (null)", () => {
+  const py = fakePython("printf ''");
+  assert.equal(loadTrustedClaimIds("/any/run", { python: py }), null);
+});
+
+test("trusted loader: non-array trusted_claim_ids is a technical failure (null)", () => {
+  const py = fakePython("echo '{\"trusted_claim_ids\": \"t1\"}'");
+  assert.equal(loadTrustedClaimIds("/any/run", { python: py }), null);
+});
+
+test("trusted loader: non-string element makes the whole result null", () => {
+  const py = fakePython("echo '{\"trusted_claim_ids\": [\"t1\", 7]}'");
+  assert.equal(loadTrustedClaimIds("/any/run", { python: py }), null);
+});
+
+test("trusted loader: successful exit with an empty list is a valid empty set []", () => {
+  const py = fakePython("echo '{\"trusted_claim_ids\": []}'");
   assert.deepEqual(loadTrustedClaimIds("/any/run", { python: py }), []);
 });
 
-test("trusted loader: invalid JSON is fail-closed (empty set)", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cs-"));
-  const py = path.join(dir, "fakepy");
-  fs.writeFileSync(py, "#!/bin/sh\necho 'not json'\n");
-  fs.chmodSync(py, 0o755);
-  assert.deepEqual(loadTrustedClaimIds("/any/run", { python: py }), []);
+test("trusted loader: valid list is returned unchanged", () => {
+  const py = fakePython("echo '{\"trusted_claim_ids\": [\"t1\", \"t2\"], \"diagnostics\": {}}'");
+  assert.deepEqual(loadTrustedClaimIds("/any/run", { python: py }), ["t1", "t2"]);
 });
 
-test("trusted loader: real CLI on a missing run dir is fail-closed", () => {
+test("trusted loader: real CLI on a missing run dir is a technical failure (null)", () => {
   const missing = path.join(os.tmpdir(), "no-such-run-" + process.pid);
-  assert.deepEqual(loadTrustedClaimIds(missing), []);
+  assert.equal(loadTrustedClaimIds(missing), null);
 });
 
 test("draft pipeline and export use the same trusted loader", () => {
@@ -111,7 +138,7 @@ test("draft pipeline and export use the same trusted loader", () => {
   const pub = fs.readFileSync(path.join(process.cwd(), "scripts", "review-saved-publication.mjs"), "utf8");
   assert.ok(/loadTrustedClaimIds\(runDir\)/.test(draft), "draft must load trusted ids");
   assert.ok(/selectTrustedSupportedClaims\(checked, trustedIds\)/.test(draft), "draft must select by trusted ids");
-  assert.ok(/\"research\.source_materials\"/.test(pub), "publication uses the same CLI");
+  assert.ok(/loadTrustedClaimIds/.test(pub), "publication uses the same loader");
   assert.ok(/\"research\.source_materials\"/.test(fs.readFileSync(path.join(process.cwd(), "scripts", "claim-selection.mjs"), "utf8")));
 });
 

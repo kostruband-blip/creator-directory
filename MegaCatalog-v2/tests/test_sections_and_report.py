@@ -77,7 +77,7 @@ class SectionDiagnosticsTests(unittest.TestCase):
     """Блок C: пустые ответы секций → insufficient_evidence."""
 
     def test_empty_section_reports_insufficient_evidence(self):
-        # Только pricing-claim. capability/limit/alternative — пустые.
+        # Только pricing-claim. capability/limit/caveat — пустые.
         response = {"text": json.dumps({"claims": [{
             "category": "pricing", "statement": "Цена 39.95",
             "source_url": "https://kiwico.example/",
@@ -92,8 +92,6 @@ class SectionDiagnosticsTests(unittest.TestCase):
         self.assertIn("capability", sd)
         self.assertEqual(sd["capability"]["claims_accepted"], 0)
         self.assertIn("insufficient_evidence", sd["capability"]["reasons"])
-        self.assertIn("alternative", sd)
-        self.assertIn("insufficient_evidence", sd["alternative"]["reasons"])
         # pricing — есть claim, exact
         self.assertEqual(sd["pricing"]["claims_accepted"], 1)
         self.assertEqual(sd["pricing"]["exact_accepted"], 1)

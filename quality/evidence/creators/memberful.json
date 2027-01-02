@@ -1,0 +1,1170 @@
+{
+  "schema_version": "1.0",
+  "item_id": "memberful",
+  "catalog": "creators",
+  "status": "enriched",
+  "publication": "published",
+  "created_at": "2027-01-02T08:43:00Z",
+  "checked_at": "2027-01-02T08:47:02Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://memberful.com",
+      "title": "Memberful | Build a membership that’s truly yours",
+      "type": "official_website",
+      "retrieved_at": "2027-01-02T08:43:00Z",
+      "last_checked_at": "2027-01-02T08:43:00Z",
+      "http_status": 200,
+      "final_url": "https://memberful.com",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Memberful | Build a membership that’s truly yours"
+        },
+        {
+          "id": "s2",
+          "text": "Sell subscriptions, share content, and connect with your audience, all on your own website or app."
+        },
+        {
+          "id": "s3",
+          "text": "… Company About Careers Brand assets Support Contact Help Status Memberful Memberful is a Patreon company Copyright © 2013-2026 Memberful LLC. All rights reserved. Security Data Protection Terms of Service Privacy Policy Cookie Policy Data Processing …"
+        }
+      ],
+      "content_sha256": "695995bb37ee82a6ccab7a834d576165a6176004fc0833a928d53b46b948f92e"
+    },
+    {
+      "id": "src-002",
+      "url": "https://memberful.com/pricing",
+      "title": "Pricing | Memberful",
+      "type": "official_pricing",
+      "retrieved_at": "2027-01-02T08:43:00Z",
+      "last_checked_at": "2027-01-02T08:43:00Z",
+      "http_status": 200,
+      "final_url": "https://memberful.com/pricing",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Company About Careers Brand assets Support Contact Help Status Memberful Memberful is a Patreon company Copyright © 2013-2026 Memberful LLC. All rights reserved. Security Data Protection Terms of Service Privacy Policy Cookie Policy Data Processing …"
+        },
+        {
+          "id": "s2",
+          "text": "… for free, scale intentionally. No surprises, no gotchas—just transparent pricing that grows with your membership. Standard $49 / month + 4.9% transaction fee Access everything Memberful has to offer for one monthly price. Try it for free for as long as you …"
+        }
+      ],
+      "content_sha256": "3af053ec361123beecc35864322590e4f721752e6dfafe6c02cdb9c500f901ca"
+    },
+    {
+      "id": "src-003",
+      "url": "https://memberful.com/docs",
+      "title": "How can we help? - Memberful",
+      "type": "official_documentation",
+      "retrieved_at": "2027-01-02T08:43:00Z",
+      "last_checked_at": "2027-01-02T08:43:00Z",
+      "http_status": 200,
+      "final_url": "https://memberful.com/docs",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… page Search... ⌘ K Status Get Started Get Started Search... Navigation Getting started How can we help? Documentation API reference Changelog Operator Playbooks Overview Getting started Start here Explore checkout experience Use the Memberful dashboard …"
+        }
+      ],
+      "content_sha256": "d7ca7e755600878ab148166fda26fd0eda8be37abbca8d8f2ff51327d2e42fb7"
+    },
+    {
+      "id": "src-004",
+      "url": "https://memberful.com/about",
+      "title": "About Memberful | Memberful",
+      "type": "official_website",
+      "retrieved_at": "2027-01-02T08:43:00Z",
+      "last_checked_at": "2027-01-02T08:43:00Z",
+      "http_status": 200,
+      "final_url": "https://memberful.com/about",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "… Company About Careers Brand assets Support Contact Help Status Memberful Memberful is a Patreon company Copyright © 2013-2026 Memberful LLC. All rights reserved. Security Data Protection Terms of Service Privacy Policy Cookie Policy Data Processing …"
+        }
+      ],
+      "content_sha256": "2877be3bb4365e303fd21ed5644e5623f863212ed32c3eb589fd74166e01fe19"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "api",
+      "value": true,
+      "status": "partially_verified",
+      "source_ids": [
+        "src-003"
+      ],
+      "evidence": [
+        "src-003#s1"
+      ],
+      "checked_at": "2027-01-02T08:43:00Z",
+      "confidence": "medium",
+      "notes": "an API is named on the official site"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "name",
+      "value": "Memberful",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:43:00Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "pricing.paid_from",
+      "value": "$49 / month",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2027-01-02T08:43:00Z",
+      "confidence": "medium",
+      "notes": "the lowest amount on the pricing page; currency, period and billing terms as in the quote (annual billing / per user / taxes may apply)"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "pricing.type",
+      "value": "paid",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s2"
+      ],
+      "checked_at": "2027-01-02T08:43:00Z",
+      "confidence": "medium",
+      "notes": "prices on the page, no free plan found (a trial is not a free plan)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "publisher",
+      "value": "Memberful LLC",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001",
+        "src-002",
+        "src-004"
+      ],
+      "evidence": [
+        "src-001#s3",
+        "src-002#s1",
+        "src-004#s1"
+      ],
+      "checked_at": "2027-01-02T08:43:00Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-006",
+      "field": "purpose",
+      "value": "Sell subscriptions, share content, and connect with your audience, all on your own website or app.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2027-01-02T08:43:00Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-007",
+      "field": "url",
+      "value": "https://memberful.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:43:00Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {
+    "version": 1,
+    "status": "enriched",
+    "created_at": "2027-01-02T08:46:37Z",
+    "profile": "creators",
+    "model_version": "gemini-3.1-flash-lite",
+    "prompt_version": "enrich-1",
+    "fact_base_sha256": "ed149b0bbcbc83dd06ad410f8ed0ff53bab51266dde35cb88b505a7663e41568",
+    "languages": {
+      "en": {
+        "language": "en",
+        "summary": {
+          "text": "Memberful is a tool to sell subscriptions, share content, and connect with your audience on your own website or app.",
+          "claims": [
+            "claim-002",
+            "claim-006"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Sell subscriptions, share content, and connect with your audience on your own website or app.",
+            "claims": [
+              "claim-006"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "According to the site, it provides an API reference.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "According to the pricing page, it is a paid service starting at $49 per month plus a transaction fee, with a trial available.",
+          "claims": [
+            "claim-003",
+            "claim-004"
+          ]
+        },
+        "advantages": [],
+        "limitations": [],
+        "when_to_choose": [],
+        "when_alternative": []
+      },
+      "ru": {
+        "language": "ru",
+        "summary": {
+          "text": "Memberful — это инструмент для продажи подписок, обмена контентом и взаимодействия с вашей аудиторией на вашем собственном веб-сайте или в приложении.",
+          "claims": [
+            "claim-002",
+            "claim-006"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Продавайте подписки, делитесь контентом и взаимодействуйте с вашей аудиторией на вашем собственном веб-сайте или в приложении.",
+            "claims": [
+              "claim-006"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Согласно сайту, он предоставляет справочник API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Согласно странице с ценами, это платный сервис, стоимость которого начинается от $49 в месяц плюс комиссия за транзакцию, доступна пробная версия.",
+          "claims": [
+            "claim-003",
+            "claim-004"
+          ]
+        },
+        "advantages": [],
+        "limitations": [],
+        "when_to_choose": [],
+        "when_alternative": []
+      },
+      "uk": {
+        "language": "uk",
+        "summary": {
+          "text": "Memberful — це інструмент для продажу підписок, обміну контентом та взаємодії з вашою аудиторією на вашому власному веб-сайті або в додатку.",
+          "claims": [
+            "claim-002",
+            "claim-006"
+          ]
+        },
+        "audience": [],
+        "use_cases": [
+          {
+            "text": "Продавайте підписки, діліться контентом та взаємодійте з вашою аудиторією на вашому власному веб-сайті або в додатку.",
+            "claims": [
+              "claim-006"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "text": "Згідно з сайтом, він надає довідник API.",
+            "claims": [
+              "claim-001"
+            ]
+          }
+        ],
+        "pricing": {
+          "text": "Згідно зі сторінкою з цінами, це платний сервіс, вартість якого починається від $49 на місяць плюс комісія за транзакцію, доступна пробна версія.",
+          "claims": [
+            "claim-003",
+            "claim-004"
+          ]
+        },
+        "advantages": [],
+        "limitations": [],
+        "when_to_choose": [],
+        "when_alternative": []
+      }
+    },
+    "alternatives": [],
+    "editorial_notes": [
+      "not confirmed by the sources, so not claimed: pricing.free_plan, platforms, audience, features",
+      "partially verified (hedged in the text): api, pricing.paid_from, pricing.type, publisher"
+    ],
+    "source_claims": [
+      "claim-001",
+      "claim-002",
+      "claim-003",
+      "claim-004",
+      "claim-006"
+    ],
+    "problems": [],
+    "previous": []
+  },
+  "reviews": {
+    "fact_check": {
+      "version": 1,
+      "status": "fact_check_failed",
+      "checked_at": "2027-01-02T08:46:50Z",
+      "checker_version": "factcheck-1",
+      "prompt_version": "factcheck-1",
+      "model_version": "gemini-3-flash-preview",
+      "writer_model_version": "gemini-3.1-flash-lite",
+      "independent_context": true,
+      "same_model_as_writer": false,
+      "enrichment_version": 1,
+      "fact_base_sha256": "ed149b0bbcbc83dd06ad410f8ed0ff53bab51266dde35cb88b505a7663e41568",
+      "summary": {
+        "verified": 2,
+        "partially_verified": 2,
+        "unverified": 0,
+        "contradicted": 0,
+        "outdated": 0,
+        "not_applicable": 0,
+        "needs_human_review": 0,
+        "checked": 4
+      },
+      "critical_errors": [
+        {
+          "id": "card.pricing_type",
+          "kind": "card_field",
+          "text": "card.pricing_type: the card says \"freemium\", the sources say \"paid\""
+        }
+      ],
+      "warnings": [],
+      "recommendations": [
+        "card.pricing_type: the card's value differs from the sources - a person checks and fixes the card"
+      ],
+      "statements": [
+        {
+          "id": "summary",
+          "section": "summary",
+          "lang": "en",
+          "text": "Memberful is a tool to sell subscriptions, share content, and connect with your audience on your own website or app.",
+          "type": "product_fact",
+          "types": [
+            "product_fact"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-002",
+            "claim-006"
+          ],
+          "values": [
+            "Sell subscriptions, share content, and connect with your audience, all on your own website or app."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://memberful.com"
+          ],
+          "evidence_quote": "Sell subscriptions, share content, and connect with your audience, all on your own website or app.",
+          "checker_verdict": "supported",
+          "explanation": "The statement matches the core value proposition found on the official website.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "use_cases.1",
+          "section": "use_cases",
+          "lang": "en",
+          "text": "Sell subscriptions, share content, and connect with your audience on your own website or app.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [
+            "claim-006"
+          ],
+          "values": [
+            "Sell subscriptions, share content, and connect with your audience, all on your own website or app."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://memberful.com"
+          ],
+          "evidence_quote": "Sell subscriptions, share content, and connect with your audience, all on your own website or app.",
+          "checker_verdict": "supported",
+          "explanation": "The quote explicitly lists these actions as the primary use cases.",
+          "rule_notes": [],
+          "confidence": "high",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "features.1",
+          "section": "features",
+          "lang": "en",
+          "text": "According to the site, it provides an API reference.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-001"
+          ],
+          "writer_claims": [
+            "claim-001"
+          ],
+          "values": [
+            true
+          ],
+          "source_refs": [
+            "src-003#s1"
+          ],
+          "source_urls": [
+            "https://memberful.com/docs"
+          ],
+          "evidence_quote": "API reference",
+          "checker_verdict": "supported",
+          "explanation": "The documentation page lists an API reference as part of its resources.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "pricing",
+          "section": "pricing",
+          "lang": "en",
+          "text": "According to the pricing page, it is a paid service starting at $49 per month plus a transaction fee, with a trial available.",
+          "type": "pricing_claim",
+          "types": [
+            "pricing_claim",
+            "availability_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-003",
+            "claim-004"
+          ],
+          "writer_claims": [
+            "claim-003",
+            "claim-004"
+          ],
+          "values": [
+            "$49 / month",
+            "paid"
+          ],
+          "source_refs": [
+            "src-002#s2"
+          ],
+          "source_urls": [
+            "https://memberful.com/pricing"
+          ],
+          "evidence_quote": "Standard $49 / month + 4.9% transaction fee",
+          "checker_verdict": "supported",
+          "explanation": "The pricing page confirms the $49 monthly fee, the transaction fee, and the availability of a free trial.",
+          "rule_notes": [
+            "the quoted facts are only partially verified"
+          ],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_fields": [
+        {
+          "id": "card.pricing_type",
+          "field": "pricing.type",
+          "card_value": "freemium",
+          "evidence_values": [
+            "paid"
+          ],
+          "claim_ids": [
+            "claim-004"
+          ],
+          "status": "CONTRADICTED",
+          "critical": true,
+          "explanation": "the card says \"freemium\", the sources say \"paid\""
+        }
+      ],
+      "card_description": [
+        {
+          "id": "card.desc.1",
+          "section": "description",
+          "lang": "en",
+          "text": "Memberful provides simple membership software for creators to sell exclusive content, subscriptions, and podcast access directly to their audience.",
+          "type": "platform_claim",
+          "types": [
+            "platform_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Sell subscriptions, share content, and connect with your audience, all on your own website or app."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://memberful.com"
+          ],
+          "evidence_quote": "Sell subscriptions, share content, and connect with your audience",
+          "checker_verdict": "partially_supported",
+          "explanation": "While subscriptions and content sharing are supported, the quotes do not mention 'podcast access' or describe the software as 'simple'.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        },
+        {
+          "id": "card.desc.2",
+          "section": "description",
+          "lang": "en",
+          "text": "It seamlessly integrates with custom websites and platforms.",
+          "type": "feature_claim",
+          "types": [
+            "feature_claim"
+          ],
+          "critical": true,
+          "status": "PARTIALLY_VERIFIED",
+          "kind": null,
+          "claim_ids": [
+            "claim-006"
+          ],
+          "writer_claims": [],
+          "values": [
+            "Sell subscriptions, share content, and connect with your audience, all on your own website or app."
+          ],
+          "source_refs": [
+            "src-001#s2"
+          ],
+          "source_urls": [
+            "https://memberful.com"
+          ],
+          "evidence_quote": "all on your own website or app",
+          "checker_verdict": "partially_supported",
+          "explanation": "The quotes support integration with websites and apps, but the words 'seamlessly' and 'platforms' are not used.",
+          "rule_notes": [],
+          "confidence": "medium",
+          "model_confidence": "high",
+          "human_review": false
+        }
+      ],
+      "card_description_summary": {
+        "partially_verified": 2
+      },
+      "translations": [
+        {
+          "id": "summary",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "summary",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "use_cases.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "features.1",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "ru",
+          "status": "equivalent",
+          "explanation": ""
+        },
+        {
+          "id": "pricing",
+          "lang": "uk",
+          "status": "equivalent",
+          "explanation": ""
+        }
+      ],
+      "error": "",
+      "previous": []
+    },
+    "seo": {
+      "version": 1,
+      "status": "seo_failed",
+      "reviewed_at": "2027-01-02T08:47:02Z",
+      "reviewer_version": "seo-1",
+      "prompt_version": "seo-1",
+      "enrichment_version": 1,
+      "fact_base_sha256": "ed149b0bbcbc83dd06ad410f8ed0ff53bab51266dde35cb88b505a7663e41568",
+      "fact_check_version": 1,
+      "review_key": "1:ed149b0bbcbc83dd:1",
+      "scores": {
+        "information_value": {
+          "score": 6.0,
+          "explanation": "2 of 5 key facts in the text (what it does, price); unknown in the sources: who it is for, where it works, limits",
+          "issues": []
+        },
+        "originality": {
+          "score": 9.1,
+          "explanation": "closest card: FeedHive, 8% shared 3-word fragments (names and numbers removed)",
+          "issues": []
+        },
+        "template_similarity": {
+          "score": 10.0,
+          "explanation": "0 of 4 sentences also on 2+ other cards",
+          "issues": []
+        },
+        "content_depth": {
+          "score": 5.0,
+          "explanation": "67 words, 4 of 9 sections filled (length is not a goal)",
+          "issues": []
+        },
+        "search_intent_match": {
+          "score": 5.0,
+          "explanation": "answers 3 of 6 questions of a visitor (not: alternatives, for whom, compare)",
+          "issues": []
+        },
+        "editorial_quality": {
+          "score": 8.0,
+          "explanation": "1 issue(s): repeated",
+          "issues": [
+            {
+              "criterion": "editorial_quality",
+              "kind": "repeated",
+              "severity": "warning",
+              "text": "the same item twice: summary = use_cases.1"
+            }
+          ]
+        },
+        "factual_support": {
+          "score": 2,
+          "explanation": "fact_check_failed: 2 of 4 statements verified, 2 partially",
+          "issues": [
+            {
+              "criterion": "factual_support",
+              "kind": "fact_check_failed",
+              "severity": "critical",
+              "text": "the Fact Checker failed the text: card.pricing_type: the card says \"freemium\", the sources say \"paid\""
+            }
+          ]
+        },
+        "technical_seo": {
+          "score": 10.0,
+          "explanation": "3 page(s) checked: no problems",
+          "issues": []
+        },
+        "language_quality": {
+          "score": 10.0,
+          "explanation": "EN, RU and UK checked separately",
+          "issues": []
+        }
+      },
+      "average": 6.7,
+      "average_note": "for information only - never decides publication",
+      "critical_errors": [
+        {
+          "criterion": "factual_support",
+          "kind": "fact_check_failed",
+          "severity": "critical",
+          "text": "the Fact Checker failed the text: card.pricing_type: the card says \"freemium\", the sources say \"paid\""
+        }
+      ],
+      "human_review": [],
+      "warnings": [
+        {
+          "criterion": "editorial_quality",
+          "kind": "repeated",
+          "severity": "warning",
+          "text": "the same item twice: summary = use_cases.1"
+        }
+      ],
+      "weak_criteria": [
+        "content_depth",
+        "search_intent_match",
+        "factual_support"
+      ],
+      "not_checked": [],
+      "recommendations": [
+        "not confirmed by the sources: who it is for, where it works, limits - research again instead of writing more",
+        "fix the Fact Checker's critical errors first",
+        "remove the repeated item"
+      ],
+      "similar_cards": [
+        {
+          "id": "feedhive",
+          "name": "FeedHive",
+          "similarity": 0.089,
+          "compared_with": "text"
+        },
+        {
+          "id": "buzzsumo",
+          "name": "BuzzSumo",
+          "similarity": 0.088,
+          "compared_with": "text"
+        },
+        {
+          "id": "brand24",
+          "name": "Brand24",
+          "similarity": 0.08,
+          "compared_with": "text"
+        },
+        {
+          "id": "wan",
+          "name": "Wan",
+          "similarity": 0.05,
+          "compared_with": "published description"
+        },
+        {
+          "id": "opus-clip",
+          "name": "OpusClip",
+          "similarity": 0.044,
+          "compared_with": "text"
+        }
+      ],
+      "page": {
+        "checked": true,
+        "urls": {
+          "en": "https://creator-directory-chi.vercel.app/tools/memberful/",
+          "ru": "https://creator-directory-chi.vercel.app/tools/memberful/ru/",
+          "uk": "https://creator-directory-chi.vercel.app/tools/memberful/uk/"
+        }
+      },
+      "ai_review": {
+        "used": false,
+        "model": "",
+        "error": ""
+      },
+      "previous": []
+    }
+  },
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2027-01-02T08:43:00Z",
+      "pages": [
+        {
+          "url": "https://memberful.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://memberful.com/pricing",
+          "kind": "pricing",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://memberful.com/docs",
+          "kind": "docs",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://memberful.com/about",
+          "kind": "about",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [
+        {
+          "field": "pricing.type",
+          "card": "freemium",
+          "evidence": "paid"
+        }
+      ],
+      "unconfirmed": [],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005",
+        "claim-006",
+        "claim-007"
+      ]
+    },
+    "controller": {
+      "item_id": "memberful",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2027-01-02T08:47:02Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "REJECT",
+      "may_publish": false,
+      "decision_key": "enriched:1:enriched:1:1:ed149b0bbcbc:5abe39f6a882:0",
+      "enrichment_version": 1,
+      "score": {
+        "total": 76,
+        "parts": {
+          "facts": 75,
+          "value": 55,
+          "editing": 90,
+          "originality": 91,
+          "technical": 100,
+          "structure": 50
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": true
+      },
+      "blocking": [
+        {
+          "group": "C",
+          "kind": "card_field_contradicted",
+          "route": "reject",
+          "severity": "blocking",
+          "text": "card.pricing_type: the card says \"freemium\", the sources say \"paid\"",
+          "action": "a person corrects the card's field from the sources (or drops the card)"
+        }
+      ],
+      "warnings": [
+        {
+          "group": "D",
+          "kind": "seo_repeated",
+          "route": null,
+          "severity": "warning",
+          "text": "the same item twice: summary = use_cases.1",
+          "action": ""
+        }
+      ],
+      "questions": [],
+      "actions": [
+        "a person corrects the card's field from the sources (or drops the card)"
+      ],
+      "components": {
+        "research": {
+          "status": "enriched",
+          "engine": "research-1",
+          "at": "2027-01-02T08:43:00Z",
+          "sources": 4,
+          "claims": 7,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": "enriched",
+          "version": 1,
+          "stale": false,
+          "model_version": "gemini-3.1-flash-lite",
+          "prompt_version": "enrich-1"
+        },
+        "fact_check": {
+          "status": "fact_check_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "model_version": "gemini-3-flash-preview",
+          "prompt_version": "factcheck-1",
+          "current": true
+        },
+        "seo": {
+          "status": "seo_failed",
+          "version": 1,
+          "enrichment_version": 1,
+          "reviewer_version": "seo-1",
+          "current": true
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/memberful.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "created",
+      "target": "memberful"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://memberful.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://memberful.com/pricing",
+        "type": "official_pricing"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "source_added",
+      "target": "src-003",
+      "new": {
+        "url": "https://memberful.com/docs",
+        "type": "official_documentation"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "source_added",
+      "target": "src-004",
+      "new": {
+        "url": "https://memberful.com/about",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "api",
+        "value": true,
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "name",
+        "value": "Memberful",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "pricing.paid_from",
+        "value": "$49 / month",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "pricing.type",
+        "value": "paid",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "publisher",
+        "value": "Memberful LLC",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "claim_added",
+      "target": "claim-006",
+      "new": {
+        "field": "purpose",
+        "value": "Sell subscriptions, share content, and connect with your audience, all on your own website or app.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "claim_added",
+      "target": "claim-007",
+      "new": {
+        "field": "url",
+        "value": "https://memberful.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:00Z",
+      "event": "status_changed",
+      "target": "memberful",
+      "old": "new",
+      "new": "researched",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:46:37Z",
+      "event": "enrichment_saved",
+      "target": "memberful",
+      "new": {
+        "version": 1,
+        "status": "enriched"
+      },
+      "reason": "enrichment (enrich-1)",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_version": "enrich-1"
+    },
+    {
+      "at": "2027-01-02T08:46:37Z",
+      "event": "status_changed",
+      "target": "memberful",
+      "old": "researched",
+      "new": "enriched",
+      "reason": "enrichment (enrich-1)"
+    },
+    {
+      "at": "2027-01-02T08:46:50Z",
+      "event": "fact_check_saved",
+      "target": "memberful",
+      "new": {
+        "version": 1,
+        "status": "fact_check_failed"
+      },
+      "reason": "fact check (factcheck-1) of text version 1",
+      "model": "gemini-3-flash-preview",
+      "prompt_version": "factcheck-1"
+    },
+    {
+      "at": "2027-01-02T08:47:02Z",
+      "event": "seo_review_saved",
+      "target": "memberful",
+      "new": {
+        "version": 1,
+        "status": "seo_failed"
+      },
+      "reason": "SEO & editorial review (seo-1) of text version 1"
+    },
+    {
+      "at": "2027-01-02T08:47:02Z",
+      "event": "quality_decision",
+      "target": "memberful",
+      "new": {
+        "decision": "REJECT",
+        "score": 76
+      },
+      "reason": "Quality Controller (quality-1): card_field_contradicted"
+    }
+  ]
+}

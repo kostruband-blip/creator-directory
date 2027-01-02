@@ -6,7 +6,8 @@ import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
 import { selectRevalidatedFacts } from "./claim-selection.mjs";
 import { loadCanonicalVerdicts, semanticFactFields } from "./semantic-verdict.mjs";
-import { selectForExport, isAutomaticallyApproved, automaticRejectReasons } from "./publication-selection.mjs";
+import { selectForExport, trustRejection } from "./publication-selection.mjs";
+import { checkRunIdentity } from "./run-identity.mjs";
 // PR-3: атомарная замена файла (временный файл в том же каталоге, fsync, rename) — в export-cache.mjs.
 import { writeFileAtomic, readExportCache, diffExportCache, writeExportCache } from "./export-cache.mjs";
 
@@ -87,18 +88,40 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   if (runs.length === 0) continue;
   const runDir = path.join(runsDir, runs.at(-1));
   const rep = JSON.parse(fs.readFileSync(path.join(runDir, "draft-report.json"), "utf8"));
-  // Единая проверка автоодобрения (та же, что в selectForExport): ранний выход до повторной ревизии.
-  if (!isAutomaticallyApproved(rep)) {
-    quarantined.push({ slug: rep.slug, reasons: automaticRejectReasons(rep) });
+  // Карантин доверия, записанный пайплайном (trust_check_failed), — до любой другой проверки.
+  const trustEarly = trustRejection(rep, null);
+  if (trustEarly) {
+    quarantined.push({ slug: rep.slug, reasons: trustEarly.reasons });
+    continue;
+  }
+  // Единая точка принятия решения — selectForExport. Здесь режим Publication Gate выключен:
+  // это ранний выход до чтения bundle, повторной ревизии и классификатора. Итоговый отбор с gate — ниже.
+  const early = selectForExport(rep, null, { requirePublicationGate: false });
+  if (!early.accepted) {
+    quarantined.push({ slug: rep.slug, reasons: early.reasons });
     continue;
   }
   const bundle = JSON.parse(fs.readFileSync(path.join(runDir, "evidence-store-bundle.json"), "utf8"));
+  // Идентичность запуска: rep.runId и run_id в bundle не должны расходиться с именем каталога запуска.
+  // Только этот кандидат уходит в карантин; остальные карточки экспорта продолжают обрабатываться.
+  const identity = checkRunIdentity({ rep, bundle, runDirName: path.basename(runDir) });
+  if (!identity.ok) {
+    console.log(`EXPORT_RUN_IDENTITY_QUARANTINE: ${rep.slug} reasons=${identity.reasons.join(";")}`);
+    quarantined.push({ slug: rep.slug, reasons: identity.reasons });
+    continue;
+  }
   const evMap = new Map(bundle.evidence.map((e) => [e.id, e]));
   const srcMap = new Map(bundle.sources.map((s) => [s.id, s]));
   const claimMap = new Map(bundle.claims.map((c) => [c.id, c]));
   const supportedIds = new Set(rep.cardVersion?.claimIds
     ?? Object.values(rep.cardVersion?.sections || {}).flatMap((s) => s.claimIds || []));
   const publication = reviewSavedPublication(runDir);
+  // Сбой проверки доверия при пересчёте отклоняет кандидата независимо от режима Publication Gate.
+  const trustLate = trustRejection(rep, publication);
+  if (trustLate) {
+    quarantined.push({ slug: rep.slug, reasons: trustLate.reasons });
+    continue;
+  }
   // Явный контракт режима Publication Gate (MC_REQUIRE_PUBLICATION_GATE=1 требует readyForPublication === true).
   const selection = selectForExport(rep, publication);
   if (!selection.accepted) {

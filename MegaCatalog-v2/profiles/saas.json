@@ -6,9 +6,7 @@
     "/pricing",
     "/docs"
   ],
-  "external_sources": [
-    "https://www.trustpilot.com/review/{domain}"
-  ],
+  "external_sources": [],
   "content_rules": "Neutral factual Russian statements grounded in verbatim quotes; no marketing hype.",
   "passes": [
     [
@@ -41,19 +39,9 @@
       [
         "pricing",
         "docs",
-        "official",
-        "independent",
-        "community"
+        "official"
       ],
-      "caveats, billing complaints, bugs, and discrepancies between vendor claims and external reviews; always attribute individual user reviews to reviewers (e.g. ' ?????? ?? Trustpilot ???????????? ???????...'), never generalize a single review into a universal fact about the product"
-    ],
-    [
-      "alternative",
-      [
-        "independent",
-        "community"
-      ],
-      "any competing or similar product mentioned under Suggested companies, People also looked at, or in reviews (rating optional if absent)"
+      "caveats, billing complaints, bugs, and limitations stated on the official site or in its documentation; attribute each statement to its official source and never generalize it into a universal fact about the product"
     ]
   ],
   "storefront": {

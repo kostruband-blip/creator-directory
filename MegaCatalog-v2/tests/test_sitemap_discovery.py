@@ -397,7 +397,7 @@ class ShellLinkAndSelectionTests(unittest.TestCase):
 
 class IntegrationTests(unittest.TestCase):
     def test_shared_fetch_sitemap_material_claim_trace_and_no_bad_evidence(self):
-        profile={"url_suffixes":["/legacy"],"external_sources":[],"discovery":{"enabled":True,"base_fetch_budget":4,"additional_fetch_budget":2}}
+        profile={"url_suffixes":["/help"],"external_sources":[],"discovery":{"enabled":True,"base_fetch_budget":4,"additional_fetch_budget":2}}
         calls=[]
         def transport(req,**kwargs):
             u=req.full_url;calls.append(u)
@@ -442,7 +442,7 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(sitemap_row["discovery_method"],"robots_sitemap")
             self.assertEqual(sitemap_row["source_sitemap_url"],BASE+"/maps.xml")
             self.assertIn(BASE+"/extra",calls)
-            self.assertIn(BASE+"/legacy",calls)
+            self.assertIn(BASE+"/help",calls)  # классифицированный путь: generic probe для unknown удалён
 
     def test_all_active_profiles_collect_through_enabled_discovery(self):
         for name in ("kids-products","saas","kids-stories","music"):
