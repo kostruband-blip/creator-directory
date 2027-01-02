@@ -5,7 +5,7 @@
   "status": "enrichment_review",
   "publication": "published",
   "created_at": "2026-12-30T08:40:30Z",
-  "checked_at": "2026-12-30T08:46:52Z",
+  "checked_at": "2027-01-02T08:47:02Z",
   "sources": [
     {
       "id": "src-001",
@@ -343,12 +343,12 @@
       "item_id": "kits-ai",
       "catalog": "creators",
       "pipeline_version": "quality-1",
-      "checked_at": "2026-12-30T08:46:52Z",
+      "checked_at": "2027-01-02T08:47:02Z",
       "mode": "observe",
       "enforced": false,
       "decision": "REVISE",
       "may_publish": false,
-      "decision_key": "enrichment_review:1:enrichment_review:None:None:e26dd1ed1164:03495156363c:0",
+      "decision_key": "enrichment_review:1:enrichment_review:None:None:e26dd1ed1164:03495156363c:1",
       "enrichment_version": 1,
       "score": {
         "total": null,
@@ -437,7 +437,33 @@
           "enrichment_review: advantages.1 (en): says free, but cites no free-plan / free-price fact; when_to_choose.2 (en): says free, but cites no free-plan / free-price fact"
         ]
       },
-      "previous": []
+      "previous": [
+        {
+          "decision": "REVISE",
+          "checked_at": "2026-12-30T08:46:52Z",
+          "score": {
+            "total": null,
+            "parts": {
+              "facts": null,
+              "value": null,
+              "editing": null,
+              "originality": null,
+              "technical": null,
+              "structure": null
+            },
+            "weights": {
+              "facts": 30,
+              "value": 25,
+              "editing": 15,
+              "originality": 15,
+              "technical": 10,
+              "structure": 5
+            },
+            "complete": false
+          },
+          "enrichment_version": 1
+        }
+      ]
     }
   },
   "history": [
@@ -564,6 +590,19 @@
       "at": "2026-12-30T08:46:52Z",
       "event": "quality_decision",
       "target": "kits-ai",
+      "new": {
+        "decision": "REVISE",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): enrichment_review"
+    },
+    {
+      "at": "2027-01-02T08:47:02Z",
+      "event": "quality_decision",
+      "target": "kits-ai",
+      "old": {
+        "decision": "REVISE"
+      },
       "new": {
         "decision": "REVISE",
         "score": null

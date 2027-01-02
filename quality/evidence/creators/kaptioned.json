@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0",
+  "item_id": "kaptioned",
+  "catalog": "creators",
+  "status": "research_incomplete",
+  "publication": "published",
+  "created_at": "2027-01-02T08:43:25Z",
+  "checked_at": "2027-01-02T08:47:02Z",
+  "sources": [
+    {
+      "id": "src-001",
+      "url": "https://kaptioned.com",
+      "title": "Auto Captions App for iPhone & Android | Kaptioned",
+      "type": "official_website",
+      "retrieved_at": "2027-01-02T08:43:25Z",
+      "last_checked_at": "2027-01-02T08:43:25Z",
+      "http_status": 200,
+      "final_url": "https://kaptioned.com",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "Auto Captions App for iPhone & Android | Kaptioned"
+        },
+        {
+          "id": "s2",
+          "text": "Add subtitles to video automatically with Kaptioned. Edit the words, adjust timing and style captions for Instagram Reels, TikTok and YouTube Shorts on your phone."
+        },
+        {
+          "id": "s3",
+          "text": "… App Store GET IT ON Google Play Scan to get the app on your phone Caption collections ↗ Creator toolkit © Kaptioned Media LLC Privacy Terms Support"
+        }
+      ],
+      "content_sha256": "ffe3c64dad8d8305100b07153f7c487f6d478e65baf1edf9dc2be03486e364a4"
+    },
+    {
+      "id": "src-002",
+      "url": "https://play.google.com/store/apps/details?id=kaptioned.app",
+      "title": "",
+      "type": "official_google_play",
+      "retrieved_at": "2027-01-02T08:43:25Z",
+      "last_checked_at": "2027-01-02T08:43:25Z",
+      "http_status": 200,
+      "final_url": "https://play.google.com/store/apps/details?id=kaptioned.app",
+      "available": true,
+      "language": "en",
+      "primary": true,
+      "published_at": null,
+      "snippets": [
+        {
+          "id": "s1",
+          "text": "body,html{height:100%;overflow:hidden}body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color:rgba(0,0,0,0.87);font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;margin:"
+        }
+      ],
+      "content_sha256": "b4a86800c3b7a9bdb715274ea40e17e8c026114d941d3ed2f84f4e9330419d59"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "field": "name",
+      "value": "Kaptioned",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:43:25Z",
+      "confidence": "high",
+      "notes": "the name in the page title / site name"
+    },
+    {
+      "claim_id": "claim-002",
+      "field": "platforms",
+      "value": [
+        "android"
+      ],
+      "status": "verified",
+      "source_ids": [
+        "src-002"
+      ],
+      "evidence": [
+        "src-002#s1"
+      ],
+      "checked_at": "2027-01-02T08:43:25Z",
+      "confidence": "high",
+      "notes": "an app-store listing linked from the official site"
+    },
+    {
+      "claim_id": "claim-003",
+      "field": "publisher",
+      "value": "Kaptioned Media LLC Privacy Terms Support",
+      "status": "partially_verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s3"
+      ],
+      "checked_at": "2027-01-02T08:43:25Z",
+      "confidence": "medium",
+      "notes": "the copyright line of the site"
+    },
+    {
+      "claim_id": "claim-004",
+      "field": "purpose",
+      "value": "Add subtitles to video automatically with Kaptioned. Edit the words, adjust timing and style captions for Instagram Reels, TikTok and YouTube Shorts on your phone.",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s2"
+      ],
+      "checked_at": "2027-01-02T08:43:25Z",
+      "confidence": "high",
+      "notes": "the site's own description of itself (marketing text, not a review)"
+    },
+    {
+      "claim_id": "claim-005",
+      "field": "url",
+      "value": "https://kaptioned.com",
+      "status": "verified",
+      "source_ids": [
+        "src-001"
+      ],
+      "evidence": [
+        "src-001#s1"
+      ],
+      "checked_at": "2027-01-02T08:43:25Z",
+      "confidence": "high",
+      "notes": "the address opens (HTTP 200)"
+    }
+  ],
+  "conflicts": [],
+  "enrichment": {},
+  "reviews": {},
+  "quality": {
+    "research": {
+      "engine": "research-1",
+      "at": "2027-01-02T08:43:25Z",
+      "pages": [
+        {
+          "url": "https://kaptioned.com",
+          "kind": "home",
+          "status": 200,
+          "read": true,
+          "why": ""
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=kaptioned.app",
+          "kind": "google",
+          "status": 200,
+          "read": true,
+          "why": ""
+        }
+      ],
+      "blocked": [],
+      "mismatches": [],
+      "unconfirmed": [
+        "pricing.type"
+      ],
+      "claims": [
+        "claim-001",
+        "claim-002",
+        "claim-003",
+        "claim-004",
+        "claim-005"
+      ]
+    },
+    "controller": {
+      "item_id": "kaptioned",
+      "catalog": "creators",
+      "pipeline_version": "quality-1",
+      "checked_at": "2027-01-02T08:47:02Z",
+      "mode": "observe",
+      "enforced": false,
+      "decision": "INSUFFICIENT_DATA",
+      "may_publish": false,
+      "decision_key": "research_incomplete:None:None:None:None:091615ae1a64:f3136b541271:0",
+      "enrichment_version": null,
+      "score": {
+        "total": null,
+        "parts": {
+          "facts": null,
+          "value": null,
+          "editing": null,
+          "originality": null,
+          "technical": null,
+          "structure": null
+        },
+        "weights": {
+          "facts": 30,
+          "value": 25,
+          "editing": 15,
+          "originality": 15,
+          "technical": 10,
+          "structure": 5
+        },
+        "complete": false
+      },
+      "blocking": [
+        {
+          "group": "A",
+          "kind": "research_incomplete",
+          "route": "insufficient",
+          "severity": "blocking",
+          "text": "required facts not confirmed: pricing.type",
+          "action": "research again: required facts are not confirmed"
+        }
+      ],
+      "warnings": [],
+      "questions": [],
+      "actions": [
+        "research again: required facts are not confirmed"
+      ],
+      "components": {
+        "research": {
+          "status": "research_incomplete",
+          "engine": "research-1",
+          "at": "2027-01-02T08:43:25Z",
+          "sources": 2,
+          "claims": 5,
+          "open_conflicts": 0
+        },
+        "enrichment": {
+          "status": null,
+          "version": null,
+          "stale": false,
+          "model_version": null,
+          "prompt_version": null
+        },
+        "fact_check": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "model_version": null,
+          "prompt_version": null,
+          "current": false
+        },
+        "seo": {
+          "status": null,
+          "version": null,
+          "enrichment_version": null,
+          "reviewer_version": null,
+          "current": false
+        }
+      },
+      "links": {
+        "evidence": "quality/evidence/creators/kaptioned.json",
+        "reports": [
+          "quality.research",
+          "enrichment",
+          "reviews.fact_check",
+          "reviews.seo"
+        ]
+      },
+      "technical_checks": "run",
+      "revision": {},
+      "previous": []
+    }
+  },
+  "history": [
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "created",
+      "target": "kaptioned"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "source_added",
+      "target": "src-001",
+      "new": {
+        "url": "https://kaptioned.com",
+        "type": "official_website"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "source_added",
+      "target": "src-002",
+      "new": {
+        "url": "https://play.google.com/store/apps/details?id=kaptioned.app",
+        "type": "official_google_play"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "claim_added",
+      "target": "claim-001",
+      "new": {
+        "field": "name",
+        "value": "Kaptioned",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "claim_added",
+      "target": "claim-002",
+      "new": {
+        "field": "platforms",
+        "value": [
+          "android"
+        ],
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "claim_added",
+      "target": "claim-003",
+      "new": {
+        "field": "publisher",
+        "value": "Kaptioned Media LLC Privacy Terms Support",
+        "status": "partially_verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "claim_added",
+      "target": "claim-004",
+      "new": {
+        "field": "purpose",
+        "value": "Add subtitles to video automatically with Kaptioned. Edit the words, adjust timing and style captions for Instagram Reels, TikTok and YouTube Shorts on your phone.",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "claim_added",
+      "target": "claim-005",
+      "new": {
+        "field": "url",
+        "value": "https://kaptioned.com",
+        "status": "verified"
+      },
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:43:25Z",
+      "event": "status_changed",
+      "target": "kaptioned",
+      "old": "new",
+      "new": "research_incomplete",
+      "reason": "research (research-1)"
+    },
+    {
+      "at": "2027-01-02T08:47:02Z",
+      "event": "quality_decision",
+      "target": "kaptioned",
+      "new": {
+        "decision": "INSUFFICIENT_DATA",
+        "score": null
+      },
+      "reason": "Quality Controller (quality-1): research_incomplete"
+    }
+  ]
+}
