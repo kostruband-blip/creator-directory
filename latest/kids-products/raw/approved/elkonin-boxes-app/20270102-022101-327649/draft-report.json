@@ -1,0 +1,103 @@
+{
+  "slug": "elkonin-boxes-app",
+  "itemName": "Elkonin Boxes App",
+  "runId": "20270102-022101-327649",
+  "evaluatedAt": "2027-01-02T02:22:50Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "partial",
+  "editorial_quality_status": "partial",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "not_evaluated",
+    "reason": "use_cases_missing_or_invalid",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 0,
+    "run_id": "20270102-022101-327649"
+  },
+  "publishable": false,
+  "supportedCount": 2,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 2,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 2,
+  "semantic_unassessed_count": 0,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "есть такое приложение Elkonin Boxes App для занятий с детьми, которое помогает разбирать слова по звукам. Очень выручает, когда нужно позаниматься с ребенком дома без лишней суеты.",
+    "pros": [
+      "Удобно использовать для домашних занятий"
+    ],
+    "tradeoffs": [
+      "Сайт использует сессионные файлы cookie, чтобы защитить аккаунты от мошенников и войти в систему, поэтому без них сайт просто не сможет работать."
+    ],
+    "verdict": "Подойдет родителям, которые занимаются с детьми и используют этот сервис. Стоит иметь в виду особенности работы с файлами cookie в браузере.",
+    "faq": [
+      {
+        "q": "А как быть с настройками браузера, если я не хочу принимать файлы cookie?",
+        "a": "Вы можете настроить свой браузер так, чтобы он отклонял все файлы cookie или предупреждал об их отправке, но тогда некоторые части сервиса могут оказаться недоступны."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 2. Подтверждённых шагов сценариев нет. Источников загружено: 7; проверено 2027-01-02.",
+    "claim_verification": {
+      "supported_claims": 2
+    },
+    "run_id": "20270102-022101-327649",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [
+    "insufficient_faq_for_indexability"
+  ],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-elkonin-boxes-app-1",
+    "itemId": "elkonin-boxes-app",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Elkonin Boxes App: draft v1 (2 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-13b6eba51c98",
+      "clm-f471815f70af"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      },
+      {
+        "field": "pricing",
+        "reason": "No supported Claim covers required section 'pricing'"
+      }
+    ],
+    "createdAt": "2027-01-02T02:22:50Z"
+  }
+}

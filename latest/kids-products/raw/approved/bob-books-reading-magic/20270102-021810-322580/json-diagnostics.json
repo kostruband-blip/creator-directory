@@ -1,0 +1,121 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "bob-books-reading-magic",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/capability.attempt-0.txt",
+      "response_hash": "9372addfbfead65084ccfe0251d084e0eb9700b6e6d073ad5f5e21407fa320a0",
+      "received_at": "2027-01-02T02:19:04Z",
+      "bytes": 6497,
+      "parse_status": "failed",
+      "parse_error": "Invalid \\uXXXX escape: line 1 column 1262 (char 1261)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "bob-books-reading-magic",
+      "section": "capability",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/capability.attempt-1.txt",
+      "response_hash": "b41f792f3d44ba6ea97af00dce189cf81b68a59ec2561c2f3b2882b9ccb5cb9f",
+      "received_at": "2027-01-02T02:19:14Z",
+      "bytes": 5253,
+      "parse_status": "failed",
+      "parse_error": "Expecting ':' delimiter: line 1 column 4712 (char 4711)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "bob-books-reading-magic",
+      "section": "capability",
+      "attempt": 2,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/capability.attempt-2.txt",
+      "response_hash": "7eec7d8eb3e3c7b04ca425f7f6dbc7321e12503b6494fffc2da1395f9c5f2008",
+      "received_at": "2027-01-02T02:19:30Z",
+      "bytes": 9349,
+      "parse_status": "failed",
+      "parse_error": "Invalid \\uXXXX escape: line 1 column 2969 (char 2968)",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": null
+    },
+    {
+      "item_id": "bob-books-reading-magic",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/pricing.attempt-0.txt",
+      "response_hash": "78cf3a7da96d55af1e61ea029d8ac691927c8239d39257f01000963510d49733",
+      "received_at": "2027-01-02T02:19:33Z",
+      "bytes": 501,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "bob-books-reading-magic",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/limit.attempt-0.txt",
+      "response_hash": "da6e3ec443f872a8cd338c5b660fc5700ddd3ebee5fabcf520336a178b70a20f",
+      "received_at": "2027-01-02T02:19:38Z",
+      "bytes": 474,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "bob-books-reading-magic",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/audience.attempt-0.txt",
+      "response_hash": "9f37e50337e2c89101112eeb74785fdee4bac7cbfb0a0151a5679c70be77326b",
+      "received_at": "2027-01-02T02:19:47Z",
+      "bytes": 6182,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 5
+    },
+    {
+      "item_id": "bob-books-reading-magic",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+      "response_hash": "4cb10bab611c55dafc40763bf0ef5a6f538a4f809248fbe704a3e1d479f1a1ed",
+      "received_at": "2027-01-02T02:19:55Z",
+      "bytes": 8147,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [
+        "root_list_wrapped_as_claims"
+      ],
+      "structure_errors": [],
+      "claims_returned": 10
+    }
+  ],
+  "sections_failed": {
+    "capability": "JSON parse/structure failed for section 'capability' after 2 retries: Invalid \\uXXXX escape: line 1 column 2969 (char 2968)"
+  }
+}

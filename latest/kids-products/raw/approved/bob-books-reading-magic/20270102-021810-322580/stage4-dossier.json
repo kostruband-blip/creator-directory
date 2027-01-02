@@ -1,0 +1,1446 @@
+{
+  "schemaVersion": "stage4-dossier-v1",
+  "publishable": false,
+  "item": {
+    "id": "bob-books-reading-magic",
+    "name": "Bob Books Reading Magic",
+    "kind": "tool"
+  },
+  "sources": [
+    {
+      "id": "src-e28874daba48",
+      "url": "https://bobbooks.com/",
+      "publisher": "bobbooks.com",
+      "type": "official",
+      "publishedAt": null,
+      "fetchedAt": "2027-01-02T02:19:55Z",
+      "checkedAt": "2027-01-02T02:19:55Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    },
+    {
+      "id": "src-4046480c8a41",
+      "url": "https://bobbooks.com/about",
+      "publisher": "bobbooks.com",
+      "type": "official",
+      "publishedAt": null,
+      "fetchedAt": "2027-01-02T02:19:55Z",
+      "checkedAt": "2027-01-02T02:19:55Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    },
+    {
+      "id": "src-1d87224d6bd5",
+      "url": "https://bobbooks.com/privacy-policy",
+      "publisher": "bobbooks.com",
+      "type": "official",
+      "publishedAt": null,
+      "fetchedAt": "2027-01-02T02:19:55Z",
+      "checkedAt": "2027-01-02T02:19:55Z",
+      "context": "Public webpage collected by MegaCatalog. AI-generated claims require independent review."
+    }
+  ],
+  "sourceConflicts": [],
+  "conflictedSourceIds": [],
+  "evidence": [
+    {
+      "id": "ev-85fd356eee67",
+      "sourceId": "src-e28874daba48",
+      "excerpt": "Free Domestic Shipping on Orders over $50",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+          "run_id": "20270102-021810-322580",
+          "material_id": "a742d75612767936e23a339690d51d2103298187d2c285468ff991099ce0e5c8",
+          "body_sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+          "url_id": "d4e6293ec186460d7fb2035db867344a93610e13db083b12167c987b7c40d68a",
+          "discovery_method": "initial_url",
+          "source_sitemap_url": null,
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0:0",
+            "sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+            "bytes": 154720,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-e28874daba48e130582f9fdde3da7bec39a2-4ea6f73535741940-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/",
+          "start_offset": 56,
+          "end_offset": 97,
+          "normalized_quote": "Free Domestic Shipping on Orders over $50",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-0a57d3ec00f9",
+      "sourceId": "src-e28874daba48",
+      "excerpt": "Designed for the Very Beginning Reader Our series is tailored for the very first-time reader, providing a solid foundation that covers all stages of early literacy.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+          "run_id": "20270102-021810-322580",
+          "material_id": "a742d75612767936e23a339690d51d2103298187d2c285468ff991099ce0e5c8",
+          "body_sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+          "url_id": "d4e6293ec186460d7fb2035db867344a93610e13db083b12167c987b7c40d68a",
+          "discovery_method": "initial_url",
+          "source_sitemap_url": null,
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0:0",
+            "sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+            "bytes": 154720,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-e28874daba48e130582f9fdde3da7bec39a2-4ea6f73535741940-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/",
+          "start_offset": 1169,
+          "end_offset": 1333,
+          "normalized_quote": "Designed for the Very Beginning Reader Our series is tailored for the very first-time reader, providing a solid foundation that covers all stages of early literacy.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-a0b36e5d9cb4",
+      "sourceId": "src-4046480c8a41",
+      "excerpt": "Bob Books came about as a result of teacher Bobby Lynn Maslen’s careful attention to the specific needs of children learning to read for the very first time. As a teacher, Bobby’s work with 3 to 5 year-olds involved constant invention in art, math, physical growth activities and, of course, reading materials.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/about/",
+          "start_offset": 6793,
+          "end_offset": 7103,
+          "normalized_quote": "Bob Books came about as a result of teacher Bobby Lynn Maslen’s careful attention to the specific needs of children learning to read for the very first time. As a teacher, Bobby’s work with 3 to 5 year-olds involved constant invention in art, math, physical growth activities and, of course, reading materials.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-b287356ef310",
+      "sourceId": "src-4046480c8a41",
+      "excerpt": "READING READINESS Read these to your child before they're ready to learn to read themselves. Reading Readiness Books: Teach shapes and patterns of shapes Introduce the alphabet letters Establish Pre-reading skills Kids learn pre-reading skills as an adult reads to them. Skills include letter shapes and sounds, recognizing patterns, and more. Hint: If your child already knows several letters of the alphabet, start at Stage 1! GRADE LEVEL: Usually Pre-K and Younger GUIDED READING LEVELS: n/a Shop Reading Readiness",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/about/",
+          "start_offset": 3081,
+          "end_offset": 3598,
+          "normalized_quote": "READING READINESS Read these to your child before they're ready to learn to read themselves. Reading Readiness Books: Teach shapes and patterns of shapes Introduce the alphabet letters Establish Pre-reading skills Kids learn pre-reading skills as an adult reads to them. Skills include letter shapes and sounds, recognizing patterns, and more. Hint: If your child already knows several letters of the alphabet, start at Stage 1! GRADE LEVEL: Usually Pre-K and Younger GUIDED READING LEVELS: n/a Shop Reading Readiness",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-bc59830f7909",
+      "sourceId": "src-4046480c8a41",
+      "excerpt": "STARTING TO READ When your child recognizes several letters of the alphabet, this is the place to start. Stage 1 Books: Use only short vowels Can be sounded out (decoded) Use mostly three-letter words in simple sentences Kids build a strong foundation for reading, and a strong sense of confidence, too! This is the stage that transforms beginners into proud readers who can proclaim, “I read the whole book!” GRADE LEVEL: Usually Pre-K to Kindergarten GUIDED READING LEVELS: A, B, C, D Shop Stage 1",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/about/",
+          "start_offset": 3599,
+          "end_offset": 4098,
+          "normalized_quote": "STARTING TO READ When your child recognizes several letters of the alphabet, this is the place to start. Stage 1 Books: Use only short vowels Can be sounded out (decoded) Use mostly three-letter words in simple sentences Kids build a strong foundation for reading, and a strong sense of confidence, too! This is the stage that transforms beginners into proud readers who can proclaim, “I read the whole book!” GRADE LEVEL: Usually Pre-K to Kindergarten GUIDED READING LEVELS: A, B, C, D Shop Stage 1",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-6b1f7ad3d0da",
+      "sourceId": "src-4046480c8a41",
+      "excerpt": "EMERGING READER When your child can sound out simple words and is ready for sight words. Stage 2 Books: Reinforce skills learned in Stage 1 Introduce key sight words Add new phonics skills (like consonant blends) Playful new stories, lots of repetition and reinforcement. Sight Words sets come with flashcards to increase reading speed and make learning fun! GRADE LEVEL: Usually Kindergarten GUIDED READING LEVELS: B, C, D, E, F Shop Stage 2",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/about/",
+          "start_offset": 4099,
+          "end_offset": 4541,
+          "normalized_quote": "EMERGING READER When your child can sound out simple words and is ready for sight words. Stage 2 Books: Reinforce skills learned in Stage 1 Introduce key sight words Add new phonics skills (like consonant blends) Playful new stories, lots of repetition and reinforcement. Sight Words sets come with flashcards to increase reading speed and make learning fun! GRADE LEVEL: Usually Kindergarten GUIDED READING LEVELS: B, C, D, E, F Shop Stage 2",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-e3474269ca04",
+      "sourceId": "src-4046480c8a41",
+      "excerpt": "READING READINESS Your child has basic phonics down, more complex skills are gently introduced. Stage 3 books: Add long vowels Include vowel combinations Use longer words and sentences Stages 1 and 2 built a solid foundation of phonics, now a gradual introduction to more complex vowels ensures confidence. Two-syllable words and longer stories build reading endurance. GRADE LEVEL: Usually Kindergarten to First Grade GUIDED READING LEVELS: D, E, F, G, H, I Shop Stage 3",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/about/",
+          "start_offset": 4542,
+          "end_offset": 5013,
+          "normalized_quote": "READING READINESS Your child has basic phonics down, more complex skills are gently introduced. Stage 3 books: Add long vowels Include vowel combinations Use longer words and sentences Stages 1 and 2 built a solid foundation of phonics, now a gradual introduction to more complex vowels ensures confidence. Two-syllable words and longer stories build reading endurance. GRADE LEVEL: Usually Kindergarten to First Grade GUIDED READING LEVELS: D, E, F, G, H, I Shop Stage 3",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-eeaa9d2d2125",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "Bob Books’ apps do not actively collect information from children. Bob Books apps do not: Sell or rent personal information to third parties.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 2200,
+          "end_offset": 2341,
+          "normalized_quote": "Bob Books’ apps do not actively collect information from children. Bob Books apps do not: Sell or rent personal information to third parties.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-e61c1e5f3888",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "Share personal information for third-party marketing. Display personalized advertising. Allow data collected by third-parties to be used for their own purposes. Track or target advertisements on other third-party websites or services.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 2342,
+          "end_offset": 2576,
+          "normalized_quote": "Share personal information for third-party marketing. Display personalized advertising. Allow data collected by third-parties to be used for their own purposes. Track or target advertisements on other third-party websites or services.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-3430f4d02194",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "Build a profile of the user. Create and use data profiles for personalized advertisements. Include push notifications.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 2577,
+          "end_offset": 2695,
+          "normalized_quote": "Build a profile of the user. Create and use data profiles for personalized advertisements. Include push notifications.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-360846352f0c",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "Google Firebase Analytics automatically collects an IP address to determine geolocation to a city/country level then immediately discards it.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 2780,
+          "end_offset": 2921,
+          "normalized_quote": "Google Firebase Analytics automatically collects an IP address to determine geolocation to a city/country level then immediately discards it.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-c49b7783a1ee",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "Google Firebase also helps us to better understand your use of the apps and will also collect non personal information such as your unique device identifier, mobile phone carrier, game progress, time spent playing and achievements.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 2922,
+          "end_offset": 3153,
+          "normalized_quote": "Google Firebase also helps us to better understand your use of the apps and will also collect non personal information such as your unique device identifier, mobile phone carrier, game progress, time spent playing and achievements.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-9f493ca47cb5",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "Unity 3D does not collect any personal information. This information is for internal use only and is not shared with any other third parties.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 3263,
+          "end_offset": 3404,
+          "normalized_quote": "Unity 3D does not collect any personal information. This information is for internal use only and is not shared with any other third parties.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-f5786b4db347",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "We do not actively collect any personal information from children, and data is retained only for as long as required for the purpose and then deleted.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 3566,
+          "end_offset": 3716,
+          "normalized_quote": "We do not actively collect any personal information from children, and data is retained only for as long as required for the purpose and then deleted.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-ab7d68db97df",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "If you are a parent, you can review or have your child’s personal information deleted or refuse any further collection and use of your child’s information by contacting us here [email protected] .",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 3911,
+          "end_offset": 4107,
+          "normalized_quote": "If you are a parent, you can review or have your child’s personal information deleted or refuse any further collection and use of your child’s information by contacting us here [email protected] .",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-06341f09817d",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "That said, Bob Books cannot and does not guarantee and does not accept liability for unintentional disclosure. The privacy of communication over the Internet cannot be guaranteed, because the Internet is not a secure medium.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 9241,
+          "end_offset": 9465,
+          "normalized_quote": "That said, Bob Books cannot and does not guarantee and does not accept liability for unintentional disclosure. The privacy of communication over the Internet cannot be guaranteed, because the Internet is not a secure medium.",
+          "match_type": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev-3e88b7ff9b77",
+      "sourceId": "src-1d87224d6bd5",
+      "excerpt": "Bob Books is not responsible for these companies and because we have a link doesn’t mean we endorse them. Your use of our services may be subject to the terms and conditions and privacy policies of other services that we don’t control such as mobile app stores, mobile software platforms or payment processors.",
+      "locator": "Text substring from fetched webpage (whitespace/punctuation-normalized)",
+      "capturedAt": "2027-01-02T02:19:55Z",
+      "material_fragments": [
+        {
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "start_offset": 8487,
+          "end_offset": 8797,
+          "normalized_quote": "Bob Books is not responsible for these companies and because we have a link doesn’t mean we endorse them. Your use of our services may be subject to the terms and conditions and privacy policies of other services that we don’t control such as mobile app stores, mobile software platforms or payment processors.",
+          "match_type": "exact"
+        }
+      ]
+    }
+  ],
+  "candidateClaims": [
+    {
+      "id": "clm-a8a07fc588a1",
+      "itemId": "bob-books-reading-magic",
+      "category": "pricing",
+      "statement": "На официальном сайте Bob Books предлагается бесплатная доставка по территории США для заказов на сумму свыше 50 долларов.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-85fd356eee67"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Free Domestic Shipping on Orders over $50",
+          "normalized_quote": "Free Domestic Shipping on Orders over $50",
+          "start_offset": 56,
+          "end_offset": 97,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/",
+          "final_url": "https://bobbooks.com/",
+          "url_id": "d4e6293ec186460d7fb2035db867344a93610e13db083b12167c987b7c40d68a",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+          "run_id": "20270102-021810-322580",
+          "material_id": "a742d75612767936e23a339690d51d2103298187d2c285468ff991099ce0e5c8",
+          "body_sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0:0",
+            "sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+            "bytes": 154720,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-e28874daba48e130582f9fdde3da7bec39a2-4ea6f73535741940-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "initial_url",
+          "source_sitemap_url": null,
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/pricing.attempt-0.txt",
+          "section": "pricing"
+        }
+      ]
+    },
+    {
+      "id": "clm-cb0094d1eaea",
+      "itemId": "bob-books-reading-magic",
+      "category": "audience",
+      "statement": "Программа и книги созданы для детей, которые учатся читать впервые, а также ориентированы на возраст около 3–5 лет.",
+      "volatile": false,
+      "reviewAfter": null,
+      "status": "pending",
+      "evidenceIds": [
+        "ev-a0b36e5d9cb4",
+        "ev-0a57d3ec00f9"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "Bob Books came about as a result of teacher Bobby Lynn Maslen’s careful attention to the specific needs of children learning to read for the very first time. As a teacher, Bobby’s work with 3 to 5 year-olds involved constant invention in art, math, physical growth activities and, of course, reading materials.",
+          "normalized_quote": "Bob Books came about as a result of teacher Bobby Lynn Maslen’s careful attention to the specific needs of children learning to read for the very first time. As a teacher, Bobby’s work with 3 to 5 year-olds involved constant invention in art, math, physical growth activities and, of course, reading materials.",
+          "start_offset": 6793,
+          "end_offset": 7103,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 2,
+          "ambiguous_quote": true,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/about/",
+          "final_url": "https://bobbooks.com/about/",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/audience.attempt-0.txt",
+          "section": "audience"
+        },
+        {
+          "original_quote": "Designed for the Very Beginning Reader Our series is tailored for the very first-time reader, providing a solid foundation that covers all stages of early literacy.",
+          "normalized_quote": "Designed for the Very Beginning Reader Our series is tailored for the very first-time reader, providing a solid foundation that covers all stages of early literacy.",
+          "start_offset": 1169,
+          "end_offset": 1333,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/",
+          "final_url": "https://bobbooks.com/",
+          "url_id": "d4e6293ec186460d7fb2035db867344a93610e13db083b12167c987b7c40d68a",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+          "run_id": "20270102-021810-322580",
+          "material_id": "a742d75612767936e23a339690d51d2103298187d2c285468ff991099ce0e5c8",
+          "body_sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:e28874daba48e130582f9fdde3da7bec39a2561acb100ee8ab145d686660419b:bob-books-reading-magic:0:0",
+            "sha256": "4c8efac113361b0dc2927f9e39f5a0d9821f1bc475ae9f640a4a0abecc762f4b",
+            "bytes": 154720,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-e28874daba48e130582f9fdde3da7bec39a2-4ea6f73535741940-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "initial_url",
+          "source_sitemap_url": null,
+          "span_id": "span-1",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/audience.attempt-0.txt",
+          "section": "audience"
+        }
+      ]
+    },
+    {
+      "id": "clm-54d9a732b959",
+      "itemId": "bob-books-reading-magic",
+      "category": "audience",
+      "statement": "Книги этапа Reading Readiness предназначены для чтения детям до того, как они будут готовы учиться читать самостоятельно, и обычно соответствуют возрасту Pre-K и младше.",
+      "volatile": false,
+      "reviewAfter": null,
+      "status": "pending",
+      "evidenceIds": [
+        "ev-b287356ef310"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "READING READINESS Read these to your child before they're ready to learn to read themselves. Reading Readiness Books: Teach shapes and patterns of shapes Introduce the alphabet letters Establish Pre-reading skills Kids learn pre-reading skills as an adult reads to them. Skills include letter shapes and sounds, recognizing patterns, and more. Hint: If your child already knows several letters of the alphabet, start at Stage 1! GRADE LEVEL: Usually Pre-K and Younger GUIDED READING LEVELS: n/a Shop Reading Readiness",
+          "normalized_quote": "READING READINESS Read these to your child before they're ready to learn to read themselves. Reading Readiness Books: Teach shapes and patterns of shapes Introduce the alphabet letters Establish Pre-reading skills Kids learn pre-reading skills as an adult reads to them. Skills include letter shapes and sounds, recognizing patterns, and more. Hint: If your child already knows several letters of the alphabet, start at Stage 1! GRADE LEVEL: Usually Pre-K and Younger GUIDED READING LEVELS: n/a Shop Reading Readiness",
+          "start_offset": 3081,
+          "end_offset": 3598,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/about/",
+          "final_url": "https://bobbooks.com/about/",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/audience.attempt-0.txt",
+          "section": "audience"
+        }
+      ]
+    },
+    {
+      "id": "clm-e3ad1d55ff81",
+      "itemId": "bob-books-reading-magic",
+      "category": "audience",
+      "statement": "Книги этапа Stage 1 (Starting to Read) обычно рассчитаны на детей возрастом Pre-K и Kindergarten.",
+      "volatile": false,
+      "reviewAfter": null,
+      "status": "pending",
+      "evidenceIds": [
+        "ev-bc59830f7909"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "STARTING TO READ When your child recognizes several letters of the alphabet, this is the place to start. Stage 1 Books: Use only short vowels Can be sounded out (decoded) Use mostly three-letter words in simple sentences Kids build a strong foundation for reading, and a strong sense of confidence, too! This is the stage that transforms beginners into proud readers who can proclaim, “I read the whole book!” GRADE LEVEL: Usually Pre-K to Kindergarten GUIDED READING LEVELS: A, B, C, D Shop Stage 1",
+          "normalized_quote": "STARTING TO READ When your child recognizes several letters of the alphabet, this is the place to start. Stage 1 Books: Use only short vowels Can be sounded out (decoded) Use mostly three-letter words in simple sentences Kids build a strong foundation for reading, and a strong sense of confidence, too! This is the stage that transforms beginners into proud readers who can proclaim, “I read the whole book!” GRADE LEVEL: Usually Pre-K to Kindergarten GUIDED READING LEVELS: A, B, C, D Shop Stage 1",
+          "start_offset": 3599,
+          "end_offset": 4098,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/about/",
+          "final_url": "https://bobbooks.com/about/",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/audience.attempt-0.txt",
+          "section": "audience"
+        }
+      ]
+    },
+    {
+      "id": "clm-75c404048101",
+      "itemId": "bob-books-reading-magic",
+      "category": "audience",
+      "statement": "Книги этапа Stage 2 (Emerging Reader) обычно рекомендуются для возраста Kindergarten.",
+      "volatile": false,
+      "reviewAfter": null,
+      "status": "pending",
+      "evidenceIds": [
+        "ev-6b1f7ad3d0da"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "EMERGING READER When your child can sound out simple words and is ready for sight words. Stage 2 Books: Reinforce skills learned in Stage 1 Introduce key sight words Add new phonics skills (like consonant blends) Playful new stories, lots of repetition and reinforcement. Sight Words sets come with flashcards to increase reading speed and make learning fun! GRADE LEVEL: Usually Kindergarten GUIDED READING LEVELS: B, C, D, E, F Shop Stage 2",
+          "normalized_quote": "EMERGING READER When your child can sound out simple words and is ready for sight words. Stage 2 Books: Reinforce skills learned in Stage 1 Introduce key sight words Add new phonics skills (like consonant blends) Playful new stories, lots of repetition and reinforcement. Sight Words sets come with flashcards to increase reading speed and make learning fun! GRADE LEVEL: Usually Kindergarten GUIDED READING LEVELS: B, C, D, E, F Shop Stage 2",
+          "start_offset": 4099,
+          "end_offset": 4541,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/about/",
+          "final_url": "https://bobbooks.com/about/",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/audience.attempt-0.txt",
+          "section": "audience"
+        }
+      ]
+    },
+    {
+      "id": "clm-039f764cdfe9",
+      "itemId": "bob-books-reading-magic",
+      "category": "audience",
+      "statement": "Книги этапа Stage 3 обычно рассчитаны на детей от возраста Kindergarten до First Grade.",
+      "volatile": false,
+      "reviewAfter": null,
+      "status": "pending",
+      "evidenceIds": [
+        "ev-e3474269ca04"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "fact",
+      "evidence_spans": [
+        {
+          "original_quote": "READING READINESS Your child has basic phonics down, more complex skills are gently introduced. Stage 3 books: Add long vowels Include vowel combinations Use longer words and sentences Stages 1 and 2 built a solid foundation of phonics, now a gradual introduction to more complex vowels ensures confidence. Two-syllable words and longer stories build reading endurance. GRADE LEVEL: Usually Kindergarten to First Grade GUIDED READING LEVELS: D, E, F, G, H, I Shop Stage 3",
+          "normalized_quote": "READING READINESS Your child has basic phonics down, more complex skills are gently introduced. Stage 3 books: Add long vowels Include vowel combinations Use longer words and sentences Stages 1 and 2 built a solid foundation of phonics, now a gradual introduction to more complex vowels ensures confidence. Two-syllable words and longer stories build reading endurance. GRADE LEVEL: Usually Kindergarten to First Grade GUIDED READING LEVELS: D, E, F, G, H, I Shop Stage 3",
+          "start_offset": 4542,
+          "end_offset": 5013,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/about/",
+          "final_url": "https://bobbooks.com/about/",
+          "url_id": "43096a372958128f36ac7b0eb21329885b97ef48c9e81b59ec57070d043cf411",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+          "run_id": "20270102-021810-322580",
+          "material_id": "d8243633090bf16ec13a62201ae6ce1ee3e3c77bd0d6d00b6d3fb2c7b0aca1b5",
+          "body_sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:27cc41a0830c3929fc3c75b0d5cbdf758bfce7948c8b3907b756fdd6154558ba:bob-books-reading-magic:3:0",
+            "sha256": "955728cc2c1607c7d45b77a37e3bd96f44de6d67ae7d8da879524d5a8ba1e379",
+            "bytes": 283159,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-27cc41a0830c3929fc3c75b0d5cbdf758bfc-7c4e122996da1120-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/audience.attempt-0.txt",
+          "section": "audience"
+        }
+      ]
+    },
+    {
+      "id": "clm-9ef2439e1ea9",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Приложения Bob Books не собирают активно информацию от детей и не продают или не сдают в аренду личную информацию третьим лицам.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-eeaa9d2d2125"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Bob Books’ apps do not actively collect information from children. Bob Books apps do not: Sell or rent personal information to third parties.",
+          "normalized_quote": "Bob Books’ apps do not actively collect information from children. Bob Books apps do not: Sell or rent personal information to third parties.",
+          "start_offset": 2200,
+          "end_offset": 2341,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-851cc40a2e11",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Приложения Bob Books не передают личную информацию для стороннего маркетинга, не показывают персонализированную рекламу и не отслеживают рекламу на других сайтах.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-e61c1e5f3888"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Share personal information for third-party marketing. Display personalized advertising. Allow data collected by third-parties to be used for their own purposes. Track or target advertisements on other third-party websites or services.",
+          "normalized_quote": "Share personal information for third-party marketing. Display personalized advertising. Allow data collected by third-parties to be used for their own purposes. Track or target advertisements on other third-party websites or services.",
+          "start_offset": 2342,
+          "end_offset": 2576,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-4533e1f8ed43",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Приложения Bob Books не создают профили пользователей для персонализированной рекламы и не включают push-уведомления.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-3430f4d02194"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Build a profile of the user. Create and use data profiles for personalized advertisements. Include push notifications.",
+          "normalized_quote": "Build a profile of the user. Create and use data profiles for personalized advertisements. Include push notifications.",
+          "start_offset": 2577,
+          "end_offset": 2695,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-2d2afd410001",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Google Firebase Analytics автоматически собирает IP-адрес для определения геолокации только до уровня города или страны, после чего сразу же удаляет его.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-360846352f0c"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Google Firebase Analytics automatically collects an IP address to determine geolocation to a city/country level then immediately discards it.",
+          "normalized_quote": "Google Firebase Analytics automatically collects an IP address to determine geolocation to a city/country level then immediately discards it.",
+          "start_offset": 2780,
+          "end_offset": 2921,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-fa5d7614b82c",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Google Firebase также собирает неличную информацию, такую как уникальный идентификатор устройства, сотовый оператор, игровой прогресс, проведенное в игре время и достижения.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-c49b7783a1ee"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Google Firebase also helps us to better understand your use of the apps and will also collect non personal information such as your unique device identifier, mobile phone carrier, game progress, time spent playing and achievements.",
+          "normalized_quote": "Google Firebase also helps us to better understand your use of the apps and will also collect non personal information such as your unique device identifier, mobile phone carrier, game progress, time spent playing and achievements.",
+          "start_offset": 2922,
+          "end_offset": 3153,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-c3211834568b",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Игровой движок Unity 3D не собирает никакой личной информации, а полученные данные предназначены только для внутреннего использования.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-9f493ca47cb5"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Unity 3D does not collect any personal information. This information is for internal use only and is not shared with any other third parties.",
+          "normalized_quote": "Unity 3D does not collect any personal information. This information is for internal use only and is not shared with any other third parties.",
+          "start_offset": 3263,
+          "end_offset": 3404,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-5564110fd538",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Компания не собирает активно личную информацию от детей, и данные хранятся только до тех пор, пока это необходимо для целей, после чего удаляются.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-f5786b4db347"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "We do not actively collect any personal information from children, and data is retained only for as long as required for the purpose and then deleted.",
+          "normalized_quote": "We do not actively collect any personal information from children, and data is retained only for as long as required for the purpose and then deleted.",
+          "start_offset": 3566,
+          "end_offset": 3716,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-b1ee7c873582",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Родители могут просмотреть, удалить личную информацию своего ребенка или отказаться от дальнейшего сбора и использования данных, связавшись с компанией по указанному адресу электронной почты.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-ab7d68db97df"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "If you are a parent, you can review or have your child’s personal information deleted or refuse any further collection and use of your child’s information by contacting us here [email protected] .",
+          "normalized_quote": "If you are a parent, you can review or have your child’s personal information deleted or refuse any further collection and use of your child’s information by contacting us here [email protected] .",
+          "start_offset": 3911,
+          "end_offset": 4107,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-14d134bfffb4",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Компания не гарантирует и не принимает на себя ответственность за непреднамеренное раскрытие данных, а конфиденциальность связи через Интернет не может быть гарантирована.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-06341f09817d"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "That said, Bob Books cannot and does not guarantee and does not accept liability for unintentional disclosure. The privacy of communication over the Internet cannot be guaranteed, because the Internet is not a secure medium.",
+          "normalized_quote": "That said, Bob Books cannot and does not guarantee and does not accept liability for unintentional disclosure. The privacy of communication over the Internet cannot be guaranteed, because the Internet is not a secure medium.",
+          "start_offset": 9241,
+          "end_offset": 9465,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    },
+    {
+      "id": "clm-3db8ee87ad0a",
+      "itemId": "bob-books-reading-magic",
+      "category": "caveat",
+      "statement": "Наличие ссылки на сторонние компании с сайта или из приложений не означает их одобрения, а использование сервисов может подчиняться условиям и политикам конфиденциальности других сервисов.",
+      "volatile": true,
+      "reviewAfter": "2027-02-01",
+      "status": "pending",
+      "evidenceIds": [
+        "ev-3e88b7ff9b77"
+      ],
+      "contradictingEvidenceIds": [],
+      "evidenceClass": "experience",
+      "evidence_spans": [
+        {
+          "original_quote": "Bob Books is not responsible for these companies and because we have a link doesn’t mean we endorse them. Your use of our services may be subject to the terms and conditions and privacy policies of other services that we don’t control such as mobile app stores, mobile software platforms or payment processors.",
+          "normalized_quote": "Bob Books is not responsible for these companies and because we have a link doesn’t mean we endorse them. Your use of our services may be subject to the terms and conditions and privacy policies of other services that we don’t control such as mobile app stores, mobile software platforms or payment processors.",
+          "start_offset": 8487,
+          "end_offset": 8797,
+          "match_type": "exact",
+          "heading": null,
+          "quote_occurrences": 1,
+          "ambiguous_quote": false,
+          "offsets_verified": true,
+          "source_url": "https://bobbooks.com/privacy-policy/",
+          "final_url": "https://bobbooks.com/privacy-policy/",
+          "url_id": "e18d95cfa29b3cc7dcbf40a724f255f0558c323eb1281ff7f1fa7525efeaf5f5",
+          "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+          "run_id": "20270102-021810-322580",
+          "material_id": "033f5e4cb5966ca28ec73f1a53e8e2b0f1304cd10034592c3521ecb7bd25b9ab",
+          "body_sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+          "raw_http": {
+            "request_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6",
+            "run_id": "20270102-021810-322580",
+            "attempt_id": "20270102-021810-322580:49ffe31a8be48e9d2f58:4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9a2c5ec9207bc4ba0dbcfe0262db1:bob-books-reading-magic:6:0",
+            "sha256": "e38ac53ee58f1e4e208c6398d40da2df18d3168c73204c90a205533cbe395a57",
+            "bytes": 152862,
+            "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/20270102-021810-322580-49ffe31a8be48e9d2f58-4aaf2ca4fdc5f6f7fdb148e6cf24a22e07a9-1b27c50a6c1c5ea2-0.body",
+            "body_representation": "response_bytes",
+            "index_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/index.jsonl"
+          },
+          "discovery_method": "sitemap_index",
+          "source_sitemap_url": "https://bobbooks.com/page-sitemap.xml",
+          "span_id": "span-0",
+          "raw_response_id": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/caveat.attempt-0.txt",
+          "section": "caveat"
+        }
+      ]
+    }
+  ],
+  "evidenceCoverage": {
+    "evidenceCount": 17,
+    "linkedCategories": [
+      "audience",
+      "caveat",
+      "pricing"
+    ],
+    "missingSections": [
+      "capability"
+    ]
+  },
+  "claimVerification": {
+    "allPending": true,
+    "verifiedCount": 0,
+    "note": "Research Engine collects pending candidates only; Fact Checker verifies Claims."
+  },
+  "gaps": [
+    "Missing sourced coverage for section: capability"
+  ],
+  "aiUsed": true
+}

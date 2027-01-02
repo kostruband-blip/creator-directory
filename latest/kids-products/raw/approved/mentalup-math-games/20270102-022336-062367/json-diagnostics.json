@@ -1,0 +1,109 @@
+{
+  "json_parse_diagnostics": [
+    {
+      "item_id": "mentalup-math-games",
+      "section": "capability",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mentalup-math-games/gemini-runs/20270102-022336-062367/capability.attempt-0.txt",
+      "response_hash": "4812da308a8247b5434c869777f8b5d24b668478b4c9bea33a909f2f065ab835",
+      "received_at": "2027-01-02T02:23:43Z",
+      "bytes": 5430,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "mentalup-math-games",
+      "section": "pricing",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mentalup-math-games/gemini-runs/20270102-022336-062367/pricing.attempt-0.txt",
+      "response_hash": "74f81d1a2c50c68782425f6aebcbf98f32071f68c6d74b3517e4f54b63bd7dbc",
+      "received_at": "2027-01-02T02:23:47Z",
+      "bytes": 605,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 1
+    },
+    {
+      "item_id": "mentalup-math-games",
+      "section": "limit",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mentalup-math-games/gemini-runs/20270102-022336-062367/limit.attempt-0.txt",
+      "response_hash": "c31ca30c3c60a238a2712564e5873003efffd1982a1d0d1a65ba8e4a7c1afd43",
+      "received_at": "2027-01-02T02:23:56Z",
+      "bytes": 5109,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "mentalup-math-games",
+      "section": "audience",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mentalup-math-games/gemini-runs/20270102-022336-062367/audience.attempt-0.txt",
+      "response_hash": "50c0f1a0fb43b49a6ae95a4a4ecd135f4655bea3098af9d8060829497645143d",
+      "received_at": "2027-01-02T02:24:03Z",
+      "bytes": 6085,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 10
+    },
+    {
+      "item_id": "mentalup-math-games",
+      "section": "caveat",
+      "attempt": 0,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mentalup-math-games/gemini-runs/20270102-022336-062367/caveat.attempt-0.txt",
+      "response_hash": "75448685f15774b512c227cc85ef56cd182007ee4d5e6885346b693c5e14d1d2",
+      "received_at": "2027-01-02T02:24:10Z",
+      "bytes": 4857,
+      "parse_status": "failed",
+      "parse_error": "structure_validation_failed: 1 errors: $.claims[4].statement: missing_required_field",
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [
+        {
+          "schema_version": 1,
+          "kind": "structure-error",
+          "path": "$.claims[4].statement",
+          "reason": "missing_required_field",
+          "field": "statement"
+        }
+      ],
+      "claims_returned": 8
+    },
+    {
+      "item_id": "mentalup-math-games",
+      "section": "caveat",
+      "attempt": 1,
+      "raw_response_file": "/var/lib/megacatalog-kids-products/research/mentalup-math-games/gemini-runs/20270102-022336-062367/caveat.attempt-1.txt",
+      "response_hash": "06949e45983de41fc37bd16e4af52e6d8c27dbab09c99f52be19910dd584e506",
+      "received_at": "2027-01-02T02:24:17Z",
+      "bytes": 6683,
+      "parse_status": "ok",
+      "parse_error": null,
+      "recovered": false,
+      "fence_stripped": false,
+      "mutations": [],
+      "structure_errors": [],
+      "claims_returned": 10
+    }
+  ],
+  "sections_failed": {}
+}

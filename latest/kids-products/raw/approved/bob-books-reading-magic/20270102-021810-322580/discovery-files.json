@@ -1,0 +1,217 @@
+[
+  {
+    "url": "https://bobbooks.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "22d7e57f5263d2a4d552f8f5b362a30b1b20a48bde64050120704cb34d60008c",
+    "run_id": "20270102-021810-322580",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://bobbooks.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://bobbooks.com/robots.txt",
+        "elapsed_ms": 353,
+        "outcome": "received",
+        "request_id": "22d7e57f5263d2a4d552f8f5b362a30b1b20a48bde64050120704cb34d60008c",
+        "root_request_id": "22d7e57f5263d2a4d552f8f5b362a30b1b20a48bde64050120704cb34d60008c",
+        "attempt_request_id": "22d7e57f5263d2a4d552f8f5b362a30b1b20a48bde64050120704cb34d60008c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e1f21c9aa28d50ca112ed357f34b67c550597effd4d42fd55b4e27300dd8f9c1",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/22d7e57f5263d2a4d552f8f5b362a30b1b20a48bde64050120704cb34d60008c-bf6842d930018ff3-0.body",
+      "bytes": 24,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://bobbooks.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "5485dd54f47f5945e63459f71cc7ab38188b09ec5257bd0fc0b1ba61066437e6",
+    "run_id": "20270102-021810-322580",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://bobbooks.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 301,
+        "final_url": "https://bobbooks.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://bobbooks.com/sitemap_index.xml",
+        "elapsed_ms": 1346,
+        "outcome": "received",
+        "request_id": "5485dd54f47f5945e63459f71cc7ab38188b09ec5257bd0fc0b1ba61066437e6",
+        "root_request_id": "5485dd54f47f5945e63459f71cc7ab38188b09ec5257bd0fc0b1ba61066437e6",
+        "attempt_request_id": "5485dd54f47f5945e63459f71cc7ab38188b09ec5257bd0fc0b1ba61066437e6",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ca0e50a0367fc7dc03ad9028864da75429a0a80041672c90e48c274af226b887",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/5485dd54f47f5945e63459f71cc7ab38188b09ec5257bd0fc0b1ba61066437e6-3f784e38acbc5950-1.body",
+      "bytes": 523,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://bobbooks.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 2
+  },
+  {
+    "url": "https://bobbooks.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "8837f6ad0cb3e1fc33534aeb36ad5950633f0c3e173554b73069e5cbdc3229dc",
+    "run_id": "20270102-021810-322580",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://bobbooks.com/sitemap_index.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://bobbooks.com/sitemap_index.xml",
+        "elapsed_ms": 641,
+        "outcome": "received",
+        "request_id": "8837f6ad0cb3e1fc33534aeb36ad5950633f0c3e173554b73069e5cbdc3229dc",
+        "root_request_id": "8837f6ad0cb3e1fc33534aeb36ad5950633f0c3e173554b73069e5cbdc3229dc",
+        "attempt_request_id": "8837f6ad0cb3e1fc33534aeb36ad5950633f0c3e173554b73069e5cbdc3229dc",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "ca0e50a0367fc7dc03ad9028864da75429a0a80041672c90e48c274af226b887",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/8837f6ad0cb3e1fc33534aeb36ad5950633f0c3e173554b73069e5cbdc3229dc-1ede9360179513c1-0.body",
+      "bytes": 523,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://bobbooks.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 2
+  },
+  {
+    "url": "https://bobbooks.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "ac29884b7b233ebaab30b4c705bd20ef53a362ff5300956c11d3e1741cd00817",
+    "run_id": "20270102-021810-322580",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "ac29884b7b233ebaab30b4c705bd20ef53a362ff5300956c11d3e1741cd00817",
+        "root_request_id": "ac29884b7b233ebaab30b4c705bd20ef53a362ff5300956c11d3e1741cd00817",
+        "attempt_request_id": "ac29884b7b233ebaab30b4c705bd20ef53a362ff5300956c11d3e1741cd00817",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "final_url": "https://bobbooks.com/sitemap-index.xml",
+        "received_at": "2027-01-02T02:18:13Z",
+        "elapsed_ms": 950,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "7e1e536abd821cea94a317b58dea0d216ace857f62c94fba2b7c7af488c58967",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/ac29884b7b233ebaab30b4c705bd20ef53a362ff5300956c11d3e1741cd00817-1bbdec39c2068262-0.body",
+      "bytes": 129072,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://bobbooks.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://bobbooks.com/page-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "c3d698d530634904d5f475ab9580b910d900ca7cd0897d9c361141f009bcd9aa",
+    "run_id": "20270102-021810-322580",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://bobbooks.com/page-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://bobbooks.com/page-sitemap.xml",
+        "elapsed_ms": 551,
+        "outcome": "received",
+        "request_id": "c3d698d530634904d5f475ab9580b910d900ca7cd0897d9c361141f009bcd9aa",
+        "root_request_id": "c3d698d530634904d5f475ab9580b910d900ca7cd0897d9c361141f009bcd9aa",
+        "attempt_request_id": "c3d698d530634904d5f475ab9580b910d900ca7cd0897d9c361141f009bcd9aa",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "e8ac3816770e497c370166677e17812d7a25131a93eac6feaafddc9d81d4e80c",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/c3d698d530634904d5f475ab9580b910d900ca7cd0897d9c361141f009bcd9aa-b1eff101900dd502-0.body",
+      "bytes": 13112,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://bobbooks.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 9
+  },
+  {
+    "url": "https://bobbooks.com/product-sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "1e7e937f0c6e61a6a8fef1e4d0043a9a8f2171961647c52547ebe015cf039de1",
+    "run_id": "20270102-021810-322580",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://bobbooks.com/product-sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://bobbooks.com/product-sitemap.xml",
+        "elapsed_ms": 891,
+        "outcome": "received",
+        "request_id": "1e7e937f0c6e61a6a8fef1e4d0043a9a8f2171961647c52547ebe015cf039de1",
+        "root_request_id": "1e7e937f0c6e61a6a8fef1e4d0043a9a8f2171961647c52547ebe015cf039de1",
+        "attempt_request_id": "1e7e937f0c6e61a6a8fef1e4d0043a9a8f2171961647c52547ebe015cf039de1",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "7eb02191d17b0030fd7e395044a9c29f64dc1a4fb0a53425d94923d1db71f800",
+      "body_file": "/var/lib/megacatalog-kids-products/research/bob-books-reading-magic/gemini-runs/20270102-021810-322580/raw-http/1e7e937f0c6e61a6a8fef1e4d0043a9a8f2171961647c52547ebe015cf039de1-304c7d726cb804e3-0.body",
+      "bytes": 43287,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://bobbooks.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 72
+  }
+]

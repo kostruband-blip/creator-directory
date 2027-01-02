@@ -1,0 +1,123 @@
+{
+  "slug": "bob-books-reading-magic",
+  "itemName": "Bob Books Reading Magic",
+  "runId": "20270102-021810-322580",
+  "evaluatedAt": "2027-01-02T02:22:50Z",
+  "reviewer": "auto_policy",
+  "status": "QUARANTINED",
+  "content_quality_status": "partial",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "not_evaluated",
+    "reason": "use_cases_missing_or_invalid",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 0,
+    "run_id": "20270102-021810-322580"
+  },
+  "publishable": false,
+  "supportedCount": 16,
+  "rejectedCount": 0,
+  "seoDecision": "REVISE",
+  "seoReasons": [
+    "Required sections lacking supported Claim coverage: capability"
+  ],
+  "qualityGateDecision": "REVISE",
+  "qualityGateReasons": [
+    "Required section lacks current supported coverage: capability",
+    "Latest seo_review decision is REVISE"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "verified",
+  "semantic_claim_count": 16,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 16,
+  "semantic_unassessed_count": 0,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "Это программа и книги, созданные специально для малышей от трех до пяти лет, которые только учатся читать. Они помогают самым маленьким сделать первые шаги в чтении дома.",
+    "pros": [
+      "Материалы рассчитаны на разные этапы — от чтения взрослыми малышам до самостоятельных попыток ребенка.",
+      "Приложения не собирают личные данные детей активно и не показывают персонализированную рекламу.",
+      "На официальном сайте действует бесплатная доставка по США для заказов дороже пятидесяти долларов."
+    ],
+    "tradeoffs": [
+      "Компания не дает гарантий безопасности при передаче данных через интернет и не отвечает за их случайное раскрытие, что значит возможные риски при отправке информации в сети.",
+      "Ссылки на сторонние компании на сайте не означают их одобрения, поэтому переходя по ним, вы подчиняетесь правилам других сервисов.",
+      "Данные хранятся ровно столько, сколько нужно для работы, а чтобы удалить их или отказаться от сбора, родителям нужно писать на электронную почту компании."
+    ],
+    "verdict": "Набор подойдет родителям детей трех-пяти лет, которые ищут проверенные пособия для первых шагов в чтении. Если вас беспокоят вопросы конфиденциальности в интернете или планируются заказы из других стран, стоит внимательно изучить правила сервиса.",
+    "faq": [
+      {
+        "q": "Сколько стоит доставка книг?",
+        "a": "На официальном сайте доставка по территории США бесплатная, если сумма заказа превышает пятьдесят долларов."
+      },
+      {
+        "q": "На какой возраст рассчитаны эти книги?",
+        "a": "Они ориентированы на детей около 3–5 лет, а также на этапы Pre-K, Kindergarten и First Grade в зависимости от конкретного уровня книг."
+      },
+      {
+        "q": "Собирают ли приложения личные данные детей?",
+        "a": "Приложения не собирают личную информацию активно, не передают ее для стороннего маркетинга и не показывают персонализированную рекламу, хотя Google Firebase автоматически определяет геолокацию по IP-адресу до уровня города с его последующим удалением."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 16. Подтверждённых шагов сценариев нет. Источников загружено: 3; проверено 2027-01-02.",
+    "claim_verification": {
+      "supported_claims": 16
+    },
+    "run_id": "20270102-021810-322580",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [],
+  "cardVersion": {
+    "id": "ver-bob-books-reading-magic-1",
+    "itemId": "bob-books-reading-magic",
+    "version": 1,
+    "locale": "ru",
+    "summary": "Bob Books Reading Magic: draft v1 (16 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-a8a07fc588a1",
+      "clm-cb0094d1eaea",
+      "clm-54d9a732b959",
+      "clm-e3ad1d55ff81",
+      "clm-75c404048101",
+      "clm-039f764cdfe9",
+      "clm-9ef2439e1ea9",
+      "clm-851cc40a2e11",
+      "clm-4533e1f8ed43",
+      "clm-2d2afd410001",
+      "clm-fa5d7614b82c",
+      "clm-c3211834568b",
+      "clm-5564110fd538",
+      "clm-b1ee7c873582",
+      "clm-14d134bfffb4",
+      "clm-3db8ee87ad0a"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "capability",
+        "reason": "No supported Claim covers required section 'capability'"
+      },
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      }
+    ],
+    "createdAt": "2027-01-02T02:22:50Z"
+  }
+}
