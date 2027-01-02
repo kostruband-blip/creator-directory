@@ -1,0 +1,174 @@
+[
+  {
+    "url": "https://ubtechrobotics.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "e9cadf43a643e373079a4397af868d36591f686cb838ad4a612a9d878dff142b",
+    "run_id": "20270102-093022-859847",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://ubtechrobotics.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://ubtechrobotics.com/robots.txt",
+        "elapsed_ms": 304,
+        "outcome": "received",
+        "request_id": "e9cadf43a643e373079a4397af868d36591f686cb838ad4a612a9d878dff142b",
+        "root_request_id": "e9cadf43a643e373079a4397af868d36591f686cb838ad4a612a9d878dff142b",
+        "attempt_request_id": "e9cadf43a643e373079a4397af868d36591f686cb838ad4a612a9d878dff142b",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ubtech-jimu-robot-meebot-2-0/gemini-runs/20270102-093022-859847/raw-http/e9cadf43a643e373079a4397af868d36591f686cb838ad4a612a9d878dff142b-95983822a86f0ab8-0.body",
+      "bytes": 26,
+      "save_error": null
+    },
+    "status": "robots_parsed",
+    "robots_state": "parsed",
+    "unknown_directives": [],
+    "malformed_lines": [],
+    "recognized_rules_count": 0
+  },
+  {
+    "url": "https://ubtechrobotics.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "7e450da772ff72e675e79347071473c31847c02c79ad57607402e2bc12afe2ac",
+    "run_id": "20270102-093022-859847",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://ubtechrobotics.com/sitemap.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "7e450da772ff72e675e79347071473c31847c02c79ad57607402e2bc12afe2ac",
+        "root_request_id": "7e450da772ff72e675e79347071473c31847c02c79ad57607402e2bc12afe2ac",
+        "attempt_request_id": "7e450da772ff72e675e79347071473c31847c02c79ad57607402e2bc12afe2ac",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2027-01-02T09:30:23Z",
+        "elapsed_ms": 303,
+        "error": "UnsafeURL",
+        "outcome": "connection_error",
+        "error_detail": "host_not_allowed: https://www.hugedomains.com/domain_profile.cfm"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ubtech-jimu-robot-meebot-2-0/gemini-runs/20270102-093022-859847/raw-http/7e450da772ff72e675e79347071473c31847c02c79ad57607402e2bc12afe2ac-fa1d688b8b4d9e37-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://ubtechrobotics.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://ubtechrobotics.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "51e55a81aac3786a355affb6c4748fa4c0e2d8ebcba3a19efe896ca40f04f54e",
+    "run_id": "20270102-093022-859847",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://ubtechrobotics.com/sitemap_index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "51e55a81aac3786a355affb6c4748fa4c0e2d8ebcba3a19efe896ca40f04f54e",
+        "root_request_id": "51e55a81aac3786a355affb6c4748fa4c0e2d8ebcba3a19efe896ca40f04f54e",
+        "attempt_request_id": "51e55a81aac3786a355affb6c4748fa4c0e2d8ebcba3a19efe896ca40f04f54e",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2027-01-02T09:30:23Z",
+        "elapsed_ms": 300,
+        "error": "UnsafeURL",
+        "outcome": "connection_error",
+        "error_detail": "host_not_allowed: https://www.hugedomains.com/domain_profile.cfm"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ubtech-jimu-robot-meebot-2-0/gemini-runs/20270102-093022-859847/raw-http/51e55a81aac3786a355affb6c4748fa4c0e2d8ebcba3a19efe896ca40f04f54e-267d81f66ee22a36-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://ubtechrobotics.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://ubtechrobotics.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "2c3c7914e1bb603cdfae488075a4a3710820abed5efa0a0ea3ba2f5d436fbe2b",
+    "run_id": "20270102-093022-859847",
+    "error": "RuntimeError",
+    "target_http_status": null,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 302,
+        "final_url": "https://ubtechrobotics.com/sitemap-index.xml",
+        "outcome": "redirect"
+      },
+      {
+        "via": "direct",
+        "http_status": null,
+        "request_id": "2c3c7914e1bb603cdfae488075a4a3710820abed5efa0a0ea3ba2f5d436fbe2b",
+        "root_request_id": "2c3c7914e1bb603cdfae488075a4a3710820abed5efa0a0ea3ba2f5d436fbe2b",
+        "attempt_request_id": "2c3c7914e1bb603cdfae488075a4a3710820abed5efa0a0ea3ba2f5d436fbe2b",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": null,
+        "final_url": null,
+        "received_at": "2027-01-02T09:30:24Z",
+        "elapsed_ms": 298,
+        "error": "UnsafeURL",
+        "outcome": "connection_error",
+        "error_detail": "host_not_allowed: https://www.hugedomains.com/domain_profile.cfm"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/ubtech-jimu-robot-meebot-2-0/gemini-runs/20270102-093022-859847/raw-http/2c3c7914e1bb603cdfae488075a4a3710820abed5efa0a0ea3ba2f5d436fbe2b-529e335deffe99c2-1.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://ubtechrobotics.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  }
+]

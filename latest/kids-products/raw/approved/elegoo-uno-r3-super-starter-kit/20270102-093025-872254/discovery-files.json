@@ -1,0 +1,530 @@
+[
+  {
+    "url": "https://www.elegoo.com/robots.txt",
+    "resource_kind": "robots",
+    "request_id": "f28e1ea912e8dd216902f4f72a83f767584488cf10cc79ad36d60aff25b56993",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/robots.txt",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/robots.txt",
+        "elapsed_ms": 79,
+        "outcome": "received",
+        "request_id": "f28e1ea912e8dd216902f4f72a83f767584488cf10cc79ad36d60aff25b56993",
+        "root_request_id": "f28e1ea912e8dd216902f4f72a83f767584488cf10cc79ad36d60aff25b56993",
+        "attempt_request_id": "f28e1ea912e8dd216902f4f72a83f767584488cf10cc79ad36d60aff25b56993",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "a07c03f61d4eb5d2d63ce4e2872fb9fe300380e17719e03027b3b8341f5095ab",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/f28e1ea912e8dd216902f4f72a83f767584488cf10cc79ad36d60aff25b56993-caa30d1a33dd1358-0.body",
+      "bytes": 5187,
+      "save_error": null
+    },
+    "status": "robots_partial",
+    "robots_state": "partial",
+    "warnings": [
+      "line 31: unknown directive 'content-signal' ignored"
+    ],
+    "unknown_directives": [
+      {
+        "line": 31,
+        "directive": "content-signal"
+      }
+    ],
+    "malformed_lines": [],
+    "recognized_rules_count": 66
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap.xml",
+    "resource_kind": "sitemap",
+    "request_id": "53ab8a05bdde0344cf60c508a35636a994af4547ebcd60af82ff72be9a2b7924",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/sitemap.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/sitemap.xml",
+        "elapsed_ms": 110,
+        "outcome": "received",
+        "request_id": "53ab8a05bdde0344cf60c508a35636a994af4547ebcd60af82ff72be9a2b7924",
+        "root_request_id": "53ab8a05bdde0344cf60c508a35636a994af4547ebcd60af82ff72be9a2b7924",
+        "attempt_request_id": "53ab8a05bdde0344cf60c508a35636a994af4547ebcd60af82ff72be9a2b7924",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "36b56b2071b45225c0f22fd09dcdb530db69751f841cb504a2568ceb3ac34b12",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/53ab8a05bdde0344cf60c508a35636a994af4547ebcd60af82ff72be9a2b7924-6cd96b9380ba66bd-0.body",
+      "bytes": 1529,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/robots.txt",
+    "discovery_method": "robots_sitemap",
+    "depth": 0,
+    "entries": 11
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap_index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "6d68408505bf0f39e4f2805ab8ca74e0e4a9da0dc2e46305ab1bc91cb19f17c1",
+    "run_id": "20270102-093025-872254",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "6d68408505bf0f39e4f2805ab8ca74e0e4a9da0dc2e46305ab1bc91cb19f17c1",
+        "root_request_id": "6d68408505bf0f39e4f2805ab8ca74e0e4a9da0dc2e46305ab1bc91cb19f17c1",
+        "attempt_request_id": "6d68408505bf0f39e4f2805ab8ca74e0e4a9da0dc2e46305ab1bc91cb19f17c1",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.elegoo.com/sitemap_index.xml",
+        "received_at": "2027-01-02T09:30:26Z",
+        "elapsed_ms": 95,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/6d68408505bf0f39e4f2805ab8ca74e0e4a9da0dc2e46305ab1bc91cb19f17c1-8fcd45da6a0f1fdc-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.elegoo.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap-index.xml",
+    "resource_kind": "sitemap",
+    "request_id": "728b25af49b27182439434cdeb9cba2cf3d2f322805e70e9fd023ca2a74e1b93",
+    "run_id": "20270102-093025-872254",
+    "error": "RuntimeError",
+    "target_http_status": 404,
+    "proxy_http_status": null,
+    "final_url": null,
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 404,
+        "request_id": "728b25af49b27182439434cdeb9cba2cf3d2f322805e70e9fd023ca2a74e1b93",
+        "root_request_id": "728b25af49b27182439434cdeb9cba2cf3d2f322805e70e9fd023ca2a74e1b93",
+        "attempt_request_id": "728b25af49b27182439434cdeb9cba2cf3d2f322805e70e9fd023ca2a74e1b93",
+        "parent_request_id": null,
+        "body_truncated": false,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.elegoo.com/sitemap-index.xml",
+        "received_at": "2027-01-02T09:30:26Z",
+        "elapsed_ms": 111,
+        "error": "HTTPError",
+        "outcome": "http_error"
+      }
+    ],
+    "charset": null,
+    "raw_http": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/728b25af49b27182439434cdeb9cba2cf3d2f322805e70e9fd023ca2a74e1b93-71173e1915b8e151-0.body",
+      "bytes": 0,
+      "save_error": null
+    },
+    "status": "unavailable",
+    "source_origin": "https://www.elegoo.com",
+    "discovery_method": "standard_sitemap",
+    "depth": 0,
+    "entries": 0
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap_agentic_discovery.xml",
+    "resource_kind": "sitemap",
+    "request_id": "a02ab22829f216083176c5069bdedad65bed2fea557c82ae3e47e48c8b831d79",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/sitemap_agentic_discovery.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/sitemap_agentic_discovery.xml",
+        "elapsed_ms": 87,
+        "outcome": "received",
+        "request_id": "a02ab22829f216083176c5069bdedad65bed2fea557c82ae3e47e48c8b831d79",
+        "root_request_id": "a02ab22829f216083176c5069bdedad65bed2fea557c82ae3e47e48c8b831d79",
+        "attempt_request_id": "a02ab22829f216083176c5069bdedad65bed2fea557c82ae3e47e48c8b831d79",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "936aa5bf1cb7132e2d8d49a6992afd2c8b23b8e9da0c41bec54b00e75504dec3",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/a02ab22829f216083176c5069bdedad65bed2fea557c82ae3e47e48c8b831d79-5b544624a6563fe5-0.body",
+      "bytes": 211,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 1
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap_products_1.xml?from=4628864466992&to=10490661208112",
+    "resource_kind": "sitemap",
+    "request_id": "57c6c0db80e9ef4b1744b9454769cc7fca68e3534882a9fc4ac5e93b34174892",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/sitemap_products_1.xml?from=4628864466992&to=10490661208112",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/sitemap_products_1.xml?from=4628864466992&to=10490661208112",
+        "elapsed_ms": 86,
+        "outcome": "received",
+        "request_id": "57c6c0db80e9ef4b1744b9454769cc7fca68e3534882a9fc4ac5e93b34174892",
+        "root_request_id": "57c6c0db80e9ef4b1744b9454769cc7fca68e3534882a9fc4ac5e93b34174892",
+        "attempt_request_id": "57c6c0db80e9ef4b1744b9454769cc7fca68e3534882a9fc4ac5e93b34174892",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0055a4d4f1a37f2b9960c3951d8d1e3a9b4bd813f7252561e26712554241bcd7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/57c6c0db80e9ef4b1744b9454769cc7fca68e3534882a9fc4ac5e93b34174892-45923f80b50d6abf-0.body",
+      "bytes": 136933,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 284
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap_pages_1.xml?from=89115459632&to=168092139568",
+    "resource_kind": "sitemap",
+    "request_id": "ba51538cccd3a5feb104a97762f7074d2bd1ffdfb6c1c437f465318352c12d83",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/sitemap_pages_1.xml?from=89115459632&to=168092139568",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/sitemap_pages_1.xml?from=89115459632&to=168092139568",
+        "elapsed_ms": 113,
+        "outcome": "received",
+        "request_id": "ba51538cccd3a5feb104a97762f7074d2bd1ffdfb6c1c437f465318352c12d83",
+        "root_request_id": "ba51538cccd3a5feb104a97762f7074d2bd1ffdfb6c1c437f465318352c12d83",
+        "attempt_request_id": "ba51538cccd3a5feb104a97762f7074d2bd1ffdfb6c1c437f465318352c12d83",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "c231f5598c73fff1c7b1b26321c752a6b6e3810fe51cfceb609a12b0541fa2ad",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/ba51538cccd3a5feb104a97762f7074d2bd1ffdfb6c1c437f465318352c12d83-5dd189b831a5b60a-0.body",
+      "bytes": 12222,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 73
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap_collections_1.xml?from=263630028848&to=495684747312",
+    "resource_kind": "sitemap",
+    "request_id": "d51f9e1a45aeeb4c6fdf5db81cdfb6c81062cf2c4284ca48af6fc371cb1739fe",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/sitemap_collections_1.xml?from=263630028848&to=495684747312",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/sitemap_collections_1.xml?from=263630028848&to=495684747312",
+        "elapsed_ms": 91,
+        "outcome": "received",
+        "request_id": "d51f9e1a45aeeb4c6fdf5db81cdfb6c81062cf2c4284ca48af6fc371cb1739fe",
+        "root_request_id": "d51f9e1a45aeeb4c6fdf5db81cdfb6c81062cf2c4284ca48af6fc371cb1739fe",
+        "attempt_request_id": "d51f9e1a45aeeb4c6fdf5db81cdfb6c81062cf2c4284ca48af6fc371cb1739fe",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0e3aea59732ac62e953842f544e70bfe2d90b08bce49c2be25636c914a346105",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/d51f9e1a45aeeb4c6fdf5db81cdfb6c81062cf2c4284ca48af6fc371cb1739fe-bedaa48a22c510c0-0.body",
+      "bytes": 27910,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 123
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap_blogs_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d59d895dc25400366700cc55ab8d4dbf6b1c386ea057736de3b4bb31054f9362",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/sitemap_blogs_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/sitemap_blogs_1.xml",
+        "elapsed_ms": 102,
+        "outcome": "received",
+        "request_id": "d59d895dc25400366700cc55ab8d4dbf6b1c386ea057736de3b4bb31054f9362",
+        "root_request_id": "d59d895dc25400366700cc55ab8d4dbf6b1c386ea057736de3b4bb31054f9362",
+        "attempt_request_id": "d59d895dc25400366700cc55ab8d4dbf6b1c386ea057736de3b4bb31054f9362",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "0511a9bc107ba5ea6c5e5416658904278b635c35405db353619371a05b3c3605",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/d59d895dc25400366700cc55ab8d4dbf6b1c386ea057736de3b4bb31054f9362-a4b814c09049bef2-0.body",
+      "bytes": 2137,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12
+  },
+  {
+    "url": "https://www.elegoo.com/sitemap_articles_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "d675ebff13e7a2e54615939a03c60642e8d465b00fce5a11440b18f5236391af",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/sitemap_articles_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/sitemap_articles_1.xml",
+        "elapsed_ms": 134,
+        "outcome": "received",
+        "request_id": "d675ebff13e7a2e54615939a03c60642e8d465b00fce5a11440b18f5236391af",
+        "root_request_id": "d675ebff13e7a2e54615939a03c60642e8d465b00fce5a11440b18f5236391af",
+        "attempt_request_id": "d675ebff13e7a2e54615939a03c60642e8d465b00fce5a11440b18f5236391af",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "92810d4df43069f9991a0a54287c79b44f27de67324da6e719c8dbce6629b732",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/d675ebff13e7a2e54615939a03c60642e8d465b00fce5a11440b18f5236391af-91252a220656fe9a-0.body",
+      "bytes": 279801,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 532
+  },
+  {
+    "url": "https://www.elegoo.com/en-gb/sitemap_products_1.xml?from=4628864466992&to=10490661208112",
+    "resource_kind": "sitemap",
+    "request_id": "81e19369c0aae1685e66571fa7618b263c8df8954d1e71a269bdfcc770bf399d",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/en-gb/sitemap_products_1.xml?from=4628864466992&to=10490661208112",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/en-gb/sitemap_products_1.xml?from=4628864466992&to=10490661208112",
+        "elapsed_ms": 109,
+        "outcome": "received",
+        "request_id": "81e19369c0aae1685e66571fa7618b263c8df8954d1e71a269bdfcc770bf399d",
+        "root_request_id": "81e19369c0aae1685e66571fa7618b263c8df8954d1e71a269bdfcc770bf399d",
+        "attempt_request_id": "81e19369c0aae1685e66571fa7618b263c8df8954d1e71a269bdfcc770bf399d",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "55f8d6dc1007bc3f08f1b8343f41103e476850d6bc2a3fa2d200944f90d5abc7",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/81e19369c0aae1685e66571fa7618b263c8df8954d1e71a269bdfcc770bf399d-8fc0b7c1775608e6-0.body",
+      "bytes": 138184,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 283
+  },
+  {
+    "url": "https://www.elegoo.com/en-gb/sitemap_pages_1.xml?from=89115459632&to=168092139568",
+    "resource_kind": "sitemap",
+    "request_id": "f0032bf8de7a8cb9bd9212c2c15ecc24a69e6e1567fa6207b2cc91ab99a80e00",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/en-gb/sitemap_pages_1.xml?from=89115459632&to=168092139568",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/en-gb/sitemap_pages_1.xml?from=89115459632&to=168092139568",
+        "elapsed_ms": 74,
+        "outcome": "received",
+        "request_id": "f0032bf8de7a8cb9bd9212c2c15ecc24a69e6e1567fa6207b2cc91ab99a80e00",
+        "root_request_id": "f0032bf8de7a8cb9bd9212c2c15ecc24a69e6e1567fa6207b2cc91ab99a80e00",
+        "attempt_request_id": "f0032bf8de7a8cb9bd9212c2c15ecc24a69e6e1567fa6207b2cc91ab99a80e00",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "75936cad8fd4dea2391a8419cd150870c096f7f40f5a19e66933cbedae89d8ae",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/f0032bf8de7a8cb9bd9212c2c15ecc24a69e6e1567fa6207b2cc91ab99a80e00-0ea7efc937acb9d3-0.body",
+      "bytes": 12660,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 73
+  },
+  {
+    "url": "https://www.elegoo.com/en-gb/sitemap_collections_1.xml?from=263630028848&to=495684747312",
+    "resource_kind": "sitemap",
+    "request_id": "8d3fb26bc909143d87b19a043653e4a90162fc044fa31783f4f66158039517b2",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/en-gb/sitemap_collections_1.xml?from=263630028848&to=495684747312",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/en-gb/sitemap_collections_1.xml?from=263630028848&to=495684747312",
+        "elapsed_ms": 77,
+        "outcome": "received",
+        "request_id": "8d3fb26bc909143d87b19a043653e4a90162fc044fa31783f4f66158039517b2",
+        "root_request_id": "8d3fb26bc909143d87b19a043653e4a90162fc044fa31783f4f66158039517b2",
+        "attempt_request_id": "8d3fb26bc909143d87b19a043653e4a90162fc044fa31783f4f66158039517b2",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "9924bca1db84488464ec8aebf1a6beee8c19cf7072220fede9eba1f2a4be9e2a",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/8d3fb26bc909143d87b19a043653e4a90162fc044fa31783f4f66158039517b2-bcdedfb8ba4d6029-0.body",
+      "bytes": 28648,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 123
+  },
+  {
+    "url": "https://www.elegoo.com/en-gb/sitemap_blogs_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "e10e0917bd63f307bcd7530bca0aca19436db27b3e23a1644616ed2f62b2f38c",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/en-gb/sitemap_blogs_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/en-gb/sitemap_blogs_1.xml",
+        "elapsed_ms": 76,
+        "outcome": "received",
+        "request_id": "e10e0917bd63f307bcd7530bca0aca19436db27b3e23a1644616ed2f62b2f38c",
+        "root_request_id": "e10e0917bd63f307bcd7530bca0aca19436db27b3e23a1644616ed2f62b2f38c",
+        "attempt_request_id": "e10e0917bd63f307bcd7530bca0aca19436db27b3e23a1644616ed2f62b2f38c",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "1965cf9df74ef22f83593ff1906cb0aabf7ec61c645696a682cc98bd7533ba17",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/e10e0917bd63f307bcd7530bca0aca19436db27b3e23a1644616ed2f62b2f38c-f29e443dd062e688-0.body",
+      "bytes": 2209,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 12
+  },
+  {
+    "url": "https://www.elegoo.com/en-gb/sitemap_articles_1.xml",
+    "resource_kind": "sitemap",
+    "request_id": "f1c7b3acfad3cbaee3e8522b26a377a17b70aa9686b3ec6229d6391f0668f76f",
+    "run_id": "20270102-093025-872254",
+    "target_http_status": 200,
+    "proxy_http_status": null,
+    "final_url": "https://www.elegoo.com/en-gb/sitemap_articles_1.xml",
+    "attempts": [
+      {
+        "via": "direct",
+        "http_status": 200,
+        "final_url": "https://www.elegoo.com/en-gb/sitemap_articles_1.xml",
+        "elapsed_ms": 117,
+        "outcome": "received",
+        "request_id": "f1c7b3acfad3cbaee3e8522b26a377a17b70aa9686b3ec6229d6391f0668f76f",
+        "root_request_id": "f1c7b3acfad3cbaee3e8522b26a377a17b70aa9686b3ec6229d6391f0668f76f",
+        "attempt_request_id": "f1c7b3acfad3cbaee3e8522b26a377a17b70aa9686b3ec6229d6391f0668f76f",
+        "parent_request_id": null
+      }
+    ],
+    "charset": "utf-8",
+    "raw_http": {
+      "sha256": "19d6fb649a5df1159027f691b424c41468c4edf754e037a50308f39ee70e60c6",
+      "body_file": "/var/lib/megacatalog-kids-products/research/elegoo-uno-r3-super-starter-kit/gemini-runs/20270102-093025-872254/raw-http/f1c7b3acfad3cbaee3e8522b26a377a17b70aa9686b3ec6229d6391f0668f76f-2af2009e801abf06-0.body",
+      "bytes": 282993,
+      "save_error": null
+    },
+    "status": "parsed",
+    "source_origin": "https://www.elegoo.com/sitemap.xml",
+    "discovery_method": "sitemap_index",
+    "depth": 1,
+    "entries": 532
+  }
+]

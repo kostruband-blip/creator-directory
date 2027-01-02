@@ -62,7 +62,10 @@ Scope (область действия):
 - unknown   — доказательств недостаточно для классификации.
 """
 
+import json
+import os
 import re
+from pathlib import Path
 
 # Допустимые классы цены.
 PRICE_CLASSES = ("free", "freemium", "paid", "unknown")
@@ -1453,19 +1456,113 @@ def resolve_profile_category(raw: dict | None, facts: list | None,
     return str(tabs[0]["key"]).strip().lower()
 
 
+SEMANTIC_MODES = ("off", "shadow", "live")
+SHADOW_SIDECAR = "semantic-attributes-shadow.json"
+_GENERIC_CATEGORIES = {"general", "other", "saas", "tool", "ai"}
+
+
+def semantic_mode() -> str:
+    """Режим семантического классификатора; по умолчанию и при неверном значении — off."""
+    value = (os.environ.get("MC_SEMANTIC_ATTRIBUTES") or "off").strip().lower()
+    return value if value in SEMANTIC_MODES else "off"
+
+
+def _category_key(value) -> str:
+    """Нормализация категории так же, как в resolve_profile_category."""
+    return re.sub(r"[^a-z0-9-]+", "-", str(value or "").strip().lower()).strip("-")
+
+
+def _tab_keys(profile_tabs: list | None) -> set:
+    return {
+        str(t.get("key") or "").strip().lower()
+        for t in (profile_tabs or [])
+        if isinstance(t, dict) and str(t.get("key") or "").strip()
+    }
+
+
+def _semantic_outcome(name: str, raw_in: dict, facts: list | None,
+                      profile_tabs: list | None) -> dict:
+    """Ленивый импорт research.* — только в shadow/live. Любой сбой → откат."""
+    try:
+        from research import semantic_attribute_classifier as sac
+    except Exception as exc:
+        return {"source": "fallback", "model": None,
+                "reason": f"import_{type(exc).__name__}", "answer": None, "accepted": {}}
+    try:
+        admissible = [f for f in (facts or []) if isinstance(f, dict) and _claim_is_admissible(f)]
+        tabs = [t for t in (profile_tabs or []) if isinstance(t, dict)]
+        return sac.resolve_semantic_attributes(name, admissible, tabs)
+    except Exception as exc:
+        return {"source": "fallback", "model": None,
+                "reason": f"error_{type(exc).__name__}", "answer": None, "accepted": {}}
+
+
+def _apply_semantic(accepted: dict, det_type: str, det_price: str, det_cat: str,
+                    explicit_ok: bool, tab_keys: set) -> tuple:
+    """Итоговые (type, price, category) при принятых значениях модели."""
+    final_type = accepted.get("product_type") or det_type
+    final_price = accepted.get("price") or det_price
+    final_cat = det_cat
+    if tab_keys and accepted.get("category") and not explicit_ok:
+        final_cat = accepted["category"]
+    return final_type, final_price, final_cat
+
+
+def _write_shadow_sidecar(run_dir, payload: dict) -> bool:
+    if not run_dir:
+        return False
+    try:
+        from scripts.atomic_io import atomic_replace
+
+        blob = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True).encode("utf-8")
+        return bool(atomic_replace(Path(run_dir) / SHADOW_SIDECAR, blob))
+    except Exception:
+        return False
+
+
 def classify_product_pipeline(raw: dict | None, facts: list | None,
                               profile_tabs: list | None = None,
-                              category: str | None = None) -> dict:
-    """Run ordered 6-stage classification (product_type -> kind -> price -> category -> badges -> check)."""
+                              category: str | None = None,
+                              *, run_dir: str | None = None) -> dict:
+    """Run ordered 6-stage classification (product_type -> kind -> price -> category -> badges -> check).
+
+    MC_SEMANTIC_ATTRIBUTES=off (по умолчанию): поведение и выход как без семантики, research.* не импортируется.
+    shadow: выход не меняется, сравнение пишется в run_dir/semantic-attributes-shadow.json.
+    live: принимаются значения модели с валидным claim_id (см. research/semantic_attribute_classifier.py).
+    """
+    mode = semantic_mode()
     raw_in = dict(raw) if isinstance(raw, dict) else {}
     if category is not None:
         raw_in["category"] = category
+    tab_keys = _tab_keys(profile_tabs)
+    explicit = _category_key(raw_in.get("category"))
+    if mode == "live" and tab_keys and explicit and explicit not in tab_keys:
+        # Невалидная явная категория очищается перед откатом на resolve_profile_category().
+        raw_in.pop("category", None)
+        explicit = ""
+
     stage1 = classify_product_type(raw_in, facts)
-    kind = resolve_item_kind(stage1["product_type"], raw_in)
-    price = detect_price(raw_in, facts)
-    resolved_cat = resolve_profile_category(raw_in, facts, stage1["product_type"], profile_tabs)
+    det_type = stage1["product_type"]
+    det_price = detect_price(raw_in, facts)
+    det_cat = resolve_profile_category(raw_in, facts, det_type, profile_tabs)
+
+    sem = None
+    if mode != "off":
+        name = str(raw_in.get("name") or raw_in.get("itemName") or raw_in.get("slug") or "")
+        sem = _semantic_outcome(name, raw_in, facts, profile_tabs)
+    accepted = (sem or {}).get("accepted") or {}
+    explicit_ok = bool(explicit) and explicit in tab_keys and explicit not in _GENERIC_CATEGORIES
+    cand_type, cand_price, cand_cat = _apply_semantic(
+        accepted, det_type, det_price, det_cat, explicit_ok, tab_keys)
+
+    if mode == "live" and sem is not None:
+        final_type, final_price, resolved_cat = cand_type, cand_price, cand_cat
+    else:
+        final_type, final_price, resolved_cat = det_type, det_price, det_cat
+
+    kind = resolve_item_kind(final_type, raw_in)
     cat_check = validate_category_for_profile(resolved_cat, profile_tabs, stage="pre_export")
-    return {
+    result = {
         "stage_order": [
             "product_type",
             "kind",
@@ -1474,12 +1571,40 @@ def classify_product_pipeline(raw: dict | None, facts: list | None,
             "card_and_badges",
             "pre_export_check",
         ],
-        "product_type": stage1["product_type"],
+        "product_type": final_type,
         "product_type_evidence": stage1,
         "kind": kind,
-        "price": price,
-        "price_label": PRICE_LABELS.get(price, PRICE_LABELS["unknown"]),
+        "price": final_price,
+        "price_label": PRICE_LABELS.get(final_price, PRICE_LABELS["unknown"]),
         "category": resolved_cat,
         "category_check": cat_check,
-        "ok": cat_check["valid"] and not (stage1["product_type"] == "physical_product" and kind == "ai_service"),
+        "ok": cat_check["valid"] and not (final_type == "physical_product" and kind == "ai_service"),
     }
+
+    if mode == "shadow" and sem is not None:
+        divergence = {
+            "product_type": cand_type != det_type,
+            "price": cand_price != det_price,
+            "category": cand_cat != det_cat,
+        }
+        _write_shadow_sidecar(run_dir, {
+            "version": 1,
+            "mode": "shadow",
+            "logical_model": "semantic-attr-v1",
+            "source": sem.get("source"),
+            "model": sem.get("model"),
+            "fallback_reason": sem.get("reason") if sem.get("source") == "fallback" else None,
+            "deterministic": {"product_type": det_type, "price": det_price, "category": det_cat},
+            "candidate": {"product_type": cand_type, "price": cand_price, "category": cand_cat},
+            "accepted": accepted,
+            "divergence": divergence,
+            "counters": {
+                "items": 1,
+                "divergent_fields": sum(1 for v in divergence.values() if v),
+                "fallbacks": 1 if sem.get("source") == "fallback" else 0,
+                "reasons": {str(sem.get("reason")): 1} if sem.get("reason") else {},
+            },
+        })
+    if mode == "live" and sem is not None:
+        result["semantic"] = {"source": sem.get("source"), "reason": sem.get("reason")}
+    return result

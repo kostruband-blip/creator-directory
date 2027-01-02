@@ -1,0 +1,36 @@
+{
+  "accepted": {
+    "category": "education",
+    "price": "paid",
+    "price_claim_id": "clm-6347a3c46a89",
+    "product_type": "digital_app",
+    "product_type_claim_id": "clm-2e37c259e3c1"
+  },
+  "candidate": {
+    "category": "education",
+    "price": "paid",
+    "product_type": "digital_app"
+  },
+  "counters": {
+    "divergent_fields": 1,
+    "fallbacks": 0,
+    "items": 1,
+    "reasons": {}
+  },
+  "deterministic": {
+    "category": "education",
+    "price": "unknown",
+    "product_type": "digital_app"
+  },
+  "divergence": {
+    "category": false,
+    "price": true,
+    "product_type": false
+  },
+  "fallback_reason": null,
+  "logical_model": "semantic-attr-v1",
+  "mode": "shadow",
+  "model": "gemini-3.5-flash-lite",
+  "source": "model",
+  "version": 1
+}

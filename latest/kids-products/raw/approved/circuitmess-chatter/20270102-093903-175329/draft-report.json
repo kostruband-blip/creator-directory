@@ -1,0 +1,200 @@
+{
+  "slug": "circuitmess-chatter",
+  "itemName": "CircuitMess Chatter",
+  "runId": "20270102-093903-175329",
+  "evaluatedAt": "2027-01-02T09:40:10Z",
+  "reviewer": "auto_policy",
+  "status": "AUTO_APPROVED",
+  "content_quality_status": "complete",
+  "humanization_status": "complete",
+  "editorial_quality_status": "complete",
+  "workflow_evidence_status": "missing",
+  "workflow_evidence": {
+    "status": "not_evaluated",
+    "reason": "use_cases_missing_or_invalid",
+    "supported_workflow_count": 0,
+    "partial_workflow_count": 0,
+    "unsupported_workflow_count": 0,
+    "confirmed_alternative_count": 0,
+    "missing_evidence_count": 0,
+    "run_id": "20270102-093903-175329"
+  },
+  "publishable": true,
+  "supportedCount": 7,
+  "rejectedCount": 13,
+  "seoDecision": "APPROVE",
+  "seoReasons": [
+    "SEO & Structure Review passed (does not authorize publication, live indexing, or bypassing Quality Gate / human_review)"
+  ],
+  "qualityGateDecision": "APPROVE",
+  "qualityGateReasons": [
+    "Quality Gate passed (awaiting subsequent Human Review; readyForPublication remains false)"
+  ],
+  "indexabilityPassed": true,
+  "indexabilityIssues": [],
+  "semantic_status": "partial",
+  "semantic_claim_count": 20,
+  "semantic_verifier_ran": true,
+  "semantic_entailed_count": 7,
+  "semantic_unassessed_count": 9,
+  "semantic_pre_verifier_rejections": [],
+  "semanticVerifierFailed": false,
+  "semanticVerifierReason": null,
+  "editorial_status": "ok",
+  "editorial_error_code": null,
+  "editorial": {
+    "lead": "CircuitMess Chatter — это пара беспроводных коммуникаторов для самостоятельной сборки, с помощью которых можно переписываться зашифрованными сообщениями без интернета и сотовой связи. Набор отлично подойдёт детям от 11 лет, которым интересна техника.",
+    "pros": [
+      "Сборка обоих устройств занимает около двух часов.",
+      "Опыт не нужен, всему можно научиться прямо в процессе работы.",
+      "Функции легко настраивать и программировать в среде CircuitBlocks."
+    ],
+    "tradeoffs": [
+      "Дальность связи составляет до 2 километров, поэтому устройства работают только на таком расстоянии друг от друга.",
+      "Связь работает без Wi-Fi и сотовой сети, так что привычный мобильный интернет задействовать не получится — только прямые сообщения между коммуникаторами."
+    ],
+    "verdict": "Набор хорош для совместного творчества с ребёнком от 11 лет, но если нужна связь на большие расстояния, лучше поискать другие варианты.",
+    "faq": [
+      {
+        "q": "Сколько стоит доставка заказа?",
+        "a": "При заказе на сумму меньше 96 евро доставка стоит 15 долларов, а по Евросоюзу — 7 евро до пункта выдачи или 10 евро до домашнего адреса."
+      },
+      {
+        "q": "С какого возраста можно дарить этот набор?",
+        "a": "Производитель рекомендует его для детей от 11 лет и старше."
+      },
+      {
+        "q": "Нужен ли какой-то опыт, чтобы всё это собрать?",
+        "a": "Предварительный опыт не требуется, так как обучение происходит прямо в процессе работы."
+      }
+    ],
+    "disclosure": "Подтверждено первоисточниками утверждений: 7. Подтверждённых шагов сценариев нет. Источников загружено: 20; проверено 2027-01-02.",
+    "claim_verification": {
+      "supported_claims": 7
+    },
+    "run_id": "20270102-093903-175329",
+    "verified_workflow_steps": 0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "editorial_warnings": [],
+  "editorial_faq_sanitized": [],
+  "rejectedClaims": [
+    {
+      "id": "clm-8bc4beb6efc1",
+      "category": "capability",
+      "status": "insufficient",
+      "statement": "Для модели Chatter 2.0 рекомендованный возраст составляет от 9 лет и старше.",
+      "reason": "missing_numbers_in_excerpt:2.0"
+    },
+    {
+      "id": "clm-d541516d6029",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Компания осуществляет доставку по всему миру. При заказе на сумму свыше 96 евро предоставляется бесплатная доставка с отслеживанием.",
+      "reason": "The statement omits the specific conditions mentioned in the excerpt: that the €96 free shipping offer applies only within the EU and only for delivery to a pickup point."
+    },
+    {
+      "id": "clm-35c12288f62b",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Исключением являются Саудовская Аравия, ОАЭ, Катар и Кувейт, куда заказы отправляются только экспресс-доставкой по цене 40 долларов или 20 долларов при заказе свыше 96 долларов.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-69e543e6e16b",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Заказы отправляются с семи региональных складов: в ЕС, США, Канаде, Саудовской Аравии, Великобритании, Китае и Австралии. Заказ отправляется с того склада, который находится ближе к покупателю.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-30b7dd8d378d",
+      "category": "pricing",
+      "status": "insufficient",
+      "statement": "Способы оплаты включают 100% безопасную оплату через PayPal, дебетовую или кредитную карту.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-bfb87e9f3e60",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Устройства Chatter имеют дальность действия 2 километра.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-ae70ba807d50",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Рекомендуемый возраст для использования Chatter составляет 11 лет и старше, поскольку сборка требует обращения с мелкими электронными компонентами.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-54990cbf23d7",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Заказы отправляются из семи региональных складов: в ЕС, США, Канаде, Саудовской Аравии, Великобритании, Китае и Австралии.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-333e148be116",
+      "category": "limit",
+      "status": "insufficient",
+      "statement": "Для модели Chatter 2.0 рекомендуемый возраст составляет 9 лет и старше, так как сборка требует работы с мелкими электронными деталями и следования подробным инструкциям.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-2a65ef085b49",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Для сборки Chatter не требуется никакого предварительного опыта. Инструкции созданы так, чтобы провести пользователя через каждый шаг даже при отсутствии опыта работы с электроникой.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-0848f7409495",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Рекомендуемый возраст для Chatter 2.0 составляет от 9 лет и старше, так как сборка требует работы с мелкими электронными деталями и следования подробным инструкциям.",
+      "reason": "Structural Evidence chain is valid, semantic assessment is not_provided; Claim cannot become supported or contradicted"
+    },
+    {
+      "id": "clm-85cbcfa8b7ba",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Для сборки Chatter 2.0 не требуется предварительных знаний в области электроники. Руководство спроектировано так, чтобы провести пользователя через все этапы работы.",
+      "reason": "missing_numbers_in_excerpt:2.0"
+    },
+    {
+      "id": "clm-e6f6c4c0e8e4",
+      "category": "caveat",
+      "status": "insufficient",
+      "statement": "Сборка набора Chatter 2.0 занимает приблизительно 2 часа для обоих коммуникаторов.",
+      "reason": "missing_numbers_in_excerpt:2.0"
+    }
+  ],
+  "cardVersion": {
+    "id": "ver-circuitmess-chatter-1",
+    "itemId": "circuitmess-chatter",
+    "version": 1,
+    "locale": "ru",
+    "summary": "CircuitMess Chatter: draft v1 (7 supported, 0 unverified claims).",
+    "claimIds": [
+      "clm-c70ea80628df",
+      "clm-49ee85fd0147",
+      "clm-9e869e103807",
+      "clm-20496adacbee",
+      "clm-28bdd41b1289",
+      "clm-3b4892f34824",
+      "clm-120390d1e573"
+    ],
+    "editorialNotes": [
+      "Draft composed deterministically; factual claims remain separated from editorial notes."
+    ],
+    "unknownFields": [
+      {
+        "field": "limit",
+        "reason": "No supported Claim covers required section 'limit'"
+      }
+    ],
+    "createdAt": "2027-01-02T09:40:10Z"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "counts": {
+    "entailed": 9,
+    "inconclusive": 3
+  },
+  "assessments": {
+    "clm-681b2ce54c0b": {
+      "verdict": "entailed",
+      "reason": "Текст явно подтверждает наличие туториала и совместимость с Arduino IDE."
+    },
+    "clm-b3664b3b4d44": {
+      "verdict": "entailed",
+      "reason": "Указана совместимость с Arduino IDE, что подразумевает работу с ней."
+    },
+    "clm-e3d8a5e672cf": {
+      "verdict": "entailed",
+      "reason": "Выдержка содержит информацию о США, долларах США и английском языке."
+    },
+    "clm-481bfaa0a278": {
+      "verdict": "entailed",
+      "reason": "В отрывке упомянуты Канада, CAD и языки English / French."
+    },
+    "clm-3f208c9c272d": {
+      "verdict": "entailed",
+      "reason": "Выдержка подтверждает доступность во Франции, в евро и на французском языке."
+    },
+    "clm-375c34c5a556": {
+      "verdict": "entailed",
+      "reason": "В тексте напрямую упоминается Education Discount."
+    },
+    "clm-5d35f085bea2": {
+      "verdict": "entailed",
+      "reason": "Текст содержит упоминание Military Discount."
+    },
+    "clm-c7f33bbbf55b": {
+      "verdict": "entailed",
+      "reason": "Упоминается программа членства Membership Program."
+    },
+    "clm-b8f2790971d0": {
+      "verdict": "entailed",
+      "reason": "Заголовок указывает на загрузку туториалов для наборов Arduino на официальном сайте."
+    },
+    "clm-8a838d41ceb3": {
+      "verdict": "inconclusive",
+      "reason": "В выписке указано только «Global (USD $)», но нет утверждения о том, что это ограничивает валюту расчетов исключительно долларами США."
+    },
+    "clm-2a345d64b016": {
+      "verdict": "inconclusive",
+      "reason": "Фрагмент содержит только упоминание «$1 Million Creator Fund», но не подтверждает, что программа ограничена именно таким фондом."
+    },
+    "clm-eb08086d2ed5": {
+      "verdict": "inconclusive",
+      "reason": "Текст содержит только ссылку «Contact Us», однако в нем отсутствует информация о политике обслуживания или правилах обращения в поддержку."
+    }
+  },
+  "diagnostics": {},
+  "claim_count": 12,
+  "unassessed_count": 0,
+  "assessment_failed_count": 0
+}

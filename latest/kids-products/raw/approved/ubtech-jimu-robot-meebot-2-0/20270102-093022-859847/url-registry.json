@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "run_id": "20270102-093022-859847",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://ubtechrobotics.com/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://ubtechrobotics.com/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://ubtechrobotics.com/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://ubtechrobotics.com/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/help",
+      "/parent-guide"
+    ],
+    "skipped_unclassified_suffixes": [
+      "/collections",
+      "/categories",
+      "/promo",
+      "/goods",
+      "/getting-started"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "0bb8cbe7378a9f30141424d76a43c9d063bd2e2813d257ac4952e545474e1e38",
+      "normalized_url": "https://ubtechrobotics.com/",
+      "requested_url": "https://ubtechrobotics.com/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://ubtechrobotics.com/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:30:22.888299+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://ubtechrobotics.com/"
+        }
+      ]
+    },
+    {
+      "url_id": "835e8ef693acee59a1beb733ff8664646e8b24ff8da4b3754f1cb0effb0dd5a8",
+      "normalized_url": "https://ubtechrobotics.com/delivery",
+      "requested_url": "https://ubtechrobotics.com/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://ubtechrobotics.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:30:24.164496+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://ubtechrobotics.com/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "d99c8e82b8efd48568151f579ce89d80c78b6d44d0e8d9a8a5b55fb89d481d78",
+      "normalized_url": "https://ubtechrobotics.com/faq",
+      "requested_url": "https://ubtechrobotics.com/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://ubtechrobotics.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:30:24.165379+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://ubtechrobotics.com/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "128a2c11e290c9e9f0a10a891709db3e746e68ad9095ebc3a97cb41f094650ef",
+      "normalized_url": "https://ubtechrobotics.com/payment",
+      "requested_url": "https://ubtechrobotics.com/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://ubtechrobotics.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:30:24.164934+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://ubtechrobotics.com/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "832d19318c84cc823cedc321f2e66f36268352281a36a05b40d5faa9012d1ef0",
+      "normalized_url": "https://ubtechrobotics.com/pricing",
+      "requested_url": "https://ubtechrobotics.com/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "fetch_failed",
+      "exclusion_reason": "host_not_allowed",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://ubtechrobotics.com",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:30:24.165559+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://ubtechrobotics.com/pricing"
+        }
+      ]
+    }
+  ]
+}

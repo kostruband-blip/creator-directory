@@ -1,0 +1,36 @@
+{
+  "accepted": {
+    "category": "toys",
+    "price": "paid",
+    "price_claim_id": "clm-3fa13f103af1",
+    "product_type": "physical_product",
+    "product_type_claim_id": "clm-f8d1878ccddf"
+  },
+  "candidate": {
+    "category": "toys",
+    "price": "paid",
+    "product_type": "physical_product"
+  },
+  "counters": {
+    "divergent_fields": 1,
+    "fallbacks": 0,
+    "items": 1,
+    "reasons": {}
+  },
+  "deterministic": {
+    "category": "subscriptions",
+    "price": "paid",
+    "product_type": "physical_product"
+  },
+  "divergence": {
+    "category": true,
+    "price": false,
+    "product_type": false
+  },
+  "fallback_reason": null,
+  "logical_model": "semantic-attr-v1",
+  "mode": "shadow",
+  "model": "gemini-3.5-flash-lite",
+  "source": "model",
+  "version": 1
+}

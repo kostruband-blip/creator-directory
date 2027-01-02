@@ -1,0 +1,112 @@
+{
+  "model": "gemini-3-flash-preview",
+  "counts": {
+    "entailed": 7,
+    "inconclusive": 4
+  },
+  "assessments": {
+    "clm-c70ea80628df": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что это DIY-набор для отправки зашифрованных сообщений без Wi-Fi и сотовой сети."
+    },
+    "clm-49ee85fd0147": {
+      "verdict": "entailed",
+      "reason": "В тексте прямо указана дальность связи 2 км."
+    },
+    "clm-9e869e103807": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает рекомендуемый возраст 11+."
+    },
+    "clm-20496adacbee": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает, что опыт не требуется и обучение происходит в процессе."
+    },
+    "clm-28bdd41b1289": {
+      "verdict": "entailed",
+      "reason": "Текст подтверждает время сборки около 2 часов для обоих устройств."
+    },
+    "clm-3b4892f34824": {
+      "verdict": "entailed",
+      "reason": "The excerpt confirms that users can explore coding with CircuitBlocks to customize functionality and create unique communication features."
+    },
+    "clm-8bc4beb6efc1": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:2.0"
+    },
+    "clm-d541516d6029": {
+      "verdict": "inconclusive",
+      "reason": "The statement omits the specific conditions mentioned in the excerpt: that the €96 free shipping offer applies only within the EU and only for delivery to a pickup point."
+    },
+    "clm-120390d1e573": {
+      "verdict": "entailed",
+      "reason": "The excerpt confirms the shipping costs for orders under $96/€96, including the specific rates for EU pickup points and home addresses."
+    },
+    "clm-85cbcfa8b7ba": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:2.0"
+    },
+    "clm-e6f6c4c0e8e4": {
+      "verdict": "inconclusive",
+      "reason": "missing_numbers_in_excerpt:2.0"
+    }
+  },
+  "diagnostics": {
+    "clm-35c12288f62b": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-69e543e6e16b": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-30b7dd8d378d": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-bfb87e9f3e60": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-ae70ba807d50": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-54990cbf23d7": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-333e148be116": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-2a65ef085b49": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    },
+    "clm-0848f7409495": {
+      "status": "assessment_failed",
+      "reason": "no_verdict_in_chunk",
+      "initial_cause": "json_decode_error",
+      "retry_cause": "retry_json_decode_error"
+    }
+  },
+  "claim_count": 20,
+  "unassessed_count": 9,
+  "assessment_failed_count": 9
+}

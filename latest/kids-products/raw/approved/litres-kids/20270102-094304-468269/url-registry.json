@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "run_id": "20270102-094304-468269",
+  "url_id_algorithm": "sha256(run_id + ':' + normalized_url)",
+  "profile_paths_fallback": {
+    "enabled": true,
+    "covered_categories_before": [
+      "audience",
+      "capability"
+    ],
+    "uncovered_categories": [
+      "caveat",
+      "limit",
+      "pricing"
+    ],
+    "added_urls": [
+      {
+        "url": "https://www.litres.ru/delivery",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.litres.ru/payment",
+        "targets": [
+          "caveat",
+          "limit"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.litres.ru/faq",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      },
+      {
+        "url": "https://www.litres.ru/pricing",
+        "targets": [
+          "pricing"
+        ],
+        "reason": "uncovered_category_fallback"
+      }
+    ],
+    "skipped_existing_urls": [],
+    "skipped_covered_suffixes": [
+      "/about",
+      "/about-us",
+      "/catalog",
+      "/return",
+      "/help",
+      "/parent-guide"
+    ],
+    "skipped_unclassified_suffixes": [
+      "/collections",
+      "/categories",
+      "/promo",
+      "/goods",
+      "/getting-started"
+    ],
+    "reason": "added_bounded_profile_paths_for_uncovered_categories"
+  },
+  "entries": [
+    {
+      "url_id": "9ad395807512ba38df359fd24f6ef61d5e0aece683aaf8815990e3d4acd3325b",
+      "normalized_url": "https://www.litres.ru/",
+      "requested_url": "https://www.litres.ru/",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "homepage",
+      "expected_categories": [
+        "capability",
+        "audience"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "initial_url",
+          "discovery_source_url": "https://www.litres.ru/",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:43:04.496123+00:00",
+          "discovery_seq": 1,
+          "requested_url": "https://www.litres.ru/"
+        }
+      ]
+    },
+    {
+      "url_id": "5af5248e281f1917dbfbbff4b3497b584924d3d88c94b80f41e5f28315f91fa7",
+      "normalized_url": "https://www.litres.ru/delivery",
+      "requested_url": "https://www.litres.ru/delivery",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.litres.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:43:04.600472+00:00",
+          "discovery_seq": 2,
+          "requested_url": "https://www.litres.ru/delivery"
+        }
+      ]
+    },
+    {
+      "url_id": "bc1bfa0d615dc61a78f5620df453f5b519fb5b2c36a6e9dcfc0471fc97a23217",
+      "normalized_url": "https://www.litres.ru/faq",
+      "requested_url": "https://www.litres.ru/faq",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "faq",
+      "expected_categories": [
+        "limit",
+        "pricing",
+        "caveat"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.litres.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:43:04.601276+00:00",
+          "discovery_seq": 4,
+          "requested_url": "https://www.litres.ru/faq"
+        }
+      ]
+    },
+    {
+      "url_id": "413aa0bbbbc55e2c1bb7c7c8bf9fe1f10e842094c9c95ea053be3e14530306b6",
+      "normalized_url": "https://www.litres.ru/payment",
+      "requested_url": "https://www.litres.ru/payment",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "terms",
+      "expected_categories": [
+        "caveat",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.litres.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:43:04.600855+00:00",
+          "discovery_seq": 3,
+          "requested_url": "https://www.litres.ru/payment"
+        }
+      ]
+    },
+    {
+      "url_id": "3ac9dd4af748990b1782f2a310b4e2bacb8411fc17723f8cbf9d8f266843cf58",
+      "normalized_url": "https://www.litres.ru/pricing",
+      "requested_url": "https://www.litres.ru/pricing",
+      "final_url": null,
+      "redirect_chain": [],
+      "classification": "pricing",
+      "expected_categories": [
+        "pricing",
+        "limit"
+      ],
+      "fetch_status": "robots_blocked_or_unknown",
+      "exclusion_reason": "robots_blocked_or_unknown",
+      "discovery_sources": [
+        {
+          "discovery_method": "profile_path",
+          "discovery_source_url": "https://www.litres.ru",
+          "source_sitemap_url": null,
+          "discovered_at": "2027-01-02T09:43:04.601448+00:00",
+          "discovery_seq": 5,
+          "requested_url": "https://www.litres.ru/pricing"
+        }
+      ]
+    }
+  ]
+}
