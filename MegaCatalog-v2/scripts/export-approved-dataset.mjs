@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { computeExportedContentHash } from "./verify-publication-chain.mjs";
 import { reviewSavedPublication } from "./review-saved-publication.mjs";
 import { publicationCounts } from "./publication-status.mjs";
@@ -10,38 +9,21 @@ import { selectForExport, trustRejection } from "./publication-selection.mjs";
 import { checkRunIdentity } from "./run-identity.mjs";
 // PR-3: атомарная замена файла (временный файл в том же каталоге, fsync, rename) — в export-cache.mjs.
 import { writeFileAtomic, readExportCache, diffExportCache, writeExportCache } from "./export-cache.mjs";
+import { withClassifierContext, runClassifierWithFallback } from "./semantic-classifier-runner.mjs";
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
 
-function runProductClassifier(raw, facts, profileTabs, category) {
-  const pyCode = [
-    "import json, sys",
-    "from scripts.price_classifier import classify_product_pipeline",
-    "payload = json.loads(sys.stdin.read())",
-    "res = classify_product_pipeline(payload['raw'], payload['facts'], profile_tabs=payload.get('profile_tabs'), category=payload.get('category'))",
-    "print(json.dumps(res, ensure_ascii=False))",
-  ].join("\n");
-  const proc = spawnSync(process.env.MC_PYTHON || "python3", ["-c", pyCode], {
-    cwd: PROJECT_ROOT,
-    input: JSON.stringify({ raw, facts, profile_tabs: profileTabs, category }),
-    encoding: "utf8",
-    env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
-  });
-  if (proc.error) {
-    return {
-      ok: false,
-      error: "classifier_execution_failed",
-      detail: proc.error.message || String(proc.error),
-    };
+function runProductClassifier(raw, facts, profileTabs, category, runDir) {
+  // Основной запуск с семантикой (MC_SEMANTIC_ATTRIBUTES), таймаут 30 с. При сбое — резерв off, таймаут 10 с.
+  // Карточка уходит в quarantine только если не сработал и резерв.
+  const run = runClassifierWithFallback(
+    { raw, facts, profile_tabs: profileTabs, category, run_dir: runDir },
+    { runDir, cwd: PROJECT_ROOT, python: process.env.MC_PYTHON || "python3", env: process.env },
+  );
+  if (run.failure) {
+    return run.failure;
   }
-  if (proc.status !== 0) {
-    return {
-      ok: false,
-      error: "classifier_execution_failed",
-      status: proc.status,
-      detail: String(proc.stderr || proc.stdout || "").trim().slice(0, 300),
-    };
-  }
+  const proc = run.proc;
   let parsed;
   try {
     const lastLine = (proc.stdout || "").trim().split("\n").at(-1) || "";
@@ -167,9 +149,11 @@ for (const d of fs.readdirSync(base, { withFileTypes: true }).filter((x) => x.is
   const dossier = fs.existsSync(dossierPath) ? JSON.parse(fs.readFileSync(dossierPath, "utf8")) : {};
   const classification = runProductClassifier(
     { slug: rep.slug, name: rep.itemName, editorial: rep.editorial, kind: dossier.item?.kind ?? rep.cardVersion?.kind ?? null, category: rawCategory },
-    facts,
+    // Копия фактов с contextText только для классификатора; itemPayload.facts и contentHash не меняются.
+    withClassifierContext(facts, claimMap, evMap),
     profileTabs,
     rawCategory,
+    runDir,
   );
   if (!classification || classification.ok !== true) {
     const reasons = [];
